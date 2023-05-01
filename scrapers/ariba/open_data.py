@@ -52,6 +52,3 @@ class OpenData:
         url = self.base_url + "api/3/action/resource_show?id=" + resource_id
         response = requests.get(url).json()
         return response["result"]
-
-
-# %%

@@ -20,6 +20,7 @@ from filemanage import (
 from open_data import get_open_data
 from google_drive import GoogleDrive
 import json
+import argparse
 
 # Working directory
 REPO_DIRECTORY = Path.cwd()
@@ -55,7 +56,23 @@ def count_directory_files(root: Path) -> int:
     return len(list(root.iterdir()))
 
 
-def main_loop(scraper_config, has_clicked: bool = False) -> bool:
+def parse_date_text(date_text: str) -> dt.datetime:
+    # Date text is either in format 7 Jun 2022, or 7 Jun 2022 12:00 AM PDT
+    # We only care about the date, so we split on space and take the first three elements
+    try:
+        date_text = date_text.split(" ")[:3]
+        return dt.datetime.strptime(" ".join(date_text), "%d %b %Y")
+    except:
+        # Return 1/1/1970 if we can't parse the date
+        return dt.datetime(1970, 1, 1)
+
+
+def main_loop(
+    scraper_config,
+    has_clicked: bool = False,
+    closing_soon: bool = True,
+    download_everything: bool = False,
+) -> bool:
     while not has_clicked:  # We loop through RFPs until we find one we want to click on
         elements = driver.find_elements(
             By.CLASS_NAME, "ADTableBodyWhite"
@@ -74,20 +91,33 @@ def main_loop(scraper_config, has_clicked: bool = False) -> bool:
             if title_text in clicked:
                 continue
 
+            # Attempt to find expiry date, so we can see if it's expired
+            # Each element has two dates, one for opening and one for closing
+            # If the RFP is closed, there will only be one date
+            date = element.find_elements(By.CLASS_NAME, "paddingRight5")
+            if len(date) == 0:
+                continue
             print(f"{title.text}")
 
-            # Attempt to parse expiry date, so we can see if the RFP is open
-            date = element.find_elements(By.CLASS_NAME, "paddingRight5")
-            if len(date) < 3:
+            most_recent_date = parse_date_text(date[0].text)
+            for d in date:
+                parsed_date = parse_date_text(d.text)
+                if parsed_date > most_recent_date:
+                    most_recent_date = parsed_date
+
+            print(f"\tMost recent date: {most_recent_date}")
+            if most_recent_date < dt.datetime.now():
                 request_expired = True
-                print("\tNo date found")
+                print("\tRFP is expired")
+                if closing_soon:
+                    continue
+            elif most_recent_date < dt.datetime.now() + dt.timedelta(days=7):
+                request_expired = False
+                print("\tRFP is closing soon")
             else:
-                date = date[2].text
-                request_expired = (
-                    dt.datetime.strptime(date[:-4], "%d %b %Y %I:%M %p")
-                    < dt.datetime.now()
-                )
-                print(f"\tdate: {date}")
+                request_expired = False
+                if closing_soon:
+                    continue
 
             clicked.add(title_text)
             title.click()
@@ -105,18 +135,28 @@ def main_loop(scraper_config, has_clicked: bool = False) -> bool:
 
             # Check to see if we've already downloaded the raw HTML, and the attachments
             html_exists = (
-                Path(f"{ARIBA_DATA_DIRECTORY}/{document_id}.html").exists()
-                or Path(
-                    f"{ARIBA_DATA_DIRECTORY}/{document_id}/{document_id}.html"
-                ).exists()
+                (
+                    Path(f"{ARIBA_DATA_DIRECTORY}/{document_id}.html").exists()
+                    or Path(
+                        f"{ARIBA_DATA_DIRECTORY}/{document_id}/{document_id}.html"
+                    ).exists()
+                )
+                if not download_everything
+                else False
             )
 
             # Zip might exist as a zip file, or as a directory - if it's the latter, we need to check that there's
             # more than just the HTML file
             zip_exists = (
-                Path(f"{ARIBA_DATA_DIRECTORY}/{document_id}.zip").exists()
-                or count_directory_files(Path(f"{ARIBA_DATA_DIRECTORY}/{document_id}"))
-                > 1
+                (
+                    Path(f"{ARIBA_DATA_DIRECTORY}/{document_id}.zip").exists()
+                    or count_directory_files(
+                        Path(f"{ARIBA_DATA_DIRECTORY}/{document_id}")
+                    )
+                    > 1
+                )
+                if not download_everything
+                else False
             )
 
             # Print the results of our checks
@@ -167,6 +207,29 @@ def main_loop(scraper_config, has_clicked: bool = False) -> bool:
 
 
 if __name__ == "__main__":
+    start_time = time()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--skip_scraper",
+        action="store_true",
+        help="Skip the scraper and just process the data",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Force the scraper to run even if the data hasn't changed",
+    )
+    parser.add_argument(
+        "--scrape_all",
+        action="store_true",
+        help="Include all RFPs, not just those closing soon",
+    )
+    parser.add_argument(
+        "--download_everything",
+        action="store_true",
+        help="Download all attachments even if they already exist",
+    )
+    args = parser.parse_args()
     Path(DOWNLOAD_DIRECTORY).mkdir(exist_ok=True)
     Path(ARIBA_DATA_DIRECTORY).mkdir(exist_ok=True)
     Path(OPEN_DATA_DIRECTORY).mkdir(exist_ok=True)
@@ -182,6 +245,10 @@ if __name__ == "__main__":
     if len(open_data_files) > 1:
         if filecmp.cmp(open_data_files[-1], open_data_files[-2]):
             skip_scraper = True
+    if args.skip_scraper:
+        skip_scraper = True
+    if args.force:
+        skip_scraper = False
 
     for file in OPEN_DATA_DIRECTORY.iterdir():
         df = pd.read_json(file)
@@ -226,7 +293,11 @@ if __name__ == "__main__":
 
         while not finished:
             try:
-                finished = main_loop(scraper_config=scraper_config)
+                finished = main_loop(
+                    scraper_config=scraper_config,
+                    closing_soon=not args.scrape_all,
+                    download_everything=args.download_everything,
+                )
             except Exception as e:
                 print(e)
                 # Check if the issue is that we aren't logged in
@@ -256,3 +327,8 @@ if __name__ == "__main__":
 
     drive = GoogleDrive()
     drive.upload_all_data(Path("data"))
+
+    finish_time = time()
+    print(f"Finished in {finish_time - start_time} seconds")
+
+# %%
