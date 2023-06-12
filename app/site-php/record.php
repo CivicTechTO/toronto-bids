@@ -42,8 +42,14 @@
 <body>
 
 <?php
-$urlbase = "https://torontobidsstorage.file.core.windows.net/torontobids/ariba_data/";
-$ariba_sas_token = "?sv=2022-11-02&ss=f&srt=sco&sp=rl&se=2123-05-18T04:49:53Z&st=2023-05-17T20:49:53Z&spr=https,http&sig=uWfbBiXayfnnSxN%2FpmRW%2FBOtVOyGcY%2F%2Fcz5lN8gjAP4%3D";
+
+#new Azure fileshare
+$urlbase = "https://uploadfunction2023052810.file.core.windows.net/call-archive/ariba_data/Doc";
+$ariba_sas_token = "?sv=2022-11-02&ss=f&srt=sco&sp=rl&se=2123-06-12T00:02:58Z&st=2023-06-11T16:02:58Z&spr=https,http&sig=EB0pM20h3XK9PuvWqGs0KBF0jj4LjSktqYJHMOZ3oLs%3D";
+
+#old Azure fileshare
+#$urlbase = "https://torontobidsstorage.file.core.windows.net/torontobids/ariba_data/Doc";
+#$ariba_sas_token = "?sv=2022-11-02&ss=f&srt=sco&sp=rl&se=2123-05-18T04:49:53Z&st=2023-05-17T20:49:53Z&spr=https,http&sig=uWfbBiXayfnnSxN%2FpmRW%2FBOtVOyGcY%2F%2Fcz5lN8gjAP4%3D";
 
 $haverecord=0;
 $url = "http://pwd.ca/torontobidsarchive/api.php?cn=".urldecode($_REQUEST['cn']);
@@ -62,7 +68,7 @@ if (empty($json->data)) {
   <div class="container">
     <div class="row recordheader">
       <div class="twelve columns" style="margin-top: 10%">
-        <h1><a href="http://pwd.ca/torontobidsarchive/">Open Bids Toronto</a></h1>
+        <h1><a href="http://pwd.ca/torontobidsarchive/">Toronto Bids Archive</a></h1>
         <p>A searchable archive of past City of Toronto bids and tenders.</p>
       </div>
     </div>
@@ -102,7 +108,7 @@ foreach($value as $item) {
     <div class="footer-section">
       <div class="row">
         <div class="twelve columns">
-        <a href="">About</a>
+        <a href="/torontobidsarchive/">Home</a> | <a href="about.php">About</a>
         </div>
       </div>
     </div>
