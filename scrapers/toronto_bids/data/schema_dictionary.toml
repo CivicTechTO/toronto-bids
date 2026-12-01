@@ -258,3 +258,12 @@ description = "pdftotext or tesseract, selected native-first."
 description = "Versioned OCR settings, engine/language model fingerprint, page text and word coordinates/confidences for visual source review."
 ["pdf_text.proof_sha256"]
 description = "Digest binding original hash, derived text hash, method and provenance; changed evidence requires explicit review."
+
+["bonfire_document.portal_url"]
+description = "Exact archived Bonfire opportunity URL. Printed tender references can recur."
+["bonfire_document.source_url"]
+description = "Stable public provenance URL for the publisher’s file or its opportunity page."
+["bonfire_document.sha256"]
+description = "SHA-256 digest of the original supporting document bytes."
+["bonfire_document.archive_path"]
+description = "Path to the original bytes relative to the archive data directory."

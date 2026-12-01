@@ -38,6 +38,22 @@ CREATE TABLE IF NOT EXISTS portal_listing (
     UNIQUE (buyer_id, portal_url)
 );
 
+-- Supporting files are tied to the exact opportunity, including reused printed references.
+CREATE TABLE IF NOT EXISTS bonfire_document (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    buyer_id INTEGER NOT NULL,
+    portal_url TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    filename TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    sha256 TEXT NOT NULL,
+    size_bytes INTEGER NOT NULL CHECK (size_bytes > 0),
+    archive_path TEXT NOT NULL,
+    first_seen TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (buyer_id, portal_url) REFERENCES portal_listing(buyer_id, portal_url),
+    UNIQUE (buyer_id, portal_url, source_url, filename, sha256)
+);
+
 CREATE TABLE IF NOT EXISTS solicitation (
     document_number      TEXT PRIMARY KEY,
     status               TEXT,

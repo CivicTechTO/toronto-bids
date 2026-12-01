@@ -112,6 +112,7 @@ EXPORT_TABLES = [
     "bid_response",
     "bid_response_price",
     "portal_listing",
+    "bonfire_document",
     "procurement",
     "procurement_key",
     "procurement_document",
