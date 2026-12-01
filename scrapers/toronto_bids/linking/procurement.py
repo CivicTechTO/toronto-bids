@@ -156,8 +156,8 @@ def _resolve(conn):
                     pid = row['procurement_id'] or ids.get('unidentified_bid', row['id'])
             elif table == 'published_award':
                 pid = ids.get('published_award:' + str(row['buyer_id']), row['source_key'])
-            elif table in ('agency_bid', 'agency_award') and row['source'] == 'merx':
-                # MERX keys on the notice page URL, not reusable printed labels.
+            elif table in ('agency_bid', 'agency_award') and row['source'] in ('merx', 'bonfire'):
+                # Portal facts use the exact opportunity URL as their identity.
                 pid = ids.get('agency_portal:' + str(row['buyer_id']), row['native_ref'])
             elif table == 'portal_listing' or (table == 'agency_solicitation'
                                                and row['source'] == 'bids_tenders' and row['portal_url']):

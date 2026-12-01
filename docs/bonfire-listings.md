@@ -34,3 +34,33 @@ The adapter checks `success == 1`, the project map, required fields, public visi
 - **Database**: Each public project becomes a `portal_listing` keyed by `(buyer, /opportunities/<ProjectID>)`. Printed `ReferenceID` values are optional, non-unique labels and are not joined to board reports. All records are validated before any DB write. Refreshes update non-null fields while keeping IDs, `first_seen`, and prior values for missing fields; absent listings are never deleted or closed.
 - **Dates and statuses**: `DateClose` is interpreted as UTC (`+00:00`), matching the portal's JS. No posting date is invented. Statuses map to the portal UI's public labels (`Open`, `Closed`, `Awarded`, `Cancelled`) rather than raw internal codes. Cancelled listings keep their scheduled close date; reopened listings require unambiguous prior-open-period evidence. An `Awarded` badge never creates a supplier or dollar award row.
 - **Exports**: Published under `buyers[].portal_listings` in JSON and in `portal_listing` for CSV/Parquet (with `source = 'bonfire'` and source attribution). Per-buyer failures surface in exit codes and `sync_run` without blocking supplier rebuild or export.
+
+## Supporting documents
+
+Register existing publisher-supplied files against the exact archived Bonfire opportunity URL. Use a stable public provenance URL, such as the opportunity page when the publisher provides a session-specific download URL. The command reads a local original and stores its bytes by SHA-256. Repeating the import keeps the same record, and changed bytes are retained as a separate version.
+
+```sh
+uv run tb archive-bonfire-document \
+  --opportunity 'https://taf.bonfirehub.ca/opportunities/97473' \
+  --source-url 'https://taf.ca/custom/uploads/2025/10/RFP-Social-Contracting-Guide-for-Construction-and-Retrofits.pdf' \
+  --kind solicitation \
+  --file ./RFP-Social-Contracting-Guide-for-Construction-and-Retrofits.pdf
+```
+
+The SQLite `bonfire_document` table and buyer-level `bonfire_documents` export preserve the filename, document kind, provenance URL, size, and hash. The content stays in the local archive under `agencies/bonfire/documents/`. The listing URL distinguishes separate opportunities with the same printed reference.
+
+
+## Award notices and portal downloads
+
+The detail collector uses the same Playwright dependency as Ariba. It reads the visible Award Notices table and the project's Supporting Documentation controls. Each award uses the exact Bonfire opportunity URL for its procurement identity. Supplier, decision date, and value come from separate columns, with empty fields kept null. File publication times stay in the capture receipt. An `Awarded` badge helps prioritize backfill and supplies no award fact.
+
+Authenticate a dedicated archival account in the usual Bonfire interface from a machine that can reach the opportunity. Save a Playwright session file outside the repository with owner-only access. For example, an interactive `playwright codegen --save-storage /private/path/bonfire.json <opportunity-url>` session saves the browser state on exit. Set its mode to `0600` and reuse it from the same approved capture machine. Use `--headed` when that machine has a desktop available.
+
+```sh
+uv run tb capture-bonfire-details \
+  --only the-atmospheric-fund \
+  --opportunity https://taf.bonfirehub.ca/opportunities/97473 \
+  --storage-state /private/path/bonfire.json
+```
+
+Then run bounded batches by buyer using `--only <buyer-slug> --limit 20`. A normal batch resumes incomplete opportunities and skips complete captures with the same listing status and verified bytes. Use `--refresh` to check for new notices or file versions on complete opportunities. JSON receipts under `agencies/bonfire/<buyer>/details/` record visible award fields, original-file hashes, and unresolved download gaps. The command returns nonzero for a blocked or partial capture. A Cloudflare challenge ends the batch so it does not repeatedly contact the blocked portal.

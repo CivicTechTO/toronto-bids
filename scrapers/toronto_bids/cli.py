@@ -181,6 +181,23 @@ def build_parser() -> argparse.ArgumentParser:
         help='Capture public Bonfire listing metadata with respectful backoff (#110/#134)')
     p_bonfire.add_argument('--only', choices=[p['slug'] for p in config.BONFIRE_PORTALS])
 
+    p_bonfire_details = sub.add_parser('capture-bonfire-details',
+        help='Archive award statements and supporting documents in an authorized Bonfire browser session')
+    p_bonfire_details.add_argument('--only', choices=[p['slug'] for p in config.BONFIRE_PORTALS])
+    p_bonfire_details.add_argument('--opportunity', help='Capture exactly this archived Bonfire opportunity URL')
+    p_bonfire_details.add_argument('--limit', type=int, default=20, help='Maximum opportunities to visit (default 20)')
+    p_bonfire_details.add_argument('--storage-state', help='Mode 0600 Playwright session file')
+    p_bonfire_details.add_argument('--refresh', action='store_true', help='Revisit fully captured opportunities')
+    p_bonfire_details.add_argument('--headed', action='store_true', help='Use the capture machine’s visible desktop browser')
+
+    p_bonfire_docs = sub.add_parser('archive-bonfire-document',
+        help='Archive an obtained supporting file against an exact Bonfire opportunity')
+    p_bonfire_docs.add_argument('--opportunity', required=True, help='Archived public Bonfire opportunity URL')
+    p_bonfire_docs.add_argument('--source-url', required=True, help='Public publisher URL without session parameters')
+    p_bonfire_docs.add_argument('--kind', required=True, choices=('solicitation', 'award_notice', 'addendum', 'supporting'))
+    p_bonfire_docs.add_argument('--file', required=True, help='Original file obtained from the publisher')
+
+
     p_waterfront = sub.add_parser('capture-waterfront-awards',
         help='Archive Waterfront Toronto monthly public awards with cached shared extraction (#108)')
     p_waterfront.add_argument('--limit', type=int,
@@ -1919,6 +1936,44 @@ def main(argv: list[str] | None = None) -> int:
             return int(any(isinstance(v, str) and v.startswith('FAILED') for v in results.values()))
         finally:
             conn.close()
+    if args.command == 'capture-bonfire-details':
+        import fcntl
+        import json
+        import os
+        from toronto_bids.linking.supplier import build_supplier_dimension
+        from toronto_bids.sources.bonfire_details import capture_details
+        if args.limit < 1:
+            parser.error('--limit must be positive')
+        config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+        with (config.DATA_DIR / '.pipeline.lock').open('a') as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                print('Another archive job owns the pipeline lock', file=sys.stderr)
+                return 1
+            conn = _open_db()
+            try:
+                reports = capture_details(conn, config.DATA_DIR, only=args.only, opportunity=args.opportunity,
+                                          limit=args.limit, storage_state=args.storage_state or os.getenv('BONFIRE_STORAGE_STATE'),
+                                              refresh=args.refresh, headed=args.headed,
+                                          log=lambda line: print(line, file=sys.stderr))
+                if any(report['award_rows'] for report in reports):
+                    build_supplier_dimension(conn)
+                print(json.dumps(reports, indent=2))
+                return int(any(report['state'] != 'complete' for report in reports))
+            finally:
+                conn.close()
+    if args.command == 'archive-bonfire-document':
+        import json
+        from toronto_bids.sources.bonfire import archive_document
+        conn = _open_db()
+        try:
+            receipt = archive_document(conn, config.DATA_DIR, args.opportunity,
+                                       args.source_url, args.kind, args.file)
+            print(json.dumps(receipt, indent=2))
+        finally:
+            conn.close()
+        return 0
     if args.command == 'capture-waterfront-awards':
         from toronto_bids.sources.waterfront import capture_awards
         from toronto_bids.linking.procurement import resolve_procurements
