@@ -2,7 +2,7 @@
 
 import json
 
-from toronto_bids import agency_coverage, cli, config
+from toronto_bids import cli, config, nightly
 from toronto_bids.buyers import seed_buyers
 from toronto_bids.extract import EXTRACTOR_VERSION
 from toronto_bids.extraction import backfill_from_extraction
@@ -46,7 +46,7 @@ def test_download_tpa_reports_indexes_agendas_and_fetches_only_pa_pdfs(
     row = conn.execute(
         "SELECT url, reference, kind, sha256, text FROM background_pdf WHERE url LIKE '%/pa/%'"
     ).fetchone()
-    assert row["reference"] == "2026.PA21"
+    assert row["reference"] == "2026.PA21.7"
     assert row["kind"] == "agency_board"
     assert row["sha256"]
     assert row["text"] == "TPA award report text"
@@ -110,7 +110,6 @@ def test_tpa_backfill_writes_awards_and_bids_for_parking_authority(conn, monkeyp
     result = backfill_from_extraction(conn, "tpa")
     assert result["awards_written"] == 2
     assert result["bids_written"] == 2
-    assert result["contracts_refused"] == 0
 
     awards = conn.execute(
         "SELECT native_ref, supplier_name_raw, award_amount, source "
@@ -121,14 +120,10 @@ def test_tpa_backfill_writes_awards_and_bids_for_parking_authority(conn, monkeyp
         ("2026.PA21.9", "PARCS Vendor Inc.", "$310,000", "tpa_board"),
     ]
 
-    cov = agency_coverage.report(conn, only="tpa")
-    assert cov["agencies"]["tpa"]["summary"]["contracts_accepted"] == 2
-    assert cov["incomplete"] is False
-
     import toronto_bids.extract as extract_mod
     monkeypatch.setattr(extract_mod, "ExtractionClient", lambda: (_ for _ in ()).throw(ValueError("no key")))
     monkeypatch.setattr(tpa_board, "cached_pa_agendas", lambda: {})
-    failures = cli._capture_agency_bodies(
+    failures = nightly.capture_agency_bodies(
         conn, bodies=["tpa"], fetch=False, scrape=False, virtual_display=False, out=lambda _m: None
     )
     assert failures == []
@@ -137,7 +132,7 @@ def test_tpa_backfill_writes_awards_and_bids_for_parking_authority(conn, monkeyp
 def test_only_tpa_portal_skips_bids_tenders_cleanly(conn, monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(cli, "_open_db", lambda: conn)
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(cli, "_capture_agency_bodies", lambda *a, **k: [])
+    monkeypatch.setattr(nightly, "capture_agency_bodies", lambda *a, **k: [])
     from toronto_bids.linking import supplier
     from toronto_bids.sources import bids_tenders
     monkeypatch.setattr(supplier, "build_supplier_dimension", lambda *a, **k: 0)

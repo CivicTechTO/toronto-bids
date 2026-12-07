@@ -9,7 +9,7 @@ import pytest
 from toronto_bids import cli, config
 from toronto_bids.models import AribaAttachment
 from toronto_bids.sources import ariba_attachments as aa
-from toronto_bids.sources import ariba_files, ariba_versions
+from toronto_bids.sources import ariba_files
 from toronto_bids.sources.zip_index import ZipIndexLimitError, index_zip
 from toronto_bids.store import db as _db
 
@@ -37,11 +37,6 @@ def _zip_bytes(files: dict) -> bytes:
         for name, data in files.items():
             zf.writestr(name, data)
     return buf.getvalue()
-
-
-def _provenance(path):
-    with zipfile.ZipFile(path) as archive:
-        return ariba_versions.read_provenance(archive)[0]
 
 
 def _spine(conn, doc, deadline, rfx):
@@ -467,7 +462,7 @@ def test_capture_files_changed_event_preserves_stale_partials_without_reusing(tm
     bundle = ariba_files.capture_files(source, DOC, tmp_path)
     with zipfile.ZipFile(bundle) as zf:
         assert zf.read("a.pdf") == b"FRESH"
-        assert any(zf.read(name) == b"STALE" for name in zf.namelist())
+        assert set(zf.namelist()) == {"a.pdf", "b.pdf"}
 
 
 def test_capture_files_reordered_duplicate_keys_do_not_reuse_partials(tmp_path):
@@ -500,9 +495,7 @@ def test_corrupt_or_wrong_shape_manifest_retires_partials_without_adopting(tmp_p
     assert source.downloaded == ["a.pdf"]
     with zipfile.ZipFile(target) as zf:
         assert zf.read("a.pdf") == b"fresh"
-        assert any(zf.read(n) == b"unverified prior bytes" for n in zf.namelist())
-    retired = next(r for r in _provenance(target)["files"] if r.get("origin") == "retired_partial")
-    assert retired["source_keys"] == []
+        assert zf.namelist() == ["a.pdf"]
 
 
 def test_gap_record_written_before_bundle_and_cleared_only_after_success(tmp_path, monkeypatch):
@@ -624,329 +617,6 @@ def test_finalise_partial_keeps_stale_gap_on_build_failure_and_refuses_to_shrink
     assert pdir.exists()
 
 
-# --- Versioned amendments and provenance ---
-
-
-def test_amended_retry_preserves_old_files_and_resolves_withdrawn_gap(tmp_path):
-    doc = "5861259648"
-    target = ariba_files.capture_files(
-        FakeFileSource(
-            ["drawings.pdf", "old agreement.pdf"],
-            keys=["old", "agreement"],
-            contents={"old": b"old drawings", "agreement": b"agreement"},
-            fail_on=["agreement"],
-        ),
-        doc,
-        tmp_path,
-    )
-    assert target
-    result = ariba_files.capture_files(
-        FakeFileSource(
-            ["revised drawings.pdf", "new agreement.pdf"],
-            keys=["new", "agreement2"],
-            contents={"new": b"new drawings", "agreement2": b"agreement"},
-        ),
-        doc,
-        tmp_path,
-    )
-    assert result == target
-    with zipfile.ZipFile(target) as zf:
-        assert zf.read("drawings.pdf") == b"old drawings"
-        assert zf.read("revised drawings.pdf") == b"new drawings"
-        assert zf.read("new agreement.pdf") == b"agreement"
-    assert not target.with_suffix(".omitted.json").exists()
-
-
-def test_recapture_with_fewer_files_and_nested_leaves_preserves_history(tmp_path):
-    inner = _zip_bytes({"nested_a.pdf": b"aaa", "nested_b.pdf": b"bbb"})
-    target = ariba_files.capture_files(
-        FakeFileSource(["a.pdf", "b.pdf", "drawings.zip"], contents={"drawings.zip": inner}),
-        DOC,
-        tmp_path,
-    )
-    gap = target.with_suffix(".omitted.json")
-    gap.write_text('{"omitted": ["missing.pdf"]}')
-
-    result = ariba_files.capture_files(FakeFileSource(["x.pdf", "y.pdf"]), DOC, tmp_path)
-    assert result == target
-    with zipfile.ZipFile(target) as zf:
-        assert zf.read("drawings.zip") == inner
-        assert zf.read("a.pdf") == b"a.pdf"
-    assert len(index_zip(target, strict=True)) == 6
-    assert not gap.exists()
-
-
-@pytest.mark.parametrize("new_leaves", [4, 5])
-def test_recapture_with_fewer_outer_entries_but_more_leaves_proceeds(tmp_path, new_leaves):
-    ariba_files.capture_files(FakeFileSource(["a.pdf", "b.pdf", "c.pdf", "d.pdf"]), DOC, tmp_path)
-    inner = _zip_bytes({f"drawing-{i}.pdf": str(i).encode() for i in range(new_leaves)})
-    result = ariba_files.capture_files(
-        FakeFileSource(["drawings.zip"], contents={"drawings.zip": inner}), DOC, tmp_path
-    )
-    assert result == tmp_path / f"Doc{DOC}.zip"
-    with zipfile.ZipFile(result) as zf:
-        assert set(zf.namelist()) == {"a.pdf", "b.pdf", "c.pdf", "d.pdf", "drawings.zip"}
-
-
-def test_revision_provenance_idempotency_revert_and_indexing(tmp_path, conn):
-    doc = "5861259648"
-    target = ariba_files.capture_files(
-        FakeFileSource(["agreement.pdf"], keys=["a"], contents={"a": b"old"}), doc, tmp_path
-    )
-    revised = FakeFileSource(
-        ["agreement.pdf", "agreement.pdf"], keys=["a", "b"], contents={"a": b"new", "b": b"other"}
-    )
-    assert ariba_files.capture_files(revised, doc, tmp_path) == target
-    first = _provenance(target)
-    assert len(first["files"]) == 3
-    current = {r["key"]: r["path"] for r in first["listing"]}
-    assert current["a"].startswith("_versions/") and current["b"] == "agreement_2.pdf"
-    assert "agreement.pdf" not in current.values()
-    assert first["document_number"] == doc
-
-    assert ariba_files.capture_files(revised, doc, tmp_path) == target
-    second = _provenance(target)
-    assert {r["path"]: r["sha256"] for r in first["files"]} == {
-        r["path"]: r["sha256"] for r in second["files"]
-    }
-    assert aa.store_bundle(conn, target, doc, tmp_path) == 3
-    assert conn.execute("SELECT count(*) FROM ariba_attachment").fetchone()[0] == 3
-
-    ariba_files.capture_files(
-        FakeFileSource(["agreement.pdf"], keys=["a"], contents={"a": b"old"}), doc, tmp_path
-    )
-    reverted = _provenance(target)
-    assert len(reverted["files"]) == 3
-    assert reverted["listing"][0]["path"] == "agreement.pdf"
-
-
-def test_large_embedded_manifest_is_not_indexed_as_attachment(tmp_path, monkeypatch):
-    monkeypatch.setattr(ariba_versions, "COMMENT_LIMIT", 1)
-    doc = "5861259648"
-    target = ariba_files.capture_files(
-        FakeFileSource(["a.pdf"], keys=["a"], contents={"a": b"actual attachment"}), doc, tmp_path
-    )
-    with zipfile.ZipFile(target) as zf:
-        manifest, member = ariba_versions.read_provenance(zf)
-        assert member and manifest["listing"][0]["key"] == "a"
-    assert [r["path"] for r in index_zip(target, strict=True)] == ["a.pdf"]
-    assert ariba_files.capture_files(
-        FakeFileSource(["a.pdf"], keys=["a"], contents={"a": b"revised"}), doc, tmp_path
-    )
-    assert len(index_zip(target, strict=True)) == 2
-
-
-def test_legacy_archive_retains_unknown_provenance(tmp_path):
-    doc = "5861259648"
-    target = _make_zip(tmp_path / f"Doc{doc}.zip", {"old.pdf": b"old"})
-    ariba_files.capture_files(FakeFileSource(["new.pdf"], keys=["new"], contents={"new": b"new"}), doc, tmp_path)
-    data = _provenance(target)
-    old = next(r for r in data["files"] if r["path"] == "old.pdf")
-    assert old["first_observed"] is None and old["source_keys"] == []
-    assert data["listing"][0]["path"] == "new.pdf"
-
-
-def test_failed_atomic_swap_retains_zip_gap_and_partials(tmp_path, monkeypatch):
-    doc = "5861259648"
-    target = ariba_files.capture_files(
-        FakeFileSource(["a.pdf", "b.pdf"], keys=["a", "b"], contents={"a": b"old", "b": b"b"}, fail_on=["b"]),
-        doc,
-        tmp_path,
-    )
-    before = target.read_bytes()
-    gap = target.with_suffix(".omitted.json")
-    old_gap = gap.read_bytes()
-    replace = ariba_files.os.replace
-
-    def fail(src, dst):
-        if dst == target:
-            raise OSError("disk replacement failed")
-        return replace(src, dst)
-
-    monkeypatch.setattr(ariba_files.os, "replace", fail)
-    with pytest.raises(OSError, match="replacement failed"):
-        ariba_files.capture_files(
-            FakeFileSource(["a.pdf", "b.pdf"], keys=["a", "b"], contents={"a": b"new", "b": b"b"}),
-            doc,
-            tmp_path,
-        )
-    assert target.read_bytes() == before and gap.read_bytes() == old_gap
-    partial = ariba_files.partial_dir(tmp_path, doc) / "files"
-    assert (partial / "a.pdf").read_bytes() == b"new" and (partial / "b.pdf").read_bytes() == b"b"
-
-
-def test_tampered_existing_provenance_and_preservation_guard_reject_replacement(tmp_path, monkeypatch):
-    doc = "5861259648"
-    target = ariba_files.capture_files(
-        FakeFileSource(["a.pdf"], keys=["a"], contents={"a": b"old"}), doc, tmp_path
-    )
-    data = _provenance(target)
-    data["files"][0]["sha256"] = "0" * 64
-    ariba_versions.write_provenance(target, data)
-    before = target.read_bytes()
-    with pytest.raises(ValueError, match="hash disagrees"):
-        ariba_files.capture_files(
-            FakeFileSource(["a.pdf"], keys=["a"], contents={"a": b"new"}), doc, tmp_path
-        )
-    assert target.read_bytes() == before
-
-    doc2 = "5861259649"
-    ariba_files.capture_files(FakeFileSource(["a.pdf", "b.pdf", "c.pdf"]), doc2, tmp_path)
-    monkeypatch.setattr(
-        ariba_versions,
-        "verify_preserved",
-        lambda *a: (_ for _ in ()).throw(ValueError("candidate failed byte preservation")),
-    )
-    with pytest.raises(ValueError, match="byte preservation"):
-        ariba_files.capture_files(FakeFileSource(["a.pdf"]), doc2, tmp_path)
-    assert ariba_files.partial_dir(tmp_path, doc2).exists()
-
-
-def test_current_gap_and_recorded_collision_keep_bundle_incomplete(tmp_path):
-    doc = "5861259648"
-    target = ariba_files.capture_files(
-        FakeFileSource(["a.pdf"], keys=["a"], contents={"a": b"old"}), doc, tmp_path
-    )
-    ariba_files.capture_files(
-        FakeFileSource(["a.pdf", "b.pdf"], keys=["a", "b"], contents={"a": b"new", "b": b"b"}, fail_on=["a"]),
-        doc,
-        tmp_path,
-    )
-    assert _provenance(target)["listing"][0]["path"] is None
-    assert not aa.bundle_complete(tmp_path, doc)
-    target.with_suffix(".omitted.json").unlink()
-    assert not aa.bundle_complete(tmp_path, doc)
-
-    doc2 = "5861259649"
-    target2 = ariba_files.capture_files(FakeFileSource(["a.pdf"], keys=["a"]), doc2, tmp_path)
-    ariba_files.write_omitted(target2, [], collided=1)
-    ariba_files.capture_files(FakeFileSource(["b.pdf"], keys=["b"]), doc2, tmp_path)
-    assert not aa.bundle_complete(tmp_path, doc2)
-    assert ariba_files.read_omitted(target2)["collided"] == 1
-
-
-def test_interrupted_old_listing_bytes_survive_amendment(tmp_path):
-    doc = "5861259648"
-    with pytest.raises(KeyboardInterrupt):
-        ariba_files.capture_files(
-            FakeFileSource(
-                ["a.pdf", "b.pdf"],
-                keys=["a", "b"],
-                contents={"a": b"old partial", "b": b"b"},
-                kill_on=["b"],
-            ),
-            doc,
-            tmp_path,
-        )
-    target = ariba_files.capture_files(
-        FakeFileSource(["new.pdf"], keys=["new"], contents={"new": b"new"}), doc, tmp_path
-    )
-    data = _provenance(target)
-    assert len(data["listing"]) == 1 and data["listing"][0]["name"] == "new.pdf"
-    with zipfile.ZipFile(target) as zf:
-        assert any(zf.read(i) == b"old partial" for i in zf.namelist())
-    historical = next(r for r in data["files"] if r.get("origin") == "retired_partial")
-    assert historical["source_keys"] == ["a"]
-
-
-# --- ariba_versions unit coverage gaps ---
-
-
-@pytest.mark.parametrize("comment", [b"", b"plain text", json.dumps({"other": 1}).encode(), b"[1, 2]"])
-def test_read_provenance_ignores_non_ariba_comments(tmp_path, comment):
-    path = _make_zip(tmp_path / "foreign.zip", {"a.pdf": b"a"})
-    with zipfile.ZipFile(path, "a") as zf:
-        zf.comment = comment
-    with zipfile.ZipFile(path) as zf:
-        assert ariba_versions.read_provenance(zf) == (None, None)
-
-
-@pytest.mark.parametrize(
-    "payload,match",
-    [
-        ({"format": ariba_versions.FORMAT, "version": 2, "files": [], "listing": []}, "Invalid Ariba version provenance"),
-        ({"format": ariba_versions.FORMAT, "version": 1, "files": "bad", "listing": []}, "Invalid Ariba version provenance"),
-        (
-            {
-                "format": ariba_versions.FORMAT,
-                "version": 1,
-                "files": [{"path": "a.pdf", "sha256": "not-a-sha"}],
-                "listing": [],
-            },
-            "Invalid/duplicate Ariba version entry",
-        ),
-        (
-            {
-                "format": ariba_versions.FORMAT,
-                "version": 1,
-                "files": [{"path": "a.pdf", "sha256": hashlib.sha256(b"a").hexdigest()}],
-                "listing": [{"key": "k", "name": "a.pdf", "archive_name": "a.pdf", "path": "missing.pdf"}],
-            },
-            "Invalid current Ariba listing provenance",
-        ),
-        (
-            {
-                "format": ariba_versions.FORMAT,
-                "version": 1,
-                "files": [{"path": "other.pdf", "sha256": hashlib.sha256(b"a").hexdigest()}],
-                "listing": [],
-            },
-            "does not match archived files",
-        ),
-    ],
-)
-def test_read_provenance_rejects_malformed_manifests(tmp_path, payload, match):
-    path = _make_zip(tmp_path / "bad.zip", {"a.pdf": b"a"})
-    ariba_versions.write_provenance(path, payload)
-    with zipfile.ZipFile(path) as zf:
-        with pytest.raises(ValueError, match=match):
-            ariba_versions.read_provenance(zf)
-
-
-def test_verify_preserved_failure_cases(tmp_path):
-    plain = _make_zip(tmp_path / "plain.zip", {"a.pdf": b"a"})
-    with pytest.raises(ValueError, match="no version provenance"):
-        ariba_versions.verify_preserved(plain, {})
-
-    sha_a = hashlib.sha256(b"a").hexdigest()
-    valid_manifest = {
-        "format": ariba_versions.FORMAT,
-        "version": 1,
-        "document_number": DOC,
-        "files": [{"path": "a.pdf", "sha256": sha_a}],
-        "listing": [{"key": "a", "name": "a.pdf", "archive_name": "a.pdf", "path": "a.pdf"}],
-    }
-    lost = _make_zip(tmp_path / "lost.zip", {"a.pdf": b"a"})
-    ariba_versions.write_provenance(lost, valid_manifest)
-    with pytest.raises(ValueError, match="lose historical version"):
-        ariba_versions.verify_preserved(lost, {"old.pdf": hashlib.sha256(b"old").hexdigest()})
-
-    tampered = _make_zip(tmp_path / "tampered.zip", {"a.pdf": b"tampered"})
-    ariba_versions.write_provenance(tampered, valid_manifest)
-    with pytest.raises(ValueError, match="content hash mismatch"):
-        ariba_versions.verify_preserved(tampered, {"a.pdf": sha_a})
-
-
-def test_merge_capture_rejects_cross_event_provenance_and_duplicate_archive_names(tmp_path):
-    source_zip = ariba_files.capture_files(FakeFileSource(["a.pdf"], keys=["a"]), "1111111111", tmp_path)
-    renamed = tmp_path / "Doc2222222222.zip"
-    renamed.write_bytes(source_zip.read_bytes())
-    disk = _write(tmp_path / "stage" / "a.pdf", b"new")
-    with pytest.raises(ValueError, match="different Ariba event"):
-        with ariba_versions.merge_capture(
-            [(disk, "a.pdf")], renamed, [{"key": "a", "name": "a.pdf", "archive_name": "a.pdf"}]
-        ):
-            pass
-
-    dup_listing = [
-        {"key": "k1", "name": "a.pdf", "archive_name": "a.pdf"},
-        {"key": "k2", "name": "a.pdf", "archive_name": "a.pdf"},
-    ]
-    with pytest.raises(ValueError, match="archive names must be unique"):
-        with ariba_versions.merge_capture([], tmp_path / "Doc3333333333.zip", dup_listing):
-            pass
-
-
 # --- ZIP indexing, storage, ingest, DB migration, and open/near-close selection ---
 
 
@@ -1002,14 +672,12 @@ def test_document_number_from_zip_name(name, expected):
     assert aa.document_number_from_zip_name(name) == expected
 
 
-def test_bundle_complete_rejects_corrupt_zip_and_mismatched_provenance(tmp_path):
+def test_bundle_complete_rejects_corrupt_zip(tmp_path):
     (tmp_path / "Doc5660182540.zip").write_bytes(b"not a zip")
     assert not aa.bundle_complete(tmp_path, "5660182540")
 
-    valid = ariba_files.capture_files(FakeFileSource(["a.pdf"]), "1111111111", tmp_path)
-    (tmp_path / "Doc2222222222.zip").write_bytes(valid.read_bytes())
+    ariba_files.capture_files(FakeFileSource(["a.pdf"]), "1111111111", tmp_path)
     assert aa.bundle_complete(tmp_path, "1111111111")
-    assert not aa.bundle_complete(tmp_path, "2222222222")
 
 
 @pytest.mark.parametrize("payload_size", [1, 2 << 20], ids=["small", "multi-buffer"])

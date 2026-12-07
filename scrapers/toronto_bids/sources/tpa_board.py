@@ -9,7 +9,7 @@ extraction pipeline (#205).
 
 from toronto_bids import config
 from toronto_bids.models import BackgroundPdf
-from toronto_bids.sources.bid_award_panel import (
+from toronto_bids.sources.tmmis import (
     cached_agendas,
     parse_agenda_pdfs,
     scrape_agendas,

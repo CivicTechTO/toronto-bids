@@ -92,23 +92,3 @@ def test_normalize_noncompetitive_handles_empty_suppliers_and_blank_reference():
 
     blank_ref = dict(_value("odata_noncompetitive.json"), Non_Competitive_Reference_Number="   ")
     assert list(odata.normalize_noncompetitive(blank_ref)) == []
-
-
-def test_identity_snapshot_tracks_current_awards_and_ignores_bookkeeping():
-    original = _value("odata_solicitation.json")
-    same = dict(original, __ModifiedOn="later", Parent_Id="unrelated-parent")
-    same["Awarded_Suppliers"] = list(reversed(original["Awarded_Suppliers"]))
-    assert odata.identity_record(original) == odata.identity_record(same)
-    removed = dict(original, Awarded_Suppliers=[])
-    assert odata.identity_record(removed)["Awarded_Suppliers"] == []
-    assert odata.identity_record(removed) != odata.identity_record(original)
-
-
-def test_ingest_current_empty_award_set_preserves_archive_but_updates_identity(conn):
-    original = _value("odata_solicitation.json")
-    for raw in [original, dict(original, Awarded_Suppliers=[])]:
-        for row in odata.normalize_solicitation(raw):
-            upsert_row(conn, row, overwrite=True)
-    assert conn.execute("select count(*) from award").fetchone()[0] == 2
-    current = json.loads(conn.execute("select publisher_identity_json from solicitation").fetchone()[0])
-    assert current["Awarded_Suppliers"] == []
