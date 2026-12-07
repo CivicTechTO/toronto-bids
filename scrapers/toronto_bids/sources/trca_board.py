@@ -1,11 +1,13 @@
 """Download, index, and store TRCA eSCRIBE board/executive PDF reports."""
 
+import base64
 import hashlib
-import json
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import pathlib
 import re
 import subprocess
+import tempfile
+import time
 from urllib.parse import parse_qs, urlsplit
 from html import unescape
 
@@ -98,13 +100,7 @@ def download_reports(conn, http, log=lambda _m: None, *, failures=None) -> int:
             continue
         detail_urls = meeting_detail_urls(calendar)
         log(f"  trca {year}: {len(detail_urls)} meetings")
-        meetings = {str(m.get("ID")): m for m in calendar.get("d", [])}
         for murl in detail_urls:
-            meeting = meetings[parse_qs(urlsplit(murl).query)["Id"][0]]
-            # Save meeting context when MeetingPassed is False so unheld agendas stay flagged.
-            review_context = (json.dumps({"calendar_url": config.TRCA_CALENDAR_URL,
-                "meeting_url": murl, "meeting": meeting}, sort_keys=True)
-                if meeting.get("MeetingPassed") is False else None)
             try:
                 mhtml = http.get_text(murl)
             except httpx.HTTPError as exc:
@@ -114,8 +110,7 @@ def download_reports(conn, http, log=lambda _m: None, *, failures=None) -> int:
                 if "ashx" in durl.lower():
                     db.upsert_row(
                         conn,
-                        BackgroundPdf(url=durl, kind="agency_board",
-                                      award_review_context_json=review_context),
+                        BackgroundPdf(url=durl, kind="agency_board"),
                         overwrite=False,
                     )
             assets.update(escribe_asset_urls(mhtml))
@@ -151,9 +146,88 @@ class _DeferredDownloads(RuntimeError):
     """The source requested backoff; leave the rest queued for a later run."""
 
 
+_TRCA_HOST = "pub-trca.escribemeetings.com"
+_MAX_PDF_BYTES = 64 * 1024 * 1024
+
+
+def _trca_document_id(url: str) -> int:
+    parsed = urlsplit(url)
+    ids = parse_qs(parsed.query).get("DocumentId", [])
+    if (
+        parsed.scheme != "https"
+        or parsed.hostname != _TRCA_HOST
+        or parsed.port not in (None, 443)
+        or parsed.path.lower() != "/filestream.ashx"
+        or len(ids) != 1
+        or not re.fullmatch(r"[1-9][0-9]*", ids[0])
+    ):
+        raise ValueError("Not a public TRCA FileStream document URL")
+    return int(ids[0])
+
+
+@contextmanager
 def _browser_fetch():
-    from toronto_bids.sources.trca_document_recovery import browser_fetch
-    return browser_fetch()
+    """Anonymous headed browser fallback for eSCRIBE verification interstitials."""
+    from playwright.sync_api import sync_playwright
+    from pyvirtualdisplay import Display
+
+    with Display(visible=False, size=(1440, 900)), sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=False)
+        try:
+            page = browser.new_page()
+            page.goto(
+                f"https://{_TRCA_HOST}/MeetingsCalendarView.aspx",
+                wait_until="domcontentloaded",
+                timeout=45000,
+            )
+            previous = time.monotonic()
+
+            def fetch(url):
+                nonlocal previous
+                _trca_document_id(url)
+                time.sleep(max(0, 1.0 - (time.monotonic() - previous)))
+                previous = time.monotonic()
+                result = page.evaluate(
+                    """async ({url, maximum}) => {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 60000);
+                    try {
+                        const r = await fetch(url, {signal: controller.signal});
+                        if (Number(r.headers.get('content-length')) > maximum)
+                            throw new Error('Document exceeds byte limit');
+                        const bytes = new Uint8Array(await r.arrayBuffer());
+                        if (bytes.length > maximum) throw new Error('Document exceeds byte limit');
+                        let binary = '';
+                        for (let i = 0; i < bytes.length; i += 32768)
+                            binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+                        return {status: r.status, url: r.url,
+                                content_type: r.headers.get('content-type'),
+                                retry_after: r.headers.get('retry-after'), body: btoa(binary)};
+                    } finally { clearTimeout(timer); }
+                }""",
+                    {"url": url, "maximum": _MAX_PDF_BYTES},
+                )
+                result["body"] = base64.b64decode(result["body"], validate=True)
+                return result
+
+            yield fetch
+        finally:
+            browser.close()
+
+
+def _validate_pdf_bytes(blob: bytes, directory: pathlib.Path) -> None:
+    if not isinstance(blob, bytes) or not blob.startswith(b"%PDF-") or len(blob) > _MAX_PDF_BYTES:
+        raise ValueError("Response is not a valid PDF")
+    with tempfile.NamedTemporaryFile(dir=directory, suffix=".pdf", delete=False) as temp:
+        path = pathlib.Path(temp.name)
+        temp.write(blob)
+    try:
+        info = subprocess.run(["pdfinfo", str(path)], capture_output=True, timeout=120)
+        pages = re.search(rb"^Pages:\s+(\d+)\s*$", info.stdout, re.M)
+        if info.returncode or not pages or int(pages[1]) < 1:
+            raise ValueError("PDF structure could not be validated with pdfinfo")
+    finally:
+        path.unlink(missing_ok=True)
 
 
 def _fetch_report(http, url, prefix, stack, session, reports_dir, log):
@@ -171,8 +245,7 @@ def _fetch_report(http, url, prefix, stack, session, reports_dir, log):
             raise
     if prefix != "trca" or b"verifying your browser" not in blob.lower():
         return blob
-    from toronto_bids.sources.trca_document_recovery import document_id, _validated
-    expected_id = document_id(url)  # Exact public TRCA FileStream URLs only.
+    expected_id = _trca_document_id(url)
     if session.get("unavailable"):
         raise RuntimeError("ordinary browser unavailable earlier in this pass; left queued")
     if "fetch" not in session:
@@ -186,12 +259,11 @@ def _fetch_report(http, url, prefix, stack, session, reports_dir, log):
     if response["status"] == 429 or response.get("retry_after"):
         raise _DeferredDownloads("browser requested backoff; remaining downloads deferred")
     if response["status"] != 200:
-        raise ValueError(f"browser HTTP {response['status']}; availability cause unverified")
-    if document_id(response["url"]) != expected_id:
+        raise ValueError(f"browser HTTP {response['status']}")
+    if _trca_document_id(response["url"]) != expected_id:
         raise ValueError("browser response changed the document identity")
     blob = response["body"]
-    _, temp = _validated(blob, reports_dir)
-    temp.unlink()
+    _validate_pdf_bytes(blob, reports_dir)
     return blob
 
 

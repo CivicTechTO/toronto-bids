@@ -48,9 +48,9 @@ def test_full_real_history_identity_dates_and_exports(conn, tmp_path):
     assert {httpx.URL(u).path for u in calls} == {LANDING, OPEN, PAST}
     rows = [dict(r) for r in conn.execute('SELECT * FROM portal_listing ORDER BY portal_url')]
     assert Counter(r['status'] for r in rows) == {'Closed': 400, 'Cancelled': 11, 'Open': 1}
-    assert all(r['procurement_id'] and r['source'] == 'bonfire' and r['posted_date'] is None for r in rows)
+    assert all(r['source'] == 'bonfire' and r['posted_date'] is None for r in rows)
     assert sum(r['native_ref'] == '221-21-TPL-RFP' for r in rows) == 4
-    assert len({r['procurement_id'] for r in rows}) == 412
+    assert len({r['portal_url'] for r in rows}) == 412
     open_row = next(r for r in rows if r['status'] == 'Open')
     assert open_row['closing_date'] == '2026-11-13T16:00:00+00:00'
     assert open_row['native_ref'] == '210-26-TPL-RFP'
@@ -76,7 +76,7 @@ def test_refresh_preserves_ids_first_seen_and_old_raw_observations(conn, tmp_pat
     bodies[OPEN] = json.dumps(opened).encode()
     run(conn, tmp_path, bodies=bodies)
     after = dict(conn.execute('SELECT * FROM portal_listing WHERE id=?', (before['id'],)).fetchone())
-    for field in ('id', 'procurement_id', 'first_seen', 'native_ref'):
+    for field in ('id', 'first_seen', 'native_ref'):
         assert after[field] == before[field]
     assert after['title'] == 'Updated published title' and after['closing_date'] == '2026-11-20T16:00:00+00:00'
     assert len(list((tmp_path / 'agencies' / 'bonfire' / PORTAL['slug']).glob('*.bin'))) == 4
@@ -205,7 +205,7 @@ def test_unlabelled_and_reused_references_remain_separate_pages(conn, tmp_path):
     bodies[OPEN] = json.dumps(data).encode()
     assert run(conn, tmp_path, bodies=bodies)[0] == 412
     assert conn.execute("SELECT native_ref FROM portal_listing WHERE portal_url LIKE '%/112329'").fetchone()[0] is None
-    assert conn.execute("SELECT COUNT(DISTINCT procurement_id) FROM portal_listing WHERE native_ref='221-21-TPL-RFP'").fetchone()[0] == 4
+    assert conn.execute("SELECT COUNT(DISTINCT portal_url) FROM portal_listing WHERE native_ref='221-21-TPL-RFP'").fetchone()[0] == 4
 
 
 def test_reopened_project_requires_unambiguous_original_anonymous_close(conn, tmp_path):
@@ -273,9 +273,9 @@ def test_shared_housing_portal_retains_all_public_postings_without_inventing_awa
     assert all(httpx.URL(u).host == 'torontohousing.bonfirehub.ca' for u in calls)
     rows = list(conn.execute('SELECT * FROM portal_listing'))
     assert Counter(r['status'] for r in rows) == {'Open': 16, 'Awarded': 629, 'Closed': 226, 'Cancelled': 90}
-    assert len({r['procurement_id'] for r in rows}) == 961
+    assert len({r['portal_url'] for r in rows}) == 961
     repeated = [r for r in rows if r['native_ref'] == 'RFP 25270-PP']
-    assert len(repeated) == len({r['procurement_id'] for r in repeated}) == 6
+    assert len(repeated) == len({r['portal_url'] for r in repeated}) == 6
     assert min(r['closing_date'] for r in rows) == '2019-05-21T18:00:00+00:00'
     assert all(conn.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0] == 0
                for table in ('agency_award', 'agency_bid', 'agency_solicitation', 'solicitation', 'award'))
@@ -318,9 +318,9 @@ def test_remaining_bonfire_buyers_use_real_public_responses(conn, tmp_path, slug
     assert all(str(httpx.URL(u).copy_with(path='/', query=None)).rstrip('/') == portal['portal_url'] for u in calls)
     rows = list(conn.execute('SELECT * FROM portal_listing'))
     assert Counter(r['status'] for r in rows) == statuses
-    assert len({r['procurement_id'] for r in rows}) == expected
+    assert len({r['portal_url'] for r in rows}) == expected
     if slug == 'exhibition-place':
-        assert len({r['procurement_id'] for r in rows if r['native_ref'] == 'EPRFP2025-7745'}) == 2
+        assert len({r['portal_url'] for r in rows if r['native_ref'] == 'EPRFP2025-7745'}) == 2
     # Public Awarded badges carry no winning-supplier/value evidence.
     assert all(conn.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0] == 0
                for table in ('agency_award', 'agency_bid', 'agency_solicitation', 'solicitation', 'award'))
@@ -367,10 +367,10 @@ def test_ttc_open_only_portal_skips_past_coexists_with_merx_and_retains_closed(c
     assert {httpx.URL(u).path for u in calls} == {LANDING, OPEN}
     bonfire_rows = [dict(r) for r in conn.execute("SELECT * FROM portal_listing WHERE source='bonfire'")]
     assert len(bonfire_rows) == 14
-    assert all(r['status'] == 'Open' and r['procurement_id'] for r in bonfire_rows)
+    assert all(r['status'] == 'Open' for r in bonfire_rows)
     shared = [dict(r) for r in conn.execute("SELECT * FROM portal_listing WHERE native_ref='P73SM26689'")]
     assert len(shared) == 2 and {r['source'] for r in shared} == {'merx', 'bonfire'}
-    assert len({r['procurement_id'] for r in shared}) == 2
+    assert len({r['portal_url'] for r in shared}) == 2
     assert len(list((tmp_path / 'agencies' / 'bonfire' / portal['slug']).glob('*.bin'))) == 2
 
     # Refresh when one opportunity disappears from Open: archived row stays intact.

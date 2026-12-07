@@ -56,12 +56,7 @@ SUSPENDED_FIRMS_URL = (
 COUNCIL_ITEM_URL = "https://secure.toronto.ca/council/agenda-item.do"
 COUNCIL_DOCS_DIR = DATA_DIR / "documents" / "council"
 AWARD_SUMMARY_DIR = DATA_DIR / "documents" / "award_summary"
-
-COUNCIL_AGENDAS_DIR = DATA_DIR / "council" / "agendas"
-
 COMMITTEE_ITEMS_DIR = DATA_DIR / "council" / "committee_items"
-
-LEGACY_ARIBA_DIR = DATA_DIR / "legacy" / "azure" / "ariba_data"
 
 ARIBA_ATTACHMENTS_DIR = DATA_DIR / "ariba" / "attachments"
 ARIBA_LOGIN_URL = "https://service.ariba.com/Supplier.aw/109590048/aw?awh=r&awssk=login"
@@ -82,7 +77,6 @@ ARIBA_PASSWORD = _real_env("ARIBA_PASSWORD")
 
 TRCA_ESCRIBE_BASE = "https://pub-trca.escribemeetings.com/"
 TRCA_REPORTS_DIR = DATA_DIR / "agencies" / "trca"
-TRCA_HISTORY_DIR = DATA_DIR / "agencies" / "trca_history"
 # ASP.NET JSON endpoint for client-rendered eSCRIBE calendar.
 TRCA_CALENDAR_URL = TRCA_ESCRIBE_BASE + "MeetingsCalendarView.aspx/GetCalendarMeetings"
 TRCA_ESCRIBE_YEARS = range(2019, 2028)
@@ -141,15 +135,6 @@ TPSB_MEETINGS_URL = "https://tpsb.ca/home/current-and-past-meetings/"
 TPSB_MEETINGS_DIR = DATA_DIR / "agencies" / "tpsb" / "meetings"
 TPSB_REPORTS_DIR = DATA_DIR / "agencies" / "tpsb"
 TPSB_MIN_YEAR = 2015
-
-_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-CLASSIFICATION_LABELS_PATH = (
-    _REPO_ROOT
-    / "docs"
-    / "machine-labels"
-    / "document-classification"
-    / "labels-machine.json"
-)
 
 # Bonfire portals (anonymous listing metadata only; permissions in docs/permissions/).
 BONFIRE_PORTALS = [

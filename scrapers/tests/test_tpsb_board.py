@@ -4,7 +4,7 @@ import json
 import httpx
 import pytest
 
-from toronto_bids import agency_coverage, cli, config
+from toronto_bids import cli, config, nightly
 from toronto_bids.buyers import seed_buyers
 from toronto_bids.extract import EXTRACTOR_VERSION
 from toronto_bids.extraction import backfill_from_extraction
@@ -271,7 +271,6 @@ def test_tpsb_backfill_accepts_rfx_and_standalone_extension_page_fallback(conn, 
 
     result = backfill_from_extraction(conn, "tpsb")
     assert result["awards_written"] == 2
-    assert result["contracts_refused"] == 0
 
     awards = conn.execute(
         "SELECT native_ref, supplier_name_raw, award_amount, award_date, source "
@@ -282,13 +281,9 @@ def test_tpsb_backfill_accepts_rfx_and_standalone_extension_page_fallback(conn, 
         (ext_url, "Paladin Technologies Inc.", "$5.83 Million", "2025-12-10", "tpsb_board"),
     ]
 
-    cov = agency_coverage.report(conn, only="tpsb")
-    assert cov["agencies"]["tpsb"]["summary"]["contracts_accepted"] == 2
-    assert cov["incomplete"] is False
-
     import toronto_bids.extract as extract_mod
     monkeypatch.setattr(extract_mod, "ExtractionClient", lambda: (_ for _ in ()).throw(ValueError("no key")))
-    failures = cli._capture_agency_bodies(
+    failures = nightly.capture_agency_bodies(
         conn, bodies=["tpsb"], fetch=False, scrape=False, virtual_display=False, out=lambda _m: None
     )
     assert failures == []
@@ -297,7 +292,7 @@ def test_tpsb_backfill_accepts_rfx_and_standalone_extension_page_fallback(conn, 
 def test_only_tpsb_portal_skips_bids_tenders_cleanly(conn, monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(cli, "_open_db", lambda: conn)
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(cli, "_capture_agency_bodies", lambda *a, **k: [])
+    monkeypatch.setattr(nightly, "capture_agency_bodies", lambda *a, **k: [])
     from toronto_bids.linking import supplier
     from toronto_bids.sources import bids_tenders
     monkeypatch.setattr(supplier, "build_supplier_dimension", lambda *a, **k: 0)

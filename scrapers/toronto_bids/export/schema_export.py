@@ -7,13 +7,6 @@ from toronto_bids.store import db
 
 # Coded columns published as observed SELECT DISTINCT enums.
 _ENUM_COLUMNS = {
-    ("bid_scope", "scope_kind"),
-    ("bid_scope", "scope_status"),
-    ("bid_response", "response_kind"),
-    ("bid_response", "identity_status"),
-    ("bid_response_price", "value_kind"),
-    ("bid_response_price", "unit"),
-    ("bid_response_price", "hst_basis"),
     ("solicitation", "status"),
     ("solicitation", "rfx_type"),
     ("solicitation", "form_type"),
@@ -23,9 +16,9 @@ _ENUM_COLUMNS = {
     ("noncompetitive", "contract_amount_verdict"),
     ("bid", "hst_basis"),
     ("bid", "status"),
+    ("bid", "source"),
     ("agency_bid", "hst_basis"),
     ("agency_bid", "status"),
-    ("bid", "source"),
     ("suspended_firm", "status"),
     ("sync_run", "status"),
     ("background_pdf", "kind"),

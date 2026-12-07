@@ -2,8 +2,8 @@ import sqlite3
 
 import pytest
 
-from toronto_bids import cli, config, notify
-from toronto_bids.cli import _capture_agency_bodies as _real_agency_capture
+from toronto_bids import cli, config, nightly as nightly_mod, notify
+from toronto_bids.nightly import capture_agency_bodies as _real_agency_capture
 from toronto_bids.sources.bids_tenders import run_portal_capture as _real_portal_capture
 from toronto_bids.sources.bonfire import run_bonfire_capture as _real_bonfire_capture
 from toronto_bids.sources.merx import run_merx_capture as _real_merx_capture
@@ -17,17 +17,24 @@ class _KeepOpen:
     def close(self):
         pass
 
+    def __enter__(self):
+        self._conn.__enter__()
+        return self
+
+    def __exit__(self, *exc):
+        return self._conn.__exit__(*exc)
+
     def __getattr__(self, name):
         return getattr(self._conn, name)
 
 
 @pytest.fixture
 def nightly(conn, monkeypatch, tmp_path):
-    monkeypatch.setattr(cli, "_open_db", lambda: conn)
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: conn)
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(cli.pipeline, "sync", lambda *a, **k: [])
-    monkeypatch.setattr(cli.HttpClient, "__init__", lambda self, *a, **k: None)
-    monkeypatch.setattr(cli.HttpClient, "close", lambda self: None)
+    monkeypatch.setattr(nightly_mod.pipeline, "sync", lambda *a, **k: [])
+    monkeypatch.setattr(nightly_mod.HttpClient, "__init__", lambda self, *a, **k: None)
+    monkeypatch.setattr(nightly_mod.HttpClient, "close", lambda self: None)
     from toronto_bids.sources import ariba_attachments, award_summary, bids_tenders, bonfire, council as council_src, merx, waterfront
     monkeypatch.setattr(merx, "run_merx_capture", lambda *a, **k: {})
     monkeypatch.setattr(bonfire, "run_bonfire_capture", lambda *a, **k: {})
@@ -36,10 +43,10 @@ def nightly(conn, monkeypatch, tmp_path):
     monkeypatch.setattr(award_summary, "store_award_summary_bids", lambda *a, **k: 0)
     monkeypatch.setattr(bids_tenders, "run_portal_capture", lambda *a, **k: {})
     monkeypatch.setattr(ariba_attachments, "capture_attachments", lambda *a, **k: 0)
-    monkeypatch.setattr(cli, "_capture_agency_bodies", lambda *a, **k: [])
+    monkeypatch.setattr(nightly_mod, "capture_agency_bodies", lambda *a, **k: [])
     from toronto_bids.linking import supplier
     monkeypatch.setattr(supplier, "build_supplier_dimension", lambda *a, **k: 0)
-    monkeypatch.setattr(cli, "_is_first_of_month", lambda: False)
+    monkeypatch.setattr(nightly_mod, "is_first_of_month", lambda: False)
     monkeypatch.setattr(council_src, "enrich_council", lambda *a, **k: 0)
     monkeypatch.setattr(notify, "post", lambda *a, **k: False)
     return lambda: cli.main(["nightly"])
@@ -53,7 +60,7 @@ def _sync_run_sources(conn):
 def test_clean_run_exports_records_sync_runs_and_posts_summary(nightly, monkeypatch, conn, tmp_path):
     from toronto_bids.sources import award_summary
 
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
     seen = {}
 
     def clean_store(c, log=lambda _m: None, failures=None):
@@ -88,7 +95,7 @@ def test_clean_run_exports_records_sync_runs_and_posts_summary(nightly, monkeypa
 def test_failed_sync_source_marks_step_posts_failure_and_still_exports(nightly, monkeypatch, tmp_path):
     posted = []
     monkeypatch.setattr(notify, "post", lambda text, **k: posted.append(text) or True)
-    monkeypatch.setattr(cli.pipeline, "sync", lambda *a, **k: [("ariba_discovery", "boom")])
+    monkeypatch.setattr(nightly_mod.pipeline, "sync", lambda *a, **k: [("ariba_discovery", "boom")])
 
     assert nightly() == 1
     assert (tmp_path / "export" / "bids.json").exists()
@@ -116,18 +123,18 @@ def test_raising_step_is_isolated_recorded_and_still_exports(
 ):
     from toronto_bids.sources import ariba_attachments, award_summary, bids_tenders, merx
 
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
 
     def boom(*a, **k):
         raise RuntimeError(err_msg)
 
     targets = {
-        "sync": (cli.pipeline, "sync"),
+        "sync": (nightly_mod.pipeline, "sync"),
         "award_summary": (award_summary, "download_award_summaries"),
         "portal": (bids_tenders, "run_portal_capture"),
         "merx": (merx, "run_merx_capture"),
         "ariba": (ariba_attachments, "capture_attachments"),
-        "agencies": (cli, "_capture_agency_bodies"),
+        "agencies": (nightly_mod, "capture_agency_bodies"),
         "http": (cli.HttpClient, "__init__"),
     }
     monkeypatch.setattr(*targets[patch_kind], boom)
@@ -169,10 +176,10 @@ def test_swallowed_step_failure_marks_step_and_sync_run_failed(
 ):
     from toronto_bids.sources import ariba_attachments, award_summary, bids_tenders, bonfire, merx, waterfront
 
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
 
     if patch_kind == "agencies":
-        monkeypatch.setattr(cli, "_capture_agency_bodies", lambda *a, **k: [("trca", "eSCRIBE unreachable")])
+        monkeypatch.setattr(nightly_mod, "capture_agency_bodies", lambda *a, **k: [("trca", "eSCRIBE unreachable")])
     elif patch_kind == "portal":
         monkeypatch.setattr(
             bids_tenders, "run_portal_capture", lambda *a, **k: {"trca": "FAILED: 403 Forbidden", "toronto-zoo": 0}
@@ -235,7 +242,7 @@ def test_a_broken_database_still_reports_to_slack(nightly, monkeypatch):
     def boom():
         raise sqlite3.OperationalError("unable to open database file")
 
-    monkeypatch.setattr(cli, "_open_db", boom)
+    monkeypatch.setattr(nightly_mod, "_open_db", boom)
     assert nightly() == 1
     assert posted and posted[0].startswith("*❌ toronto-bids nightly*")
     assert "unable to open database file" in posted[0]
@@ -272,7 +279,7 @@ def test_a_failure_closing_the_database_does_not_swallow_the_summary(nightly, mo
         def __getattr__(self, name):
             return getattr(conn, name)
 
-    monkeypatch.setattr(cli, "_open_db", lambda: _CloseFails())
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _CloseFails())
     assert nightly() == 1
     assert posted and posted[0].startswith("*❌ toronto-bids nightly*")
 
@@ -283,7 +290,7 @@ def test_report_sources_excludes_linking_passes_and_validator(conn):
                          ("supplier_dimension", 8020), ("title_cleanup", 0)):
         rid = _db.start_sync_run(conn, src)
         _db.finish_sync_run(conn, rid, status="ok", rows_fetched=fetched, rows_upserted=fetched)
-    names = [r["source"] for r in cli._report_sources(conn, 0)]
+    names = [r["source"] for r in nightly_mod._report_sources(conn, 0)]
     assert "odata_solicitations" in names
     assert "schema_check" not in names
     assert "supplier_dimension" not in names
@@ -305,20 +312,20 @@ def test_sync_detail_counts_every_unit_the_run_recorded(conn):
     for name, _fn in pipeline.linking_passes():
         _record(conn, name)
 
-    detail = cli._sync_detail(conn, 0)
-    assert detail == "schema check · 8 sources · 6 passes"
-    assert 1 + 8 + 6 == len(cli.db.sync_runs_since(conn, 0)) == 15
+    detail = nightly_mod._sync_detail(conn, 0)
+    assert detail == "schema check · 8 sources · 5 passes"
+    assert 1 + 8 + 5 == len(cli.db.sync_runs_since(conn, 0)) == 14
 
 
 def test_sync_detail_names_a_failure_wherever_it_happened(conn):
     _record(conn, "schema_check")
     _record(conn, "odata_solicitations")
     _record(conn, "supplier_dimension", status="failed")
-    assert cli._sync_detail(conn, 0) == "schema check · 1 source · 1 pass · 1 FAILED"
+    assert nightly_mod._sync_detail(conn, 0) == "schema check · 1 source · 1 pass · 1 FAILED"
 
 
 def test_sync_detail_says_so_when_the_run_recorded_nothing(conn):
-    assert cli._sync_detail(conn, 0) == "nothing recorded"
+    assert nightly_mod._sync_detail(conn, 0) == "nothing recorded"
 
 
 def test_linking_passes_is_the_list_sync_actually_runs(conn):
@@ -343,50 +350,10 @@ def test_agency_store_extraction_errors_reach_the_agencies_failures(monkeypatch,
     monkeypatch.setattr(ep_board, "store_ep_reports", failing_store("ep"))
     monkeypatch.setattr(zoo_board, "cached_zb_agendas", lambda: [])
     monkeypatch.setattr(ep_board, "cached_ep_agendas", lambda: [])
-    got = cli._capture_agency_bodies(
+    got = nightly_mod.capture_agency_bodies(
         conn, bodies=["trca", "zoo", "ep"], fetch=False, scrape=False,
         virtual_display=False, out=lambda _m: None)
     assert [name for name, _ in got] == ["extract:trca", "extract:zoo", "extract:ep"]
-
-
-def test_real_identity_refusal_marks_nightly_and_history_incomplete(
-        nightly, monkeypatch, conn, tmp_path):
-    from tests.test_agency_extraction_fields import cache, contract
-    from toronto_bids.sources import (
-        ep_board,
-        tchc_board,
-        tpa_board,
-        tpl_board,
-        tpsb_board,
-        trca_board,
-        ttc_tmmis_board,
-        zoo_board,
-    )
-    import toronto_bids.extract as extract
-
-    cache(conn, "trca", [contract("10008808"), contract(None)])
-    monkeypatch.setattr(extract, "ExtractionClient", lambda: (_ for _ in ()).throw(ValueError("no key")))
-    monkeypatch.setattr(trca_board, "download_reports", lambda *a, **k: 0)
-    monkeypatch.setattr(zoo_board, "scrape_zb_agendas", lambda **k: {})
-    monkeypatch.setattr(ep_board, "scrape_ep_agendas", lambda **k: {})
-    monkeypatch.setattr(tpa_board, "scrape_pa_agendas", lambda **k: {})
-    monkeypatch.setattr(ttc_tmmis_board, "scrape_ttc_agendas", lambda **k: {})
-    monkeypatch.setattr(tchc_board, "download_tchc_reports", lambda *a, **k: 0)
-    monkeypatch.setattr(tpl_board, "download_tpl_reports", lambda *a, **k: 0)
-    monkeypatch.setattr(tpsb_board, "download_tpsb_reports", lambda *a, **k: 0)
-    monkeypatch.setattr(cli, "_capture_agency_bodies", _real_agency_capture)
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
-    posted = {}
-    monkeypatch.setattr(notify, "post", lambda text, **k: posted.setdefault("text", text))
-    assert nightly() == 1
-    assert "❌ agencies" in posted["text"]
-    assert "identity:trca" in posted["text"]
-    row = conn.execute("SELECT status,error FROM sync_run WHERE source='agencies'").fetchone()
-    assert row["status"] == "failed"
-    assert "identity:trca" in row["error"]
-    assert "download:trca" not in row["error"]
-    assert conn.execute("SELECT count(*) FROM agency_derivation WHERE reason IS NOT NULL").fetchone()[0] == 1
-    assert (tmp_path / "export" / "bids.json").exists()
 
 
 def test_run_step_records_ok_and_isolates_failure():
@@ -402,14 +369,14 @@ def test_council_runs_only_on_the_first_of_the_month(nightly, monkeypatch):
     calls = []
     from toronto_bids.sources import council as council_src
     monkeypatch.setattr(council_src, "enrich_council", lambda *a, **k: calls.append(1) or 0)
-    monkeypatch.setattr(cli, "_is_first_of_month", lambda: False)
+    monkeypatch.setattr(nightly_mod, "is_first_of_month", lambda: False)
     nightly()
     assert calls == []
-    monkeypatch.setattr(cli, "_is_first_of_month", lambda: True)
+    monkeypatch.setattr(nightly_mod, "is_first_of_month", lambda: True)
     from toronto_bids.store import db as _db
     fresh = _db.connect(":memory:")
     _db.init_db(fresh)
-    monkeypatch.setattr(cli, "_open_db", lambda: fresh)
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: fresh)
     nightly()
     assert calls == [1]
 
@@ -435,7 +402,7 @@ def _award_detail(text):
 def _two_nights(nightly, monkeypatch, conn, corpus, between=lambda: None):
     from toronto_bids.sources import award_summary
     monkeypatch.setattr(award_summary, "store_award_summary_bids", _rebuilding_store(corpus))
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
     posted: list[str] = []
     monkeypatch.setattr(notify, "post", lambda text, **k: posted.append(text))
     nightly()
@@ -460,9 +427,9 @@ def test_award_summary_step_renders_a_shrinking_rebuild_as_negative(nightly, mon
 
 
 def test_bid_delta_is_signed():
-    assert cli._bid_delta(5, 5) == "+0 bids (5 total)"
-    assert cli._bid_delta(5, 7) == "+2 bids (7 total)"
-    assert cli._bid_delta(7, 5) == "-2 bids (5 total)"
+    assert nightly_mod.bid_delta(5, 5) == "+0 bids (5 total)"
+    assert nightly_mod.bid_delta(5, 7) == "+2 bids (7 total)"
+    assert nightly_mod.bid_delta(7, 5) == "-2 bids (5 total)"
 
 
 def test_near_close_postings_reach_slack_without_failing_the_run(nightly, monkeypatch):
@@ -493,7 +460,7 @@ def _run_trca_downloads(nightly, monkeypatch, conn, tmp_path, ids):
     import httpx
     from toronto_bids.sources import trca_board
 
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
     monkeypatch.setattr(config, "TRCA_ESCRIBE_YEARS", [])
     monkeypatch.setattr(config, "TRCA_REPORTS_DIR", tmp_path / "trca")
     urls = [f"https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId={n}" for n in ids]
@@ -506,10 +473,10 @@ def _run_trca_downloads(nightly, monkeypatch, conn, tmp_path, ids):
         raise httpx.HTTPStatusError("404", request=request,
                                     response=httpx.Response(404, request=request))
 
-    monkeypatch.setattr(cli.HttpClient, "get_bytes", missing)
+    monkeypatch.setattr(nightly_mod.HttpClient, "get_bytes", missing)
     monkeypatch.setattr(trca_board, "store_trca_reports", lambda *a, **k:
                         {"solicitations": 0, "awards": 0, "bids": 0})
-    monkeypatch.setattr(cli, "_capture_agency_bodies", lambda c, **k:
+    monkeypatch.setattr(nightly_mod, "capture_agency_bodies", lambda c, **k:
                         _real_agency_capture(c, bodies=["trca"], fetch=True, scrape=False,
                                              virtual_display=False, out=k["out"]))
     posted = {}
@@ -520,38 +487,20 @@ def _run_trca_downloads(nightly, monkeypatch, conn, tmp_path, ids):
 def test_trca_download_gaps_reach_nightly_status_history_and_summary(
         nightly, monkeypatch, conn, tmp_path):
     code, text, urls = _run_trca_downloads(nightly, monkeypatch, conn, tmp_path,
-                                           (99999991, 99999992, 5558))
-    new, reviewed = urls[:2], urls[2]
+                                           (99999991, 99999992))
     assert code == 1
-    assert "❌ agencies" in text and "1 known gaps" in text
-    failures, known = text.split("*Failures (2)*")[1], text.split("*Known gaps (1)*")[1]
-    assert all(url in failures for url in new) and reviewed not in failures
-    assert "download:trca: reviewed unavailable TRCA original (#259)" in known
+    assert "❌ agencies" in text
+    assert all(url in text for url in urls)
     row = conn.execute("SELECT status, error FROM sync_run WHERE source='agencies'").fetchone()
-    assert row["status"] == "failed" and all(url in row["error"] for url in new)
-    assert reviewed not in row["error"]
+    assert row["status"] == "failed" and all(url in row["error"] for url in urls)
     assert (tmp_path / "export" / "bids.json").exists()
-    assert conn.execute("SELECT count(*) FROM background_pdf WHERE sha256 IS NULL").fetchone()[0] == 3
-
-
-def test_only_reviewed_trca_gaps_leave_the_nightly_green_and_queued(
-        nightly, monkeypatch, conn, tmp_path):
-    code, text, urls = _run_trca_downloads(nightly, monkeypatch, conn, tmp_path,
-                                           (5558, 7234, 6819))
-    assert code == 0
-    assert text.startswith("*✅ toronto-bids nightly*")
-    assert "✅ agencies" in text and "3 known gaps" in text
-    assert "*Known gaps (3)*" in text and "download:trca ×3:" in text
-    assert "Failures" not in text
-    row = conn.execute("SELECT status, error FROM sync_run WHERE source='agencies'").fetchone()
-    assert row["status"] == "ok" and row["error"] is None
-    assert conn.execute("SELECT count(*) FROM background_pdf WHERE sha256 IS NULL").fetchone()[0] == 3
+    assert conn.execute("SELECT count(*) FROM background_pdf WHERE sha256 IS NULL").fetchone()[0] == 2
 
 
 def test_verified_training_restrictions_are_explicit_not_false_nightly_failures(
         nightly, monkeypatch, conn):
     from toronto_bids.sources import ariba_attachments
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
 
     def capture(c, *, training_restrictions, **kwargs):
         training_restrictions.append({"document_number": "3861692164", "rfx_id": "15346406",
@@ -573,7 +522,7 @@ def test_verified_training_restrictions_are_explicit_not_false_nightly_failures(
 def test_real_event_failure_is_preserved_alongside_training_restriction_notices(
         nightly, monkeypatch, conn):
     from toronto_bids.sources import ariba_attachments
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
 
     def capture(c, *, failures, training_restrictions, **kwargs):
         training_restrictions.append({"document_number": "3861744322", "rfx_id": "15346471",
@@ -625,11 +574,11 @@ def test_real_portal_refresh_reaches_nightly_history_and_export(nightly, monkeyp
     monkeypatch.setattr(bt.time, "sleep", lambda _: None)
     monkeypatch.setattr(bt, "run_portal_capture", _real_portal_capture)
     monkeypatch.setattr(config, "PORTAL_RECORDINGS_DIR", tmp_path / "recordings")
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
     assert nightly() == 0
     current = dict(conn.execute("SELECT * FROM portal_listing WHERE id=?", (old["id"],)).fetchone())
     assert current["status"] == "Awarded"
-    assert (current["procurement_id"], current["first_seen"]) == (old["procurement_id"], old["first_seen"])
+    assert current["first_seen"] == old["first_seen"]
     assert conn.execute("SELECT status FROM sync_run WHERE source='portal' ORDER BY id DESC LIMIT 1").fetchone()[0] == "ok"
     assert len(requests) == 8
     assert len(list((tmp_path / "recordings").glob("*.json"))) == 371
@@ -680,7 +629,7 @@ def test_real_bonfire_capture_reaches_nightly_history_and_bulk_exports(nightly, 
 
     monkeypatch.setattr(bonfire, "capture_portal", capture)
     monkeypatch.setattr(bonfire, "run_bonfire_capture", _real_bonfire_capture)
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
     assert nightly() == 0
     assert len(requests) == 17 and waits == [1] * 17
     assert conn.execute("SELECT status FROM sync_run WHERE source='bonfire listings'").fetchone()[0] == "ok"
@@ -739,7 +688,7 @@ def test_nightly_merx_counts_actual_bid_and_award_growth(nightly, monkeypatch, c
     from toronto_bids.models import AgencyAward, AgencyBid
     from toronto_bids.sources import merx
 
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
     buyer = seed_buyers(conn)["toronto-transit-commission"]
 
     def capture(*a, **k):
@@ -769,7 +718,7 @@ def test_real_merx_capture_reaches_nightly_history_and_export(nightly, monkeypat
     fixtures = Path(__file__).parent / "fixtures/merx"
     portal = config.MERX_PORTALS[0]
     monkeypatch.setattr(config, "MERX_PORTALS", [portal])
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
 
     def listing(name, keep):
         tree = html.fromstring((fixtures / (name + ".html")).read_bytes())
@@ -836,7 +785,7 @@ def test_nightly_surfaces_rejected_award_summary_downloads(nightly, conn, monkey
         return 1
 
     monkeypatch.setattr(award_summary, "download_award_summaries", reject_one)
-    monkeypatch.setattr(cli, "_open_db", lambda: _KeepOpen(conn))
+    monkeypatch.setattr(nightly_mod, "_open_db", lambda: _KeepOpen(conn))
     assert nightly() == 1
     out = capsys.readouterr().out
     assert "award_summary_download:maint001" in out
@@ -863,10 +812,10 @@ def test_nightly_timer_covers_sunday_and_monday_firsts_and_toronto_date():
         "*-*-01 05:30:00 America/Toronto",
     ]
     # Verify Toronto calendar date gating even when given UTC timestamps across midnight.
-    assert cli._is_first_of_month(datetime(2026, 11, 1, 10, 30, tzinfo=timezone.utc)) is True   # Sun Nov 1 05:30 EST
-    assert cli._is_first_of_month(datetime(2027, 2, 1, 10, 30, tzinfo=timezone.utc)) is True    # Mon Feb 1 05:30 EST
-    assert cli._is_first_of_month(datetime(2026, 12, 1, 2, 0, tzinfo=timezone.utc)) is False    # Nov 30 21:00 EST
-    assert cli._is_first_of_month(datetime(2026, 12, 2, 3, 0, tzinfo=timezone.utc)) is True     # Dec 1 22:00 EST
+    assert nightly_mod.is_first_of_month(datetime(2026, 11, 1, 10, 30, tzinfo=timezone.utc)) is True   # Sun Nov 1 05:30 EST
+    assert nightly_mod.is_first_of_month(datetime(2027, 2, 1, 10, 30, tzinfo=timezone.utc)) is True    # Mon Feb 1 05:30 EST
+    assert nightly_mod.is_first_of_month(datetime(2026, 12, 1, 2, 0, tzinfo=timezone.utc)) is False    # Nov 30 21:00 EST
+    assert nightly_mod.is_first_of_month(datetime(2026, 12, 2, 3, 0, tzinfo=timezone.utc)) is True     # Dec 1 22:00 EST
 
     if shutil.which("systemd-analyze"):
         # Confirm systemd parses both schedules and includes Sunday (2027-08-01) and Monday (2027-02-01) firsts.

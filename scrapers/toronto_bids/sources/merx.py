@@ -19,7 +19,6 @@ from toronto_bids import config
 from toronto_bids.buyers import seed_buyers
 from toronto_bids.models import AgencyAward, AgencyBid, PortalListing
 from toronto_bids.store import db
-from toronto_bids.linking.procurement import _transaction, resolve_procurements
 from toronto_bids.sources.bonfire import _record, _retry_after
 
 ORIGIN = 'https://www.merx.com'
@@ -356,12 +355,11 @@ def capture_details(conn, session, listing, detail_url, notice_id, *, fetch=None
             if tab == 'bid-results' and not parsed:
                 notes.append(dict(notice_id=notice_id, kind='no_bidder_disclosure', source_url=url,
                     reason='Public result tab contains no bidder entries and explicitly reports no result files.'))
-    with _transaction(conn):
+    with conn:
         if native_ref:
             db.upsert_row(conn, replace(listing, native_ref=native_ref), overwrite=True)
         for row in rows:
             db.upsert_row(conn, row, overwrite=True)
-    conn.commit()
     if observations is not None:
         observations.extend(notes)
     return len(rows)
@@ -422,12 +420,11 @@ def capture_portal(conn, portal, *, backfill=False, resume=False, details=False,
             if len(rows) >= total or (not backfill and section != 'open'):
                 break
         # Upsert each validated window without deleting rows absent from a search.
-        with _transaction(conn):
+        with conn:
             for nid, row in rows.items():
                 conn.execute('INSERT OR IGNORE INTO merx_notice VALUES(?,?,?)',
                              (buyer_id, nid, row.portal_url))
                 db.upsert_row(conn, row, overwrite=True)
-        conn.commit()
         all_listings.update(rows); all_links.update(links)
         if not window and backfill and len(rows) != total:
             report['failures'].append(f'{section}: query {keyword!r} exceeds accessible result window ({len(rows)}/{total})')
@@ -488,16 +485,6 @@ def capture_portal(conn, portal, *, backfill=False, resume=False, details=False,
                     if not isinstance(exc, ValueError):
                         break
     finally:
-        # Failed resolution rolls back to its savepoint; committed rows wait for the next pass.
-        interrupted = None
-        try:
-            resolve_procurements(conn)
-            conn.commit()
-        except Exception as exc:
-            report['failures'].append(f'procurement resolution: {exc}')
-        except BaseException as exc:
-            report['failures'].append(f'procurement resolution interrupted: {exc!r}')
-            interrupted = exc
         report['requests'] = session.requests
         report['finished_at'] = clock().isoformat()
         report['listings'] = len(all_listings)
@@ -508,12 +495,7 @@ def capture_portal(conn, portal, *, backfill=False, resume=False, details=False,
         digest = hashlib.sha256(encoded.encode()).hexdigest()
         (root / ('capture-' + digest + '.json')).write_text(encoded)
         (root / 'capture.json').write_text(encoded)
-        conn.execute('INSERT INTO merx_capture(buyer_id,captured_at,mode,complete,report_json) VALUES(?,?,?,?,?)',
-            (buyer_id, report['finished_at'], report['mode'], int(report['complete']), encoded))
-        conn.commit()
         session.close()
-        if interrupted is not None:
-            raise interrupted
     return report
 
 

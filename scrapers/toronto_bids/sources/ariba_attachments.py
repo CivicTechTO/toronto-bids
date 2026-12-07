@@ -164,18 +164,14 @@ def bundle_archived(dest_dir, document_number: str) -> bool:
 
 
 def bundle_complete(dest_dir, document_number: str) -> bool:
-    """Whether held bytes have no recorded gaps; malformed evidence stays retryable."""
+    """Whether held zip bytes are readable and have no recorded omission/collision gaps."""
     if not bundle_archived(dest_dir, document_number):
         return False
     try:
         target = Path(dest_dir) / f"Doc{document_number}.zip"
         record = ariba_files.read_omitted(target)
-        from toronto_bids.sources.ariba_versions import read_provenance
-        with zipfile.ZipFile(target) as archive:
-            provenance, _ = read_provenance(archive)
-        if provenance and (provenance["document_number"] != document_number
-                           or any(item["path"] is None for item in provenance["listing"])):
-            return False
+        with zipfile.ZipFile(target):
+            pass
     except (RuntimeError, ValueError, KeyError, TypeError, OSError, zipfile.BadZipFile):
         return False
     return not (record["omitted"] or record["collided"])
@@ -1172,17 +1168,6 @@ class AribaFileSource:
     def collided_count(self) -> int:
         """Return the number of indistinguishable links collapsed during `list_files()`."""
         return self._collided_count
-
-    def _match_anchor(self, key: str):
-        """Return the unique current DOM anchor matching durable `key`, or None."""
-        matches = [a for a in self._read_anchors()
-                   if ariba_files.is_document_name(a["name"])
-                   and ariba_files.anchor_key(a) == key]
-        if len(matches) > 1:
-            raise RuntimeError(
-                f"{len(matches)} links in the content tree share the identity {key!r} — "
-                f"refusing to guess which document to download")
-        return matches[0] if matches else None
 
     def _find_unclaimed(self, file: dict):
         """Find the first unclaimed document anchor matching `file['name']`."""

@@ -30,7 +30,7 @@ def test_real_awarded_observation_refreshes_seeded_open_state_and_keeps_identity
     current = dict(conn.execute('SELECT * FROM portal_listing').fetchone())
     assert current['status'] == 'Awarded'
     assert current['closing_date'] == '2022-11-04T16:00:00+00:00'
-    for key in ('id','buyer_id','portal_url','procurement_id','first_seen'):
+    for key in ('id','buyer_id','portal_url','first_seen'):
         assert current[key] == old[key]
     assert conn.execute('SELECT COUNT(*) FROM portal_listing').fetchone()[0] == 1
     assert conn.execute('SELECT COUNT(*) FROM agency_award').fetchone()[0] == 0
@@ -67,8 +67,6 @@ def test_refresh_keeps_board_record_and_other_page_with_reused_reference_unchang
     store_listings(conn, rows, buyers)
     db.upsert_row(conn, AgencySolicitation(buyers['toronto-zoo'], 'RFP-38',
                    title='Independent board title', status='awarded', source='zoo_board'), overwrite=False)
-    from toronto_bids.linking.procurement import resolve_procurements
-    resolve_procurements(conn)
     board = dict(conn.execute('SELECT * FROM agency_solicitation').fetchone())
     other = dict(conn.execute('SELECT * FROM portal_listing WHERE portal_url LIKE ?', ('%'+rows[1]['Id'],)).fetchone())
     store_listings(conn, [dict(rows[0], Status='Cancelled')], buyers)

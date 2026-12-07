@@ -1,7 +1,7 @@
 """Evidence-gated automatic council-term rollover (#225)."""
 from contextlib import contextmanager
 import pytest
-from toronto_bids.sources import bid_award_panel as bap
+from toronto_bids.sources import tmmis as bap
 
 TERMS=[('EP',2023,'2022-2026',1)]
 MISSING='<html>This meeting is not available</html>'

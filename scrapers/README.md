@@ -1,87 +1,52 @@
 # Toronto Bids scraper
 
-A `uv`-managed Python 3.12+ package that collects City of Toronto and agency procurement records into a local SQLite database and exports them to JSON, CSV, and Parquet.
-
-## Sources
-
-### Core sync (`tb sync`)
-
-- **OData `feis_solicitation_published`**: Authoritative City solicitation lifecycle feed (open, awarded, cancelled) and nested awards.
-- **OData `feis_non_competitive_published`**: Non-competitive (sole-source) City contracts. Each workspace keeps its published supplier lines in `recipients`, as an array in public JSON and JSON text in SQLite, CSV, and Parquet. The existing scalar fields remain available for single-recipient readers.
-- **CKAN datasets** (`tobids-awarded-contracts`, `tobids-all-open-solicitations`, `tobids-non-competitive-contracts`, and capital pipeline): Historical backfill and cross-check for the OData feeds.
-- **SAP Ariba Discovery (`ariba_discovery`)**: Archives open City postings into `ariba_posting` via public JSON APIs before they close. Postings are linked to `document_number` when the detail endpoint resolves (it frequently returns HTTP 500; later runs fill gaps). The stored price range and currency stay together during a detail outage. Search-only estimates have no stored currency.
-- **Suspended and Disqualified Firms (`suspended_firms`)**: Parses the City's public suspension registry into `suspended_firm`, including supplier name, status, dates, type, and council authority reference.
-- **Supplier dimension (`supplier`)**: A post-sync linking pass that groups spelling, case, and punctuation variants across awards, non-competitive contracts, bids, and suspensions into one `supplier` row per firm (see [`docs/supplier-entity-resolution.md`](../docs/supplier-entity-resolution.md)).
-
-### Enrichment and agency commands
-
-These run as separate CLI steps (and inside `tb nightly`), not inside `tb sync`:
-
-- **Council enrichment (`tb enrich-council`)**: Fetches City Council decisions and linked staff-report PDFs for suspended firms from TMMIS using headed Chromium (TMMIS blocks headless browsers) and `pdftotext`. On headless servers, pass `--virtual-display` with `xvfb` installed.
-- **Titles, agendas, and award summaries**: `tb enrich-titles`, `tb enrich-awards`, and `tb enrich-committee-awards` (see [`docs/city-sources.md`](../docs/city-sources.md)).
-- **Ariba attachments (`tb enrich-ariba-attachments`)**: Downloads solicitation files behind Ariba's Respond button while postings are open (see [`docs/ariba-attachments.md`](../docs/ariba-attachments.md)).
-- **Agencies and portals**: `tb enrich-agencies`, `tb capture-bonfire-listings`, `tb capture-merx`, `tb capture-ttc-history`, `tb capture-ttc-reports`, `tb capture-waterfront-awards` (see [`docs/agencies.md`](../docs/agencies.md)).
-- **Document extraction (`tb extract`, `tb extraction-batches`)**: Extracts bids and awards from PDFs using Claude (see [`docs/document-extraction.md`](../docs/document-extraction.md)).
-
-Playwright, `pyvirtualdisplay`, and `python-dotenv` are base dependencies installed by `uv sync`. Install the Chromium binary separately with `uv run playwright install chromium`.
-
-### Keyspaces
-
-- Competitive City records use the normalized 10-digit `document_number`.
-- Non-competitive awards use `workspace_number`.
-- Pre-2013 composite awards use `composite_award.call_number`.
-- Agency board reports and portals use buyer-scoped keys and canonical procurement IDs.
+A `uv`-managed Python 3.12+ package (`tb` CLI) that collects City of Toronto and agency procurement data into a local SQLite database and exports JSON, CSV, Parquet, and frozen SQLite bundles.
 
 ## Usage
 
 ```shell
 cd scrapers
 uv sync
-uv run tb sync                                      # fetch all core sources into files/bids.sqlite
+uv run tb sync                            # fetch core City sources into files/bids.sqlite
 uv run tb sync --only odata_solicitations,ckan_awarded
-uv run tb status                                    # row counts and last run per source
-uv run tb export [--out PATH]                       # export to JSON (default <DATA_DIR>/export/bids.json)
-uv run pytest                                       # offline test suite
+uv run tb status                          # row counts and last run per source
+uv run tb export [--out PATH]             # write bids.json, schema.json, CSV, Parquet, bids.sqlite
+uv run tb nightly                         # full scheduled run + Slack summary
+uv run pytest                             # offline fixture-based test suite
 ```
 
 Set `TB_DATA_DIR` to store `bids.sqlite` and downloads somewhere other than `scrapers/files/`.
 
-Each source runs independently: if one fails, the others still commit their rows. `tb sync` prints errors to stderr and exits non-zero if any source failed. Check `tb status` for per-source status and errors.
+## Commands
 
-### Feed drift checks
+### Core & operations
+- `tb sync [--only ...]` — Fetch core City feeds (`schema_check`, OData solicitations & non-competitive, 4 CKAN datasets, Ariba Discovery, suspended firms) and run post-sync linking passes (placeholder title cleanup, Ariba bridge, numeric amounts & `amount_labels.toml`, canonical `supplier` table).
+- `tb nightly` — Run the full unattended pipeline (batch collection, core sync, Award Summary Forms, bids&tenders, Bonfire, MERX, Ariba attachments, 8 agency boards, Waterfront awards, 1st-of-month council enrichment, batch submission, supplier rebuild, export, and Slack summary).
+- `tb export [--out PATH]` — Build `bids.json`, `schema.json`, `bids-csv.zip`, `<table_name>.parquet` for all 18 exported tables, frozen `bids.sqlite`, and `.export-complete.json`.
+- `tb status` — Print table counts and last run per source.
+- `tb amounts unlabelled` — List raw amount strings that failed parsing and have no verdict in `data/amount_labels.toml`.
+- `tb manifest` / `tb record-step` — Release-publishing helpers called by `deploy/publish-data.sh`.
 
-`sources/schema_check.py` lists every field read from the OData and CKAN feeds (including nested award arrays). On every sync, `schema_check` samples the live feeds and reports missing fields via `sync_run`, stderr, and the exit code without blocking data ingestion. When a normalizer starts reading a new field, add it to `schema_check.py` in the same change.
+### Ongoing capture & enrichment
+- `tb enrich-awards [--download]` — Download and extract City Award Summary Form PDFs.
+- `tb enrich-committee-awards [--scrape] [--virtual-display]` — Discover and extract post-2025-10-01 standing committee/Council award reports.
+- `tb enrich-council [--virtual-display]` — Fetch TMMIS council items and PDFs for suspended firms.
+- `tb enrich-ariba-attachments [--capture|--ingest DIR|--reindex] [--headless|--virtual-display] [--document N]` — Capture or index open Ariba attachment zip bundles.
+- `tb enrich-agencies [--only BODY] [--fetch] [--scrape] [--virtual-display] [--portal] [--record]` — Capture agency board reports (`trca`, `zoo`, `ep`, `tpa`, `ttc_tmmis`, `tchc`, `tpl`, `tpsb`) and permitted bids&tenders portals.
+- `tb capture-bonfire-listings [--only SLUG]` — Capture public Bonfire portal listings.
+- `tb capture-merx [--only SLUG] [--backfill] [--resume] [--details] ...` — Capture public MERX listings and award/bid-result tabs.
+- `tb capture-waterfront-awards [--limit N]` — Fetch and extract Waterfront Toronto monthly awards into `agency_award`.
 
-### Export seam
+### LLM extraction
+- `tb extract --corpus CORPUS [--limit N] [--backfill] [--batch]` — Extract bids/awards from PDFs using Claude (`ANTHROPIC_API_KEY`). Single-document preview: `tb extract --dry-run <sha256>`.
+- `tb extraction-batches {status,submit,collect,refresh,acknowledge,attach,retry,list-remote}` — Manage asynchronous Claude Message Batches.
 
-`tb export` writes a solicitation-centric nested JSON file (`<DATA_DIR>/export/bids.json` by default). Each solicitation includes its nested `awards`, `ariba_postings`, `bids`, and `documents`, alongside top-level arrays for `noncompetitive`, `suspended_firms`, `suppliers`, `buyers`, `unlinked_ariba_postings`, and `unlinked_awards`. City bids without a matching solicitation or council item appear in `unlinked_bids` with their original references.
+## Keyspaces & data caveats
 
-`build_export_document(conn)` in `export/document.py` builds the format-independent structure and `export_json()` serializes it. Keep all shaping logic in `document.py` so new export formats reuse the same builder.
+- **City competitive**: 10-digit normalized `document_number`.
+- **City non-competitive**: `workspace_number` (separate keyspace).
+- **Agency board reports**: `(buyer_id, native_ref)` in `agency_solicitation`, `agency_award`, `agency_bid`.
+- **Agency portal pages**: `(buyer_id, portal_url)` in `portal_listing` because printed `native_ref` values can be missing or reused across unrelated postings.
+- **Aggregating amounts**: Never aggregate raw `TEXT` columns (`award_amount`, `contract_amount`); aggregate `award_amount_numeric` / `contract_amount_numeric` (`REAL`). Filter `award` to `source = 'odata'` before summing to avoid double-counting CKAN backfill rows.
 
-With a custom `--out` path, the schema, CSV ZIP, and Parquet files are written beside the JSON. If an output name is already occupied, the export stops before writing unless the previous completion marker for that JSON records the file and its contents still match.
-
-## Data caveats
-
-Keep these details in mind when querying `bids.sqlite`:
-
-- **Do not aggregate `award_amount` or `contract_amount`.** They are `TEXT` columns holding the City's raw strings verbatim (such as `"$1,317,169.92 CAD"`, `"kj"`, or concatenated values). SQLite coerces text prefixes during `SUM()` and sorts text above numbers in comparisons. Aggregate `award_amount_numeric` or `contract_amount_numeric` (`REAL`) instead. A `NULL` numeric value next to a non-null raw string means the raw value is not a single parseable CAD amount.
-- **Amounts have three separate tiers:**
-  - Raw: `award_amount` (verbatim string published by the City).
-  - Parsed: `award_amount_numeric` (machine-parsed, conservative).
-  - Labelled: `award_amount_labelled` and `award_amount_verdict` (human review stored in `toronto_bids/data/amount_labels.toml`, covering typos like `'S2,035,000.00'` and rates like `'31.65/MT'`).
-
-  ```sql
-  -- Machine-parsed only
-  SELECT SUM(award_amount_numeric) FROM award WHERE source = 'odata';
-
-  -- Include human-reviewed labels and exclude non-awards
-  SELECT SUM(COALESCE(award_amount_labelled, award_amount_numeric))
-  FROM award
-  WHERE source = 'odata' AND COALESCE(award_amount_verdict, '') != 'not_an_award';
-  ```
-
-  Run `tb amounts unlabelled` to list raw strings that failed parsing and have no verdict yet.
-- **One `award` row is one award line, not one supplier.** Standing-offer call-ups can produce multiple lines for the same supplier on the same document (for example, `Cascades Recovery Inc.` has ten lines on document `9154157025`). Do not `GROUP BY document_number, supplier_name_raw` to deduplicate.
-- **Filter by `source` before summing `award`.** Awards appear once per source (`source='odata'` and `source='ckan_awarded'`). Filter to `source = 'odata'` for a single view. Also note that upstream City data contains a few implausible values in both feeds (such as document `3901175008`, listed at `$9.05B` to an individual). We store what the City published rather than editing upstream errors.
-- **Pre-2013 awards live in `composite_award`.** The City's feeds have almost no awards for 2009-2011. Historical awards recovered from Bid Committee composite reports live in `composite_award`, keyed by `call_number`. Aggregate `award_value_numeric`, which represents the initial contract term and excludes option years.
-- **Missing titles are stored as `NULL`.** For most solicitations, the City publishes the document number as the title (for example, `Doc-3524228095`). Those placeholders are normalized to `NULL` at ingest. Check `title IS NULL` rather than `title LIKE 'Doc-%'`, which misses bare-number placeholders and wrongly matches real titles that start with a document number.
+See [`docs/sources.md`](../docs/sources.md), [`docs/agencies.md`](../docs/agencies.md), and [`docs/extraction.md`](../docs/extraction.md) for details.

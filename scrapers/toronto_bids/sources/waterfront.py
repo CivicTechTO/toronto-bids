@@ -1,32 +1,40 @@
-"""Fetch, archive, and verify Waterfront Toronto's monthly awarded-contracts page."""
+"""Fetch and extract Waterfront Toronto's monthly awarded-contracts page into agency_award."""
+
+from collections import defaultdict
 import hashlib
 import json
 import os
+from pathlib import Path
 import re
 import tempfile
-from collections import Counter, defaultdict
-from pathlib import Path
 
 from lxml import html
 
 from toronto_bids import config
+from toronto_bids.batch_extraction import ExtractionPending
 from toronto_bids.buyers import seed_buyers
 from toronto_bids.extract import EXTRACTOR_VERSION, ExtractionClient
+from toronto_bids.models import AgencyAward, AgencySolicitation
 from toronto_bids.store import db
 
-URL = 'https://www.waterfrontoronto.ca/opportunities/procurement/awarded-contracts'
-MONTHS = {name: i for i, name in enumerate(('January', 'February', 'March', 'April',
-    'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'), 1)}
-# Parenthetical procurement-method qualifiers preserved as block labels.
-ANNOTATION = re.compile(r'\([^()]*(?:competitive|copetitive|sole.?source|vendor of record|awarded by)[^()]*\)', re.I)
-NUMBER = re.compile(r'\$?\s*(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?')
+URL = "https://www.waterfrontoronto.ca/opportunities/procurement/awarded-contracts"
+MONTHS = {
+    name: i
+    for i, name in enumerate(
+        (
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December",
+        ),
+        1,
+    )
+}
 
 
-def _clean(text):
-    return ' '.join(text.split())
+def _clean(text: str) -> str:
+    return " ".join(text.split())
 
 
-def _sha(text):
+def _sha(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
@@ -34,21 +42,21 @@ def _events(element):
     buf = []
 
     def flush():
-        text = _clean(''.join(buf))
+        text = _clean("".join(buf))
         buf.clear()
-        return [('text', text)] if text else []
+        return [("text", text)] if text else []
 
     def walk(node):
         if not isinstance(node.tag, str):
             return
         tag = node.tag.lower()
-        if tag in ('h3', 'h4'):
+        if tag in ("h3", "h4"):
             yield from flush()
             text = _clean(node.text_content())
             if text:
-                yield 'heading', text
+                yield "heading", text
             return
-        if tag in ('p', 'li', 'ul', 'ol', 'div', 'br'):
+        if tag in ("p", "li", "ul", "ol", "div", "br"):
             yield from flush()
         if node.text:
             buf.append(node.text)
@@ -56,286 +64,227 @@ def _events(element):
             yield from walk(child)
             if child.tail:
                 buf.append(child.tail)
-        if tag in ('p', 'li', 'ul', 'ol', 'div', 'br'):
+        if tag in ("p", "li", "ul", "ol", "div", "br"):
             yield from flush()
 
     yield from walk(element)
     yield from flush()
 
 
-def parse_publication(content):
-    """Parse awarded-contracts HTML into per-month text blocks, failing on unexpected layout."""
+def parse_publication(content: bytes | str) -> list[dict]:
+    """Parse Waterfront Toronto's awarded-contracts HTML into per-month text blocks."""
     doc = html.fromstring(content)
-    headings = [n for n in doc.xpath('//h2') if _clean(n.text_content()) == 'List of Awarded Contracts']
+    headings = [n for n in doc.xpath("//h2") if _clean(n.text_content()) == "List of Awarded Contracts"]
     if len(headings) != 1:
-        raise ValueError('Expected one awarded-contracts heading')
-    panels = headings[0].getparent().xpath('.//dl/div')
+        raise ValueError("Expected one awarded-contracts heading")
+    panels = headings[0].getparent().xpath(".//dl/div")
     if not panels:
-        raise ValueError('No award year panels')
+        raise ValueError("No award year panels")
+
     rows, years, periods = [], set(), set()
-    occurrences = Counter()
     for panel in panels:
-        dt = panel.xpath('./dt')
-        match = re.fullmatch(r'(\d{4}) Awarded Contracts', _clean(dt[0].text_content())) if len(dt) == 1 else None
+        dt = panel.xpath("./dt")
+        match = re.fullmatch(r"(\d{4}) Awarded Contracts", _clean(dt[0].text_content())) if len(dt) == 1 else None
         if not match or match[1] in years:
-            raise ValueError('Unknown or repeated award year panel')
+            raise ValueError("Unknown or repeated award year panel")
         year = match[1]
         years.add(year)
         bodies = panel.xpath('.//dd//div[contains(concat(" ",normalize-space(@class)," ")," field-content ")]')
         if len(bodies) != 1:
-            raise ValueError('Expected one year body')
-        events = list(_events(bodies[0]))
-        without_space = lambda text: re.sub(r'\s+', '', text)
-        if without_space(''.join(t for _, t in events)) != without_space(bodies[0].text_content()):
-            raise ValueError('Award body text would be lost')
+            raise ValueError("Expected one year body")
         month = None
-        for kind, text in events:
-            if kind == 'heading':
-                m = re.fullmatch(r'([A-Za-z]+)(?: (\d{4}))?', text.replace('\u200b', '').strip())
+        for kind, text in _events(bodies[0]):
+            if kind == "heading":
+                m = re.fullmatch(r"([A-Za-z]+)(?: (\d{4}))?", text.replace("\u200b", "").strip())
                 if not m or m[1] not in MONTHS or (m[2] and m[2] != year):
-                    raise ValueError('Unrecognized publication month: ' + text)
-                month = f'{year}-{MONTHS[m[1]]:02d}'
+                    raise ValueError("Unrecognized publication month: " + text)
+                month = f"{year}-{MONTHS[m[1]]:02d}"
                 if month in periods:
-                    raise ValueError('Repeated publication month: ' + month)
+                    raise ValueError("Repeated publication month: " + month)
                 periods.add(month)
             else:
                 if month is None:
-                    raise ValueError('Award body precedes publication month')
-                occurrences[month, text] += 1
-                key = _sha(json.dumps([month, text, occurrences[month, text]], ensure_ascii=False))
-                rows.append(dict(source_key=key, publication_month=month, raw_text=text,
-                                 source_position=len(rows), labels=json.dumps(ANNOTATION.findall(text), ensure_ascii=False)))
+                    raise ValueError("Award body precedes publication month")
+                rows.append({"publication_month": month, "raw_text": text})
     if not rows:
-        raise ValueError('Award publication contains no text blocks')
+        raise ValueError("Award publication contains no text blocks")
     return rows
 
 
-def extraction_text(month, rows):
-    return ('Waterfront Toronto — published awarded contracts.\n'
-            'Publication month only (no exact award day published): ' + month + '\n\n'
-            + '\n'.join(r['raw_text'] for r in rows))
+def extraction_text(month: str, rows: list[dict]) -> str:
+    return (
+        "Waterfront Toronto — published awarded contracts.\n"
+        f"Publication month only (no exact award day published): {month}\n\n"
+        + "\n".join(r["raw_text"] for r in rows)
+    )
 
 
-def _amount_extent(text, amount):
-    """Locate literal amount in text and expand to enclosing parenthetical qualifier if present."""
-    if not amount:
-        # Missing amount is valid only when the block has no '$' or parenthesized figure.
-        return None if '$' not in text and not re.search(r'\(\s*\d[\d,]+', text) else False
-    positions = [m.start() for m in re.finditer(re.escape(amount), text)]
-    if len(positions) != 1:
-        return False
-    start = positions[0]
-    for match in re.finditer(r'\([^()]*\)', text):
-        # Expand to enclosing parentheses so qualifiers stay attached.
-        if match.start() <= start and start + len(amount) <= match.end():
-            return match.group()[1:-1].strip()
-    return amount
-
-
-def verified_claims(rows, result):
-    """Match extracted awards to unambiguous literal text blocks and reject unmapped money tokens."""
-    from toronto_bids.linking.publication_evidence import reviewed_recipients
-    month=rows[0].get('publication_month') if rows else None
-    reviewed=reviewed_recipients(rows,result,
-        extraction_sha256=_sha(extraction_text(month,rows)) if month else None,
-        extractor_version=EXTRACTOR_VERSION)
-    claims, errors, seen = [], [], set()
-    mapped = defaultdict(list)
-    nonmonetary = defaultdict(list)
-    for contract_index,contract in enumerate(result['contracts']):
-        for award_index,award in enumerate(contract.get('awards', [])):
-            proof=reviewed.get((contract_index,award_index))
-            name = award.get('supplier_name')
-            amount = award.get('amount_raw')
-            if not isinstance(name, str) or not name.strip() or (amount is not None and not isinstance(amount, str)):
-                errors.append('Invalid supplier or amount type')
-                continue
-            name, amount = _clean(name), _clean(amount) if amount else None
-            if proof is not None:name=proof['recipient']
-            matches = []
-            for row in rows:
-                body = ANNOTATION.sub('', row['raw_text'])
-                if proof is not None:
-                    if row['source_key']!=proof['publication_key']:continue
-                elif name not in body:
-                    continue
-                extent = _amount_extent(body, amount)
-                if extent is not False:
-                    matches.append((row, extent))
-            title = contract.get('title')
-            if len(matches) > 1 and isinstance(title, str) and title.strip():
-                # Disambiguate duplicate supplier/amount blocks using an exact title substring if unique.
-                titled = [(row, extent) for row, extent in matches if _clean(title) in row['raw_text']]
-                if len(titled) == 1:
-                    matches = titled
-            if len(matches) != 1:
-                errors.append(f'Unresolved literal supplier/value evidence: {name!r}, {amount!r} ({len(matches)} blocks)')
-                continue
-            row, extent = matches[0]
-            key = _sha(json.dumps([row['source_key'], name, extent], ensure_ascii=False))
-            if key in seen:
-                errors.append('Repeated extracted award: ' + name)
-                continue
-            seen.add(key)
-            nonmonetary[row['source_key']].append(name)
-            if isinstance(title, str) and title.strip() and _clean(title) in row['raw_text']:
-                nonmonetary[row['source_key']].append(_clean(title))
-            if extent:
-                mapped[row['source_key']].append(extent)
-            numeric = float(extent.replace('$', '').replace(',', '').strip()) if extent and NUMBER.fullmatch(extent) else None
-            claims.append(dict(source_key=key, publication_key=row['source_key'],
-                               supplier_name_raw=name, award_amount=extent,
-                               evidence_json=json.dumps(proof,sort_keys=True,ensure_ascii=False) if proof else None,
-                               award_amount_numeric=numeric, title_extracted=contract.get('title')))
-    # Fail if any monetary token in a block was left unmapped.
-    for row in rows:
-        remainder = ANNOTATION.sub('', row['raw_text'])
-        for extent in mapped[row['source_key']]:
-            remainder = remainder.replace(extent, '', 1)
-        for literal in nonmonetary[row['source_key']]:
-            remainder = remainder.replace(literal, '', 1)
-        if re.search(r'\$\s*\d|\(\s*\d[\d,]+(?:\.\d+)?\s*\)', remainder):
-            errors.append('Unmapped monetary evidence: ' + row['source_key'])
-    if not claims:
-        errors.append('No supported award claims extracted')
-    return claims, errors
-
-
-def capture_awards(conn, http, *, data_dir=None, client=None, limit=None, log=print,
-                   cached_only=False, only_extractions=None):
-    """Fetch and snapshot the awards page, archive blocks, and run/verify per-month LLM extraction.
-
-    limit caps new model requests; failed months keep prior verified claims.
-    """
-    if limit is not None and limit < 0:
-        raise ValueError('Extraction limit must be nonnegative')
-    root = Path(data_dir or config.DATA_DIR) / 'waterfront'
+def _save_snapshot(root: Path, content: bytes) -> str:
     root.mkdir(parents=True, exist_ok=True)
-    content = http.get_bytes(URL)
     sha = hashlib.sha256(content).hexdigest()
-    path = root / (sha + '.html')
-    if path.exists():
-        if hashlib.sha256(path.read_bytes()).hexdigest() != sha:
-            raise ValueError('Held Waterfront snapshot failed hash verification')
-    else:
-        with tempfile.NamedTemporaryFile(dir=root, suffix='.tmp', delete=False) as held:
-            temporary = Path(held.name)
+    path = root / f"{sha}.html"
+    if not path.exists():
+        with tempfile.NamedTemporaryFile(dir=root, suffix=".tmp", delete=False) as tmp:
+            tmp_path = Path(tmp.name)
             try:
-                held.write(content)
-                held.close()
-                os.replace(temporary, path)
+                tmp.write(content)
+                tmp.close()
+                os.replace(tmp_path, path)
             finally:
-                temporary.unlink(missing_ok=True)
-    rows = parse_publication(content)
-    buyer_id = seed_buyers(conn)['waterfront-toronto']
-    by_month = defaultdict(list)
-    for row in rows:
-        conn.execute('INSERT INTO award_publication (source_key,buyer_id,publication_month,raw_text,source_position,labels,source_url,snapshot_sha256) '
-                     'VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(source_key) DO UPDATE SET '
-                     "source_position=excluded.source_position,snapshot_sha256=excluded.snapshot_sha256,last_seen=datetime('now')",
-                     (row['source_key'], buyer_id, row['publication_month'], row['raw_text'], row['source_position'], row['labels'], URL, sha))
-        by_month[row['publication_month']].append(row)
-    conn.commit()
-    from toronto_bids.batch_extraction import ExtractionPending
-    with tempfile.NamedTemporaryFile(dir=root, mode='w', delete=False) as marker:
-        temporary = Path(marker.name)
+                tmp_path.unlink(missing_ok=True)
+    with tempfile.NamedTemporaryFile(dir=root, mode="w", delete=False) as marker:
+        tmp_path = Path(marker.name)
         try:
             marker.write(sha)
             marker.close()
-            os.replace(temporary, root / 'latest')
+            os.replace(tmp_path, root / "latest")
         finally:
-            temporary.unlink(missing_ok=True)
-    requests, failures, accepted, pending = 0, [], 0, 0
-    processed, failed = [], []
+            tmp_path.unlink(missing_ok=True)
+    return sha
+
+
+def _rows_from_extraction(buyer_id: int, month: str, result: dict) -> tuple[list[AgencySolicitation], list[AgencyAward]]:
+    solicitations, awards = [], []
+    for idx, contract in enumerate(result.get("contracts", []), 1):
+        award_list = contract.get("awards", [])
+        if not award_list:
+            continue
+        title = _clean(contract.get("title") or "") or None
+        ref = _clean(contract.get("reference") or "") or f"{month}#{idx}"
+        solicitations.append(
+            AgencySolicitation(
+                buyer_id=buyer_id,
+                native_ref=ref,
+                title=title,
+                status="awarded",
+                source="waterfront",
+            )
+        )
+        for award in award_list:
+            name = _clean(award.get("supplier_name") or "")
+            if not name:
+                continue
+            awards.append(
+                AgencyAward(
+                    buyer_id=buyer_id,
+                    native_ref=ref,
+                    supplier_name_raw=name,
+                    award_amount=_clean(award.get("amount_raw") or "") or None,
+                    value_confidential=1 if award.get("value_confidential") else 0,
+                    award_date=month,
+                    publication_date=month,
+                    report_url=URL,
+                    source="waterfront",
+                )
+            )
+    return solicitations, awards
+
+
+def capture_awards(
+    conn,
+    http,
+    *,
+    data_dir=None,
+    client=None,
+    limit=None,
+    log=print,
+    cached_only=False,
+    only_extractions=None,
+) -> dict:
+    """Fetch the awards page, snapshot it, and extract per-month awards into agency_award."""
+    if limit is not None and limit < 0:
+        raise ValueError("Extraction limit must be nonnegative")
+    root = Path(data_dir or config.DATA_DIR) / "waterfront"
+    content = http.get_bytes(URL)
+    _save_snapshot(root, content)
+    rows = parse_publication(content)
+    buyer_id = seed_buyers(conn)["waterfront-toronto"]
+
+    by_month: dict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        by_month[row["publication_month"]].append(row)
+
+    requests = accepted = pending = 0
+    failures, processed, failed = [], [], []
+
     for month, blocks in by_month.items():
         text = extraction_text(month, blocks)
         digest = _sha(text)
         if only_extractions is not None and digest not in only_extractions:
             continue
-        errors = []
         cached = db.get_extraction(conn, digest, EXTRACTOR_VERSION)
         try:
             if cached is None:
                 if cached_only:
                     continue
                 if limit is not None and requests >= limit:
-                    raise ValueError('Extraction pending (new-request limit reached)')
+                    raise ValueError("Extraction pending (new-request limit reached)")
                 if client is None:
                     client = ExtractionClient()
                 requests += 1
-                if hasattr(client, 'extract_document'):
-                    result = client.extract_document(digest, [text], source='waterfront')
+                if hasattr(client, "extract_document"):
+                    result = client.extract_document(digest, [text], source="waterfront")
                 else:
                     result = client.extract(text)
                 db.mark_extracted(conn, digest, EXTRACTOR_VERSION, json.dumps(result, ensure_ascii=False))
             else:
                 result = json.loads(cached)
-            claims, errors = verified_claims(blocks, result)
-            # Retire stale published_award rows for a month only when verification has no errors.
-            conn.execute('SAVEPOINT waterfront_month')
-            live = {c['source_key'] for c in claims}
-            if not errors:
-                for block in blocks:
-                    held_keys = conn.execute('SELECT source_key FROM published_award WHERE publication_key=?',
-                                             (block['source_key'],)).fetchall()
-                    for held in held_keys:
-                        if held['source_key'] not in live:
-                            conn.execute('DELETE FROM published_award WHERE source_key=?', (held['source_key'],))
-            for claim in claims:
-                conn.execute('INSERT INTO published_award (source_key,publication_key,buyer_id,supplier_name_raw,award_amount,award_amount_numeric,title_extracted,extraction_sha256,extractor_version,evidence_json) '
-                             'VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(source_key) DO UPDATE SET '
-                             "title_extracted=excluded.title_extracted,extraction_sha256=excluded.extraction_sha256,extractor_version=excluded.extractor_version,evidence_json=excluded.evidence_json,last_seen=datetime('now')",
-                             (claim['source_key'], claim['publication_key'], buyer_id, claim['supplier_name_raw'], claim['award_amount'],
-                              claim['award_amount_numeric'], claim['title_extracted'], digest, EXTRACTOR_VERSION,claim['evidence_json']))
-            conn.execute('RELEASE waterfront_month')
-            conn.execute('INSERT INTO publication_extraction (buyer_id,publication_month,extraction_sha256,extractor_version,status,errors) '
-                         'VALUES (?,?,?,?,?,?) ON CONFLICT(buyer_id,publication_month) DO UPDATE SET '
-                         "extraction_sha256=excluded.extraction_sha256,extractor_version=excluded.extractor_version,status=excluded.status,errors=excluded.errors,last_seen=datetime('now')",
-                         (buyer_id, month, digest, EXTRACTOR_VERSION, 'incomplete' if errors else 'ok', json.dumps(errors)))
-            conn.commit()
-            accepted += len(claims)
+
+            solicitations, awards = _rows_from_extraction(buyer_id, month, result)
+            with conn:
+                if awards:
+                    db.rebuild_rows(
+                        conn,
+                        awards,
+                        scope="buyer_id = ? AND source = 'waterfront' AND publication_date = ?",
+                        params=(buyer_id, month),
+                    )
+                for sol in solicitations:
+                    db.upsert_row(conn, sol, overwrite=False)
+            accepted += len(awards)
             processed.append(digest)
-        except ExtractionPending as exc:
+            log(f"Waterfront {month}: {len(blocks)} blocks, {len(awards)} awards")
+        except ExtractionPending:
             pending += 1
-            conn.execute('INSERT INTO publication_extraction (buyer_id,publication_month,extraction_sha256,extractor_version,status,errors) '
-                         'VALUES (?,?,?,?,?,?) ON CONFLICT(buyer_id,publication_month) DO UPDATE SET '
-                         "extraction_sha256=excluded.extraction_sha256,extractor_version=excluded.extractor_version,status=excluded.status,errors=excluded.errors,last_seen=datetime('now')",
-                         (buyer_id, month, digest, EXTRACTOR_VERSION, 'pending', json.dumps([str(exc)])))
-            conn.commit()
-            log(f'Waterfront {month}: extraction pending; prior supported claims retained')
-            continue
+            log(f"Waterfront {month}: extraction pending")
         except Exception as exc:
             if conn.in_transaction:
                 conn.rollback()
             failed.append(digest)
-            errors = [str(exc)]
-            try:
-                conn.execute('INSERT INTO publication_extraction (buyer_id,publication_month,extraction_sha256,extractor_version,status,errors) '
-                             'VALUES (?,?,?,?,?,?) ON CONFLICT(buyer_id,publication_month) DO UPDATE SET '
-                             "extraction_sha256=excluded.extraction_sha256,extractor_version=excluded.extractor_version,status=excluded.status,errors=excluded.errors,last_seen=datetime('now')",
-                             (buyer_id, month, digest, EXTRACTOR_VERSION, 'incomplete', json.dumps(errors)))
-                conn.commit()
-            except Exception:
-                if conn.in_transaction:
-                    conn.rollback()
-        if errors:
-            failures.append((f'waterfront:{month}', '; '.join(errors)))
-        log(f'Waterfront {month}: {len(blocks)} source blocks; {"incomplete" if errors else "verified"}')
-    return dict(blocks=len(rows), months=len(by_month), awards=accepted, requests=requests, failures=failures, pending=pending, processed=processed, failed=failed)
+            failures.append((f"waterfront:{month}", str(exc)))
+            log(f"Waterfront {month}: FAILED {exc}")
+
+    return {
+        "blocks": len(rows),
+        "months": len(by_month),
+        "awards": accepted,
+        "requests": requests,
+        "failures": failures,
+        "pending": pending,
+        "processed": processed,
+        "failed": failed,
+    }
 
 
-
-def replay_cached_awards(conn, *, data_dir=None, only_extractions=None, log=print):
+def replay_cached_awards(conn, *, data_dir=None, only_extractions=None, log=print) -> dict:
     """Replay cached extractions against the latest stored Waterfront HTML snapshot."""
-    root = Path(data_dir or config.DATA_DIR) / 'waterfront'
-    sha = (root / 'latest').read_text().strip()
-    if not re.fullmatch(r'[a-f0-9]{64}', sha):
-        raise ValueError('Invalid held Waterfront snapshot pointer')
-    content = (root / (sha + '.html')).read_bytes()
+    root = Path(data_dir or config.DATA_DIR) / "waterfront"
+    sha = (root / "latest").read_text().strip()
+    if not re.fullmatch(r"[a-f0-9]{64}", sha):
+        raise ValueError("Invalid held Waterfront snapshot pointer")
+    content = (root / f"{sha}.html").read_bytes()
     if hashlib.sha256(content).hexdigest() != sha:
-        raise ValueError('Held Waterfront snapshot failed hash verification')
-    class HeldPage:
-        def get_bytes(self, url):
+        raise ValueError("Held Waterfront snapshot failed hash verification")
+
+    class _HeldPage:
+        def get_bytes(self, _url):
             return content
-    return capture_awards(conn, HeldPage(), data_dir=data_dir, cached_only=True,
-                          only_extractions=only_extractions, log=log)
+
+    return capture_awards(
+        conn,
+        _HeldPage(),
+        data_dir=data_dir,
+        cached_only=True,
+        only_extractions=only_extractions,
+        log=log,
+    )

@@ -78,12 +78,12 @@ def test_open_capture_is_idempotent_archived_and_exported(conn, tmp_path):
     handler = lambda req: httpx.Response(200, content=body('ttc.html'))
     report, calls, waits = run(conn, tmp_path, handler, sections=['open'])
     assert report['complete'] and report['listings'] == 10 and waits == [5.2]
-    before = [tuple(r) for r in conn.execute('SELECT id,first_seen,procurement_id FROM portal_listing')]
+    before = [tuple(r) for r in conn.execute('SELECT id,first_seen,portal_url FROM portal_listing')]
     run(conn, tmp_path, handler, sections=['open'])
-    assert [tuple(r) for r in conn.execute('SELECT id,first_seen,procurement_id FROM portal_listing')] == before
+    assert [tuple(r) for r in conn.execute('SELECT id,first_seen,portal_url FROM portal_listing')] == before
     doc = build_export_document(conn, generated_at='fixed')
     buyer = next(b for b in doc['buyers'] if b['slug'] == PORTAL['slug'])
-    assert len(buyer['portal_listings']) == 10 and len(buyer['merx_captures']) == 2
+    assert len(buyer['portal_listings']) == 10
     assert len(list((tmp_path / 'agencies' / 'merx' / PORTAL['slug']).glob('*.bin'))) == 1
     assert not conn.execute('SELECT * FROM agency_award').fetchall()
 
@@ -168,9 +168,8 @@ def test_real_detail_tabs_bind_to_notice_page_identity(conn, tmp_path):
     with httpx.Client(transport=httpx.MockTransport(handler)) as c:
         session = mx.PublicSession(tmp_path,c,sleep=lambda n:None)
         assert mx.capture_details(conn,session,listing,page['links'][nid],nid) == 8
-    mx.resolve_procurements(conn);conn.commit()
-    ids = {r[0] for r in conn.execute('SELECT procurement_id FROM agency_bid UNION SELECT procurement_id FROM portal_listing')}
-    assert len(ids) == 1 and None not in ids
+    urls = {r[0] for r in conn.execute('SELECT native_ref FROM agency_bid UNION SELECT portal_url FROM portal_listing')}
+    assert urls == {listing.portal_url}
     assert conn.execute('SELECT native_ref FROM portal_listing').fetchone()[0] == 'T06BI26617'
     assert not conn.execute('SELECT * FROM agency_award').fetchall()
 
@@ -204,12 +203,12 @@ def test_population_change_never_claims_complete(conn,tmp_path):
 
 def test_changed_title_and_section_route_keep_one_source_identity(conn,tmp_path):
     run(conn,tmp_path,lambda r:httpx.Response(200,content=body('ttc.html')),sections=['open'])
-    before=[tuple(r) for r in conn.execute('SELECT id,procurement_id,portal_url FROM portal_listing ORDER BY id')]
+    before=[tuple(r) for r in conn.execute('SELECT id,portal_url FROM portal_listing ORDER BY id')]
     t=html.fromstring(body('ttc.html'))
     for a in t.xpath('//a[contains(@class,"solicitation-link")]'):
         a.set('href',a.get('href').replace('/open-bids/','/'))
     run(conn,tmp_path,lambda r:httpx.Response(200,content=html.tostring(t)),sections=['open'])
-    assert [tuple(r) for r in conn.execute('SELECT id,procurement_id,portal_url FROM portal_listing ORDER BY id')]==before
+    assert [tuple(r) for r in conn.execute('SELECT id,portal_url FROM portal_listing ORDER BY id')]==before
 
 
 def test_capped_parent_is_completed_by_overlapping_positive_queries(conn,tmp_path):
@@ -319,63 +318,15 @@ def detail_handler(fail_after_good=None):
     return handler
 
 
-def resolve_spy(monkeypatch):
-    calls = []
-    real = mx.resolve_procurements
-    def spy(conn):
-        calls.append(1)
-        return real(conn)
-    monkeypatch.setattr(mx, 'resolve_procurements', spy)
-    return calls
-
-
-def merx_bid_ids(conn):
-    return [r[0] for r in conn.execute("SELECT procurement_id FROM agency_bid WHERE source='merx'")]
-
-
-def test_capture_resolves_identity_once_per_buyer_run(conn, tmp_path, monkeypatch):
-    passes = resolve_spy(monkeypatch)
+def test_detail_capture_and_mid_run_failure_keep_completed_notices(conn, tmp_path):
     report, calls, waits = run(conn, tmp_path, detail_handler(), sections=['results'], details=True)
     assert report['detail_facts'] == 8 and len(calls) > 3
-    assert passes == [1]
-    listing_id = conn.execute('SELECT procurement_id FROM portal_listing WHERE portal_url LIKE ?',
-                              ('%' + GOOD_NOTICE,)).fetchone()[0]
-    assert listing_id is not None and set(merx_bid_ids(conn)) == {listing_id}
     assert waits == [5.2] * len(calls)
+    assert conn.execute("SELECT COUNT(*) FROM agency_bid WHERE source='merx'").fetchone()[0] == 8
 
-
-def test_mid_run_failure_keeps_completed_notices_resolved_and_reported(conn, tmp_path, monkeypatch):
-    passes = resolve_spy(monkeypatch)
-    report, _, _ = run(conn, tmp_path, detail_handler(httpx.Response(403)), sections=['results'], details=True)
-    assert report['detail_facts'] == 8
-    assert any(f.startswith('detail:') for f in report['failures']) and not report['complete']
-    ids = merx_bid_ids(conn)
-    assert len(ids) == 8 and None not in ids
-    assert passes == [1]
-    held = conn.execute('SELECT complete, report_json FROM merx_capture').fetchone()
-    assert held[0] == 0 and 'detail:' in held[1]
-
-
-def test_failed_final_resolution_is_a_visible_failure_not_lost_facts(conn, tmp_path, monkeypatch):
-    def broken(conn):
-        raise RuntimeError('identity conflict')
-    monkeypatch.setattr(mx, 'resolve_procurements', broken)
-    report, _, _ = run(conn, tmp_path, detail_handler(), sections=['results'], details=True)
-    assert any('procurement resolution' in f and 'identity conflict' in f for f in report['failures'])
-    assert not report['complete']
-    assert len(merx_bid_ids(conn)) == 8
-    assert conn.execute('SELECT complete FROM merx_capture').fetchone()[0] == 0
-
-
-def test_interrupted_final_resolution_still_writes_the_coverage_report(conn, tmp_path, monkeypatch):
-    def interrupted(conn):
-        raise KeyboardInterrupt
-    monkeypatch.setattr(mx, 'resolve_procurements', interrupted)
-    with pytest.raises(KeyboardInterrupt):
-        run(conn, tmp_path, detail_handler(), sections=['results'], details=True)
-    held = conn.execute('SELECT complete, report_json FROM merx_capture').fetchone()
-    assert held[0] == 0 and 'procurement resolution interrupted' in held[1]
-    assert len(merx_bid_ids(conn)) == 8
+    report2, _, _ = run(conn, tmp_path, detail_handler(httpx.Response(403)), sections=['results'], details=True)
+    assert report2['detail_facts'] == 8
+    assert any(f.startswith('detail:') for f in report2['failures']) and not report2['complete']
 
 
 def test_real_marked_empty_publication_has_no_fabricated_bidders():
