@@ -1,4 +1,4 @@
-from toronto_bids import cli
+from toronto_bids import cli, nightly
 from toronto_bids.buyers import seed_buyers
 from toronto_bids.models import AgencyAward, AgencySolicitation
 from toronto_bids.store import db
@@ -9,7 +9,7 @@ _EP_ROWS = (74, 88, 115)
 
 
 def test_stored_line_reports_distinct_rows_delta_and_upsert_totals():
-    line = cli._stored_line("ep", _EP_GOT, before=_EP_ROWS, after=_EP_ROWS)
+    line = nightly._stored_line("ep", _EP_GOT, before=_EP_ROWS, after=_EP_ROWS)
     assert "74 solicitations (+0)" in line
     assert "88 awards (+0)" in line
     assert "115 bids (+0)" in line
@@ -20,7 +20,7 @@ def test_stored_line_reports_distinct_rows_delta_and_upsert_totals():
 
 
 def test_stored_line_shows_growth_when_there_is_any():
-    line = cli._stored_line("trca", {"solicitations": 108, "awards": 108, "bids": 118},
+    line = nightly._stored_line("trca", {"solicitations": 108, "awards": 108, "bids": 118},
                             before=(70, 88, 115), after=(71, 89, 118))
     assert "71 solicitations (+1)" in line
     assert "89 awards (+1)" in line
@@ -28,7 +28,7 @@ def test_stored_line_shows_growth_when_there_is_any():
 
 
 def test_stored_line_omits_bids_for_a_body_with_no_bid_table():
-    line = cli._stored_line("zoo", {"solicitations": 5, "awards": 5},
+    line = nightly._stored_line("zoo", {"solicitations": 5, "awards": 5},
                             before=(4, 4, 0), after=(4, 4, 0))
     assert "bids" not in line
     assert "[upserts 5/5]" in line
@@ -45,16 +45,16 @@ def test_source_row_counts_are_scoped_to_one_board(conn):
     db.upsert_row(conn, AgencyAward(
         buyer_id=ids["toronto-zoo"], native_ref="1", supplier_name_raw="Y", award_amount=None,
         value_confidential=0, award_date=None, source="zoo_board"), overwrite=True)
-    assert cli._source_row_counts(conn, "trca_board") == (1, 1, 0)
-    assert cli._source_row_counts(conn, "zoo_board") == (0, 1, 0)
-    assert cli._source_row_counts(conn, "ep_board") == (0, 0, 0)
+    assert nightly._source_row_counts(conn, "trca_board") == (1, 1, 0)
+    assert nightly._source_row_counts(conn, "zoo_board") == (0, 1, 0)
+    assert nightly._source_row_counts(conn, "ep_board") == (0, 0, 0)
 
 
 def _agencies_env(monkeypatch, conn, tmp_path):
     from toronto_bids import config
     monkeypatch.setattr(cli, "_open_db", lambda: conn)
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(cli, "_capture_agency_bodies", lambda *a, **k: [])
+    monkeypatch.setattr(nightly, "capture_agency_bodies", lambda *a, **k: [])
     from toronto_bids.linking import supplier
     monkeypatch.setattr(supplier, "build_supplier_dimension", lambda *a, **k: 0)
 
@@ -127,7 +127,7 @@ def test_capture_agency_bodies_isolates_a_failing_body(conn, monkeypatch):
     monkeypatch.setattr(ep, "cached_ep_agendas", lambda *a, **k: {})
     monkeypatch.setattr(ep, "store_ep_reports", lambda *a, **k: {"solicitations": 0, "awards": 0, "bids": 0})
 
-    failures = cli._capture_agency_bodies(
+    failures = nightly.capture_agency_bodies(
         conn, bodies=["trca", "zoo", "ep"],
         fetch=False, scrape=False, virtual_display=False, out=lambda _m: None)
 

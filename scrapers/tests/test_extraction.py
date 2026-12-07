@@ -7,13 +7,10 @@ from toronto_bids.extraction import (
     CORPORA,
     backfill_from_extraction,
     check_declared_counts,
-    corpus_validation_report,
     dedup_contracts,
     extract_and_backfill,
     extract_corpus,
-    load_classification_labels,
     split_document,
-    validate_against_ground_truth,
 )
 from toronto_bids.store.db import get_extraction, is_extracted, mark_extracted
 
@@ -103,25 +100,6 @@ def _award_summary_bidders(conn):
     }
 
 
-def test_load_classification_labels(tmp_path):
-    assert load_classification_labels(tmp_path / "nonexistent.json") == {}
-    path = tmp_path / "labels.json"
-    path.write_text(
-        json.dumps(
-            {
-                "labels": [
-                    {"url": "https://example.com/procurement.pdf", "contains_bid_or_award": True},
-                    {"url": "https://example.com/governance.pdf", "contains_bid_or_award": False},
-                ]
-            }
-        )
-    )
-    assert load_classification_labels(path) == {
-        "https://example.com/procurement.pdf": True,
-        "https://example.com/governance.pdf": False,
-    }
-
-
 def test_unknown_corpus_raises(conn):
     with pytest.raises(ValueError, match="Unknown corpus 'bogus'"):
         extract_corpus(conn, "bogus", client=FakeClient(), labels={})
@@ -172,88 +150,6 @@ def test_extract_corpus_respects_limit(conn):
     )
     assert len(client.calls) == 2
     assert stats["extracted"] == 2
-
-
-def test_validate_against_ground_truth(conn, tmp_path):
-    entries = [
-        {"company": "Acme Ltd.", "amount": "$100", "outcome": "won", "contract": "RFT 123"},
-        {"company": "Beta Inc.", "amount": "$200", "outcome": "lost", "contract": "RFT 123"},
-    ]
-    gt_path = _write_gt(tmp_path, entries)
-
-    _insert_pdf(conn, url="https://example.com/d01.pdf", sha="sha_d01")
-    unextracted = validate_against_ground_truth(conn, gt_path)
-    assert unextracted["documents"][0]["status"] == "not_extracted"
-
-    partial = {
-        "contracts": [
-            {"reference": "RFT 123", "awards": [{"supplier_name": "Acme Ltd.", "amount_raw": "$100"}], "bids": []}
-        ]
-    }
-    mark_extracted(conn, "sha_d01", EXTRACTOR_VERSION, result_json=json.dumps(partial))
-    missed = validate_against_ground_truth(conn, gt_path)
-    assert missed["aggregate"]["recall"] == 0.5
-    assert missed["aggregate"]["fn"] == 1
-    assert missed["documents"][0]["missed"][0]["supplier"] == "beta inc."
-
-    full = {
-        "contracts": [
-            {
-                "reference": "RFT 123",
-                "bids": [{"supplier_name": "Beta Inc.", "amount_raw": "$200", "status": "compliant"}],
-                "awards": [{"supplier_name": "Acme Ltd.", "amount_raw": "$100"}],
-            }
-        ]
-    }
-    mark_extracted(conn, "sha_d01", EXTRACTOR_VERSION, result_json=json.dumps(full))
-    perfect = validate_against_ground_truth(conn, gt_path)
-    assert perfect["aggregate"]["recall"] == 1.0
-    assert perfect["aggregate"]["precision"] == 1.0
-    assert perfect["aggregate"]["fn"] == 0
-
-
-def test_corpus_validation_report_metrics_and_unknown_corpus(conn):
-    with pytest.raises(ValueError, match="Unknown corpus 'bogus'"):
-        corpus_validation_report(conn, "bogus")
-
-    conn.execute("INSERT INTO buyer (id, slug, name) VALUES (2, 'trca', 'TRCA')")
-    url = "https://pub-trca.escribemeetings.com/r1.pdf"
-    _cache_doc(
-        conn,
-        url=url,
-        sha="r1",
-        extraction={
-            "contracts": [
-                {
-                    "reference": "RFT 1",
-                    "bids": [{"supplier_name": "Acme Ltd."}],
-                    "awards": [{"supplier_name": "Extra Co."}],
-                }
-            ],
-            "_flags": [{"reference": "RFT 1", "declared": 3, "actual": 1, "delta": -2}],
-        },
-    )
-    conn.execute(
-        "INSERT INTO agency_bid (buyer_id, native_ref, bidder_name_raw, report_url, source) "
-        "VALUES (2, 'RFT 1', 'Acme Ltd.', ?, 'trca_board'), (2, 'RFT 1', 'Missed Inc.', ?, 'trca_board')",
-        (url, url),
-    )
-    conn.commit()
-
-    report = corpus_validation_report(conn, "trca")
-    assert report["extracted_docs"] == 1
-    assert report["docs_with_content"] == 1
-    assert report["count_flags"] == 1
-    assert report["llm"] == {"contracts": 1, "bids": 1, "awards": 1, "unique_names": 2}
-    assert report["incumbent"] == {"total_names": 2, "docs_joinable": 1}
-    assert report["comparison"] == {
-        "shared_docs": 1,
-        "tp": 1,
-        "fn": 1,
-        "fp": 1,
-        "recall": 0.5,
-        "precision": 0.5,
-    }
 
 
 @pytest.mark.parametrize(
@@ -716,146 +612,6 @@ def test_backfill_award_summary_ignores_contract_reference(conn):
     assert [r["document_number"] for r in rows] == ["5247418372"]
 
 
-def test_backfill_composite_awards_from_extraction(conn):
-    _cache_doc(
-        conn,
-        url="https://example.com/ccc.pdf",
-        kind="bgrd",
-        sha="ccc",
-        reference="2011.BD5.1",
-        extraction={
-            "contracts": [
-                {
-                    "reference": "Request for Tender No. 3905-10-0097, Contract No. 10TE-17WS",
-                    "title": "Watermain Replacement on Main St",
-                    "awards": [{"supplier_name": "Builder Co.", "amount_raw": "$1,000,000.00"}],
-                    "bids": [],
-                }
-            ]
-        },
-    )
-
-    result = backfill_from_extraction(conn, "composite")
-    assert result["awards_written"] == 1
-    row = conn.execute(
-        "SELECT call_number, call_number_raw, title, supplier_name_raw, reference FROM composite_award"
-    ).fetchone()
-    assert tuple(row) == (
-        "3905-10-0097",
-        "Request for Tender No. 3905-10-0097, Contract No. 10TE-17WS",
-        "Watermain Replacement on Main St",
-        "Builder Co.",
-        "2011.BD5.1",
-    )
-
-
-@pytest.mark.parametrize("reference", ["", None, "RFP 999", "Contract No. 10TE-17WS"])
-def test_backfill_composite_refuses_a_reference_that_is_not_a_call_number(conn, reference):
-    _cache_doc(
-        conn,
-        url="https://example.com/ccc.pdf",
-        kind="bgrd",
-        sha="ccc",
-        reference="2010.BD3.4",
-        extraction={
-            "contracts": [
-                {"reference": reference, "title": "Something", "awards": [{"supplier_name": "Refused Co.", "amount_raw": "$5.00"}]},
-                {"reference": "Tender Call No. 317-2010", "awards": [{"supplier_name": "Kept Co.", "amount_raw": "$6.00"}]},
-            ]
-        },
-    )
-    logged = []
-
-    result = backfill_from_extraction(conn, "composite", log=logged.append)
-    assert result["awards_written"] == 1
-    rows = conn.execute("SELECT call_number, supplier_name_raw FROM composite_award").fetchall()
-    assert [(r["call_number"], r["supplier_name_raw"]) for r in rows] == [("317-2010", "Kept Co.")]
-    assert any("refused 1 award" in m for m in logged)
-
-
-@pytest.mark.parametrize(
-    "reference, in_composite, in_ba_report",
-    [
-        ("2009.BD1.1", True, False),
-        ("2011.BD5.1", True, False),
-        ("2012.BD40.2", True, False),
-        ("2017.BA3.1", False, True),
-        ("2019.BA12.3", False, True),
-        ("2025.BA190.4", False, True),
-        ("2014.BD20.1", False, False),
-    ],
-)
-def test_composite_and_ba_report_corpora_partition_bgrd(conn, reference, in_composite, in_ba_report):
-    _insert_pdf(conn, url="https://example.com/r.pdf", kind="bgrd", sha="rrr", reference=reference)
-
-    def members(corpus):
-        return conn.execute(f"SELECT COUNT(*) FROM background_pdf WHERE {CORPORA[corpus]}").fetchone()[0]
-
-    assert members("composite") == int(in_composite)
-    assert members("ba_report") == int(in_ba_report)
-
-
-def test_ba_report_bids_land_in_bid_not_composite_award(conn):
-    _cache_doc(
-        conn,
-        url="https://example.com/bab.pdf",
-        kind="bgrd",
-        sha="bab",
-        reference="2019.BA12.3",
-        extraction={
-            "contracts": [
-                {
-                    "reference": "Request for Tender Doc3333344444",
-                    "title": "Road resurfacing",
-                    "bids": [
-                        {"supplier_name": "Alpha Co.", "amount_raw": "$1.00", "amount_basis": "plus_HST"},
-                        {"supplier_name": "Beta Inc.", "amount_raw": "$2.00"},
-                    ],
-                    "awards": [{"supplier_name": "Alpha Co.", "amount_raw": "$1.00"}],
-                },
-                {"reference": "Request for Quotation 3905-10-0097", "bids": [{"supplier_name": "Gamma Ltd.", "amount_raw": "$3.00"}]},
-                {"reference": None, "bids": [{"supplier_name": "Delta LLC", "amount_raw": "$4.00"}]},
-            ]
-        },
-    )
-
-    assert backfill_from_extraction(conn, "composite")["awards_written"] == 0
-    result = backfill_from_extraction(conn, "ba_report")
-    assert result["bids_written"] == 4
-    assert result["awards_written"] == 0
-    assert conn.execute("SELECT COUNT(*) FROM composite_award").fetchone()[0] == 0
-    got = sorted(
-        tuple(r)
-        for r in conn.execute(
-            "SELECT bidder_name_raw, reference, document_number, hst_basis FROM bid WHERE source='ba_report'"
-        )
-    )
-    assert got == [
-        ("Alpha Co.", "2019.BA12.3", "3333344444", "excluding"),
-        ("Beta Inc.", "2019.BA12.3", "3333344444", None),
-        ("Delta LLC", "2019.BA12.3", None, None),
-        ("Gamma Ltd.", "2019.BA12.3", None, None),
-    ]
-
-
-def test_composite_rebuild_clears_ba_era_rows_from_the_pre_feed_keyspace(conn):
-    conn.execute(
-        "INSERT INTO composite_award (call_number, reference, supplier_name_raw, source) "
-        "VALUES ('Doc3333344444', '2019.BA12.3', 'Wrong Keyspace Inc.', 'bid_committee_composite')"
-    )
-    _cache_doc(
-        conn,
-        url="https://example.com/old.pdf",
-        kind="bgrd",
-        sha="old",
-        reference="2010.BD2.2",
-        extraction={"contracts": [{"reference": "317-2010", "awards": [{"supplier_name": "X"}]}]},
-    )
-
-    backfill_from_extraction(conn, "composite")
-    assert [r[0] for r in conn.execute("SELECT reference FROM composite_award")] == ["2010.BD2.2"]
-
-
 def test_backfill_safety_guards(conn):
     with pytest.raises(ValueError, match="Unknown corpus 'bogus'"):
         backfill_from_extraction(conn, "bogus")
@@ -870,7 +626,7 @@ def test_backfill_safety_guards(conn):
     with pytest.raises(RuntimeError, match="buyer is not seeded"):
         backfill_from_extraction(conn, "trca")
 
-    # Empty supplier names are skipped cleanly across award_summary, ba_report, and agency corpora.
+    # Empty supplier names are skipped cleanly across award_summary and agency corpora.
     conn.execute("INSERT INTO buyer (id, slug, name) VALUES (2, 'trca', 'TRCA')")
     _cache_doc(
         conn,
@@ -894,56 +650,9 @@ def test_backfill_safety_guards(conn):
         doc_num="1234567890",
         extraction={"contracts": [{"reference": "RFT 1", "bids": [{"supplier_name": ""}, {"supplier_name": "AS Co."}]}]},
     )
-    _cache_doc(
-        conn,
-        url="https://example.com/ba_empty.pdf",
-        kind="bgrd",
-        sha="ba_empty",
-        reference="2020.BA1.1",
-        extraction={"contracts": [{"reference": "RFT 1", "bids": [{"supplier_name": None}, {"supplier_name": "BA Co."}]}]},
-    )
 
     assert backfill_from_extraction(conn, "trca")["bids_written"] == 2
     assert backfill_from_extraction(conn, "award_summary")["bids_written"] == 1
-    assert backfill_from_extraction(conn, "ba_report")["bids_written"] == 1
-
-
-def test_backfill_bd_report_mixed_accepted_and_refused_rolls_back(conn):
-    conn.execute("INSERT INTO council_item (reference, title) VALUES ('2014.BD1.1', 'Tender Call No. 317-2014')")
-    conn.execute(
-        "INSERT INTO bid (bidder_name_raw, reference, source) VALUES ('Existing Co.', '2014.BD1.1', 'bd_report')"
-    )
-    _cache_doc(
-        conn,
-        url="https://example.com/bd_ok.pdf",
-        kind="bgrd",
-        sha="bd_ok",
-        reference="2014.BD1.1",
-        text="Tender Call No. 317-2014\nAcme Ltd. $100.00",
-        extraction={
-            "contracts": [
-                {
-                    "reference": "Tender Call No. 317-2014",
-                    "bids": [{"supplier_name": "Acme Ltd.", "amount_raw": "$100.00"}],
-                }
-            ]
-        },
-    )
-    _cache_doc(
-        conn,
-        url="https://example.com/bd_bad.pdf",
-        kind="bgrd",
-        sha="bd_bad",
-        reference="2014.BD1.1",
-        text="Unrelated addendum",
-        extraction={"contracts": []},
-    )
-
-    with pytest.raises(RuntimeError, match="mixed accepted/refused"):
-        backfill_from_extraction(conn, "bd_report")
-
-    rows = conn.execute("SELECT bidder_name_raw FROM bid WHERE source='bd_report'").fetchall()
-    assert [r["bidder_name_raw"] for r in rows] == ["Existing Co."]
 
 
 def test_backfill_rebuild_drops_rows_no_longer_derived(conn):
@@ -1035,22 +744,12 @@ def test_backfill_rolls_back_on_swap_or_sweep_failure(conn, monkeypatch, failure
 _OLD = "2020-01-01 00:00:00"
 
 
-@pytest.mark.parametrize("corpus", ["award_summary", "composite", "trca"])
+@pytest.mark.parametrize("corpus", ["award_summary", "trca"])
 def test_backfill_rebuild_preserves_first_seen_of_surviving_rows(conn, corpus):
     if corpus == "award_summary":
         _insert_pdf(conn, url="https://example.com/a.pdf", kind="award_summary", sha="s1", doc_num="1111111111")
         _cache_award_summary(conn, "s1", EXTRACTOR_VERSION, "Alpha Co.", "Stale Ltd.")
         tables = ("bid",)
-    elif corpus == "composite":
-        _cache_doc(
-            conn,
-            url="https://example.com/bgrd.pdf",
-            kind="bgrd",
-            sha="ccc",
-            reference="2011.BD5.1",
-            extraction={"contracts": [{"reference": "3905-10-0097", "awards": [{"supplier_name": "Builder Co.", "amount_raw": None}], "bids": []}]},
-        )
-        tables = ("composite_award",)
     else:
         conn.execute("INSERT INTO buyer (id, slug, name) VALUES (2, 'trca', 'TRCA')")
         _cache_doc(
@@ -1116,17 +815,16 @@ def test_backfill_rebuild_clears_unset_columns_and_leaves_other_sources_alone(co
 def test_extract_and_backfill_keyless_behavior(conn, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    conn.execute("INSERT INTO buyer (id, slug, name) VALUES (2, 'trca', 'TRCA')")
     _cache_doc(
         conn,
-        url="https://example.com/has-text.pdf",
-        kind="bgrd",
+        url="https://pub-trca.escribemeetings.com/has-text.pdf",
         sha="ttt",
-        reference="2011.BD5.1",
-        extraction={"contracts": [{"reference": "3905-10-0097", "awards": [{"supplier_name": "Builder Co.", "amount_raw": "$1,000.00"}], "bids": []}]},
+        extraction={"contracts": [{"reference": "10037330", "awards": [{"supplier_name": "Builder Co.", "amount_raw": "$1,000.00"}], "bids": []}]},
     )
-    _insert_pdf(conn, url="https://example.com/image-only.pdf", kind="bgrd", sha="iii", text=None, reference="2011.BD5.2")
+    _insert_pdf(conn, url="https://pub-trca.escribemeetings.com/image-only.pdf", sha="iii", text=None)
 
-    assert extract_and_backfill(conn, "composite")["awards_written"] == 1
+    assert extract_and_backfill(conn, "trca")["awards_written"] == 1
 
     # With an uncached document that has text, missing credentials must raise.
     _insert_pdf(conn, url="https://example.com/uncached.pdf", kind="award_summary", sha="uuu", text="contract text")

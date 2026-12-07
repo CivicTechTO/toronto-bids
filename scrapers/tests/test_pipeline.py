@@ -82,7 +82,7 @@ def test_sync_runs_all_and_one_failure_does_not_stop_others(conn):
     also_good = FakeSource("ckan_awarded", [Solicitation("5749398870", source="ckan_awarded")], overwrite=False)
     failures = pipeline.sync(conn, http=None, sources=[good, bad, also_good])
     assert db.counts(conn)["solicitation"] == 2
-    assert db.counts(conn)["sync_run"] == 9
+    assert db.counts(conn)["sync_run"] == 8
     assert [name for name, _ in failures] == ["ckan_open"]
     assert "network exploded" in failures[0][1]
 
@@ -99,7 +99,7 @@ def test_sync_only_filters_sources(conn):
     other = FakeSource("ckan_open", [Solicitation("5749398870", source="ckan_open")])
     pipeline.sync(conn, http=None, sources=[good, other], only=["odata_solicitations"])
     assert db.counts(conn)["solicitation"] == 1
-    assert db.counts(conn)["sync_run"] == 7
+    assert db.counts(conn)["sync_run"] == 6
 
 
 def test_sync_runs_supplier_dimension_after_sources(conn):

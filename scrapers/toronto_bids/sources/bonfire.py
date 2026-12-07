@@ -232,12 +232,9 @@ def capture_portal(conn, portal, *, client=None, data_dir=None, sleep=time.sleep
                 if listing.portal_url in by_url and by_url[listing.portal_url] != listing:
                     raise ValueError('Bonfire project changed between Open and Past collections')
                 by_url[listing.portal_url] = listing
-        from toronto_bids.linking.procurement import _transaction, resolve_procurements
-        with _transaction(conn):
+        with conn:
             for listing in by_url.values():
                 db.upsert_row(conn, listing, overwrite=True)
-            resolve_procurements(conn)
-        conn.commit()
         return len(by_url)
     finally:
         if owned:

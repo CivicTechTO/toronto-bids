@@ -177,15 +177,12 @@ def parse_listing(record: dict, buyer_id: int) -> PortalListing:
 
 
 def store_listings(conn, records, buyer_ids: dict) -> int:
-    """Validate and atomically upsert a batch of bids&tenders listings, then resolve procurements."""
-    from toronto_bids.linking.procurement import _transaction, resolve_procurements
+    """Validate and atomically upsert a batch of bids&tenders listings."""
     rows = [parse_listing(record, buyer_ids[record["buyer_slug"]]) for record in records
             if record.get("buyer_slug") in buyer_ids]
-    with _transaction(conn):
+    with conn:
         for row in rows:
             db.upsert_row(conn, row, overwrite=True)
-        resolve_procurements(conn)
-    conn.commit()
     return len(rows)
 
 

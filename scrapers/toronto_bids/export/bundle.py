@@ -14,7 +14,6 @@ import tempfile
 from toronto_bids import config
 from toronto_bids.export.json_export import export_schema, write_json
 from toronto_bids.export.tabular_export import write_csv_zip, write_parquet_files
-from toronto_bids.linking.procurement import resolve_procurements
 from toronto_bids.store import db
 
 COMPLETE_MARKER = ".export-complete.json"
@@ -117,7 +116,6 @@ def _export_bundle(conn, json_path: Path, generated_at: str | None, *, custom: b
     timestamp = generated_at or datetime.now(timezone.utc).isoformat()
     with tempfile.TemporaryDirectory(dir=out_dir, prefix=".export-stage.") as stage_raw:
         stage = Path(stage_raw)
-        resolve_procurements(conn)
         conn.commit()
 
         staged = []
