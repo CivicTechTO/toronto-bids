@@ -58,7 +58,6 @@ def test_portal_reference_alone_does_not_enrich_or_join_a_board_row(conn):
     portal = conn.execute('SELECT * FROM portal_listing').fetchone()
     assert board['title'] == 'Board title' and board['closing_date'] is None
     assert portal['closing_date'] == '2026-08-15T14:00:00'
-    assert board['procurement_id'] != portal['procurement_id']
 
 
 def test_store_listings_empty_is_noop(conn):
@@ -93,8 +92,8 @@ def test_run_portal_capture_isolates_a_failing_body(conn, monkeypatch):
 def test_nightly_wires_up_the_portal_step():
     import inspect
 
-    from toronto_bids import cli
-    src = inspect.getsource(cli._run_nightly)
+    from toronto_bids import nightly
+    src = inspect.getsource(nightly.run_nightly)
     assert "bids_tenders import run_portal_capture" in src
     assert "run_portal_capture(conn" in src
 
@@ -411,7 +410,7 @@ def test_reused_portal_reference_cannot_silently_merge_different_listings(conn):
     rows = [r for r in ZOO_ROWS if r['Title'].startswith('RFP-38 - ')]
     assert len(rows) == 2
     assert store_listings(conn, rows, seed_buyers(conn)) == 2
-    assert conn.execute('SELECT COUNT(DISTINCT procurement_id) FROM portal_listing').fetchone()[0] == 2
+    assert conn.execute('SELECT COUNT(DISTINCT portal_url) FROM portal_listing').fetchone()[0] == 2
 
 
 def test_unique_portal_identities_store_with_exact_positive_controls(conn):
@@ -445,4 +444,4 @@ def test_reused_references_are_preserved_alongside_unique_references(conn):
     control = next(r for r in ZOO_ROWS if r['Id'] == '6fc2f901-6847-469e-b630-d09fc5e75cb9')
     conflicts = [r for r in ZOO_ROWS if r['Title'].startswith('RFP-38 - ')]
     assert store_listings(conn, [control, *conflicts], seed_buyers(conn)) == 3
-    assert conn.execute('SELECT COUNT(DISTINCT procurement_id) FROM portal_listing').fetchone()[0] == 3
+    assert conn.execute('SELECT COUNT(DISTINCT portal_url) FROM portal_listing').fetchone()[0] == 3

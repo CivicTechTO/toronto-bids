@@ -19,13 +19,9 @@ _LABELS = {
     "noncompetitive": "noncompetitive", "ariba_posting": "ariba postings",
     "suspended_firm": "suspended firms", "capital_project": "capital projects",
     "council_item": "council items", "background_pdf": "background pdfs",
-    "composite_award": "composite awards", "agency_solicitation": "agency solicitations",
-    "agency_award": "agency awards", "agency_bid": "agency bids",
+    "agency_solicitation": "agency solicitations", "agency_award": "agency awards",
+    "agency_bid": "agency bids", "portal_listing": "portal listings",
     "ariba_attachment": "ariba files",
-    "bid_scope": "bid scopes",
-    "bid_response": "scoped response cells",
-    "bid_response_price": "scoped price values",
-    "city_scoped_bid_evidence": "scoped source reviews",
 }
 _GROWTH_SKIP = {"sync_run", "buyer"}
 
@@ -76,20 +72,6 @@ def _near_close(items: list[dict], error: str | None) -> list[str]:
                    f"{_days(it['days_left'])}")
     if len(items) > NEAR_CLOSE_MAX_LINES:
         out.append(f"+{len(items) - NEAR_CLOSE_MAX_LINES} more")
-    return out
-
-
-def _known_gaps(gaps: list[dict]) -> list[str]:
-    """Group reviewed known gaps by (name, reason) without changing the header status."""
-    if not gaps:
-        return []
-    groups: dict[tuple[str, str], int] = {}
-    for gap in gaps:
-        key = (gap.get("name", "?"), gap.get("reason", ""))
-        groups[key] = groups.get(key, 0) + 1
-    out = ["", f"*Known gaps ({len(gaps)})*"]
-    for (name, reason), n in groups.items():
-        out.append(f"{name}{f' ×{n}' if n > 1 else ''}: {reason}")
     return out
 
 
@@ -153,8 +135,6 @@ def summarize(report: dict) -> str:
 
     lines += _near_close(report.get("ariba_near_close") or [],
                          report.get("ariba_near_close_error"))
-
-    lines += _known_gaps(report.get("known_gaps") or [])
 
     odata_outages: dict[str, list[str]] = {}
     other_failures = []

@@ -82,10 +82,8 @@ _SUPPLIER_TABLES = [
     ("noncompetitive", "workspace_number"),
     ("suspended_firm", "id"),
     ("bid", "id"),
-    ("composite_award", "id"),
     ("agency_award", "id"),
     ("agency_bid", "id"),
-    ("published_award", "source_key"),
 ]
 
 _NAME_COLUMN = {"bid": "bidder_name_raw", "agency_bid": "bidder_name_raw"}

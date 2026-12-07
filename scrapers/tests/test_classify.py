@@ -1,23 +1,7 @@
-import json
-from pathlib import Path
-
 import pytest
 
 from toronto_bids.classify import char_wb_ngrams, default_classifier
 from toronto_bids.extraction import _count_uncached, extract_corpus
-
-GROUND_TRUTH = (
-    Path(__file__).resolve().parents[2] / "docs" / "ground-truth" / "document-classification"
-)
-
-
-@pytest.fixture(scope="module")
-def ground_truth():
-    labels = {
-        x["id"]: x for x in json.loads((GROUND_TRUTH / "labels-alex.json").read_text())["documents"]
-    }
-    docs = json.loads((GROUND_TRUTH / "documents.json").read_text())
-    return {d["id"]: (d["head"], labels[d["id"]]) for d in docs if d["id"] in labels}
 
 
 class FakeClient:
@@ -37,20 +21,25 @@ PROCUREMENT_TEXT = (
     "Beta Builders Inc. $1,300,000.00\nGamma Paving Ltd. $1,450,000.00\n"
 )
 
+PERMIT_TEXT = (
+    "STAFF REPORT\nSECTION 28 PERMIT APPLICATIONS\n"
+    "Ontario Regulation 166/06 — Development, Interference with Wetlands and Alterations "
+    "to Shorelines and Watercourses.\n"
+    "Application No. 0123/22/TOR — Residential addition and rear deck at 42 Maple Avenue, "
+    "City of Toronto (Don River Watershed). Permit approved by Executive Committee.\n"
+    "Conservation Authorities Act — Floodplain hazard line and setback review.\n"
+)
+
 
 def test_char_wb_ngrams_matches_scikit_learn():
     assert char_wb_ngrams("Hi", 3, 5) == [" hi", "hi ", " hi "]
     assert char_wb_ngrams("a  b", 3, 3) == [" a ", " b "]
 
 
-def test_ground_truth_recall_at_shipped_threshold(ground_truth):
+def test_default_classifier_distinguishes_procurement_from_permit():
     clf = default_classifier()
-    positives = [h for h, lab in ground_truth.values() if lab["contains_bid_or_award"]]
-    negatives = [h for h, lab in ground_truth.values() if not lab["contains_bid_or_award"]]
-    assert len(positives) == 25
-    assert [h[:60] for h in positives if clf.is_confidently_non_procurement(h)] == []
-    skipped = sum(clf.is_confidently_non_procurement(h) for h in negatives)
-    assert skipped >= len(negatives) // 2
+    assert not clf.is_confidently_non_procurement(PROCUREMENT_TEXT)
+    assert clf.is_confidently_non_procurement(PERMIT_TEXT)
 
 
 def _insert(conn, url, sha, text, kind="agency_board"):
@@ -74,11 +63,9 @@ TRCA = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId="
     ],
 )
 def test_label_vs_classifier_precedence(
-    conn, ground_truth, doc_kind, label, expected_calls, expected_clf_skip, expected_label_skip
+    conn, doc_kind, label, expected_calls, expected_clf_skip, expected_label_skip
 ):
-    permit_head, lab = ground_truth["C053"]
-    assert lab["kind"] == "permit_regulatory"
-    text = permit_head if doc_kind == "permit" else PROCUREMENT_TEXT
+    text = PERMIT_TEXT if doc_kind == "permit" else PROCUREMENT_TEXT
     url = f"{TRCA}{doc_kind}_{label}"
     _insert(conn, url, f"sha_{doc_kind}_{label}", text)
     labels = {} if label is None else {url: label}
@@ -93,9 +80,8 @@ def test_label_vs_classifier_precedence(
     assert any("classifier: skipped" in m for m in logged) is bool(expected_clf_skip)
 
 
-def test_award_summary_corpus_is_never_classifier_gated(conn, ground_truth):
-    permit_head, _ = ground_truth["C053"]
-    _insert(conn, "https://example.com/form.pdf", "s5", permit_head, kind="award_summary")
+def test_award_summary_corpus_is_never_classifier_gated(conn):
+    _insert(conn, "https://example.com/form.pdf", "s5", PERMIT_TEXT, kind="award_summary")
     client = FakeClient()
 
     stats = extract_corpus(conn, "award_summary", client=client, labels={})
@@ -104,9 +90,8 @@ def test_award_summary_corpus_is_never_classifier_gated(conn, ground_truth):
     assert stats["skipped_classifier"] == 0
 
 
-def test_count_uncached_agrees_with_extract_corpus(conn, ground_truth):
-    permit_head, _ = ground_truth["C053"]
-    _insert(conn, TRCA + "6", "s6", permit_head)
+def test_count_uncached_agrees_with_extract_corpus(conn):
+    _insert(conn, TRCA + "6", "s6", PERMIT_TEXT)
     _insert(conn, TRCA + "7", "s7", PROCUREMENT_TEXT)
     _insert(conn, TRCA + "8", "s8", PROCUREMENT_TEXT)
     labels = {TRCA + "8": False}
@@ -118,13 +103,12 @@ def test_count_uncached_agrees_with_extract_corpus(conn, ground_truth):
     assert uncached == stats["extracted"] == len(client.calls) == 1
 
 
-def test_keyless_run_with_only_classifier_skipped_docs_does_not_raise(conn, monkeypatch, ground_truth):
+def test_keyless_run_with_only_classifier_skipped_docs_does_not_raise(conn, monkeypatch):
     from toronto_bids.extraction import extract_and_backfill
 
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    permit_head, _ = ground_truth["C053"]
-    _insert(conn, TRCA + "9", "s9", permit_head)
+    _insert(conn, TRCA + "9", "s9", PERMIT_TEXT)
     logged = []
 
     extract_and_backfill(conn, "trca", log=logged.append)

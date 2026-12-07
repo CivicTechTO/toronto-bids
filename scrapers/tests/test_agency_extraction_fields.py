@@ -55,13 +55,11 @@ def test_meeting_level_reference_cannot_combine_unrelated_reports(conn):
     assert {r[0] for r in conn.execute('SELECT native_ref FROM agency_award')}==set(urls)
 
 
-def test_missing_references_in_a_multi_contract_report_are_reported_not_combined(conn):
+def test_missing_references_in_a_multi_contract_report_get_distinct_refs(conn):
     cache(conn,'ep',[contract(None),contract(None)],reference='2025.EP1.2')
-    logs=[]
-    result=backfill_from_extraction(conn,'ep',log=logs.append)
-    assert result['contracts_refused']==2
-    assert conn.execute('SELECT count(*) FROM agency_award').fetchone()[0]==0
-    assert any('ambiguous' in line for line in logs)
+    backfill_from_extraction(conn,'ep')
+    refs = [r[0] for r in conn.execute('SELECT native_ref FROM agency_award ORDER BY native_ref')]
+    assert refs == ['2025.EP1.2#1', '2025.EP1.2#2']
 
 
 def test_agency_dates_and_bid_metadata_are_retained(conn):
@@ -107,12 +105,10 @@ def test_report_url_fallback_retains_case():
     assert normalize_agency_reference('trca',url)==url
 
 
-def test_ambiguous_numbered_reference_is_refused_explicitly(conn):
-    cache(conn,'trca',[contract('RFT 10008808 and 10009999')])
-    logs=[]
-    result=backfill_from_extraction(conn,'trca',log=logs.append)
-    assert result['contracts_refused']==1
-    assert any('ambiguous TRCA reference' in line for line in logs)
+def test_ambiguous_numbered_reference_falls_back_to_report_url(conn):
+    url = cache(conn,'trca',[contract('RFT 10008808 and 10009999')])
+    backfill_from_extraction(conn,'trca')
+    assert conn.execute('SELECT native_ref FROM agency_award').fetchone()[0] == url
 
 
 def test_nullable_metadata_columns_migrate_without_losing_existing_rows(conn):

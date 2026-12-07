@@ -13,12 +13,8 @@ from toronto_bids.models import (
     Award,
     BackgroundPdf,
     Bid,
-    BidScope,
-    BidResponse,
-    BidResponsePrice,
     Buyer,
     CapitalProject,
-    CompositeAward,
     CouncilItem,
     NonCompetitive,
     Solicitation,
@@ -29,9 +25,6 @@ from toronto_bids.models import (
 # Model -> (table, key_cols). DB-side columns (id, first_seen, last_seen, supplier_id, title_source)
 # are omitted from models so upsert_row never overwrites them.
 _TABLES = {
-    BidScope: ("bid_scope", ["reference", "source", "scope_key"]),
-    BidResponse: ("bid_response", ["scope_id", "response_key"]),
-    BidResponsePrice: ("bid_response_price", ["response_id", "price_key"]),
     Solicitation: ("solicitation", ["document_number"]),
     NonCompetitive: ("noncompetitive", ["workspace_number"]),
     Award: (
@@ -55,10 +48,6 @@ _TABLES = {
         "bid",
         ["reference", "document_number", "bidder_name_raw", "bid_price", "source"],
     ),
-    CompositeAward: (
-        "composite_award",
-        ["call_number", "supplier_name_raw", "award_value", "source"],
-    ),
     Buyer: ("buyer", ["slug"]),
     PortalListing: ("portal_listing", ["buyer_id", "portal_url"]),
     AgencySolicitation: ("agency_solicitation", ["buyer_id", "native_ref"]),
@@ -75,53 +64,56 @@ _CONFLICT_TARGETS = {
     "COALESCE(award_amount, ''), COALESCE(award_date, ''), source",
     "bid": "COALESCE(reference, ''), COALESCE(document_number, ''), bidder_name_raw, "
     "COALESCE(bid_price, ''), source",
-    "composite_award": "call_number, COALESCE(supplier_name_raw, ''), "
-    "COALESCE(award_value, ''), source",
     "agency_award": "buyer_id, native_ref, COALESCE(supplier_name_raw, ''), "
     "COALESCE(award_amount, ''), source",
 }
 
 # Published table set shared by export and counts().
 EXPORT_TABLES = [
-    "pdf_text",
     "solicitation",
     "award",
     "noncompetitive",
     "ariba_posting",
+    "ariba_attachment",
     "suspended_firm",
     "supplier",
     "capital_project",
-    "bid",
     "council_item",
     "background_pdf",
-    "composite_award",
-    "sync_run",
+    "bid",
+    "solicitation_link",
     "buyer",
+    "portal_listing",
     "agency_solicitation",
     "agency_award",
     "agency_bid",
-    "ariba_attachment",
-    "solicitation_link",
+    "sync_run",
+]
+
+# Obsolete tables removed during schema simplification; dropped idempotently on init_db().
+_RETIRED_TABLES = (
+    "bid_response_price",
+    "bid_response",
+    "bid_scope",
+    "city_scoped_bid_evidence",
     "city_crosswalk_evidence",
     "city_bid_evidence",
     "city_bulk_bid_evidence",
     "city_native_bid_evidence",
     "city_document_alias_evidence",
-    "city_scoped_bid_evidence",
-    "bid_scope",
-    "bid_response",
-    "bid_response_price",
-    "portal_listing",
-    "procurement",
-    "procurement_key",
+    "agency_derivation",
+    "agency_coverage",
+    "pdf_text",
     "procurement_document",
     "procurement_council_item",
-    "award_publication",
+    "procurement_key",
+    "procurement",
     "published_award",
+    "award_publication",
     "publication_extraction",
-    "merx_notice",
     "merx_capture",
-]
+    "composite_award",
+)
 
 
 def connect(path) -> sqlite3.Connection:
@@ -133,25 +125,38 @@ def connect(path) -> sqlite3.Connection:
 
 def init_db(conn) -> None:
     schema = resources.files("toronto_bids.store").joinpath("schema.sql").read_text()
+    _drop_retired_tables(conn)
     conn.executescript(schema)
-    # Add procurement_id with its FK clause before _add_missing_columns (which cannot add REFERENCES).
-    from toronto_bids.linking.procurement import FACT_TABLES
-    for table in FACT_TABLES:
-        if 'procurement_id' not in {r[1] for r in conn.execute(f'PRAGMA table_info({table})')}:
-            conn.execute(f'ALTER TABLE {table} ADD COLUMN procurement_id INTEGER REFERENCES procurement(id)')
     _add_missing_columns(conn, schema)
     _rebuild_award_for_line_key(conn, schema)
-    _upgrade_bid_tables(conn, schema)
+    _upgrade_bid_table(conn, schema)
     _rebuild_ariba_attachment_for_path(conn, schema)
     conn.commit()
 
 
-def _upgrade_bid_tables(conn, schema: str) -> None:
-    legacy_bid = any(col["name"] == "reference" and col["notnull"]
-                     for col in conn.execute("PRAGMA table_info(bid)"))
-    broken_response = any(fk["from"] == "bid_id" and fk["table"] == "_bid_pre114"
-                          for fk in conn.execute("PRAGMA foreign_key_list(bid_response)"))
-    if not (legacy_bid or broken_response):
+def _drop_retired_tables(conn) -> None:
+    existing = {
+        r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
+    }
+    to_drop = [t for t in _RETIRED_TABLES if t in existing]
+    if not to_drop:
+        return
+    foreign_keys = conn.execute("PRAGMA foreign_keys").fetchone()[0]
+    conn.execute("PRAGMA foreign_keys = OFF")
+    try:
+        for table in to_drop:
+            conn.execute(f"DROP TABLE IF EXISTS {table}")
+        conn.commit()
+    finally:
+        conn.execute(f"PRAGMA foreign_keys = {foreign_keys}")
+
+
+def _upgrade_bid_table(conn, schema: str) -> None:
+    legacy_bid = any(
+        col["name"] == "reference" and col["notnull"]
+        for col in conn.execute("PRAGMA table_info(bid)")
+    )
+    if not legacy_bid:
         return
 
     with closing(sqlite3.connect(":memory:")) as canonical:
@@ -161,19 +166,7 @@ def _upgrade_bid_tables(conn, schema: str) -> None:
         try:
             with conn:
                 conn.execute("BEGIN IMMEDIATE")
-                if legacy_bid:
-                    _replace_bid_table(conn, canonical, "bid")
-                if broken_response:
-                    _replace_bid_table(conn, canonical, "bid_response")
-                    conn.execute("""
-                        UPDATE bid_response SET bid_id = NULL
-                        WHERE bid_id IS NOT NULL AND NOT EXISTS (
-                            SELECT 1 FROM bid WHERE bid.id = bid_response.bid_id
-                        )
-                    """)
-                for table in ("bid", "bid_response", "bid_response_price"):
-                    if conn.execute(f"PRAGMA foreign_key_check({table})").fetchone() is not None:
-                        raise sqlite3.IntegrityError(f"Foreign key violation after upgrading {table}")
+                _replace_bid_table(conn, canonical, "bid")
         finally:
             conn.execute(f"PRAGMA foreign_keys = {foreign_keys}")
 

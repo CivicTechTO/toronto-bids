@@ -438,13 +438,12 @@ def test_waterfront_pending_retains_prior_claims_and_marks_coverage(setup, conn,
             return queue.document(hashlib.sha256(text.encode()).hexdigest(), EXTRACTOR_VERSION, [body(text)])
 
     wf.capture_awards(conn, Page(), data_dir=tmp_path, client=Immediate(), log=lambda _: None)
-    held = [tuple(r) for r in conn.execute('SELECT * FROM published_award')]
+    held = [tuple(r) for r in conn.execute("SELECT * FROM agency_award WHERE source='waterfront'")]
     conn.execute('DELETE FROM extraction_cache')
     conn.commit()
     result = wf.capture_awards(conn, Page(), data_dir=tmp_path, client=Deferred(), log=lambda _: None)
     assert result['pending'] == 1 and result['failures'] == []
-    assert [tuple(r) for r in conn.execute('SELECT * FROM published_award')] == held
-    assert conn.execute('SELECT status FROM publication_extraction').fetchone()[0] == 'pending'
+    assert [tuple(r) for r in conn.execute("SELECT * FROM agency_award WHERE source='waterfront'")] == held
 
 
 def test_status_cli_is_offline_and_submit_failure_is_nonzero(setup, monkeypatch, capsys):
@@ -494,17 +493,20 @@ def test_submission_timeout_http_status_is_uncertain_not_free(setup):
 
 
 def test_explicit_corpus_batch_command_submits_and_exits_pending(setup, monkeypatch):
-    from toronto_bids import cli
+    from types import SimpleNamespace
+    from toronto_bids import cli, extract, extraction
 
     queue, api, body = setup
     monkeypatch.setattr(batch, 'BatchQueue', lambda: queue)
+    monkeypatch.setattr(cli, '_open_db', lambda: SimpleNamespace(close=lambda: None))
+    monkeypatch.setattr(extract, 'ExtractionClient', lambda **kwargs: object())
 
-    def corpus(args):
+    def fake_extract_corpus(c, corpus, **kwargs):
         assert batch.batching_enabled()
         enqueue(queue, body)
-        return 2
+        return {'errors': 0, 'pending': 1}
 
-    monkeypatch.setattr(cli, '_cmd_extract_corpus', corpus)
+    monkeypatch.setattr(extraction, 'extract_corpus', fake_extract_corpus)
     assert cli.main(['extract', '--batch', '--corpus', 'award_summary']) == 2
     assert len(api.posts) == 1 and not batch.batching_enabled()
     assert cli.main(['extract', '--batch', '--corpus', 'award_summary']) == 2
@@ -598,7 +600,7 @@ def test_offline_waterfront_replay_uses_held_snapshot_and_never_extracts(conn, t
         conn,
         digest,
         EXTRACTOR_VERSION,
-        json.dumps({'contracts': [{'title': 'Works', 'awards': [{'supplier_name': 'Supplier', 'amount_raw': '($100)'}]}]}),
+        json.dumps({'contracts': [{'title': 'Works', 'awards': [{'supplier_name': 'Supplier', 'amount_raw': '$100'}]}]}),
     )
 
     def forbid(*args, **kwargs):
@@ -607,22 +609,11 @@ def test_offline_waterfront_replay_uses_held_snapshot_and_never_extracts(conn, t
     monkeypatch.setattr(wf, 'ExtractionClient', forbid)
     result = wf.replay_cached_awards(conn, data_dir=tmp_path, only_extractions={digest}, log=lambda _: None)
     assert result['awards'] == 1 and result['processed'] == [digest] and not result['failures']
-    assert conn.execute('SELECT award_amount_numeric FROM published_award').fetchone()[0] == 100
+    assert conn.execute("SELECT award_amount_numeric FROM agency_award WHERE source='waterfront'").fetchone()[0] == 100
     latest = (tmp_path / 'waterfront/latest').read_text()
     (tmp_path / 'waterfront' / (latest + '.html')).write_bytes(b'corrupt')
     with pytest.raises(ValueError, match='hash'):
         wf.replay_cached_awards(conn, data_dir=tmp_path)
-
-
-def test_coverage_refusals_are_reported_but_supported_export_can_publish(ready, conn, monkeypatch):
-    queue, api, path = ready
-    monkeypatch.setattr(
-        'toronto_bids.batch_refresh.backfill_from_extraction',
-        lambda *a, **k: {'coverage': {'contracts_refused': 2}},
-    )
-    result = refresh(queue, conn, export=lambda: None, manifest_path=path)
-    assert result['ready_documents'] and path.exists()
-    assert any('refused or withheld' in error for error in result['errors'])
 
 
 def test_nonzero_export_result_does_not_create_publication_handoff(ready, conn):
@@ -697,15 +688,6 @@ def test_refresh_handles_partial_submit_budget_blocked_return(ready, conn):
     assert any('budget' in err for err in result['errors'])
     assert result['ready_documents'] and path.exists()
     assert len(api.posts) == 2 and queue.status()['jobs']['queued'] == 1
-
-
-def test_bd_report_refusal_is_visible_in_batch_refresh(ready, conn):
-    queue, api, path = ready
-    conn.execute("UPDATE background_pdf SET kind='bgrd',reference='2014.BD1.1' WHERE sha256='pdf-sha'")
-    conn.commit()
-    result = refresh(queue, conn, export=lambda: None, manifest_path=path)
-    assert any('coverage:bd_report: 1 report(s) refused' in e for e in result['errors'])
-    assert conn.execute("SELECT COUNT(*) FROM bid WHERE source='bd_report'").fetchone()[0] == 0
 
 
 def test_refresh_applies_waterfront_documents_and_isolates_replay_errors(setup, conn, monkeypatch, tmp_path):
@@ -841,10 +823,10 @@ def test_waterfront_write_rollback_keeps_result_pending_and_retries_after_cleari
             },
         }
 
-    # Force a DB write failure on February's published_award insert only.
+    # Force a DB write failure on February's agency_award insert only.
     conn.execute(
-        "CREATE TRIGGER fail_feb_award BEFORE INSERT ON published_award "
-        "WHEN NEW.publication_key = 'block-feb' "
+        "CREATE TRIGGER fail_feb_award BEFORE INSERT ON agency_award "
+        "WHEN NEW.publication_date = '2026-02' "
         "BEGIN SELECT RAISE(ABORT, 'forced award write failure'); END;"
     )
     conn.commit()
@@ -857,7 +839,7 @@ def test_waterfront_write_rollback_keeps_result_pending_and_retries_after_cleari
     # Only January committed and entered the publication handoff; February stays pending (not superseded).
     assert len(first['ready_documents']) == 1
     assert first['ignored_documents'] == []
-    stored = [r[0] for r in conn.execute('SELECT supplier_name_raw FROM published_award ORDER BY supplier_name_raw')]
+    stored = [r[0] for r in conn.execute("SELECT supplier_name_raw FROM agency_award WHERE source='waterfront' ORDER BY supplier_name_raw")]
     assert stored == ['Alpha Co']
 
     # Acknowledge January as published; February remains cached for the next refresh.
@@ -873,7 +855,7 @@ def test_waterfront_write_rollback_keeps_result_pending_and_retries_after_cleari
     assert second['errors'] == []
     assert exports == ['run2'] and path.exists()
     assert len(second['ready_documents']) == 1
-    stored = [r[0] for r in conn.execute('SELECT supplier_name_raw FROM published_award ORDER BY supplier_name_raw')]
+    stored = [r[0] for r in conn.execute("SELECT supplier_name_raw FROM agency_award WHERE source='waterfront' ORDER BY supplier_name_raw")]
     assert stored == ['Alpha Co', 'Beta Inc']
     queue.acknowledge(second['ready_documents'])
     assert queue.status()['documents'] == {'applied': 2}

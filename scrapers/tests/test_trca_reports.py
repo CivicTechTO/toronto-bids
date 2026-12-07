@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
-from toronto_bids import cli, config
+from toronto_bids import cli, config, nightly
 from toronto_bids.sources import trca_board as trca
 from toronto_bids.sources.trca_board import (
     _prune_page_assets,
@@ -121,7 +121,7 @@ def _prepare_capture(conn, monkeypatch, tmp_path, replies):
         def close(self):
             pass
 
-    monkeypatch.setattr(cli, "HttpClient", Http)
+    monkeypatch.setattr(nightly, "HttpClient", Http)
     for url in replies:
         conn.execute("INSERT INTO background_pdf (url, kind) VALUES (?, 'agency_board')", (url,))
     conn.commit()
@@ -129,7 +129,7 @@ def _prepare_capture(conn, monkeypatch, tmp_path, replies):
 
 
 def _capture(conn, out=lambda _m: None):
-    return cli._capture_agency_bodies(
+    return nightly.capture_agency_bodies(
         conn, bodies=["trca"], fetch=True, scrape=False, virtual_display=False, out=out
     )
 
@@ -313,40 +313,6 @@ def test_plain_denial_does_not_start_browser(conn, monkeypatch, tmp_path):
         conn, SimpleNamespace(get_bytes=denied), tmp_path, "%escribemeetings%", lambda _m: None, "trca", failures=failures
     ) == 0
     assert not visits and not sessions and not closed and len(failures) == 1
-
-
-def test_pending_agenda_context_survives_calendar_passage(conn, monkeypatch, tmp_path):
-    monkeypatch.setattr(config, "TRCA_ESCRIBE_YEARS", [2026])
-    monkeypatch.setattr(config, "TRCA_REPORTS_DIR", tmp_path)
-    monkeypatch.setattr(trca, "_store_pending_pdfs", lambda *a, **kw: 0)
-    meeting = {"ID": "meeting-id", "HasAgenda": True, "MeetingPassed": False, "MeetingDate": "2026-11-06"}
-    http = SimpleNamespace(
-        post_json=lambda *a, **kw: {"d": [meeting]},
-        get_text=lambda _u: f'<a href="{FILESTREAM_BASE}21060">Report</a>',
-    )
-    trca.download_reports(conn, http)
-    before = conn.execute("SELECT award_review_context_json FROM background_pdf").fetchone()[0]
-    assert json.loads(before)["meeting"]["MeetingPassed"] is False
-    meeting["MeetingPassed"] = True
-    trca.download_reports(conn, http)
-    assert conn.execute("SELECT award_review_context_json FROM background_pdf").fetchone()[0] == before
-
-
-def test_future_agenda_award_is_withheld_but_supported_bids_survive(conn):
-    from tests.test_agency_extraction_fields import cache, contract
-    from toronto_bids.extraction import backfill_from_extraction
-
-    url = cache(conn, "trca", [contract("10044924")])
-    context = json.dumps({"meeting": {"ID": "meeting-id", "MeetingPassed": False}})
-    conn.execute("UPDATE background_pdf SET award_review_context_json=? WHERE url=?", (context, url))
-    conn.execute("INSERT INTO background_pdf(url,kind,sha256,text) VALUES (?,'agency_board','one','held text')", (url + "&duplicate",))
-    result = backfill_from_extraction(conn, "trca")
-    assert conn.execute("SELECT count(*) FROM agency_bid").fetchone()[0] == 1
-    assert conn.execute("SELECT count(*) FROM agency_award").fetchone()[0] == 0
-    assert conn.execute("SELECT status FROM agency_solicitation").fetchone()[0] is None
-    rows = conn.execute("SELECT * FROM agency_derivation").fetchall()
-    assert all("decision verification" in r["reason"] for r in rows)
-    assert result["coverage"]["withheld_award_facts"] == 1
 
 
 def test_direct_rate_limit_defers_without_browser(conn, monkeypatch, tmp_path):

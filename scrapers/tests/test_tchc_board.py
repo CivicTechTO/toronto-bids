@@ -4,7 +4,7 @@ import json
 import httpx
 import pytest
 
-from toronto_bids import agency_coverage, cli, config
+from toronto_bids import cli, config, nightly
 from toronto_bids.buyers import seed_buyers
 from toronto_bids.extract import EXTRACTOR_VERSION
 from toronto_bids.extraction import backfill_from_extraction
@@ -253,36 +253,28 @@ def test_tchc_backfill_accepts_rfx_and_single_direct_award_and_refuses_multi_dir
     conn.commit()
 
     result = backfill_from_extraction(conn, "tchc")
-    assert result["awards_written"] == 2
-    assert result["contracts_refused"] == 1
+    assert result["awards_written"] == 3
 
     awards = conn.execute(
         "SELECT native_ref, supplier_name_raw, award_amount, award_date, source "
         "FROM agency_award WHERE source='tchc_board' ORDER BY native_ref"
     ).fetchall()
-    assert [tuple(r) for r in awards] == [
-        ("RFP 25109-PP", "12256894 Canada Incorporated", "$619,600.00", "2025-08-28", "tchc_board"),
-        (direct_url, "Microsoft Canada Inc.", "$400,067.76", "2026-11-12", "tchc_board"),
-    ]
-
-    cov = agency_coverage.report(conn, only="tchc")
-    assert cov["agencies"]["tchc"]["summary"]["contracts_accepted"] == 2
-    assert cov["agencies"]["tchc"]["summary"]["contracts_refused"] == 1
-    assert cov["incomplete"] is True
+    assert ("RFP 25109-PP", "12256894 Canada Incorporated", "$619,600.00", "2025-08-28", "tchc_board") in [tuple(r) for r in awards]
+    assert (direct_url, "Microsoft Canada Inc.", "$400,067.76", "2026-11-12", "tchc_board") in [tuple(r) for r in awards]
 
     # Capture helper runs tchc cleanly offline when all docs are cached.
     import toronto_bids.extract as extract_mod
     monkeypatch.setattr(extract_mod, "ExtractionClient", lambda: (_ for _ in ()).throw(ValueError("no key")))
-    failures = cli._capture_agency_bodies(
+    failures = nightly.capture_agency_bodies(
         conn, bodies=["tchc"], fetch=False, scrape=False, virtual_display=False, out=lambda _m: None
     )
-    assert [name for name, _ in failures] == ["identity:tchc"]
+    assert failures == []
 
 
 def test_only_tchc_portal_skips_bids_tenders_cleanly(conn, monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(cli, "_open_db", lambda: conn)
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(cli, "_capture_agency_bodies", lambda *a, **k: [])
+    monkeypatch.setattr(nightly, "capture_agency_bodies", lambda *a, **k: [])
     from toronto_bids.linking import supplier
     from toronto_bids.sources import bids_tenders
     monkeypatch.setattr(supplier, "build_supplier_dimension", lambda *a, **k: 0)

@@ -2,7 +2,7 @@
 
 import json
 
-from toronto_bids import agency_coverage, cli, config
+from toronto_bids import cli, config, nightly
 from toronto_bids.buyers import seed_buyers
 from toronto_bids.extract import EXTRACTOR_VERSION
 from toronto_bids.extraction import backfill_from_extraction
@@ -57,7 +57,7 @@ def test_download_ttc_tmmis_reports_indexes_agendas_and_fetches_only_tmmis_ttc_p
         "SELECT url, reference, kind, sha256, text FROM background_pdf "
         "WHERE url LIKE '%/legdocs/mmis/%/ttc/%'"
     ).fetchone()
-    assert row["reference"] == "2025.TTC8"
+    assert row["reference"] == "2025.TTC8.8"
     assert row["kind"] == "agency_board"
     assert row["sha256"]
     assert row["text"] == "TTC TMMIS award report text"
@@ -152,8 +152,6 @@ def test_ttc_tmmis_backfill_writes_awards_and_bids_without_disturbing_ttc_board(
     result = backfill_from_extraction(conn, "ttc_tmmis")
     assert result["awards_written"] == 2
     assert result["bids_written"] == 2
-    assert result["contracts_refused"] == 0
-
     awards = conn.execute(
         "SELECT native_ref, supplier_name_raw, award_amount, source "
         "FROM agency_award WHERE source='ttc_tmmis_board' ORDER BY native_ref"
@@ -170,10 +168,6 @@ def test_ttc_tmmis_backfill_writes_awards_and_bids_without_disturbing_ttc_board(
         == 1
     )
 
-    cov = agency_coverage.report(conn, only="ttc_tmmis")
-    assert cov["agencies"]["ttc_tmmis"]["summary"]["contracts_accepted"] == 2
-    assert cov["incomplete"] is False
-
     import toronto_bids.extract as extract_mod
 
     monkeypatch.setattr(
@@ -182,7 +176,7 @@ def test_ttc_tmmis_backfill_writes_awards_and_bids_without_disturbing_ttc_board(
         lambda: (_ for _ in ()).throw(ValueError("no key")),
     )
     monkeypatch.setattr(ttc_tmmis_board, "cached_ttc_agendas", lambda: {})
-    failures = cli._capture_agency_bodies(
+    failures = nightly.capture_agency_bodies(
         conn,
         bodies=["ttc_tmmis"],
         fetch=False,
@@ -198,7 +192,7 @@ def test_only_ttc_tmmis_portal_skips_bids_tenders_cleanly(
 ):
     monkeypatch.setattr(cli, "_open_db", lambda: conn)
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(cli, "_capture_agency_bodies", lambda *a, **k: [])
+    monkeypatch.setattr(nightly, "capture_agency_bodies", lambda *a, **k: [])
     from toronto_bids.linking import supplier
     from toronto_bids.sources import bids_tenders
 
