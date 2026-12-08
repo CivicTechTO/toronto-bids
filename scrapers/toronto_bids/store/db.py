@@ -95,6 +95,7 @@ _RETIRED_TABLES = (
     "bid_response_price",
     "bid_response",
     "bid_scope",
+    "bonfire_document",
     "city_scoped_bid_evidence",
     "city_crosswalk_evidence",
     "city_bid_evidence",
@@ -125,7 +126,7 @@ def connect(path) -> sqlite3.Connection:
 
 def init_db(conn) -> None:
     schema = resources.files("toronto_bids.store").joinpath("schema.sql").read_text()
-    _drop_retired_tables(conn)
+    _retire_legacy_schema(conn, schema)
     conn.executescript(schema)
     _add_missing_columns(conn, schema)
     _rebuild_award_for_line_key(conn, schema)
@@ -134,21 +135,62 @@ def init_db(conn) -> None:
     conn.commit()
 
 
-def _drop_retired_tables(conn) -> None:
+def _retire_legacy_schema(conn, schema: str) -> None:
+    """Drop retired tables and rebuild any kept table that still holds retired columns or FKs.
+
+    Rebuilding strips dangling `REFERENCES procurement(id)` foreign keys and obsolete columns
+    (e.g. `procurement_id`, `publisher_identity_json`, `award_review_context_json`) while
+    preserving every kept column, row id, `first_seen`/`last_seen`, and `sqlite_sequence`.
+    """
     existing = {
         r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
     }
-    to_drop = [t for t in _RETIRED_TABLES if t in existing]
-    if not to_drop:
+    if not existing:
         return
-    foreign_keys = conn.execute("PRAGMA foreign_keys").fetchone()[0]
-    conn.execute("PRAGMA foreign_keys = OFF")
-    try:
-        for table in to_drop:
-            conn.execute(f"DROP TABLE IF EXISTS {table}")
-        conn.commit()
-    finally:
-        conn.execute(f"PRAGMA foreign_keys = {foreign_keys}")
+
+    retired_set = set(_RETIRED_TABLES)
+    to_drop = [t for t in _RETIRED_TABLES if t in existing]
+
+    with closing(sqlite3.connect(":memory:")) as canonical:
+        canonical.executescript(schema)
+        canonical_tables = [
+            r[0]
+            for r in canonical.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+            )
+        ]
+        to_rebuild = []
+        for table in canonical_tables:
+            if table not in existing:
+                continue
+            want_cols = {r[1] for r in canonical.execute(f"PRAGMA table_info({table})")}
+            have_cols = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+            retired_fk = any(
+                fk[2] in retired_set
+                for fk in conn.execute(f"PRAGMA foreign_key_list({table})")
+            )
+            if (have_cols - want_cols) or retired_fk:
+                to_rebuild.append(table)
+
+        if not to_drop and not to_rebuild:
+            return
+
+        foreign_keys = conn.execute("PRAGMA foreign_keys").fetchone()[0]
+        conn.execute("PRAGMA foreign_keys = OFF")
+        try:
+            with conn:
+                conn.execute("BEGIN IMMEDIATE")
+                for table in to_drop:
+                    conn.execute(f"DROP TABLE IF EXISTS {table}")
+                for table in to_rebuild:
+                    _replace_table(conn, canonical, table)
+                violations = conn.execute("PRAGMA foreign_key_check").fetchall()
+                if violations:
+                    raise sqlite3.IntegrityError(
+                        f"Foreign key violations after retiring legacy schema: {violations[:5]}"
+                    )
+        finally:
+            conn.execute(f"PRAGMA foreign_keys = {foreign_keys}")
 
 
 def _upgrade_bid_table(conn, schema: str) -> None:
@@ -166,25 +208,45 @@ def _upgrade_bid_table(conn, schema: str) -> None:
         try:
             with conn:
                 conn.execute("BEGIN IMMEDIATE")
-                _replace_bid_table(conn, canonical, "bid")
+                _replace_table(conn, canonical, "bid")
         finally:
             conn.execute(f"PRAGMA foreign_keys = {foreign_keys}")
 
 
-def _replace_bid_table(conn, canonical, table: str) -> None:
-    # Rename the replacement, so SQLite never rewrites references to the original table.
+def _replace_table(conn, canonical, table: str) -> None:
+    # Build into a temporary name so SQLite never rewrites external FKs during rename.
     replacement = f"_new_{table}"
-    ddl = canonical.execute("SELECT sql FROM sqlite_schema WHERE type = 'table' AND name = ?", (table,)).fetchone()[0]
+    ddl = canonical.execute(
+        "SELECT sql FROM sqlite_schema WHERE type = 'table' AND name = ?", (table,)
+    ).fetchone()[0]
     conn.execute(ddl.replace(f"CREATE TABLE {table} (", f"CREATE TABLE {replacement} (", 1))
-    columns = ", ".join(row["name"] for row in conn.execute(f"PRAGMA table_info({table})"))
-    sequence = conn.execute("SELECT seq FROM sqlite_sequence WHERE name = ?", (table,)).fetchone()
-    conn.execute(f"INSERT INTO {replacement} ({columns}) SELECT {columns} FROM {table}")
+    want_cols = [row[1] for row in canonical.execute(f"PRAGMA table_info({table})")]
+    have_cols = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+    shared = ", ".join(c for c in want_cols if c in have_cols)
+    has_seq = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='sqlite_sequence'"
+    ).fetchone()
+    sequence = (
+        conn.execute("SELECT seq FROM sqlite_sequence WHERE name = ?", (table,)).fetchone()
+        if has_seq
+        else None
+    )
+    conn.execute(f"INSERT INTO {replacement} ({shared}) SELECT {shared} FROM {table}")
     conn.execute(f"DROP TABLE {table}")
     conn.execute(f"ALTER TABLE {replacement} RENAME TO {table}")
     if sequence is not None:
-        conn.execute("UPDATE sqlite_sequence SET seq = MAX(seq, ?) WHERE name = ?", (sequence[0], table))
+        updated = conn.execute(
+            "UPDATE sqlite_sequence SET seq = MAX(seq, ?) WHERE name = ?",
+            (sequence[0], table),
+        ).rowcount
+        if updated == 0:
+            conn.execute(
+                "INSERT INTO sqlite_sequence (name, seq) VALUES (?, ?)",
+                (table, sequence[0]),
+            )
     for (sql,) in canonical.execute(
-        "SELECT sql FROM sqlite_schema WHERE type = 'index' AND tbl_name = ? AND sql IS NOT NULL", (table,)
+        "SELECT sql FROM sqlite_schema WHERE type = 'index' AND tbl_name = ? AND sql IS NOT NULL",
+        (table,),
     ):
         conn.execute(sql)
 
