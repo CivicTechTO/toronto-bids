@@ -146,6 +146,17 @@ class _DeferredDownloads(RuntimeError):
     """The source requested backoff; leave the rest queued for a later run."""
 
 
+_PERMANENT_HTTP_STATUSES = frozenset({404, 410})
+
+
+class _PermanentHttpError(RuntimeError):
+    """The server reported the document permanently absent (HTTP 404/410)."""
+
+    def __init__(self, status: int, message: str):
+        super().__init__(message)
+        self.status = status
+
+
 _TRCA_HOST = "pub-trca.escribemeetings.com"
 _MAX_PDF_BYTES = 64 * 1024 * 1024
 
@@ -238,6 +249,8 @@ def _fetch_report(http, url, prefix, stack, session, reports_dir, log):
         if prefix == "trca" and (exc.response.status_code == 429
                 or exc.response.headers.get("retry-after")):
             raise _DeferredDownloads(f"source requested backoff; remaining downloads deferred: {exc}") from exc
+        if exc.response.status_code in _PERMANENT_HTTP_STATUSES:
+            raise _PermanentHttpError(exc.response.status_code, str(exc)) from exc
         if prefix != "trca" or exc.response.status_code != 403:
             raise
         blob = exc.response.content
@@ -258,6 +271,8 @@ def _fetch_report(http, url, prefix, stack, session, reports_dir, log):
     response = session["fetch"](url)
     if response["status"] == 429 or response.get("retry_after"):
         raise _DeferredDownloads("browser requested backoff; remaining downloads deferred")
+    if response["status"] in _PERMANENT_HTTP_STATUSES:
+        raise _PermanentHttpError(response["status"], f"browser HTTP {response['status']}")
     if response["status"] != 200:
         raise ValueError(f"browser HTTP {response['status']}")
     if _trca_document_id(response["url"]) != expected_id:
@@ -270,9 +285,11 @@ def _fetch_report(http, url, prefix, stack, session, reports_dir, log):
 def _store_pending_pdfs(
     conn, http, reports_dir, url_like: str, log, prefix: str, *, failures=None
 ) -> int:
-    """Download queued (sha256 IS NULL) agency_board PDFs matching url_like (shared by TRCA and Zoo).
+    """Download queued (sha256 IS NULL, not permanently absent) agency_board PDFs matching url_like.
 
-    Logs per-URL HTTP or non-PDF errors to failures and leaves them queued rather than aborting.
+    Records HTTP 404/410 on background_pdf.http_status and logs a warning so permanently missing
+    PDFs do not fail nightly runs or get retried indefinitely. Other HTTP, transport, or non-PDF
+    errors are logged to failures and left queued rather than aborting.
     """
     reports_dir.mkdir(parents=True, exist_ok=True)
     n = 0
@@ -280,7 +297,9 @@ def _store_pending_pdfs(
     with ExitStack() as stack:
         for row in conn.execute(
             "SELECT id, url FROM background_pdf WHERE kind='agency_board' "
-            "AND url LIKE ? AND sha256 IS NULL ORDER BY id",
+            "AND url LIKE ? AND sha256 IS NULL "
+            "AND (http_status IS NULL OR http_status NOT IN (404, 410)) "
+            "ORDER BY id",
             (url_like,),
         ).fetchall():
             try:
@@ -288,6 +307,17 @@ def _store_pending_pdfs(
             except _DeferredDownloads as exc:
                 _download_failure(prefix, f"{row['url']}: {exc}; left queued", log, failures)
                 break
+            except _PermanentHttpError as exc:
+                conn.execute(
+                    "UPDATE background_pdf SET http_status=?, last_seen=datetime('now') WHERE id=?",
+                    (exc.status, row["id"]),
+                )
+                conn.commit()
+                log(
+                    f"  {prefix} warning: permanent HTTP {exc.status} for {row['url']}; "
+                    f"marked unavailable"
+                )
+                continue
             except Exception as exc:  # noqa: BLE001
                 _download_failure(
                     prefix, f"skip {row['url']}: {exc}; left queued (cause unverified)",
@@ -305,7 +335,8 @@ def _store_pending_pdfs(
             path = reports_dir / f"{sha}.pdf"
             path.write_bytes(blob)
             conn.execute(
-                "UPDATE background_pdf SET sha256=?, local_path=?, text=? WHERE id=?",
+                "UPDATE background_pdf SET sha256=?, local_path=?, text=?, http_status=NULL "
+                "WHERE id=?",
                 (sha, str(path), _pdftotext(path), row["id"]),
             )
             conn.commit()

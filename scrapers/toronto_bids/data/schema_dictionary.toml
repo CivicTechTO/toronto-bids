@@ -64,6 +64,9 @@ description = "Council item reference explicitly linked to a City solicitation."
 ["solicitation_link.document_number"]
 description = "The solicitation linked to solicitation_link.reference."
 
+["background_pdf.http_status"]
+description = "Permanent HTTP error status (404 or 410) when the linked PDF is unavailable at the source; NULL when held or pending."
+
 ["buyer.partnered"]
 description = "1 when this agency buyer is only partly City-funded (e.g. TRCA)."
 

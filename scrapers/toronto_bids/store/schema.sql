@@ -186,6 +186,7 @@ CREATE TABLE IF NOT EXISTS background_pdf (
     local_path      TEXT,
     sha256          TEXT,
     text            TEXT,
+    http_status     INTEGER,    -- permanent error status (404/410) when unavailable; NULL otherwise
     first_seen      TEXT NOT NULL DEFAULT (datetime('now')),
     last_seen       TEXT NOT NULL DEFAULT (datetime('now'))
 );
