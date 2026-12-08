@@ -522,3 +522,14 @@ def test_build_export_document_reads_only_pdf_metadata_and_preserves_council_pdf
     ]
     assert all("text" not in p and "local_path" not in p and "id" not in p for p in pdfs)
     assert [p["sha256"] for p in pdfs] == ["sha-a1", "sha-b1"]
+
+
+def test_permanently_unavailable_award_summary_is_omitted_from_solicitation_documents(seeded):
+    db.upsert_row(seeded, BackgroundPdf(
+        url="https://secure.toronto.ca/c3api_upload/retrieve/pmmd_solicitations/dead404",
+        document_number="5672751291", kind="award_summary"), overwrite=False)
+    seeded.execute("UPDATE background_pdf SET http_status=404 WHERE url LIKE '%dead404'")
+    seeded.commit()
+    sol = next(s for s in build_export_document(seeded, generated_at="t")["solicitations"]
+               if s["document_number"] == "5672751291")
+    assert sol["documents"] == []

@@ -251,7 +251,8 @@ def download_tpsb_reports(
         r["url"]
         for r in conn.execute(
             "SELECT url FROM background_pdf WHERE kind='agency_board' "
-            "AND url LIKE '%tpsb.ca%' AND sha256 IS NOT NULL"
+            "AND url LIKE '%tpsb.ca%' "
+            "AND (sha256 IS NOT NULL OR http_status IN (404, 410))"
         ).fetchall()
     }
     log(f"  tpsb: {len(pdf_entries)} public minutes PDF(s) discovered ({min_year}+)")
@@ -262,6 +263,25 @@ def download_tpsb_reports(
             continue
         try:
             blob = http.get_bytes(url)
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code in db.PERMANENT_HTTP_STATUSES:
+                db.upsert_row(
+                    conn,
+                    BackgroundPdf(url=url, kind="agency_board"),
+                    overwrite=False,
+                )
+                conn.execute(
+                    "UPDATE background_pdf SET http_status=?, last_seen=datetime('now') WHERE url=?",
+                    (exc.response.status_code, url),
+                )
+                conn.commit()
+                log(
+                    f"  tpsb warning: permanent HTTP {exc.response.status_code} for {url}; "
+                    f"marked unavailable"
+                )
+                continue
+            _download_failure("tpsb", f"skip {url}: {exc}; left queued", log, failures)
+            continue
         except Exception as exc:  # noqa: BLE001
             _download_failure("tpsb", f"skip {url}: {exc}; left queued", log, failures)
             continue
@@ -289,6 +309,7 @@ def download_tpsb_reports(
             ),
             overwrite=True,
         )
+        conn.execute("UPDATE background_pdf SET http_status=NULL WHERE url=?", (url,))
         for rep in slices:
             slice_url = f"{url}#page={rep['start_page']}"
             slice_sha = hashlib.sha256(rep["text"].encode("utf-8")).hexdigest()

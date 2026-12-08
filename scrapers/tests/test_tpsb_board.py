@@ -302,3 +302,48 @@ def test_only_tpsb_portal_skips_bids_tenders_cleanly(conn, monkeypatch, tmp_path
     assert cli.main(["enrich-agencies", "--only", "tpsb", "--portal"]) == 0
     assert not called
     assert "no bids&tenders portal" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("status", [404, 410])
+def test_tpsb_permanent_404_and_410_are_recorded_and_not_retried(conn, monkeypatch, tmp_path, status):
+    monkeypatch.setattr(config, "TPSB_MEETINGS_DIR", tmp_path / "meetings")
+    monkeypatch.setattr(config, "TPSB_REPORTS_DIR", tmp_path / "reports")
+    monkeypatch.setattr(tpsb_board, "_pdftotext", lambda _p: "No procurement reports here")
+
+    dead_pdf = "https://tpsb.ca/wp-content/uploads/download-manager-files/37public_mibutes_-_june_12_2025.pdf"
+    fetched = []
+
+    class FakeHttp:
+        def get_text(self, url):
+            if url == config.TPSB_MEETINGS_URL:
+                return _ROOT_MEETINGS_HTML
+            if url.endswith("/meeting-archive-2025/"):
+                return _ARCHIVE_2025_HTML
+            if url.endswith("/past-meetings-2020/"):
+                return _ARCHIVE_2020_HTML
+            raise AssertionError(f"unexpected URL {url}")
+
+        def get_bytes(self, url):
+            fetched.append(url)
+            if url == dead_pdf:
+                req = httpx.Request("GET", url)
+                raise httpx.HTTPStatusError(
+                    str(status), request=req, response=httpx.Response(status, request=req)
+                )
+            return b"%PDF-1.4\n%ok\n" + url.encode()
+
+    failures = []
+    lines = []
+    tpsb_board.download_tpsb_reports(conn, FakeHttp(), log=lines.append, failures=failures, current_year=2026)
+    assert failures == []
+    assert any(f"HTTP {status}" in line and dead_pdf in line for line in lines)
+    row = conn.execute(
+        "SELECT sha256, http_status FROM background_pdf WHERE url=?", (dead_pdf,)
+    ).fetchone()
+    assert row["sha256"] is None and row["http_status"] == status
+
+    fetched.clear()
+    failures2 = []
+    tpsb_board.download_tpsb_reports(conn, FakeHttp(), failures=failures2, current_year=2026)
+    assert failures2 == []
+    assert dead_pdf not in fetched

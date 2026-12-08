@@ -102,7 +102,8 @@ def build_export_document(conn, generated_at: str | None = None) -> dict:
     for form in _rows(
         conn,
         "SELECT document_number, url FROM background_pdf "
-        "WHERE kind='award_summary' ORDER BY document_number, url",
+        "WHERE kind='award_summary' AND (http_status IS NULL OR http_status NOT IN (404, 410)) "
+        "ORDER BY document_number, url",
     ):
         documents_by_doc.setdefault(form["document_number"], []).append({
             "source": "award_summary",
@@ -128,7 +129,9 @@ def build_export_document(conn, generated_at: str | None = None) -> dict:
 
     for report in _rows(
         conn,
-        "SELECT reference, url FROM background_pdf WHERE kind='bgrd' ORDER BY reference, url",
+        "SELECT reference, url FROM background_pdf "
+        "WHERE kind='bgrd' AND (http_status IS NULL OR http_status NOT IN (404, 410)) "
+        "ORDER BY reference, url",
     ):
         doc = bridge.get(report["reference"])
         if doc in sol_docs:
