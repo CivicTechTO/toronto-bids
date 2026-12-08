@@ -15,6 +15,7 @@ import os
 import re
 import shutil
 import tempfile
+import time
 import zipfile
 from contextlib import nullcontext
 from datetime import UTC, datetime
@@ -151,6 +152,10 @@ class EventUnavailable(RuntimeError):
         super().__init__(message)
 
 
+class AribaSystemError(RuntimeError):
+    """SAP Ariba returned its transient system error / concurrent-edit page after Respond (#390)."""
+
+
 # Warn in nightly summaries when open uncaptured postings close within this many days.
 NEAR_CLOSE_DAYS = 3
 
@@ -254,7 +259,13 @@ def login(page, username: str, password: str, log=lambda _m: None) -> None:
     # Wait for SAP's post-load CSRF token rotation to settle before submitting username;
     # reload on bounce for a fresh token.
     for attempt in range(5):
-        page.goto(config.ARIBA_LOGIN_URL, wait_until="domcontentloaded", timeout=60000)
+        try:
+            page.goto(config.ARIBA_LOGIN_URL, wait_until="domcontentloaded", timeout=60000)
+        except Exception as exc:
+            if attempt + 1 >= 5 or not _is_transient_nav_error(exc):
+                raise
+            page.wait_for_timeout(3000)
+            continue
         page.wait_for_selector("#userid", state="visible", timeout=30000)
         _wait_url_stable(page)
         page.fill("#userid", username)
@@ -357,6 +368,10 @@ def capture_event(page, event: dict, dest_dir, log=lambda _m: None) -> Path | No
     outcome = _wait_post_respond(page, download_content)
     if outcome in _EVENT_REJECTIONS:
         raise EventUnavailable(outcome, f"Doc{document_number}: {_EVENT_REJECTIONS[outcome]}")
+    if outcome == "system_error":
+        evidence = _respond_timeout_evidence(page, rfx_id, document_number, dest_dir)
+        raise AribaSystemError(
+            f"Doc{document_number}: SAP Ariba system error after Respond. {evidence}")
     if outcome == "anonymous":
         raise RuntimeError(
             f"Doc{document_number}: Ariba served the anonymous view (Register/Login modal); "
@@ -427,14 +442,36 @@ def _respond_timeout_evidence(page, rfx_id: str, document_number: str, dest_dir:
             f"text={excerpt!r}; evidence={saved or 'not saved'}")
 
 
+_TRANSIENT_NAV_ERRORS = (
+    "net::ERR_NETWORK_CHANGED",
+    "net::ERR_CONNECTION_RESET",
+    "net::ERR_CONNECTION_CLOSED",
+    "net::ERR_CONNECTION_ABORTED",
+    "net::ERR_TIMED_OUT",
+    "is interrupted by another navigation",
+)
+
+
+def _is_transient_nav_error(exc: Exception) -> bool:
+    msg = str(exc)
+    return any(tok in msg for tok in _TRANSIENT_NAV_ERRORS)
+
+
 def _open_authed_preview(page, rfx_id: str, attempts: int = 3) -> bool:
     """Load the authenticated Discovery preview, retrying until `ID - <rfx_id>` appears.
 
     First navigation can drop the hash fragment during SSO redirects; retrying routes cleanly.
+    Transient Chromium network/navigation errors are retried within the same attempt budget.
     """
-    for _ in range(attempts):
-        page.goto(DISCOVERY_PREVIEW_URL.format(rfx_id=rfx_id),
-                  wait_until="domcontentloaded", timeout=60000)
+    for attempt in range(attempts):
+        try:
+            page.goto(DISCOVERY_PREVIEW_URL.format(rfx_id=rfx_id),
+                      wait_until="domcontentloaded", timeout=60000)
+        except Exception as exc:
+            if attempt + 1 >= attempts or not _is_transient_nav_error(exc):
+                raise
+            page.wait_for_timeout(3000)
+            continue
         page.wait_for_timeout(6000)  # wait for SSO redirect chain
         _dismiss_cookie_banner(page)
         if page.query_selector(f"text=ID - {rfx_id}") is not None:
@@ -479,10 +516,12 @@ def _respond_stably_disabled(page, respond, reads: int = 3, interval_ms: int = 1
 
 
 _PERMISSION_DENIED = "do not have the correct permission to view the event"
+_SYSTEM_ERROR = "we're sorry - a system error has occurred"
+_CONCURRENT_EDIT_ERROR = "another user might be editing the information you tried to access"
 
 
 def _wait_post_respond(page, download_content, timeout_ms: int = 60000) -> str:
-    """Poll after clicking Respond and classify outcome: event, rejection reason, anonymous, or timeout."""
+    """Poll after clicking Respond and classify outcome: event, rejection reason, system_error, anonymous, or timeout."""
     waited = 0
     while waited < timeout_ms:
         try:
@@ -491,6 +530,8 @@ def _wait_post_respond(page, download_content, timeout_ms: int = 60000) -> str:
             body = " ".join((page.inner_text("body") or "").lower().split())
             if _PERMISSION_DENIED in body:
                 return "denied"
+            if _SYSTEM_ERROR in body or _CONCURRENT_EDIT_ERROR in body:
+                return "system_error"
             if "this event is no longer accepting responses" in body:
                 if "global bidding rule: public sector sourcing is not enabled for this event" in body:
                     return "public_sector_disabled"
@@ -1366,24 +1407,65 @@ class AribaFileSource:
         link.scroll_into_view_if_needed(timeout=10000)
 
 
-def _capture_with_session_recovery(browser, page, event, dest_dir, log):
-    """Retry a single `denied` rejection in a fresh logged-in browser context."""
-    try:
-        return capture_event(page, event, dest_dir, log=log), page
-    except EventUnavailable as exc:
-        if exc.reason != "denied":
+_SYSTEM_ERROR_BACKOFF_S = (5.0, 15.0)
+
+
+def _capture_with_session_recovery(
+    browser, page, event, dest_dir, log, *, sleep=time.sleep
+):
+    """Retry a single `denied` rejection or transient SAP Ariba system errors with a fresh login."""
+    doc = event.get("document_number", "?")
+    denied_retried = False
+    system_error_retries = 0
+    current_page = page
+    current_context = None
+
+    while True:
+        try:
+            saved = capture_event(current_page, event, dest_dir, log=log)
+        except EventUnavailable as exc:
+            if exc.reason != "denied" or denied_retried:
+                if current_context is not None:
+                    current_context.close()
+                raise
+            denied_retried = True
+            log(f"  Doc{doc}: denied; retrying once with a fresh login")
+        except AribaSystemError:
+            if system_error_retries >= len(_SYSTEM_ERROR_BACKOFF_S):
+                if current_context is not None:
+                    current_context.close()
+                raise
+            delay = _SYSTEM_ERROR_BACKOFF_S[system_error_retries]
+            system_error_retries += 1
+            log(
+                f"  Doc{doc}: Ariba system error; waiting {delay:g}s and retrying "
+                f"with a fresh login ({system_error_retries}/{len(_SYSTEM_ERROR_BACKOFF_S)})"
+            )
+            if current_context is not None:
+                current_context.close()
+                current_context = None
+            sleep(delay)
+        except Exception:
+            if current_context is not None:
+                current_context.close()
             raise
-    log(f"  Doc{event['document_number']}: denied; retrying once with a fresh login")
-    context = browser.new_context(accept_downloads=True)
-    try:
-        fresh = context.new_page()
-        login(fresh, config.ARIBA_USERNAME, config.ARIBA_PASSWORD, log=log)
-        saved = capture_event(fresh, event, dest_dir, log=log)
-    except Exception:
-        context.close()
-        raise
-    page.context.close()
-    return saved, fresh
+        else:
+            if current_context is not None:
+                page.context.close()
+            return saved, current_page
+
+        if current_context is not None:
+            current_context.close()
+            current_context = None
+        context = browser.new_context(accept_downloads=True)
+        try:
+            fresh = context.new_page()
+            login(fresh, config.ARIBA_USERNAME, config.ARIBA_PASSWORD, log=log)
+        except Exception:
+            context.close()
+            raise
+        current_context = context
+        current_page = fresh
 
 
 def capture_attachments(conn, dest_dir=None, log=lambda _m: None, headless=False,
