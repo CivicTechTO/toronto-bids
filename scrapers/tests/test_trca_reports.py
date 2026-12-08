@@ -134,7 +134,7 @@ def _capture(conn, out=lambda _m: None):
     )
 
 
-@pytest.mark.parametrize("status", [403, 404, 503])
+@pytest.mark.parametrize("status", [401, 403, 500, 503])
 def test_http_gap_is_reported_while_good_and_held_reports_survive(
     conn, monkeypatch, tmp_path, status
 ):
@@ -164,9 +164,67 @@ def test_http_gap_is_reported_while_good_and_held_reports_survive(
     assert calls == [True]
     rows = {r["url"]: dict(r) for r in conn.execute("SELECT * FROM background_pdf")}
     assert rows[missing]["sha256"] is None
+    assert rows[missing]["http_status"] is None
     assert rows[good]["sha256"] and rows[good]["text"] == "new report text"
+    assert rows[good]["http_status"] is None
     assert rows[held]["sha256"] == "held" and rows[held]["text"] == "preserved"
     assert len(list((tmp_path / "reports").glob("*.pdf"))) == 1
+
+
+@pytest.mark.parametrize("status", [404, 410])
+def test_permanent_http_404_and_410_are_recorded_warned_and_not_retried(
+    conn, monkeypatch, tmp_path, status
+):
+    from toronto_bids.models import BackgroundPdf
+    from toronto_bids.store import db
+
+    dead = BASE + "FileStream.ashx?DocumentId=5558"
+    good = BASE + "FileStream.ashx?DocumentId=1"
+    held = BASE + "FileStream.ashx?DocumentId=2"
+    request = httpx.Request("GET", dead)
+    error = httpx.HTTPStatusError(
+        str(status), request=request, response=httpx.Response(status, request=request)
+    )
+    calls = _prepare_capture(
+        conn,
+        monkeypatch,
+        tmp_path,
+        {dead: error, good: b"%PDF-1.7\nnew report", held: AssertionError("held bytes refetched")},
+    )
+    conn.execute("UPDATE background_pdf SET sha256='held', text='preserved' WHERE url=?", (held,))
+    conn.commit()
+    monkeypatch.setattr(trca, "_pdftotext", lambda _p: "new report text")
+
+    lines = []
+    failures = _capture(conn, out=lines.append)
+
+    assert failures == []
+    assert calls == [True]
+    assert any(f"HTTP {status}" in line and dead in line for line in lines)
+    rows = {r["url"]: dict(r) for r in conn.execute("SELECT * FROM background_pdf")}
+    assert rows[dead]["sha256"] is None
+    assert rows[dead]["http_status"] == status
+    assert rows[good]["sha256"] and rows[good]["text"] == "new report text"
+    assert rows[held]["sha256"] == "held" and rows[held]["text"] == "preserved"
+
+    # Re-indexing the same URL on a subsequent run must preserve http_status and not retry it.
+    db.upsert_row(conn, BackgroundPdf(url=dead, kind="agency_board"), overwrite=False)
+    conn.commit()
+    assert conn.execute("SELECT http_status FROM background_pdf WHERE url=?", (dead,)).fetchone()[0] == status
+
+    retried = []
+
+    class NeverFetchHttp:
+        def get_bytes(self, url):
+            retried.append(url)
+            raise AssertionError(f"should not refetch {url}")
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(nightly, "HttpClient", NeverFetchHttp)
+    assert _capture(conn) == []
+    assert retried == []
 
 
 @pytest.mark.parametrize(
@@ -218,11 +276,33 @@ def test_discovery_gaps_are_reported_and_pending_fetch_continues(conn, monkeypat
 def test_enrich_agencies_exits_failed_for_a_download_gap(conn, monkeypatch, tmp_path, capsys):
     url = BASE + "FileStream.ashx?DocumentId=7234"
     request = httpx.Request("GET", url)
-    error = httpx.HTTPStatusError("404", request=request, response=httpx.Response(404, request=request))
+    error = httpx.HTTPStatusError("503", request=request, response=httpx.Response(503, request=request))
     _prepare_capture(conn, monkeypatch, tmp_path, {url: error})
     monkeypatch.setattr(cli, "_open_db", lambda: conn)
     assert cli.main(["enrich-agencies", "--only", "trca", "--fetch"]) == 1
     assert "FAILED  download:trca" in capsys.readouterr().err
+
+
+def test_enrich_agencies_succeeds_for_permanent_404_pdf(conn, monkeypatch, tmp_path, capsys):
+    url = BASE + "FileStream.ashx?DocumentId=7234"
+    request = httpx.Request("GET", url)
+    error = httpx.HTTPStatusError("404", request=request, response=httpx.Response(404, request=request))
+    _prepare_capture(conn, monkeypatch, tmp_path, {url: error})
+
+    class _KeepOpen:
+        def close(self):
+            pass
+
+        def __getattr__(self, name):
+            return getattr(conn, name)
+
+    monkeypatch.setattr(cli, "_open_db", _KeepOpen)
+    assert cli.main(["enrich-agencies", "--only", "trca", "--fetch"]) == 0
+    captured = capsys.readouterr()
+    assert "FAILED" not in captured.err
+    assert "HTTP 404" in captured.out
+    row = conn.execute("SELECT sha256, http_status FROM background_pdf WHERE url=?", (url,)).fetchone()
+    assert row["sha256"] is None and row["http_status"] == 404
 
 
 def _setup_browser(conn, monkeypatch, responses):
@@ -286,6 +366,32 @@ def test_browser_failures_stay_queued_and_reported(conn, monkeypatch, tmp_path, 
     )
     assert n == 0 and len(failures) == 1 and visits == [url] and closed == [True]
     assert conn.execute("SELECT sha256 FROM background_pdf").fetchone()[0] is None
+    assert not list(tmp_path.glob("*.pdf"))
+
+
+@pytest.mark.parametrize("status", [404, 410])
+def test_browser_fallback_permanent_404_and_410_are_recorded_without_failure(
+    conn, monkeypatch, tmp_path, status
+):
+    url = FILESTREAM_BASE + "21060"
+    visits, _, closed = _setup_browser(
+        conn, monkeypatch, {url: {"status": status, "url": url, "body": b"Not Found"}}
+    )
+    failures = []
+    lines = []
+    n = trca._store_pending_pdfs(
+        conn,
+        SimpleNamespace(get_bytes=lambda _u: CHALLENGE),
+        tmp_path,
+        "%escribemeetings%",
+        lines.append,
+        "trca",
+        failures=failures,
+    )
+    assert n == 0 and failures == [] and visits == [url] and closed == [True]
+    assert any(f"HTTP {status}" in line and url in line for line in lines)
+    row = conn.execute("SELECT sha256, http_status FROM background_pdf WHERE url=?", (url,)).fetchone()
+    assert row["sha256"] is None and row["http_status"] == status
     assert not list(tmp_path.glob("*.pdf"))
 
 

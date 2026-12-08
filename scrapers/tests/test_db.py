@@ -256,6 +256,37 @@ def test_init_db_adds_missing_column_to_pre_p5a_table():
     c.close()
 
 
+def test_init_db_adds_http_status_column_to_existing_background_pdf():
+    c = db.connect(":memory:")
+    c.execute(
+        "CREATE TABLE background_pdf ("
+        " id INTEGER PRIMARY KEY AUTOINCREMENT,"
+        " url TEXT NOT NULL UNIQUE,"
+        " reference TEXT,"
+        " document_number TEXT,"
+        " kind TEXT,"
+        " local_path TEXT,"
+        " sha256 TEXT,"
+        " text TEXT,"
+        " first_seen TEXT NOT NULL DEFAULT (datetime('now')),"
+        " last_seen TEXT NOT NULL DEFAULT (datetime('now')))"
+    )
+    c.execute(
+        "INSERT INTO background_pdf (url, kind) VALUES ('https://example.com/a.pdf', 'agency_board')"
+    )
+    c.commit()
+
+    db.init_db(c)
+
+    cols = {r[1] for r in c.execute("PRAGMA table_info(background_pdf)")}
+    assert "http_status" in cols
+    row = c.execute(
+        "SELECT url, http_status FROM background_pdf WHERE url='https://example.com/a.pdf'"
+    ).fetchone()
+    assert tuple(row) == ("https://example.com/a.pdf", None)
+    c.close()
+
+
 def test_sync_runs_since_returns_only_newer_rows(conn):
     r1 = db.start_sync_run(conn, "odata_solicitations")
     db.finish_sync_run(conn, r1, status="ok", rows_fetched=7446, rows_upserted=12)

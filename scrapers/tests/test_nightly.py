@@ -456,7 +456,7 @@ def test_a_raising_near_close_check_is_reported_but_does_not_fail_the_run(nightl
     assert "Ariba near-close check failed: disk gone" in posted[0]
 
 
-def _run_trca_downloads(nightly, monkeypatch, conn, tmp_path, ids):
+def _run_trca_downloads(nightly, monkeypatch, conn, tmp_path, ids, *, status=503):
     import httpx
     from toronto_bids.sources import trca_board
 
@@ -465,15 +465,21 @@ def _run_trca_downloads(nightly, monkeypatch, conn, tmp_path, ids):
     monkeypatch.setattr(config, "TRCA_REPORTS_DIR", tmp_path / "trca")
     urls = [f"https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId={n}" for n in ids]
     for url in urls:
-        conn.execute("INSERT INTO background_pdf (url, kind) VALUES (?, 'agency_board')", (url,))
+        conn.execute(
+            "INSERT OR IGNORE INTO background_pdf (url, kind) VALUES (?, 'agency_board')", (url,)
+        )
     conn.commit()
+    requested = []
 
-    def missing(self, url):
+    def fail_http(self, url):
+        requested.append(url)
+        code = status[url] if isinstance(status, dict) else status
         request = httpx.Request("GET", url)
-        raise httpx.HTTPStatusError("404", request=request,
-                                    response=httpx.Response(404, request=request))
+        raise httpx.HTTPStatusError(
+            str(code), request=request, response=httpx.Response(code, request=request)
+        )
 
-    monkeypatch.setattr(nightly_mod.HttpClient, "get_bytes", missing)
+    monkeypatch.setattr(nightly_mod.HttpClient, "get_bytes", fail_http)
     monkeypatch.setattr(trca_board, "store_trca_reports", lambda *a, **k:
                         {"solicitations": 0, "awards": 0, "bids": 0})
     monkeypatch.setattr(nightly_mod, "capture_agency_bodies", lambda c, **k:
@@ -481,20 +487,52 @@ def _run_trca_downloads(nightly, monkeypatch, conn, tmp_path, ids):
                                              virtual_display=False, out=k["out"]))
     posted = {}
     monkeypatch.setattr(notify, "post", lambda text, **k: posted.setdefault("text", text))
-    return nightly(), posted["text"], urls
+    return nightly(), posted["text"], urls, requested
 
 
 def test_trca_download_gaps_reach_nightly_status_history_and_summary(
         nightly, monkeypatch, conn, tmp_path):
-    code, text, urls = _run_trca_downloads(nightly, monkeypatch, conn, tmp_path,
-                                           (99999991, 99999992))
+    code, text, urls, _ = _run_trca_downloads(nightly, monkeypatch, conn, tmp_path,
+                                              (99999991, 99999992), status=503)
     assert code == 1
     assert "❌ agencies" in text
     assert all(url in text for url in urls)
     row = conn.execute("SELECT status, error FROM sync_run WHERE source='agencies'").fetchone()
     assert row["status"] == "failed" and all(url in row["error"] for url in urls)
     assert (tmp_path / "export" / "bids.json").exists()
-    assert conn.execute("SELECT count(*) FROM background_pdf WHERE sha256 IS NULL").fetchone()[0] == 2
+    assert conn.execute(
+        "SELECT count(*) FROM background_pdf WHERE sha256 IS NULL AND http_status IS NULL"
+    ).fetchone()[0] == 2
+
+
+def test_permanent_trca_404_and_410_do_not_fail_nightly_or_retry(
+        nightly, monkeypatch, conn, tmp_path):
+    url_404 = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5558"
+    url_410 = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6817"
+    statuses = {url_404: 404, url_410: 410}
+
+    code, text, _urls, requested = _run_trca_downloads(
+        nightly, monkeypatch, conn, tmp_path, (5558, 6817), status=statuses
+    )
+    assert code == 0
+    assert "✅ agencies" in text
+    assert requested == [url_404, url_410]
+    row = conn.execute("SELECT status, error FROM sync_run WHERE source='agencies'").fetchone()
+    assert row["status"] == "ok" and row["error"] is None
+    assert (tmp_path / "export" / "bids.json").exists()
+    recorded = {
+        r["url"]: (r["sha256"], r["http_status"])
+        for r in conn.execute("SELECT url, sha256, http_status FROM background_pdf")
+    }
+    assert recorded == {url_404: (None, 404), url_410: (None, 410)}
+
+    # Second nightly run skips both permanently absent URLs without hitting HTTP.
+    code2, text2, _urls2, requested2 = _run_trca_downloads(
+        nightly, monkeypatch, conn, tmp_path, (5558, 6817), status=statuses
+    )
+    assert code2 == 0
+    assert "✅ agencies" in text2
+    assert requested2 == []
 
 
 def test_verified_training_restrictions_are_explicit_not_false_nightly_failures(
