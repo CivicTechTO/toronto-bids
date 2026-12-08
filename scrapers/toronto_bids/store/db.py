@@ -68,6 +68,11 @@ _CONFLICT_TARGETS = {
     "COALESCE(award_amount, ''), source",
 }
 
+# Permanent HTTP status codes recorded on background_pdf.http_status so dead PDFs
+# are logged as warnings rather than retried indefinitely or treated as nightly failures.
+PERMANENT_HTTP_STATUSES = frozenset({404, 410})
+
+
 # Published table set shared by export and counts().
 EXPORT_TABLES = [
     "solicitation",
