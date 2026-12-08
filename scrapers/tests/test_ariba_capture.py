@@ -356,6 +356,127 @@ def test_repeated_denial_is_bounded_and_closed_event_skips_reauth(monkeypatch, t
         aa._capture_with_session_recovery(None, None, {}, tmp_path, lambda m: None)
 
 
+def test_denied_then_system_error_backs_off_relogs_and_recovers(monkeypatch, tmp_path):
+    closed, pages, logins, sleeps, logs = [], [], [], [], []
+    old = SimpleNamespace(name="old", context=SimpleNamespace(close=lambda: closed.append("old")))
+
+    def new_context(**kw):
+        idx = len(pages) + 1
+        p = SimpleNamespace(name=f"fresh{idx}")
+        pages.append(p)
+        return SimpleNamespace(new_page=lambda: p, close=lambda: closed.append(f"fresh{idx}"))
+
+    browser = SimpleNamespace(new_context=new_context)
+    outcomes = [
+        aa.EventUnavailable("denied", "denied"),
+        aa.AribaSystemError("Another user might be editing"),
+        "bundle",
+    ]
+    seen = []
+
+    def capture(page, event, dest_dir, **kw):
+        seen.append(page.name)
+        outcome = outcomes.pop(0)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    monkeypatch.setattr(aa, "capture_event", capture)
+    monkeypatch.setattr(aa, "login", lambda page, *a, **kw: logins.append(page.name))
+
+    saved, active = aa._capture_with_session_recovery(
+        browser, old, {"document_number": "5927480654"}, tmp_path, logs.append, sleep=sleeps.append
+    )
+    assert saved == "bundle" and active.name == "fresh2"
+    assert seen == ["old", "fresh1", "fresh2"]
+    assert logins == ["fresh1", "fresh2"]
+    assert sleeps == [aa._SYSTEM_ERROR_BACKOFF_S[0]]
+    assert closed == ["fresh1", "old"]
+    assert any("Ariba system error" in m for m in logs)
+
+
+def test_persistent_ariba_system_error_is_bounded_and_closes_contexts(monkeypatch, tmp_path):
+    closed, pages, sleeps = [], [], []
+    old = SimpleNamespace(name="old", context=SimpleNamespace(close=lambda: closed.append("old")))
+
+    def new_context(**kw):
+        idx = len(pages) + 1
+        p = SimpleNamespace(name=f"fresh{idx}")
+        pages.append(p)
+        return SimpleNamespace(new_page=lambda: p, close=lambda: closed.append(f"fresh{idx}"))
+
+    browser = SimpleNamespace(new_context=new_context)
+    seen = []
+
+    def always_system_error(page, *a, **kw):
+        seen.append(page.name)
+        raise aa.AribaSystemError("We're sorry - a system error has occurred")
+
+    monkeypatch.setattr(aa, "capture_event", always_system_error)
+    monkeypatch.setattr(aa, "login", lambda *a, **kw: None)
+
+    with pytest.raises(aa.AribaSystemError, match="system error"):
+        aa._capture_with_session_recovery(
+            browser, old, {"document_number": "5927480654"}, tmp_path, lambda m: None, sleep=sleeps.append
+        )
+    assert seen == ["old", "fresh1", "fresh2"]
+    assert sleeps == list(aa._SYSTEM_ERROR_BACKOFF_S)
+    assert closed == ["fresh1", "fresh2"]
+
+
+def test_open_authed_preview_retries_transient_network_errors(monkeypatch):
+    monkeypatch.setattr(aa, "_dismiss_cookie_banner", lambda page: None)
+    waits = []
+    errors = [
+        RuntimeError("Page.goto: net::ERR_NETWORK_CHANGED at https://portal.us.bn.cloud.ariba.com/..."),
+        RuntimeError('Page.goto: Navigation to "..." is interrupted by another navigation to "chrome-error://chromewebdata/"'),
+    ]
+
+    class FlakyPage:
+        def __init__(self):
+            self.gotos = 0
+
+        def goto(self, url, **kw):
+            self.gotos += 1
+            if errors:
+                raise errors.pop(0)
+
+        def wait_for_timeout(self, ms):
+            waits.append(ms)
+
+        def query_selector(self, selector):
+            return object() if selector == "text=ID - 1110033464" else None
+
+    page = FlakyPage()
+    assert aa._open_authed_preview(page, "1110033464", attempts=3) is True
+    assert page.gotos == 3
+    assert waits == [3000, 3000, 6000]
+
+
+def test_open_authed_preview_raises_non_transient_or_exhausted_errors():
+    class BrokenPage:
+        def __init__(self, exc):
+            self.exc = exc
+            self.gotos = 0
+
+        def goto(self, url, **kw):
+            self.gotos += 1
+            raise self.exc
+
+        def wait_for_timeout(self, ms):
+            pass
+
+    fatal = BrokenPage(RuntimeError("Target page, context or browser has been closed"))
+    with pytest.raises(RuntimeError, match="closed"):
+        aa._open_authed_preview(fatal, "1110033464", attempts=3)
+    assert fatal.gotos == 1
+
+    transient = BrokenPage(RuntimeError("Page.goto: net::ERR_NETWORK_CHANGED"))
+    with pytest.raises(RuntimeError, match="ERR_NETWORK_CHANGED"):
+        aa._open_authed_preview(transient, "1110033464", attempts=3)
+    assert transient.gotos == 3
+
+
 # --- Preview layout, Respond readiness, closed-mid-capture salvage, and timeout evidence ---
 
 
@@ -491,12 +612,31 @@ def test_overflow_action_does_not_bypass_permission_denial(preview_seam, monkeyp
 
 @pytest.mark.parametrize(
     "body,outcome",
-    [(PUBLIC_SECTOR, "public_sector_disabled"), (CLOSED, "closed"), (DENIED, "denied")],
+    [
+        (PUBLIC_SECTOR, "public_sector_disabled"),
+        (CLOSED, "closed"),
+        (DENIED, "denied"),
+        (
+            "We're sorry - a system error has occurred. Why the Error Occurred "
+            "Another user might be editing the information you tried to access. "
+            "What You Can Do Return to the Ariba login page to log in again.",
+            "system_error",
+        ),
+    ],
 )
 def test_post_respond_distinguishes_explicit_source_rejections(body, outcome):
     page = _FakePage(body=body.replace(" ", "\u00a0"))
     assert aa._wait_post_respond(page, _FakeControl(visible=False), timeout_ms=3000) == outcome
     assert page.elapsed == 0
+
+
+def test_capture_event_raises_ariba_system_error_with_evidence(preview_seam, monkeypatch):
+    dest, _, calls = preview_seam
+    monkeypatch.setattr(aa, "_wait_post_respond", lambda *a: "system_error")
+    with pytest.raises(aa.AribaSystemError, match="SAP Ariba system error after Respond"):
+        aa.capture_event(_TimedOutPage(), PREVIEW_EVENT, dest)
+    assert calls == []
+    assert any(p.suffix == ".html" for p in (dest / aa.RESPOND_TIMEOUT_DIRNAME).iterdir())
 
 
 @pytest.mark.parametrize(
@@ -553,10 +693,14 @@ def test_supported_training_events_are_captured(training_capture, conn, doc, rfx
         ("5999999999", "1110009999", DENIED),
         ("3861692164", "15346406", "Unknown loading failure"),
         ("3861692164", "15346406", "Register/Login"),
+        ("3861692164", "15346406", "We're sorry - a system error has occurred."),
         ("3861692164", "unexpected-posting", PUBLIC_SECTOR),
     ],
 )
-def test_real_procurement_and_mismatched_identity_remain_failures(training_capture, doc, rfx, body):
+def test_real_procurement_and_mismatched_identity_remain_failures(
+    training_capture, monkeypatch, doc, rfx, body
+):
+    monkeypatch.setattr(aa, "_SYSTEM_ERROR_BACKOFF_S", (0.0,))
     count, failures, notices = training_capture(doc, rfx, body)
     assert count == 0 and len(failures) == 1 and not notices
     assert failures[0][0] == f"ariba:Doc{doc}"
