@@ -23,11 +23,7 @@ from lxml import html as lxml_html
 
 from toronto_bids import config
 from toronto_bids.models import BackgroundPdf
-from toronto_bids.sources.trca_board import (
-    _PERMANENT_HTTP_STATUSES,
-    _download_failure,
-    _pdftotext,
-)
+from toronto_bids.sources.trca_board import _download_failure, _pdftotext
 from toronto_bids.store import db
 
 _TPSB_HOSTS = frozenset({"tpsb.ca", "www.tpsb.ca"})
@@ -268,7 +264,7 @@ def download_tpsb_reports(
         try:
             blob = http.get_bytes(url)
         except httpx.HTTPStatusError as exc:
-            if exc.response.status_code in _PERMANENT_HTTP_STATUSES:
+            if exc.response.status_code in db.PERMANENT_HTTP_STATUSES:
                 db.upsert_row(
                     conn,
                     BackgroundPdf(url=url, kind="agency_board"),

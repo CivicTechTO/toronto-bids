@@ -3,6 +3,8 @@
 from pathlib import Path
 from urllib.parse import quote
 
+import httpx
+
 from toronto_bids import config
 from toronto_bids.linking.document_number import normalize_document_number
 from toronto_bids.models import BackgroundPdf
@@ -79,9 +81,12 @@ def download_award_summaries(conn, http, dest_dir=None, log=lambda _m: None, fai
     dest_dir = dest_dir if dest_dir is not None else config.AWARD_SUMMARY_DIR
     have = set()
     for r in conn.execute(
-        "SELECT url, kind, local_path, text FROM background_pdf WHERE sha256 IS NOT NULL"
+        "SELECT url, kind, local_path, text, http_status FROM background_pdf "
+        "WHERE sha256 IS NOT NULL OR http_status IN (404, 410)"
     ):
-        if r["kind"] != "award_summary" or _held_award_summary_is_valid(r, log=log):
+        if r["http_status"] in db.PERMANENT_HTTP_STATUSES:
+            have.add(r["url"])
+        elif r["kind"] != "award_summary" or _held_award_summary_is_valid(r, log=log):
             have.add(r["url"])
     log("  award summary forms: querying the portal")
     records = fetch_awarded_records(http, log=log)
@@ -111,8 +116,38 @@ def download_award_summaries(conn, http, dest_dir=None, log=lambda _m: None, fai
                 ),
                 overwrite=True,
             )
+            conn.execute("UPDATE background_pdf SET http_status=NULL WHERE url=?", (url,))
             conn.commit()
             stored += 1
+        except httpx.HTTPStatusError as exc:
+            conn.rollback()
+            bin_id = url.rsplit("/", 1)[-1]
+            if exc.response.status_code in db.PERMANENT_HTTP_STATUSES:
+                db.upsert_row(
+                    conn,
+                    BackgroundPdf(
+                        url=url,
+                        kind="award_summary",
+                        reference=None,
+                        document_number=normalize_document_number(
+                            rec.get("Solicitation_Document_Number")
+                        ),
+                    ),
+                    overwrite=False,
+                )
+                conn.execute(
+                    "UPDATE background_pdf SET http_status=?, last_seen=datetime('now') WHERE url=?",
+                    (exc.response.status_code, url),
+                )
+                conn.commit()
+                log(
+                    f"    warning: permanent HTTP {exc.response.status_code} for {bin_id}; "
+                    f"marked unavailable"
+                )
+            else:
+                log(f"    skipped {bin_id}: {exc}")
+                if failures is not None:
+                    failures.append((f"award_summary_download:{bin_id}", str(exc)))
         except Exception as exc:  # noqa: BLE001
             conn.rollback()
             bin_id = url.rsplit("/", 1)[-1]

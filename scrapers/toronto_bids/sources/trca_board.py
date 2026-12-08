@@ -146,7 +146,7 @@ class _DeferredDownloads(RuntimeError):
     """The source requested backoff; leave the rest queued for a later run."""
 
 
-_PERMANENT_HTTP_STATUSES = frozenset({404, 410})
+_PERMANENT_HTTP_STATUSES = db.PERMANENT_HTTP_STATUSES
 
 
 class _PermanentHttpError(RuntimeError):

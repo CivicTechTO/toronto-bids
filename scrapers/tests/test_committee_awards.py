@@ -183,3 +183,33 @@ def test_store_committee_bids_returns_bids_written(conn, monkeypatch):
 
     monkeypatch.setattr(extraction, "extract_and_backfill", lambda _c, corpus, **_kw: {"bids_written": 4 if corpus == "committee" else 0})
     assert store_committee_bids(conn) == 4
+
+
+def test_download_committee_reports_records_permanent_404_and_skips_rerun(
+    conn, tmp_path, monkeypatch
+):
+    import httpx
+    from toronto_bids.sources import committee_awards as mod
+
+    monkeypatch.setattr(mod, "COMMITTEE_REPORTS_DIR", tmp_path / "committee_award")
+    dead_url = "https://example/dead.pdf"
+    requested = []
+
+    class FakeHttp:
+        def get_bytes(self, url):
+            requested.append(url)
+            req = httpx.Request("GET", url)
+            raise httpx.HTTPStatusError("404", request=req, response=httpx.Response(404, request=req))
+
+    logs = []
+    assert mod.download_committee_reports(conn, FakeHttp(), {dead_url: "4000000099"}, log=logs.append) == 0
+    assert requested == [dead_url]
+    assert any("HTTP 404" in line and dead_url in line for line in logs)
+    row = conn.execute(
+        "SELECT sha256, http_status, document_number FROM background_pdf WHERE url=?", (dead_url,)
+    ).fetchone()
+    assert tuple(row) == (None, 404, "4000000099")
+
+    requested.clear()
+    assert mod.download_committee_reports(conn, FakeHttp(), {dead_url: "4000000099"}) == 0
+    assert requested == []
