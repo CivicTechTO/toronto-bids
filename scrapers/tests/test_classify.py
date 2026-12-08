@@ -42,6 +42,19 @@ def test_default_classifier_distinguishes_procurement_from_permit():
     assert clf.is_confidently_non_procurement(PERMIT_TEXT)
 
 
+def test_default_classifier_handles_long_preamble_and_governance_reports():
+    clf = default_classifier()
+    long_preamble = ("ROUTINE BACKGROUND INFORMATION AND CONTEXT.\n" * 120)  # > 5,000 chars
+    assert not clf.is_confidently_non_procurement(long_preamble + PROCUREMENT_TEXT)
+    governance_text = (
+        "STAFF REPORT\n2026 Annual Operating Budget and Strategic Plan Update\n"
+        "To: Board of Directors\nRECOMMENDATION: THAT the Board receive the 2026 "
+        "year-to-date operating variance report and financial statements for information.\n"
+        "Quarter 3 revenues were 2.4% above plan due to higher visitor attendance.\n"
+    )
+    assert clf.is_confidently_non_procurement(governance_text)
+
+
 def _insert(conn, url, sha, text, kind="agency_board"):
     conn.execute(
         "INSERT INTO background_pdf (url, kind, sha256, text) VALUES (?, ?, ?, ?)",
