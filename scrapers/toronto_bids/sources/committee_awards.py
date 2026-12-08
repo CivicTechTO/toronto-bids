@@ -7,6 +7,7 @@ import pathlib
 import re
 import subprocess
 
+import httpx
 from lxml import html as _html
 
 from toronto_bids import config
@@ -171,7 +172,8 @@ def download_committee_reports(conn, http, url_map: dict, log=lambda _m: None) -
     have = {
         r["url"]
         for r in conn.execute(
-            "SELECT url FROM background_pdf WHERE kind='committee_award' AND sha256 IS NOT NULL"
+            "SELECT url FROM background_pdf WHERE kind='committee_award' "
+            "AND (sha256 IS NOT NULL OR http_status IN (404, 410))"
         )
     }
     n = 0
@@ -180,6 +182,29 @@ def download_committee_reports(conn, http, url_map: dict, log=lambda _m: None) -
             continue
         try:
             blob = http.get_bytes(url)
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code in db.PERMANENT_HTTP_STATUSES:
+                db.upsert_row(
+                    conn,
+                    BackgroundPdf(
+                        url=url,
+                        document_number=document_number,
+                        kind="committee_award",
+                    ),
+                    overwrite=False,
+                )
+                conn.execute(
+                    "UPDATE background_pdf SET http_status=?, last_seen=datetime('now') WHERE url=?",
+                    (exc.response.status_code, url),
+                )
+                conn.commit()
+                log(
+                    f"  committee warning: permanent HTTP {exc.response.status_code} for {url}; "
+                    f"marked unavailable"
+                )
+                continue
+            log(f"  committee skip {url}: {exc}")
+            continue
         except Exception as exc:  # noqa: BLE001
             log(f"  committee skip {url}: {exc}")
             continue
@@ -200,6 +225,7 @@ def download_committee_reports(conn, http, url_map: dict, log=lambda _m: None) -
             ),
             overwrite=True,
         )
+        conn.execute("UPDATE background_pdf SET http_status=NULL WHERE url=?", (url,))
         conn.commit()
         n += 1
         log(f"  committee report {n}: {url}")

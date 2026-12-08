@@ -346,3 +346,64 @@ def test_enrich_awards_standalone_exits_nonzero_on_rejected_download(
     # Valid sibling form was still archived.
     urls = {r[0] for r in conn.execute("SELECT url FROM background_pdf")}
     assert urls == {mod._UPLOAD + "goodpdf"}
+
+
+@pytest.mark.parametrize("status", [404, 410])
+def test_download_award_summaries_records_permanent_404_and_410_without_failing(
+    conn, tmp_path, status
+):
+    import shutil
+    from pathlib import Path
+    import httpx
+    from toronto_bids.sources import award_summary as mod
+
+    if shutil.which("pdftotext") is None:
+        pytest.skip("needs pdftotext")
+
+    valid_pdf = (Path(__file__).parent / "fixtures" / "tiny.pdf").read_bytes()
+    records = [
+        {
+            "Solicitation_Document_Number": "Doc1000000020",
+            "uploadedFilesStaff": [{"bin_id": "deadform", "name": "Award Summary Form.pdf"}],
+        },
+        {
+            "Solicitation_Document_Number": "Doc1000000021",
+            "uploadedFilesStaff": [{"bin_id": "liveform", "name": "Award Summary Form.pdf"}],
+        },
+    ]
+    fetched = []
+
+    class FakeHttp:
+        def get_json(self, _url):
+            return {"value": records, "@odata.count": len(records)}
+
+        def get_bytes(self, url):
+            fetched.append(url)
+            if url.endswith("deadform"):
+                req = httpx.Request("GET", url)
+                raise httpx.HTTPStatusError(
+                    str(status), request=req, response=httpx.Response(status, request=req)
+                )
+            return valid_pdf
+
+    failures, logs = [], []
+    stored = mod.download_award_summaries(
+        conn, FakeHttp(), dest_dir=tmp_path, log=logs.append, failures=failures
+    )
+    assert stored == 1
+    assert failures == []
+    assert any(f"HTTP {status}" in line and "deadform" in line for line in logs)
+    row = conn.execute(
+        "SELECT sha256, http_status, document_number FROM background_pdf WHERE url=?",
+        (mod._UPLOAD + "deadform",),
+    ).fetchone()
+    assert tuple(row) == (None, status, "1000000020")
+
+    # Second run does not retry the permanently absent award summary form.
+    fetched.clear()
+    failures2 = []
+    assert mod.download_award_summaries(
+        conn, FakeHttp(), dest_dir=tmp_path, failures=failures2
+    ) == 0
+    assert failures2 == []
+    assert fetched == []
