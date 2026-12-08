@@ -502,24 +502,121 @@ def test_bid_upgrade_preserves_rows(tmp_path):
         conn.close()
 
 
-def test_init_db_drops_retired_tables_and_preserves_core_rows(tmp_path):
+def test_init_db_drops_retired_tables_and_strips_procurement_fks(tmp_path):
     path = tmp_path / "prod.sqlite"
+    old = sqlite3.connect(path)
+    old.executescript("""
+        PRAGMA foreign_keys = ON;
+        CREATE TABLE procurement (id INTEGER PRIMARY KEY AUTOINCREMENT, merged_into INTEGER REFERENCES procurement(id));
+        CREATE TABLE buyer (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE, name TEXT);
+        CREATE TABLE solicitation (
+            document_number TEXT PRIMARY KEY,
+            title TEXT,
+            source TEXT,
+            title_source TEXT,
+            publisher_identity_json TEXT,
+            publisher_award_identity_json TEXT,
+            procurement_id INTEGER REFERENCES procurement(id),
+            first_seen TEXT NOT NULL DEFAULT '2024-01-01 00:00:00',
+            last_seen TEXT NOT NULL DEFAULT '2024-01-01 00:00:00'
+        );
+        CREATE TABLE award (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            document_number TEXT NOT NULL,
+            supplier_name_raw TEXT,
+            supplier_id INTEGER,
+            award_amount TEXT,
+            award_amount_numeric REAL,
+            award_amount_labelled REAL,
+            award_amount_verdict TEXT,
+            award_date TEXT,
+            source TEXT,
+            procurement_id INTEGER REFERENCES procurement(id),
+            first_seen TEXT NOT NULL DEFAULT '2024-01-01 00:00:00',
+            last_seen TEXT NOT NULL DEFAULT '2024-01-01 00:00:00'
+        );
+        CREATE TABLE portal_listing (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            buyer_id INTEGER NOT NULL REFERENCES buyer(id),
+            portal_url TEXT NOT NULL,
+            native_ref TEXT,
+            title TEXT,
+            status TEXT,
+            posted_date TEXT,
+            closing_date TEXT,
+            source TEXT,
+            procurement_id INTEGER REFERENCES procurement(id),
+            first_seen TEXT NOT NULL DEFAULT '2024-01-01 00:00:00',
+            last_seen TEXT NOT NULL DEFAULT '2024-01-01 00:00:00',
+            UNIQUE (buyer_id, portal_url)
+        );
+        CREATE TABLE bonfire_document (
+            id INTEGER PRIMARY KEY,
+            buyer_id INTEGER,
+            portal_url TEXT,
+            FOREIGN KEY (buyer_id, portal_url) REFERENCES portal_listing(buyer_id, portal_url)
+        );
+        CREATE TABLE background_pdf (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            url TEXT NOT NULL UNIQUE,
+            reference TEXT,
+            document_number TEXT,
+            kind TEXT,
+            local_path TEXT,
+            sha256 TEXT,
+            text TEXT,
+            award_review_context_json TEXT,
+            procurement_id INTEGER REFERENCES procurement(id),
+            first_seen TEXT NOT NULL DEFAULT '2024-01-01 00:00:00',
+            last_seen TEXT NOT NULL DEFAULT '2024-01-01 00:00:00'
+        );
+        CREATE TABLE city_bid_evidence (proof_sha256 TEXT PRIMARY KEY);
+        CREATE TABLE agency_derivation (id INTEGER PRIMARY KEY);
+        CREATE TABLE published_award (source_key TEXT PRIMARY KEY);
+
+        INSERT INTO procurement (id) VALUES (1);
+        INSERT INTO buyer (id, slug, name) VALUES (1, 'trca', 'TRCA');
+        INSERT INTO solicitation (document_number, title, source, title_source, publisher_identity_json, procurement_id, first_seen)
+        VALUES ('5672751291', 'Real Project', 'odata', 'bid_award_panel', '{}', 1, '2023-05-01 00:00:00');
+        INSERT INTO award (id, document_number, supplier_name_raw, award_amount, source, procurement_id, first_seen)
+        VALUES (77, '5672751291', 'Acme Inc.', '$100.00', 'odata', 1, '2023-05-02 00:00:00');
+        INSERT INTO portal_listing (id, buyer_id, portal_url, title, source, procurement_id, first_seen)
+        VALUES (12, 1, 'https://trca.bidsandtenders.ca/1', 'Bridge', 'bids_tenders', 1, '2023-05-03 00:00:00');
+        INSERT INTO bonfire_document VALUES (1, 1, 'https://trca.bidsandtenders.ca/1');
+        INSERT INTO background_pdf (id, url, kind, award_review_context_json, procurement_id, first_seen)
+        VALUES (5, 'https://example.com/a.pdf', 'agency_board', '{}', 1, '2023-05-04 00:00:00');
+        UPDATE sqlite_sequence SET seq = 200 WHERE name = 'award';
+    """)
+    old.commit()
+    old.close()
+
     conn = db.connect(path)
     try:
         db.init_db(conn)
-        db.upsert_row(conn, Solicitation("5672751291", title="Real Project", source="odata"), overwrite=True)
-        conn.executescript("""
-            CREATE TABLE procurement (id INTEGER PRIMARY KEY);
-            CREATE TABLE city_bid_evidence (proof_sha256 TEXT PRIMARY KEY);
-            CREATE TABLE agency_derivation (id INTEGER PRIMARY KEY);
-            CREATE TABLE published_award (source_key TEXT PRIMARY KEY);
-            INSERT INTO procurement VALUES (1);
-        """)
-        conn.commit()
+        # Re-running init_db must be a clean no-op.
         db.init_db(conn)
+
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        assert not ({"procurement", "city_bid_evidence", "agency_derivation", "published_award"} & tables)
-        assert conn.execute("SELECT title FROM solicitation WHERE document_number='5672751291'").fetchone()[0] == "Real Project"
+        assert not ({"procurement", "bonfire_document", "city_bid_evidence", "agency_derivation", "published_award"} & tables)
+        assert "procurement_id" not in {r[1] for r in conn.execute("PRAGMA table_info(solicitation)")}
+        assert "publisher_identity_json" not in {r[1] for r in conn.execute("PRAGMA table_info(solicitation)")}
+        assert "award_review_context_json" not in {r[1] for r in conn.execute("PRAGMA table_info(background_pdf)")}
+        assert conn.execute("PRAGMA foreign_key_list(solicitation)").fetchall() == []
+        assert conn.execute("PRAGMA foreign_key_list(award)").fetchall() == []
+        assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
+
+        # Existing data, timestamps, and autoincrement sequences survived.
+        sol = conn.execute("SELECT title, title_source, first_seen FROM solicitation WHERE document_number='5672751291'").fetchone()
+        assert tuple(sol) == ("Real Project", "bid_award_panel", "2023-05-01 00:00:00")
+        aw = conn.execute("SELECT id, supplier_name_raw, first_seen FROM award WHERE id=77").fetchone()
+        assert tuple(aw) == (77, "Acme Inc.", "2023-05-02 00:00:00")
+
+        # Subsequent writes succeed with PRAGMA foreign_keys = ON (no dangling procurement FK).
+        db.upsert_row(conn, Solicitation("5672751291", title="Real Project", status="Awarded", source="odata"), overwrite=True)
+        db.upsert_row(conn, Award("5672751291", supplier_name_raw="New Vendor", award_amount="$50.00", source="odata"), overwrite=True)
+        conn.commit()
+        new_id = conn.execute("SELECT id FROM award WHERE supplier_name_raw='New Vendor'").fetchone()[0]
+        assert new_id == 201
     finally:
         conn.close()
 
