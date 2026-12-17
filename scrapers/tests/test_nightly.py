@@ -721,6 +721,25 @@ def test_nightly_batches_uncached_work_and_reports_pending(nightly, monkeypatch,
     assert not batching_enabled()
 
 
+def test_nightly_openai_ignores_leftover_claude_batch_queue(nightly, monkeypatch, tmp_path):
+    from toronto_bids.batch_extraction import BatchQueue
+
+    monkeypatch.setenv("TB_LLM_PROVIDER", "openai")
+    queue = BatchQueue(tmp_path / "llm-usage.sqlite", api_key="unused")
+    conn = queue._connect()
+    try:
+        with conn:
+            conn.execute(
+                "INSERT INTO batch_job (id, version, body, status, error) VALUES ('j1', 'v1', '{}', 'failed', 'credit')"
+            )
+            conn.execute(
+                "INSERT INTO batch_document (id, sha256, version, jobs, status) VALUES ('d1', 's1', 'v1', '[\"j1\"]', 'waiting')"
+            )
+    finally:
+        conn.close()
+    assert nightly() == 0
+
+
 def test_nightly_merx_counts_actual_bid_and_award_growth(nightly, monkeypatch, conn):
     from toronto_bids.buyers import seed_buyers
     from toronto_bids.models import AgencyAward, AgencyBid

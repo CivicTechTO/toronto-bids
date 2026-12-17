@@ -72,6 +72,8 @@ def test_validate_extraction_accepts_good_response():
         ({"contracts": [{"reference": "R", "awards": None}]}, "awards"),
         ({"contracts": [{"reference": "R", "bids": ["Acme"]}]}, "Bid"),
         ({"contracts": [{"reference": "R", "bids": [{"amount_raw": "$100"}], "awards": []}]}, "supplier_name"),
+        ({"contracts": [{"reference": "R", "bids": [{"supplier_name": ""}], "awards": []}]}, "supplier_name"),
+        ({"contracts": [{"reference": "R", "bids": [{"supplier_name": "  ", "amount_raw": None}], "awards": []}]}, "supplier_name"),
         ({"contracts": [{"reference": "R", "awards": ["Acme"]}]}, "Award"),
         ({"contracts": [{"reference": "R", "awards": [{"amount_raw": "$100"}]}]}, "supplier_name"),
         ({"contracts": [{"reference": "R", "awards": [{"supplier_name": ""}]}]}, "supplier_name"),
@@ -82,6 +84,25 @@ def test_validate_extraction_rejects_invalid_shapes(bad, match):
 
     with pytest.raises(ValueError, match=match):
         validate_extraction(bad)
+
+
+def test_validate_extraction_normalizes_blank_bidder_with_amount():
+    from toronto_bids.extract import UNNAMED_BIDDER, validate_extraction
+
+    data = {
+        "contracts": [
+            {
+                "reference": "26ECS-BE-13SB",
+                "bids": [
+                    {"supplier_name": "Limen Const. Ltd.", "amount_raw": "$52,988,603.75", "rank": 1},
+                    {"supplier_name": "", "amount_raw": "$73,571,824.34", "rank": 6},
+                ],
+                "awards": [{"supplier_name": "Limen Const. Ltd.", "amount_raw": "$63,586,324.50"}],
+            }
+        ]
+    }
+    validated = validate_extraction(data)
+    assert validated["contracts"][0]["bids"][1]["supplier_name"] == UNNAMED_BIDDER
 
 
 def test_parse_llm_response_extracts_content():

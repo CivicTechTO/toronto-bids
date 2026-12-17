@@ -45,9 +45,9 @@ def rows(client):
         return conn.execute("SELECT charged_microdollars, status FROM request").fetchall()
 
 
-def test_default_uses_direct_key_and_never_openrouter(monkeypatch, tmp_path):
+def test_anthropic_provider_uses_direct_key_and_never_openrouter(monkeypatch, tmp_path):
     monkeypatch.setattr("toronto_bids.config.DATA_DIR", tmp_path)
-    with patch.dict("os.environ", {"OPENROUTER_API_KEY": "legacy-key"}, clear=True):
+    with patch.dict("os.environ", {"TB_LLM_PROVIDER": "anthropic", "OPENROUTER_API_KEY": "legacy-key"}, clear=True):
         with pytest.raises(ValueError, match="ANTHROPIC_API_KEY"):
             ExtractionClient()
         with patch.dict("os.environ", {"ANTHROPIC_API_KEY": "direct-key"}):
