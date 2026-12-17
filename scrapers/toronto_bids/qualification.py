@@ -369,7 +369,7 @@ def _evaluate(doc, attempt, base, *, projection=None):
         row["contract_omissions"] = list((expected_refs - actual_refs).elements())
         row["contract_extras"] = list((actual_refs - expected_refs).elements())
         row["count_discrepancies"] = []
-        flags = check_declared_counts(extraction)
+        flags = _count_review_flags(extraction)
         row['source_count_checks'] = []
         row['count_declaration_errors'] = []
         for source_count in doc.get('source_counts', []):
@@ -549,6 +549,17 @@ def qualification_report(cohort_path, run_paths):
                           and r.get('dispatch') != 'prepared' for r in all_rows)}}
 
 
+def _count_review_flags(extraction):
+    """Distinguish repeated shortfalls without invalidating unique legacy reviews."""
+    indexed = [(index, flag) for index, contract in enumerate(extraction["contracts"])
+               for flag in check_declared_counts({"contracts": [contract]})]
+    counts = Counter(identity(flag) for _, flag in indexed)
+    # References can repeat or be absent. The full response hash already binds
+    # contract order, so its zero-based index distinguishes even identical rows.
+    return [{**flag, "contract_index": index} if counts[identity(flag)] > 1 else flag
+            for index, flag in indexed]
+
+
 def count_review_resolved(review, text):
     return bool(isinstance(review, dict) and isinstance(review.get("reason"), str) and review["reason"].strip()
                 and isinstance(review.get("evidence"), list) and review["evidence"]
@@ -578,9 +589,13 @@ def count_discrepancy_report(conn, *, reviews=None):
         url, sha256, text, raw = row
         try:
             result = validate_extraction(json.loads(raw))
-            for flag in check_declared_counts(result):
+            flags = _count_review_flags(result)
+            if not flags:
+                continue
+            response_sha256 = identity(result)
+            for flag in flags:
                 key = identity({"document_sha256": sha256, "prompt_version": EXTRACTOR_VERSION,
-                                "response_sha256": identity(result), "flag": flag})
+                                "response_sha256": response_sha256, "flag": flag})
                 review = reviews.get(key)
                 findings.append({"url": url, "document_sha256": sha256,
                                  "prompt_version": EXTRACTOR_VERSION, **flag,

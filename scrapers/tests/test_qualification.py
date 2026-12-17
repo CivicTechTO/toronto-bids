@@ -227,6 +227,27 @@ def test_independent_source_count_finds_shortfall_when_model_omits_declaration(c
     assert row['count_discrepancies'][0]['basis'] == 'independent_source'
 
 
+def test_trial_count_review_cannot_clear_a_second_identical_shortfall(cohort):
+    path, data = cohort
+    doc = data["documents"][0]
+    value = attempt(doc)
+    contracts = value["extraction"]["contracts"]
+    contracts[0]["declared_submissions"] = 2
+    contracts.append(copy.deepcopy(contracts[0]))
+    value["provenance"]["response_sha256"] = identity(value["extraction"])
+    value["raw_response"]["content"][0]["text"] = json.dumps(value["extraction"])
+    run = run_file(path, "duplicates", {"sample": value})
+    row = qualification_report(path, [run])["runs"][0]["documents"][0]
+    first, second = row["count_discrepancies"]
+    assert first["review_key"] != second["review_key"]
+    doc["count_reviews"] = {first["review_key"]: {
+        "disposition": "published_subset", "reason": "One supplier named.", "evidence": ["Supplier Ltd."]
+    }}
+    path.write_text(json.dumps(data))
+    row = qualification_report(path, [run])["runs"][0]["documents"][0]
+    assert [f["resolved"] for f in row["count_discrepancies"]] == [True, False]
+
+
 def test_mode_agreement_is_reported_only_for_matching_known_requests(cohort):
     path, data = cohort
     doc = data['documents'][0]
@@ -321,6 +342,32 @@ def test_runtime_shortfalls_have_source_bound_reviews_without_changing_facts(con
     changed["contracts"][0]["declared_submissions"] = 5
     mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps(changed))
     assert count_discrepancy_report(conn, reviews=reviews)["unresolved"] == 1
+
+
+def test_runtime_count_reviews_bind_repeated_shortfalls_to_one_contract(conn):
+    value = {"contracts": [
+        {}, {"reference": None, "title": "Toner", "declared_submissions": 2},
+        {}, {"reference": None, "title": "Fencing", "declared_submissions": 2},
+        {"reference": None, "title": "Roofing", "declared_submissions": 4},
+    ]}
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash','Toner and Roofing')")
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps(value))
+    # Historical report keys for this exact response. Only Roofing was unambiguous.
+    ambiguous = "05d2b811b09f23c59e7166951317d8064e6b98a1860cc467fe059b70a0ac8ee5"
+    unique = "ef539b9992c6c9d1604bff2e9477d4be88fecb5a051ea711ec4c11d3854d9c41"
+    reviews = {key: {"disposition": "unpublished_bidders", "reason": "No bidder names.",
+                     "evidence": [name]} for key, name in [(ambiguous, "Toner"), (unique, "Roofing")]}
+    report = count_discrepancy_report(conn, reviews=reviews)
+    assert report["unused_review_keys"] == [ambiguous]
+    assert [f["resolved"] for f in report["findings"]] == [False, False, True]
+    toner, fencing, roofing = report["findings"]
+    assert [toner["contract_index"], fencing["contract_index"]] == [1, 3]
+    assert toner["review_key"] != fencing["review_key"]
+    assert roofing["review_key"] == unique
+    reviews[toner["review_key"]] = reviews.pop(ambiguous)
+    report = count_discrepancy_report(conn, reviews=reviews)
+    assert report["unused_review_keys"] == []
+    assert [f["resolved"] for f in report["findings"]] == [True, False, True]
 
 
 def test_packaged_cohort_loads_and_report_is_reproducible():
