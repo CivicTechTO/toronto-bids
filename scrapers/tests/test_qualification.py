@@ -562,16 +562,16 @@ def test_all_december_count_decisions_cover_distinct_contracts_and_complete_name
     docs = Path(__file__).resolve().parents[2] / "docs"
     reviews = json.loads((docs / "research/runtime-count-reviews-2026-12-17.json").read_text())
     dated = {k: v for k, v in reviews.items() if "flag" in v}
-    assert len(dated) == len({(v["url"], v["contract_index"]) for v in dated.values()}) == 1065
-    assert sum(len(v["evidence"]) for v in dated.values()) == 5300
+    assert len(dated) == len({(v["url"], v["contract_index"]) for v in dated.values()}) == 1068
+    assert sum(len(v["evidence"]) for v in dated.values()) == 5313
     assert sum(len(v.get("supporting_report", {}).get("evidence", [])) for v in dated.values()) == 21
     assert sum(len(v.get("url_aliases", [])) for v in dated.values()) == 2
     assert sum("vendor_column" in v for v in dated.values()) == 109
     assert sum("named_bidders" in v for v in dated.values()) == 69
     assert sum(v["disposition"] == "shared_declaration" for v in dated.values()) == 5
     assert sum("minutes_pdf_sha256" in v for v in dated.values()) == 9
-    assert sum(v["flag"]["declared"] for v in dated.values()) == 6213
-    assert sum(v["flag"]["actual"] for v in dated.values()) == 1250
+    assert sum(v["flag"]["declared"] for v in dated.values()) == 6222
+    assert sum(v["flag"]["actual"] for v in dated.values()) == 1253
     for key, review in dated.items():
         assert key == identity({k: review[k] for k in ("document_sha256", "prompt_version", "response_sha256", "flag")})
         assert len(bytes.fromhex(review["text_sha256"])) == 32

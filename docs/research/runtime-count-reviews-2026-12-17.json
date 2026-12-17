@@ -39621,5 +39621,107 @@
         "3-Oct-2025 RFQ 25181-PP 5 5 $729,024.01 CCTV upgrade projects Paladin Technologies 16 weeks 61 Pelham Park Gardens FM"
       ]
     }
+  },
+  "031cb22cad045c46751928424f4c60ac0deee695b72ee690e914619c2a9589d8": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "Ontario OSS #00586437 drew four bids in the Office Products and Print and Copy Paper category. The City explicitly calls Novexco Inc. its recommended bidder or proponent and identifies the firm as the highest scoring proponent. That is the only named submission in the report and matches the sole cached bid.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2017/ba/bgrd/backgroundfile-105209.pdf",
+    "document_sha256": "5bce304b05b93dff3ddaa743a2acaf31410f10f8f9f5ea501fdedbfa22550004",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "45271c44b0f5ee05dec04c525df9aa0648f81d893b5598dbabc88fb8c8dd9b00",
+    "flag": {
+      "reference": "Province of Ontario Request for Bid OSS #00586437",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "text_sha256": "d0ec45e0eeb9841b3dfc957e5a9a10e293e3ace6d8acb2bf4d85a17f727cc0e5",
+    "contract_index": 0,
+    "named_bidder": "Novexco Inc.",
+    "evidence_pages": [
+      1,
+      2,
+      2,
+      3
+    ],
+    "evidence": [
+      "Call Number: Province of Ontario Request for Bid OSS #00586437 Description: For the non-exclusive supply and delivery of Office Supplies and Related Products from the date of award to April 30, 2020, with the option to renew the Contract for two (2), additional, separate, optional year periods. Recommended Bidder or Proponent: Novexco Inc. Contract Award Value: $15,037,501 net of all applicable taxes and charges",
+      "CALL SUMMARY Call Issued: November 8, 2016 Call Closed: January 25, 2017 Number of Addenda Issued: Nine (9) Number of Bids: Four (4) (Office Products and Print and Copy Paper category)",
+      "COMMENTS The City of Toronto is utilizing the Province of Ontario's Vendor of Record (VOR), subject to the authority of the Bid Award Panel to award a Contract with Novexco Inc. A cost-benefit analysis for the existing VOR was undertaken in support of the recommended approach. Leveraging the Province of Ontario's VOR reduces the City's effort required to issue a Competitive Call.",
+      "a. The firm recommended for award is the highest scoring Proponent based on the evaluation criteria included in the Call and meeting the requirements of the Call; b. The resulting contract between the public body and the supplier stipulates that the same goods and/or services be made available to other public bodies which include the City at the same price as provided by the supplier to the initiating public body; c. The same goods and/or services will be made available to the City for the same or better price than the price that is to be paid by the public body; d. the appropriate Division has reviewed the VOR's submission and found the price to be reasonable, within available budget and concurs with the recommendation;"
+    ],
+    "other_material_issues": [
+      "Toronto is using the provincial vendor arrangement. The category count gives no separate count of City bids. The report lists recommended contract and option values without a separate submitted price."
+    ]
+  },
+  "b0763eb2c07757ea8a8ff7da870cf818f23e2855f6769e77cae766816b2778ec": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "Hamilton RFT C5-02-20 received two bids. Toronto names Ontario Medical Supply as the firm on the Hamilton contract and as the supplier it recommends. The report calls that firm the highest scoring proponent. The one named submission matches the sole cached bidder.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2022/ba/bgrd/backgroundfile-222894.pdf",
+    "document_sha256": "7bc29492f704a36fd5f455b643f7b55862df88f5265bf9015bce896f8fc42ad9",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "850abfe4a83619affc4ec199290b87bd83199854a74dcbf581cdcdcc7d9f6b0d",
+    "flag": {
+      "reference": "C5-02-20",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "text_sha256": "a2ef343213393296678b3dabe9e7e7a1c6cacccdbcb1f8d799bedaca35e42bd4",
+    "contract_index": 0,
+    "named_bidder": "Ontario Medical Supply",
+    "evidence_pages": [
+      1,
+      1,
+      2,
+      3,
+      4
+    ],
+    "evidence": [
+      "Solicitation Number: The City of Hamilton Request for Tender (RFT) Number C5-02-20 Description After reviewing The City of Hamilton's Request for Tender (RFT) Number C5-02-20, Toronto Paramedic Services Division will leverage this City of Hamilton contract with Ontario Medical Supply and enter into an agreement with Ontario Medical Supply for the non-exclusive provision and delivery of pharmaceuticals, information, advice, problemsolving and in-service assistance to support the City of Toronto’s Paramedic Services Division operations, from April 1, 2022 to October 31, 2022, with the option in favor of the City to renew the contract for three (3) additional separate one (1) year periods, at the sole discretion of the City and subject to budget approvals.",
+      "Recommended Supplier:",
+      "Ontario Medical Supply Initial Contract Award Value: (April 01 to October 31, 2022) $876,027 net of all applicable taxes and charges (including 25% for miscellaneous items) $989,911 including HST and all applicable charges",
+      "SOLICITATION SUMMARY Solicitation Issued: August 18, 2020 2020 Number of Addenda Issued: Seven (7) Number of Bids: Two (2) Solicitation Closed: September 25,",
+      "The City of Toronto is leveraging the City of Hamilton contract for the recommended award, as per the Toronto Municipal Code, Chapter 195-6.6 - Procurement of same goods and services as a public body. For the recommended contract award, the following requirements have been met: a. The firm recommended for award is the highest scoring Proponent based on the evaluation criteria included in the Call and meeting the requirements of the Call and City of Toronto; b. the appropriate Division has reviewed The City of Hamilton submission and found the price to be reasonable, within available budget and concurs with the recommendation;"
+    ],
+    "other_material_issues": [
+      "Toronto is leveraging the Hamilton solicitation. The cached bid amount repeats the initial Toronto contract value of $876,027, including 25% for miscellaneous items. The report does not establish a submitted bid price on that basis."
+    ]
+  },
+  "c047aea0c676470e6a0d9bc888f34754b25345dfd8a44f6740f70f3d0c7ee654": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "Kinetic GPO received three bids on RFSO 20-26. Toronto identifies Grand & Toy Limited as the firm on that Kinetic contract and as the recommended supplier. The evaluation statement identifies the recommended firm as the lowest supplier meeting specifications or the highest scoring supplier. Only Grand & Toy Limited is named in this role and the single cached bidder matches.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2022/ba/bgrd/backgroundfile-228987.pdf",
+    "document_sha256": "56434a2322226ae3d2c2d671a5f5d28df0d2ee92f6d195bbb272c872960f258a",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4b77890b8a87f38a69453ad7434a6029d2e2681a268f99879e1c818d0991c6fa",
+    "flag": {
+      "reference": "Kinetic GPO Request for Standing Offers (RFSO) Number 20-26",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "996cf93513cf69e8ed9c5dfcb491c429e779b20ef77a3f03c0e167186fd93937",
+    "contract_index": 0,
+    "named_bidder": "Grand & Toy Limited",
+    "evidence_pages": [
+      1,
+      1,
+      9,
+      10
+    ],
+    "evidence": [
+      "Award of Collaborative Procurement contract from Kinetic GPO Request for Standing Offers Number 2026 to Grand & Toy Limited for the supply and delivery of Office Supplies and Related Products for Various",
+      "Solicitation Number: Kinetic GPO Request for Standing Offers (RFSO) Number 20-26 Sourcing Request: SR3374373938, Sourcing Project: WS3587754952 Description: After reviewing Kinetic GPO's competitive process Request for Standing Offers (RFSO) Number 20-26, Parks, Forestry and Recreation Division will leverage this Kinetic GPO contract with Grand & Toy Limited and enter into an agreement with Grand & Toy Limited for the supply of Office Supplies and Related Products, from August 1, 2022 to March 31, 2024. Should the option period from April 1st 2024 to March 31, 2026 be exercised, then the Acting Chief Procurement Officer will process the renewal under the same terms and conditions. Recommended Supplier: Grand & Toy Limited Contract Award Value: $3,727,097 net of all applicable taxes and charges",
+      "SOLICITATION SUMMARY Solicitation Issued: December 18, 2020 Number of Addenda Issued: One (1) Number of Bids: Three (3) Solicitation Closed: February 19, 2021",
+      "The City of Toronto is leveraging the Kinetic GPO contract for the recommended award, as per the Toronto Municipal Code, Chapter 195-6.6 - Procurement of same goods and services as a public body. For the recommended contract award, the following requirements have been met: a. The firm recommended for award is the lowest Supplier meeting specifications or to the highest scoring Supplier based on the evaluation criteria included in the Solicitation and meeting the requirements of the solicitation; b. the appropriate Division has reviewed the submissions and found the price to be reasonable, within available budget and concurs with the recommendation;"
+    ],
+    "other_material_issues": [
+      "Use the solicitation number in the report body. The archived transcript joins the title number as 2026 across a line break in the PDF. The printed title and the body give 20-26. Toronto is using the Kinetic agreement. The evaluation wording leaves the selection method open.",
+      "The cached $3,727,097 bid amount repeats the initial Toronto contract value. The report does not establish this as the price submitted to Kinetic."
+    ]
   }
 }

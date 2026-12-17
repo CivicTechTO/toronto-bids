@@ -1,6 +1,6 @@
 # Cached submission count audit, December 17, 2026
 
-The 11:27 UTC public SQLite release produced **2,168 warnings, 1,097 unresolved**. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
+The 11:27 UTC public SQLite release produced **2,168 warnings, 1,094 unresolved**. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
 
 | Measure | Count |
 | --- | ---: |
@@ -9,8 +9,8 @@ The 11:27 UTC public SQLite release produced **2,168 warnings, 1,097 unresolved*
 | Matched document URLs including aliases | 4,916 |
 | URLs with warnings | 636 |
 | Distinct review keys after allowing for identical documents at multiple URLs | 2,151 |
-| Resolved warnings, including four prior decisions | 1,071 |
-| Distinct unresolved review keys | 1,082 |
+| Resolved warnings, including four prior decisions | 1,074 |
+| Distinct unresolved review keys | 1,079 |
 | Malformed responses or unused review keys | 0 |
 
 The audit excludes 228 cache entries without a matching `background_pdf` hash. A response with no declaration can also omit bids without triggering this check.
@@ -38,7 +38,7 @@ One flagged [City report, p. 3](https://www.toronto.ca/legdocs/mmis/2013/bd/bgrd
 | Source | Review keys | Submissions declared | Named bidders in the corresponding cached calls |
 | --- | ---: | ---: | ---: |
 | City Bid Committee, 2009–12 and 2015 | 829 | 4,788 | 945 |
-| City Bid Award Panel | 5 | 102 | 16 |
+| City Bid Award Panel | 8 | 111 | 19 |
 | Exhibition Place | 6 | 24 | 9 |
 | Toronto Parking Authority | 7 | 30 | 8 |
 | Toronto Zoo | 10 | 59 | 12 |
@@ -48,17 +48,21 @@ One flagged [City report, p. 3](https://www.toronto.ca/legdocs/mmis/2013/bd/bgrd
 | Toronto Public Library | 20 | 125 | 20 |
 | Toronto and Region Conservation Authority | 23 | 162 | 48 |
 | Toronto Police Service Board | 9 | 26 | 9 |
-| **Total** | **1,065** | **6,213** | **1,250** |
+| **Total** | **1,068** | **6,222** | **1,253** |
 
-Each row counts bidder positions across the reviewed calls. A supplier may submit to more than one call. The [dated review file](research/runtime-count-reviews-2026-12-17.json) retains the five legacy decisions and adds 1,065 keys. These cover 1,067 URL warnings because TTC reports G85-358 and G85-357 also appear under decision URLs. A duplicate staff report cannot prove Board approval.
+Each row counts bidder positions across the reviewed calls. A supplier may submit to more than one call. The [dated review file](research/runtime-count-reviews-2026-12-17.json) retains the five legacy decisions and adds 1,068 keys. These cover 1,070 URL warnings because TTC reports G85-358 and G85-357 also appear under decision URLs. A duplicate staff report cannot prove Board approval.
 
-The 1,065 reviews include 972 cached items with a single named bidder, 69 with multiple names and 24 without published bidder names. Each binds the report URL, original content hash, prompt, response, contract index, discrepancy, transcript hash and any ordered list of bidders. In reports with multiple contracts the evidence also has to identify the specific call when a reference is available. All 109 fixed-width vendor checks require a whole quoted row. Text changes elsewhere in the document invalidate a dated review even if the quotes still match.
+The 1,068 reviews include 975 cached items with a single named bidder, 69 with multiple names and 24 without published bidder names. Each binds the report URL, original content hash, prompt, response, contract index, discrepancy, transcript hash and any ordered list of bidders. In reports with multiple contracts the evidence also has to identify the specific call when a reference is available. All 109 fixed-width vendor checks require a whole quoted row. Text changes elsewhere in the document invalidate a dated review even if the quotes still match.
 
-The remaining 1,097 warnings include 778 empty lists and 319 partial lists. Fifteen unresolved keys repeat at a second URL. The audit cannot assess submissions omitted from responses without declared counts.
+The remaining 1,094 warnings include 778 empty lists and 316 partial lists. Fifteen unresolved keys repeat at a second URL. The audit cannot assess submissions omitted from responses without declared counts.
+
+### Cooperative purchases
+
+Three Bid Award Panel reports explicitly link a firm to the upstream evaluation. [Ontario’s office products arrangement, pp. 1–3](https://www.toronto.ca/legdocs/mmis/2017/ba/bgrd/backgroundfile-105209.pdf) names Novexco Inc. among four submissions. [Hamilton’s C5-02-20, pp. 1–4](https://www.toronto.ca/legdocs/mmis/2022/ba/bgrd/backgroundfile-222894.pdf) identifies Ontario Medical Supply in a two-proponent competition. [Kinetic GPO 20-26, pp. 9–10](https://www.toronto.ca/legdocs/mmis/2022/ba/bgrd/backgroundfile-228987.pdf#page=9) identifies Grand & Toy Limited among three. The three decisions concern the counts on those reports. They do not establish additional City solicitations or validate the values of local orders. A named dealer alone cannot account for an upstream submission.
 
 ### A single total for several parts
 
-Five warnings describe two whole-call declarations. The table above sums the declared count on each warning. Counting these declarations once each reduces the sum by eight to 6,205. Suppliers and documents may still repeat across different calls and years.
+Five warnings describe two whole-call declarations. The table above sums the declared count on each warning. Counting these declarations once each reduces the sum by eight to 6,214. Suppliers and documents may still repeat across different calls and years.
 
 - [Doc2628085685, p. 6](https://www.toronto.ca/legdocs/mmis/2021/ba/bgrd/backgroundfile-163455.pdf#page=6) gives one total of three, then names Cardinal Health, Medline Canada and Medical Pharmacies Group in Parts A, B and C respectively. The response repeats three on each part.
 - [RFQ 3905-12-0073, pp. 5–6](https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-53865.pdf#page=5) gives one total of two and identifies Coco Paving for North and West and D. Crupi for East. The [earlier report, pp. 17–18](https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52405.pdf#page=17) included South. Keep the change in district scope and amounts outside this count decision.
@@ -136,15 +140,15 @@ sha256sum /tmp/count-report.json /tmp/count-report-reviewed.json
 | --- | --- |
 | `bids.sqlite` | `a4b24366833aa6b2bd28cdbb7b567e1a44b30984a89a15338cccb91b69259d73` |
 | `count-report.json` | `6510fb832f6ace2bd4d42f5f9ab746d16d1e46aca99bbc0ecbdca996e3c8d896` |
-| `runtime-count-reviews-2026-12-17.json` | `93f724edf0caf88a64a14faed025dc1c07c4ea848abd0a8255642fb3b07cb7b0` |
-| `count-report-reviewed.json` | `14401ffd5b1f94fdbf2f6826a7cabfaf2a680c1138eb4226a62e80767fa1d8be` |
+| `runtime-count-reviews-2026-12-17.json` | `946a6324c4419a98e8b1680d226f59722e5679764cd2ddd6cdfe77d8049dd9fc` |
+| `count-report-reviewed.json` | `b3df7ff930c1f97cd0eabf0ac7f65a49f64b284544ac2ec1fe5d28520cecfde5` |
 
 ### Check the original PDF pages
 
-Collect the 260 published PDFs in a directory under their SHA-256 filenames, each ending in `.pdf`. For minutes use the entire parent PDF at the URL before `#page=`. The review file gives `minutes_pdf_sha256` for these and `document_sha256` otherwise. Include the PDFs listed in `supporting_report`. With Poppler's `pdftotext` on the path, run the following from the repository root.
+Collect the 263 published PDFs in a directory under their SHA-256 filenames, each ending in `.pdf`. For minutes use the entire parent PDF at the URL before `#page=`. The review file gives `minutes_pdf_sha256` for these and `document_sha256` otherwise. Include the PDFs listed in `supporting_report`. With Poppler's `pdftotext` on the path, run the following from the repository root.
 
 ```sh
 uv run --locked --project scrapers python docs/research/verify-count-pages.py /path/to/count-evidence
 ```
 
-All 5,321 quotes matched their physical pages in 260 PDFs containing 6,605 pages, including blank sheets. The check uses layout text first and reading order for wrapped lines. Poppler reported damaged compressed streams on pages 17–18 of [TRCA 20666](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=20666) and an invalid annotation destination on page 37 of TRCA 5714. All 125 cited TRCA passages matched. This checks the cited passages only. It cannot establish completeness of text extraction on other pages or validate price, tax or award fields.
+All 5,334 quotes matched their physical pages in 263 PDFs containing 6,624 pages, including blank sheets. The check uses layout text first and reading order for wrapped lines. Poppler reported damaged compressed streams on pages 17–18 of [TRCA 20666](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=20666) and an invalid annotation destination on page 37 of TRCA 5714. All 125 cited TRCA passages matched. This checks the cited passages only. It cannot establish completeness of text extraction on other pages or validate price, tax or award fields.
