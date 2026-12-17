@@ -1,0 +1,62 @@
+"""Check dated count evidence against content-addressed, original public PDFs."""
+
+import argparse
+from collections import defaultdict
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+
+def pages(path, *, layout):
+    args = ["pdftotext", "-enc", "UTF-8"]
+    if layout:
+        args.append("-layout")
+    data = subprocess.check_output([*args, str(path), "-"]).decode("utf-8")
+    return [" ".join(page.split()) for page in data.removesuffix("\f").split("\f")]
+
+
+def verify(reviews, directory):
+    quotes = defaultdict(list)
+    for key, review in reviews.items():
+        if "evidence_pages" not in review:
+            continue  # Five legacy decisions have no source coordinates.
+        digest = review.get("minutes_pdf_sha256", review["document_sha256"])
+        if not re.fullmatch("[a-f0-9]{64}", digest):
+            raise ValueError(f"Invalid PDF digest for {key}")
+        numbers = review.get("minutes_pdf_pages", review["evidence_pages"])
+        for page, quote in zip(numbers, review["evidence"], strict=True):
+            quotes[digest].append((page, " ".join(quote.split()), key))
+
+    page_count = 0
+    for digest, evidence in quotes.items():
+        path = directory / (digest + ".pdf")
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                raise ValueError(f"Changed PDF at {path}")
+        layout = pages(path, layout=True)
+        page_count += len(layout)
+        plain = None
+        for number, quote, key in evidence:
+            if type(number) is not int or not 1 <= number <= len(layout) or not quote:
+                raise ValueError(f"Invalid quote or page for {key}")
+            if quote in layout[number - 1]:
+                continue
+            # Wrapped lines sometimes require reading order instead of fixed columns.
+            if plain is None:
+                plain = pages(path, layout=False)
+            if quote not in plain[number - 1]:
+                raise ValueError(f"Missing evidence for {key} on page {number} of {path}")
+    return len(quotes), page_count, sum(map(len, quotes.values()))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path, help="Directory of <sha256>.pdf files")
+    args = parser.parse_args()
+    source = Path(__file__).with_name("runtime-count-reviews-2026-12-17.json")
+    totals = verify(json.loads(source.read_text(encoding="utf-8")), args.directory.resolve())
+    if totals != (201, 5902, 4106):
+        raise ValueError(f"Incomplete 2026-12-17 evidence set {totals}")
+    print(f"Verified {totals[2]} passages across {totals[0]} PDFs containing {totals[1]} pages.")

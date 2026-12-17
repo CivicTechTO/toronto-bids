@@ -8,6 +8,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import re
 
 from toronto_bids.extract import validate_extraction
 from toronto_bids.extraction import CORPORA, check_declared_counts
@@ -404,7 +405,8 @@ def _evaluate(doc, attempt, base, *, projection=None):
             review = doc.get("count_reviews", {}).get(key)
             resolved = count_review_resolved(
                 review, (base / doc["text_path"]).read_text(), contract=response['contracts'][index],
-                contract_index=index, document_sha256=doc.get('document_sha256'),
+                multiple_contracts=len(response["contracts"]) > 1, contract_index=index,
+                document_sha256=doc.get('document_sha256'),
                 prompt_version=row['provenance'].get('prompt_version'), **binding,
             )
             row["count_discrepancies"].append({**flag, "review_key": key,
@@ -567,7 +569,35 @@ def _count_review_flags(extraction):
             for index, flag in indexed]
 
 
-def _wrapped_vendor(review, text):
+def _page_contains(page, quote):
+    """A quote must not turn 1234 or 123-PP into an apparent reference to 123."""
+    phrase = _text(quote)
+    start = r"(?<![\w‐‑–-])" if phrase[0].isalnum() else ""
+    end = r"(?![\w‐‑–-])" if phrase[-1].isalnum() else ""
+    return re.search(start + re.escape(phrase) + end, _text(page)) is not None
+
+
+def _quotes_reference(reference, quote):
+    """Keep the call type and complete identifiers in order within one passage."""
+    def words(value):
+        return re.findall(r"[^\W_]+(?:-[^\W_]+)*-?", re.sub("[‐‑–]", "-", value.casefold()))
+
+    # A meeting date can interrupt a City call and contract number. Other
+    # columns can interrupt a project title or a hyphenated code at a line break.
+    wanted = words(reference)
+    tokens = iter(words(quote))
+    for word in wanted:
+        for token in tokens:
+            if token == word:
+                break
+            if token.endswith("-") and word.startswith(token):
+                word = word[len(token):]  # e.g. "25061-" followed by "PP" on the next line
+        else:
+            return False
+    return bool(wanted)
+
+
+def _wrapped_vendor(review, text, reference):
     """Read the named supplier from a quoted row of a fixed-width PDF transcript."""
     column = review["vendor_column"]
     if not isinstance(column, dict) or not review.get("text_sha256") or not review.get("evidence_pages"):
@@ -583,12 +613,44 @@ def _wrapped_vendor(review, text):
     if not 1 <= first <= last <= len(lines):
         return False
     row = lines[first - 1:last]
-    return (_text(" ".join(line[start:stop] for line in row)) == review.get("named_bidder")
+    return ((not reference or _quotes_reference(reference, " ".join(row)))
+            and _text(" ".join(line[start:stop] for line in row)) == review.get("named_bidder")
             and any(p == page and _text(quote) == _text(" ".join(row))
                     for p, quote in zip(review["evidence_pages"], review["evidence"])))
 
 
-def count_review_resolved(review, text, *, contract=None, **binding):
+def _minutes_evidence(review, text, url, parent):
+    """Bind a Police Board report slice to its original minutes and physical pages."""
+    if (parent is None or not isinstance(url, str) or review.get("url") != url
+            or "url_aliases" in review or not review.get("evidence_pages")
+            or not review.get("text_sha256") or review.get("document_sha256") != review["text_sha256"]):
+        return False
+    match = re.fullmatch(r"https://tpsb\.ca/[^?#\s]+\.pdf#page=([1-9][0-9]*)", url)
+    sha, full_text = parent
+    if (not match or not isinstance(sha, str) or not re.fullmatch("[0-9a-f]{64}", sha)
+            or full_text is not None and not isinstance(full_text, str)
+            or review.get("minutes_pdf_sha256") != sha):
+        return False
+    numbers = review.get("minutes_pdf_pages")
+    if not isinstance(numbers, list) or len(numbers) != len(review["evidence"]):
+        return False
+    # The archive normally holds a digest-only parent. The slice's added
+    # meeting header cannot establish a quotation on its first PDF page.
+    first_page = text.partition("\f")[0]
+    if first_page.startswith("Toronto Police Service Board — Public Minutes"):
+        first_page = first_page.partition("\n\n")[2]
+    pages = full_text.split("\f") if full_text is not None else None
+    for local, physical, quote in zip(review["evidence_pages"], numbers, review["evidence"]):
+        if type(physical) is not int or str(physical - local + 1) != match[1]:
+            return False
+        if local == 1 and _text(quote) not in _text(first_page):
+            return False
+        if pages is not None and (physical > len(pages) or _text(quote) not in _text(pages[physical - 1])):
+            return False
+    return True
+
+
+def count_review_resolved(review, text, *, contract=None, multiple_contracts=False, minutes_parent=None, **binding):
     # A new transcript of the same PDF may reveal names outside the quoted passages.
     if not isinstance(review, dict) or not isinstance(text, str):
         return False
@@ -596,6 +658,7 @@ def count_review_resolved(review, text, *, contract=None, **binding):
         return False
     # Legacy reviews carry only the key. When a review also states its source
     # or contract identity, a copied key cannot excuse contradictory evidence.
+    url = binding.get("url")
     if "url_aliases" in review:
         # Multiple archive links can point at identical PDF bytes. The key
         # still binds the response and the full transcript must be identical.
@@ -619,8 +682,32 @@ def count_review_resolved(review, text, *, contract=None, **binding):
     if "evidence_pages" in review:
         pages, numbers = text.split("\f"), review["evidence_pages"]
         if not (isinstance(numbers, list) and len(numbers) == len(quotes)
-                and all(type(n) is int and 1 <= n <= len(pages) and _text(q) in _text(pages[n - 1])
+                and all(type(n) is int and 1 <= n <= len(pages) and _page_contains(pages[n - 1], q)
                         for n, q in zip(numbers, quotes))):
+            return False
+        if not isinstance(contract, dict):
+            return False
+        if contract.get("bids"):
+            if "named_bidder" not in review and "named_bidders" not in review:
+                return False
+        elif review["disposition"] != "unpublished_bidders":
+            return False
+    if ("minutes_pdf_sha256" in review or "minutes_pdf_pages" in review
+            or isinstance(url, str) and "#page=" in url):
+        if not _minutes_evidence(review, text, url, minutes_parent):
+            return False
+    # One bidder can appear against several calls in the same document.
+    # Keep legacy key-only decisions, but require a quoted reference when
+    # a structured review identifies a contract in a multi-contract report.
+    reference = None
+    if multiple_contracts and any(k in review for k in ("flag", "contract_index", "evidence_pages",
+                                                        "named_bidder", "named_bidders")):
+        if not isinstance(contract, dict):
+            return False
+        reference = contract.get("reference")
+        if reference is not None and not isinstance(reference, str):
+            return False
+        if reference and "vendor_column" not in review and not any(_quotes_reference(reference, q) for q in quotes):
             return False
     if any(k in review for k in ("named_bidder", "named_bidders", "vendor_column")):
         if review["disposition"] != "published_subset" or not isinstance(contract, dict):
@@ -640,8 +727,8 @@ def count_review_resolved(review, text, *, contract=None, **binding):
                 or [b["supplier_name"] for b in contract.get("bids", [])] != names):
             return False
         if "vendor_column" in review:
-            return _wrapped_vendor(review, text)
-        return all(any(_text(name) in _text(q) for q in quotes) for name in names)
+            return _wrapped_vendor(review, text, reference)
+        return all(any(_page_contains(q, name) for q in quotes) for name in names)
     return True
 
 
@@ -675,8 +762,13 @@ def count_discrepancy_report(conn, *, reviews=None):
                            "response_sha256": response_sha256, "flag": flag}
                 key = identity(binding)
                 review = reviews.get(key)
+                parent = None
+                if review and "#page=" in url:
+                    parent = conn.execute("SELECT sha256,text FROM background_pdf WHERE url=?",
+                                          (url.partition("#")[0],)).fetchone()
                 resolved = count_review_resolved(
-                    review, text, contract=result["contracts"][index], contract_index=index, url=url, **binding,
+                    review, text, contract=result["contracts"][index], contract_index=index, url=url,
+                    multiple_contracts=len(result["contracts"]) > 1, minutes_parent=parent, **binding,
                 )
                 findings.append({"url": url, "document_sha256": sha256,
                                  "prompt_version": EXTRACTOR_VERSION, **flag,

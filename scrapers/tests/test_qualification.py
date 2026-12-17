@@ -406,20 +406,61 @@ def test_malformed_review_cannot_hide_a_warning_or_resolve_the_wrong_contract(co
     first = data["contracts"][0]
     first["declared_submissions"] = 2
     data["contracts"].append(dict(first, reference="456"))
-    text = "Board summary.\fOnly Supplier Ltd. is named."
+    quotes = ["Call 123 names Supplier Ltd.", "Call 456 names Supplier Ltd."]
+    text = "Board summary.\f" + "\n".join(quotes)
     conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash',?)", (text,))
     mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps(data))
     keys = [f["review_key"] for f in count_discrepancy_report(conn)["findings"]]
     review = {"disposition": "published_subset", "reason": "Only one name.",
               "document_sha256": "hash", "url": "https://source", "response_sha256": identity(data),
-              "prompt_version": EXTRACTOR_VERSION, "named_bidder": "Supplier Ltd.",
-              "evidence": ["Only Supplier Ltd. is named."], "evidence_pages": [2]}
-    reviews = {key: dict(review, contract_index=i) for i, key in enumerate(keys)}
+              "prompt_version": EXTRACTOR_VERSION, "named_bidder": "Supplier Ltd.", "evidence_pages": [2]}
+    reviews = {key: dict(review, contract_index=i, evidence=[quotes[i]]) for i, key in enumerate(keys)}
     reviews[keys[0]].update(conflict)
     report = count_discrepancy_report(conn, reviews=reviews)
     assert report["malformed"] == []
     assert report["unresolved"] == 1
     assert [f["resolved"] for f in report["findings"]] == [False, True]
+
+
+def test_same_supplier_and_count_cannot_exchange_calls_within_one_report(conn):
+    refs = ["RFP 10-10", "RFQ 10-10", "RFP 10-100", "RFP 10", "RFP 20-10", "RFP 10-20"]
+    contracts = [dict(extraction()["contracts"][0], reference=ref, declared_submissions=3) for ref in refs]
+    quotes = [f"{ref} received three bids. Supplier Ltd. recommended." for ref in refs]
+    text = "\f".join(quotes)
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash',?)", (text,))
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps({"contracts": contracts}))
+    keys = [f["review_key"] for f in count_discrepancy_report(conn)["findings"]]
+    reviews = {key: dict(disposition="published_subset", reason="Only the selected bidder is named.",
+                         contract_index=i, named_bidder="Supplier Ltd.", text_sha256=digest(text.encode()),
+                         evidence_pages=[i + 1], evidence=[quotes[i]]) for i, key in enumerate(keys)}
+    assert count_discrepancy_report(conn, reviews=reviews)["unresolved"] == 0
+    # Wrong call type, partial number, lost repetition or inverted tokens.
+    for i, j in [(0, 1), (0, 2), (0, 3), (3, 0), (4, 5)]:
+        changed = dict(reviews[keys[i]], evidence=[quotes[j]], evidence_pages=[j + 1])
+        report = count_discrepancy_report(conn, reviews={**reviews, keys[i]: changed})
+        assert [row["review_key"] for row in report["findings"] if not row["resolved"]] == [keys[i]]
+    # A shortened excerpt cannot convert the longer call on page 1 into the short one.
+    clipped = dict(reviews[keys[3]], evidence=["RFP 10", "Supplier Ltd. recommended."], evidence_pages=[1, 1])
+    report = count_discrepancy_report(conn, reviews={**reviews, keys[3]: clipped})
+    assert [row["review_key"] for row in report["findings"] if not row["resolved"]] == [keys[3]]
+
+
+def test_reference_can_wrap_inside_one_quote_but_must_identify_the_vendor_row():
+    text = "RFP 42-  Firm Ltd.\nPP       \nRFP 73   Firm Ltd."
+    contract = {"reference": "RFP 42-PP", "bids": [{"supplier_name": "Firm Ltd."}]}
+    review = dict(disposition="published_subset", reason="Only the selected bidder is named.",
+                  named_bidder="Firm Ltd.", text_sha256=digest(text.encode()),
+                  evidence=["RFP 42- Firm Ltd. PP", "RFP 73 Firm Ltd."], evidence_pages=[1, 1])
+
+    def resolved(**changes):
+        return count_review_resolved(review | changes, text, contract=contract, multiple_contracts=True)
+
+    column = dict(page=1, first_line=1, last_line=2, start=9, stop=18)
+    assert resolved(vendor_column=column)
+    assert not resolved(vendor_column=dict(column, first_line=3, last_line=3))
+    assert not resolved(evidence=["RFP 42-", "Firm Ltd. PP"])
+    assert not resolved(evidence=["Firm Ltd."], evidence_pages=[1])
+    assert not count_review_resolved(review, text, contract=dict(contract, reference=42), multiple_contracts=True)
 
 
 def test_december_runtime_reviews_preserve_prior_decisions_and_bind_library_evidence():
@@ -428,8 +469,8 @@ def test_december_runtime_reviews_preserve_prior_decisions_and_bind_library_evid
     reviews = json.loads((docs / "research/runtime-count-reviews-2026-12-17.json").read_text())
     assert prior.items() <= reviews.items()
     library = {k: v for k, v in reviews.items() if v.get("url", "").startswith("https://cdn-web-main.bibliocms.com/")}
-    assert len(library) == len({v["url"] for v in library.values()}) == 17
-    assert sum(v["flag"]["declared"] for v in library.values()) == 110
+    assert len(library) == len({v["url"] for v in library.values()}) == 20
+    assert sum(v["flag"]["declared"] for v in library.values()) == 125
     for key, review in library.items():
         assert key == identity({k: review[k] for k in ("document_sha256", "prompt_version", "response_sha256", "flag")})
         assert review["disposition"] == "published_subset" and review["flag"]["actual"] == 1
@@ -443,7 +484,9 @@ def test_december_multi_contract_counts_bind_each_flag_and_vendor():
     root = Path(__file__).resolve().parents[2] / "docs"
     prior = json.loads((root / "ground-truth/extraction-qualification/runtime-count-reviews.json").read_text())
     reviews = json.loads((root / "research/runtime-count-reviews-2026-12-17.json").read_text())
-    extra = {k: v for k, v in reviews.items() if k not in prior and "bibliocms.com/" not in v["url"]}
+    suffixes = ("backgroundfile-20609.pdf", "backgroundfile-264668.pdf", "backgroundfile-289561.pdf",
+                "q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf")
+    extra = {k: v for k, v in reviews.items() if k not in prior and v["url"].endswith(suffixes)}
     assert len(extra) == len({(v["url"], v["contract_index"]) for v in extra.values()}) == 51
     assert sum("vendor_column" in v for v in extra.values()) == 12
     for suffix, n, total, named in [("20609.pdf", 16, 110, 1), ("264668.pdf", 8, 36, 0),
@@ -458,6 +501,41 @@ def test_december_multi_contract_counts_bind_each_flag_and_vendor():
             assert review["flag"]["actual"] == named
             assert bool(review.get("named_bidder")) == bool(named)
             assert review["disposition"] == ("published_subset" if named else "unpublished_bidders")
+
+
+def test_all_december_count_decisions_cover_distinct_contracts_and_complete_name_sets():
+    docs = Path(__file__).resolve().parents[2] / "docs"
+    reviews = json.loads((docs / "research/runtime-count-reviews-2026-12-17.json").read_text())
+    dated = {k: v for k, v in reviews.items() if "flag" in v}
+    assert len(dated) == len({(v["url"], v["contract_index"]) for v in dated.values()}) == 845
+    assert sum(len(v["evidence"]) for v in dated.values()) == 4106
+    assert sum(len(v.get("url_aliases", [])) for v in dated.values()) == 2
+    assert sum("vendor_column" in v for v in dated.values()) == 79
+    assert sum("named_bidders" in v for v in dated.values()) == 22
+    assert sum("minutes_pdf_sha256" in v for v in dated.values()) == 9
+    assert sum(v["flag"]["declared"] for v in dated.values()) == 4746
+    assert sum(v["flag"]["actual"] for v in dated.values()) == 896
+    for key, review in dated.items():
+        assert key == identity({k: review[k] for k in ("document_sha256", "prompt_version", "response_sha256", "flag")})
+        assert len(bytes.fromhex(review["text_sha256"])) == 32
+        assert len(review["evidence_pages"]) == len(review["evidence"]) and min(review["evidence_pages"]) > 0
+        names = review.get("named_bidders", [review["named_bidder"]] if "named_bidder" in review else [])
+        assert len(names) == len(set(names)) == review["flag"]["actual"]
+        assert review["disposition"] == ("published_subset" if names else "unpublished_bidders")
+        if "vendor_column" not in review:
+            assert all(any(name in quote for quote in review["evidence"]) for name in names)
+
+
+def test_page_bound_reviews_require_complete_names_and_word_boundaries():
+    text = "Three submissions. Northstar received the award."
+    review = dict(disposition="published_subset", reason="The report names only the selected firm.",
+                  evidence=[text], evidence_pages=[1], text_sha256=digest(text.encode()))
+    contract = {"bids": [{"supplier_name": "North"}]}
+    assert not count_review_resolved(review, text, contract=contract)
+    assert not count_review_resolved(dict(review, named_bidder="North"), text, contract=contract)
+    assert not count_review_resolved(dict(review, disposition="unpublished_bidders"), text, contract=contract)
+    contract["bids"][0]["supplier_name"] = "Northstar"
+    assert count_review_resolved(dict(review, named_bidder="Northstar"), text, contract=contract)
 
 
 def test_wrapped_vendor_requires_correct_column_full_row_page_and_cached_bidder():
@@ -522,6 +600,57 @@ def test_repeated_report_resolves_only_reviewed_urls_with_the_same_transcript(co
     for aliases in ("decision", [], [None], ["decision", "decision"], ["report"], [["report"]]):
         report = count_discrepancy_report(conn, reviews={key: dict(review, url_aliases=aliases)})
         assert report["unresolved"] == 4 and report["malformed"] == []
+
+
+def test_minutes_review_checks_the_parent_and_each_physical_page(conn):
+    parent = "https://tpsb.ca/wp-content/uploads/minutes.pdf"
+    url = parent + "#page=2"
+    sha = digest(b"full public minutes")
+    section = "Toronto Police Service Board — Public Minutes\n\nThree proposals.\fSupplier Ltd. was selected."
+    section_sha = digest(section.encode())
+    value = extraction()
+    value["contracts"][0]["declared_submissions"] = 3
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES (?,?,?)", (url, section_sha, section))
+    mark_extracted(conn, section_sha, EXTRACTOR_VERSION, result_json=json.dumps(value))
+    finding, = count_discrepancy_report(conn)["findings"]
+    review = dict(disposition="published_subset", reason="Only the selected supplier is named.",
+                  url=url, document_sha256=section_sha, text_sha256=section_sha, named_bidder="Supplier Ltd.",
+                  evidence=["Three proposals.", "Supplier Ltd."], evidence_pages=[1, 2],
+                  minutes_pdf_sha256=sha, minutes_pdf_pages=[2, 3])
+
+    def resolved(candidate):
+        report = count_discrepancy_report(conn, reviews={finding["review_key"]: candidate})
+        assert report["malformed"] == []
+        row, = report["findings"]
+        return row["resolved"]
+
+    # Only the row at the URL before the fragment can authenticate the slice.
+    conn.execute("INSERT INTO background_pdf(url,sha256) VALUES (?,?)", (parent + ".other", sha))
+    assert not resolved(review)
+    conn.execute("INSERT INTO background_pdf(url,sha256) VALUES (?,?)", (parent, sha))
+    assert resolved(review)  # The archive stores only the parent digest.
+    for removed in ({"url"}, {"document_sha256"}, {"text_sha256"}, {"evidence_pages"},
+                    {"minutes_pdf_pages"}, {"minutes_pdf_sha256"}, {"minutes_pdf_pages", "minutes_pdf_sha256"}):
+        assert not resolved({k: v for k, v in review.items() if k not in removed})
+    for conflict in ({"url": parent}, {"url": parent + "#page=1", "url_aliases": [url]},
+                     {"minutes_pdf_sha256": section_sha}, {"minutes_pdf_pages": [2, 2]},
+                     {"minutes_pdf_pages": [3, 4]}, {"minutes_pdf_pages": [2]}, {"minutes_pdf_pages": [2, 3.0]},
+                     {"evidence_pages": [2, 1], "minutes_pdf_pages": [3, 2]},
+                     {"evidence": ["Public Minutes", "Supplier Ltd."]}):
+        assert not resolved(review | conflict), conflict
+    for suffix in ("0", "02", "two", "2#page=3"):
+        bad = parent + "#page=" + suffix
+        conn.execute("UPDATE background_pdf SET url=? WHERE url=?", (bad, url))
+        assert not resolved(review | {"url": bad})
+        conn.execute("UPDATE background_pdf SET url=? WHERE url=?", (url, bad))
+    conn.execute("UPDATE background_pdf SET text=? WHERE url=?",
+                 ("Cover\fThree proposals.\fSupplier Ltd. was selected.", parent))
+    assert resolved(review)
+    conn.execute("UPDATE background_pdf SET text=? WHERE url=?",
+                 ("Cover\fThree proposals.\fDifferent supplier.\fSupplier Ltd. was selected.", parent))
+    assert not resolved(review)
+    conn.execute("UPDATE background_pdf SET sha256=?,text=NULL WHERE url=?", (digest(b"revised"), parent))
+    assert not resolved(review)
 
 
 def test_packaged_cohort_loads_and_report_is_reproducible():

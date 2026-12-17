@@ -1,6 +1,6 @@
 # Cached submission count audit, December 17, 2026
 
-The 11:27 UTC public SQLite release produced **2,168 warnings, 2,096 unresolved**. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
+The 11:27 UTC public SQLite release produced **2,168 warnings, 1,317 unresolved**. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
 
 | Measure | Count |
 | --- | ---: |
@@ -9,8 +9,8 @@ The 11:27 UTC public SQLite release produced **2,168 warnings, 2,096 unresolved*
 | Matched document URLs including aliases | 4,916 |
 | URLs with warnings | 636 |
 | Distinct review keys after allowing for identical documents at multiple URLs | 2,151 |
-| Resolved warnings, including four prior decisions | 72 |
-| Distinct unresolved review keys | 2,079 |
+| Resolved warnings, including four prior decisions | 851 |
+| Distinct unresolved review keys | 1,302 |
 | Malformed responses or unused review keys | 0 |
 
 The audit excludes 228 cache entries without a matching `background_pdf` hash. A response with no declaration can also omit bids without triggering this check.
@@ -33,32 +33,50 @@ The largest gap, [Doc2525386941, table 2](https://www.toronto.ca/legdocs/mmis/20
 
 One flagged [City report, p. 3](https://www.toronto.ca/legdocs/mmis/2013/bd/bgrd/backgroundfile-59545.pdf#page=3) lacks text in the release. The [image review for 2013.BD129.6](research/city-image-pdf-review-2026-11-06.json) matches both the PDF and cached response hashes. It identifies Goodbye Graffiti and Sparkleen Mobile Wash among six submissions, with no individual prices. The text-based audit leaves that warning open.
 
-## Reports containing multiple contracts
+## Dated count decisions
 
-| Additional count decisions | Warnings resolved | Submissions declared | Named bidders in the corresponding cached calls |
+| Source | Review keys | Submissions declared | Named bidders in the corresponding cached calls |
 | --- | ---: | ---: | ---: |
-| City Bid Committee, April 2009 | 16 | 110 | 16 |
+| City Bid Committee, 2009–12 | 676 | 3,753 | 676 |
 | TTC contracts over $5 million, two attachments | 19 | 75 | 0 |
-| Toronto Community Housing, Q4 2022 | 16 | 69 | 16 |
-| Toronto Public Library, 17 reports | 17 | 110 | 17 |
+| TTC archived staff reports | 11 | 117 | 43 |
+| Toronto Community Housing | 90 | 500 | 103 |
+| Toronto Public Library | 20 | 125 | 20 |
+| Toronto and Region Conservation Authority | 20 | 150 | 45 |
+| Toronto Police Service Board | 9 | 26 | 9 |
+| **Total** | **845** | **4,746** | **896** |
 
-Each row counts bidder positions across the reviewed calls. A supplier may submit to more than one call.
+Each row counts bidder positions across the reviewed calls. A supplier may submit to more than one call. The [dated review file](research/runtime-count-reviews-2026-12-17.json) retains the five legacy decisions and adds 845 keys. These cover 847 URL warnings because TTC reports G85-358 and G85-357 also appear under decision URLs. A duplicate staff report cannot prove Board approval.
+
+The 845 reviews include 803 calls with a single named bidder, 22 with multiple names and 20 without published bidder names. Each binds the report URL, original content hash, prompt, response, contract index, discrepancy, transcript hash and any ordered list of bidders. In reports with multiple contracts the evidence also has to identify the specific call when a reference is available. All 79 fixed-width vendor checks require a whole quoted row. Text changes elsewhere in the document invalidate a dated review even if the quotes still match.
+
+The remaining 1,317 warnings include 782 empty lists and 535 partial lists. Fifteen unresolved keys repeat at a second URL. The audit cannot assess submissions omitted from responses without declared counts.
 
 **City.** The [April 29 Bid Committee report, pp. 3–23](https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf#page=3) identifies only the recommended bidder or proponent for each of the 16 flagged calls. Appendix 9 names its only bidder and has no warning. Pages 12 and 19 include one unnamed informal bid each. The 16 cached prices repeat recommended amounts net of GST. These prices remain unverified. Page 16 mentions a mathematical correction and pages 20–21 include potential option years.
+
+Across the other 130 City reports, 557 cached bid prices appear among contract figures and remain unverified as submissions. Seventy-eight mentions of price corrections occur in 57 reports. Six reports addressed to the Bid Committee have 32 records labelled Bid Award Panel. None of those fields changes in this audit. For example, [117-2009 and 118-2009](https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-22304.pdf#page=5) each name one recommended firm despite four and six submissions respectively. [144-2010, p. 16](https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-33769.pdf#page=16) gives eight formal bids, four informal bids and a total of four. That count remains open.
 
 **TTC.** The [2025](https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf) and [2026](https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf) attachments identify contract recipients alongside aggregate counts. Nineteen rows describe no firm in a submitting role. Keep eleven single-bidder rows open, along with both occurrences of T62CZ25297. The [replacement note, p. 3](https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf#page=3) identifies Cheema and TBM as bidders on that same competition. The twenty initial terms in the 2026 attachment sum to $574,737,528, one dollar above its printed total.
 
 **Housing.** The [Q4 2022 report, pp. 2 and 4–6](https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf#page=4) ties each selection to the supplier's response. For the 16 reviewed calls the cached bidder matches the single selected vendor. The submitted count differs from the number of envelopes opened. Twelve names wrap over several lines. For those names the verifier checks the entire quoted row, its physical page, and the exact supplier column. Page and line numbers start at one, line ranges include both ends, and column offsets use zero-based Python slices. Keep four repeated or combined calls open. Another 51 warnings in [Q2 2021](https://torontohousing.ca/sites/default/files/2023-11/item-202i-20-20q2-202021-20pac-20awards-20and-20revenue-20contracts-20w-20attachment_a.pdf#page=3) and [Q2 2022](https://torontohousing.ca/sites/default/files/2023-11/item_9_-_q2_2022_pac_awards-revenue_contracts_w_attachment1_a.pdf#page=4) have empty bidder lists in the original responses. Correcting downstream records leaves those historical omissions open.
 
+[RFP 21032, pp. 1–3](https://torontohousing.ca/sites/default/files/2023-11/item_7b_-_contractor_award_demand_general_repairs_program_rfp_21032_final_a.pdf#page=1) reports 25 submissions and names 13 vendors for the roster. All 13 occur in the cached list. The named roster alone cannot identify the other 12.
+
+**TRCA.** [Document 5714, pp. 53–57](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5714#page=53) separates the number of vendors from the highest-ranked supplier. [Document 12379, p. 3](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=12379#page=3) records cancellation of the Humber Bay Park East pump tender because its only bid exceeded the budget. No bidder is identified.
+
+**Police.** Nine reports appear as sections of eight minutes PDFs. Their section-relative page numbers must agree with the parent PDF hash, physical pages and text. For example, [RFQ 10000109-26](https://tpsb.ca/wp-content/uploads/2026/07/Public-Meeting-Minutes-May-14-2026.pdf#page=498) begins on physical page 498. Its two submissions yield one named bidder, ACCEO Solutions Inc.
+
 ## Toronto Public Library
 
-Of 71 warnings, **17 resolve as published subsets and 54 stay open**. Across the 82 pages of the 17 reports, the Library records 110 submissions and identifies one bidder per competition. All 17 named bidders appear in the corresponding cached bid lists. The difference of 93 submissions supplies no additional names or prices.
+Of 71 warnings, **20 resolve as published subsets and 51 stay open**. Across the 95 pages of the 20 reports, the Library records 125 submissions and identifies one bidder per competition. All 20 named bidders appear in the corresponding cached bid lists. The difference of 105 submissions supplies no additional names or prices.
 
-The [dated review file](research/runtime-count-reviews-2026-12-17.json) preserves the five earlier reviews and adds 68 count decisions. Each addition identifies the report URL, PDF hash, prompt, response, contract index, discrepancy and any named bidder. Each quote has a corresponding one-based PDF page in `evidence_pages`. The review also requires the SHA-256 of the entire UTF-8 transcript in `background_pdf.text`. If reprocessing reveals a new name elsewhere in the report, even unchanged quotes cannot close the gap. These decisions leave all prices and tax treatment unverified, including the `net_of_taxes` labels for Runnymede, Eglinton Square and Albion.
+These decisions leave all prices and tax treatment unverified, including the `net_of_taxes` labels for Runnymede, Eglinton Square and Albion.
 
 At [Locke, p. 4](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-locke-branch-award-of-contract.pdf#page=4), eight firms were invited, seven attended the walkthrough and three submitted bids. The report separately confirms all three complied and identifies Rossclair. At [Centennial, p. 5](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/13-centennial-branch-award-of-construction-tender.pdf#page=5), every one of the five shortlisted firms submitted a bid. Only Chandos is named. The [North York Central design report, p. 3](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-nycl-architect-award-of-contract.pdf#page=3) distinguishes 13 original proposals from five interview finalists and the later phase 2 engagement.
 
-Of the 54 remaining warnings, 35 have empty cached bid lists and 19 have at least one bid. Examples illustrate why they stay open.
+[St. Clair/Silverthorn, pp. 4–5](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/13-st-clair-silverthorn-award-of-tender-branch-closure-alternative-service-plan-combined.pdf#page=4) distinguishes 21 prequalification responses from four tenders. [York Woods, p. 3](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-york-woods-architect-award-of-contract.pdf#page=3) distinguishes nine responses from two interviews. For the [firewall upgrade, pp. 1–3](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-check-point-firewall-upgrade-award-of-contract.pdf#page=1), two vendors responded and only Access 2 Networks qualified. The $1,502,500 five-year cost remains unverified as a bid price.
+
+Of the 51 remaining warnings, 35 have empty cached bid lists and 16 have at least one bid. Examples illustrate why they stay open.
 
 | Report | Evidence requiring further review |
 | --- | --- |
@@ -66,12 +84,11 @@ Of the 54 remaining warnings, 35 have empty cached bid lists and 19 have at leas
 | [Deer Park, p. 3](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-deer-park-branch-general-contractor-award-of-contract.pdf#page=3) | Nine firms were invited. Seven compliant bids establish no total for all submissions. |
 | [Perth/Dupont, pp. 5–6](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15_relocation-of-perthdupont-to-299-campbell-award-of-contract.pdf#page=5) | Three bids on page 5 become three compliant bids plus a late disqualification on page 6. The supplier name also varies. |
 | [Chiller replacements, pp. 2–3](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15-nycl-award-of-tender-chiller-replacements-combined.pdf#page=2) | The report describes prequalification before tender. The cache labels the contract single stage. |
-| [Firewall upgrade, pp. 1–3](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-check-point-firewall-upgrade-award-of-contract.pdf#page=1) | Two vendors responded and only one qualified. The cached bid price repeats a five-year cost estimate. |
 | [Fire and life safety, p. 3](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/22-fire-and-life-safety-services-increase-to-contract.pdf#page=3) | The 12 compliant proposals belong to the joint City call. The Library's bidder count remains uncertain. |
 
 ## Reproduce
 
-From the repository root, point `TB_DATA_DIR` at the directory containing the unmodified release. The CLI opens `bids.sqlite` read-only. Both checks exit with status 1 because unresolved warnings remain. The first reproduces the previous audit. The second changes only the 68 findings above. Neither command evaluates the frozen qualification trials.
+From the repository root, point `TB_DATA_DIR` at the directory containing the unmodified release. The CLI opens `bids.sqlite` read-only. Both checks exit with status 1 because unresolved warnings remain. The first reproduces the previous audit. The second resolves 847 additional findings. Neither command evaluates the frozen qualification trials.
 
 ```sh
 export TB_DATA_DIR=/path/to/2026-12-17-release
@@ -89,5 +106,15 @@ sha256sum /tmp/count-report.json /tmp/count-report-reviewed.json
 | --- | --- |
 | `bids.sqlite` | `a4b24366833aa6b2bd28cdbb7b567e1a44b30984a89a15338cccb91b69259d73` |
 | `count-report.json` | `6510fb832f6ace2bd4d42f5f9ab746d16d1e46aca99bbc0ecbdca996e3c8d896` |
-| `runtime-count-reviews-2026-12-17.json` | `041d8e3eea41478e0a6b3303155ddc7d3242f19fa43114fd4dd20e2863d82509` |
-| `count-report-reviewed.json` | `2a5afcb1454de3d4fcce8443c7d799ef6ca730f74305366ac27ccfd8f01ad31f` |
+| `runtime-count-reviews-2026-12-17.json` | `c7b8f03bdafa5b2152b9c586b54e9b807766975e42ac17f48b66be3661f4dfa6` |
+| `count-report-reviewed.json` | `1c02af5e073288d9c88ea483c85dd4375fe3ab1bfc96866b39c66dae4ba4e4ae` |
+
+### Check the original PDF pages
+
+Collect the 201 published PDFs in a directory under their SHA-256 filenames, each ending in `.pdf`. For minutes use the entire parent PDF at the URL before `#page=`. The review file gives `minutes_pdf_sha256` for these and `document_sha256` otherwise. With Poppler's `pdftotext` on the path, run the following from the repository root.
+
+```sh
+uv run --locked --project scrapers python docs/research/verify-count-pages.py /path/to/count-evidence
+```
+
+All 4,106 quotes matched their physical pages in 201 PDFs containing 5,902 pages, including blank sheets. The check uses layout text first and reading order for wrapped lines. Poppler reported damaged compressed streams on pages 17–18 of [TRCA 20666](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=20666) and an invalid annotation destination on page 37 of TRCA 5714. All 125 cited TRCA passages matched. This checks the cited passages only. It cannot establish completeness of text extraction on other pages or validate price, tax or award fields.
