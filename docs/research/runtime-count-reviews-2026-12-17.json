@@ -38914,5 +38914,269 @@
       "Nine (9) bidders attended the mandatory site tour meeting, and four (4) submissions were received, three (3) of which were compliant with the tender requirements. The compliant bidders' price submissions, excluding HST, are as shown in the following Table 1:",
       "Table 1: Tender Price Submission and the Recommended Contract Recommended Bidder Bid Price Received Contract Price Rogol Electric Company Limited $890,490.00 $890,490.00 Trade Electrical Contractors Inc. $1,056,300.00* Ainsworth Inc. $1,068,283.00 *Corrected from the initial amount of $1,057,000.00 due to mathematical error."
     ]
+  },
+  "448500386f59112bfc60fe1072d38421f2aa43da5c4097b5d038d5af28239d77": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank or other fields.",
+    "project": "2015.BD25.16 call summary",
+    "reason": "RFQ 1201-15-5002 reports eight bids. Page 3 lists four named and priced entries, matching the four cached submissions in order. Page 1 supplies the uninterrupted full name for the Asco row that wraps around its price on page 3.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2015/bd/bgrd/backgroundfile-79751.pdf",
+    "document_sha256": "db6df2e1cd51ae29152a525c4e33699b0d899ae6b4e83ae0e15c3a5ef76c361f",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "1ec6f36f096f461f781808ace7caa0b9f7e0ecc8f1b3b204a7ade33c9f6c0ab2",
+    "flag": {
+      "reference": "RFQ No. 1201-15-5002",
+      "declared": 8,
+      "actual": 4,
+      "delta": -4
+    },
+    "text_sha256": "ec34bf5ecd450b4cbff0c7e4b8670090fc22f062ce2355b2ca57c1cbefb2522f",
+    "contract_index": 0,
+    "named_bidders": [
+      "McGaw Technical Services Inc.",
+      "Asco Power Technologies Canada d/o Emerson Electric Canada",
+      "Enkompass Power and Energy Corp.",
+      "Toromont Cat, d/o Toromont Industries Ltd."
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      3
+    ],
+    "evidence": [
+      "Call No: RFQ No. 1201-15-5002",
+      "Recommended Bidder: Asco Power Technologies Canada d/o Emerson Electric Canada",
+      "CALL SUMMARY Ward No: All Call Dates: Issued: February 9, 2015; Closed: February 23, 2015 # of Addenda Issued: 1 Number of Bids: 8 Firm Name Bid Price (including HST) McGaw Technical Services Inc. $ 121,701.00*+ Asco Power Technologies Canada $ 135,328.80 d/o Emerson Electric Canada Enkompass Power and Energy Corp. $ 155,365.96* Toromont Cat, d/o Toromont Industries Ltd. $ 203,377.40 * RFQ prices were corrected for mathematical errors. Purchasing and Materials Management has verified that the mathematical errors were corrected. + Bidder was found non-compliant with mandatory requirements."
+    ],
+    "other_material_issues": [
+      "The amounts are marked including HST. McGaw and Enkompass have mathematical corrections. McGaw also carries the mandatory non-compliance symbol. This review leaves original bid prices, taxes, rank and status unverified."
+    ]
+  },
+  "4b0a142f47effa768f7cda1a1f8963649bd60abf752880fa01bdc18080011e4d": {
+    "disposition": "shared_declaration",
+    "scope": "Count only. No approval of prices, status, rank or other fields.",
+    "project": "2012.BD104.1 appendix 2",
+    "reason": "Both cached contracts for RFQ 3905-12-0073 repeat one declaration of two bids. Appendix 2 identifies both bidders. The first cached contract for that RFQ holds Coco for North and West, the second D. Crupi for East. The union of the two bidder lists matches both named submitters.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-53865.pdf",
+    "document_sha256": "be00e11d8e4f514c4cfa85c58ffe30d32072770f64866013acbdda72890136ea",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "fbf6520201dd50c1d86b558780aa38f157a727444c919e6802202a67423fee2c",
+    "flag": {
+      "reference": "Request for Quotation No. 3905-12-0073",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1,
+      "contract_index": 1
+    },
+    "text_sha256": "ea7bfc19a501f820b509e64dc3c9210d89910ee3d0c9d05610e54becbf8641a4",
+    "contract_index": 1,
+    "named_bidder": "Coco Paving Limited",
+    "evidence_pages": [
+      2,
+      5,
+      5,
+      5,
+      6,
+      6
+    ],
+    "evidence": [
+      "The firm recommended for award is the lowest bidder meeting specifications or to the highest scoring proponent based on the evaluation criteria included in the call and meeting the requirements of the call",
+      "Call No: Request for Quotation No. 3905-12-0073",
+      "This award is for North, West and East Districts. The South District is not being awarded in this Staff Report. Call Dates: Issued July 18, 2012, Closed August 09, 2012 Ward No: All Recommended Bidders: Coco Paving Limited (for the North and West Districts) D. Crupi & Sons Limited (for the East District)",
+      "Coco Paving Ltd. (for the North and West Districts) Date of award to November 30, 2014 $1,695,345.00 net of all applicable taxes and charges $1,915,739.85 including all applicable taxes and charges $1,725,183.07 net of HST recoveries",
+      "D. Crupi & Sons Limited (for the East District) Date of award to November 30, 2014 $670,910.00 net of all applicable taxes and charges $758,128.30 including all applicable taxes and charges $682,718.02 net of HST recoveries",
+      "Number of Bids: Two (2)"
+    ],
+    "other_material_issues": [
+      "The initial and potential amounts are different periods. The earlier recommendation in file 52405 included South with Coco. The current report explicitly excludes South from this award. The two reports do not establish additional submissions. Keep award scope, amounts and dates unverified."
+    ],
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52405.pdf",
+      "document_sha256": "b4237fd85ef57bf2bbd0a4d8063c88a908a7a4b0f1c8d9d7730f5754f0d28498",
+      "text_sha256": "6907dde75bb1b3ff09b5884b0fa3050ffd68ffdff77daefe5ff4e3e22cda2b95",
+      "evidence_pages": [
+        17,
+        17,
+        18
+      ],
+      "evidence": [
+        "Call No: Request for Quotation No. 3905-12-0073",
+        "Call Dates: Issued July 18, 2012, Closed August 09, 2012 Ward No: All Recommended Bidders: Coco Paving Limited (for the North, South and West Districts) D. Crupi & Sons Limited (for the East District)",
+        "Number of Bids: Two (2)"
+      ]
+    },
+    "count_quote": "Number of Bids: Two (2)"
+  },
+  "874e48717b82c94f46667b4f9f26bac4d8003b6c3d14d5f412f42d2913e38d4a": {
+    "disposition": "shared_declaration",
+    "scope": "Count only. No approval of prices, status, rank or other fields.",
+    "project": "2012.BD104.1 appendix 2",
+    "reason": "Both cached contracts for RFQ 3905-12-0073 repeat one declaration of two bids. Appendix 2 identifies both bidders. The first cached contract for that RFQ holds Coco for North and West, the second D. Crupi for East. The union of the two bidder lists matches both named submitters.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-53865.pdf",
+    "document_sha256": "be00e11d8e4f514c4cfa85c58ffe30d32072770f64866013acbdda72890136ea",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "fbf6520201dd50c1d86b558780aa38f157a727444c919e6802202a67423fee2c",
+    "flag": {
+      "reference": "Request for Quotation No. 3905-12-0073",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1,
+      "contract_index": 2
+    },
+    "text_sha256": "ea7bfc19a501f820b509e64dc3c9210d89910ee3d0c9d05610e54becbf8641a4",
+    "contract_index": 2,
+    "named_bidder": "D. Crupi & Sons Limited",
+    "evidence_pages": [
+      2,
+      5,
+      5,
+      5,
+      6,
+      6
+    ],
+    "evidence": [
+      "The firm recommended for award is the lowest bidder meeting specifications or to the highest scoring proponent based on the evaluation criteria included in the call and meeting the requirements of the call",
+      "Call No: Request for Quotation No. 3905-12-0073",
+      "This award is for North, West and East Districts. The South District is not being awarded in this Staff Report. Call Dates: Issued July 18, 2012, Closed August 09, 2012 Ward No: All Recommended Bidders: Coco Paving Limited (for the North and West Districts) D. Crupi & Sons Limited (for the East District)",
+      "Coco Paving Ltd. (for the North and West Districts) Date of award to November 30, 2014 $1,695,345.00 net of all applicable taxes and charges $1,915,739.85 including all applicable taxes and charges $1,725,183.07 net of HST recoveries",
+      "D. Crupi & Sons Limited (for the East District) Date of award to November 30, 2014 $670,910.00 net of all applicable taxes and charges $758,128.30 including all applicable taxes and charges $682,718.02 net of HST recoveries",
+      "Number of Bids: Two (2)"
+    ],
+    "other_material_issues": [
+      "The initial and potential amounts are different periods. The earlier recommendation in file 52405 included South with Coco. The current report explicitly excludes South from this award. The two reports do not establish additional submissions. Keep award scope, amounts and dates unverified."
+    ],
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52405.pdf",
+      "document_sha256": "b4237fd85ef57bf2bbd0a4d8063c88a908a7a4b0f1c8d9d7730f5754f0d28498",
+      "text_sha256": "6907dde75bb1b3ff09b5884b0fa3050ffd68ffdff77daefe5ff4e3e22cda2b95",
+      "evidence_pages": [
+        17,
+        17,
+        18
+      ],
+      "evidence": [
+        "Call No: Request for Quotation No. 3905-12-0073",
+        "Call Dates: Issued July 18, 2012, Closed August 09, 2012 Ward No: All Recommended Bidders: Coco Paving Limited (for the North, South and West Districts) D. Crupi & Sons Limited (for the East District)",
+        "Number of Bids: Two (2)"
+      ]
+    },
+    "count_quote": "Number of Bids: Two (2)"
+  },
+  "7fae3582c1f59279b1e4f544d9eb7e3202964ba20d4d40c872b4984559cfab1c": {
+    "disposition": "shared_declaration",
+    "scope": "Only count coverage is evaluated. No overall dismissal of award, bid, date, compliance or rank errors.",
+    "project": "Personal and medical products for Toronto shelters, Parts A, B and C",
+    "reason": "A single Table 4 names three bidders for three parts. The cache repeats the total for each part and records one firm on each. Count all parts together. The reported prices remain outside this count check.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2021/ba/bgrd/backgroundfile-163455.pdf",
+    "document_sha256": "3a84b1960734842140a235069039e65e403d9daf443715cc7d5e3ebcd35da447",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "e562704584e22d27cebe4dfd1cb085892930017a81277c6d576bfac772c22dfc",
+    "flag": {
+      "reference": "Ariba Doc Number 2628085685",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2,
+      "contract_index": 0
+    },
+    "text_sha256": "8154399885802f04a7145c162f24b69ff41fe154e47b03d0b52ecd98db2a7bb1",
+    "contract_index": 0,
+    "named_bidder": "Cardinal Health",
+    "count_quote": "Number of Bids:Three (3)",
+    "evidence": [
+      "Ariba Doc Number 2628085685",
+      "The award is for up to three (3) contracts to three (3) Respondents in part to each of the three lowest bidders accepted meeting all the mandatory requirements and specifications of the RFQ. The Total amount of each contract for the initial term + 2 option years will be awarded by each Part (A), (B) and (C) as follows:",
+      "Number of Bids:Three (3)",
+      "Table 4: Summary of Bids Received including bid price for Ariba Doc No. 2628085685",
+      "Part A Bid Price (including H.S.T.) Cardinal Health $191,149",
+      "Part B Medline Canada Corp o/a Medical Mart Supplies Ltd. $275,476",
+      "Part C Medical Pharmacies Group Ltd. (OMS) $144,124"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      6,
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "2acae84262dc793a075d202c7a82e9d76aceeef866b0b520787e909724191774": {
+    "disposition": "shared_declaration",
+    "scope": "Only count coverage is evaluated. No overall dismissal of award, bid, date, compliance or rank errors.",
+    "project": "Personal and medical products for Toronto shelters, Parts A, B and C",
+    "reason": "A single Table 4 names three bidders for three parts. The cache repeats the total for each part and records one firm on each. Count all parts together. The reported prices remain outside this count check.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2021/ba/bgrd/backgroundfile-163455.pdf",
+    "document_sha256": "3a84b1960734842140a235069039e65e403d9daf443715cc7d5e3ebcd35da447",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "e562704584e22d27cebe4dfd1cb085892930017a81277c6d576bfac772c22dfc",
+    "flag": {
+      "reference": "Ariba Doc Number 2628085685",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2,
+      "contract_index": 1
+    },
+    "text_sha256": "8154399885802f04a7145c162f24b69ff41fe154e47b03d0b52ecd98db2a7bb1",
+    "contract_index": 1,
+    "named_bidder": "Medline Canada Corp o/a Medical Mart Supplies Ltd.",
+    "count_quote": "Number of Bids:Three (3)",
+    "evidence": [
+      "Ariba Doc Number 2628085685",
+      "The award is for up to three (3) contracts to three (3) Respondents in part to each of the three lowest bidders accepted meeting all the mandatory requirements and specifications of the RFQ. The Total amount of each contract for the initial term + 2 option years will be awarded by each Part (A), (B) and (C) as follows:",
+      "Number of Bids:Three (3)",
+      "Table 4: Summary of Bids Received including bid price for Ariba Doc No. 2628085685",
+      "Part A Bid Price (including H.S.T.) Cardinal Health $191,149",
+      "Part B Medline Canada Corp o/a Medical Mart Supplies Ltd. $275,476",
+      "Part C Medical Pharmacies Group Ltd. (OMS) $144,124"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      6,
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "c5377cbb422c03459b81cd5f62701cadee16d34203c555f74657dc019e029ccd": {
+    "disposition": "shared_declaration",
+    "scope": "Only count coverage is evaluated. No overall dismissal of award, bid, date, compliance or rank errors.",
+    "project": "Personal and medical products for Toronto shelters, Parts A, B and C",
+    "reason": "A single Table 4 names three bidders for three parts. The cache repeats the total for each part and records one firm on each. Count all parts together. The reported prices remain outside this count check.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2021/ba/bgrd/backgroundfile-163455.pdf",
+    "document_sha256": "3a84b1960734842140a235069039e65e403d9daf443715cc7d5e3ebcd35da447",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "e562704584e22d27cebe4dfd1cb085892930017a81277c6d576bfac772c22dfc",
+    "flag": {
+      "reference": "Ariba Doc Number 2628085685",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2,
+      "contract_index": 2
+    },
+    "text_sha256": "8154399885802f04a7145c162f24b69ff41fe154e47b03d0b52ecd98db2a7bb1",
+    "contract_index": 2,
+    "named_bidder": "Medical Pharmacies Group Ltd. (OMS)",
+    "count_quote": "Number of Bids:Three (3)",
+    "evidence": [
+      "Ariba Doc Number 2628085685",
+      "The award is for up to three (3) contracts to three (3) Respondents in part to each of the three lowest bidders accepted meeting all the mandatory requirements and specifications of the RFQ. The Total amount of each contract for the initial term + 2 option years will be awarded by each Part (A), (B) and (C) as follows:",
+      "Number of Bids:Three (3)",
+      "Table 4: Summary of Bids Received including bid price for Ariba Doc No. 2628085685",
+      "Part A Bid Price (including H.S.T.) Cardinal Health $191,149",
+      "Part B Medline Canada Corp o/a Medical Mart Supplies Ltd. $275,476",
+      "Part C Medical Pharmacies Group Ltd. (OMS) $144,124"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      6,
+      6,
+      6,
+      6,
+      6
+    ]
   }
 }

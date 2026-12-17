@@ -422,6 +422,61 @@ def test_malformed_review_cannot_hide_a_warning_or_resolve_the_wrong_contract(co
     assert [f["resolved"] for f in report["findings"]] == [False, True]
 
 
+@pytest.mark.parametrize("conflict", [
+    None, "missing", "same_name", "another_call", "another_stage", "third_part", "count",
+    "unquoted_count", "evidence", "swapped", "broken_page", "transcript", "contract_index",
+])
+def test_call_wide_declaration_requires_every_part_of_the_same_response(conn, conflict):
+    contracts = []
+    quotes = ["Call 123", "Number of Bids: Two (2)", "Part A Alpha", "Part B Beta"]
+    names = ["Alpha", "Alpha" if conflict == "same_name" else "Beta"]
+    for name in names:
+        part = extraction()["contracts"][0]
+        part["declared_submissions"] = 3 if conflict == "count" else 2
+        part["bids"][0]["supplier_name"] = name
+        contracts.append(part)
+    if conflict == "another_call":
+        contracts[-1]["reference"] = "456"
+        quotes.append("Call 456")
+    if conflict == "third_part":
+        contracts.append({"reference": "123"})
+    if conflict == "another_stage":
+        contracts[-1]["stage"] = "prequalification_then_tender"
+    if conflict == "unquoted_count":
+        quotes.remove("Number of Bids: Two (2)")
+    text = "\n".join(quotes)
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash',?)", (text,))
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps({"contracts": contracts}))
+    flags = count_discrepancy_report(conn)["findings"]
+    assert len(flags) == 2
+    reviews = {}
+    for i, row in enumerate(flags):
+        flag = {k: row[k] for k in ("reference", "declared", "actual", "delta", "contract_index") if k in row}
+        reviews[row["review_key"]] = dict(
+            disposition="shared_declaration", reason="One count for both parts.", named_bidder=names[i],
+            evidence=list(quotes), evidence_pages=[1] * len(quotes), contract_index=i, flag=flag,
+            text_sha256=digest(text.encode()), count_quote="Number of Bids: Two (2)",
+            response_sha256=identity({"contracts": contracts}),
+            **{k: row[k] for k in ("document_sha256", "prompt_version", "url")},
+        )
+    other = reviews[flags[-1]["review_key"]]
+    if conflict == "missing":
+        reviews.pop(flags[-1]["review_key"])
+    if conflict == "swapped":
+        other["named_bidder"] = names[0]
+    if conflict == "broken_page":
+        other["evidence_pages"][1] = 2
+    if conflict == "transcript":
+        other.pop("text_sha256")
+    if conflict == "contract_index":
+        other["contract_index"] = 0
+    if conflict == "evidence":
+        other["evidence"][-2] = "Part A"
+    report = count_discrepancy_report(conn, reviews=reviews)
+    assert report["malformed"] == []
+    assert [r["resolved"] for r in report["findings"]] == [conflict is None] * 2
+
+
 def test_same_supplier_and_count_cannot_exchange_calls_within_one_report(conn):
     refs = ["RFP 10-10", "RFQ 10-10", "RFP 10-100", "RFP 10", "RFP 20-10", "RFP 10-20"]
     contracts = [dict(extraction()["contracts"][0], reference=ref, declared_submissions=3) for ref in refs]
@@ -507,22 +562,27 @@ def test_all_december_count_decisions_cover_distinct_contracts_and_complete_name
     docs = Path(__file__).resolve().parents[2] / "docs"
     reviews = json.loads((docs / "research/runtime-count-reviews-2026-12-17.json").read_text())
     dated = {k: v for k, v in reviews.items() if "flag" in v}
-    assert len(dated) == len({(v["url"], v["contract_index"]) for v in dated.values()}) == 1051
-    assert sum(len(v["evidence"]) for v in dated.values()) == 5192
-    assert sum(len(v.get("supporting_report", {}).get("evidence", [])) for v in dated.values()) == 9
+    assert len(dated) == len({(v["url"], v["contract_index"]) for v in dated.values()}) == 1057
+    assert sum(len(v["evidence"]) for v in dated.values()) == 5228
+    assert sum(len(v.get("supporting_report", {}).get("evidence", [])) for v in dated.values()) == 15
     assert sum(len(v.get("url_aliases", [])) for v in dated.values()) == 2
     assert sum("vendor_column" in v for v in dated.values()) == 102
-    assert sum("named_bidders" in v for v in dated.values()) == 68
+    assert sum("named_bidders" in v for v in dated.values()) == 69
+    assert sum(v["disposition"] == "shared_declaration" for v in dated.values()) == 5
     assert sum("minutes_pdf_sha256" in v for v in dated.values()) == 9
-    assert sum(v["flag"]["declared"] for v in dated.values()) == 6156
-    assert sum(v["flag"]["actual"] for v in dated.values()) == 1233
+    assert sum(v["flag"]["declared"] for v in dated.values()) == 6177
+    assert sum(v["flag"]["actual"] for v in dated.values()) == 1242
     for key, review in dated.items():
         assert key == identity({k: review[k] for k in ("document_sha256", "prompt_version", "response_sha256", "flag")})
         assert len(bytes.fromhex(review["text_sha256"])) == 32
         assert len(review["evidence_pages"]) == len(review["evidence"]) and min(review["evidence_pages"]) > 0
         names = review.get("named_bidders", [review["named_bidder"]] if "named_bidder" in review else [])
         assert len(names) == len(set(names)) == review["flag"]["actual"]
-        assert review["disposition"] == ("published_subset" if names else "unpublished_bidders")
+        if review["disposition"] == "shared_declaration":
+            assert len(names) == 1 and review["count_quote"] in review["evidence"]
+            assert review["flag"]["contract_index"] == review["contract_index"]
+        else:
+            assert review["disposition"] == ("published_subset" if names else "unpublished_bidders")
         if "vendor_column" not in review:
             assert all(any(name in quote for quote in review["evidence"]) for name in names)
 

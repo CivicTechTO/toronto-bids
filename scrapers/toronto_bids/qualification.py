@@ -756,6 +756,31 @@ def count_review_resolved(review, text, *, contract=None, multiple_contracts=Fal
     return True
 
 
+def _resolve_shared_counts(contracts, checked):
+    """Require the same documented call total across every one-bid part."""
+    for ref in {contracts[i].get("reference") for i in checked}:
+        if not ref:
+            continue
+        parts = [i for i, c in enumerate(contracts) if c.get("reference") == ref]
+        if len(parts) < 2 or any(i not in checked or contracts[i].get("stage") != "single_stage"
+                                 or contracts[i].get("declared_submissions") != len(parts) for i in parts):
+            continue
+        reviews = [checked[i]["review"] for i in parts]
+        required = {"flag", "contract_index", "url", "document_sha256", "prompt_version", "response_sha256",
+                    "text_sha256", "evidence_pages", "named_bidder", "count_quote"}
+        if any(not required.issubset(r) or "vendor_column" in r for r in reviews):
+            continue
+        common = {identity({k: v for k, v in r.items() if k not in {"flag", "contract_index", "named_bidder"}})
+                  for r in reviews}
+        names = {_text(r["named_bidder"]) for r in reviews}
+        quote = reviews[0]["count_quote"]
+        if (len(common) != 1 or len(names) != len(parts) or quote not in reviews[0]["evidence"]
+                or not re.fullmatch(rf"Number of Bids:\s*\w+\s*\({len(parts)}\)", quote, re.IGNORECASE)):
+            continue
+        for i in parts:
+            checked[i]["resolved"] = True
+
+
 def count_discrepancy_report(conn, *, reviews=None):
     """Read cached runtime shortfalls, binding every review to unchanged evidence.
 
@@ -781,6 +806,7 @@ def count_discrepancy_report(conn, *, reviews=None):
             if not flags:
                 continue
             response_sha256 = identity(result)
+            shared = {}
             for index, flag in flags:
                 binding = {"document_sha256": sha256, "prompt_version": EXTRACTOR_VERSION,
                            "response_sha256": response_sha256, "flag": flag}
@@ -795,15 +821,21 @@ def count_discrepancy_report(conn, *, reviews=None):
                 if isinstance(supporting, dict) and isinstance(supporting.get("url"), str):
                     record = conn.execute("SELECT url,sha256,text FROM background_pdf WHERE url=?",
                                           (supporting["url"],)).fetchone()
+                # A whole-call declaration is never resolved by one partial review.
+                # First verify each published subset, then require the complete group.
+                grouped = isinstance(review, dict) and review.get("disposition") == "shared_declaration"
                 resolved = count_review_resolved(
-                    review, text, contract=result["contracts"][index], contract_index=index, url=url,
+                    dict(review, disposition="published_subset") if grouped else review,
+                    text, contract=result["contracts"][index], contract_index=index, url=url,
                     multiple_contracts=len(result["contracts"]) > 1, minutes_parent=parent,
                     supporting_record=record, **binding,
                 )
-                findings.append({"url": url, "document_sha256": sha256,
-                                 "prompt_version": EXTRACTOR_VERSION, **flag,
-                                 "review_key": key, "review": review,
-                                 "resolved": resolved})
+                finding = {"url": url, "document_sha256": sha256, "prompt_version": EXTRACTOR_VERSION,
+                           **flag, "review_key": key, "review": review, "resolved": resolved and not grouped}
+                if grouped and resolved:
+                    shared[index] = finding
+                findings.append(finding)
+            _resolve_shared_counts(result["contracts"], shared)
         except (ValueError, TypeError, KeyError) as exc:
             malformed.append({"url": url, "reason": str(exc)})
     return {"reviewed_cache_documents": len(rows), "findings": findings, "malformed": malformed,
