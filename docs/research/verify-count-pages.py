@@ -61,6 +61,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     source = Path(__file__).with_name("runtime-count-reviews-2026-12-17.json")
     totals = verify(json.loads(source.read_text(encoding="utf-8")), args.directory.resolve())
-    if totals != (258, 6592, 5243):
+    if totals != (260, 6605, 5321):
         raise ValueError(f"Incomplete 2026-12-17 evidence set {totals}")
     print(f"Verified {totals[2]} passages across {totals[0]} PDFs containing {totals[1]} pages.")

@@ -1,6 +1,6 @@
 # Cached submission count audit, December 17, 2026
 
-The 11:27 UTC public SQLite release produced **2,168 warnings, 1,105 unresolved**. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
+The 11:27 UTC public SQLite release produced **2,168 warnings, 1,097 unresolved**. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
 
 | Measure | Count |
 | --- | ---: |
@@ -9,8 +9,8 @@ The 11:27 UTC public SQLite release produced **2,168 warnings, 1,105 unresolved*
 | Matched document URLs including aliases | 4,916 |
 | URLs with warnings | 636 |
 | Distinct review keys after allowing for identical documents at multiple URLs | 2,151 |
-| Resolved warnings, including four prior decisions | 1,063 |
-| Distinct unresolved review keys | 1,090 |
+| Resolved warnings, including four prior decisions | 1,071 |
+| Distinct unresolved review keys | 1,082 |
 | Malformed responses or unused review keys | 0 |
 
 The audit excludes 228 cache entries without a matching `background_pdf` hash. A response with no declaration can also omit bids without triggering this check.
@@ -44,21 +44,21 @@ One flagged [City report, p. 3](https://www.toronto.ca/legdocs/mmis/2013/bd/bgrd
 | Toronto Zoo | 10 | 59 | 12 |
 | TTC contracts over $5 million, two attachments | 19 | 75 | 0 |
 | TTC archived staff reports | 11 | 117 | 43 |
-| Toronto Community Housing | 118 | 669 | 132 |
+| Toronto Community Housing | 126 | 705 | 140 |
 | Toronto Public Library | 20 | 125 | 20 |
 | Toronto and Region Conservation Authority | 23 | 162 | 48 |
 | Toronto Police Service Board | 9 | 26 | 9 |
-| **Total** | **1,057** | **6,177** | **1,242** |
+| **Total** | **1,065** | **6,213** | **1,250** |
 
-Each row counts bidder positions across the reviewed calls. A supplier may submit to more than one call. The [dated review file](research/runtime-count-reviews-2026-12-17.json) retains the five legacy decisions and adds 1,057 keys. These cover 1,059 URL warnings because TTC reports G85-358 and G85-357 also appear under decision URLs. A duplicate staff report cannot prove Board approval.
+Each row counts bidder positions across the reviewed calls. A supplier may submit to more than one call. The [dated review file](research/runtime-count-reviews-2026-12-17.json) retains the five legacy decisions and adds 1,065 keys. These cover 1,067 URL warnings because TTC reports G85-358 and G85-357 also appear under decision URLs. A duplicate staff report cannot prove Board approval.
 
-The 1,057 reviews include 964 cached items with a single named bidder, 69 with multiple names and 24 without published bidder names. Each binds the report URL, original content hash, prompt, response, contract index, discrepancy, transcript hash and any ordered list of bidders. In reports with multiple contracts the evidence also has to identify the specific call when a reference is available. All 102 fixed-width vendor checks require a whole quoted row. Text changes elsewhere in the document invalidate a dated review even if the quotes still match.
+The 1,065 reviews include 972 cached items with a single named bidder, 69 with multiple names and 24 without published bidder names. Each binds the report URL, original content hash, prompt, response, contract index, discrepancy, transcript hash and any ordered list of bidders. In reports with multiple contracts the evidence also has to identify the specific call when a reference is available. All 109 fixed-width vendor checks require a whole quoted row. Text changes elsewhere in the document invalidate a dated review even if the quotes still match.
 
-The remaining 1,105 warnings include 778 empty lists and 327 partial lists. Fifteen unresolved keys repeat at a second URL. The audit cannot assess submissions omitted from responses without declared counts.
+The remaining 1,097 warnings include 778 empty lists and 319 partial lists. Fifteen unresolved keys repeat at a second URL. The audit cannot assess submissions omitted from responses without declared counts.
 
 ### A single total for several parts
 
-Five warnings describe two whole-call declarations. The table above sums the declared count on each warning. Counting these declarations once each reduces the sum by eight to 6,169. Suppliers and documents may still repeat across different calls and years.
+Five warnings describe two whole-call declarations. The table above sums the declared count on each warning. Counting these declarations once each reduces the sum by eight to 6,205. Suppliers and documents may still repeat across different calls and years.
 
 - [Doc2628085685, p. 6](https://www.toronto.ca/legdocs/mmis/2021/ba/bgrd/backgroundfile-163455.pdf#page=6) gives one total of three, then names Cardinal Health, Medline Canada and Medical Pharmacies Group in Parts A, B and C respectively. The response repeats three on each part.
 - [RFQ 3905-12-0073, pp. 5–6](https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-53865.pdf#page=5) gives one total of two and identifies Coco Paving for North and West and D. Crupi for East. The [earlier report, pp. 17–18](https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52405.pdf#page=17) included South. Keep the change in district scope and amounts outside this count decision.
@@ -85,6 +85,10 @@ A second review of 150 Bid Committee items across 73 reports accounts for 1,023 
 **TTC.** The [2025](https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf) and [2026](https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf) attachments identify contract recipients alongside aggregate counts. Nineteen rows describe no firm in a submitting role. Keep eleven single-bidder rows open, along with both occurrences of T62CZ25297. The [replacement note, p. 3](https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf#page=3) identifies Cheema and TBM as bidders on that same competition. The twenty initial terms in the 2026 attachment sum to $574,737,528, one dollar above its printed total.
 
 **Housing.** The [Q4 2022 report, pp. 2 and 4–6](https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf#page=4) ties each selection to the supplier's response. For the 16 reviewed calls the cached bidder matches the single selected vendor. The submitted count differs from the number of envelopes opened. Twelve names wrap over several lines. For those names the verifier checks the entire quoted row, its physical page, and the exact supplier column. Page and line numbers start at one, line ranges include both ends, and column offsets use zero-based Python slices. Keep four repeated or combined calls open. Another 51 warnings in [Q2 2021](https://torontohousing.ca/sites/default/files/2023-11/item-202i-20-20q2-202021-20pac-20awards-20and-20revenue-20contracts-20w-20attachment_a.pdf#page=3) and [Q2 2022](https://torontohousing.ca/sites/default/files/2023-11/item_9_-_q2_2022_pac_awards-revenue_contracts_w_attachment1_a.pdf#page=4) have empty bidder lists in the original responses. Correcting downstream records leaves those historical omissions open.
+
+Each of 23084-PP, 23057 and 23218-PP appears twice with matching scope and counts on different meeting dates. Each printed occurrence has its own cache check. Count these as three calls for procurement analysis. See [Q3 2023, p. 4](https://torontohousing.ca/sites/default/files/2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf#page=4) and [Q4 2023, pp. 4–5](https://torontohousing.ca/sites/default/files/2024-03/item_10_-_2024-34_-_q4_2023_procurement_award_committee_awards_and_revenue_contracts_w_atth.pdf#page=4).
+
+The [Q3 2025 table, p. 7](https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf#page=7) reports three submissions and two opened envelopes on RFP 25057. [The separate evaluation, pp. 4–5](https://torontohousing.ca/sites/default/files/2025-09/item_14a_-_2025-84_-_lawrence_heights_ned_mun._infrastructure_contract-_calican.pdf#page=4) identifies Calican. On the same quarterly page, review RFQ 25181-PP only for 1025 Scarlett Road. The [Q4 entry, p. 5](https://torontohousing.ca/sites/default/files/2026-01/item_10_-_2026-06_-_q4_2025_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf#page=5) names Paladin at another site. Keep its result separate from Capital Fire & Security at Scarlett Road.
 
 [RFP 21032, pp. 1–3](https://torontohousing.ca/sites/default/files/2023-11/item_7b_-_contractor_award_demand_general_repairs_program_rfp_21032_final_a.pdf#page=1) reports 25 submissions and names 13 vendors for the roster. All 13 occur in the cached list. The named roster alone cannot identify the other 12.
 
@@ -132,15 +136,15 @@ sha256sum /tmp/count-report.json /tmp/count-report-reviewed.json
 | --- | --- |
 | `bids.sqlite` | `a4b24366833aa6b2bd28cdbb7b567e1a44b30984a89a15338cccb91b69259d73` |
 | `count-report.json` | `6510fb832f6ace2bd4d42f5f9ab746d16d1e46aca99bbc0ecbdca996e3c8d896` |
-| `runtime-count-reviews-2026-12-17.json` | `8ed7ba724180b5021b4f2e5f96d0766f6846c7298d5653b6e065986d689f9bf3` |
-| `count-report-reviewed.json` | `da21b306fb92bcd2432964c1194033a04cae4014c1d99f0655e6e5f05cc447c1` |
+| `runtime-count-reviews-2026-12-17.json` | `93f724edf0caf88a64a14faed025dc1c07c4ea848abd0a8255642fb3b07cb7b0` |
+| `count-report-reviewed.json` | `14401ffd5b1f94fdbf2f6826a7cabfaf2a680c1138eb4226a62e80767fa1d8be` |
 
 ### Check the original PDF pages
 
-Collect the 258 published PDFs in a directory under their SHA-256 filenames, each ending in `.pdf`. For minutes use the entire parent PDF at the URL before `#page=`. The review file gives `minutes_pdf_sha256` for these and `document_sha256` otherwise. Include the PDFs listed in `supporting_report`. With Poppler's `pdftotext` on the path, run the following from the repository root.
+Collect the 260 published PDFs in a directory under their SHA-256 filenames, each ending in `.pdf`. For minutes use the entire parent PDF at the URL before `#page=`. The review file gives `minutes_pdf_sha256` for these and `document_sha256` otherwise. Include the PDFs listed in `supporting_report`. With Poppler's `pdftotext` on the path, run the following from the repository root.
 
 ```sh
 uv run --locked --project scrapers python docs/research/verify-count-pages.py /path/to/count-evidence
 ```
 
-All 5,243 quotes matched their physical pages in 258 PDFs containing 6,592 pages, including blank sheets. The check uses layout text first and reading order for wrapped lines. Poppler reported damaged compressed streams on pages 17–18 of [TRCA 20666](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=20666) and an invalid annotation destination on page 37 of TRCA 5714. All 125 cited TRCA passages matched. This checks the cited passages only. It cannot establish completeness of text extraction on other pages or validate price, tax or award fields.
+All 5,321 quotes matched their physical pages in 260 PDFs containing 6,605 pages, including blank sheets. The check uses layout text first and reading order for wrapped lines. Poppler reported damaged compressed streams on pages 17–18 of [TRCA 20666](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=20666) and an invalid annotation destination on page 37 of TRCA 5714. All 125 cited TRCA passages matched. This checks the cited passages only. It cannot establish completeness of text extraction on other pages or validate price, tax or award fields.

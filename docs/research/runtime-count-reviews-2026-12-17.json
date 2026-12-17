@@ -39178,5 +39178,448 @@
       6,
       6
     ]
+  },
+  "742750463beed67818c32b3dc549d880798a9b0e71f233de9d813f8bd5a6c1a7": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The 6-Jul-2023 row for RFP 23084-PP at 90 Parma Court gives 6 bids submitted and 4 envelopes opened. PAC requires a qualifying supplier response. The only named supplier, 2483624 Ontario Ltd. o/a Manning Electric Company Ltd., is in the cached bids. The 20-Jul-2023 entry has the same counts, name and scope.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf",
+    "document_sha256": "461e76af9986227aec607f5fa4f8162a5ff355f1cc695a42a49bda7e84b69617",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "74c23a34e2a5dbb2bf4dcdf5655a33f00f8548c655d0426cdcb2197442816ecc",
+    "flag": {
+      "reference": "RFP 23084-PP",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5,
+      "contract_index": 2
+    },
+    "text_sha256": "1ef7c99a04978e0233262e41d0a969b39132f83b9715463d23f141a23aacbff6",
+    "contract_index": 2,
+    "named_bidder": "2483624 Ontario Ltd. o/a Manning Electric Company Ltd.",
+    "evidence_pages": [
+      4,
+      4,
+      1,
+      2,
+      2,
+      2,
+      4,
+      4,
+      1,
+      1,
+      1
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "2483624 Ontario Ltd. 6-Jul-2023 RFP 23084-PP 6 4 $625,059.00 Natural gas generator installation o/a Manning Electric 11 months 90 Parma Court FM Company Ltd.",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "The PAC reports, quarterly, all contract awards, approvals and change in accordance with its Charter. The contracts and change orders approved by PAC in Q3 2023 are listed in Attachment 1.",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table.",
+      "2483624 Ontario Ltd. 20-Jul-2023 RFP 23084-PP 6 4 $625,059.00 Natural gas generator installation o/a Manning Electric 11 months 90 Parma Court FM Company Ltd.",
+      "November 2, 2023",
+      "Date: October 10, 2022",
+      "The purpose of this report is to notify the BIFAC of awards by the Procurement Awards Committee and revenue contracts with a value between $500,000 and $5,000,000 initiated during the third quarter of 2023."
+    ],
+    "other_material_issues": [
+      "The same report repeats this row with a different meeting date. Do not add these counts or assume separate competitions, bids or awards. The effective approval date is unverified.",
+      "The cached bid price repeats the selected value. Its use as a submitted price is unverified.",
+      "The cover prints October 10, 2022 as the report date and identifies the third quarter of 2023 for the attachment."
+    ],
+    "vendor_column": {
+      "page": 4,
+      "first_line": 25,
+      "last_line": 27,
+      "start": 111,
+      "stop": 131
+    }
+  },
+  "c2869fb66fdf2f0ddfaafd07b1a8ab458f92eef5601b27eab4af469ded8ccdbb": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The 20-Jul-2023 row for RFP 23084-PP at 90 Parma Court gives 6 bids submitted and 4 envelopes opened. PAC requires a qualifying supplier response. The only named supplier, 2483624 Ontario Ltd. o/a Manning Electric Company Ltd., is in the cached bids. The 6-Jul-2023 entry has the same counts, name and scope.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf",
+    "document_sha256": "461e76af9986227aec607f5fa4f8162a5ff355f1cc695a42a49bda7e84b69617",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "74c23a34e2a5dbb2bf4dcdf5655a33f00f8548c655d0426cdcb2197442816ecc",
+    "flag": {
+      "reference": "RFP 23084-PP",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5,
+      "contract_index": 4
+    },
+    "text_sha256": "1ef7c99a04978e0233262e41d0a969b39132f83b9715463d23f141a23aacbff6",
+    "contract_index": 4,
+    "named_bidder": "2483624 Ontario Ltd. o/a Manning Electric Company Ltd.",
+    "evidence_pages": [
+      4,
+      4,
+      1,
+      2,
+      2,
+      2,
+      4,
+      4,
+      1,
+      1,
+      1
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "2483624 Ontario Ltd. 20-Jul-2023 RFP 23084-PP 6 4 $625,059.00 Natural gas generator installation o/a Manning Electric 11 months 90 Parma Court FM Company Ltd.",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "The PAC reports, quarterly, all contract awards, approvals and change in accordance with its Charter. The contracts and change orders approved by PAC in Q3 2023 are listed in Attachment 1.",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table.",
+      "2483624 Ontario Ltd. 6-Jul-2023 RFP 23084-PP 6 4 $625,059.00 Natural gas generator installation o/a Manning Electric 11 months 90 Parma Court FM Company Ltd.",
+      "November 2, 2023",
+      "Date: October 10, 2022",
+      "The purpose of this report is to notify the BIFAC of awards by the Procurement Awards Committee and revenue contracts with a value between $500,000 and $5,000,000 initiated during the third quarter of 2023."
+    ],
+    "other_material_issues": [
+      "The same report repeats this row with a different meeting date. Do not add these counts or assume separate competitions, bids or awards. The effective approval date is unverified.",
+      "The cached bid price repeats the selected value. Its use as a submitted price is unverified.",
+      "The cover prints October 10, 2022 as the report date and identifies the third quarter of 2023 for the attachment."
+    ],
+    "vendor_column": {
+      "page": 4,
+      "first_line": 33,
+      "last_line": 35,
+      "start": 111,
+      "stop": 131
+    }
+  },
+  "ca65a14665b7d0fdf0d0bb5d2cd1bcded74b279baddfa9f8059827c8da94da0c": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The 17-Aug-2023 row for RFP 23057 covering the backflow program gives 4 bids submitted and 3 envelopes opened. PAC requires a qualifying supplier response. The only named supplier, Ocean Mechanical Inc., is in the cached bids. The 24-Aug-2023 entry has the same counts, name and scope.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf",
+    "document_sha256": "461e76af9986227aec607f5fa4f8162a5ff355f1cc695a42a49bda7e84b69617",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "74c23a34e2a5dbb2bf4dcdf5655a33f00f8548c655d0426cdcb2197442816ecc",
+    "flag": {
+      "reference": "RFP 23057",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3,
+      "contract_index": 6
+    },
+    "text_sha256": "1ef7c99a04978e0233262e41d0a969b39132f83b9715463d23f141a23aacbff6",
+    "contract_index": 6,
+    "named_bidder": "Ocean Mechanical Inc.",
+    "evidence_pages": [
+      4,
+      4,
+      1,
+      2,
+      2,
+      2,
+      4,
+      4,
+      1,
+      1,
+      1
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "3 years (effective Various 17-Aug-2023 RFP 23057 4 3 $918,474.72 Backflow prevention program Ocean Mechanical Inc. FM January 1, locations 2024)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "The PAC reports, quarterly, all contract awards, approvals and change in accordance with its Charter. The contracts and change orders approved by PAC in Q3 2023 are listed in Attachment 1.",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table.",
+      "3 years (effective Various 24-Aug-2023 RFP 23057 4 3 $918,474.72 Backflow prevention program Ocean Mechanical Inc. FM January 1, locations 2024)",
+      "November 2, 2023",
+      "Date: October 10, 2022",
+      "The purpose of this report is to notify the BIFAC of awards by the Procurement Awards Committee and revenue contracts with a value between $500,000 and $5,000,000 initiated during the third quarter of 2023."
+    ],
+    "other_material_issues": [
+      "The same report repeats this row with a different meeting date. Do not add these counts or assume separate competitions, bids or awards. The effective approval date is unverified.",
+      "The cached bid price repeats the selected value. Its use as a submitted price is unverified.",
+      "The cover prints October 10, 2022 as the report date and identifies the third quarter of 2023 for the attachment.",
+      "A separate pest-management discussion also mentions this reference. This count applies only to Ocean Mechanical and the backflow program."
+    ],
+    "vendor_column": {
+      "page": 4,
+      "first_line": 39,
+      "last_line": 43,
+      "start": 111,
+      "stop": 132
+    }
+  },
+  "177a40acd5a1491b3b5b790715cebba52cb0b6bd6a2d115e1cd18c2c1e89a659": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The 24-Aug-2023 row for RFP 23057 covering the backflow program gives 4 bids submitted and 3 envelopes opened. PAC requires a qualifying supplier response. The only named supplier, Ocean Mechanical Inc., is in the cached bids. The 17-Aug-2023 entry has the same counts, name and scope.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf",
+    "document_sha256": "461e76af9986227aec607f5fa4f8162a5ff355f1cc695a42a49bda7e84b69617",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "74c23a34e2a5dbb2bf4dcdf5655a33f00f8548c655d0426cdcb2197442816ecc",
+    "flag": {
+      "reference": "RFP 23057",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3,
+      "contract_index": 7
+    },
+    "text_sha256": "1ef7c99a04978e0233262e41d0a969b39132f83b9715463d23f141a23aacbff6",
+    "contract_index": 7,
+    "named_bidder": "Ocean Mechanical Inc.",
+    "evidence_pages": [
+      4,
+      4,
+      1,
+      2,
+      2,
+      2,
+      4,
+      4,
+      1,
+      1,
+      1
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "3 years (effective Various 24-Aug-2023 RFP 23057 4 3 $918,474.72 Backflow prevention program Ocean Mechanical Inc. FM January 1, locations 2024)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "The PAC reports, quarterly, all contract awards, approvals and change in accordance with its Charter. The contracts and change orders approved by PAC in Q3 2023 are listed in Attachment 1.",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table.",
+      "3 years (effective Various 17-Aug-2023 RFP 23057 4 3 $918,474.72 Backflow prevention program Ocean Mechanical Inc. FM January 1, locations 2024)",
+      "November 2, 2023",
+      "Date: October 10, 2022",
+      "The purpose of this report is to notify the BIFAC of awards by the Procurement Awards Committee and revenue contracts with a value between $500,000 and $5,000,000 initiated during the third quarter of 2023."
+    ],
+    "other_material_issues": [
+      "The same report repeats this row with a different meeting date. Do not add these counts or assume separate competitions, bids or awards. The effective approval date is unverified.",
+      "The cached bid price repeats the selected value. Its use as a submitted price is unverified.",
+      "The cover prints October 10, 2022 as the report date and identifies the third quarter of 2023 for the attachment.",
+      "A separate pest-management discussion also mentions this reference. This count applies only to Ocean Mechanical and the backflow program."
+    ],
+    "vendor_column": {
+      "page": 4,
+      "first_line": 44,
+      "last_line": 48,
+      "start": 111,
+      "stop": 132
+    }
+  },
+  "408fb394ca57a693cfe46cd33946087342d0994812c7b868896c6ded56726ff3": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The 23-Nov-2023 row for RFQ 23218-PP at 2 Antler Street gives 4 bids submitted and 4 envelopes opened. PAC requires a qualifying supplier response. The only named supplier, Roma Building Restoration Ltd., is in the cached bids. The 7-Dec-2023 entry has the same counts, name and scope.",
+    "url": "https://torontohousing.ca/sites/default/files/2024-03/item_10_-_2024-34_-_q4_2023_procurement_award_committee_awards_and_revenue_contracts_w_atth.pdf",
+    "document_sha256": "278d2aff45f17abd2c231b8ff9b9983a2f93bddf4ca03ae699c5d3f27534671f",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "47160ed933f2a0ffc0ea8d01a30e79efb82b35d86653899b8b8df2533e436f07",
+    "flag": {
+      "reference": "RFQ 23218-PP",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3,
+      "contract_index": 3
+    },
+    "text_sha256": "c4d59cca0ac26d9a77111afce74b0a2d527c5eac04c7b9ccd0c51af968bc0951",
+    "contract_index": 3,
+    "named_bidder": "Roma Building Restoration Ltd.",
+    "evidence_pages": [
+      4,
+      4,
+      1,
+      2,
+      2,
+      4,
+      5,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "Roma Building 23-Nov-2023 RFQ 23218-PP 4 4 $784,875.00 Parking garage repairs 9 months 2 Antler Street FM Restoration Ltd.",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "The PAC reports, quarterly, all contract awards, approvals and change in accordance with its Charter. The contracts and change orders approved by PAC in Q4 2023 are listed in Attachment 1.",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table.",
+      "# of Total Value of Item 10 - BIFAC:2024-34 - Attachment 1 Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "Roma Building 7-Dec-2023 RFQ 23218-PP 4 4 $784,875.00 Parking garage repairs 9 months 2 Antler Street FM Restoration Ltd."
+    ],
+    "other_material_issues": [
+      "The same report repeats this row with a different meeting date. Do not add these counts or assume separate competitions, bids or awards. The effective approval date is unverified.",
+      "The cached bid price repeats the selected value. Its use as a submitted price is unverified."
+    ],
+    "vendor_column": {
+      "page": 4,
+      "first_line": 28,
+      "last_line": 30,
+      "start": 109,
+      "stop": 125
+    }
+  },
+  "da3d646ab0f3443d33db0a8564776274c700419f0d6747dd04a8918d747d37d2": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The 7-Dec-2023 row for RFQ 23218-PP at 2 Antler Street gives 4 bids submitted and 4 envelopes opened. PAC requires a qualifying supplier response. The only named supplier, Roma Building Restoration Ltd., is in the cached bids. The 23-Nov-2023 entry has the same counts, name and scope.",
+    "url": "https://torontohousing.ca/sites/default/files/2024-03/item_10_-_2024-34_-_q4_2023_procurement_award_committee_awards_and_revenue_contracts_w_atth.pdf",
+    "document_sha256": "278d2aff45f17abd2c231b8ff9b9983a2f93bddf4ca03ae699c5d3f27534671f",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "47160ed933f2a0ffc0ea8d01a30e79efb82b35d86653899b8b8df2533e436f07",
+    "flag": {
+      "reference": "RFQ 23218-PP",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3,
+      "contract_index": 7
+    },
+    "text_sha256": "c4d59cca0ac26d9a77111afce74b0a2d527c5eac04c7b9ccd0c51af968bc0951",
+    "contract_index": 7,
+    "named_bidder": "Roma Building Restoration Ltd.",
+    "evidence_pages": [
+      5,
+      5,
+      1,
+      2,
+      2,
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Item 10 - BIFAC:2024-34 - Attachment 1 Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "Roma Building 7-Dec-2023 RFQ 23218-PP 4 4 $784,875.00 Parking garage repairs 9 months 2 Antler Street FM Restoration Ltd.",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "The PAC reports, quarterly, all contract awards, approvals and change in accordance with its Charter. The contracts and change orders approved by PAC in Q4 2023 are listed in Attachment 1.",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table.",
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "Roma Building 23-Nov-2023 RFQ 23218-PP 4 4 $784,875.00 Parking garage repairs 9 months 2 Antler Street FM Restoration Ltd."
+    ],
+    "other_material_issues": [
+      "The same report repeats this row with a different meeting date. Do not add these counts or assume separate competitions, bids or awards. The effective approval date is unverified.",
+      "The cached bid price repeats the selected value. Its use as a submitted price is unverified."
+    ],
+    "vendor_column": {
+      "page": 5,
+      "first_line": 13,
+      "last_line": 15,
+      "start": 110,
+      "stop": 126
+    }
+  },
+  "55856df870754703a6e8307e17e1e881242656b64a81bc88e04dbe14779859c7": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25057 Lawrence Heights row reports three bids and two envelopes opened. The separate BIFAC report identifies Calican Ltd. as the recommended proponent and describes the scoring and pricing stages. Calican is the only named submitter for this construction call and is present in the cached list.",
+    "url": "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf",
+    "document_sha256": "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3b54e246d1a66dc1f235620dd52bb18e455b9a50dd75f0191198f1de1207830e",
+    "flag": {
+      "reference": "RFP 25057",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "20a583000f2ec7b16038fa027947c07426811d624f0ef2890c666638483ea2d8",
+    "contract_index": 18,
+    "named_bidder": "Calican Ltd.",
+    "evidence_pages": [
+      7,
+      7,
+      2,
+      2,
+      2,
+      7
+    ],
+    "evidence": [
+      "# of Total Value of Item 10 - BIFAC:2025-104 - Attachment 1 Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "28-Aug-2025 RFP 25057 3 2 $6,629,309.94 Construction topworks Calican Ltd. 8 months Lawrence Heights Development stage 3-4 for Lawrence Heights",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to: a. $5 million (exclusive of taxes) with the exception of consultant contracts not directly related to capital repair and/or development projects; or b. $2.5 million (exclusive of taxes) in relation to consultant contracts not directly related to capital repair and/or development projects;",
+      "The PAC reports, quarterly, all contract awards, approvals, change orders and direct awards in accordance with its Charter. The contracts, change orders, and direct awards approved by PAC in Q3 2025 are listed in Attachment 1.",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. COR-1020 PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ],
+    "other_material_issues": [
+      "The PAC table lists $6,629,309.94 excluding taxes. This exceeds the stated $5 million limit. The separate BIFAC report supports the proponent role independently of PAC authority. It recommends $7,491,120.23 including contingency and taxes.",
+      "Submitted prices and the final decision remain unverified. The summary of submissions is listed as confidential. The cached compliant status is unverified."
+    ],
+    "supporting_report": {
+      "url": "https://torontohousing.ca/sites/default/files/2025-09/item_14a_-_2025-84_-_lawrence_heights_ned_mun._infrastructure_contract-_calican.pdf",
+      "document_sha256": "175747c86732cce1a5a4335bb3fb7a2726f150b8dec619ba823cd28e3dd1cc12",
+      "text_sha256": "ffb81d57228cf76221574d8b79048f423e5f8aa2a721d013c71487569475d93b",
+      "evidence_pages": [
+        1,
+        4,
+        5
+      ],
+      "evidence": [
+        "RECOMMENDATIONS: It is recommended that the BIFAC: 1. Approve the award of the municipal construction contract to Calican Ltd. in the amount of $7,491,120.23 (inclusive of a 10% contingency, including all applicable taxes and charges.). The budget amount is $6,745,985.79 net of HST recoveries for construction of the top asphalt, curbs, sidewalks and boulevard landscape in Lawrence Heights Phase 1, Northeast District Stages 3&4, based on the outcome of the Request for Proposal (RFP) 25057; 2. Authorize the Chief Development Officer to execute an agreement with the recommended proponent; and",
+        "NED Stage 3-4 Construction RFP The scope of the NED Stage 3-4 Topworks includes the installation of concrete sidewalks, pavers, curbs, asphalt and planters for the new municipal roads. The RFP scoring included a three-stage process, and proponents were required to achieve a passing score of 70 overall for the second stage to move forward to Stage 3 - the pricing stage. Stage 1 – Mandatory Requirements Stage 2 – Rated criteria and Stage 3 – Pricing The successful proponent was determined by the highest score. The total score was based on the Rated Criteria score (out of 60 points) and Pricing score (out of 40 points). See attachment 2: VAC Report for the evaluation process.",
+        "Confidential Summary of Submissions"
+      ]
+    }
+  },
+  "875726183c249b13a42bb046cd6c829d1216663558d4c0b5cae4e04a458d817f": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "For the 1025 Scarlett Road row of RFQ 25181-PP the Q3 report records five submissions and five envelopes opened. PAC requires a qualifying supplier response. Only Capital Fire & Security Inc. is named for this site, matching its cached bid. The Q4 report identifies Paladin for a different location.",
+    "url": "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf",
+    "document_sha256": "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3b54e246d1a66dc1f235620dd52bb18e455b9a50dd75f0191198f1de1207830e",
+    "flag": {
+      "reference": "RFQ 25181-PP",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "text_sha256": "20a583000f2ec7b16038fa027947c07426811d624f0ef2890c666638483ea2d8",
+    "contract_index": 25,
+    "named_bidder": "Capital Fire & Security Inc.",
+    "evidence_pages": [
+      7,
+      7,
+      2,
+      2,
+      2,
+      7
+    ],
+    "evidence": [
+      "# of Total Value of Item 10 - BIFAC:2025-104 - Attachment 1 Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "12-Sep-2025 RFQ 25181- 5 5 $566,467.72 CCTV upgrade projects Capital Fire & Security 4 months 1025 Scarlett Road FM PP Inc.",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to: a. $5 million (exclusive of taxes) with the exception of consultant contracts not directly related to capital repair and/or development projects; or b. $2.5 million (exclusive of taxes) in relation to consultant contracts not directly related to capital repair and/or development projects;",
+      "The PAC reports, quarterly, all contract awards, approvals, change orders and direct awards in accordance with its Charter. The contracts, change orders, and direct awards approved by PAC in Q3 2025 are listed in Attachment 1.",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. COR-1020 PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ],
+    "other_material_issues": [
+      "The other report covers 61 Pelham Park Gardens. Keep each site separate and do not add the reported counts to infer a distinct call-wide total. The Q4 empty bid list remains open.",
+      "The cached bid price repeats the selected amount. Its use as a submitted price and the cached compliant status remain unverified."
+    ],
+    "vendor_column": {
+      "page": 7,
+      "first_line": 32,
+      "last_line": 33,
+      "start": 104,
+      "stop": 127
+    },
+    "supporting_report": {
+      "url": "https://torontohousing.ca/sites/default/files/2026-01/item_10_-_2026-06_-_q4_2025_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf",
+      "document_sha256": "f48409121c33ea8d5acac88c71ecfc590e528b49ac0cac952cbe96ac1b27bc9a",
+      "text_sha256": "1b4500b926ab1ae330f12a7f2d7343eb66a3393bd1a20dccbc05e44647236867",
+      "evidence_pages": [
+        2,
+        5,
+        5
+      ],
+      "evidence": [
+        "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+        "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+        "3-Oct-2025 RFQ 25181-PP 5 5 $729,024.01 CCTV upgrade projects Paladin Technologies 16 weeks 61 Pelham Park Gardens FM"
+      ]
+    }
   }
 }
