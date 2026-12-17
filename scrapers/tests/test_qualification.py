@@ -476,6 +476,54 @@ def test_wrapped_vendor_requires_correct_column_full_row_page_and_cached_bidder(
         assert not count_review_resolved(dict(review, vendor_column={**column, **change}), text, contract=contract)
 
 
+def test_named_subset_verifies_every_published_bidder_in_the_bound_response(conn):
+    text = "Five proposals.\fTwo met the requirements.\nWest Ltd.\nNorth\nInc."
+    names = ["West Ltd.", "North Inc."]
+    bids = [{"supplier_name": name} for name in names]
+    value = {"contracts": [{"reference": "A", "declared_submissions": 5, "bids": bids}]}
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash',?)", (text,))
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps(value))
+    finding, = count_discrepancy_report(conn)["findings"]
+    key = finding["review_key"]
+    review = dict(disposition="published_subset", reason="Only the two qualifying firms are named.",
+                  named_bidders=names, text_sha256=digest(text.encode()), contract_index=0,
+                  evidence=["Five proposals.", "West Ltd.", "North Inc."], evidence_pages=[1, 2, 2])
+    report = count_discrepancy_report(conn, reviews={key: review})
+    assert report["unresolved"] == 0 and report["findings"][0]["actual"] == 2
+    for change in ({"named_bidders": names[:1]}, {"named_bidders": names[::-1]},
+                   {"named_bidders": names + ["Extra Ltd."]}, {"named_bidders": "West Ltd."},
+                   {"named_bidders": [["West Ltd."], "North Inc."]}, {"named_bidders": [names[0]] * 2},
+                   {"named_bidder": "West Ltd."}, {"vendor_column": {}}, {"contract_index": 1},
+                   {"evidence_pages": [1, 1, 2]}, {"text_sha256": None},
+                   {"evidence": ["Five proposals.", "West Ltd."], "evidence_pages": [1, 2]},
+                   {"disposition": "unpublished_bidders"}):
+        result = count_discrepancy_report(conn, reviews={key: {**review, **change}})
+        assert result["unresolved"] == 1 and not result["malformed"], change
+    single = dict(review, named_bidder=names[0])
+    del single["named_bidders"]
+    assert not count_review_resolved(single, text, contract=value["contracts"][0])
+
+
+def test_repeated_report_resolves_only_reviewed_urls_with_the_same_transcript(conn):
+    value = extraction()
+    value["contracts"][0]["declared_submissions"] = 3
+    text = "Three proposals. Only Supplier Ltd. is named."
+    for url in ["report", "decision", "unreviewed", "changed"]:
+        conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES (?,'same',?)",
+                     (url, text + " Additional submission." if url == "changed" else text))
+    mark_extracted(conn, "same", EXTRACTOR_VERSION, result_json=json.dumps(value))
+    keys = {f["review_key"] for f in count_discrepancy_report(conn)["findings"]}
+    key, = keys
+    review = dict(disposition="published_subset", reason="Only the selected firm is named.",
+                  evidence=[text], evidence_pages=[1], text_sha256=digest(text.encode()),
+                  url="report", url_aliases=["decision", "changed"], named_bidder="Supplier Ltd.")
+    report = count_discrepancy_report(conn, reviews={key: review})
+    assert {f["url"] for f in report["findings"] if f["resolved"]} == {"report", "decision"}
+    for aliases in ("decision", [], [None], ["decision", "decision"], ["report"], [["report"]]):
+        report = count_discrepancy_report(conn, reviews={key: dict(review, url_aliases=aliases)})
+        assert report["unresolved"] == 4 and report["malformed"] == []
+
+
 def test_packaged_cohort_loads_and_report_is_reproducible():
     root = Path(__file__).resolve().parents[2] / "docs/ground-truth/extraction-qualification"
     cohort = load_cohort(root / "cohort.json")

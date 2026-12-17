@@ -596,6 +596,18 @@ def count_review_resolved(review, text, *, contract=None, **binding):
         return False
     # Legacy reviews carry only the key. When a review also states its source
     # or contract identity, a copied key cannot excuse contradictory evidence.
+    if "url_aliases" in review:
+        # Multiple archive links can point at identical PDF bytes. The key
+        # still binds the response and the full transcript must be identical.
+        aliases = review["url_aliases"]
+        primary = review.get("url")
+        if (not isinstance(primary, str) or not primary or not isinstance(aliases, list) or not aliases
+                or not all(isinstance(url, str) and url.strip() for url in aliases)
+                or len(set(aliases)) != len(aliases) or primary in aliases
+                or not review.get("text_sha256") or not review.get("evidence_pages")
+                or binding.get("url") not in [primary, *aliases]):
+            return False
+        binding.pop("url")
     if any(identity(review[k]) != identity(v) for k, v in binding.items() if k in review):
         return False
     quotes = review.get("evidence")
@@ -610,14 +622,26 @@ def count_review_resolved(review, text, *, contract=None, **binding):
                 and all(type(n) is int and 1 <= n <= len(pages) and _text(q) in _text(pages[n - 1])
                         for n, q in zip(numbers, quotes))):
             return False
-    if "named_bidder" in review or "vendor_column" in review:
-        name = review.get("named_bidder")
-        if not (isinstance(contract, dict) and isinstance(name, str) and name.strip()
-                and any(b["supplier_name"] == name for b in contract.get("bids", []))):
+    if any(k in review for k in ("named_bidder", "named_bidders", "vendor_column")):
+        if review["disposition"] != "published_subset" or not isinstance(contract, dict):
+            return False
+        if "named_bidders" in review:
+            # A report can name several proponents at closing while withholding
+            # others. Verify the complete named subset in cached response order.
+            names = review["named_bidders"]
+            if ("named_bidder" in review or "vendor_column" in review
+                    or not review.get("evidence_pages") or not review.get("text_sha256")
+                    or not isinstance(names, list) or len(names) < 2):
+                return False
+        else:
+            names = [review.get("named_bidder")]
+        if (not all(isinstance(name, str) and name.strip() for name in names)
+                or len(set(names)) != len(names)
+                or [b["supplier_name"] for b in contract.get("bids", [])] != names):
             return False
         if "vendor_column" in review:
             return _wrapped_vendor(review, text)
-        return any(name in q for q in quotes)
+        return all(any(_text(name) in _text(q) for q in quotes) for name in names)
     return True
 
 
