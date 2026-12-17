@@ -246,6 +246,14 @@ def test_trial_count_review_cannot_clear_a_second_identical_shortfall(cohort):
     path.write_text(json.dumps(data))
     row = qualification_report(path, [run])["runs"][0]["documents"][0]
     assert [f["resolved"] for f in row["count_discrepancies"]] == [True, False]
+    # A validation projection can remove an unsupported price without
+    # changing the identity of the response behind a count review.
+    from toronto_bids.qualification import _evaluate
+
+    projected = copy.deepcopy(value["extraction"])
+    projected["contracts"][0]["bids"][0]["amount_raw"] = None
+    scored = _evaluate(doc, value, path.parent, projection=projected)
+    assert scored["count_discrepancies"] == row["count_discrepancies"]
 
 
 def test_mode_agreement_is_reported_only_for_matching_known_requests(cohort):
@@ -385,6 +393,33 @@ def test_runtime_count_reviews_bind_repeated_shortfalls_to_one_contract(conn):
     report = count_discrepancy_report(conn, reviews=reviews)
     assert report["unused_review_keys"] == []
     assert [f["resolved"] for f in report["findings"]] == [True, False, True]
+
+
+@pytest.mark.parametrize("conflict", [
+    {"disposition": []}, {"document_sha256": "different"}, {"response_sha256": "different"},
+    {"prompt_version": "other"}, {"url": "https://other"}, {"contract_index": 1},
+    {"flag": {"reference": "123", "declared": 3, "actual": 1, "delta": -2}},
+    {"evidence_pages": [1]}, {"evidence_pages": [True]}, {"named_bidder": "Other Ltd."},
+])
+def test_malformed_review_cannot_hide_a_warning_or_resolve_the_wrong_contract(conn, conflict):
+    data = extraction()
+    first = data["contracts"][0]
+    first["declared_submissions"] = 2
+    data["contracts"].append(dict(first, reference="456"))
+    text = "Board summary.\fOnly Supplier Ltd. is named."
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash',?)", (text,))
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps(data))
+    keys = [f["review_key"] for f in count_discrepancy_report(conn)["findings"]]
+    review = {"disposition": "published_subset", "reason": "Only one name.",
+              "document_sha256": "hash", "url": "https://source", "response_sha256": identity(data),
+              "prompt_version": EXTRACTOR_VERSION, "named_bidder": "Supplier Ltd.",
+              "evidence": ["Only Supplier Ltd. is named."], "evidence_pages": [2]}
+    reviews = {key: dict(review, contract_index=i) for i, key in enumerate(keys)}
+    reviews[keys[0]].update(conflict)
+    report = count_discrepancy_report(conn, reviews=reviews)
+    assert report["malformed"] == []
+    assert report["unresolved"] == 1
+    assert [f["resolved"] for f in report["findings"]] == [False, True]
 
 
 def test_december_runtime_reviews_preserve_prior_decisions_and_bind_library_evidence():

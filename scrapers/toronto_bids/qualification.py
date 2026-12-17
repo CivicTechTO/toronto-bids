@@ -369,18 +369,21 @@ def _evaluate(doc, attempt, base, *, projection=None):
         row["contract_omissions"] = list((expected_refs - actual_refs).elements())
         row["contract_extras"] = list((actual_refs - expected_refs).elements())
         row["count_discrepancies"] = []
-        flags = _count_review_flags(extraction)
+        # Count reviews always describe the original response, even when
+        # relationship scoring uses a separately validated projection.
+        response = attempt["extraction"]
+        flags = _count_review_flags(response)
         row['source_count_checks'] = []
         row['count_declaration_errors'] = []
         for source_count in doc.get('source_counts', []):
             reference, expected = source_count['reference'], source_count['submissions']
-            contracts = [c for c in extraction['contracts']
+            contracts = [(i, c) for i, c in enumerate(response['contracts'])
                          if aliases.get(_text(c.get('reference')), _text(c.get('reference'))) == reference]
             if len(contracts) != 1:
                 row['source_count_checks'].append({'reference': reference, 'expected': expected,
                                                  'state': 'contract_missing_or_ambiguous'})
                 continue
-            contract = contracts[0]
+            index, contract = contracts[0]
             actual = len(contract.get('bids', []))
             declaration = contract.get('declared_submissions')
             row['source_count_checks'].append({'reference': reference, 'expected': expected,
@@ -390,16 +393,20 @@ def _evaluate(doc, attempt, base, *, projection=None):
                                                        'expected': expected, 'model_declaration': declaration})
             flag = {'reference': reference, 'declared': expected, 'actual': actual, 'delta': actual - expected}
             already_flagged = any(aliases.get(_text(f['reference']), _text(f['reference'])) == reference
-                                  and f['declared'] == expected and f['actual'] == actual for f in flags)
+                                  and f['declared'] == expected and f['actual'] == actual for _, f in flags)
             if actual < expected and not already_flagged:
-                flags.append({**flag, 'basis': 'independent_source'})
-        for flag in flags:
+                flags.append((index, {**flag, 'basis': 'independent_source'}))
+        for index, flag in flags:
             # Reviews bind the source, response, reference and exact counts. A changed
             # response cannot silently inherit a previous subset justification.
-            key = identity({"text_sha256": doc["text_sha256"],
-                            "response_sha256": identity(extraction), "flag": flag})
+            binding = {"text_sha256": doc["text_sha256"], "response_sha256": identity(response), "flag": flag}
+            key = identity(binding)
             review = doc.get("count_reviews", {}).get(key)
-            resolved = count_review_resolved(review, (base / doc["text_path"]).read_text())
+            resolved = count_review_resolved(
+                review, (base / doc["text_path"]).read_text(), contract=response['contracts'][index],
+                contract_index=index, document_sha256=doc.get('document_sha256'),
+                prompt_version=row['provenance'].get('prompt_version'), **binding,
+            )
             row["count_discrepancies"].append({**flag, "review_key": key,
                                                "review": review, "resolved": resolved})
     except QualificationEvidenceError as exc:
@@ -556,21 +563,38 @@ def _count_review_flags(extraction):
     counts = Counter(identity(flag) for _, flag in indexed)
     # References can repeat or be absent. The full response hash already binds
     # contract order, so its zero-based index distinguishes even identical rows.
-    return [{**flag, "contract_index": index} if counts[identity(flag)] > 1 else flag
+    return [(index, {**flag, "contract_index": index} if counts[identity(flag)] > 1 else flag)
             for index, flag in indexed]
 
 
-def count_review_resolved(review, text):
+def count_review_resolved(review, text, *, contract=None, **binding):
     # A new transcript of the same PDF may reveal names outside the quoted passages.
     if not isinstance(review, dict) or not isinstance(text, str):
         return False
     if "text_sha256" in review and review["text_sha256"] != digest(text.encode()):
         return False
-    return bool(isinstance(review.get("reason"), str) and review["reason"].strip()
-                and isinstance(review.get("evidence"), list) and review["evidence"]
-                and review.get("disposition") in {"published_subset", "unpublished_bidders"}
-                and all(isinstance(q, str) and q.strip() and _text(q) in _text(text)
-                        for q in review["evidence"]))
+    # Legacy reviews carry only the key. When a review also states its source
+    # or contract identity, a copied key cannot excuse contradictory evidence.
+    if any(identity(review[k]) != identity(v) for k, v in binding.items() if k in review):
+        return False
+    quotes = review.get("evidence")
+    if not (isinstance(review.get("reason"), str) and review["reason"].strip()
+            and isinstance(quotes, list) and quotes
+            and review.get("disposition") in ("published_subset", "unpublished_bidders")
+            and all(isinstance(q, str) and q.strip() and _text(q) in _text(text) for q in quotes)):
+        return False
+    if "evidence_pages" in review:
+        pages, numbers = text.split("\f"), review["evidence_pages"]
+        if not (isinstance(numbers, list) and len(numbers) == len(quotes)
+                and all(type(n) is int and 1 <= n <= len(pages) and _text(q) in _text(pages[n - 1])
+                        for n, q in zip(numbers, quotes))):
+            return False
+    if "named_bidder" in review:
+        name = review["named_bidder"]
+        if not (isinstance(contract, dict) and isinstance(name, str) and name.strip() and any(name in q for q in quotes)
+                and any(b["supplier_name"] == name for b in contract.get("bids", []))):
+            return False
+    return True
 
 
 def count_discrepancy_report(conn, *, reviews=None):
@@ -598,14 +622,18 @@ def count_discrepancy_report(conn, *, reviews=None):
             if not flags:
                 continue
             response_sha256 = identity(result)
-            for flag in flags:
-                key = identity({"document_sha256": sha256, "prompt_version": EXTRACTOR_VERSION,
-                                "response_sha256": response_sha256, "flag": flag})
+            for index, flag in flags:
+                binding = {"document_sha256": sha256, "prompt_version": EXTRACTOR_VERSION,
+                           "response_sha256": response_sha256, "flag": flag}
+                key = identity(binding)
                 review = reviews.get(key)
+                resolved = count_review_resolved(
+                    review, text, contract=result["contracts"][index], contract_index=index, url=url, **binding,
+                )
                 findings.append({"url": url, "document_sha256": sha256,
                                  "prompt_version": EXTRACTOR_VERSION, **flag,
                                  "review_key": key, "review": review,
-                                 "resolved": count_review_resolved(review, text or "")})
+                                 "resolved": resolved})
         except (ValueError, TypeError, KeyError) as exc:
             malformed.append({"url": url, "reason": str(exc)})
     return {"reviewed_cache_documents": len(rows), "findings": findings, "malformed": malformed,

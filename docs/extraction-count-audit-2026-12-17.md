@@ -21,6 +21,8 @@ In [TRCA document 5571](https://pub-trca.escribemeetings.com/filestream.ashx?Doc
 
 Only repeated flags in the same response now include the zero-based `contract_index` from the complete, ordered `contracts` array. Each key also binds the document hash, prompt version, response hash and exact discrepancy. An ambiguous old key stays unused until each contract is reviewed separately. The remaining 1,992 warnings keep their original keys. No key repeats within a URL. Seventeen warnings repeat across URLs for identical documents.
 
+If a review records an index, URL, named bidder, evidence page numbers or other identifying fields, those must also match the source and cached result. An inconsistent review leaves its warning open and preserves the warnings on other contracts in the response.
+
 ## Direct checks
 
 The [2012 composite report](https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf) names Guillevin for 6302-12-0219 (six bids), Accrue for 3917-12-7226 (two) and Steelcore for 192-2012 (eleven). The [Zoo report](https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-260182.pdf) names Imperial Fence for RFT-42 (four). Each cached response includes its named participant. These four [existing reviews](ground-truth/extraction-qualification/runtime-count-reviews.json) still resolve only the count gaps. The contract award amounts cannot substantiate individual bid prices.
