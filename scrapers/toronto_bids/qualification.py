@@ -567,6 +567,27 @@ def _count_review_flags(extraction):
             for index, flag in indexed]
 
 
+def _wrapped_vendor(review, text):
+    """Read the named supplier from a quoted row of a fixed-width PDF transcript."""
+    column = review["vendor_column"]
+    if not isinstance(column, dict) or not review.get("text_sha256") or not review.get("evidence_pages"):
+        return False
+    fields = ("page", "first_line", "last_line", "start", "stop")
+    if any(type(column.get(k)) is not int for k in fields):
+        return False
+    # Physical pages and lines start at one. Column positions use Python slices.
+    page, first, last, start, stop = (column[k] for k in fields)
+    if page not in review["evidence_pages"] or not 0 <= start < stop:
+        return False
+    lines = text.split("\f")[page - 1].splitlines()
+    if not 1 <= first <= last <= len(lines):
+        return False
+    row = lines[first - 1:last]
+    return (_text(" ".join(line[start:stop] for line in row)) == review.get("named_bidder")
+            and any(p == page and _text(quote) == _text(" ".join(row))
+                    for p, quote in zip(review["evidence_pages"], review["evidence"])))
+
+
 def count_review_resolved(review, text, *, contract=None, **binding):
     # A new transcript of the same PDF may reveal names outside the quoted passages.
     if not isinstance(review, dict) or not isinstance(text, str):
@@ -589,11 +610,14 @@ def count_review_resolved(review, text, *, contract=None, **binding):
                 and all(type(n) is int and 1 <= n <= len(pages) and _text(q) in _text(pages[n - 1])
                         for n, q in zip(numbers, quotes))):
             return False
-    if "named_bidder" in review:
-        name = review["named_bidder"]
-        if not (isinstance(contract, dict) and isinstance(name, str) and name.strip() and any(name in q for q in quotes)
+    if "named_bidder" in review or "vendor_column" in review:
+        name = review.get("named_bidder")
+        if not (isinstance(contract, dict) and isinstance(name, str) and name.strip()
                 and any(b["supplier_name"] == name for b in contract.get("bids", []))):
             return False
+        if "vendor_column" in review:
+            return _wrapped_vendor(review, text)
+        return any(name in q for q in quotes)
     return True
 
 

@@ -547,5 +547,1656 @@
       "lowest bidder, TRP Construction General Contracting",
       "TPL received tenders from six of the pre-qualified General Contractors"
     ]
+  },
+  "c18add5bae3cb8fb08ec6440664ea0cc7dbbd6ce53f6c36fe1682316fe86f4a2": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 1",
+    "reason": "Appendix 1 reports 9 bids for 45-2009 and names only Aurostar Inc.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call No. 45-2009, Contract No. 09NY-105TU",
+      "declared": 9,
+      "actual": 1,
+      "delta": -8
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 0,
+    "named_bidder": "Aurostar Inc.",
+    "evidence_pages": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "evidence": [
+      "Tender Call No. 45-2009, Contract No. 09NY-105TU",
+      "Recommended Bidder: Aurostar Inc.",
+      "Number of Bids: Nine (9)",
+      "Contract Award Value: $1,472,500.00 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $1,472,500.00 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis.",
+      "The issue date contains both March and February. This count review does not resolve the date."
+    ]
+  },
+  "c9143978f00c050de46e395ff49513ed7fcbde6dec1a6a30eecbfba0f776f45b": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 2",
+    "reason": "Appendix 2 reports 11 bids for 46-2009 and names only Ferpac Paving Inc.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call No. 46-2009, Contract No. 09NY-106TU",
+      "declared": 11,
+      "actual": 1,
+      "delta": -10
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 1,
+    "named_bidder": "Ferpac Paving Inc.",
+    "evidence_pages": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "evidence": [
+      "Tender Call No. 46-2009, Contract No. 09NY-106TU",
+      "Recommended Bidder: Ferpac Paving Inc.",
+      "Number of Bids: Eleven (11)",
+      "Contract Award Value: $1,366,250.00 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $1,366,250.00 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis.",
+      "The issue date contains both March and February. This count review does not resolve the date."
+    ]
+  },
+  "741ab2e57e56933cf79c98015f0eadbc13dfbc17708e0682472bc2e1a55ab7d7": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 3",
+    "reason": "Appendix 3 reports 5 bids for 81-2009 and names only Bevcon Construction & Paving Ltd.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call No. 81-2009, Contract No. 09TE-112TR",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 2,
+    "named_bidder": "Bevcon Construction & Paving Ltd.",
+    "evidence_pages": [
+      7,
+      7,
+      7,
+      7
+    ],
+    "evidence": [
+      "Tender Call No. 81-2009, Contract No. 09TE-112TR",
+      "Recommended Bidder: Bevcon Construction & Paving Ltd.",
+      "Number of Bids: Five (5)",
+      "Contract Award Value: $607,192.50 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $607,192.50 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis."
+    ]
+  },
+  "2fb7c55f6d366a9f66dbd46b27a87402ca5d53fa914d2fe5b2c0ed8929a8a66a": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 4",
+    "reason": "Appendix 4 reports 11 bids for 41-2009 and names only Sunrise Contracting Inc.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call No. 41-2009, Contract No. 09NY-101TU",
+      "declared": 11,
+      "actual": 1,
+      "delta": -10
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 3,
+    "named_bidder": "Sunrise Contracting Inc.",
+    "evidence_pages": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "evidence": [
+      "Tender Call No. 41-2009, Contract No. 09NY-101TU",
+      "Recommended Bidder: Sunrise Contracting Inc.",
+      "Number of Bids: Eleven (11)",
+      "Contract Award Value: $808,925.00 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $808,925.00 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis.",
+      "The issue date contains both March and February. This count review does not resolve the date."
+    ]
+  },
+  "5e79f598af591f1a68e352769240c90e3533693915c5b76eb3579acf798a3b26": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 5",
+    "reason": "Appendix 5 reports 10 bids for 42-2009 and names only Ferpac Paving Inc.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call No. 42-2009, Contract No. 09NY-102TU",
+      "declared": 10,
+      "actual": 1,
+      "delta": -9
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 4,
+    "named_bidder": "Ferpac Paving Inc.",
+    "evidence_pages": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "evidence": [
+      "Tender Call No. 42-2009, Contract No. 09NY-102TU",
+      "Recommended Bidder: Ferpac Paving Inc.",
+      "Number of Bids: Ten (10)",
+      "Contract Award Value: $852,475.00 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $852,475.00 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis.",
+      "The issue date contains both March and February. This count review does not resolve the date."
+    ]
+  },
+  "805e38f0f7ebb16738aed4012cdc1ed46a13b3f4f7f04eb974adb1e6e294549b": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 6",
+    "reason": "Appendix 6 reports 9 bids for 43-2009 and names only Aurostar Inc.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call No. 43-2009, Contract No. 09NY-103TU",
+      "declared": 9,
+      "actual": 1,
+      "delta": -8
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 5,
+    "named_bidder": "Aurostar Inc.",
+    "evidence_pages": [
+      10,
+      10,
+      10,
+      10
+    ],
+    "evidence": [
+      "Tender Call No. 43-2009, Contract No. 09NY-103TU",
+      "Recommended Bidder: Aurostar Inc.",
+      "Number of Bids: Nine (9)",
+      "Contract Award Value: $1,519,855.00 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $1,519,855.00 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis.",
+      "The issue date contains both March and February. This count review does not resolve the date."
+    ]
+  },
+  "e2db8503b61686f21d5a143ffa6400251e04e5b6a5e18e1aea161399c482772a": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 7",
+    "reason": "Appendix 7 reports 11 bids for 44-2009 and names only Rafat General Contractor.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call No. 44-2009, Contract No. 09NY-104TU",
+      "declared": 11,
+      "actual": 1,
+      "delta": -10
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 6,
+    "named_bidder": "Rafat General Contractor.",
+    "evidence_pages": [
+      11,
+      11,
+      11,
+      11
+    ],
+    "evidence": [
+      "Tender Call No. 44-2009, Contract No. 09NY-104TU",
+      "Recommended Bidder: Rafat General Contractor.",
+      "Number of Bids: Eleven (11)",
+      "Contract Award Value: $564,308.75 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $564,308.75 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis.",
+      "The issue date contains both March and February. This count review does not resolve the date."
+    ]
+  },
+  "006f4c4a20e181d93bbdfa1dee6869248b04c23a1f1529da6bb911be8597d885": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 8",
+    "reason": "Appendix 8 reports 10 bids for 76-2009 and names only Dom-Meridian Construction Ltd. The total includes nine formal bids and one unnamed informal bid that was excluded from consideration.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call 76-2009, Contract No. 09NY-11WS",
+      "declared": 10,
+      "actual": 1,
+      "delta": -9
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 7,
+    "named_bidder": "Dom-Meridian Construction Ltd.",
+    "evidence_pages": [
+      12,
+      12,
+      12,
+      12
+    ],
+    "evidence": [
+      "Tender Call 76-2009, Contract No. 09NY-11WS",
+      "Recommended Bidder: Dom-Meridian Construction Ltd.",
+      "Number of Bids: 9 Formal Bids, 1 Informal Bid (Not Considered), Total - 10 Bids",
+      "Contract Award Value: $2,079,363.30 net of G.S.T."
+    ],
+    "other_material_issues": [
+      "The cached bid price of $2,079,363.30 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis.",
+      "The split between formal and informal bids establishes the number received. It does not establish that every formal bid complied."
+    ]
+  },
+  "6597ba50d57af5bdb98b511ba80cc4a69f075710e3e16a4b233be3366da6e045": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 10",
+    "reason": "Appendix 10 reports 6 bids for 53-2009 and names only Lincoln Paving & Contracting Ltd.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call 53-2009, Contract No. 09SC-111TU",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 9,
+    "named_bidder": "Lincoln Paving & Contracting Ltd.",
+    "evidence_pages": [
+      15,
+      15,
+      15,
+      15
+    ],
+    "evidence": [
+      "Tender Call 53-2009, Contract No. 09SC-111TU",
+      "Recommended Bidder: Lincoln Paving & Contracting Ltd.",
+      "Number of Bids: Six (6)",
+      "Contract Award Value: $1,251,225.00 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $1,251,225.00 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis."
+    ]
+  },
+  "ef1c22258c08d9f814e90d9e9ee07ae1beabf7adfea4731707e536ac7ef19c34": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 11",
+    "reason": "Appendix 11 reports 5 bids for 55-2009 and names only CRCE Construction Ltd.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call: 55-2009, Contract No: 09SC-104TC",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 10,
+    "named_bidder": "CRCE Construction Ltd.",
+    "evidence_pages": [
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "evidence": [
+      "Tender Call: 55-2009, Contract No: 09SC-104TC",
+      "Recommended Bidder: CRCE Construction Ltd.",
+      "Number of Bids: Five (5)",
+      "Contract Award Value: $784,162.50 net of GST",
+      "corrected price due to mathematical errors"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $784,162.50 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis.",
+      "The total including taxes is explicitly marked as corrected for mathematical errors."
+    ]
+  },
+  "e1788b5cefeee909e0437018c32fe58a2c0cdf735182c085c8272502d7ec54a5": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 12",
+    "reason": "Appendix 12 reports 4 bids for 79-2009 and names only Furfari Paving Co. Ltd.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call No. 79-2009, Contract No. 09TE-111TR",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 11,
+    "named_bidder": "Furfari Paving Co. Ltd.",
+    "evidence_pages": [
+      17,
+      17,
+      17,
+      17
+    ],
+    "evidence": [
+      "Tender Call No. 79-2009, Contract No. 09TE-111TR",
+      "Recommended Bidder: Furfari Paving Co. Ltd.",
+      "Number of Bids: Four (4)",
+      "Contract Award Value: $3,155,516.00 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $3,155,516.00 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis."
+    ]
+  },
+  "89536f8be6aab052f07e00d865b92964006aca9e2ff97309848b1130d2c31699": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 13",
+    "reason": "Appendix 13 reports 3 bids for 1201-09-5079 and names only Stacey Electric Company Limited.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Request for Quotation 1201-09-5079",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 12,
+    "named_bidder": "Stacey Electric Company Limited",
+    "evidence_pages": [
+      18,
+      18,
+      18,
+      18
+    ],
+    "evidence": [
+      "Request for Quotation 1201-09-5079",
+      "Recommended Bidder: Stacey Electric Company Limited",
+      "Number of Bids: Three (3)",
+      "Contract Award Value: $1,702,542.50 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $1,702,542.50 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis."
+    ]
+  },
+  "252c9c9a4297cedbce3b9bb0a20992e94a01f2dff25d302449a49dd8246c4cf4": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 14",
+    "reason": "Appendix 14 reports 3 bids for 27-2009 and names only Comstock Canada Ltd. The total includes two formal bids and one unnamed informal bid that was excluded from consideration.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call 27-2009, Contract No: WP-TW-TWOS-MCP-09-00001",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 13,
+    "named_bidder": "Comstock Canada Ltd.",
+    "evidence_pages": [
+      19,
+      19,
+      19,
+      19
+    ],
+    "evidence": [
+      "Tender Call 27-2009, Contract No: WP-TW-TWOS-MCP-09-00001",
+      "Recommended Bidder: Comstock Canada Ltd.",
+      "Number of Bids: Two Formal bids, one Informal bid (not considered). Total – 3 Bids.",
+      "Contract Award Value: $5,003,841.20 (net of GST)"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $5,003,841.20 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis.",
+      "The split between formal and informal bids establishes the number received. It does not establish that every formal bid complied.",
+      "The summary on page 3 omits a hyphen from the contract code. Appendix 14 gives the full code and the same tender number and bidder."
+    ]
+  },
+  "e603334dec56d6a3b33e267a65bb2b5dad8f09647c86cba847ff1eecc1fcbd14": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 15",
+    "reason": "Appendix 15 reports 2 proposals for 3405-08-3278 and names only Paradigm Software, L.L.C. The continuation on page 21 contains funding details and contacts.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Request For Proposal 3405-08-3278",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 14,
+    "named_bidder": "Paradigm Software, L.L.C.",
+    "evidence_pages": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "evidence": [
+      "Request For Proposal 3405-08-3278",
+      "Recommended Proponent: Paradigm Software, L.L.C.",
+      "Number of Proposals: Two (2)",
+      "Total potential contract award including option years is $659,704.94 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $659,704.94 repeats the potential award including two optional years. The original submitted price and tax basis remain unverified."
+    ]
+  },
+  "8cc174080bafdaace57abfce52f4944bd8630240498548f365cfa537eb0d5481": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 16",
+    "reason": "Appendix 16 reports 5 bids for 1-2009 and names only Torbear Contracting Inc.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call 1-2009, Contract WP-TW-TWOS-MCP-09-00003",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 15,
+    "named_bidder": "Torbear Contracting Inc.",
+    "evidence_pages": [
+      22,
+      22,
+      22,
+      22
+    ],
+    "evidence": [
+      "Tender Call 1-2009, Contract WP-TW-TWOS-MCP-09-00003",
+      "Recommended Bidder: Torbear Contracting Inc.",
+      "Number of Bids: Five (5)",
+      "Contract Award Value: $5,028,000.00 (net of GST)"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $5,028,000.00 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis."
+    ]
+  },
+  "b278fd3e4c2db2f5d5655671331cc0234213e9bb24e2e8dbac306206555e5355": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "2009.BD117.1 appendix 17",
+    "reason": "Appendix 17 reports 6 bids for 54-2009 and names only Lincoln Paving & Contracting Ltd.",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf",
+    "document_sha256": "861cc7bbb28632d854727856ac6c6b3336a5d914d9a33db19d35e12d5b8b93de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6b348fdf1af41cf1ca08439b7060c7014b7e1d537934099b01c46eb72b172e04",
+    "flag": {
+      "reference": "Tender Call 54-2009, Contract No. 09SC-112TU",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "text_sha256": "9082f50a5ee9879cab68a4c4138d39668731fe439fa70e4e8b0ee20cb397b211",
+    "contract_index": 16,
+    "named_bidder": "Lincoln Paving & Contracting Ltd.",
+    "evidence_pages": [
+      23,
+      23,
+      23,
+      23
+    ],
+    "evidence": [
+      "Tender Call 54-2009, Contract No. 09SC-112TU",
+      "Recommended Bidder: Lincoln Paving & Contracting Ltd.",
+      "Number of Bids: Six (6)",
+      "Contract Award Value: $1,593,175.00 net of GST"
+    ],
+    "other_material_issues": [
+      "The cached bid price of $1,593,175.00 repeats the recommended award net of GST. The report gives no separately identified submitted price or bid tax basis."
+    ]
+  },
+  "cecb140f443c0994344a28a0ffd02b584ec4d3d52c6ac69b5273d2d2febeb415": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 1 gives an aggregate count of 3 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T11PR24829.",
+    "evidence": [
+      "Attachment 1 - Summary of Contract Awards Over $5 million from June 23, 2025, to December 31, 2025",
+      "Company Name File No. Award No. of Award Amount No. Department Term Justification Bidders",
+      "1 Project Russell Carhouse modifications and building extension for New 2025-12-18 4 years MAYSTAR GENERAL T11PR24829 Competitive 3 $62,104,800"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "4f16de82d205d031e6c4105af9973690d5155fd337057ebdb891fd6597dbcc4d",
+    "contract_index": 0,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf",
+    "document_sha256": "61294f29975a3f583d47eb55e1b16057be75ac1d1231bf150b4a13255bd4853c",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4fb3762dabfe1c91ce9a23d5082f027051e2d134ac362a770dc2b5646fa6fc36",
+    "flag": {
+      "reference": "T11PR24829",
+      "declared": 3,
+      "actual": 0,
+      "delta": -3
+    }
+  },
+  "31195b4b872ec8bdf65c9ab9ca10efbdb2b06ec92b4b5ac303bd5c6f767801c9": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 2 gives an aggregate count of 6 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for P83RT24845.",
+    "evidence": [
+      "Attachment 1 - Summary of Contract Awards Over $5 million from June 23, 2025, to December 31, 2025",
+      "Company Name File No. Award No. of Award Amount No. Department Term Justification Bidders",
+      "2 Major Consulting services related to the design of the Western Yard 2025-09-24 4 years GF/HDR JV (GANETT P83RT24845 Competitive 6 $20,000,000"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "4f16de82d205d031e6c4105af9973690d5155fd337057ebdb891fd6597dbcc4d",
+    "contract_index": 1,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf",
+    "document_sha256": "61294f29975a3f583d47eb55e1b16057be75ac1d1231bf150b4a13255bd4853c",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4fb3762dabfe1c91ce9a23d5082f027051e2d134ac362a770dc2b5646fa6fc36",
+    "flag": {
+      "reference": "P83RT24845",
+      "declared": 6,
+      "actual": 0,
+      "delta": -6
+    }
+  },
+  "6be52d6fe810dc4bce98b49bf6991ce230a55fae4ecd4b18a2f07820a6d13e2e": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 7 gives an aggregate count of 3 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T06AL25547.",
+    "evidence": [
+      "Attachment 1 - Summary of Contract Awards Over $5 million from June 23, 2025, to December 31, 2025",
+      "Company Name File No. Award No. of Award Amount No. Department Term Justification Bidders",
+      "7 Materials Supply and Delivery of Cummins EPA-13 and EPA-18 Engine 2025-11-06 18 months CITY VIEW BUS SALES T06AL25547 Competitive 3 $8,711,109"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "4f16de82d205d031e6c4105af9973690d5155fd337057ebdb891fd6597dbcc4d",
+    "contract_index": 6,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf",
+    "document_sha256": "61294f29975a3f583d47eb55e1b16057be75ac1d1231bf150b4a13255bd4853c",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4fb3762dabfe1c91ce9a23d5082f027051e2d134ac362a770dc2b5646fa6fc36",
+    "flag": {
+      "reference": "T06AL25547",
+      "declared": 3,
+      "actual": 0,
+      "delta": -3
+    }
+  },
+  "143f52f26117822ce1ecfb8c38b5f47dc772599588e13e6f69021b174946c517": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 8 gives an aggregate count of 4 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T11PR23543.",
+    "evidence": [
+      "Attachment 1 - Summary of Contract Awards Over $5 million from June 23, 2025, to December 31, 2025",
+      "Company Name File No. Award No. of Award Amount No. Department Term Justification Bidders",
+      "8 Major Spadina Station Streetcar Platform Extension to accommodate 2025-12-24 28 months 2220742 ONTARIO T11PR23543 Competitive 4 $7,616,106"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "4f16de82d205d031e6c4105af9973690d5155fd337057ebdb891fd6597dbcc4d",
+    "contract_index": 7,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf",
+    "document_sha256": "61294f29975a3f583d47eb55e1b16057be75ac1d1231bf150b4a13255bd4853c",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4fb3762dabfe1c91ce9a23d5082f027051e2d134ac362a770dc2b5646fa6fc36",
+    "flag": {
+      "reference": "T11PR23543",
+      "declared": 4,
+      "actual": 0,
+      "delta": -4
+    }
+  },
+  "ec7dd4590ba78baf62725c643558cd57a9e91c9e41af80b952ea4c5159d9c333": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 9 gives an aggregate count of 2 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for M06BF25125.",
+    "evidence": [
+      "Attachment 1 - Summary of Contract Awards Over $5 million from June 23, 2025, to December 31, 2025",
+      "Company Name File No. Award No. of Award Amount No. Department Term Justification Bidders",
+      "9 Materials Two-year blanket contract for the supply of various Recaro 2025-08-11 2 years NORTH AMERICAN M06BF25125 Competitive 2 $6,069,100"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "4f16de82d205d031e6c4105af9973690d5155fd337057ebdb891fd6597dbcc4d",
+    "contract_index": 8,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf",
+    "document_sha256": "61294f29975a3f583d47eb55e1b16057be75ac1d1231bf150b4a13255bd4853c",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4fb3762dabfe1c91ce9a23d5082f027051e2d134ac362a770dc2b5646fa6fc36",
+    "flag": {
+      "reference": "M06BF25125",
+      "declared": 2,
+      "actual": 0,
+      "delta": -2
+    }
+  },
+  "3575d314c982050fef0a8610ac10e5b81c494b117809168f3cd49105250c30d8": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 10 gives an aggregate count of 8 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T06AE25496.",
+    "evidence": [
+      "Attachment 1 - Summary of Contract Awards Over $5 million from June 23, 2025, to December 31, 2025",
+      "Company Name File No. Award No. of Award Amount No. Department Term Justification Bidders",
+      "10 Materials Supply of LFLRV Network Communication Switches for the 2025-09-05 3 months ADVANTECH T06AE25496 Competitive 8 $5,208,466"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "4f16de82d205d031e6c4105af9973690d5155fd337057ebdb891fd6597dbcc4d",
+    "contract_index": 9,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf",
+    "document_sha256": "61294f29975a3f583d47eb55e1b16057be75ac1d1231bf150b4a13255bd4853c",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4fb3762dabfe1c91ce9a23d5082f027051e2d134ac362a770dc2b5646fa6fc36",
+    "flag": {
+      "reference": "T06AE25496",
+      "declared": 8,
+      "actual": 0,
+      "delta": -8
+    }
+  },
+  "c7363a7be9923dafd5caf826525bde207008e10c42166d72341c505a20874536": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 12 gives 6 bidders for City competition Doc5317616493 and names the City as the TTC award recipient. This attachment does not list bidders. The separate City award summary lists all 6 on page 2 under that City call.",
+    "evidence": [
+      "Attachment 1 - Summary of Contract Awards Over $5 million from June 23, 2025, to December 31, 2025",
+      "Company Name File No. Award No. of Award Amount No. Department Term Justification Bidders",
+      "12 Strategy & Installation of Red Paint, Signage and other materials required 2025-10-01 14 months CITY OF TORONTO PA-162553 City of 6 $7,006,000 Foresight for RapidTO lanes on Dufferin and Bathurst south of Bloor for Toronto FIFA (Toronto RFQ Doc5317616493) Competitive"
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2
+    ],
+    "scope": "count only",
+    "text_sha256": "4f16de82d205d031e6c4105af9973690d5155fd337057ebdb891fd6597dbcc4d",
+    "contract_index": 11,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf",
+    "document_sha256": "61294f29975a3f583d47eb55e1b16057be75ac1d1231bf150b4a13255bd4853c",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4fb3762dabfe1c91ce9a23d5082f027051e2d134ac362a770dc2b5646fa6fc36",
+    "flag": {
+      "reference": "PA-162553",
+      "declared": 6,
+      "actual": 0,
+      "delta": -6
+    }
+  },
+  "e1e761a0d9c1e62d4ba0acb799a1ad703fc601cab853017cf486372382d23f53": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 13 gives 4 bidders for City competition 26ECS-RD-04SW and names the City as the TTC award recipient. This attachment does not list bidders. The separate City award summary lists all 4 on page 2 under that City call.",
+    "evidence": [
+      "Attachment 1 - Summary of Contract Awards Over $5 million from June 23, 2025, to December 31, 2025",
+      "Company Name File No. Award No. of Award Amount No. Department Term Justification Bidders",
+      "13 Streetcar To cover the cost associated with the track reconstruction of 2025-12-02 2 years CITY OF TORONTO- PA-162785 City of 4 $5,336,022 Infrastructure the 2026 College and Bay intersection plus College from Bay to TECHNICAL SERV. Toronto Church under tender 26ECS-RD-04SW through the City of Competitive Toronto, Ward 13."
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2
+    ],
+    "scope": "count only",
+    "text_sha256": "4f16de82d205d031e6c4105af9973690d5155fd337057ebdb891fd6597dbcc4d",
+    "contract_index": 12,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf",
+    "document_sha256": "61294f29975a3f583d47eb55e1b16057be75ac1d1231bf150b4a13255bd4853c",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4fb3762dabfe1c91ce9a23d5082f027051e2d134ac362a770dc2b5646fa6fc36",
+    "flag": {
+      "reference": "PA-162785",
+      "declared": 4,
+      "actual": 0,
+      "delta": -4
+    }
+  },
+  "ff2b5a63bc9cb1b89a019f37e8b2d3a4104add50849d075b6e85e6fe3734f946": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 1 gives an aggregate count of 5 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T11PB25867.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "1 Project Malvern Garage – Convault Diesel 2026-04-30 20 months MAYSTAR T11PB25867 Competitive 5 $5,283,880 N/A"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 0,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "T11PB25867",
+      "declared": 5,
+      "actual": 0,
+      "delta": -5
+    }
+  },
+  "ee861cc15957c3c3e82bc797595064e2fee054076f2a90fddcb61c2480088920": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 2 gives an aggregate count of 4 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T11PE26080.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "2 Project Lakeshore Garage Wheel-Trans Bus 2026-05-06 13 months TRIUMPH T11PE26080 Competitive 4 $5,607,952 N/A"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 1,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "T11PE26080",
+      "declared": 4,
+      "actual": 0,
+      "delta": -4
+    }
+  },
+  "36642ea136bc0a141f7ed4d4e7ec3f25ef78e0aa7075319bf46c566b1efe6b9e": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 3 gives an aggregate count of 2 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T06BM257447.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "3 Materials Supply of TR/T1 Subway Wheels 2026-01-21 39 months TRANSIT T06BM257447 Competitive 2 $6,236,176 N/A"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 2,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "T06BM257447",
+      "declared": 2,
+      "actual": 0,
+      "delta": -2
+    }
+  },
+  "8ef8612435aefe3e6ad95ef0447b71e81bef3cdaaef934ea8dc23a185b553bf1": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 4 gives an aggregate count of 4 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T08BL25832.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "4 Commercial Supply of Hand & Cutting Tools 2026-02-01 3 + 2 HANSLER SMITH T08BL25832 Competitive 4 $11,049,000 $7,952,000"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 3,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "T08BL25832",
+      "declared": 4,
+      "actual": 0,
+      "delta": -4
+    }
+  },
+  "16dc83e0a9f412248558ae5e5e2acbf3cb454600f8372d1414bf69539a57563a": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 6 gives an aggregate count of 2 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T08CF25893.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "6 Commercial Supply of various electrical products 2026-04-13 3 + 2 PROVINCE T08CF25893 Competitive 2 $8,760,000 $5,840,000"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      1
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 5,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "T08CF25893",
+      "declared": 2,
+      "actual": 0,
+      "delta": -2
+    }
+  },
+  "e5c3aa7128a97fd5980a3e180b309d10c9556eee33550ce1e30ae720340fb701": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 13 gives an aggregate count of 5 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for M06BF25909.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "13 Materials Supply of Chrysler Parts for regular 2026-05-28 3 years OEM FLEETS M06BF25909 Competitive 5 $5,594,000 N/A"
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 12,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "M06BF25909",
+      "declared": 5,
+      "actual": 0,
+      "delta": -5
+    }
+  },
+  "0879fcfaa3b6d021a5e79fd3c7a01895811d59311a434cdf57bfea1d99502437": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 14 gives an aggregate count of 3 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T08BL26192.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "14 Commercial Supply of janitorial products to 2026-06-12 3 + 2 HANSLER SMITH T08BL26192 Competitive 3 $10,301,000 $7,298,000"
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 13,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "T08BL26192",
+      "declared": 3,
+      "actual": 0,
+      "delta": -3
+    }
+  },
+  "da2d4e75d8005b48cb6ca6c074f2e218ac07ae7788c58ecc78296a5f3abf8509": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 15 gives an aggregate count of 4 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T11PB25882.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "15 Project Bus Hoist Replacement for Arrow 2026-06-30 20 months MAYSTAR T11PB25882 Competitive 4 $7,218,440 N/A"
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 14,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "T11PB25882",
+      "declared": 4,
+      "actual": 0,
+      "delta": -4
+    }
+  },
+  "b69db35a1c2be0185f2dbf21b8d99de512ea6621785bb8b490b2e5d587d57c12": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 17 gives an aggregate count of 3 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for P77PW25002.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "17 Expansion Line 2 Automated Train Control 2026-06-04 11 years HITACHI RAIL P77PW25002 Competitive 3 $407,708,227 N/A"
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 16,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "P77PW25002",
+      "declared": 3,
+      "actual": 0,
+      "delta": -3
+    }
+  },
+  "5435fa7b4ace0d99ae6b75373dfd7c28b4ebda95a5e231a3181676de35fdd676": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 19 gives an aggregate count of 3 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for T56BL25704.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "19 Plant Supply of custom fabricated steel 2026-03-20 3 + 2 ATH STAINLESS T56BL25704 Competitive 3 $3,816,000 $2,819,121"
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 18,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "T56BL25704",
+      "declared": 3,
+      "actual": 0,
+      "delta": -3
+    }
+  },
+  "d593fb12b1dbd601cbd1e2ec44799c05b01042db974195125aa612e56545c979": {
+    "disposition": "unpublished_bidders",
+    "reason": "Item 20 gives an aggregate count of 4 bidders. The company field identifies the contract recipient. This attachment does not name firms in a submitting role for P25SU25573.",
+    "evidence": [
+      "Attachment 1 – Summary of Contract Awards Over $5M from January 1, 2026, to June 30, 2026",
+      "Company Name File No. Award No. of Award Amount Value of No. Department Date Term Justification Bidders",
+      "20 Information Supply of Information Technology 2026-04-13 3 + 2 CONNEX P25SU25573 Competitive 4 $4,140,000 $2,760,000"
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2
+    ],
+    "scope": "count only",
+    "text_sha256": "df6fc3686bc6d7208d367e7e418a7969432cde3eff1d628c84966f6ebb7510a0",
+    "contract_index": 19,
+    "url": "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf",
+    "document_sha256": "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a809ce662c38579a3c4e9f5d184fce167de18556a5aff41d30caf623eef73c41",
+    "flag": {
+      "reference": "P25SU25573",
+      "declared": 4,
+      "actual": 0,
+      "delta": -4
+    }
+  },
+  "4088d1b2d1b446790c01488414063ce33330b1552c7832f1d707e171e1634d6b": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22226-PP on printed attachment page 1 reports 6 bids submitted and 3 envelopes opened. The Selected Vendor(s) column identifies Eileen Roofing Inc. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22226-PP",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 2,
+    "evidence_pages": [
+      4,
+      2,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "13-Oct-2022 RFP 22226-PP 6 3 $749,287.00 Roof Replacement Eileen Roofing Inc. 8 months 25 Henry Lane FM Terrace"
+    ],
+    "named_bidder": "Eileen Roofing Inc.",
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ]
+  },
+  "a2b5e289840577ac516aa6e79bcf7bb9c42477ee09255c654076fe906c85ec02": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFQ 22255-PP on printed attachment page 1 reports 2 bids submitted and 2 envelopes opened. The Selected Vendor(s) column identifies Joe Pace & Sons Contracting Inc. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFQ 22255-PP",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 3,
+    "evidence_pages": [
+      4,
+      2,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "13-Oct-2022 RFQ 22255-PP 2 2 $523,200.00 Hydro Vault Repairs Joe Pace & Sons 7 months 285 & 295 FM Contracting Inc. Shuter Street"
+    ],
+    "vendor_column": {
+      "page": 4,
+      "first_line": 31,
+      "last_line": 32,
+      "start": 111,
+      "stop": 135
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "Joe Pace & Sons Contracting Inc."
+  },
+  "153e94fb9f1fa73dd2d4ac9e83fe19c3c23d52593bfca59fc9ec56a08c3d8634": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22063 on printed attachment page 1 reports 8 bids submitted and 4 envelopes opened. The Selected Vendor(s) column identifies Enform Architects Inc. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22063",
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 4,
+    "evidence_pages": [
+      4,
+      2,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "27-Oct-2022 RFP 22063 8 4 $995,000.00 Holistic Redesign Enform Architects Inc. 12 months 600 Rogers FM Road"
+    ],
+    "named_bidder": "Enform Architects Inc.",
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ]
+  },
+  "7557c181aa59af7d19ca3fb2c9ba41f4402e12b310ac666f99ad95abc617562d": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22064 on printed attachment page 1 reports 3 bids submitted and 3 envelopes opened. The Selected Vendor(s) column identifies AXIA Design Associates Inc. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22064",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 5,
+    "evidence_pages": [
+      4,
+      2,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "27-Oct-2022 RFP 22064 3 3 $761,000.00 Rehabilitation of Five AXIA Design 18 months •5005 Dundas FM Gymnasiums Associates Inc. Street West, 57 Mabelle Avenue; •4020 Dundas Street West; •2765 Islington Avenue; •30 Denarda Street; and •3101 Weston Road"
+    ],
+    "vendor_column": {
+      "page": 4,
+      "first_line": 36,
+      "last_line": 46,
+      "start": 111,
+      "stop": 135
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "AXIA Design Associates Inc."
+  },
+  "00df3069d10217c65e1163b50f5f38468cb165e28770f57d6b27622ced32cc71": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22207 on printed attachment page 1 reports 3 bids submitted and 1 envelopes opened. The Selected Vendor(s) column identifies SNL Techlink (2450419 Ontario Inc.) alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22207",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 6,
+    "evidence_pages": [
+      4,
+      2,
+      4,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "27-Oct-2022 RFP 22207 3 1 $1,028,750.34 TCHC Corporate and Commercial SNL Techlink (2450419 5 years Various FM HVAC Equipment Preventative Ontario Inc.) locations",
+      "Maintenance and Demand Repairs"
+    ],
+    "vendor_column": {
+      "page": 4,
+      "first_line": 47,
+      "last_line": 48,
+      "start": 111,
+      "stop": 135
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "SNL Techlink (2450419 Ontario Inc.)"
+  },
+  "64e3345baa1a54f1f467aaef5696cd117a720c6a6fa8dacd0a449043e85156a0": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22237-PP on printed attachment page 2 reports 2 bids submitted and 2 envelopes opened. The Selected Vendor(s) column identifies Zerem Electrical Services Ltd. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22237-PP",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 10,
+    "evidence_pages": [
+      5,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "15-Nov-2022 RFP 22237-PP 2 2 $1,980,000.00 Fire Alarm System Upgrade and Zerem Electrical 18 months 900-910 Queen’s FM Wiring Investigations Services Ltd. Plate Drive"
+    ],
+    "vendor_column": {
+      "page": 5,
+      "first_line": 28,
+      "last_line": 29,
+      "start": 109,
+      "stop": 133
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "Zerem Electrical Services Ltd."
+  },
+  "e1c16cebdb453843e1b9aa856a3789617646a49333f05ad87a7d2250f3c7b4df": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22232 on printed attachment page 2 reports 3 bids submitted and 2 envelopes opened. The Selected Vendor(s) column identifies Pegasus Electric Company Ltd. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22232",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 11,
+    "evidence_pages": [
+      5,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "15-Nov-2022 RFP 22232 3 2 $2,338,800.00 Preventative Maintenance and Pegasus Electric Three year Various locations FM Thermography of Electrical Company Ltd. term, Systems on TCHC Properties beginning January 1, 2023, with one optional additional three-year extension term"
+    ],
+    "vendor_column": {
+      "page": 5,
+      "first_line": 31,
+      "last_line": 39,
+      "start": 109,
+      "stop": 133
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "Pegasus Electric Company Ltd."
+  },
+  "6a4d82a20bae7f6811e54e7d92fb8a5b5233c837ccf53e97c62770277762400b": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22144 on printed attachment page 2 reports 6 bids submitted and 4 envelopes opened. The Selected Vendor(s) column identifies LGA Architectural Partners Ltd. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22144",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 12,
+    "evidence_pages": [
+      5,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "15-Nov-2022 RFP 22144 6 4 $940,000.00 Modernization LGA Architectural 12 months 1 Arbordell Road FM Partners Ltd."
+    ],
+    "vendor_column": {
+      "page": 5,
+      "first_line": 40,
+      "last_line": 41,
+      "start": 109,
+      "stop": 133
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "LGA Architectural Partners Ltd."
+  },
+  "21ff17ea0c4ed3fede5d204c06421f2e6cb5134c9202933aa1a4b0e634089c83": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFQ 22274-PP on printed attachment page 2 reports 2 bids submitted and 2 envelopes opened. The Selected Vendor(s) column identifies Ambient Mechanical Ltd. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFQ 22274-PP",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 13,
+    "evidence_pages": [
+      5,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "24-Nov-2022 RFQ 22274-PP 2 2 $723,075.71 Commercial HVAC Upgrade Ambient Mechanical 8 months 112 Elizabeth FM Ltd. Street"
+    ],
+    "vendor_column": {
+      "page": 5,
+      "first_line": 42,
+      "last_line": 43,
+      "start": 109,
+      "stop": 133
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "Ambient Mechanical Ltd."
+  },
+  "811b16eedc0e8a1eb7d6322234bdd03aae7ce1393a52d770ff04f5c018202fac": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22048 on printed attachment page 2 reports 4 bids submitted and 3 envelopes opened. The Selected Vendor(s) column identifies Lifeworks (Canada) Limited alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22048",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 14,
+    "evidence_pages": [
+      5,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "30-Nov-2022 RFP 22048 4 3 $996,848.30 Employee and Family Assistance Lifeworks (Canada) 5 years n/a Human Program (EFAP) Services Limited Resources (“HR”)"
+    ],
+    "vendor_column": {
+      "page": 5,
+      "first_line": 44,
+      "last_line": 46,
+      "start": 109,
+      "stop": 133
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "Lifeworks (Canada) Limited"
+  },
+  "fb1267960bcf79e8531826052f1c36f879a99d39ff0aa13ed77383c794042438": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22004 on printed attachment page 3 reports 3 bids submitted and 1 envelopes opened. The Selected Vendor(s) column identifies Enform Architects Inc. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22004",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 15,
+    "evidence_pages": [
+      6,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "9-Dec-2022 RFP 22004 3 1 $685,000.00 Building Envelope and Window Enform Architects Inc. 12 months 200-374 Bay Mills FM Upgrades Boulevard"
+    ],
+    "named_bidder": "Enform Architects Inc.",
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ]
+  },
+  "e5ec8ad0e3fe93bfc2075a482e440b6afaaeda7544951510dd1faee818022d47": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFQ 22288-PP on printed attachment page 3 reports 5 bids submitted and 5 envelopes opened. The Selected Vendor(s) column identifies Roma Building Restoration Ltd. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFQ 22288-PP",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 16,
+    "evidence_pages": [
+      6,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "9-Dec-2022 RFQ 22288-PP 5 5 $1,086,251.00 Parking Garage Repairs Roma Building 40 weeks 121 Humber FM Restoration Ltd. Boulevard"
+    ],
+    "vendor_column": {
+      "page": 6,
+      "first_line": 15,
+      "last_line": 16,
+      "start": 110,
+      "stop": 134
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "Roma Building Restoration Ltd."
+  },
+  "9c5655e9eeffd409beb98873af9b7e9551280acc33c558d9c3f3e48656cf0c4a": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22211 on printed attachment page 3 reports 7 bids submitted and 5 envelopes opened. The Selected Vendor(s) column identifies Bortolotto Design Architect Inc. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22211",
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 17,
+    "evidence_pages": [
+      6,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "9-Dec-2022 RFP 22211 7 5 $895,000.00 Food Hub and Common Area Bortolotto Design 12 months 200 Wellesley FM Accessibility Upgrades Architect Inc. Street East"
+    ],
+    "vendor_column": {
+      "page": 6,
+      "first_line": 18,
+      "last_line": 19,
+      "start": 110,
+      "stop": 134
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "Bortolotto Design Architect Inc."
+  },
+  "ccb2d7ca6961be8566a95e0340084c51cb9c2c6b206191872c7eb0b0d8333f19": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22280-PP on printed attachment page 3 reports 9 bids submitted and 7 envelopes opened. The Selected Vendor(s) column identifies Firenza Plumbing & Heating Ltd. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22280-PP",
+      "declared": 9,
+      "actual": 1,
+      "delta": -8
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 18,
+    "evidence_pages": [
+      6,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "22-Dec-2022 RFP 22280-PP 9 7 $699,685.00 Boiler Replacement Firenza Plumbing & 6 months 1 Church Street FM Heating Ltd."
+    ],
+    "vendor_column": {
+      "page": 6,
+      "first_line": 20,
+      "last_line": 21,
+      "start": 110,
+      "stop": 134
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "Firenza Plumbing & Heating Ltd."
+  },
+  "a7d097331fc37f453a2a4560439ee8f454e6746bca56d916a369060b8321fa42": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFP 22145 on printed attachment page 3 reports 2 bids submitted and 1 envelopes opened. The Selected Vendor(s) column identifies Enform Architects Inc. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22145",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 19,
+    "evidence_pages": [
+      6,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "22-Dec-2022 RFP 22145 2 1 $650,000.00 Building Envelope and Window Enform Architects Inc. 12 months 25 Bishop Tutu FM Upgrades Boulevard"
+    ],
+    "named_bidder": "Enform Architects Inc.",
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ]
+  },
+  "52d22f6ea9cf9539ed8cb389e1b6aaa3e33b29e822ff3cccf538ffdff0fc5e78": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, compliance, rankings or other facts.",
+    "reason": "RFQ 22279-PP on printed attachment page 3 reports 4 bids submitted and 4 envelopes opened. The Selected Vendor(s) column identifies Richview Renovations and Restorations Ltd. alone. That participant is present in the cached bids. No other respondents appear for this call.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFQ 22279-PP",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "contract_index": 20,
+    "evidence_pages": [
+      6,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "22-Dec-2022 RFQ 22279-PP 4 4 $1,903,845.00 Common Area Interior Richview Renovations 12 months 6 Glamorgan FM Renovations and Restorations Ltd. Avenue"
+    ],
+    "vendor_column": {
+      "page": 6,
+      "first_line": 26,
+      "last_line": 27,
+      "start": 110,
+      "stop": 134
+    },
+    "other_material_issues": [
+      "The cached price equals the selected contract value. This audit evaluates named participants only."
+    ],
+    "named_bidder": "Richview Renovations and Restorations Ltd."
   }
 }

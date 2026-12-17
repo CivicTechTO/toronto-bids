@@ -1,6 +1,6 @@
 # Cached submission count audit, December 17, 2026
 
-The 11:27 UTC public SQLite release produced **2,168 warnings, 2,147 unresolved** after the Library review. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
+The 11:27 UTC public SQLite release produced **2,168 warnings, 2,096 unresolved**. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
 
 | Measure | Count |
 | --- | ---: |
@@ -9,8 +9,8 @@ The 11:27 UTC public SQLite release produced **2,168 warnings, 2,147 unresolved*
 | Matched document URLs including aliases | 4,916 |
 | URLs with warnings | 636 |
 | Distinct review keys after allowing for identical documents at multiple URLs | 2,151 |
-| Resolved warnings, including four prior decisions | 21 |
-| Distinct unresolved review keys | 2,130 |
+| Resolved warnings, including four prior decisions | 72 |
+| Distinct unresolved review keys | 2,079 |
 | Malformed responses or unused review keys | 0 |
 
 The audit excludes 228 cache entries without a matching `background_pdf` hash. A response with no declaration can also omit bids without triggering this check.
@@ -33,11 +33,28 @@ The largest gap, [Doc2525386941, table 2](https://www.toronto.ca/legdocs/mmis/20
 
 One flagged [City report, p. 3](https://www.toronto.ca/legdocs/mmis/2013/bd/bgrd/backgroundfile-59545.pdf#page=3) lacks text in the release. The [image review for 2013.BD129.6](research/city-image-pdf-review-2026-11-06.json) matches both the PDF and cached response hashes. It identifies Goodbye Graffiti and Sparkleen Mobile Wash among six submissions, with no individual prices. The text-based audit leaves that warning open.
 
+## Reports containing multiple contracts
+
+| Additional count decisions | Warnings resolved | Submissions declared | Named bidders in the corresponding cached calls |
+| --- | ---: | ---: | ---: |
+| City Bid Committee, April 2009 | 16 | 110 | 16 |
+| TTC contracts over $5 million, two attachments | 19 | 75 | 0 |
+| Toronto Community Housing, Q4 2022 | 16 | 69 | 16 |
+| Toronto Public Library, 17 reports | 17 | 110 | 17 |
+
+Each row counts bidder positions across the reviewed calls. A supplier may submit to more than one call.
+
+**City.** The [April 29 Bid Committee report, pp. 3–23](https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf#page=3) identifies only the recommended bidder or proponent for each of the 16 flagged calls. Appendix 9 names its only bidder and has no warning. Pages 12 and 19 include one unnamed informal bid each. The 16 cached prices repeat recommended amounts net of GST. These prices remain unverified. Page 16 mentions a mathematical correction and pages 20–21 include potential option years.
+
+**TTC.** The [2025](https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264668.pdf) and [2026](https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf) attachments identify contract recipients alongside aggregate counts. Nineteen rows describe no firm in a submitting role. Keep eleven single-bidder rows open, along with both occurrences of T62CZ25297. The [replacement note, p. 3](https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf#page=3) identifies Cheema and TBM as bidders on that same competition. The twenty initial terms in the 2026 attachment sum to $574,737,528, one dollar above its printed total.
+
+**Housing.** The [Q4 2022 report, pp. 2 and 4–6](https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf#page=4) ties each selection to the supplier's response. For the 16 reviewed calls the cached bidder matches the single selected vendor. The submitted count differs from the number of envelopes opened. Twelve names wrap over several lines. For those names the verifier checks the entire quoted row, its physical page, and the exact supplier column. Page and line numbers start at one, line ranges include both ends, and column offsets use zero-based Python slices. Keep four repeated or combined calls open. Another 51 warnings in [Q2 2021](https://torontohousing.ca/sites/default/files/2023-11/item-202i-20-20q2-202021-20pac-20awards-20and-20revenue-20contracts-20w-20attachment_a.pdf#page=3) and [Q2 2022](https://torontohousing.ca/sites/default/files/2023-11/item_9_-_q2_2022_pac_awards-revenue_contracts_w_attachment1_a.pdf#page=4) have empty bidder lists in the original responses. Correcting downstream records leaves those historical omissions open.
+
 ## Toronto Public Library
 
 Of 71 warnings, **17 resolve as published subsets and 54 stay open**. Across the 82 pages of the 17 reports, the Library records 110 submissions and identifies one bidder per competition. All 17 named bidders appear in the corresponding cached bid lists. The difference of 93 submissions supplies no additional names or prices.
 
-The [dated review file](research/runtime-count-reviews-2026-12-17.json) preserves the five prior decisions and adds 17 count decisions. Each addition identifies the report URL, PDF hash, prompt, response, contract index, discrepancy and named bidder. Each quote has a corresponding one-based PDF page in `evidence_pages`. The review also requires the SHA-256 of the entire UTF-8 transcript in `background_pdf.text`. If reprocessing reveals a new name elsewhere in the report, even unchanged quotes cannot close the gap. These decisions leave all prices and tax treatment unverified, including the `net_of_taxes` labels for Runnymede, Eglinton Square and Albion.
+The [dated review file](research/runtime-count-reviews-2026-12-17.json) preserves the five earlier reviews and adds 68 count decisions. Each addition identifies the report URL, PDF hash, prompt, response, contract index, discrepancy and any named bidder. Each quote has a corresponding one-based PDF page in `evidence_pages`. The review also requires the SHA-256 of the entire UTF-8 transcript in `background_pdf.text`. If reprocessing reveals a new name elsewhere in the report, even unchanged quotes cannot close the gap. These decisions leave all prices and tax treatment unverified, including the `net_of_taxes` labels for Runnymede, Eglinton Square and Albion.
 
 At [Locke, p. 4](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-locke-branch-award-of-contract.pdf#page=4), eight firms were invited, seven attended the walkthrough and three submitted bids. The report separately confirms all three complied and identifies Rossclair. At [Centennial, p. 5](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/13-centennial-branch-award-of-construction-tender.pdf#page=5), every one of the five shortlisted firms submitted a bid. Only Chandos is named. The [North York Central design report, p. 3](https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-nycl-architect-award-of-contract.pdf#page=3) distinguishes 13 original proposals from five interview finalists and the later phase 2 engagement.
 
@@ -54,7 +71,7 @@ Of the 54 remaining warnings, 35 have empty cached bid lists and 19 have at leas
 
 ## Reproduce
 
-From the repository root, point `TB_DATA_DIR` at the directory containing the unmodified release. The CLI opens `bids.sqlite` read-only. Both checks exit with status 1 because unresolved warnings remain. The first reproduces the previous audit. The second changes only the 17 Library findings. Neither command evaluates the frozen qualification trials.
+From the repository root, point `TB_DATA_DIR` at the directory containing the unmodified release. The CLI opens `bids.sqlite` read-only. Both checks exit with status 1 because unresolved warnings remain. The first reproduces the previous audit. The second changes only the 68 findings above. Neither command evaluates the frozen qualification trials.
 
 ```sh
 export TB_DATA_DIR=/path/to/2026-12-17-release
@@ -64,13 +81,13 @@ uv run --locked --project scrapers tb extraction-counts \
   --out /tmp/count-report.json
 uv run --locked --project scrapers tb extraction-counts \
   --reviews docs/research/runtime-count-reviews-2026-12-17.json \
-  --out /tmp/count-report-tpl.json
-sha256sum /tmp/count-report.json /tmp/count-report-tpl.json
+  --out /tmp/count-report-reviewed.json
+sha256sum /tmp/count-report.json /tmp/count-report-reviewed.json
 ```
 
 | File | SHA-256 |
 | --- | --- |
 | `bids.sqlite` | `a4b24366833aa6b2bd28cdbb7b567e1a44b30984a89a15338cccb91b69259d73` |
 | `count-report.json` | `6510fb832f6ace2bd4d42f5f9ab746d16d1e46aca99bbc0ecbdca996e3c8d896` |
-| `runtime-count-reviews-2026-12-17.json` | `6291e60b1b265c546ff78dde9259ae9e2c5795fcbf1a0045f53c2798d34dbccd` |
-| `count-report-tpl.json` | `2fefb850e339de41dd6f40c7819b61bdcb450d4c31b715e9f6ce87a3db1445a4` |
+| `runtime-count-reviews-2026-12-17.json` | `041d8e3eea41478e0a6b3303155ddc7d3242f19fa43114fd4dd20e2863d82509` |
+| `count-report-reviewed.json` | `2a5afcb1454de3d4fcce8443c7d799ef6ca730f74305366ac27ccfd8f01ad31f` |

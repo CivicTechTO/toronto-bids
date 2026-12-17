@@ -9,7 +9,7 @@ import pytest
 
 from toronto_bids.extract import EXTRACTOR_VERSION, build_prompt
 from toronto_bids.qualification import (
-    REQUIRED_CORPORA, _amount_values, count_discrepancy_report, digest, identity,
+    REQUIRED_CORPORA, _amount_values, count_discrepancy_report, count_review_resolved, digest, identity,
     load_cohort, qualification_report, relationships, score,
 )
 from toronto_bids.store.db import mark_extracted
@@ -427,7 +427,7 @@ def test_december_runtime_reviews_preserve_prior_decisions_and_bind_library_evid
     prior = json.loads((docs / "ground-truth/extraction-qualification/runtime-count-reviews.json").read_text())
     reviews = json.loads((docs / "research/runtime-count-reviews-2026-12-17.json").read_text())
     assert prior.items() <= reviews.items()
-    library = {k: v for k, v in reviews.items() if k not in prior}
+    library = {k: v for k, v in reviews.items() if v.get("url", "").startswith("https://cdn-web-main.bibliocms.com/")}
     assert len(library) == len({v["url"] for v in library.values()}) == 17
     assert sum(v["flag"]["declared"] for v in library.values()) == 110
     for key, review in library.items():
@@ -437,6 +437,43 @@ def test_december_runtime_reviews_preserve_prior_decisions_and_bind_library_evid
         assert len(bytes.fromhex(review["text_sha256"])) == 32
         assert any(review["named_bidder"] in quote for quote in review["evidence"])
         assert len(review["evidence_pages"]) == len(review["evidence"]) and min(review["evidence_pages"]) >= 1
+
+
+def test_december_multi_contract_counts_bind_each_flag_and_vendor():
+    root = Path(__file__).resolve().parents[2] / "docs"
+    prior = json.loads((root / "ground-truth/extraction-qualification/runtime-count-reviews.json").read_text())
+    reviews = json.loads((root / "research/runtime-count-reviews-2026-12-17.json").read_text())
+    extra = {k: v for k, v in reviews.items() if k not in prior and "bibliocms.com/" not in v["url"]}
+    assert len(extra) == len({(v["url"], v["contract_index"]) for v in extra.values()}) == 51
+    assert sum("vendor_column" in v for v in extra.values()) == 12
+    for suffix, n, total, named in [("20609.pdf", 16, 110, 1), ("264668.pdf", 8, 36, 0),
+                                    ("289561.pdf", 11, 39, 0), ("attachment_a.pdf", 16, 69, 1)]:
+        group = {k: v for k, v in extra.items() if v["url"].endswith(suffix)}
+        assert len(group) == n
+        assert sum(v["flag"]["declared"] for v in group.values()) == total
+        for key, review in group.items():
+            assert key == identity({k: review[k] for k in ("document_sha256", "prompt_version", "response_sha256", "flag")})
+            assert len(bytes.fromhex(review["text_sha256"])) == 32
+            assert len(review["evidence_pages"]) == len(review["evidence"]) and min(review["evidence_pages"]) >= 1
+            assert review["flag"]["actual"] == named
+            assert bool(review.get("named_bidder")) == bool(named)
+            assert review["disposition"] == ("published_subset" if named else "unpublished_bidders")
+
+
+def test_wrapped_vendor_requires_correct_column_full_row_page_and_cached_bidder():
+    text = "Cover.\fName     Award\nA. Firm  Roof\nLtd.     Main St."
+    column = dict(page=2, first_line=2, last_line=3, start=0, stop=8)
+    review = dict(disposition="published_subset", reason="Only the selected bidder is named.",
+                  named_bidder="A. Firm Ltd.", vendor_column=column, text_sha256=digest(text.encode()),
+                  evidence=["A. Firm Roof Ltd. Main St."], evidence_pages=[2])
+    contract = {"bids": [{"supplier_name": "A. Firm Ltd."}]}
+    assert count_review_resolved(review, text, contract=contract)
+    assert not count_review_resolved(review, text, contract={"bids": []})
+    assert not count_review_resolved(dict(review, evidence=["Main St."]), text, contract=contract)
+    assert not count_review_resolved(dict(review, named_bidder=None), text, contract=contract)
+    for change in ({"page": 1}, {"page": True}, {"first_line": 0}, {"last_line": 2},
+                   {"start": -1}, {"stop": 10}, {"stop": "8"}, {"stop": 0}):
+        assert not count_review_resolved(dict(review, vendor_column={**column, **change}), text, contract=contract)
 
 
 def test_packaged_cohort_loads_and_report_is_reproducible():
