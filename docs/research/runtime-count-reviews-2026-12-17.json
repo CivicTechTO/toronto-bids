@@ -1,0 +1,551 @@
+{
+  "a2e3c59f7870a5fc688f29b02f65793b43ea363e9442267ffbeec992d33d3ec3": {
+    "disposition": "extractor_stage_mismatch",
+    "reason": "All three priced tenders are present, but the six declared submissions refer to prequalification. This is a stage-count declaration error, not three missing tenderers; it remains unresolved.",
+    "evidence": [
+      "qualification submissions were received from the following Proponent(s):",
+      "the following three (3) Proponent(s):"
+    ],
+    "scope": "count only"
+  },
+  "05a743b0c3cf72b06c528b80d5c413ec50db6fb785fe122888c88d6dafdf26bc": {
+    "disposition": "published_subset",
+    "reason": "Only the recommended bidder Guillevin International Co. is named for this call; the source publishes an aggregate count of 6 without the other 5 bidder names. Its supported named participant is present in this exact cached result. This resolves the count gap only.",
+    "evidence": [
+      "6302-12-0219",
+      "Guillevin International Co.",
+      "Number of Bids:",
+      "lowest bidder meeting specifications"
+    ],
+    "scope": "count only; no approval of bid prices or other facts",
+    "other_material_issues": [
+      "The cached submitted-bid price copies a contract-award value; the source does not establish an individual submitted price. Do not treat count resolution as extraction qualification."
+    ]
+  },
+  "a095b01d47b500e3567ecc4e271fbe1239835d4ed90b07bf64ee672cd0283531": {
+    "disposition": "published_subset",
+    "reason": "Only the recommended bidder Accrue Contracting Ltd. is named for this call; the source publishes an aggregate count of 2 without the other 1 bidder names. Its supported named participant is present in this exact cached result. This resolves the count gap only.",
+    "evidence": [
+      "3917-12-7226",
+      "Accrue Contracting Ltd.",
+      "Number of Bids:",
+      "lowest bidder meeting specifications"
+    ],
+    "scope": "count only; no approval of bid prices or other facts",
+    "other_material_issues": [
+      "The cached submitted-bid price copies a contract-award value; the source does not establish an individual submitted price. Do not treat count resolution as extraction qualification."
+    ]
+  },
+  "19734d0aaff51a50621fb5244c16dd2b8986f45de2f0eb3363525cd783d5eaea": {
+    "disposition": "published_subset",
+    "reason": "Only the recommended bidder Steelcore Construction Ltd. is named for this call; the source publishes an aggregate count of 11 without the other 10 bidder names. Its supported named participant is present in this exact cached result. This resolves the count gap only.",
+    "evidence": [
+      "192-2012",
+      "Steelcore Construction Ltd.",
+      "Number of Bids:",
+      "lowest bidder meeting specifications"
+    ],
+    "scope": "count only; no approval of bid prices or other facts",
+    "other_material_issues": [
+      "The cached submitted-bid price copies a contract-award value; the source does not establish an individual submitted price. Do not treat count resolution as extraction qualification."
+    ]
+  },
+  "26bee33cc2c49c257b74aa6b1167e37c97bd8f343e9ca2ac8c2787c3d07e071c": {
+    "disposition": "unpublished_bidders",
+    "reason": "Four received bids are stated, but only Imperial Fence is publicly named. This exact cached response preserves that named participant; the other three names are unpublished. This resolves the count gap only.",
+    "evidence": [
+      "the lowest bid among all four received",
+      "the bid from Imperial Fence Inc. to be the lowest meeting specifications"
+    ],
+    "scope": "count only; no approval of bid prices or other facts",
+    "other_material_issues": [
+      "The public $1,639,615 award cap does not establish a submitted tender price. The cached bid price is unsupported by this source."
+    ]
+  },
+  "31194ac3925da9ad3316dd6e51ccaaf75cf6bf319361c7c5d8df04a10c86bd19": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Amesbury Park",
+    "reason": "Eight contractors were invited. Seven tendered and the report names only Berkim. MC Architects had a separate design assignment.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/11-amesbury-park-awrd.of_.tender-and-temp-closure.pdf",
+    "document_sha256": "f1e08ea3b9efd64f3bf6d1cadccae81d265ed8942d5d96b54114ec55856e600b",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "962012ace8a9e57cfc10268df919237f744ebc808c29484cc11caa7cef57735a",
+    "flag": {
+      "reference": null,
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "text_sha256": "20a8199be3bdb5dca0d39e1ab09a9a5d2d721778a53f423344ff77b7b973fd21",
+    "contract_index": 0,
+    "named_bidder": "Berkim Construction Inc.",
+    "evidence_pages": [
+      1,
+      3
+    ],
+    "evidence": [
+      "lowest bidder, Berkim Construction Inc.",
+      "TPL received tenders from seven of the pre-qualified General Contractors"
+    ]
+  },
+  "4c9df6538fa9b4b250eef2f120702045b681ce10bd08ac182677095a35d13c02": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Runnymede",
+    "reason": "Seven of eight invited contractors tendered. Brown Daniels is the only named tenderer. Building Arts held a separate design assignment.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/12-runnymede-branch-award-of-tender.pdf",
+    "document_sha256": "dfe8a17303944c49d8d4ab88ff7631f569a8bbce88be35b58c84584d7f02456a",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "ef49d9b0935fa9cdaa4b838468005d6cae9cfa28dcd9dce59815b79b3dd71639",
+    "flag": {
+      "reference": null,
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "text_sha256": "b059b1f3b7f32642ea72a09b9349f383a176c8aedff56a978205712031d79014",
+    "contract_index": 0,
+    "named_bidder": "Brown Daniels Associates",
+    "evidence_pages": [
+      1,
+      3
+    ],
+    "evidence": [
+      "lowest bidder, Brown Daniels Associates",
+      "TPL received tenders from seven of the pre-qualified General Contractors"
+    ],
+    "other_material_issues": [
+      "The source excludes HST. The cache says net_of_taxes, which needs a separate review."
+    ]
+  },
+  "32a8fd38e4926d77aa0dea82204fc107d932762bede04f916f849c72824d26e7": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Centennial",
+    "reason": "Sixteen firms applied to qualify. All five invited firms tendered and only Chandos is identified for construction. The architects belong to the earlier RFP.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/13-centennial-branch-award-of-construction-tender.pdf",
+    "document_sha256": "145e7bb9e9f8d63f718f4ab32280d07d61327f6c64f11ae8ddeae213708d2d6b",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "46111b850d9129813ed5d30b170272aeae8afb8c280ef295732c6a465d78a418",
+    "flag": {
+      "reference": "105-24-TPL_RFT",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "text_sha256": "6c56a521ced21b275b0b99b79811bef8f2c8368f6a22dd183e156c16e3b0c711",
+    "contract_index": 0,
+    "named_bidder": "Chandos Construction LP",
+    "evidence_pages": [
+      5,
+      5,
+      5
+    ],
+    "evidence": [
+      "The five shortlisted firms were invited to tender",
+      "All five firms submitted compliant bids",
+      "Chandos Construction LP was the lowest bidder"
+    ]
+  },
+  "41b6111a278fb026d3f3f6ca39e9aff51f0286bc413597ffaadf6d5ff22b2b6c": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Toronto Reference Library premium rooms",
+    "reason": "All seven invited contractors tendered. Brown Daniels is the only named construction bidder. Paul DaCunha Architects held a separate design assignment.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/13-trl-premium-rental-space-renovation-award-of-tender.pdf",
+    "document_sha256": "318916e3101c1eab5a99d8a03187dbe1e2e69d0c1c9ec4790f5464a703d89e6f",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "f4c900b92455cc3f03766ca25d159499c432b5a19311c54425f4cde491a1316c",
+    "flag": {
+      "reference": null,
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "text_sha256": "847bd544fac0f887a7432d0fc3b1f269029928b78935c281678725d3b2ee63f4",
+    "contract_index": 0,
+    "named_bidder": "Brown Daniels Associates",
+    "evidence_pages": [
+      5,
+      5
+    ],
+    "evidence": [
+      "received tenders form all seven of the pre-qualified general contractors and all were compliant",
+      "lowest bid from Brown Daniels Associates"
+    ]
+  },
+  "8fb1161ab46a7328b9ebaa4701da68f75bc67ebfe2cec5ae061e5ba6cbd5ac0b": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Agincourt",
+    "reason": "Eight contractors tendered after 23 qualification submissions. Only Steelcore is identified at tender. Ward 99 is the architect.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/14-agincourt-branch-award-of-contract.pdf",
+    "document_sha256": "0c51a97f4093081d44a6efa6f2f4e436fe7e952800faf57f0db73b60f1d974cb",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0a966cc4eb8e7592e041a40b6d776d97cbed997f4e058621dfabc4fe7bfc7ef4",
+    "flag": {
+      "reference": null,
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "text_sha256": "1bfbb5c8d0a7d29e5dc988fa4b1dad4483a468e45703a7e14839846face1fdeb",
+    "contract_index": 0,
+    "named_bidder": "Steelcore Construction Ltd.",
+    "evidence_pages": [
+      1,
+      3,
+      3
+    ],
+    "evidence": [
+      "lowest bidder, Steelcore Construction Ltd.",
+      "23 submissions were received",
+      "TPL received tenders from eight of the pre-qualified General Contractors"
+    ]
+  },
+  "e5a11a28e979452a4eeaee3c964f3e244d1a22d9532274c4cff67e9b9bec50fc": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Guildwood",
+    "reason": "Eight contractors were invited and seven submitted tenders. BDA is the sole named construction bidder. The separate architect appointment is outside this count.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/14-guildwood-award-of-tender-branch-closure-alternate-service-plan-combined.pdf",
+    "document_sha256": "ee7fa6a087a85db762a9d2d40d68db4ad321ff54cc2041bd9f98aa3e87b6f5a8",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "bac0d1aceec1c88f4617ea7dd2eeac0d31ede881c2581bcbedac3fa83b6a84b5",
+    "flag": {
+      "reference": null,
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "text_sha256": "12ebf846b0650d1df08840ada6a0a072cf02ef67ecb5ceb309a5ee220638e59d",
+    "contract_index": 0,
+    "named_bidder": "BDA Inc. (formerly Brown Daniels Associates)",
+    "evidence_pages": [
+      1,
+      5
+    ],
+    "evidence": [
+      "lowest bidder, BDA Inc. (formerly Brown Daniels Associates)",
+      "TPL received tenders from seven of the pre-qualified General Contractors"
+    ]
+  },
+  "e533341e159453b4afacdba3145fd7f5dd41533ea021b177f78a9892f32ca4bd": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Parkdale",
+    "reason": "The procurement attachment confirms six submitted tenders separately from attendance. Only BDA is named for the construction work.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/14-parkdale-branch-award-of-tender-combined.pdf",
+    "document_sha256": "3828fe15ec0172c895954a5311c2ad335a0c7e1316a603bff4616c672d72a3b0",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "f776e7948aaf14f5d3d76f1db7b69a2af722328a7bac0396d0b5804e36fdf4ec",
+    "flag": {
+      "reference": null,
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "text_sha256": "3dabed174cec923410f2f522f4305b2a8acc14d4a722b507008006bfeeed18b0",
+    "contract_index": 0,
+    "named_bidder": "BDA Inc.",
+    "evidence_pages": [
+      1,
+      4
+    ],
+    "evidence": [
+      "lowest bidder, BDA Inc.",
+      "TPL received tenders from six of the pre-qualified General Contractors"
+    ]
+  },
+  "552c961197a99223984e0d3c06a1742f13fb1b7b752ac26aff04c0be1e027717": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Eglinton Square",
+    "reason": "Fourteen submissions concerned qualification. All eight invited contractors tendered. The report names only DASD for construction and identifies Ken Fukushima separately as architect.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15-eglinton-square-award-of-tender.pdf",
+    "document_sha256": "0e0db1da2834ef993a5523b55ad0029f1481064996d2e4b0872b2c3398eb93d0",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "7f9e76f6d9fef6deb244eba481e0f663e21b58074aa34db1d40a061c87f2e393",
+    "flag": {
+      "reference": null,
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "text_sha256": "240a6cad92b6e13cb618c5a4b395fcfd78711c8542be456c2217a1b7bab89827",
+    "contract_index": 0,
+    "named_bidder": "DASD Contracting Inc.",
+    "evidence_pages": [
+      1,
+      3,
+      3
+    ],
+    "evidence": [
+      "lowest bidder, DASD Contracting Inc.",
+      "14 submissions were received",
+      "TPL received tenders from eight of the pre-qualified General Contractors"
+    ],
+    "other_material_issues": [
+      "The source excludes HST. The cache says net_of_taxes, which needs a separate review."
+    ]
+  },
+  "2f0aab037d2b13ee97e3e15cca4d43c55f74dfab79116e7705603a2c121f43f0": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Wychwood",
+    "reason": "The qualification round had 25 compliant submissions and eight invitations. Six tenders came in. Steelcore alone is named for construction.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15-wychwood-award-of-tender-branch-closure-alternative-service-plan-combined.pdf",
+    "document_sha256": "e4314ac9ef1062ba347435d9ba8de7f51a47382af4f216ee517b7f133be2886c",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3de1a88cac0191dd181bd3024b213e567e3e037df9fb5728bfd2ec5dd0d67cf0",
+    "flag": {
+      "reference": null,
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "text_sha256": "23040b4bc8e72fa95ac646589605dd3e0b20733d5365cbd15e1d9cb0d0804e3f",
+    "contract_index": 0,
+    "named_bidder": "Steelcore Construction Ltd.",
+    "evidence_pages": [
+      1,
+      5
+    ],
+    "evidence": [
+      "lowest compliant bidder, Steelcore Construction Ltd.",
+      "TPL received tenders from six of the pre-qualified General Contractors"
+    ]
+  },
+  "79cc6260df8e18f6ddcfe55f3ad936cf72641d1a25d6394f545f69e1cc8d4292": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Albion",
+    "reason": "Twenty-seven applications preceded eight tenders. Aquicon is the only named construction bidder. Perkins + Will received a separate design assignment.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-albion-branch-award-of-tender.pdf",
+    "document_sha256": "d2bc5ccc2d17e87716cd5ea18dc9aab0740a04c97dfa5418f72924c53df70bae",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "c7d5ac0b96fa03df11f4c41765240cd2c0105de2573467a274f437c77b998a5b",
+    "flag": {
+      "reference": null,
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "text_sha256": "54c2b5a42dce963f78db475256af301a8a468c1e3087a779b1ff563c68abcee5",
+    "contract_index": 0,
+    "named_bidder": "Aquicon Construction Co. Ltd",
+    "evidence_pages": [
+      1,
+      3,
+      4
+    ],
+    "evidence": [
+      "lowest bidder, Aquicon Construction Co. Ltd",
+      "27 submissions were received",
+      "TPL received tenders from eight of the pre-qualified General Contractors"
+    ],
+    "other_material_issues": [
+      "The source excludes HST. The cache says net_of_taxes, which needs a separate review."
+    ]
+  },
+  "aa101b9a99192109c8419da6d1b83f923536d59e06a5f565d9dc9deddd05c2ce": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Bridlewood",
+    "reason": "The report gives six receipts independently of the six compliant bids. Only BDA is named among the eight invited contractors.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-bridlewood-branch-relocation-award-of-tender-revised.pdf",
+    "document_sha256": "307ac8db5bbbfee993c7e8ba08668e958b52fdfdfd62803d809e258442844aa5",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "e73bd09cca69ce1379dc983ee8a744314a8b3cd92d3bf12d8b9a912b4d3d5e85",
+    "flag": {
+      "reference": "252-22-TPL-RFT",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "text_sha256": "1007c88af45c2e9ce94b6076a8e2349b4bfa790f80ceb21ddfffa79f9590e26f",
+    "contract_index": 0,
+    "named_bidder": "BDA Inc.",
+    "evidence_pages": [
+      3,
+      4
+    ],
+    "evidence": [
+      "Six bids were received. The lowest compliant bid was from BDA Inc.",
+      "Six compliant bids were received"
+    ]
+  },
+  "896a0ed4b12b0df9764068fee259f1d338c5235119f0f650f9be272624ae41a0": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "North York Central architecture, phase 1",
+    "reason": "Thirteen proposals went into the initial RFP evaluation. Five firms were shortlisted for interviews, with only Diamond Schmitt identified. The later phase 2 engagement is separate.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-nycl-architect-award-of-contract.pdf",
+    "document_sha256": "02b0bd5968da7140aa973364a8fd89009d7c974f2ba11fa05cd5e40f9843a6c7",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b3c813b21e7b455e3884fdcb56aa78efa8973532a8a3b3d2aa57cfd88c605399",
+    "flag": {
+      "reference": null,
+      "declared": 13,
+      "actual": 1,
+      "delta": -12
+    },
+    "text_sha256": "08d03201ab55a7067e6af975a3abd8440e1032e33708910c68747f2e14b043fd",
+    "contract_index": 1,
+    "named_bidder": "Diamond Schmitt Architects",
+    "evidence_pages": [
+      1,
+      3,
+      3,
+      3
+    ],
+    "evidence": [
+      "Diamond Schmitt Architects (DSA)",
+      "a total of 13 submissions",
+      "shortlisted the five highest scoring firms",
+      "DSA achieved the highest aggregate score"
+    ]
+  },
+  "a7311d2e076b31e6c52622858bc37a29501a6b1ab2783c70c18207298b0ad7bc": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Richview second floor",
+    "reason": "Of eight invitees, six attended the site meeting and five tendered. The report names only Pre-Eng for this 2017 competition.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-richview-branch-award-of-tender.pdf",
+    "document_sha256": "56c262d5e44f50711148611cf1bc3cef5952649eba5c1c328c74747527d467b9",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3fb5ed2fdeaae824ead70f9ac983a299b024af7d6f30b84bb899324ea391ba03",
+    "flag": {
+      "reference": null,
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "text_sha256": "c53a7ef16c2eba785a2ea6edcb9544e70a9e233e6557d7a26de780247dabe851",
+    "contract_index": 0,
+    "named_bidder": "Pre-Eng Contracting Ltd",
+    "evidence_pages": [
+      1,
+      2,
+      3
+    ],
+    "evidence": [
+      "lowest bidder, Pre-Eng Contracting Ltd",
+      "Six (6) attended the mandatory site meeting",
+      "TPL received tenders from 5"
+    ]
+  },
+  "a2b0d72809b776704058451c75e86be92ba479b19e2d619b009af4ff59d3f757": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Toronto Reference Library windows",
+    "reason": "Four tenders were received after qualification. The only named bidder is Harbridge and Cross. RJC and A. W. Hooker supplied engineering and estimating services.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-toronto-reference-library-window-replacement-award-of-tender2.pdf",
+    "document_sha256": "b20527c9ad2abeb06b2ede691a8a6cae7238adec8c0a5f97c42ff5acaa175ca5",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "ee9059afd6ebaa046bb89ec0ed372f9aff2dbb147729feb12659771c021dbeef",
+    "flag": {
+      "reference": null,
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "text_sha256": "95a68a0f455aa94ca24c2d959a4e7c562e81bdd59b9b32720bb4a0f342129fa9",
+    "contract_index": 0,
+    "named_bidder": "Harbridge and Cross Limited",
+    "evidence_pages": [
+      2,
+      5,
+      5
+    ],
+    "evidence": [
+      "commitment with Harbridge and Cross Limited",
+      "Harbridge & Cross Ltd is the lowest compliant bidder",
+      "A total of four bids were received"
+    ]
+  },
+  "2316412b3184904c5d09014c371207dc2c40f8b5de1bfa63420bf7b263709476": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Locke",
+    "reason": "Three tenders arrived after eight invitations and seven site visits. The report independently states all three complied and names only Rossclair.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-locke-branch-award-of-contract.pdf",
+    "document_sha256": "8dbb87c430fc76faadc6e3cde7eb7b6a24409b5f3a1b33cf8ce7d1d509fe7e08",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "8b090a140da8415c1ae85da9f57a3748adbd9eb7ba1552855f0b718d6950e674",
+    "flag": {
+      "reference": "257-23-TPL_RFT",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "c8003b4a11ad5c30b5c75183b96ba377e3fba33e1655bd3e41bf456e38f9d10c",
+    "contract_index": 0,
+    "named_bidder": "Rossclair Contractors Inc.",
+    "evidence_pages": [
+      4,
+      4
+    ],
+    "evidence": [
+      "Three bids were received. The lowest compliant bid was from Rossclair Contractors Inc.",
+      "Three compliant bids were received"
+    ]
+  },
+  "ed9ae9ae58a0fa60ed2c8ae76aeb1ad46285e14cc8e39faaed3a9b224be5440d": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "North York Central construction",
+    "reason": "Eight of 29 applicants were invited to tender. The report records four tenders and identifies only Struct-Con. The separate design award went to Diamond & Schmitt.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/20-north-york-central-library-award-of-tender.pdf",
+    "document_sha256": "7595346500da9e1215bbdfcb4b1bbbca4714df3fbf74f2fabc6a819f0197e549",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "e918c56b1ef26495e149231cdaba3820b0b214796d1b5561469a6d11ed710310",
+    "flag": {
+      "reference": null,
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "text_sha256": "8c28347be6f58163185bd0bd386e1d70c9bb3192dd96c73b549117c71555eb29",
+    "contract_index": 0,
+    "named_bidder": "Struct-Con Construction Ltd.",
+    "evidence_pages": [
+      1,
+      3,
+      4
+    ],
+    "evidence": [
+      "lowest bidder, Struct-Con Construction Ltd.",
+      "29 submissions were received",
+      "TPL received tenders from four of the pre-qualified General Contractors"
+    ]
+  },
+  "0c97eea1529123618f59c697d0a1ccff53cdf27a54431381ed9cf786886fcde3": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Richview exterior",
+    "reason": "The invitation went to eight contractors, of whom six tendered. TRP alone is named as a construction bidder. Ward 99 handled the design.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/11/14-richview-branch-award-of-tender.pdf",
+    "document_sha256": "904037f74e43f57a43dcb70057ef8f92263be1976c2368ce6ef5cc3286da38cf",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "735473d59cd907b75ec5c58ea039fc3a222a9545e59c86b448dd3e449cbaedf7",
+    "flag": {
+      "reference": null,
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "text_sha256": "fc0b9bfb84c06411b90bf0609a755edf2f7d3c2715b7563eee826a69213c4efa",
+    "contract_index": 0,
+    "named_bidder": "TRP Construction General Contracting",
+    "evidence_pages": [
+      1,
+      3
+    ],
+    "evidence": [
+      "lowest bidder, TRP Construction General Contracting",
+      "TPL received tenders from six of the pre-qualified General Contractors"
+    ]
+  }
+}

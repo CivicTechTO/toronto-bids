@@ -344,6 +344,23 @@ def test_runtime_shortfalls_have_source_bound_reviews_without_changing_facts(con
     assert count_discrepancy_report(conn, reviews=reviews)["unresolved"] == 1
 
 
+def test_published_subset_can_require_the_entire_reviewed_transcript(conn):
+    value = extraction()
+    value["contracts"][0]["declared_submissions"] = 2
+    text = "Two bids received.\fThe lowest bidder was Supplier Ltd."
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash',?)", (text,))
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps(value))
+    key = count_discrepancy_report(conn)["findings"][0]["review_key"]
+    reviews = {key: {"disposition": "published_subset", "reason": "Only one bidder is named.",
+                     "evidence": ["Two bids received.", "Supplier Ltd."], "text_sha256": digest(text.encode())}}
+    assert count_discrepancy_report(conn, reviews=reviews)["unresolved"] == 0
+    # Reprocessing the same PDF can reveal a bidder without changing either quote.
+    for changed in (text + "\fOther bidder Ltd.", None):
+        conn.execute("UPDATE background_pdf SET text=?", (changed,))
+        report = count_discrepancy_report(conn, reviews=reviews)
+        assert report["unresolved"] == 1 and not report["malformed"]
+
+
 def test_runtime_count_reviews_bind_repeated_shortfalls_to_one_contract(conn):
     value = {"contracts": [
         {}, {"reference": None, "title": "Toner", "declared_submissions": 2},
@@ -368,6 +385,23 @@ def test_runtime_count_reviews_bind_repeated_shortfalls_to_one_contract(conn):
     report = count_discrepancy_report(conn, reviews=reviews)
     assert report["unused_review_keys"] == []
     assert [f["resolved"] for f in report["findings"]] == [True, False, True]
+
+
+def test_december_runtime_reviews_preserve_prior_decisions_and_bind_library_evidence():
+    docs = Path(__file__).resolve().parents[2] / "docs"
+    prior = json.loads((docs / "ground-truth/extraction-qualification/runtime-count-reviews.json").read_text())
+    reviews = json.loads((docs / "research/runtime-count-reviews-2026-12-17.json").read_text())
+    assert prior.items() <= reviews.items()
+    library = {k: v for k, v in reviews.items() if k not in prior}
+    assert len(library) == len({v["url"] for v in library.values()}) == 17
+    assert sum(v["flag"]["declared"] for v in library.values()) == 110
+    for key, review in library.items():
+        assert key == identity({k: review[k] for k in ("document_sha256", "prompt_version", "response_sha256", "flag")})
+        assert review["disposition"] == "published_subset" and review["flag"]["actual"] == 1
+        assert review["flag"]["reference"] not in {"142-24-TPL-RFT", "198-23-TPL_RFT"}  # Compliance or late bids.
+        assert len(bytes.fromhex(review["text_sha256"])) == 32
+        assert any(review["named_bidder"] in quote for quote in review["evidence"])
+        assert len(review["evidence_pages"]) == len(review["evidence"]) and min(review["evidence_pages"]) >= 1
 
 
 def test_packaged_cohort_loads_and_report_is_reproducible():

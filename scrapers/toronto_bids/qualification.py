@@ -561,7 +561,12 @@ def _count_review_flags(extraction):
 
 
 def count_review_resolved(review, text):
-    return bool(isinstance(review, dict) and isinstance(review.get("reason"), str) and review["reason"].strip()
+    # A new transcript of the same PDF may reveal names outside the quoted passages.
+    if not isinstance(review, dict) or not isinstance(text, str):
+        return False
+    if "text_sha256" in review and review["text_sha256"] != digest(text.encode()):
+        return False
+    return bool(isinstance(review.get("reason"), str) and review["reason"].strip()
                 and isinstance(review.get("evidence"), list) and review["evidence"]
                 and review.get("disposition") in {"published_subset", "unpublished_bidders"}
                 and all(isinstance(q, str) and q.strip() and _text(q) in _text(text)
