@@ -78,29 +78,29 @@ chmod 600 ~/.config/toronto-bids/tb.env
 
 Publishing fails with a non-zero exit code if `gh auth status` fails.
 
-### `ANTHROPIC_API_KEY` (direct Claude document extraction)
+### `OPENAI_API_KEY` (direct OpenAI document extraction, default)
 
-Uncached PDFs are sent directly to the Claude Messages API. Use an API key from the Console organization linked to the subscription's included API credits (see [Anthropic's subscriber credit guide](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers)). Create a dedicated workspace and set a hard spending limit in the Console before unattended use.
+Uncached PDFs are sent directly to the OpenAI Chat Completions API using `gpt-6-luna` on the Flex tier (50% discount, synchronous). Set a hard monthly spending limit in the OpenAI dashboard before unattended use.
 
-Add `ANTHROPIC_API_KEY` to `~/.config/toronto-bids/tb.env` (mode `0600`) via a private editor or secret manager. Placeholders from `scrapers/.env.example` are treated as unset. No key is needed when all eligible documents are already cached. If extraction fails due to a missing key or exhausted budget, downloaded PDFs remain archived.
+Add `OPENAI_API_KEY` to `~/.config/toronto-bids/tb.env` (mode `0600`) via a private editor or secret manager. Placeholders from `scrapers/.env.example` are treated as unset. No key is needed when all eligible documents are already cached. If extraction fails due to a missing key or exhausted budget, downloaded PDFs remain archived.
 
 #### Model and provider settings
 
-- Defaults: `TB_LLM_PROVIDER=anthropic`, `TB_CLAUDE_MODEL=claude-sonnet-5-5`, `TB_LLM_MONTHLY_USD=20`.
-- Effort: `TB_CLAUDE_EFFORT` accepts `low`, `medium`, `high`, `xhigh`, or `max` without invalidating the prompt cache. Default is `high` for Sonnet (medium omitted records in live testing) and `medium` for Haiku. Evaluate `claude-haiku-5-5` on representative real documents before making it the default (see [`docs/document-extraction.md`](../docs/document-extraction.md)).
+- Defaults: `TB_LLM_PROVIDER=openai`, `TB_OPENAI_MODEL=gpt-6-luna`, `TB_OPENAI_SERVICE_TIER=flex`, `TB_OPENAI_EFFORT=high`, `TB_LLM_MONTHLY_USD=100`.
+- Effort: `TB_OPENAI_EFFORT` accepts `none`, `low`, `medium`, `high` (default), `xhigh`, or `max`. `TB_OPENAI_SERVICE_TIER` accepts `flex` (default), `default`, or `priority`.
 - Override per command with `tb extract --model ...`.
-- There is no automatic fallback between paid providers. Legacy OpenRouter is opt-in via `TB_LLM_PROVIDER=openrouter` and `OPENROUTER_API_KEY` (using `openai/gpt-5.6-luna` with Flex).
-- Claude requests use schema-constrained JSON output and a 5-minute prompt-cache breakpoint on the shared instruction prefix. Changing the provider does not change `EXTRACTOR_VERSION` or invalidate `extraction_cache`; editing the prompt itself does, so treat prompt edits as a deployment event.
+- There is no automatic fallback between paid providers. Direct Anthropic Claude is opt-in via `TB_LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY` (`TB_CLAUDE_MODEL=claude-sonnet-5-5`, `TB_CLAUDE_MODE=batch`, `TB_LLM_MONTHLY_USD=20`). Legacy OpenRouter is opt-in via `TB_LLM_PROVIDER=openrouter` and `OPENROUTER_API_KEY` (using `openai/gpt-5.6-luna` with Flex).
+- Both OpenAI and Claude requests use strict schema-constrained JSON output on the shared instruction prefix. Changing the provider does not change `EXTRACTOR_VERSION` or invalidate `extraction_cache`; editing the prompt itself does, so treat prompt edits as a deployment event.
 
 #### Usage and budget accounting
 
 `<TB_DATA_DIR>/llm-usage.sqlite` tracks local spending and is excluded from public exports:
 
 - Before each request, the client reserves a conservative maximum cost estimate (intentionally overestimating input tokens, so requests can stop slightly below the nominal monthly limit).
-- Successful responses reconcile the reservation against reported input, output (including thinking), cache-write, and cache-read tokens. Refused, malformed, and truncated outputs still count toward spend.
+- Successful responses reconcile the reservation against reported input, output (including reasoning/thinking), and cached input tokens. Refused, malformed, and truncated outputs still count toward spend.
 - HTTP 4xx errors release their reservations. Timeouts, 5xx errors, crashes, and missing usage metadata keep their reservations because billing is uncertain. Retries take a new reservation, and concurrent processes share the same SQLite ledger.
-- Unknown models are rejected until their pricing is added to the code (checked 2026-10-23 against the [official price list](https://platform.claude.com/docs/en/about-claude/pricing)).
-- Unresolved reservations carry across UTC calendar months; settlements are recorded in the month received. Note that included credits renew on the subscription cycle rather than UTC calendar months, so keep the Console workspace limit as the real spending cap.
+- Unknown models are rejected until their pricing is added to the code (OpenAI `gpt-6-luna` checked 2026-12-17; Claude models checked 2026-10-23).
+- Unresolved reservations carry across UTC calendar months; settlements are recorded in the month received. Keep the provider dashboard spending limit as the real spending cap.
 - Set `TB_LLM_MONTHLY_USD=0` to block new API calls while allowing cached work to run. Keep `llm-usage.sqlite` across deployments; deleting it resets local spend tracking.
 
 Inspect charges and open reservations offline:
@@ -134,9 +134,9 @@ systemctl --user enable --now tb-nightly.timer
 systemctl --user list-timers tb-nightly.timer
 ```
 
-### Hourly batch collector
+### Hourly batch collector (optional, Claude batch mode only)
 
-By default, `tb nightly` queues uncached Claude extraction jobs as asynchronous batches, and an hourly collector imports finished results, derives rows, exports, and publishes without re-scraping sources. Both wrappers coordinate on `<TB_DATA_DIR>/.pipeline.lock` (the collector skips if nightly is active; nightly waits briefly for an active collector). Failed publications leave batch handoffs unacknowledged for retry.
+Only needed when `TB_LLM_PROVIDER=anthropic` and `TB_CLAUDE_MODE=batch`. With the default OpenAI Flex provider, extraction runs synchronously during `tb nightly` and this timer is not needed. When Claude batching is enabled, `tb nightly` queues uncached Claude extraction jobs as asynchronous batches, and an hourly collector imports finished results, derives rows, exports, and publishes without re-scraping sources. Both wrappers coordinate on `<TB_DATA_DIR>/.pipeline.lock` (the collector skips if nightly is active; nightly waits briefly for an active collector). Failed publications leave batch handoffs unacknowledged for retry.
 
 Install and enable the collector:
 

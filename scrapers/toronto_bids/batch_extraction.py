@@ -40,10 +40,12 @@ def batching_enabled():
 
 @contextmanager
 def nightly_batching(enabled=None):
-    mode = os.environ.get('TB_CLAUDE_MODE', 'batch')
-    if mode not in ('batch', 'sync'):
-        raise ValueError('TB_CLAUDE_MODE must be batch or sync')
-    token = _MODE.set(mode == 'batch' if enabled is None else enabled)
+    if enabled is None:
+        mode = os.environ.get('TB_CLAUDE_MODE', 'batch')
+        if mode not in ('batch', 'sync'):
+            raise ValueError('TB_CLAUDE_MODE must be batch or sync')
+        enabled = mode == 'batch'
+    token = _MODE.set(enabled)
     pending = _PENDING.set(0)
     try:
         yield

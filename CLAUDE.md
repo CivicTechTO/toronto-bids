@@ -6,7 +6,7 @@ Engineering reference for working in this repository.
 
 A volunteer CivicTechTO project that collects City of Toronto and agency procurement data into a local SQLite database and exports public JSON, CSV, Parquet, and SQLite datasets. All active code lives in `scrapers/` (`uv`-managed Python 3.12+, installing the `tb` CLI).
 
-Core `tb sync` requires no browser, login, or API key. Optional stages use the direct Anthropic API (`ANTHROPIC_API_KEY`) for PDF extraction and headed Chromium under Xvfb (`playwright` + `pyvirtualdisplay`) for Akamai-gated TMMIS pages, Ariba attachments, and TRCA verification fallback.
+Core `tb sync` requires no browser, login, or API key. Optional stages use the direct OpenAI API (`OPENAI_API_KEY`, default `gpt-6-luna` on Flex; opt-in `ANTHROPIC_API_KEY` or `OPENROUTER_API_KEY`) for PDF extraction and headed Chromium under Xvfb (`playwright` + `pyvirtualdisplay`) for Akamai-gated TMMIS pages, Ariba attachments, and TRCA verification fallback.
 
 ## Commands
 
@@ -41,7 +41,7 @@ Data flow: sources fetch and normalize (`sources/`) -> SQLite upsert (`store/db.
   - Agency boards: `tmmis.py` (shared TMMIS agenda scraper for `zoo_board`, `ep_board`, `tpa_board`, `ttc_tmmis_board`), `trca_board.py`, `tchc_board.py`, `tpl_board.py`, `tpsb_board.py`.
   - Agency portals & awards: `bids_tenders.py`, `bonfire.py`, `merx.py` (+ `merx_browser.py`), `waterfront.py`.
 - `linking/`: `document_number.py`, `call_number.py`, `ariba.py`, `amount_labels.py`, `supplier.py`, `agency_reference.py`.
-- `extraction.py`, `extract.py`, `classify.py`, `claude.py`, `llm_budget.py`, `batch_extraction.py`, `batch_refresh.py`: Shared LLM extraction, offline classifier gate (`data/document_classifier.json.gz`), monthly spend budget, and async Message Batches.
+- `extraction.py`, `extract.py`, `classify.py`, `openai_client.py`, `claude.py`, `llm_budget.py`, `batch_extraction.py`, `batch_refresh.py`: Shared LLM extraction, offline classifier gate (`data/document_classifier.json.gz`), monthly spend budget, and optional async Claude Message Batches.
 - `store/schema.sql` & `store/db.py`: 20 SQLite tables (18 in `EXPORT_TABLES`; `extraction_cache` and `merx_notice` are internal-only). `init_db()` applies additive column upgrades and idempotently drops retired tables on older databases.
 - `export/`: `document.py` shapes `bids.json` deterministically; `bundle.py` stages and atomically swaps `bids.json`, `schema.json`, `bids-csv.zip`, `*.parquet`, frozen `bids.sqlite`, and `.export-complete.json`.
 
