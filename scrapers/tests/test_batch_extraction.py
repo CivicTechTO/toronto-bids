@@ -459,9 +459,10 @@ def test_status_cli_is_offline_and_submit_failure_is_nonzero(setup, monkeypatch,
     assert 'Batch extraction:' in capsys.readouterr().err
 
 
-def test_standalone_client_remains_sync_and_nightly_mode_is_scoped(setup):
+def test_standalone_client_remains_sync_and_nightly_mode_is_scoped(setup, monkeypatch):
     from toronto_bids.extract import ExtractionClient
 
+    monkeypatch.setenv('TB_LLM_PROVIDER', 'anthropic')
     with batch.nightly_batching(enabled=True):
         assert isinstance(ExtractionClient(api_key='test')._claude, batch.BatchExtractionClient)
     assert isinstance(ExtractionClient(api_key='test')._claude, ClaudeExtractionClient)
@@ -647,7 +648,7 @@ def test_waterfront_factory_tags_manifests_for_offline_collection(conn, tmp_path
             return b'held bytes'
 
     with batch.nightly_batching(enabled=True):
-        client = ExtractionClient(api_key='test')
+        client = ExtractionClient(api_key='test', provider='anthropic')
         result = wf.capture_awards(conn, Page(), data_dir=tmp_path, client=client, log=lambda _: None)
         ops = client._claude.queue._connect()
         try:

@@ -1,4 +1,4 @@
-"""Local Claude spending guard, independent of the public procurement database.
+"""Local LLM spending guard, independent of the public procurement database.
 
 Reserve a conservative request allowance atomically before sending. Failed/aborted
 requests keep that allowance unless the server definitively rejected them. The
@@ -60,7 +60,7 @@ class UsageBudget:
         ).fetchone()[0]
         if used + allowance > self.limit:
             raise BudgetExceeded(
-                f"Claude monthly budget would be exceeded: "
+                f"LLM monthly budget would be exceeded: "
                 f"${used / 1_000_000:.4f} charged/reserved, "
                 f"${allowance / 1_000_000:.4f} needed; "
                 f"limit ${self.limit / 1_000_000:.2f}. "

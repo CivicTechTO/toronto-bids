@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from functools import partial
+import os
 from pathlib import Path
 import sys
 import time
@@ -282,23 +283,24 @@ def run_nightly(args=None) -> int:
             failures.append(("counts", str(exc)))
 
     if conn is not None:
-        try:
-            from toronto_bids.batch_extraction import BatchQueue, note_pending
+        if os.environ.get("TB_LLM_PROVIDER", "openai") == "anthropic":
+            try:
+                from toronto_bids.batch_extraction import BatchQueue, note_pending
 
-            batch_queue = BatchQueue()
-            if batch_queue.has_work():
-                def _collect_batch():
-                    result = batch_queue.collect(conn)
-                    if result["errors"]:
-                        raise ValueError("; ".join(result["errors"]))
-                    jobs = result["queue"]["jobs"]
-                    if any(jobs.get(s, 0) for s in ("queued", "submitting", "submitted")):
-                        note_pending()
-                    return f"{result['cached']} documents cached"
+                batch_queue = BatchQueue()
+                if batch_queue.has_work():
+                    def _collect_batch():
+                        result = batch_queue.collect(conn)
+                        if result["errors"]:
+                            raise ValueError("; ".join(result["errors"]))
+                        jobs = result["queue"]["jobs"]
+                        if any(jobs.get(s, 0) for s in ("queued", "submitting", "submitted")):
+                            note_pending()
+                        return f"{result['cached']} documents cached"
 
-                _run_step(steps, failures, "batch collection", _collect_batch, conn=conn)
-        except Exception as exc:
-            failures.append(("batch queue", str(exc)))
+                    _run_step(steps, failures, "batch collection", _collect_batch, conn=conn)
+            except Exception as exc:
+                failures.append(("batch queue", str(exc)))
 
         http = None
         try:

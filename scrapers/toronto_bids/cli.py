@@ -192,13 +192,16 @@ def _cmd_manifest(args) -> int:
 def _cmd_nightly(args) -> int:
     from toronto_bids.batch_extraction import nightly_batching
 
-    if os.environ.get("TB_CLAUDE_MODE", "batch") not in ("batch", "sync"):
-        report = {"ok": False, "failures": [("batch configuration", "TB_CLAUDE_MODE must be batch or sync")]}
-        text = notify.summarize(report)
-        print(text)
-        notify.post(text, log=lambda m: print(m, file=sys.stderr))
-        return 1
-    with nightly_batching():
+    if os.environ.get("TB_LLM_PROVIDER", "openai") == "anthropic":
+        if os.environ.get("TB_CLAUDE_MODE", "batch") not in ("batch", "sync"):
+            report = {"ok": False, "failures": [("batch configuration", "TB_CLAUDE_MODE must be batch or sync")]}
+            text = notify.summarize(report)
+            print(text)
+            notify.post(text, log=lambda m: print(m, file=sys.stderr))
+            return 1
+        with nightly_batching():
+            return nightly.run_nightly(args)
+    with nightly_batching(enabled=False):
         return nightly.run_nightly(args)
 
 

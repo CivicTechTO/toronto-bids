@@ -61,7 +61,7 @@ def supplier_key(raw: str | None) -> str:
     if raw is None:
         return ""
     salvaged = _salvage(raw)
-    if not salvaged or _FOOTNOTE.search(salvaged):
+    if not salvaged or salvaged.lower() == "[unnamed bidder]" or _FOOTNOTE.search(salvaged):
         return ""
     m = _CORP.search(salvaged)
     if m:
