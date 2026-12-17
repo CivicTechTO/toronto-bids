@@ -296,6 +296,34 @@ def test_summarize_compares_prompt_only_vs_evidence_validated(tmp_path):
     with pytest.raises(ValueError, match='provenance'):
         summarize_candidate_campaign(tmp_path)
 
+    # A response replayed under a second identity cannot count as
+    # independent evidence. Mode totals also come from verified records.
+    duplicate = copy.deepcopy(trial)
+    second = duplicate['attempts']['held-ep-status']
+    second['provenance']['response_id'] = second['raw_response']['id'] = 'msg_1'
+    sync1_path.write_text(json.dumps(duplicate))
+    with pytest.raises(ValueError, match='response ID'):
+        summarize_candidate_campaign(tmp_path)
+    for field, wrong in [('mode', 'batch'), ('repeat', 2), ('campaign', 'different')]:
+        sync1_path.write_text(json.dumps({**trial, field: wrong}))
+        with pytest.raises(ValueError, match='candidate plan'):
+            summarize_candidate_campaign(tmp_path)
+    changed = copy.deepcopy(trial)
+    profile = changed['attempts']['zoo-fence']['provenance']
+    profile['request']['max_tokens'] += 1
+    profile['request_sha256'] = identity(profile['request'])
+    sync1_path.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match='request identity'):
+        summarize_candidate_campaign(tmp_path)
+    sync1_path.write_text(json.dumps(trial))
+    frozen = tmp_path / 'campaign.manifest'
+    switched = copy.deepcopy(manifest)
+    switched['partitions'] = dict(zip(manifest['partitions'], reversed(list(manifest['partitions'].values()))))
+    frozen.write_text(json.dumps(switched))
+    with pytest.raises(ValueError, match='partition'):
+        summarize_candidate_campaign(tmp_path)
+    frozen.write_text(json.dumps(manifest))
+
     # Preserve selected documents in coverage when their response or source
     # text disappears. Pending attempts remain distinct from missing ones.
     del trial['attempts']['held-ep-status']
@@ -390,6 +418,16 @@ def test_pdf_columns_can_split_the_supplier_or_currency_around_a_price():
     ('Bid Price\nAcme Ltd. $120.00', '$120.00', 'Bid Price'),
     ('Bid Price\nAcme Ltd. $120.00', '$120.00', 'Other Ltd. $120.00'),
     ('Bid Price\nAcme Ltd. $120.00', '$120.00', 'Other Acme Ltd. $120.00'),
+    ('Bid Price\nAcme Ltd. $120.00', '$120.00', '9. Acme Ltd. $120.00'),
+    ('Bid Price\nAcme Ltd. $120.00', '$120.00', 'Acme Ltd. $120.00 including HST'),
+    ('Bid Price\nAcme Ltd. $120.00*', '$120.00', 'Acme Ltd. $120.00* (*Invented)'),
+    ('Bid Price\nAcme Ltd. $120 million', '$120', 'Acme Ltd. $120'),
+    ('Bid Price\nAcme Ltd. $120 000.00', '$120', 'Acme Ltd. $120'),
+    ('Bid Price\nAcme Ltd. $120 USD', '$120', 'Acme Ltd. $120 USD'),
+    ('Bid Price\nAcme Ltd. $120 per tonne', '$120', 'Acme Ltd. $120'),
+    ('Bid Price\nAcme Ltd. $120 / MT', '$120', 'Acme Ltd. $120 / MT'),
+    ('Bid Price\nAcme Ltd. $1200,000', '$1200,000', 'Acme Ltd. $1200,000'),
+    ('Acme Ltd. submitted a tender for $120 million.', '$120', 'Acme Ltd. submitted a tender for $120'),
     ('Bid Price\nAcme Ltd. 120.00', '$120.00', 'Acme Ltd. $120.00'),
     ('Bid Price\nOther Ltd. $120.00', '$120.00', 'Acme Ltd. $120.00'),
     ('Bid Price\nAcme Ltd. $120.00', '$120', 'Acme Ltd. $120'),
@@ -399,6 +437,8 @@ def test_pdf_columns_can_split_the_supplier_or_currency_around_a_price():
     ('Award Value   Bid Price\nAcme Ltd. $120.00 $100.00', '$120.00', 'Acme Ltd. $120.00 $100.00'),
     ('Recommended Supplier     Award Value\nAcme Ltd. $120.00', '$120.00', 'Acme Ltd. $120.00'),
     ('Awarded Value\n1. Acme Ltd. $120.00', '$120.00', '1. Acme Ltd. $120.00'),
+    ('Recommended Amount\n1. Acme Ltd. $120.00', '$120.00', '1. Acme Ltd. $120.00'),
+    ('Bid Price\nContractor Awards\n1. Acme Ltd. $120.00', '$120.00', '1. Acme Ltd. $120.00'),
     ('Selected Supplier\n1. Acme Ltd. $120.00', '$120.00', '1. Acme Ltd. $120.00'),
     ('Acme Ltd. submitted a bid of $120.00 and was awarded $900.00', '$900.00',
      'Acme Ltd. submitted a bid of $120.00 and was awarded $900.00'),
@@ -426,6 +466,21 @@ def test_supplier_repeated_across_contracts_cannot_borrow_the_other_bid():
     projected, interventions = validate_candidate_extraction(raw, source)
     assert [i['contract'] for i in interventions] == ['RFQ No. 10001001']
     assert projected['contracts'][1] == raw['contracts'][1]
+
+
+def test_omitted_contract_cannot_lend_its_price_table_to_another_contract():
+    # Both calls name all four suppliers. Simulate an omitted contract without
+    # modifying any of the frozen source, label or response files.
+    source = (CAMPAIGN_22 / 'sources/trca-D02.txt').read_text()
+    run = json.loads(next((CAMPAIGN_22 / 'runs').glob('*.json')).read_text())
+    first, second = run['attempts']['trca-D02']['extraction']['contracts']
+    for kept, omitted in ((first, second), (second, first)):
+        raw = {'contracts': [dict(kept, bids=kept['bids'] + omitted['bids'])]}
+        projected, rejected = validate_candidate_extraction(raw, source)
+        kept_bids = projected['contracts'][0]['bids']
+        assert kept_bids[:4] == kept['bids']
+        assert [b['amount_raw'] for b in kept_bids[4:]] == [None] * 4
+        assert len(rejected) == 4
 
 
 def test_plain_string_schema_and_new_prompt_leave_frozen_prompt_identity_intact():

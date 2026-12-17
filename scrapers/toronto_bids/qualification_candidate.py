@@ -168,11 +168,12 @@ def _is_award_ceiling_quote(evidence_norm, amount_norm):
 # recommendation column may have a different value for the same supplier.
 _PRICE_HEADING = re.compile(
     r'\b(?:(?P<bid>bid price|bids received|tender price|total evaluated|proponent fee|price submissions)'
-    r'|(?:contract )?award(?:ed)? (?:value|amount|price)|contract (?:awards?|amount|value)'
-    r'|(?:recommended|selected) (?:contract|supplier)|upset limit)\b'
+    r'|^awards?(?=:?$)|award(?:ed)? (?:value|amount|price)|contract(?:or)? awards?|contract (?:amount|value)'
+    r'|(?:recommended|selected) (?:contract|supplier|amount|price)|upset limit)\b'
 )
+_PRINTED_REFERENCE = re.compile(r'\b(?:rf[qtp]|contract|tender)\s*(?:no\.?\s*#?|#)\s*((?=[\w-]*\d)[\w-]+)\b')
 _ROW_PREFIX = re.compile(r'^(?:\d+[.)] )?\** *')
-_PRICE = re.compile(r'(?:\$ ?)?(\d+(?:,\d{3})*(?:\.\d+)?)')
+_PRICE = re.compile(r'(?:\$ ?)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)')
 _SUBMISSION = re.compile(r' submitted (?:a )?(?:bid|tender) (?:of|for)\b')
 
 
@@ -180,19 +181,25 @@ def _source_rows(text, contracts):
     """Track table headers and explicit reference boundaries within this input."""
     lines = [_normal_name(s) for s in text.splitlines()]
     references = {}
-    if len(contracts) > 1:
+    # A missing contract in the response must not make its prices available to
+    # another bidder table. Track explicit headings even for a single result.
+    scoped = len(contracts) > 1 or any(_PRINTED_REFERENCE.search(line) for line in lines)
+    if scoped:
         for contract in contracts:
             ref = contract.get('reference')
             if ref:
                 # Printed headings can alternate between "RFQ No. 12345" and
                 # "Contract #12345" within a single report.
-                key = re.sub(r'^(?:rf[qtp]|contract) no\.? (?=\d+$)', '', _normal_name(ref))
-                references[ref] = re.compile(r'(?<![\w-])' + re.escape(key) + r'(?![\w-])')
+                key = _normal_name(ref)
+                if match := _PRINTED_REFERENCE.fullmatch(key):
+                    key = match[1]
+                references[ref] = (key, re.compile(r'(?<![\w-])' + re.escape(key) + r'(?![\w-])'))
 
     current, bid_table = None, None
     for i, line in enumerate(lines):
-        matches = [ref for ref, pattern in references.items() if pattern.search(line)]
-        if matches:
+        printed = set(_PRINTED_REFERENCE.findall(line))
+        matches = [ref for ref, (key, pattern) in references.items() if pattern.search(line) and printed <= {key}]
+        if printed or matches:
             current = matches[0] if len(matches) == 1 else None
             bid_table = None
         heading = _PRICE_HEADING.search(line)
@@ -201,7 +208,7 @@ def _source_rows(text, contracts):
         numbered_row = bid_table is None and re.match(r'^\d+[.)] ', line)
         if not (bid_table or numbered_row or _SUBMISSION.search(line)):
             continue
-        if len(contracts) > 1 and current is None:
+        if scoped and current is None:
             continue
         yield current, lines[i - 1] if i else '', line, lines[i + 1] if i + 1 < len(lines) else ''
 
@@ -216,7 +223,8 @@ def _quoted_bid_row(bid, reference, rows, source):
     # PDF extraction can put the currency symbol in a separate column. Match
     # complete figures only, with no rounding or partial matches on digits.
     symbol = r'\$ ?' if amount[0].startswith('$') else r'(?:\$ )?'
-    end = r'(?=$| |[*†‡]|[.,](?!\d))'
+    # A space may separate thousands or introduce a multiplier, currency or rate.
+    end = r'(?! (?:\d|[%/]|(?:thousand|million|billion|per|usd|cad|eur|u\.?s)\b))(?=$| |[*†‡]|[.,](?! *\d))'
     price = symbol + re.escape(amount[1]) + end
     amount_token = re.compile(r'(?<!\S)' + price)
     for current, prior, line, following in rows:
@@ -226,7 +234,8 @@ def _quoted_bid_row(bid, reference, rows, source):
         if not match:
             continue
         # A supplier name can wrap above and below a price-only line.
-        lead = _ROW_PREFIX.sub('', line[:match.start()] or prior).rstrip(' *†‡')
+        printed_lead = (line[:match.start()] or prior).rstrip()
+        lead = _ROW_PREFIX.sub('', printed_lead).rstrip(' *†‡')
         sentence = _SUBMISSION.search(lead)
         if sentence:
             if (lead[:sentence.start()] == name and sentence.end() == len(lead)
@@ -239,10 +248,18 @@ def _quoted_bid_row(bid, reference, rows, source):
         quoted = re.search(core, evidence)
         # A header and row may both be literal despite intervening columns.
         # Reject an invented prefix, including a longer, different supplier.
-        if not quoted:
+        if not quoted or not (printed_lead + ' ' + match[0]).endswith(quoted[0].strip()):
             continue
+        row_quote = evidence[quoted.start():].strip()
+        if row_quote not in source:
+            # A bidder may quote the corresponding asterisk note from beneath
+            # the table in parentheses. Verify both parts, including the marker.
+            row, _, note = row_quote.partition(' (* ')
+            if not (row.endswith('*') and row in source and note.endswith(')') and '* ' + note[:-1] in source):
+                continue
         intro = evidence[:quoted.start()]
-        if not intro or (_PRICE_HEADING.search(intro) and intro in source):
+        heading = _PRICE_HEADING.search(intro)
+        if not intro or (heading and heading['bid'] and intro in source):
             return True
     return False
 
@@ -430,11 +447,13 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None):
     cohort = load_cohort(cohort_path)
     docs = {d['id']: d for d in cohort['documents']}
     held_out = manifest['partitions']['held_out_new_corpora']
-    regression = manifest['partitions']['regression']
-    if set(held_out) & set(regression) or set(held_out) | set(regression) != set(docs):
+    memberships = {doc_id: name for name, ids in manifest['partitions'].items() for doc_id in ids}
+    if (sum(map(len, manifest['partitions'].values())) != len(docs)
+            or memberships != {key: doc['evaluation_partition'] for key, doc in docs.items()}):
         raise ValueError('Campaign partition membership changed')
 
-    for p in prior_cohorts:
+    prior_paths = {root / path for path in manifest['prior_cohort_sha256s']}
+    for p in prior_paths.union(prior_cohorts):
         p = Path(p)
         key = os.path.relpath(p.resolve(), root.resolve())
         expected_sha = manifest['prior_cohort_sha256s'].get(key)
@@ -452,10 +471,21 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None):
     validated_rows = []
     interventions_log = []
     priced_bids = 0
+    request_hashes = {}
+    planned = {(mode, repeat) for mode in ('sync', 'batch') for repeat in (1, 2)}
+    if manifest['modes'] != ['sync', 'batch'] or manifest['repeats'] != 2:
+        raise ValueError('Trial modes or repeats differ from the candidate plan')
     for path in paths:
         run = json.loads(path.read_text())
         if run['cohort_sha256'] != manifest['cohort_sha256']:
             raise ValueError('Trial label identity changed')
+        mode, repeat = run['mode'], run['repeat']
+        expected = [key for key, doc in docs.items() if repeat == 1 or doc.get('difficult')]
+        if ((mode, repeat) not in planned or run['campaign'] != manifest['id']
+                or run['id'] != f"{manifest['id']}-{mode}-{repeat}"
+                or run['selected_documents'] != expected):
+            raise ValueError('Trial identity or selections differ from the candidate plan')
+        planned.remove((mode, repeat))
         for row in by_run[run['id']]['documents']:
             doc_id = row['document']
             attempt = run['attempts'].get(doc_id)
@@ -467,10 +497,13 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None):
                 validated_rows.append(observation)
                 continue
             p = attempt['provenance']
-            if (p.get('model') != manifest['model'] or p.get('effort') != manifest['effort']
+            if (p.get('mode') != mode or p.get('model') != manifest['model'] or p.get('effort') != manifest['effort']
                     or p.get('prompt_version') != manifest['prompt_version']
                     or p.get('schema_sha256') != manifest['schema_sha256']):
                 raise ValueError('Trial configuration differs from frozen candidate manifest')
+            request_hash = p.get('request_sha256')
+            if request_hash and request_hashes.setdefault(doc_id, request_hash) != request_hash:
+                raise ValueError(f'Inconsistent candidate request identity for {doc_id}')
             if row['state'] == 'success':
                 if row.get('provenance_issues'):
                     raise ValueError(f'Unverified candidate response provenance for {doc_id}: {row["provenance_issues"]}')
@@ -491,7 +524,7 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None):
             else:
                 validated_rows.append(observation)
 
-    if len(raw_rows) != manifest['planned_requests']:
+    if planned or len(raw_rows) != manifest['planned_requests']:
         raise ValueError('Trial selections differ from the frozen candidate plan')
 
     def aggregate(selected):
@@ -530,6 +563,8 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None):
         return view
 
     ids = [r['provenance'].get('response_id') for r in raw_rows if r['state'] == 'success']
+    if len(ids) != len(set(ids)):
+        raise ValueError('Every successful trial requires an independent response ID')
     summary = {
         'campaign': manifest['id'],
         'cohort_sha256': manifest['cohort_sha256'],
@@ -567,7 +602,5 @@ if __name__ == '__main__':
     parser.add_argument('campaign', type=Path)
     parser.add_argument('--price-rule', choices=(_VERBATIM, BID_ROW), help='Override the original validation rule')
     args = parser.parse_args()
-    plan = json.loads((args.campaign / 'campaign.manifest').read_text())
-    prior = [args.campaign / path for path in plan['prior_cohort_sha256s']]
-    result = summarize_candidate_campaign(args.campaign, prior_cohorts=prior, price_rule=args.price_rule)
+    result = summarize_candidate_campaign(args.campaign, price_rule=args.price_rule)
     print(json.dumps(result, indent=2, ensure_ascii=False))

@@ -15,6 +15,8 @@ The [November report](extraction-sonnet-evidence-followup-2026-11-22.md) grouped
 
 The new rule accepts 123 of 124 submitted price observations. It checks the complete amount against a quoted supplier row or an explicit submission sentence. It handles split currency symbols, footnotes and supplier names wrapped around a price. It checks the first price column only and requires a matching local reference for multi-contract documents. Unrecognized layouts can still lose valid prices. This replay measures a change to the validator on already inspected examples. It cannot establish a general accuracy rate or production qualification.
 
+A separate regression test uses the [TRCA D02 tables](ground-truth/extraction-qualification/followups/2026-11-22/sources/trca-D02.txt). Four firms bid different prices for two contracts. When the response omits either contract, validation keeps all four prices from the stated contract and rejects the other four. Tests also cover truncated amounts, invented quotes, inconsistent request hashes and duplicate response IDs. These synthetic cases are excluded from the 72 measured responses.
+
 ## Results by corpus
 
 | Corpus | Exact document responses | Exact relationships | Numeric matches | Attribute errors | False joins |
