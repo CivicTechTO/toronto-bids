@@ -103,6 +103,8 @@ def test_pure_footnote_is_excluded():
         "Various ( see the link)",
         "1 Bidder was found non-compliant with mandatory requirements.",
         "Part A: Econolite Canada Incorporated Orange Traffic Tacel Ltd. Fortran Traffic",
+        "[Unnamed bidder]",
+        "[Unnamed bidder]* Non-compliant",
     ]:
         assert supplier_key(raw) == "", raw
 

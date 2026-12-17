@@ -1,4 +1,4 @@
-"""LLM bid extraction client (direct Claude default, OpenRouter legacy option)."""
+"""LLM bid extraction client (direct OpenAI GPT-6 Luna default; Claude and OpenRouter opt-in)."""
 
 import hashlib
 import json
@@ -10,6 +10,68 @@ MODELS = [
 ]
 
 _PLACEHOLDER_KEY = "your-openrouter-api-key"
+
+UNNAMED_BIDDER = "[Unnamed bidder]"
+
+def _schema_object(properties):
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
+
+
+def _schema_array(item):
+    return {"type": "array", "items": item}
+
+
+# Mirrors the shared prompt; transport constraint shared by Claude and OpenAI clients.
+_SCHEMA_TEXT = {"type": ["string", "null"]}
+_SCHEMA_COUNT = {"type": ["integer", "null"]}
+_SCHEMA_BASIS = {
+    "anyOf": [
+        {"type": "string", "enum": ["plus_HST", "net_of_taxes", "including_HST", "unknown"]},
+        {"type": "null"},
+    ]
+}
+EXTRACTION_SCHEMA = _schema_object({
+    "contracts": _schema_array(_schema_object({
+        "reference": _SCHEMA_TEXT,
+        "solicitation_type": {"type": "string", "enum": [
+            "RFT", "RFP", "RFQ", "RFSQ", "VOR", "sole_source", "blanket", "unknown",
+        ]},
+        "title": {"type": "string"},
+        "buyer": _SCHEMA_TEXT,
+        "posted_date": _SCHEMA_TEXT,
+        "closed_date": _SCHEMA_TEXT,
+        "documents_taken": {"type": ["integer", "string", "null"]},
+        "declared_submissions": _SCHEMA_COUNT,
+        "declared_compliant": _SCHEMA_COUNT,
+        "stage": {"type": "string", "enum": ["single_stage", "prequalification_then_tender"]},
+        "prequalified": _schema_array({"type": "string"}),
+        "invited_to_tender": _schema_array({"type": "string"}),
+        "bids": _schema_array(_schema_object({
+            "supplier_name": {"type": "string"},
+            "amount_raw": _SCHEMA_TEXT,
+            "amount_basis": _SCHEMA_BASIS,
+            "status": {"type": "string", "enum": [
+                "compliant", "non_compliant", "disqualified", "withdrawn", "no_bid", "not_stated",
+            ]},
+            "rank": _SCHEMA_COUNT,
+        })),
+        "awards": _schema_array(_schema_object({
+            "supplier_name": {"type": "string"},
+            "amount_raw": _SCHEMA_TEXT,
+            "amount_basis": _SCHEMA_BASIS,
+            "contingency_raw": _SCHEMA_TEXT,
+            "value_confidential": {"type": "boolean"},
+        })),
+        "funding_source": _SCHEMA_TEXT,
+        "decision_date": _SCHEMA_TEXT,
+        "decision_body": _SCHEMA_TEXT,
+    })),
+})
 
 _PROMPT_TEMPLATE = """\
 You are a procurement-document data extractor for the City of Toronto archive.
@@ -123,14 +185,23 @@ def validate_extraction(data) -> dict:
         for bid in contract.get("bids", []):
             if not isinstance(bid, dict):
                 raise ValueError(f"Bid in contract {i} is not a dict")
-            if "supplier_name" not in bid or not bid["supplier_name"]:
+            name = bid.get("supplier_name")
+            if not isinstance(name, str):
                 raise ValueError(
                     f"Bid in contract {i} missing required 'supplier_name'"
                 )
+            if not name.strip():
+                amount = bid.get("amount_raw")
+                if isinstance(amount, str) and amount.strip():
+                    bid["supplier_name"] = UNNAMED_BIDDER
+                else:
+                    raise ValueError(
+                        f"Bid in contract {i} missing required 'supplier_name'"
+                    )
         for award in contract.get("awards", []):
             if not isinstance(award, dict):
                 raise ValueError(f"Award in contract {i} is not a dict")
-            if "supplier_name" not in award or not award["supplier_name"]:
+            if "supplier_name" not in award or not isinstance(award["supplier_name"], str) or not award["supplier_name"].strip():
                 raise ValueError(
                     f"Award in contract {i} missing required 'supplier_name'"
                 )
@@ -150,7 +221,7 @@ def parse_llm_response(response: dict) -> dict:
 
 
 class ExtractionClient:
-    """Extract contracts via Claude (default) or OpenRouter.
+    """Extract contracts via OpenAI (default), Claude, or OpenRouter.
 
     Retries 429, 5xx, transport errors, and ValueError per model before falling through;
     skips to the next model on other 4xx; raises immediately on 401/403.
@@ -162,11 +233,23 @@ class ExtractionClient:
         models: list[str] | None = None,
         retries: int = 3,
         backoff: float = 1.0,
-        timeout: float = 120.0,
+        timeout: float | None = None,
         provider: str | None = None,
     ):
-        provider = provider or os.environ.get("TB_LLM_PROVIDER", "anthropic")
+        provider = provider or os.environ.get("TB_LLM_PROVIDER", "openai")
+        self._openai = None
         self._claude = None
+        if provider == "openai":
+            from toronto_bids.openai_client import OpenAIExtractionClient
+
+            self._openai = OpenAIExtractionClient(
+                api_key=api_key,
+                models=models,
+                retries=retries,
+                backoff=backoff,
+                timeout=timeout,
+            )
+            return
         if provider == "anthropic":
             from toronto_bids.batch_extraction import BatchExtractionClient, batching_enabled
             from toronto_bids.claude import ClaudeExtractionClient
@@ -177,7 +260,7 @@ class ExtractionClient:
                 models=models,
                 retries=retries,
                 backoff=backoff,
-                timeout=timeout,
+                timeout=120.0 if timeout is None else timeout,
             )
             return
         if provider != "openrouter":
@@ -191,11 +274,12 @@ class ExtractionClient:
         self._models = models or list(MODELS)
         self._retries = retries
         self._backoff = backoff
-        self._timeout = timeout
+        self._timeout = 120.0 if timeout is None else timeout
 
     def extract_document(self, sha256, chunks, *, source='pdf'):
-        if self._claude is not None and hasattr(self._claude, "extract_document"):
-            return self._claude.extract_document(sha256, chunks, source=source)
+        delegate = self._openai or self._claude
+        if delegate is not None and hasattr(delegate, "extract_document"):
+            return delegate.extract_document(sha256, chunks, source=source)
         from toronto_bids.extraction import dedup_contracts
 
         results = [self.extract(text) for text in chunks]
@@ -207,6 +291,8 @@ class ExtractionClient:
 
         import httpx
 
+        if self._openai is not None:
+            return self._openai.extract(text)
         if self._claude is not None:
             return self._claude.extract(text)
 
