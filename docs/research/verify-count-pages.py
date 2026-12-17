@@ -22,12 +22,16 @@ def verify(reviews, directory):
     for key, review in reviews.items():
         if "evidence_pages" not in review:
             continue  # Five legacy decisions have no source coordinates.
-        digest = review.get("minutes_pdf_sha256", review["document_sha256"])
-        if not re.fullmatch("[a-f0-9]{64}", digest):
-            raise ValueError(f"Invalid PDF digest for {key}")
-        numbers = review.get("minutes_pdf_pages", review["evidence_pages"])
-        for page, quote in zip(numbers, review["evidence"], strict=True):
-            quotes[digest].append((page, " ".join(quote.split()), key))
+        sources = [review]
+        if "supporting_report" in review:
+            sources.append(review["supporting_report"])
+        for source in sources:
+            digest = source.get("minutes_pdf_sha256", source["document_sha256"])
+            if not re.fullmatch("[a-f0-9]{64}", digest):
+                raise ValueError(f"Invalid PDF digest for {key}")
+            numbers = source.get("minutes_pdf_pages", source["evidence_pages"])
+            for page, quote in zip(numbers, source["evidence"], strict=True):
+                quotes[digest].append((page, " ".join(quote.split()), key))
 
     page_count = 0
     for digest, evidence in quotes.items():
@@ -57,6 +61,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     source = Path(__file__).with_name("runtime-count-reviews-2026-12-17.json")
     totals = verify(json.loads(source.read_text(encoding="utf-8")), args.directory.resolve())
-    if totals != (201, 5902, 4106):
+    if totals != (211, 6180, 4320):
         raise ValueError(f"Incomplete 2026-12-17 evidence set {totals}")
     print(f"Verified {totals[2]} passages across {totals[0]} PDFs containing {totals[1]} pages.")

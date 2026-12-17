@@ -1,6 +1,6 @@
 # Cached submission count audit, December 17, 2026
 
-The 11:27 UTC public SQLite release produced **2,168 warnings, 1,317 unresolved**. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
+The 11:27 UTC public SQLite release produced **2,168 warnings, 1,284 unresolved**. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
 
 | Measure | Count |
 | --- | ---: |
@@ -9,8 +9,8 @@ The 11:27 UTC public SQLite release produced **2,168 warnings, 1,317 unresolved*
 | Matched document URLs including aliases | 4,916 |
 | URLs with warnings | 636 |
 | Distinct review keys after allowing for identical documents at multiple URLs | 2,151 |
-| Resolved warnings, including four prior decisions | 851 |
-| Distinct unresolved review keys | 1,302 |
+| Resolved warnings, including four prior decisions | 884 |
+| Distinct unresolved review keys | 1,269 |
 | Malformed responses or unused review keys | 0 |
 
 The audit excludes 228 cache entries without a matching `background_pdf` hash. A response with no declaration can also omit bids without triggering this check.
@@ -38,19 +38,28 @@ One flagged [City report, p. 3](https://www.toronto.ca/legdocs/mmis/2013/bd/bgrd
 | Source | Review keys | Submissions declared | Named bidders in the corresponding cached calls |
 | --- | ---: | ---: | ---: |
 | City Bid Committee, 2009–12 | 676 | 3,753 | 676 |
+| City Bid Award Panel | 2 | 93 | 13 |
 | TTC contracts over $5 million, two attachments | 19 | 75 | 0 |
 | TTC archived staff reports | 11 | 117 | 43 |
-| Toronto Community Housing | 90 | 500 | 103 |
+| Toronto Community Housing | 118 | 669 | 132 |
 | Toronto Public Library | 20 | 125 | 20 |
-| Toronto and Region Conservation Authority | 20 | 150 | 45 |
+| Toronto and Region Conservation Authority | 23 | 162 | 48 |
 | Toronto Police Service Board | 9 | 26 | 9 |
-| **Total** | **845** | **4,746** | **896** |
+| **Total** | **878** | **5,020** | **941** |
 
-Each row counts bidder positions across the reviewed calls. A supplier may submit to more than one call. The [dated review file](research/runtime-count-reviews-2026-12-17.json) retains the five legacy decisions and adds 845 keys. These cover 847 URL warnings because TTC reports G85-358 and G85-357 also appear under decision URLs. A duplicate staff report cannot prove Board approval.
+Each row counts bidder positions across the reviewed calls. A supplier may submit to more than one call. The [dated review file](research/runtime-count-reviews-2026-12-17.json) retains the five legacy decisions and adds 878 keys. These cover 880 URL warnings because TTC reports G85-358 and G85-357 also appear under decision URLs. A duplicate staff report cannot prove Board approval.
 
-The 845 reviews include 803 calls with a single named bidder, 22 with multiple names and 20 without published bidder names. Each binds the report URL, original content hash, prompt, response, contract index, discrepancy, transcript hash and any ordered list of bidders. In reports with multiple contracts the evidence also has to identify the specific call when a reference is available. All 79 fixed-width vendor checks require a whole quoted row. Text changes elsewhere in the document invalidate a dated review even if the quotes still match.
+The 878 reviews include 833 calls with a single named bidder, 24 with multiple names and 21 without published bidder names. Each binds the report URL, original content hash, prompt, response, contract index, discrepancy, transcript hash and any ordered list of bidders. In reports with multiple contracts the evidence also has to identify the specific call when a reference is available. All 102 fixed-width vendor checks require a whole quoted row. Text changes elsewhere in the document invalidate a dated review even if the quotes still match.
 
-The remaining 1,317 warnings include 782 empty lists and 535 partial lists. Fifteen unresolved keys repeat at a second URL. The audit cannot assess submissions omitted from responses without declared counts.
+The remaining 1,284 warnings include 781 empty lists and 503 partial lists. Fifteen unresolved keys repeat at a second URL. The audit cannot assess submissions omitted from responses without declared counts.
+
+### Counts verified against more than one table
+
+The [City gloves report, p. 4](https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-157016.pdf#page=4) reports 91 responses for all products. The gloves subset lists 13, matching all 13 cached suppliers in order. The [Corporate Real Estate Management report, pp. 2–3](https://www.toronto.ca/legdocs/mmis/2024/ba/bgrd/backgroundfile-249229.pdf#page=2) counts two bids and refers to a confidential attachment for the names. That reference cannot identify a supplier.
+
+Three TRCA reviews require a second document. The annual summaries confirm [three respondents for Rapid Plumbing’s campground project, p. 18](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7129#page=18) in two accounts of 10033306 and [six for the Humber Bay boardwalk, p. 8](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14222#page=8) in 10036957. A missing or changed supporting publication leaves the count unresolved. The check requires the archived URL, original PDF hash, transcript hash and quoted passages on the indicated pages. The supporting source requires no extraction.
+
+The [Disco Road report, p. 2](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14528#page=2) says six submissions. The [annual table, p. 11](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7129#page=11) shows six vendors and three responses against the same contractor and $173,415. That discrepancy stays open.
 
 **City.** The [April 29 Bid Committee report, pp. 3–23](https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20609.pdf#page=3) identifies only the recommended bidder or proponent for each of the 16 flagged calls. Appendix 9 names its only bidder and has no warning. Pages 12 and 19 include one unnamed informal bid each. The 16 cached prices repeat recommended amounts net of GST. These prices remain unverified. Page 16 mentions a mathematical correction and pages 20–21 include potential option years.
 
@@ -88,7 +97,7 @@ Of the 51 remaining warnings, 35 have empty cached bid lists and 16 have at leas
 
 ## Reproduce
 
-From the repository root, point `TB_DATA_DIR` at the directory containing the unmodified release. The CLI opens `bids.sqlite` read-only. Both checks exit with status 1 because unresolved warnings remain. The first reproduces the previous audit. The second resolves 847 additional findings. Neither command evaluates the frozen qualification trials.
+From the repository root, point `TB_DATA_DIR` at the directory containing the unmodified release. The CLI opens `bids.sqlite` read-only. Both checks exit with status 1 because unresolved warnings remain. The first reproduces the previous audit. The second resolves 880 additional findings. Neither command evaluates the frozen qualification trials.
 
 ```sh
 export TB_DATA_DIR=/path/to/2026-12-17-release
@@ -106,15 +115,15 @@ sha256sum /tmp/count-report.json /tmp/count-report-reviewed.json
 | --- | --- |
 | `bids.sqlite` | `a4b24366833aa6b2bd28cdbb7b567e1a44b30984a89a15338cccb91b69259d73` |
 | `count-report.json` | `6510fb832f6ace2bd4d42f5f9ab746d16d1e46aca99bbc0ecbdca996e3c8d896` |
-| `runtime-count-reviews-2026-12-17.json` | `c7b8f03bdafa5b2152b9c586b54e9b807766975e42ac17f48b66be3661f4dfa6` |
-| `count-report-reviewed.json` | `1c02af5e073288d9c88ea483c85dd4375fe3ab1bfc96866b39c66dae4ba4e4ae` |
+| `runtime-count-reviews-2026-12-17.json` | `be4e35a15b6edbaf2acc9e6a57be03140156eb2e53c3af5418238ec2c0f6d363` |
+| `count-report-reviewed.json` | `e40eadbeec8182384556db2f0bd6a7439ed4aefa790d4387a168320ea0453996` |
 
 ### Check the original PDF pages
 
-Collect the 201 published PDFs in a directory under their SHA-256 filenames, each ending in `.pdf`. For minutes use the entire parent PDF at the URL before `#page=`. The review file gives `minutes_pdf_sha256` for these and `document_sha256` otherwise. With Poppler's `pdftotext` on the path, run the following from the repository root.
+Collect the 211 published PDFs in a directory under their SHA-256 filenames, each ending in `.pdf`. For minutes use the entire parent PDF at the URL before `#page=`. The review file gives `minutes_pdf_sha256` for these and `document_sha256` otherwise. Include the PDFs listed in `supporting_report`. With Poppler's `pdftotext` on the path, run the following from the repository root.
 
 ```sh
 uv run --locked --project scrapers python docs/research/verify-count-pages.py /path/to/count-evidence
 ```
 
-All 4,106 quotes matched their physical pages in 201 PDFs containing 5,902 pages, including blank sheets. The check uses layout text first and reading order for wrapped lines. Poppler reported damaged compressed streams on pages 17–18 of [TRCA 20666](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=20666) and an invalid annotation destination on page 37 of TRCA 5714. All 125 cited TRCA passages matched. This checks the cited passages only. It cannot establish completeness of text extraction on other pages or validate price, tax or award fields.
+All 4,320 quotes matched their physical pages in 211 PDFs containing 6,180 pages, including blank sheets. The check uses layout text first and reading order for wrapped lines. Poppler reported damaged compressed streams on pages 17–18 of [TRCA 20666](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=20666) and an invalid annotation destination on page 37 of TRCA 5714. All 125 cited TRCA passages matched. This checks the cited passages only. It cannot establish completeness of text extraction on other pages or validate price, tax or award fields.

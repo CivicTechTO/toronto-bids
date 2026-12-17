@@ -650,7 +650,26 @@ def _minutes_evidence(review, text, url, parent):
     return True
 
 
-def count_review_resolved(review, text, *, contract=None, multiple_contracts=False, minutes_parent=None, **binding):
+def _report_evidence(source, record, primary_url, primary_sha):
+    """A second publication can confirm an ambiguous count without a model response."""
+    if not isinstance(source, dict) or record is None:
+        return False
+    url, sha, text = record
+    if (not isinstance(url, str) or not url.strip() or url == primary_url or source.get("url") != url
+            or not isinstance(sha, str) or not re.fullmatch("[0-9a-f]{64}", sha)
+            or sha == primary_sha or source.get("document_sha256") != sha
+            or not isinstance(text, str) or source.get("text_sha256") != digest(text.encode())):
+        return False
+    pages = text.split("\f")
+    positions, quotes = source.get("evidence_pages"), source.get("evidence")
+    return (isinstance(positions, list) and isinstance(quotes, list) and len(positions) == len(quotes) > 0
+            and all(type(page) is int and 1 <= page <= len(pages)
+                    and isinstance(quote, str) and quote.strip() and _page_contains(pages[page - 1], quote)
+                    for page, quote in zip(positions, quotes)))
+
+
+def count_review_resolved(review, text, *, contract=None, multiple_contracts=False, minutes_parent=None,
+                          supporting_record=None, **binding):
     # A new transcript of the same PDF may reveal names outside the quoted passages.
     if not isinstance(review, dict) or not isinstance(text, str):
         return False
@@ -659,6 +678,11 @@ def count_review_resolved(review, text, *, contract=None, multiple_contracts=Fal
     # Legacy reviews carry only the key. When a review also states its source
     # or contract identity, a copied key cannot excuse contradictory evidence.
     url = binding.get("url")
+    if "supporting_report" in review:
+        if (not review.get("evidence_pages") or not review.get("text_sha256") or review.get("url") != url
+                or not _report_evidence(review["supporting_report"], supporting_record, url,
+                                        binding.get("document_sha256"))):
+            return False
     if "url_aliases" in review:
         # Multiple archive links can point at identical PDF bytes. The key
         # still binds the response and the full transcript must be identical.
@@ -766,9 +790,15 @@ def count_discrepancy_report(conn, *, reviews=None):
                 if review and "#page=" in url:
                     parent = conn.execute("SELECT sha256,text FROM background_pdf WHERE url=?",
                                           (url.partition("#")[0],)).fetchone()
+                supporting = review.get("supporting_report") if isinstance(review, dict) else None
+                record = None
+                if isinstance(supporting, dict) and isinstance(supporting.get("url"), str):
+                    record = conn.execute("SELECT url,sha256,text FROM background_pdf WHERE url=?",
+                                          (supporting["url"],)).fetchone()
                 resolved = count_review_resolved(
                     review, text, contract=result["contracts"][index], contract_index=index, url=url,
-                    multiple_contracts=len(result["contracts"]) > 1, minutes_parent=parent, **binding,
+                    multiple_contracts=len(result["contracts"]) > 1, minutes_parent=parent,
+                    supporting_record=record, **binding,
                 )
                 findings.append({"url": url, "document_sha256": sha256,
                                  "prompt_version": EXTRACTOR_VERSION, **flag,

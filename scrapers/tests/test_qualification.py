@@ -507,14 +507,15 @@ def test_all_december_count_decisions_cover_distinct_contracts_and_complete_name
     docs = Path(__file__).resolve().parents[2] / "docs"
     reviews = json.loads((docs / "research/runtime-count-reviews-2026-12-17.json").read_text())
     dated = {k: v for k, v in reviews.items() if "flag" in v}
-    assert len(dated) == len({(v["url"], v["contract_index"]) for v in dated.values()}) == 845
-    assert sum(len(v["evidence"]) for v in dated.values()) == 4106
+    assert len(dated) == len({(v["url"], v["contract_index"]) for v in dated.values()}) == 878
+    assert sum(len(v["evidence"]) for v in dated.values()) == 4314
+    assert sum(len(v.get("supporting_report", {}).get("evidence", [])) for v in dated.values()) == 6
     assert sum(len(v.get("url_aliases", [])) for v in dated.values()) == 2
-    assert sum("vendor_column" in v for v in dated.values()) == 79
-    assert sum("named_bidders" in v for v in dated.values()) == 22
+    assert sum("vendor_column" in v for v in dated.values()) == 102
+    assert sum("named_bidders" in v for v in dated.values()) == 24
     assert sum("minutes_pdf_sha256" in v for v in dated.values()) == 9
-    assert sum(v["flag"]["declared"] for v in dated.values()) == 4746
-    assert sum(v["flag"]["actual"] for v in dated.values()) == 896
+    assert sum(v["flag"]["declared"] for v in dated.values()) == 5020
+    assert sum(v["flag"]["actual"] for v in dated.values()) == 941
     for key, review in dated.items():
         assert key == identity({k: review[k] for k in ("document_sha256", "prompt_version", "response_sha256", "flag")})
         assert len(bytes.fromhex(review["text_sha256"])) == 32
@@ -600,6 +601,42 @@ def test_repeated_report_resolves_only_reviewed_urls_with_the_same_transcript(co
     for aliases in ("decision", [], [None], ["decision", "decision"], ["report"], [["report"]]):
         report = count_discrepancy_report(conn, reviews={key: dict(review, url_aliases=aliases)})
         assert report["unresolved"] == 4 and report["malformed"] == []
+
+
+def test_review_can_require_a_second_publication_without_an_extraction(conn):
+    value = extraction()
+    value["contracts"][0]["declared_submissions"] = 3
+    text = "Three bids. Only Supplier Ltd. is named."
+    summary = "Annual summary\fProject ABC. Supplier Ltd. 3 responses."
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('report',?,?)", ("a" * 64, text))
+    mark_extracted(conn, "a" * 64, EXTRACTOR_VERSION, result_json=json.dumps(value))
+    key = count_discrepancy_report(conn)["findings"][0]["review_key"]
+    supporting = dict(url="annual", document_sha256="b" * 64, text_sha256=digest(summary.encode()),
+                      evidence_pages=[2], evidence=["Project ABC. Supplier Ltd. 3 responses."])
+    review = dict(disposition="published_subset", reason="The annual table confirms three bids.",
+                  evidence=[text], evidence_pages=[1], text_sha256=digest(text.encode()),
+                  url="report", named_bidder="Supplier Ltd.", supporting_report=supporting)
+
+    def resolved(**changes):
+        report = count_discrepancy_report(conn, reviews={key: dict(review, **changes)})
+        assert report["malformed"] == [] and len(report["findings"]) == 1
+        return report["findings"][0]["resolved"]
+
+    assert not resolved()
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('annual',?,?)", ("b" * 64, summary))
+    assert resolved()
+    for bad in [None, [], {}, dict(supporting, url=[]), dict(supporting, text_sha256="changed"),
+                dict(supporting, evidence_pages=[1]), dict(supporting, evidence_pages=[True]),
+                dict(supporting, evidence_pages=[3]), dict(supporting, evidence_pages=[2, 2]),
+                dict(supporting, evidence=[""]), dict(supporting, evidence=["3 response"]),
+                dict(supporting, document_sha256="a" * 64),
+                dict(supporting, url="report", document_sha256="a" * 64, text_sha256=digest(text.encode()),
+                     evidence_pages=[1], evidence=[text])]:
+        assert not resolved(supporting_report=bad)
+    conn.execute("UPDATE background_pdf SET text=text||' Corrected' WHERE url='annual'")
+    assert not resolved()
+    conn.execute("UPDATE background_pdf SET text=?, sha256=? WHERE url='annual'", (summary, "c" * 64))
+    assert not resolved()
 
 
 def test_minutes_review_checks_the_parent_and_each_physical_page(conn):

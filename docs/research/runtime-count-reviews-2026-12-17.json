@@ -30791,5 +30791,1527 @@
       "Pump construction, for the Humber meeting the",
       "Services building Bay Park East project budget"
     ]
+  },
+  "b5432333351427c94dcc18b917862ecf9884bf5361f588371e18da93faf7a1ca": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 23020-PP row for 11 Arleta Avenue records 3 bids submitted and 2 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Joe Pace & Sons Contracting Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf",
+    "document_sha256": "461e76af9986227aec607f5fa4f8162a5ff355f1cc695a42a49bda7e84b69617",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "74c23a34e2a5dbb2bf4dcdf5655a33f00f8548c655d0426cdcb2197442816ecc",
+    "flag": {
+      "reference": "RFP 23020-PP",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2,
+      "contract_index": 8
+    },
+    "text_sha256": "1ef7c99a04978e0233262e41d0a969b39132f83b9715463d23f141a23aacbff6",
+    "contract_index": 8,
+    "evidence_pages": [
+      4,
+      1,
+      2,
+      4,
+      4,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts and change orders approved by PAC in Q3 2023 are listed in Attachment 1.",
+      "Interior common spaces Joe Pace & Sons 11 Arleta 6-Sep-2023 RFP 23020-PP 3 2 $1,090,946.00 12 months FM renovation Contracting Inc. Avenue",
+      "Interior common spaces Joe Pace & Sons 6-Sep-2023 RFP 23020-PP 3 2 $1,307,556.00 12 months 7 Arleta Avenue FM renovation Contracting Inc.",
+      "Interior common spaces Martinway Contracting 61 Pelham Park 6-Sep-2023 RFP 23020-PP 2 2 $1,594,416.60 10 months FM renovation Ltd. Gardens"
+    ],
+    "named_bidder": "Joe Pace & Sons Contracting Inc.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 49,
+      "last_line": 51,
+      "start": 111,
+      "stop": 127
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "dba6409d0c44ab01f9efb429a2de6f0a5c0fde19d20c6c5b068b7579087f408a": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 23020-PP row for 7 Arleta Avenue records 3 bids submitted and 2 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Joe Pace & Sons Contracting Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf",
+    "document_sha256": "461e76af9986227aec607f5fa4f8162a5ff355f1cc695a42a49bda7e84b69617",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "74c23a34e2a5dbb2bf4dcdf5655a33f00f8548c655d0426cdcb2197442816ecc",
+    "flag": {
+      "reference": "RFP 23020-PP",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2,
+      "contract_index": 9
+    },
+    "text_sha256": "1ef7c99a04978e0233262e41d0a969b39132f83b9715463d23f141a23aacbff6",
+    "contract_index": 9,
+    "evidence_pages": [
+      4,
+      1,
+      2,
+      4,
+      4,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts and change orders approved by PAC in Q3 2023 are listed in Attachment 1.",
+      "Interior common spaces Joe Pace & Sons 6-Sep-2023 RFP 23020-PP 3 2 $1,307,556.00 12 months 7 Arleta Avenue FM renovation Contracting Inc.",
+      "Interior common spaces Joe Pace & Sons 11 Arleta 6-Sep-2023 RFP 23020-PP 3 2 $1,090,946.00 12 months FM renovation Contracting Inc. Avenue",
+      "Interior common spaces Martinway Contracting 61 Pelham Park 6-Sep-2023 RFP 23020-PP 2 2 $1,594,416.60 10 months FM renovation Ltd. Gardens"
+    ],
+    "named_bidder": "Joe Pace & Sons Contracting Inc.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 52,
+      "last_line": 54,
+      "start": 111,
+      "stop": 127
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "1536815fa808ebaf0fdac7ab20298062e1a41c38b49e69151cb863ae4d3f0c70": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 23020-PP row for 61 Pelham Park Gardens records 2 bids submitted and 2 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Martinway Contracting Ltd. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf",
+    "document_sha256": "461e76af9986227aec607f5fa4f8162a5ff355f1cc695a42a49bda7e84b69617",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "74c23a34e2a5dbb2bf4dcdf5655a33f00f8548c655d0426cdcb2197442816ecc",
+    "flag": {
+      "reference": "RFP 23020-PP",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "text_sha256": "1ef7c99a04978e0233262e41d0a969b39132f83b9715463d23f141a23aacbff6",
+    "contract_index": 10,
+    "evidence_pages": [
+      5,
+      1,
+      2,
+      5,
+      4,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts and change orders approved by PAC in Q3 2023 are listed in Attachment 1.",
+      "Interior common spaces Martinway Contracting 61 Pelham Park 6-Sep-2023 RFP 23020-PP 2 2 $1,594,416.60 10 months FM renovation Ltd. Gardens",
+      "Interior common spaces Joe Pace & Sons 11 Arleta 6-Sep-2023 RFP 23020-PP 3 2 $1,090,946.00 12 months FM renovation Contracting Inc. Avenue",
+      "Interior common spaces Joe Pace & Sons 6-Sep-2023 RFP 23020-PP 3 2 $1,307,556.00 12 months 7 Arleta Avenue FM renovation Contracting Inc."
+    ],
+    "named_bidder": "Martinway Contracting Ltd.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 12,
+      "last_line": 14,
+      "start": 109,
+      "stop": 130
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "ad1105779c0bbcb39f68b7892b1dbe7b258ae7362ee989708c18facedd384f2e": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 23052-PP row for 1-404 Driftwood Avenue records 4 bids submitted and 2 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Joe Pace & Sons Contracting Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf",
+    "document_sha256": "461e76af9986227aec607f5fa4f8162a5ff355f1cc695a42a49bda7e84b69617",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "74c23a34e2a5dbb2bf4dcdf5655a33f00f8548c655d0426cdcb2197442816ecc",
+    "flag": {
+      "reference": "RFP 23052-PP",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3,
+      "contract_index": 13
+    },
+    "text_sha256": "1ef7c99a04978e0233262e41d0a969b39132f83b9715463d23f141a23aacbff6",
+    "contract_index": 13,
+    "evidence_pages": [
+      5,
+      1,
+      2,
+      5,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts and change orders approved by PAC in Q3 2023 are listed in Attachment 1.",
+      "Joe Pace & Sons 1-404 Driftwood 21-Sep-2023 RFP 23052-PP 4 2 $1,754,999.91 Millwork and ventilation upgrades 7 months FM Contracting Inc. Avenue",
+      "Joe Pace & Sons 1-25 Shoreham 21-Sep-2023 RFP 23052-PP 4 2 $1,377,000.00 Millwork and ventilation upgrades 7 months FM Contracting Inc. Court"
+    ],
+    "named_bidder": "Joe Pace & Sons Contracting Inc.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 25,
+      "last_line": 27,
+      "start": 109,
+      "stop": 125
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "c77e41b9731199af8e3215af7567217cbf8f2cd1339d88ccf7c46ab8e1966dbd": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 23052-PP row for 1-25 Shoreham Court records 4 bids submitted and 2 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Joe Pace & Sons Contracting Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf",
+    "document_sha256": "461e76af9986227aec607f5fa4f8162a5ff355f1cc695a42a49bda7e84b69617",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "74c23a34e2a5dbb2bf4dcdf5655a33f00f8548c655d0426cdcb2197442816ecc",
+    "flag": {
+      "reference": "RFP 23052-PP",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3,
+      "contract_index": 14
+    },
+    "text_sha256": "1ef7c99a04978e0233262e41d0a969b39132f83b9715463d23f141a23aacbff6",
+    "contract_index": 14,
+    "evidence_pages": [
+      5,
+      1,
+      2,
+      5,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts and change orders approved by PAC in Q3 2023 are listed in Attachment 1.",
+      "Joe Pace & Sons 1-25 Shoreham 21-Sep-2023 RFP 23052-PP 4 2 $1,377,000.00 Millwork and ventilation upgrades 7 months FM Contracting Inc. Court",
+      "Joe Pace & Sons 1-404 Driftwood 21-Sep-2023 RFP 23052-PP 4 2 $1,754,999.91 Millwork and ventilation upgrades 7 months FM Contracting Inc. Avenue"
+    ],
+    "named_bidder": "Joe Pace & Sons Contracting Inc.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 28,
+      "last_line": 30,
+      "start": 109,
+      "stop": 125
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "3c9d3c92bca37c97dc221cac9f000b3339f3e446f1da675a40b7be601b8f357d": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 23236-PP row for 31 Gilder Drive records 3 bids submitted and 1 envelope opened. PAC requires a response from each selected supplier. The only respondent named for this row is Moose Power Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2024-05/item_12_-_bifac-2024-54_q1_2024_pac_awards_and_revenue_contracts_w_atth.pdf",
+    "document_sha256": "2baab8afe184192c331bad441ba935ce7a6cab17acd2bb51993c0b8db819cd93",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "91887f0127cec21dd99010487e81888deb63870f2305be8554f55e13f0663f8c",
+    "flag": {
+      "reference": "RFP 23236-PP",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2,
+      "contract_index": 16
+    },
+    "text_sha256": "d9f4350b13c05725c91032fb09b52c1abd59e18874b11f19053b1798b7bfeab3",
+    "contract_index": 16,
+    "evidence_pages": [
+      6,
+      1,
+      2,
+      6,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Item 12 - BIFAC:2024-54 - Attachment 1 Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts and change orders approved by PAC in Q1 2024 are listed in Attachment 1.",
+      "Design and build of solar 15-Mar-2024 RFP 23236-PP 3 1 $964,500.00 Moose Power Inc. 9 months 31 Gilder Drive FM carports",
+      "Design and build of solar 15-Mar-2024 RFP 23236-PP 3 1 $1,020,970.00 Moose Power Inc. 9 months 1025 Scarlett Road FM carports"
+    ],
+    "named_bidder": "Moose Power Inc.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 25,
+      "last_line": 27,
+      "start": 108,
+      "stop": 124
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "830431d0172815fd0bdb73dc1bf7255b2069c413d4ab968747ff07bfbb0c6527": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 23236-PP row for 1025 Scarlett Road records 3 bids submitted and 1 envelope opened. PAC requires a response from each selected supplier. The only respondent named for this row is Moose Power Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2024-05/item_12_-_bifac-2024-54_q1_2024_pac_awards_and_revenue_contracts_w_atth.pdf",
+    "document_sha256": "2baab8afe184192c331bad441ba935ce7a6cab17acd2bb51993c0b8db819cd93",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "91887f0127cec21dd99010487e81888deb63870f2305be8554f55e13f0663f8c",
+    "flag": {
+      "reference": "RFP 23236-PP",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2,
+      "contract_index": 17
+    },
+    "text_sha256": "d9f4350b13c05725c91032fb09b52c1abd59e18874b11f19053b1798b7bfeab3",
+    "contract_index": 17,
+    "evidence_pages": [
+      6,
+      1,
+      2,
+      6,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Item 12 - BIFAC:2024-54 - Attachment 1 Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts and change orders approved by PAC in Q1 2024 are listed in Attachment 1.",
+      "Design and build of solar 15-Mar-2024 RFP 23236-PP 3 1 $1,020,970.00 Moose Power Inc. 9 months 1025 Scarlett Road FM carports",
+      "Design and build of solar 15-Mar-2024 RFP 23236-PP 3 1 $964,500.00 Moose Power Inc. 9 months 31 Gilder Drive FM carports"
+    ],
+    "named_bidder": "Moose Power Inc.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 28,
+      "last_line": 30,
+      "start": 108,
+      "stop": 124
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "3cbe18379ef8bf00b3fa5885c906eeb85ddaa5e2b25a47ed854d7d9acef72fbc": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RDQ 23250-PP row for 415 Willowdale Avenue records 5 bids submitted and 5 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Aplus General Contractors Crp. The same firm appears in the cached bid list.",
+    "url": "https://torontohousing.ca/sites/default/files/2024-09/item_15_-_bifac-2024-84_q2_2024_procurement_award_committee_awards_and_revenue_contracts_w_attachments.pdf",
+    "document_sha256": "c6c8a83d6a61ac21790c25406197550c286f061fe76adb30e1dd5552484134d9",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "34cea397e11c50e59f5c81a045d0df4d53ce8ac9d380d2eef4f08827699bca82",
+    "flag": {
+      "reference": "RDQ 23250-PP",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "text_sha256": "65e0365075a2030ce2fbc034e8708605ca66bb192d1ade418dc5d12761d4e1e8",
+    "contract_index": 13,
+    "evidence_pages": [
+      5,
+      2,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Item 15 - BIFAC:2024-84 - Attachment 1 Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts and change orders approved by PAC in Q2 2024 are listed in Attachment 1.",
+      "Construction: Accessibility Aplus General 12-Jun-2024 RDQ 23250-PP 5 5 $1,288,000.00 12 months 415 Willowdale Avenue FM common area enhancements Contractors Crp."
+    ],
+    "named_bidder": "Aplus General Contractors Crp.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 39,
+      "last_line": 41,
+      "start": 113,
+      "stop": 129
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The printed reference is RDQ 23250-PP and the vendor suffix is Crp. Preserve both spellings without assigning a call type or supplier alias."
+    ]
+  },
+  "c3840499a7654262ba4a69e040a87fa43289591990b1a35a9e802d57923498a5": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 24151 row for the printing and distribution services records 3 bids submitted and 2 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is St. Joseph Communications. The same firm appears in the cached bid list.",
+    "url": "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf",
+    "document_sha256": "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3b54e246d1a66dc1f235620dd52bb18e455b9a50dd75f0191198f1de1207830e",
+    "flag": {
+      "reference": "RFP 24151",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "20a583000f2ec7b16038fa027947c07426811d624f0ef2890c666638483ea2d8",
+    "contract_index": 2,
+    "evidence_pages": [
+      5,
+      2,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2025 are listed in Attachment 1.",
+      "3-Jul-2025 RFP 24151 3 2 $852,835.98 Printing and distribution St. Joseph 5 years n/a Operations services of Communications communication materials for TCHC and TSHC tenants"
+    ],
+    "named_bidder": "St. Joseph Communications",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 36,
+      "last_line": 40,
+      "start": 100,
+      "stop": 114
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "The printing service covers TCHC and TSHC tenants in one call."
+    ]
+  },
+  "c36ab768fcb4f58ba5feecc07a3ff21bc1f4efffb447daba69d9bfee335b9f1a": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25022-PP row for 55 Bleecker Street records 6 bids submitted and 5 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Bomben Plumbing and Heating Ltd. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf",
+    "document_sha256": "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3b54e246d1a66dc1f235620dd52bb18e455b9a50dd75f0191198f1de1207830e",
+    "flag": {
+      "reference": "RFP 25022-PP",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5,
+      "contract_index": 5
+    },
+    "text_sha256": "20a583000f2ec7b16038fa027947c07426811d624f0ef2890c666638483ea2d8",
+    "contract_index": 5,
+    "evidence_pages": [
+      5,
+      2,
+      2,
+      5,
+      6,
+      6,
+      6,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2025 are listed in Attachment 1.",
+      "3-Jul-2025 RFP 25022- 6 5 $1,447,000.00 Boiler replacement and Bomben Plumbing and 12 months 55 Bleecker Street FM PP make up unit Heating Ltd. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $718,000.00 Boiler replacement and Bomben Plumbing and 8 months 5 Bellevue Crescent FM PP make up unit Heating Ltd. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $1,118,248.00 Boiler replacement and Vanguard Mechanical 6 months 17 Brimley Road FM PP make up unit Inc. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $1,335,533.00 Boiler replacement Vanguard Mechanical 6 months 1700 Finch Avenue FM PP Inc. East",
+      "14-Aug-2025 RFP 25022- 6 5 $756,000.00 Boiler replacement Bomben Plumbing and 6 months 35 Shoreham Drive FM PP Heating Ltd."
+    ],
+    "named_bidder": "Bomben Plumbing and Heating Ltd.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 47,
+      "last_line": 49,
+      "start": 98,
+      "stop": 117
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "f46c96b523ae8b701a5dd1c805e5a69210733b4ce4f27819a4b3a2600ea3eef5": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25022-PP row for 5 Bellevue Crescent records 7 bids submitted and 6 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Bomben Plumbing and Heating Ltd. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf",
+    "document_sha256": "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3b54e246d1a66dc1f235620dd52bb18e455b9a50dd75f0191198f1de1207830e",
+    "flag": {
+      "reference": "RFP 25022-PP",
+      "declared": 7,
+      "actual": 1,
+      "delta": -6,
+      "contract_index": 9
+    },
+    "text_sha256": "20a583000f2ec7b16038fa027947c07426811d624f0ef2890c666638483ea2d8",
+    "contract_index": 9,
+    "evidence_pages": [
+      6,
+      2,
+      2,
+      6,
+      5,
+      6,
+      6,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Item 10 - BIFAC:2025-104 - Attachment 1 Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2025 are listed in Attachment 1.",
+      "31-Jul-2025 RFP 25022- 7 6 $718,000.00 Boiler replacement and Bomben Plumbing and 8 months 5 Bellevue Crescent FM PP make up unit Heating Ltd. replacement",
+      "3-Jul-2025 RFP 25022- 6 5 $1,447,000.00 Boiler replacement and Bomben Plumbing and 12 months 55 Bleecker Street FM PP make up unit Heating Ltd. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $1,118,248.00 Boiler replacement and Vanguard Mechanical 6 months 17 Brimley Road FM PP make up unit Inc. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $1,335,533.00 Boiler replacement Vanguard Mechanical 6 months 1700 Finch Avenue FM PP Inc. East",
+      "14-Aug-2025 RFP 25022- 6 5 $756,000.00 Boiler replacement Bomben Plumbing and 6 months 35 Shoreham Drive FM PP Heating Ltd."
+    ],
+    "named_bidder": "Bomben Plumbing and Heating Ltd.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 23,
+      "last_line": 25,
+      "start": 99,
+      "stop": 118
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "df291835be7393e62c68af1bade20e307ce443be183ffd55d3a60aa1a2f4c1af": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25022-PP row for 17 Brimley Road records 7 bids submitted and 6 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Vanguard Mechanical Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf",
+    "document_sha256": "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3b54e246d1a66dc1f235620dd52bb18e455b9a50dd75f0191198f1de1207830e",
+    "flag": {
+      "reference": "RFP 25022-PP",
+      "declared": 7,
+      "actual": 1,
+      "delta": -6,
+      "contract_index": 10
+    },
+    "text_sha256": "20a583000f2ec7b16038fa027947c07426811d624f0ef2890c666638483ea2d8",
+    "contract_index": 10,
+    "evidence_pages": [
+      6,
+      2,
+      2,
+      6,
+      5,
+      6,
+      6,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Item 10 - BIFAC:2025-104 - Attachment 1 Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2025 are listed in Attachment 1.",
+      "31-Jul-2025 RFP 25022- 7 6 $1,118,248.00 Boiler replacement and Vanguard Mechanical 6 months 17 Brimley Road FM PP make up unit Inc. replacement",
+      "3-Jul-2025 RFP 25022- 6 5 $1,447,000.00 Boiler replacement and Bomben Plumbing and 12 months 55 Bleecker Street FM PP make up unit Heating Ltd. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $718,000.00 Boiler replacement and Bomben Plumbing and 8 months 5 Bellevue Crescent FM PP make up unit Heating Ltd. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $1,335,533.00 Boiler replacement Vanguard Mechanical 6 months 1700 Finch Avenue FM PP Inc. East",
+      "14-Aug-2025 RFP 25022- 6 5 $756,000.00 Boiler replacement Bomben Plumbing and 6 months 35 Shoreham Drive FM PP Heating Ltd."
+    ],
+    "named_bidder": "Vanguard Mechanical Inc.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 26,
+      "last_line": 28,
+      "start": 101,
+      "stop": 120
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "f37f3ce2c44f38137b0b85f8414167858abc2051aed361d26fdd6b69cc44c4c7": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25022-PP row for 1700 Finch Avenue East records 7 bids submitted and 6 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Vanguard Mechanical Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf",
+    "document_sha256": "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3b54e246d1a66dc1f235620dd52bb18e455b9a50dd75f0191198f1de1207830e",
+    "flag": {
+      "reference": "RFP 25022-PP",
+      "declared": 7,
+      "actual": 1,
+      "delta": -6,
+      "contract_index": 12
+    },
+    "text_sha256": "20a583000f2ec7b16038fa027947c07426811d624f0ef2890c666638483ea2d8",
+    "contract_index": 12,
+    "evidence_pages": [
+      6,
+      2,
+      2,
+      6,
+      5,
+      6,
+      6,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Item 10 - BIFAC:2025-104 - Attachment 1 Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2025 are listed in Attachment 1.",
+      "31-Jul-2025 RFP 25022- 7 6 $1,335,533.00 Boiler replacement Vanguard Mechanical 6 months 1700 Finch Avenue FM PP Inc. East",
+      "3-Jul-2025 RFP 25022- 6 5 $1,447,000.00 Boiler replacement and Bomben Plumbing and 12 months 55 Bleecker Street FM PP make up unit Heating Ltd. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $718,000.00 Boiler replacement and Bomben Plumbing and 8 months 5 Bellevue Crescent FM PP make up unit Heating Ltd. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $1,118,248.00 Boiler replacement and Vanguard Mechanical 6 months 17 Brimley Road FM PP make up unit Inc. replacement",
+      "14-Aug-2025 RFP 25022- 6 5 $756,000.00 Boiler replacement Bomben Plumbing and 6 months 35 Shoreham Drive FM PP Heating Ltd."
+    ],
+    "named_bidder": "Vanguard Mechanical Inc.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 31,
+      "last_line": 32,
+      "start": 101,
+      "stop": 120
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "7a5fc2e321b78742c81158ca1a664fc7618a9da1ef92f3ea682d84307284887a": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25022-PP row for 35 Shoreham Drive records 6 bids submitted and 5 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Bomben Plumbing and Heating Ltd. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf",
+    "document_sha256": "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3b54e246d1a66dc1f235620dd52bb18e455b9a50dd75f0191198f1de1207830e",
+    "flag": {
+      "reference": "RFP 25022-PP",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5,
+      "contract_index": 14
+    },
+    "text_sha256": "20a583000f2ec7b16038fa027947c07426811d624f0ef2890c666638483ea2d8",
+    "contract_index": 14,
+    "evidence_pages": [
+      6,
+      2,
+      2,
+      6,
+      5,
+      6,
+      6,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Item 10 - BIFAC:2025-104 - Attachment 1 Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2025 are listed in Attachment 1.",
+      "14-Aug-2025 RFP 25022- 6 5 $756,000.00 Boiler replacement Bomben Plumbing and 6 months 35 Shoreham Drive FM PP Heating Ltd.",
+      "3-Jul-2025 RFP 25022- 6 5 $1,447,000.00 Boiler replacement and Bomben Plumbing and 12 months 55 Bleecker Street FM PP make up unit Heating Ltd. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $718,000.00 Boiler replacement and Bomben Plumbing and 8 months 5 Bellevue Crescent FM PP make up unit Heating Ltd. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $1,118,248.00 Boiler replacement and Vanguard Mechanical 6 months 17 Brimley Road FM PP make up unit Inc. replacement",
+      "31-Jul-2025 RFP 25022- 7 6 $1,335,533.00 Boiler replacement Vanguard Mechanical 6 months 1700 Finch Avenue FM PP Inc. East"
+    ],
+    "named_bidder": "Bomben Plumbing and Heating Ltd.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 36,
+      "last_line": 37,
+      "start": 103,
+      "stop": 122
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "b8561cf9a5cca1be3b819767745fdd5e5caad1e52122b36205513f9680ac0fea": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25112-PP row for 859 Dundas Street East records 8 bids submitted and 6 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Dunford-Liscio (Ontario) Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf",
+    "document_sha256": "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3b54e246d1a66dc1f235620dd52bb18e455b9a50dd75f0191198f1de1207830e",
+    "flag": {
+      "reference": "RFP 25112-PP",
+      "declared": 8,
+      "actual": 1,
+      "delta": -7,
+      "contract_index": 21
+    },
+    "text_sha256": "20a583000f2ec7b16038fa027947c07426811d624f0ef2890c666638483ea2d8",
+    "contract_index": 21,
+    "evidence_pages": [
+      7,
+      2,
+      2,
+      7,
+      7
+    ],
+    "evidence": [
+      "# of Total Value of Item 10 - BIFAC:2025-104 - Attachment 1 Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2025 are listed in Attachment 1.",
+      "28-Aug-2025 RFP 25112- 8 6 $677,510.00 Ventilation system Dunford-Liscio 11 months 859 Dundas Street FM PP upgrade (Ontario) Inc. East",
+      "12-Sep-2025 RFP 25112- 8 6 $715,792.00 Ventilation system Dunford-Liscio 11 months 177 Pendrith Street FM PP upgrade (Ontario) Inc."
+    ],
+    "named_bidder": "Dunford-Liscio (Ontario) Inc.",
+    "vendor_column": {
+      "page": 7,
+      "first_line": 23,
+      "last_line": 24,
+      "start": 107,
+      "stop": 122
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "dac4440c791ee3d8b2913ff330c188f980cf9eed83e1663496c449f4420eee66": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25112-PP row for 177 Pendrith Street records 8 bids submitted and 6 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Dunford-Liscio (Ontario) Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf",
+    "document_sha256": "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3b54e246d1a66dc1f235620dd52bb18e455b9a50dd75f0191198f1de1207830e",
+    "flag": {
+      "reference": "RFP 25112-PP",
+      "declared": 8,
+      "actual": 1,
+      "delta": -7,
+      "contract_index": 23
+    },
+    "text_sha256": "20a583000f2ec7b16038fa027947c07426811d624f0ef2890c666638483ea2d8",
+    "contract_index": 23,
+    "evidence_pages": [
+      7,
+      2,
+      2,
+      7,
+      7
+    ],
+    "evidence": [
+      "# of Total Value of Item 10 - BIFAC:2025-104 - Attachment 1 Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2025 are listed in Attachment 1.",
+      "12-Sep-2025 RFP 25112- 8 6 $715,792.00 Ventilation system Dunford-Liscio 11 months 177 Pendrith Street FM PP upgrade (Ontario) Inc.",
+      "28-Aug-2025 RFP 25112- 8 6 $677,510.00 Ventilation system Dunford-Liscio 11 months 859 Dundas Street FM PP upgrade (Ontario) Inc. East"
+    ],
+    "named_bidder": "Dunford-Liscio (Ontario) Inc.",
+    "vendor_column": {
+      "page": 7,
+      "first_line": 28,
+      "last_line": 29,
+      "start": 107,
+      "stop": 121
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "837255eeea0411890d6fb6fa67b3b6030aeb56ac6d8394e148b11c57ff26ee4b": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25270-PP row for 176 The Esplanade records 11 bids submitted and 7 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Proteck Roofing and Sheet Metal. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2026-09/Item%209D%20-%202026-91%20-%20Q2%202026%20Procurement%20Award%20Committee%20Awards%20and%20Revenue%20Contracts%20w%20attach%20%28revised%29.pdf",
+    "document_sha256": "52115d9eb9d0b2b457db5830313605f8f819231d99b4fd74b044017a7cd6dac4",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b3b3273bb34a9c2787293ced6279474608ce05c1c74af777a3f81526b3d75719",
+    "flag": {
+      "reference": "RFP 25270-PP",
+      "declared": 11,
+      "actual": 1,
+      "delta": -10,
+      "contract_index": 2
+    },
+    "text_sha256": "96c69b5e0e8cda20bafc6bb345f209f87d82485e701113e9bb7ea9954774d9e3",
+    "contract_index": 2,
+    "evidence_pages": [
+      4,
+      2,
+      2,
+      4,
+      4,
+      4,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q2 2026 are listed in Attachment 1.",
+      "2-Apr-26 RFP 25270-PP 11 7 $870,814.70 Roof replacement Proteck Roofing and Sheet 3 months 176 The Esplanade Facilities construction phase Metal Management",
+      "2-Apr-26 RFP 25270-PP 11 7 $732,313.20 Roof replacement Proteck Roofing and 3 months Blake-Boultbee Facilities construction phase Sheet Metal Management",
+      "2-Apr-26 RFP 25270-PP 11 7 $1,187,103.00 Roof replacement Nortex Roofing Ltd. 3 months Flemingdon Park Facilities construction phase Management",
+      "5-May-2026 RFP 25270-PP 15 8 $614,771.00 Roof replacement Trinity Roofing Ltd. 3 months 3174 Bathurst Street Facilities construction Management"
+    ],
+    "named_bidder": "Proteck Roofing and Sheet Metal",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 21,
+      "last_line": 22,
+      "start": 142,
+      "stop": 167
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "82fa20c45180f9ff4c5d52296b63047a108b0b7aec372fcabbe74cb7aff13c20": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25270-PP row for Blake-Boultbee records 11 bids submitted and 7 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Proteck Roofing and Sheet Metal. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2026-09/Item%209D%20-%202026-91%20-%20Q2%202026%20Procurement%20Award%20Committee%20Awards%20and%20Revenue%20Contracts%20w%20attach%20%28revised%29.pdf",
+    "document_sha256": "52115d9eb9d0b2b457db5830313605f8f819231d99b4fd74b044017a7cd6dac4",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b3b3273bb34a9c2787293ced6279474608ce05c1c74af777a3f81526b3d75719",
+    "flag": {
+      "reference": "RFP 25270-PP",
+      "declared": 11,
+      "actual": 1,
+      "delta": -10,
+      "contract_index": 3
+    },
+    "text_sha256": "96c69b5e0e8cda20bafc6bb345f209f87d82485e701113e9bb7ea9954774d9e3",
+    "contract_index": 3,
+    "evidence_pages": [
+      4,
+      2,
+      2,
+      4,
+      4,
+      4,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q2 2026 are listed in Attachment 1.",
+      "2-Apr-26 RFP 25270-PP 11 7 $732,313.20 Roof replacement Proteck Roofing and 3 months Blake-Boultbee Facilities construction phase Sheet Metal Management",
+      "2-Apr-26 RFP 25270-PP 11 7 $870,814.70 Roof replacement Proteck Roofing and Sheet 3 months 176 The Esplanade Facilities construction phase Metal Management",
+      "2-Apr-26 RFP 25270-PP 11 7 $1,187,103.00 Roof replacement Nortex Roofing Ltd. 3 months Flemingdon Park Facilities construction phase Management",
+      "5-May-2026 RFP 25270-PP 15 8 $614,771.00 Roof replacement Trinity Roofing Ltd. 3 months 3174 Bathurst Street Facilities construction Management"
+    ],
+    "named_bidder": "Proteck Roofing and Sheet Metal",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 23,
+      "last_line": 24,
+      "start": 146,
+      "stop": 165
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "056f07e727cf3b1c149df143a558ba136f2369cbfd6ab265406ed533076786c1": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25270-PP row for Flemingdon Park records 11 bids submitted and 7 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Nortex Roofing Ltd. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2026-09/Item%209D%20-%202026-91%20-%20Q2%202026%20Procurement%20Award%20Committee%20Awards%20and%20Revenue%20Contracts%20w%20attach%20%28revised%29.pdf",
+    "document_sha256": "52115d9eb9d0b2b457db5830313605f8f819231d99b4fd74b044017a7cd6dac4",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b3b3273bb34a9c2787293ced6279474608ce05c1c74af777a3f81526b3d75719",
+    "flag": {
+      "reference": "RFP 25270-PP",
+      "declared": 11,
+      "actual": 1,
+      "delta": -10,
+      "contract_index": 4
+    },
+    "text_sha256": "96c69b5e0e8cda20bafc6bb345f209f87d82485e701113e9bb7ea9954774d9e3",
+    "contract_index": 4,
+    "evidence_pages": [
+      4,
+      2,
+      2,
+      4,
+      4,
+      4,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q2 2026 are listed in Attachment 1.",
+      "2-Apr-26 RFP 25270-PP 11 7 $1,187,103.00 Roof replacement Nortex Roofing Ltd. 3 months Flemingdon Park Facilities construction phase Management",
+      "2-Apr-26 RFP 25270-PP 11 7 $870,814.70 Roof replacement Proteck Roofing and Sheet 3 months 176 The Esplanade Facilities construction phase Metal Management",
+      "2-Apr-26 RFP 25270-PP 11 7 $732,313.20 Roof replacement Proteck Roofing and 3 months Blake-Boultbee Facilities construction phase Sheet Metal Management",
+      "5-May-2026 RFP 25270-PP 15 8 $614,771.00 Roof replacement Trinity Roofing Ltd. 3 months 3174 Bathurst Street Facilities construction Management"
+    ],
+    "named_bidder": "Nortex Roofing Ltd.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 25,
+      "last_line": 26,
+      "start": 145,
+      "stop": 164
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "6cbb9dfef64eee3509bdd2b22b8e38a251cf1c75bdff076b0d6116aaac101d35": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25270-PP row for 3174 Bathurst Street records 15 bids submitted and 8 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Trinity Roofing Ltd. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2026-09/Item%209D%20-%202026-91%20-%20Q2%202026%20Procurement%20Award%20Committee%20Awards%20and%20Revenue%20Contracts%20w%20attach%20%28revised%29.pdf",
+    "document_sha256": "52115d9eb9d0b2b457db5830313605f8f819231d99b4fd74b044017a7cd6dac4",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b3b3273bb34a9c2787293ced6279474608ce05c1c74af777a3f81526b3d75719",
+    "flag": {
+      "reference": "RFP 25270-PP",
+      "declared": 15,
+      "actual": 1,
+      "delta": -14
+    },
+    "text_sha256": "96c69b5e0e8cda20bafc6bb345f209f87d82485e701113e9bb7ea9954774d9e3",
+    "contract_index": 11,
+    "evidence_pages": [
+      5,
+      2,
+      2,
+      5,
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q2 2026 are listed in Attachment 1.",
+      "5-May-2026 RFP 25270-PP 15 8 $614,771.00 Roof replacement Trinity Roofing Ltd. 3 months 3174 Bathurst Street Facilities construction Management",
+      "2-Apr-26 RFP 25270-PP 11 7 $870,814.70 Roof replacement Proteck Roofing and Sheet 3 months 176 The Esplanade Facilities construction phase Metal Management",
+      "2-Apr-26 RFP 25270-PP 11 7 $732,313.20 Roof replacement Proteck Roofing and 3 months Blake-Boultbee Facilities construction phase Sheet Metal Management",
+      "2-Apr-26 RFP 25270-PP 11 7 $1,187,103.00 Roof replacement Nortex Roofing Ltd. 3 months Flemingdon Park Facilities construction phase Management"
+    ],
+    "named_bidder": "Trinity Roofing Ltd.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 7,
+      "last_line": 8,
+      "start": 115,
+      "stop": 135
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "107448c4020ba80430e263d87e68a1a05e40a881e8d260c12fee0695fa13d37f": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFQ 26018 row for 200 Wellesley Street East records 2 bids submitted and 2 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Black & McDonald Ltd. The same firm appears in the cached bid list. Footnote 2 supersedes the first occurrence, leaving one June 30 record.",
+    "url": "https://torontohousing.ca/sites/default/files/2026-09/Item%209D%20-%202026-91%20-%20Q2%202026%20Procurement%20Award%20Committee%20Awards%20and%20Revenue%20Contracts%20w%20attach%20%28revised%29.pdf",
+    "document_sha256": "52115d9eb9d0b2b457db5830313605f8f819231d99b4fd74b044017a7cd6dac4",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b3b3273bb34a9c2787293ced6279474608ce05c1c74af777a3f81526b3d75719",
+    "flag": {
+      "reference": "RFQ 26018",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "text_sha256": "96c69b5e0e8cda20bafc6bb345f209f87d82485e701113e9bb7ea9954774d9e3",
+    "contract_index": 33,
+    "evidence_pages": [
+      6,
+      2,
+      2,
+      6,
+      6,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q2 2026 are listed in Attachment 1.",
+      "30-Jun-2026 RFQ 26018 2 2 $586,350.00 Hydro vault roof replacement Black & McDonald Ltd. 3 months 200 Wellesley Street East Facilities and repairs Management",
+      "25-Jun-2026 RFQ 26018 2 2 2 $586,350.00 Hydro vault roof replacement Black & McDonald Ltd. 3 months 200 Wellesley Street East Facilities and repairs Management",
+      "2 Included in error. This item was deferred at the June 25, 2026 PAC meeting and was subsequently approved at the June 30, 2026 PAC meeting."
+    ],
+    "named_bidder": "Black & McDonald Ltd.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 29,
+      "last_line": 30,
+      "start": 140,
+      "stop": 161
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The cache labels the bid compliant. The table omits individual compliance results.",
+      "The revised attachment marks the June 25 entry as an error after a deferral. Footnote 2 identifies June 30 as the subsequent approval. The response includes one contract for this reference."
+    ]
+  },
+  "b74fbce2fc819b90ef5bb218dfc42407cc7736325c988c891a29f2c6e4913849": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 26060-PP row for 4301 Kingston Road records 9 bids submitted and 8 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Vanguard Mechanical Inc. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2026-11/item_7e_-_2026-113_-_q3_2026_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf",
+    "document_sha256": "85161ef0b94ffaf52e8f575b5bd442f225adf564dcdc5a3dd665de714c34db44",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "af61801468944baf6afefedbadab82625b3c0cf36c8232beb5447de0f4971a3e",
+    "flag": {
+      "reference": "RFP 26060-PP",
+      "declared": 9,
+      "actual": 1,
+      "delta": -8,
+      "contract_index": 20
+    },
+    "text_sha256": "739563c59d2542b80ac7172e2e817e9055af95ab9aac1814fc1434e8bf30fe5e",
+    "contract_index": 20,
+    "evidence_pages": [
+      5,
+      2,
+      2,
+      5,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC Item 7E - BIFAC:2026-113 - Attachment 1 RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2026 are listed in Attachment 1.",
+      "6-Aug-2026 RFP 26060-PP 9 8 $1,619,500.00 Boiler upgrades Vanguard Mechanical Inc. 8 months 4301 Kingston Road Facilities Management",
+      "3-Sep-2026 RFP 26060-PP 9 8 $924,077.00 Boiler upgrades Trinity Services Ltd. 12 months 495 Wilson Avenue Facilities Management"
+    ],
+    "named_bidder": "Vanguard Mechanical Inc.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 39,
+      "last_line": 40,
+      "start": 108,
+      "stop": 132
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The body uses BIFAC:2026-112 and the attachment uses BIFAC:2026-113. Item 7E and the reference identify this row.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "73f418b531f16afb492414d6c0935c72a771dda0924c7c6d0826abe888b82b30": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 26060-PP row for 495 Wilson Avenue records 9 bids submitted and 8 envelopes opened. PAC requires a response from each selected supplier. The only respondent named for this row is Trinity Services Ltd. The same firm appears in the cached bid list. This finding applies only to this site.",
+    "url": "https://torontohousing.ca/sites/default/files/2026-11/item_7e_-_2026-113_-_q3_2026_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf",
+    "document_sha256": "85161ef0b94ffaf52e8f575b5bd442f225adf564dcdc5a3dd665de714c34db44",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "af61801468944baf6afefedbadab82625b3c0cf36c8232beb5447de0f4971a3e",
+    "flag": {
+      "reference": "RFP 26060-PP",
+      "declared": 9,
+      "actual": 1,
+      "delta": -8,
+      "contract_index": 28
+    },
+    "text_sha256": "739563c59d2542b80ac7172e2e817e9055af95ab9aac1814fc1434e8bf30fe5e",
+    "contract_index": 28,
+    "evidence_pages": [
+      6,
+      2,
+      2,
+      6,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC Item 7E - BIFAC:2026-113 - Attachment 1 RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2026 are listed in Attachment 1.",
+      "3-Sep-2026 RFP 26060-PP 9 8 $924,077.00 Boiler upgrades Trinity Services Ltd. 12 months 495 Wilson Avenue Facilities Management",
+      "6-Aug-2026 RFP 26060-PP 9 8 $1,619,500.00 Boiler upgrades Vanguard Mechanical Inc. 8 months 4301 Kingston Road Facilities Management"
+    ],
+    "named_bidder": "Trinity Services Ltd.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 19,
+      "last_line": 20,
+      "start": 110,
+      "stop": 131
+    },
+    "other_material_issues": [
+      "The cached bid price repeats the selected contract value. Its basis as a submitted price remains unverified.",
+      "The body uses BIFAC:2026-112 and the attachment uses BIFAC:2026-113. Item 7E and the reference identify this row.",
+      "Other rows under this reference concern different sites. Counts can overlap. They cannot be added to infer distinct submissions or firms for the call."
+    ]
+  },
+  "dd26c7e67915a20a598f1fc105ea2c945bd8f0e4919fc79d6d3cef8bbb080f47": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The RFP 25256 row for the fire safety plans records 4 bids submitted and 3 envelopes opened. PAC requires a response from each selected supplier. The row identifies Innovative Fire and Safety Media. Both names appear in the cached bids.",
+    "url": "https://torontohousing.ca/sites/default/files/2026-11/item_7e_-_2026-113_-_q3_2026_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf",
+    "document_sha256": "85161ef0b94ffaf52e8f575b5bd442f225adf564dcdc5a3dd665de714c34db44",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "af61801468944baf6afefedbadab82625b3c0cf36c8232beb5447de0f4971a3e",
+    "flag": {
+      "reference": "RFP 25256",
+      "declared": 4,
+      "actual": 2,
+      "delta": -2
+    },
+    "text_sha256": "739563c59d2542b80ac7172e2e817e9055af95ab9aac1814fc1434e8bf30fe5e",
+    "contract_index": 31,
+    "evidence_pages": [
+      6,
+      2,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC Item 7E - BIFAC:2026-113 - Attachment 1 RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "The contracts, change orders, and direct awards approved by PAC in Q3 2026 are listed in Attachment 1.",
+      "17-Sep-2026 RFP 25256 4 3 $3,347,091.20 Creation and updates of fire ▪Innovative Fire Inc. 3 years with two Various TCHC and TSHC Operations safety plans ▪Safety Media Inc. optional one-year locations extensions"
+    ],
+    "named_bidders": [
+      "Innovative Fire Inc.",
+      "Safety Media Inc."
+    ],
+    "other_material_issues": [
+      "The body uses BIFAC:2026-112 and the attachment uses BIFAC:2026-113. Item 7E and the reference identify this row.",
+      "The single selected amount covers the two named vendors together for TCHC and TSHC. Its allocation to the first cached award has no support in the row."
+    ]
+  },
+  "7ef2a5796a2b3a6427cc22de62026e06d8be2105477058941b0a663f0e4fd14d": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "RFQ 21009-PP reports 7 submissions for Group 2. It explicitly identifies Stracor Inc as the second-lowest submitter for this group. Its name matches the cached bid. The lowest proponent for the group is unnamed.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-04/item_3_-_contractor_award_-_construction_services_for_seven_new_tenant_service_hubs_final1.pdf",
+    "document_sha256": "a0e5689368e8cb39d903cecaccb5d4c73e856a79e1e413bd559c2e79480e1b76",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "8530e5c3d58531de8c874085456fe6088f5d0fa57de0470592f058a2ac94f813",
+    "flag": {
+      "reference": "RFQ 21009-PP (Group 2)",
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "text_sha256": "d87c9ddaa4a4938c771b0e86dfebb21504af54460a28374ee7b221c48f2afa1f",
+    "contract_index": 0,
+    "evidence_pages": [
+      1,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4
+    ],
+    "evidence": [
+      "Contractor Award: Construction Services for Seven New Tenant Service Hubs (RFQ 21009-PP; Groups 2&3)",
+      "Eleven of the submissions priced by the contractors were deemed too high to proceed with a contractor award. An RFQ was re-issued (RFQ 21009-PP) to the pre-qualified roster of Tenant Service Hub contractors, with the objective of receiving more competitive pricing.",
+      "RFQ 21009-PP was issued on January 25, 2021 and closed on March 10, 2021. Seven submissions were received for Group 2 and six submissions were received for Group 3.",
+      "Proponents were able to make a submission for any or all three groups. To ensure capacity to deliver the work, a proponent could only be awarded one of the three groups.",
+      "Stracor Inc. submitted the second-lowest price for Group 2 and Martinway Contracting Ltd. submitted the second-lowest price for Group 3. Both submissions were within 20% of the lowest price submission.",
+      "with the lowest price submission for Group 2 and Group 3 also submitted the lowest price submission for one of the other three groups.",
+      "As a result, Stracor Inc. is recommended for the work for Group 2 and Martinway Contracting Ltd. is recommended for the work for Group 3."
+    ],
+    "named_bidder": "Stracor Inc.",
+    "other_material_issues": [
+      "These are group-specific submissions in the reissued RFQ. Earlier pre-construction pricing belongs to RFP 20123-PP. A supplier could submit for several groups, so group counts cannot establish a distinct supplier total.",
+      "The cached prices repeat proposed contract awards. The public report does not give the lowest proponent’s name for either group."
+    ]
+  },
+  "fcc302537f5c9ad15f68e240ecbc5a41360c4e281b68562c9f5bfa084f059b82": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "RFQ 21009-PP reports 6 submissions for Group 3. It explicitly identifies Martinway Contracting Ltd as the second-lowest submitter for this group. Its name matches the cached bid. The lowest proponent for the group is unnamed.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-04/item_3_-_contractor_award_-_construction_services_for_seven_new_tenant_service_hubs_final1.pdf",
+    "document_sha256": "a0e5689368e8cb39d903cecaccb5d4c73e856a79e1e413bd559c2e79480e1b76",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "8530e5c3d58531de8c874085456fe6088f5d0fa57de0470592f058a2ac94f813",
+    "flag": {
+      "reference": "RFQ 21009-PP (Group 3)",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "text_sha256": "d87c9ddaa4a4938c771b0e86dfebb21504af54460a28374ee7b221c48f2afa1f",
+    "contract_index": 1,
+    "evidence_pages": [
+      1,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4
+    ],
+    "evidence": [
+      "Contractor Award: Construction Services for Seven New Tenant Service Hubs (RFQ 21009-PP; Groups 2&3)",
+      "Eleven of the submissions priced by the contractors were deemed too high to proceed with a contractor award. An RFQ was re-issued (RFQ 21009-PP) to the pre-qualified roster of Tenant Service Hub contractors, with the objective of receiving more competitive pricing.",
+      "RFQ 21009-PP was issued on January 25, 2021 and closed on March 10, 2021. Seven submissions were received for Group 2 and six submissions were received for Group 3.",
+      "Proponents were able to make a submission for any or all three groups. To ensure capacity to deliver the work, a proponent could only be awarded one of the three groups.",
+      "Stracor Inc. submitted the second-lowest price for Group 2 and Martinway Contracting Ltd. submitted the second-lowest price for Group 3. Both submissions were within 20% of the lowest price submission.",
+      "with the lowest price submission for Group 2 and Group 3 also submitted the lowest price submission for one of the other three groups.",
+      "As a result, Stracor Inc. is recommended for the work for Group 2 and Martinway Contracting Ltd. is recommended for the work for Group 3."
+    ],
+    "named_bidder": "Martinway Contracting Ltd.",
+    "other_material_issues": [
+      "These are group-specific submissions in the reissued RFQ. Earlier pre-construction pricing belongs to RFP 20123-PP. A supplier could submit for several groups, so group counts cannot establish a distinct supplier total.",
+      "The cached prices repeat proposed contract awards. The public report does not give the lowest proponent’s name for either group."
+    ]
+  },
+  "c8622823c683554697a04cae04735c4b948f79f825415ec2d27accb8b7298cd5": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "RFP 21010 received two submissions. The report expressly describes Coinamatic’s submission. Sparkle appears as the outgoing incumbent whose machines would be removed. Nothing expressly identifies the second submitter. The cache includes Coinamatic.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-11/item_7c_-_contractor_award-commercial_laundry_apliances_w_attachment_a.pdf",
+    "document_sha256": "11623651819d810b9a2e5948484e8b3bd743fd1204db113201ae09045429eade",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "2fc12c7ed96d2de25c954f8dfa4d45ff3d40fc9112f1ac6e57c8eb225e1bb3d3",
+    "flag": {
+      "reference": "RFP 21010",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "text_sha256": "ee2162b5e852597a4d9a9e31ac57f3a153941da1a5c0cf61dc1d6b11133d95b4",
+    "contract_index": 0,
+    "evidence_pages": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      7
+    ],
+    "evidence": [
+      "to Coinamatic Canada Inc. (“Coinamatic”) for the provision and maintenance of commercial laundry appliances, based on the outcome of Request for Proposal (“RFP”) 21010.",
+      "The commercial laundry services program is currently serviced by Sparkle Solutions Corporation (“Sparkle”)",
+      "RFP 21010 was issued on February 23, 2021 and closed on May 10, 2021. In total, two (2) submissions were received and were evaluated to determine",
+      "Based on industry research and consultations, it was determined that there were only two (2) vendors within the Greater Toronto Area that would able to deliver the requirements of the RFP; these two (2) vendors provided the submissions to the RFP.",
+      "As a result, Coinamatic submitted all required materials and demonstrated capacity to perform the services and is recommended for the work.",
+      "As new laundry appliances are installed by Coinamatic, the incumbent vendor (Sparkle Solutions) will remove the corresponding percentage of laundry appliances."
+    ],
+    "named_bidder": "Coinamatic Canada Inc.",
+    "other_material_issues": [
+      "The source does not identify the two local vendors by name as a pair. Incumbency alone cannot establish a submission. The procurement includes licensing, fees and a revenue share. The committee recommendation was subject to further approvals."
+    ]
+  },
+  "87f087927ef76f757049e73e67e09893c3735f8b4726641ed4100d9fea28c8bf": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank, dates or other fields.",
+    "reason": "The key holder report records three submissions and names Universal as the highest scoring proponent. It confirms this firm’s submitted pricing was discussed on July 4. The cache includes Universal. The seven vendors sent a courtesy notice had submitted on previous calls.",
+    "url": "https://torontohousing.ca/sites/default/files/2023-11/item_9d_-_2023-56_-_vendor_award_key_holder_services_for_toronto_community_housing_r_-_updated.pdf",
+    "document_sha256": "efc95133719960c3b7134f06454b570c0f7da7fdff66c33cf6d74c5890d8a1b6",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "cf164d6534faa1734088e67c65bbb8ade29cc39786385f3000136f4d70603182",
+    "flag": {
+      "reference": "RFP 23061",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "7d1815839232ebefedb08349d8d80ec6db1e416b262c4b609137b644e8182461",
+    "contract_index": 0,
+    "evidence_pages": [
+      1,
+      2,
+      3,
+      3,
+      4
+    ],
+    "evidence": [
+      "to five years based on the outcome of Request for Proposal (“RFP”) 23061.",
+      "The purpose of RFP 23061 is to establish a new agreement to continue to provide Key Holder services on an as needed basis to support the delivery of TCHC’s Capital and Maintenance Programs. The provision of Key Holder services has been separated from Security and Fire Picket services (issued under separate RFP 23062).",
+      "A courtesy email containing a brief background of the request, posting information and links, and key submission timeline information was also sent on the day of posting specifically to seven relevant vendors who submitted on previous RFPs for a similar scope of work.",
+      "The RFQ was issued on April 12, 2023 and closed on May 26, 2023. Three submissions were received. Submissions were evaluated through a three stage process to determine qualified vendors and pricing. Universal Protection Service of Canada Corporation o/a Allied Universal Security Services of Canada is the highest scored proponent.",
+      "A vendor bid confirmation meeting was held with Universal Protection Service of Canada Corporation o/a Allied Universal Security Services of Canada on July 4, 2023 facilitated by Strategic Procurement, and attended by Facilities Management, to confirm their submitted pricing, capacity, timeline and understanding of the scope of work."
+    ],
+    "named_bidder": "Universal Protection Service of Canada Corporation o/a Allied Universal Security Services of Canada",
+    "other_material_issues": [
+      "The procurement paragraph uses RFQ once while the numbered call is labelled RFP. The three evaluation steps concern the same submissions. RFP 23062 is separate. No individual price is approved."
+    ]
+  },
+  "6551fea34553fc2f9faf8ea584062c0bab1dca28b30175d29d9ecfb55875f640": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank or other fields.",
+    "project": "TRCA contract 10033306, original Indian Line Campground sewage replacement RFT",
+    "reason": "The September 18, 2020 closing drew three bid submissions. The report names Rapid Plumbing Inc. for this competition and no other respondent. The annual summary confirms the same contractor, scope and $180,400 amount in its Lowest Bid table, with three vendors and three responses. The later extension adds no new submissions.",
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7417",
+    "document_sha256": "b98fefbfe154107b40e2e9bb155cd4ddc2ab68997d57b6b6b77a30b38d76c948",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "15ed8e3c8b2d5edf18c4f7ec02641653e1dfa68204e64e0cf53063eff93f18fc",
+    "flag": {
+      "reference": "10033306",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "de8b21f9cea46e1b4109446244814f775c7d5973a922cb5f67442fe4752d8469",
+    "contract_index": 0,
+    "named_bidder": "Rapid Plumbing Inc.",
+    "evidence_pages": [
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "evidence": [
+      "RE: CLAIREVILLE CONSERVATION AREA INDIAN LINE CAMPGROUND DUMP STATION SEWAGE SYSTEM REPLACEMENT Extension of Contract No.10033306",
+      "Extension of Contract No.10033306 for General Contractor services for the replacement of the dump station wet well system servicing the Claireville Conservation Area Indian Line Campground in the City of Brampton, Region of Peel.",
+      "WHEREAS Toronto and Region Conservation Authority (TRCA) solicited quotations through a competitive process in 2020 for General Contractor services for the replacement of the dump station wet well system at Claireville Conservation Area Indian Line Campground and awarded contract #10033306 to Rapid Plumbing Inc. for a total of $180,400, plus 20% contingency (approximately $36,080), plus applicable taxes;",
+      "THEREFORE, LET IT BE RESOLVED THAT TRCA staff be directed to further extend contract #10033306 for the replacement of the dump station and wet well system for an additional cost of $47,508, plus applicable taxes, for the total contract value not to exceed $263,988 plus applicable taxes;",
+      "The Request for Tender package was advertised publicly on Biddingo.com on August 26th, 2020. Mandatory site meetings were held on September 2nd at 11:00 a.m. and 1:00 p.m. to accommodate the Provincial guidelines for social distancing. The tender closed on September 18th, 2020 with three bid submissions. Rapid Plumbing Inc. was awarded the work and was approved by the Chief Executive Officer in accordance with TRCA’s procurement policy."
+    ],
+    "other_material_issues": [
+      "The original $180,400 is a contract amount. The additional $47,508 and revised $263,988 are extension figures. The underlying proposal price has not been independently verified.",
+      "Independent corroboration: https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7129#page=18 and https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7233#page=150."
+    ],
+    "supporting_report": {
+      "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7129",
+      "document_sha256": "de2740f10d1167281319172701d08efd9b05cb043b14d5d2e81d27253c4f66df",
+      "text_sha256": "75623c41f307be493bb5eaf26436d350e8759f14df2bb48a39937bf0c3972604",
+      "evidence": [
+        "Attachment 1 ‐ Summary of Procurements Lowest Bid Goods/Services Total Cost (Before Total TRCA Division Project Name Awarded Bidder Contract Cost Contingency Cost Responded Procured Revisions) Vendors (Responsible)",
+        "Construction goods and services for Indian Line Campground improvements to the Rapid Plumbing Inc. $180,400.00 $36,080.00 $216,480.00 3 3 Corporate Services Indian Line Campground sewage system."
+      ],
+      "evidence_pages": [
+        18,
+        18
+      ]
+    }
+  },
+  "bd7b25f661f2b7dc14635aa53a95d6b99f13718153545789b46d83afe04ef05e": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank or other fields.",
+    "project": "TRCA contract 10033306, original Indian Line Campground sewage replacement RFT",
+    "reason": "The September 18, 2020 closing drew three bid submissions. The report names Rapid Plumbing Inc. for this competition and no other respondent. The annual summary confirms the same contractor, scope and $180,400 amount in its Lowest Bid table, with three vendors and three responses. The later extension adds no new submissions.",
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7569",
+    "document_sha256": "ecb1dd2a56b21755472fe4ca02bcdcc766987e45f68ba9f8d5a05a0a028c6626",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "a18c55cf31360f3d779f6aedf81942ea28dcbac9337d3b062f82af04faec70e6",
+    "flag": {
+      "reference": "10033306",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "text_sha256": "8feaf862d8fdccd899feedc6f9bb33467cdebfcda9d87d55aa7af37704611f75",
+    "contract_index": 6,
+    "named_bidder": "Rapid Plumbing Inc.",
+    "evidence_pages": [
+      158,
+      158,
+      158,
+      158,
+      159
+    ],
+    "evidence": [
+      "RES.#B71/21 - CLAIREVILLE CONSERVATION AREA INDIAN LINE CAMPGROUND DUMP STATION SEWAGE SYSTEM REPLACEMENT Extension of Contract No.10033306 for General Contractor services for the replacement of the dump station wet well system servicing the Claireville Conservation Area Indian Line Campground in the City of Brampton, Region of Peel.",
+      "WHEREAS Toronto and Region Conservation Authority (TRCA) solicited quotations through a competitive process in 2020 for General Contractor services for the replacement of the dump station wet well system at Claireville Conservation Area Indian Line Campground and awarded contract #10033306 to Rapid Plumbing Inc. for a total of $180,400, plus 20% contingency (approximately $36,080), plus applicable taxes;",
+      "THEREFORE, LET IT BE RESOLVED THAT TRCA staff be directed to further extend contract #10033306 for the replacement of the dump station and wet well system for an additional cost of $47,508, plus applicable taxes, for the total contract value not to exceed $263,988 plus applicable taxes;",
+      "CARRIED",
+      "The Request for Tender package was advertised publicly on Biddingo.com on August 26th, 2020. Mandatory site meetings were held on September 2nd at 11:00 a.m. and 1:00 p.m. to accommodate the Provincial guidelines for social distancing. The tender closed on September 18th, 2020 with three bid submissions. Rapid Plumbing Inc. was awarded the work and was approved by the Chief Executive Officer in accordance with TRCA’s procurement policy."
+    ],
+    "other_material_issues": [
+      "The original $180,400 is a contract amount. The additional $47,508 and revised $263,988 are extension figures. The underlying proposal price has not been independently verified.",
+      "Independent corroboration: https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7129#page=18 and https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7233#page=150."
+    ],
+    "supporting_report": {
+      "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7129",
+      "document_sha256": "de2740f10d1167281319172701d08efd9b05cb043b14d5d2e81d27253c4f66df",
+      "text_sha256": "75623c41f307be493bb5eaf26436d350e8759f14df2bb48a39937bf0c3972604",
+      "evidence": [
+        "Attachment 1 ‐ Summary of Procurements Lowest Bid Goods/Services Total Cost (Before Total TRCA Division Project Name Awarded Bidder Contract Cost Contingency Cost Responded Procured Revisions) Vendors (Responsible)",
+        "Construction goods and services for Indian Line Campground improvements to the Rapid Plumbing Inc. $180,400.00 $36,080.00 $216,480.00 3 3 Corporate Services Indian Line Campground sewage system."
+      ],
+      "evidence_pages": [
+        18,
+        18
+      ]
+    }
+  },
+  "453d6b14db9aced5a377f9f4320457805d2d3b8a827ee740791afe3b1d57fc37": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices, status, rank or other fields.",
+    "project": "TRCA contract 10036957, original Humber Bay Park East boardwalk, bridges and pond wall RFT",
+    "reason": "The report describes six quality bids and identifies Hobden Construction Company Ltd. A second-ranked bid is mentioned without naming its author. The annual summary independently records six responses for the identical scope, contractor and $2,073,169.27 contract cost under Lowest Bid. The later extension does not add a submission.",
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=18407",
+    "document_sha256": "7ac92ed2ef23525973f241e9f3e101c50678800bb09c81ec4d567b0e28b6f6d8",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "5de48d3ec1df27e323f72890439068d22388a74dfbdb7e19fb24c9b77431388b",
+    "flag": {
+      "reference": "#10036957",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "text_sha256": "2d844ceeb93221afede935cb7e1050ae08e5519efafc4146c96a098582b3efb9",
+    "contract_index": 0,
+    "named_bidder": "Hobden Construction Company Ltd.",
+    "evidence_pages": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      4,
+      4
+    ],
+    "evidence": [
+      "RE: REQUEST FOR EXTENSION OF CONTRACT #10036957 FOR THE HUMBER BAY PARK REVITILIZATION – WETLANDS BOARDWALK PROJECT",
+      "Extension of Contract #10036957 for construction services relating to the construction of a boardwalk, two (2) bridges and a concrete shoreline pond wall for the Humber Bay Park East Revitalization Project.",
+      "AND WHEREAS TRCA entered into Contract #10036957 for the construction of a boardwalk, two (2) bridges and a shoreline pond wall for the Humber Bay Park East Revitalization Project with Hobden Construction Company Ltd. at a total cost not to exceed $2,073,169.27, plus 15% contingency and HST;",
+      "THEREFORE LET IT BE RESOLVED THAT Contract # 10036957 to Hobden Construction Company Ltd. be increased by $1,268,147.70 plus 15% contingency and HST;",
+      "TRCA undertook an extensive Request for Tender (RFT) process reaching over 15 contractors. Six (6) quality bids were received, which would supply all labour, material, supervision and equipment necessary to implement the boardwalk, bridges and pond walls to accompany TRCA’s pond naturalization work. At the Board of Directors meeting held on March 25, 2022 Contract #10036957 was awarded to Hobden Construction Company Ltd., and since that time, TRCA staff have been working with them to implement the infrastructure components that are part of this revitalization project.",
+      "Cost increases associated with the proposed extension to Hobden Construction Company Ltd. to complete the work are still significantly lower then the second ranked bid received when the project was originally",
+      "tendered. The project team consisting of the City of Toronto and their design consultants as well as the TRCA have successfully worked with Hobden and are confident they can complete the project effectively.",
+      "The original contract cost of $2,073,169.27, plus 15% contingency and HST would be increase by $1,268,147.70 plus 15% contingency and HST to support all changes in scope and to complete the project. All costs and increases will be recovered through the service agreement with the City of Toronto and tracked under account code 113-50."
+    ],
+    "other_material_issues": [
+      "The respondents column in the independent annual summary supports the full six, which the word quality alone would not establish. See https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14222#page=8 and https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=14383#page=115.",
+      "The original contract amount is not an independently published bid price. The $1,268,147.70 figure increases that contract. The retrospective RFT outreach to more than 15 contractors is distinct from the 13 vendors in the annual schedule."
+    ],
+    "supporting_report": {
+      "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14222",
+      "document_sha256": "8d0aa1f8ea2a3929600380a320d073fdfa3c1f873b7823fea6b75a21a46b8be3",
+      "text_sha256": "605046a834c159c499d923f2d3863478f45d5f39044fafde661ff5e4b8362d30",
+      "evidence": [
+        "Attachment 1 ‐ Summary of Procurements LOWEST BID Project Name Goods/Services Procured Awarded Bidder Contract Cost Contingency Total Contract Cost Total Responded TRCA Division Cost (Before Revisions) Vendors (Responsible)",
+        "Humber Bay Park East Boardwalk and Bridges Fabrication and installation of a boardwalk, Hobden $2,073,169.27 $310,975.39 $2,384,144.66 13 6 Restoration and two (2) bridges, and a concrete pond wall Construction Infrastructure Company Ltd."
+      ],
+      "evidence_pages": [
+        8,
+        8
+      ]
+    }
+  },
+  "73d52a12ba8d30de96374bd9ae03fec9629f5d82dfecebe02878e7ec7480cc74": {
+    "scope": "count only",
+    "url": "https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-157016.pdf",
+    "document_sha256": "809bc1f7a9333472683f5390609ee73d74720c9664eface4ee99bced26ab16b2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "03eae10340c3a62f8143b6b9df43b0a8804d10e4248ac7d9643e83f2aedbafd7",
+    "flag": {
+      "reference": "Doc2456826157",
+      "declared": 91,
+      "actual": 13,
+      "delta": -78
+    },
+    "text_sha256": "b63d014cfff6ca88e94cf2132c38dc2d1a2dfb3df959ad0b66992648f1ec7e3b",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "The 91 bids cover the whole protective equipment procurement. Table 2 gives 13 for gloves and names all 13 in the same order as the cached bids. The report concerns the gloves award. This subset establishes no bidder lists for the other products.",
+    "named_bidders": [
+      "Blue chip distributors Inc",
+      "Domrex pharma Inc.",
+      "Frontline medical supply ltd",
+      "Logistik unicorp",
+      "Medcancare co.ltd",
+      "Mister chemical ltd.",
+      "Mssltd",
+      "Outdoor outfits limited",
+      "Red ridge development services Inc.",
+      "Sdocca cyber Inc",
+      "Sulde global Inc.",
+      "Bio nuclear (bnd Inc)",
+      "Invest globe"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "Award of Request for Proposal Doc2456826157 to Bio Nuclear Diagnostics Inc for the supply and delivery of Medical, Non-Medical & General Purpose Gloves",
+      "For the supply and delivery of one or more COVID 19 related Personal Protective Equipment (PPE), Hand Sanitizers, and other related supplies",
+      "Number of Bids: Ninety One (91) Overall, Thirteen (13) for Gloves",
+      "Table 2 - Summary of Bids Received for Ariba Doc2456826157",
+      "Blue chip distributors Inc",
+      "Domrex pharma Inc.",
+      "Frontline medical supply ltd",
+      "Logistik unicorp",
+      "Medcancare co.ltd",
+      "Mister chemical ltd.",
+      "Mssltd",
+      "Outdoor outfits limited",
+      "Red ridge development services Inc.",
+      "Sdocca cyber Inc",
+      "Sulde global Inc.",
+      "Bio nuclear (bnd Inc)",
+      "Invest globe"
+    ],
+    "other_material_issues": [
+      "A recommendation in the gloves table alone does not establish a separate award. Prices, statuses and supplier aliases require their own review."
+    ]
+  },
+  "5a8b2b7f9e0261ffd9091914999503a20a290ada9dd1b32fbb1e1e66dd687d84": {
+    "scope": "count only",
+    "url": "https://www.toronto.ca/legdocs/mmis/2024/ba/bgrd/backgroundfile-249229.pdf",
+    "document_sha256": "f5dba410f9fa25f8a5a8de136950654f08cb372a9b68e32bece6a42d5582b0a5",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "60db90706c7f9b042a80640c369098ca3a2f87d32f5f2b738d1bb192eb0e4439",
+    "flag": {
+      "reference": "Doc4645080331",
+      "declared": 2,
+      "actual": 0,
+      "delta": -2
+    },
+    "text_sha256": "c6738ffe247fc590e6918bd0d8c9ffb6f106cad9b673b1f0dcf251cc733bec93",
+    "contract_index": 0,
+    "disposition": "unpublished_bidders",
+    "reason": "Table 2 reports two bids. It directs readers to Confidential Attachment 1 for supplier names. None appear in the public three-page report. The review applies only to the submitted count in that publication.",
+    "evidence_pages": [
+      1,
+      2,
+      2,
+      3
+    ],
+    "evidence": [
+      "Negotiated Request for Proposals Doc4645080331",
+      "Number of Bids: Two (2)",
+      "Table 2: Summary of Bids Received Supplier Name - See Confidential Attachment 1",
+      "Confidential Attachment 1 remain confidential at this time"
+    ],
+    "other_material_issues": [
+      "The reference to Confidential Attachment 1 in the cached award is a placeholder. It does not identify a supplier."
+    ]
   }
 }
