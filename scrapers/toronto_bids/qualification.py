@@ -304,7 +304,7 @@ def _provenance(doc, attempt, extraction, text):
     return issues
 
 
-def _evaluate(doc, attempt, base):
+def _evaluate(doc, attempt, base, *, projection=None):
     row = {"document": doc["id"], "corpus": doc["corpus"],
            "scope_complete": doc.get('scope_complete', True),
            "input_scope": doc.get('input_scope', 'selected document'),
@@ -325,6 +325,9 @@ def _evaluate(doc, attempt, base):
     try:
         extraction = attempt["extraction"]
         row["provenance_issues"] = _provenance(doc, attempt, extraction, (base / doc["text_path"]).read_text())
+        if projection is not None:
+            extraction = projection
+            row['projection_sha256'] = identity(projection)
         source_errors = []
         if doc['corpus'] == 'waterfront':
             actual, source_errors = waterfront_relationships(doc, extraction, base)

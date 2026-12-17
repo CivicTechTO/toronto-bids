@@ -13,6 +13,7 @@ Reference documentation for the Toronto Bids archive and scraper.
 
 ## Extraction & entity resolution
 
+- [Bid price evidence replay](extraction-price-evidence-replay-2026-12-17.md) compares two validation rules on 72 retained Claude responses.
 - [Document extraction](document-extraction.md): LLM extraction corpora, cache, classifier gate, backfill swap rules, and parsing discipline.
 - [Asynchronous Claude batches](claude-batches.md): Batch queuing, hourly collection, lost-receipt recovery, and budget limits.
 - [Supplier entity resolution](supplier-entity-resolution.md): `supplier_key` normalization rules and audit script.

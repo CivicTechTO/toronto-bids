@@ -1,0 +1,47 @@
+{
+  "id": "2026-11-15-sonnet-revised",
+  "cohort_sha256": "ae7a5d53db7dd92daf03ff19f47f379ebf8ddf1ebe3ba5e59dd24dc1d570fb58",
+  "prior_cohort_sha256": "d9bd8f127d77dbd3c6db9ab38ed5dd665c629c77095f6f106565159b98fffeef",
+  "prompt_clarifications_sha256": "339d79d7c6401e2f1eb4f3af12a6679427f3e331993431933a500de0979650c1",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "modes": [
+    "sync",
+    "batch"
+  ],
+  "repeats": 2,
+  "held_out": [
+    "held-ep-av",
+    "held-ep-fence",
+    "held-ep-status",
+    "held-trca-gates",
+    "held-trca-appraisal",
+    "held-zoo-walrus",
+    "held-zoo-energy"
+  ],
+  "regression": [
+    "award-summary",
+    "bd-report",
+    "ep-bus-duct",
+    "ep-negative",
+    "zoo-fence",
+    "composite",
+    "committee",
+    "trca-D01",
+    "trca-D02",
+    "trca-D04"
+  ],
+  "planned_requests": 68,
+  "run_paths": [
+    "runs/2026-11-15-sonnet-revised-sync-1.json",
+    "runs/2026-11-15-sonnet-revised-sync-2.json",
+    "runs/2026-11-15-sonnet-revised-batch-1.json",
+    "runs/2026-11-15-sonnet-revised-batch-2.json"
+  ],
+  "limitations": [
+    "Purposive source-level holdout, not random archive sample.",
+    "Agent-reviewed source labels, not independent human adjudication.",
+    "Held-out sources cover EP, TRCA and Zoo only.",
+    "Prompt frozen from the prior comparison; no tuning after outputs."
+  ]
+}
