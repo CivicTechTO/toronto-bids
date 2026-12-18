@@ -1,0 +1,48 @@
+import json
+
+import pytest
+
+from toronto_bids import cli, config
+from toronto_bids.models import AgencyBid
+from toronto_bids.sources import highland_creek, joint_fuel
+from toronto_bids.store import db
+
+
+@pytest.fixture
+def archive(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(config, "DB_PATH", tmp_path / "bids.sqlite")
+    return tmp_path
+
+
+def test_import_reviewed_links_new_bids_and_reports_counts(archive, monkeypatch, capsys):
+    def import_one(conn, root):
+        assert root == archive
+        buyer = conn.execute("SELECT id FROM buyer WHERE slug=?", ("toronto-transit-commission",)).fetchone()[0]
+        db.upsert_row(conn, AgencyBid(buyer, "123", "A Supplier", source="reviewed"), overwrite=False)
+        return {"agency_bid": 1}
+
+    monkeypatch.setattr(joint_fuel, "import_joint_fuel", import_one)
+    assert cli.main(["import-reviewed", "joint-fuel"]) == 0
+    assert json.loads(capsys.readouterr().out) == {"agency_bid": 1}
+    with db.connect(config.DB_PATH) as conn:
+        assert conn.execute("SELECT supplier_id FROM agency_bid").fetchone()[0] is not None
+
+
+def test_missing_sources_roll_back_buyer_and_facts(archive, capsys):
+    assert cli.main(["import-reviewed", "joint-fuel"]) == 1
+    assert "joint-fuel" in capsys.readouterr().err
+    with db.connect(config.DB_PATH) as conn:
+        for table in ("buyer", "background_pdf", "agency_solicitation", "agency_bid", "agency_award"):
+            assert conn.execute(f"SELECT count(*) FROM {table}").fetchone()[0] == 0
+
+
+def test_city_only_import_has_no_agency_buyer(archive, monkeypatch, capsys):
+    def import_city(conn, root):
+        assert root == archive
+        assert not conn.execute("SELECT 1 FROM buyer").fetchone()
+        return {"bid": 0, "solicitation_link": 0}
+
+    monkeypatch.setattr(highland_creek, "import_highland_creek", import_city)
+    assert cli.main(["import-reviewed", "highland-creek"]) == 0
+    assert json.loads(capsys.readouterr().out) == {"bid": 0, "solicitation_link": 0}
