@@ -4,7 +4,7 @@ import pytest
 
 from toronto_bids import cli, config
 from toronto_bids.models import AgencyBid
-from toronto_bids.sources import highland_creek, joint_fuel
+from toronto_bids.sources import highland_creek, joint_fuel, waterfront_review
 from toronto_bids.store import db
 
 
@@ -15,15 +15,21 @@ def archive(tmp_path, monkeypatch):
     return tmp_path
 
 
-def test_import_reviewed_links_new_bids_and_reports_counts(archive, monkeypatch, capsys):
+@pytest.mark.parametrize("collection,module,function,slug", [
+    ("joint-fuel", joint_fuel, "import_joint_fuel", "toronto-transit-commission"),
+    ("waterfront", waterfront_review, "import_history", "waterfront-toronto"),
+])
+def test_import_reviewed_links_new_bids_and_reports_counts(
+    archive, monkeypatch, capsys, collection, module, function, slug
+):
     def import_one(conn, root):
         assert root == archive
-        buyer = conn.execute("SELECT id FROM buyer WHERE slug=?", ("toronto-transit-commission",)).fetchone()[0]
+        buyer = conn.execute("SELECT id FROM buyer WHERE slug=?", (slug,)).fetchone()[0]
         db.upsert_row(conn, AgencyBid(buyer, "123", "A Supplier", source="reviewed"), overwrite=False)
         return {"agency_bid": 1}
 
-    monkeypatch.setattr(joint_fuel, "import_joint_fuel", import_one)
-    assert cli.main(["import-reviewed", "joint-fuel"]) == 0
+    monkeypatch.setattr(module, function, import_one)
+    assert cli.main(["import-reviewed", collection]) == 0
     assert json.loads(capsys.readouterr().out) == {"agency_bid": 1}
     with db.connect(config.DB_PATH) as conn:
         assert conn.execute("SELECT supplier_id FROM agency_bid").fetchone()[0] is not None

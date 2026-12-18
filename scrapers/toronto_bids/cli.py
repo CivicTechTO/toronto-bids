@@ -315,7 +315,7 @@ def _cmd_enrich_ariba_attachments(args) -> int:
 
 def _reviewed_collections():
     from toronto_bids.linking import archived_calls
-    from toronto_bids.sources import city_panel, city_prices, city_submissions, highland_creek, joint_fuel
+    from toronto_bids.sources import city_panel, city_prices, city_submissions, highland_creek, joint_fuel, waterfront_review
 
     return {
         "joint-fuel": ("toronto-transit-commission", joint_fuel.import_joint_fuel),
@@ -324,6 +324,7 @@ def _reviewed_collections():
         "city-bid-prices": (None, city_prices.import_prices),
         "city-panel-review": (None, city_panel.import_review),
         "city-submissions": (None, city_submissions.import_submissions),
+        "waterfront": ("waterfront-toronto", waterfront_review.import_history),
     }
 
 
