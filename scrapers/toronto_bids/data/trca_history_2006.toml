@@ -1,0 +1,755 @@
+# TRCA 2006 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Committee.
+# D is the 2007 Business Excellence Advisory Board.
+
+[documents]
+244356 = {sha256="159ede190a33c3ca0b85679fb345c66656fa5f8a6934a594afe42b3618c235ad"}
+243104 = {sha256="651b768802b190278227e552afd5293232171320fb908e5653a708f56298f2bd"}
+243131 = {sha256="15a735b2afadc16b168539258a5e4ae917d39638cac42e7cf03d9951a54869a3"}
+276594 = {sha256="2e392ce4ec922b73475d717586a1ca8de56cb4117451d71f9cf94b77b8135aa9"}
+
+# B13/06, pp. 35–36. Ten named qualifiers from 32 submissions. The 42 attendees and later tender
+# are different populations.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=243131&dbid=0#page=35"]
+document = "243131"
+title = "RFPQ – Restoration Services Centre general contractors for RSD06-01"
+posted = "2005-12-07"
+closed = "2006-01-19"
+stage = "Prequalification passed"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Rutherford Contracting Ltd."},
+    {name="Kemp Construction Ltd."},
+    {name="Aveiro Constructors Ltd."},
+    {name="Jasper Construction Corp."},
+    {name="Harbridge + Cross Ltd."},
+    {name="Maple Reinders Constructors Ltd."},
+    {name="Spectre Construction & Management Inc."},
+    {name="Derbtile Construction Inc."},
+    {name="Percon Construction Inc."},
+    {name="Compass Construction Resources Ltd."},
+]
+
+# A29/06, pp. 44–46. The narrative says nine received, but only eight are named in the table and
+# T p. 2. Kemp was late, Derbtile lacked security and Maple Reinders withdrew before closing.
+# Exclude the contingency.
+[items.RSD06-01]
+document = "243104"
+date = "2006-03-24"
+title = "Restoration Services Centre workshop construction"
+closed = "2006-03-03"
+award = ["Percon Construction Inc", "$2,620,000"]
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Aveiro Constructors Ltd.", amount="$2,775,000.00"},
+    {name="Derbtile Construction Inc.", amount="$2,750,000.00", status="disqualified"},
+    {name="Harbridge + Cross Ltd.", amount="$3,250,000.00"},
+    {name="Jasper Construction Corp.", amount="$3,377,000.00"},
+    {name="Kemp Construction Ltd.", status="disqualified"},
+    {name="Percon Construction Inc.", amount="$2,620,000.00", status="compliant"},
+    {name="Rutherford Contracting Ltd.", amount="$2,955,800.00"},
+    {name="Spectre Construction & Management Inc.", amount="$2,714,461.54"},
+]
+
+# A31/06, pp. 47–48. The reviewed amounts differ from T p. 4. The motion resolves the RDS
+# transposition in the rationale. Approval conditional on TWRC concurrence.
+[items.RSD06-02]
+document = "243104"
+date = "2006-03-24"
+title = "Western Beaches Watercourse – Jameson Avenue outfall storm sewer diversion and ancillary work"
+posted = "2006-02-27"
+closed = "2006-03-17"
+award = ["Aecon Construction and Materials Limited", "$704,570.17"]
+header = "Bids received"
+hst_unspecified = true
+bids = [
+    {name="Aecon Construction and Materials Limited", amount="$704,570.17", status="compliant"},
+    {name="Clearway", amount="$880,819.00"},
+    {name="Dig-Con International Limited", amount="$1,180,740.00"},
+    {name="Drainstar Contracting Limited", amount="$2,111,670.00"},
+]
+
+# A72/06, pp. 79–80, conditional on TWRC approval. B33/06, p. 129 lists ten tenders from 18
+# packages.
+[items.RSD06-10]
+document = "243104"
+bid_document = "243131"
+date = "2006-04-28"
+title = "Port Union Waterfront – Highland Creek pedestrian bridge construction, delivery and installation"
+award = ["Dig-Con International Limited", "$619,695.00"]
+header = "Total (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dig-Con International Limited", amount="$619,695.00", status="compliant"},
+    {name="Jarlian Construction", amount="$623,595.00"},
+    {name="G.C. Romano Sons Limited", amount="$629,510.00"},
+    {name="Bridgecon Construction", amount="$653,801.39"},
+    {name="Elirpa Construction & Materials Ltd.", amount="$672,941.23"},
+    {name="Underground Services (1983) Ltd.", amount="$695,925.00"},
+    {name="Marbridge Construction Ltd.", amount="$707,220.00"},
+    {name="Bob Hendricksen Construction", amount="$790,850.00"},
+    {name="McPherson-Andrews Contracting Ltd.", amount="$828,852.00"},
+    {name="Soncin Construction Corporation", amount="$831,350.00"},
+]
+
+# Meeting 9/06, p. 8. Four quotations by two delivery methods. The table does not specify the
+# unit.
+[items.RSD06-04]
+document = "244356"
+title = "Tommy Thompson Park – supply and delivery of 19 mm crusher run limestone"
+stage = "Quotation opening"
+header = "19 mm crusher run limestone"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$17.31", lot="Trailers"},
+    {name="Dufferin Aggregates", amount="$20.02", lot="Triaxle"},
+    {name="James Dick Construction Limited", amount="$17.25", lot="Trailers"},
+    {name="James Dick Construction Limited", amount="$20.05", lot="Triaxle"},
+    {name="Lafarge Construction Materials", amount="$14.52", lot="Trailers"},
+    {name="Lafarge Construction Materials", amount="$16.92", lot="Triaxle"},
+    {name="Nelson Aggregate Co.", amount="$17.20", lot="Trailers"},
+    {name="Nelson Aggregate Co.", amount="$18.50", lot="Triaxle"},
+]
+
+# Meeting 9/06, p. 8. Four quotations by two delivery methods. The table does not specify the
+# unit.
+[items.RSD06-05]
+document = "244356"
+title = "Tommy Thompson Park – supply and delivery of limestone screenings"
+stage = "Quotation opening"
+header = "Limestone screenings"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$13.43", lot="Trailers"},
+    {name="Dufferin Aggregates", amount="$16.13", lot="Triaxle"},
+    {name="James Dick Construction Limited", amount="$14.60", lot="Trailers"},
+    {name="James Dick Construction Limited", amount="$17.40", lot="Triaxle"},
+    {name="Lafarge Construction Materials", amount="$12.19", lot="Trailers"},
+    {name="Lafarge Construction Materials", amount="$15.86", lot="Triaxle"},
+    {name="Nelson Aggregate Co.", amount="$13.31", lot="Trailers"},
+    {name="Nelson Aggregate Co.", amount="$14.61", lot="Triaxle"},
+]
+
+# B88/06, pp. 507–508. The reviewed comparison gives rates per tonne. The motion approves 7,000
+# tonnes at the triaxle rate.
+[items.RSD06-11]
+document = "243131"
+date = "2006-07-07"
+title = "Port Union Waterfront – supply and delivery of 50–150 mm cobble stone"
+award = ["Dufferin Aggregates", "$169,750"]
+header = "Bid per tonne (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$20.63", lot="By Trailer"},
+    {name="Dufferin Aggregates", amount="$24.25", status="compliant", lot="By Triaxle"},
+    {name="Glen Windrem Trucking", amount="$26.27", lot="By Trailer"},
+    {name="Glen Windrem Trucking", amount="$27.27", lot="By Triaxle"},
+    {name="Nelson Aggregate Co.", amount="$26.52", lot="By Trailer"},
+    {name="Nelson Aggregate Co.", amount="$29.67", lot="By Triaxle"},
+]
+
+# Meeting 10/06, p. 11. Second pricing column for the smaller cobble size.
+[items.RSD06-12]
+document = "244356"
+title = "Port Union Waterfront – supply and delivery of 25–75 mm cobble stone"
+stage = "Tender opening"
+header = "Cobble stone (25–75 mm)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$19.63", lot="Trailers"},
+    {name="Dufferin Aggregates", amount="$23.25", lot="Triaxle"},
+    {name="Glenn Windrem Trucking", amount="$26.27", lot="Trailers"},
+    {name="Glenn Windrem Trucking", amount="$27.27", lot="Triaxle"},
+    {name="Waynco Limited (Nelson Aggregate Co.)", amount="$25.44", lot="Trailers"},
+    {name="Waynco Limited (Nelson Aggregate Co.)", amount="$28.59", lot="Triaxle"},
+]
+
+# B96/06, p. 593. Bid column and approved construction amount exclude the original and reduced
+# contingency allowances.
+[items.RSD06-15]
+document = "243131"
+date = "2006-08-11"
+title = "Black Creek Pioneer Village – Roblin’s Mill water flume restoration"
+award = ["HN Construction Ltd.", "$171,000"]
+header = "Bid (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="J.D. Strachan Construction Ltd.", amount="$188,300"},
+    {name="HN Construction Ltd.", amount="$171,000"},
+]
+
+# B89/06, pp. 508–509. Twelve prices, including the rejected C. Valley bond. Staff returned a
+# further late submission from Gazzola unopened.
+[items.RSD06-16]
+document = "243131"
+date = "2006-07-07"
+title = "Port Union Waterfront – pathway paving"
+award = ["Furfari Paving Co. Ltd.", "$146,800"]
+header = "Bid (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Furfari Paving Co. Ltd.", amount="$146,800.00", status="compliant"},
+    {name="IPAC Paving", amount="$154,500.00"},
+    {name="Ashland Paving", amount="$155,858.00"},
+    {name="Melrose Paving Company Limited", amount="$156,230.00"},
+    {name="D. Crupi & Sons Ltd.", amount="$158,850.00"},
+    {name="C. Valley Paving", amount="$173,880.00", status="disqualified"},
+    {name="Royalcrest Paving & Contracting Ltd.", amount="$176,250.00"},
+    {name="IL Duca Construction", amount="$183,500.00"},
+    {name="Aurostar Paving", amount="$184,950.00"},
+    {name="Mopal Construction Limited", amount="$186,000.00"},
+    {name="Dig-Con International", amount="$203,520.00"},
+    {name="Serve Construction Ltd.", amount="$271,440.00"},
+    {name="Gazzola Paving", status="disqualified"},
+]
+
+# Meetings 14–15/06, pp. 23 and 25. A332/06, p. 340 names Atlas Fence West for the re-tender
+# amount. Keep Atlas Fence Toronto as printed at opening.
+[items.RSD06-13]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "Port Union Waterfront – supply and installation of chain link fence"
+award = ["Atlas Fence West Inc.", "$94,600.00"]
+stage = "Tender opening"
+header = "Total (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Roma Fence Ltd.", amount="$203,400", lot="Meeting 14/06"},
+    {name="Atlas Fence Toronto Ltd.", amount="$94,600.00", lot="Meeting 15/06", stage="Re-tender opening"},
+    {name="Roma Fence Ltd.", amount="$160,200.00", lot="Meeting 15/06", stage="Re-tender opening"},
+]
+
+# B131–132/06, pp. 801–803. Two bidders priced two options at T p. 21. The motion gives a lower
+# estimate after disposal savings. The amendment leaves the amount unchanged.
+[items.RSD06-25]
+document = "243131"
+bid_document = "244356"
+date = "2006-10-13"
+title = "Coatsworth Cut – Ashbridge’s Bay Park maintenance dredging"
+award = ["The Ontario Construction Company Ltd.", "$188,275"]
+stage = "Tender opening"
+header = "Option total"
+hst_unspecified = true
+bids = [
+    {name="Galcon Marine Ltd.", amount="$390,663", lot="Option A"},
+    {name="Galcon Marine Ltd.", amount="$415,149", lot="Option B"},
+    {name="Ontario Construction Company Ltd.", amount="$262,811.10", lot="Option A"},
+    {name="Ontario Construction Company Ltd.", amount="$300,218.50", lot="Option B"},
+]
+
+# A192/06, p. 167. Use all six rates at T p. 22. The B105/06 comparison on p. 615 confirms the
+# unit basis but omits Lafarge without a stated disposition.
+[items.RSD06-27]
+document = "243104"
+bid_document = "244356"
+date = "2006-09-29"
+title = "Mimico Waterfront Linear Park – 6,000 tonnes of 3–5 tonne armour stone"
+award = ["Dufferin Aggregates Ltd.", "$263,460"]
+stage = "Tender opening"
+header = "Total per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$43.91"},
+    {name="Glenn Windrem Trucking", amount="$54.60"},
+    {name="J.C. Rock", amount="$57.00"},
+    {name="Lafarge Canada Inc.", amount="$102.92"},
+    {name="Nelson Aggregate Co.", amount="$68.58"},
+    {name="P.D. Brooks Haulage and Construction", amount="$48.94"},
+]
+
+# B111/06, pp. 692–693. The reviewed table has all six subtotals for 4,000 tonnes.
+[items.RSD06-28]
+document = "243131"
+date = "2006-09-08"
+title = "Mimico Waterfront Linear Park – 4,000 tonnes of 300–600 mm rip rap stone"
+award = ["Nelson Aggregate Co.", "$102,120"]
+header = "Subtotal (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates Ltd.", amount="$121,800"},
+    {name="P.D. Brooks Haulage & Construction", amount="$129,480"},
+    {name="Glenn Windrem Trucking", amount="$132,320"},
+    {name="J.C. Rock Ltd.", amount="$136,000"},
+    {name="Nelson Aggregate Co.", amount="$102,120", status="compliant"},
+    {name="Lafarge Canada Inc.", amount="$194,880"},
+]
+
+# Meetings 12 and 17/06, pp. 16 and 30. No offer at the first opening. A332/06, p. 340 lists
+# Waynco for Wicksteed, 150–300 mm.
+[items.RSD06-29]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "Wicksteed erosion control – 1,900 tonnes of 150–300 mm round stone"
+award = ["Waynco Ltd.", "$72,352.00"]
+stage = "Tender opening"
+header = "Total per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Waynco", amount="$38.08"},
+]
+
+# Meeting 12/06, p. 16. One price, one no bid. The table gives no unit.
+[items.RSD06-30]
+document = "244356"
+title = "Wicksteed erosion control – 250–600 mm round stone"
+stage = "Tender opening"
+header = "Total"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$28.24"},
+]
+
+# Meeting 12/06, p. 16. One price, one no bid. A332/06, p. 340 specifies 470 tonnes and the
+# contract number.
+[items.RSD06-31]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "Wicksteed erosion control – 470 tonnes of 75–200 mm round stone"
+award = ["Dufferin Aggregates", "$10,081.50"]
+stage = "Tender opening"
+header = "Total"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$21.45"},
+]
+
+# Meeting 13/06, p. 19. A332/06, p. 340 specifies the contract number and size. See also the
+# separate RSD06-48 opening.
+[items.RSD06-32]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "East Channel maintenance – 1,200 tonnes of 600–750 mm round stone"
+award = ["James Dick Construction Ltd.", "$24,000.00"]
+stage = "Tender opening"
+header = "Total (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="James Dick Construction Ltd.", amount="$20.00"},
+]
+
+# Meeting 16/06, pp. 26–27. A332/06, p. 340 groups two awards under RSD06-37. This is the
+# 5,000-tonne line.
+[items.RSD06-37]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "Tommy Thompson Park trail – 5,000 tonnes of 19 mm crusher run limestone"
+award = ["Lafarge Canada Inc.", "$78,300.00"]
+stage = "Tender opening"
+header = "Total per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$20.02"},
+    {name="James Dick Construction Ltd.", amount="$19.15"},
+    {name="Lafarge Canada Inc.", amount="$15.66"},
+    {name="Nelson Aggregate Co.", amount="$18.12"},
+]
+
+# Meeting 16/06, pp. 26–27 assigns the screenings to RSD06-38. The second line grouped under
+# RSD06-37 in A332/06, p. 340 matches the material, 2,000 tonnes and Lafarge at $14.04/t.
+[items.RSD06-38]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "Tommy Thompson Park trail – 2,000 tonnes of limestone screenings"
+award = ["Lafarge Canada Inc.", "$28,080.00"]
+stage = "Tender opening"
+header = "Total per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$16.31"},
+    {name="James Dick Construction Ltd.", amount="$16.40"},
+    {name="Lafarge Canada Inc.", amount="$14.04"},
+    {name="Nelson Aggregate Co.", amount="$14.88"},
+]
+
+# Meeting 16/06, pp. 26 and 28 and A332/06, p. 340 by site and material. Omit no bids. The
+# opening notes uncertified J.C. Rock cheques without stating disqualification.
+[items.RSD06-39]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "Guildwood Parkway – 0.5–1.0 tonne armour stone"
+award = ["J.C. Rock Ltd.", "$51,000.00"]
+stage = "Tender opening"
+header = "0.5–1.0 tonne armour stone"
+hst_unspecified = true
+bids = [
+    {name="Glenn Windrem Trucking", amount="$52.08"},
+    {name="J.C. Rock Ltd.", amount="$51.00"},
+    {name="Lafarge Construction Materials", amount="$108.94"},
+    {name="PD Brooks and Haulage", amount="$58.65"},
+]
+
+# Meeting 16/06, pp. 26 and 28 and A332/06, p. 340 by site and material. Omit no bids. The
+# opening notes uncertified J.C. Rock cheques without stating disqualification.
+[items.RSD06-41]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "Guildwood Parkway – 300–600 mm rip rap stone"
+award = ["J.C. Rock Ltd.", "$64,000.00"]
+stage = "Tender opening"
+header = "300–600 mm rip rap stone"
+hst_unspecified = true
+bids = [
+    {name="Glenn Windrem Trucking", amount="$32.76"},
+    {name="J.C. Rock Ltd.", amount="$25.60"},
+    {name="Lafarge Construction Materials", amount="$56.16"},
+    {name="Nelson Aggregate Co.", amount="$29.05"},
+    {name="PD Brooks and Haulage", amount="$32.98"},
+]
+
+# Meeting 16/06, pp. 26 and 28 and A332/06, p. 340 by site and material. Omit no bids. The
+# opening notes uncertified J.C. Rock cheques without stating disqualification.
+[items.RSD06-42]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "345 Beechgrove – 2–4 tonne armour stone"
+award = ["P.D. Brooks", "$38,752.00"]
+stage = "Tender opening"
+header = "2–4 tonne armour stone"
+hst_unspecified = true
+bids = [
+    {name="Glenn Windrem Trucking", amount="$48.99"},
+    {name="J.C. Rock Ltd.", amount="$49.44"},
+    {name="Lafarge Construction Materials", amount="$108.94"},
+    {name="PD Brooks and Haulage", amount="$48.44"},
+]
+
+# B133/06, p. 803. Four priced subtotals from six invitations. T p. 28 shows no bid by Nelson.
+[items.RSD06-40]
+document = "243131"
+date = "2006-10-13"
+title = "Guildwood Parkway – 3,000 tonnes of 4–6 tonne armour stone"
+award = ["Glenn Windrem Trucking", "$137,280"]
+header = "Subtotal (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Glenn Windrem Trucking", amount="$137,280"},
+    {name="P.D. Brooks and Haulage", amount="$146,820"},
+    {name="J.C. Rock Ltd.", amount="$148,320"},
+    {name="Lafarge Construction Materials", amount="$326,820"},
+]
+
+# Meeting 18/06, p. 33 and A332/06, p. 340. The Westleigh Crescent site, dimensions, supplier,
+# tonnage and rate agree.
+[items.RSD06-46]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "Westleigh Crescent – 1,100 tonnes of 250–600 mm round stone"
+award = ["Dufferin Aggregates", "$36,278.00"]
+stage = "Tender opening"
+header = "Total per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$32.98"},
+    {name="Glenn Windrem Trucking", amount="$40.36"},
+    {name="Waynco Limited", amount="$45.90"},
+]
+
+# B162/06, pp. 972–973. The approved total includes the $5,000 contingency. See also T p. 36.
+[items.RSD06-09]
+document = "243131"
+date = "2006-12-01"
+title = "Wicksteed Avenue erosion control – E.T. Seton Park pedestrian bridge"
+award = ["Civil Underground & Excavating Company Limited", "$139,500"]
+header = "Total including contingency"
+hst_unspecified = true
+bids = [
+    {name="Somerville Construction", amount="$178,650"},
+    {name="Civil Underground & Excavating Company Limited", amount="$139,500", status="compliant"},
+]
+
+# Meeting 20/06, p. 38 and A332/06, p. 341. Two entries repeat the East Don project, 1,200
+# tonnes, size, supplier and amount. Count once. The printed award equals the other bidder’s
+# rate times quantity.
+[items.RSD06-48]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "East Don Channel maintenance – 1,200 tonnes of 600–750 mm round stone"
+award = ["Glenn Windrem Trucking", "$47,340.00"]
+stage = "Tender opening"
+header = "Bid total per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Ltd.", amount="$39.45"},
+    {name="Glenn Windrem Trucking", amount="$45.24"},
+]
+
+# Meeting 13/06, p. 19 and A332/06, p. 340. The first hydraulic dump box truck matches Bramview
+# and the amount.
+[items.FM06-05]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "One new 2007 4×4 chassis cab truck with hydraulic dump box"
+award = ["Bramview Ford Ltd.", "$57,638.00"]
+stage = "Tender opening"
+header = "Bid (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Al Palladini's Pine Tree Lincoln Mercury", amount="$58,543.00"},
+    {name="Bramview Ford Inc.", amount="$57,638.00"},
+    {name="Dixie Ford Sales", amount="$58,865.00"},
+]
+
+# Meeting 18/06, p. 32 and A332/06, p. 340. Hybrid vehicle, supplier and amount match.
+[items.FM2006-09]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "One new 2007 hybrid automobile"
+award = ["Brimell Motors Toyota", "$30,508.00"]
+stage = "Tender opening"
+header = "Bid (excluding taxes)"
+hst_unspecified = true
+bids = [
+    {name="Brimell Toyota", amount="$30,508.00"},
+    {name="Maple Toyota", amount="$30,848.00"},
+    {name="Wietzes Motors", amount="$30,990.00"},
+]
+
+# Meeting 18/06, p. 32 and A332/06, p. 340. The second hydraulic dump box truck matches Yonge
+# Steeles and the amount.
+[items.FM2006-10]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "One new 2007 4×4 chassis cab truck with hydraulic dump box"
+award = ["Yonge Steeles Ford Lincoln Sales Limited", "$57,420.00"]
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Bramview Ford Sales", amount="$60,385.00"},
+    {name="Dixie Ford Sales", amount="$59,135.00"},
+    {name="Erinwood Ford", amount="$57,731.00"},
+    {name="Yonge Steeles Ford Lincoln Sales", amount="$57,420.00"},
+]
+
+# Meeting 19/06, p. 35 and A332/06, p. 341. Two crew cab trucks, one price.
+[items.FM06-08]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "Two new 2007 4×4 crew cab trucks"
+award = ["Number 7 Honda Sales Ltd.", "$67,158.00"]
+stage = "Tender opening"
+header = "Bid (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Classic Honda", amount="$69,442"},
+    {name="Number 7 Honda", amount="$67,158"},
+    {name="Richmond Hill Honda", amount="$70,100"},
+]
+
+# Meeting 19/06, p. 35 and A332/06, p. 341. Marvin Starr’s opening price is one dollar below the
+# cargo van approval.
+[items.FM06-11]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "One new 2007 heavy duty cargo van"
+award = ["Marvin Starr Inc.", "$25,033.00"]
+stage = "Tender opening"
+header = "Bid (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Colonial Chevrolet Ltd.", amount="$25,599"},
+    {name="Foster Pontiac Buick GMC", amount="$25,162"},
+    {name="Golden Mile", amount="$25,944"},
+    {name="Humberview GMC Truck Centre", amount="$25,054"},
+    {name="Marvin Starr Pontiac Buick Cadillac Inc.", amount="$25,032"},
+    {name="Popham Pontiac Buick GMC Corp.", amount="$25,804"},
+]
+
+# Meeting 19/06, p. 36 and A332/06, p. 341. The register names Humberview for the pickup despite
+# a lower opening price from Marvin Starr.
+[items.FM06-14]
+document = "244356"
+award_document = "243104"
+award_date_unreported = true
+title = "One new 2006 4×4 extended cab pickup truck"
+award = ["Humberview Motors Inc.", "$26,091.00"]
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Colonial Chevrolet Ltd.", amount="$26,491"},
+    {name="Foster Pontiac Buick GMC", amount="$26,204"},
+    {name="Golden Mile", amount="$26,916"},
+    {name="Humberview GMC Truck Centre", amount="$26,091"},
+    {name="Marvin Starr Pontiac Buick Cadillac Inc.", amount="$25,717"},
+    {name="Popham Pontiac Buick GMC Corp.", amount="$26,876"},
+]
+
+# Meeting 21/06, pp. 39–40, held February 9, 2007. Use the table reference. C42/07, D pp. 140
+# and 142 matches the loader, supplier and price.
+[items.FM2007-02]
+document = "244356"
+award_document = "276594"
+award_date_unreported = true
+title = "One new John Deere loader/tractor"
+award = ["Tractor Turf and Trail Co. Ltd.", "39,735.00"]
+stage = "Tender opening"
+header = "Bid (excluding taxes)"
+hst_unspecified = true
+bids = [
+    {name="Hutchinson Farm Supply Inc.", amount="$43,400.00"},
+    {name="Keswick Rental Sales & Services", amount="$39,987.48"},
+    {name="Nobleton Farm Service Ltd.", amount="$42,900.00"},
+    {name="Tractor Turf & Trail Company", amount="$39,735.00"},
+]
+
+# B20/06, pp. 99–101. The p. 100 comparison appears twice and includes one late tender. Two
+# other invitees did not submit.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=243131&dbid=0#page=99"]
+document = "243131"
+date = "2006-03-03"
+title = "5 Shoreham Drive – supply and installation of alternate power source"
+award = ["Rogol Electric Company Ltd.", "$179,900"]
+header = "Bid (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Comstock Canada Ltd.", status="disqualified"},
+    {name="Rogol Electric Company Ltd.", amount="$179,900.00", status="compliant"},
+    {name="Systm Electrical & Communication Services Inc.", amount="$193,300.00"},
+]
+
+# B21/06, pp. 101–102. The Toronto Star advertisement and approval both fall in 2006. Of 29
+# packages sent, two tender totals are printed.
+[items.CA05-08]
+document = "243131"
+date = "2006-03-03"
+title = "Albion Hills Conservation Area – five recreational vehicles"
+posted = "2006-01-12"
+award = ["Leisure Time Park & Trailer Sales Inc.", "$124,583.40"]
+header = "Total price (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Leisure Time Park & Trailer Sales", amount="$124,583.40", status="compliant"},
+    {name="McKenzie RV Trailers", amount="$130,140.00"},
+]
+
+# A131/06, p. 117 and B65/06, pp. 276–277. Two quotes, two declines and one non-response.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=243104&dbid=0#page=117"]
+document = "243104"
+bid_document = "243131"
+date = "2006-06-23"
+title = "Humber Report Card – public opinion survey and market research"
+award = ["Pollara Strategic Public Opinion and Market Research", "$22,500"]
+stage = "Quotation submissions"
+header = "Quote received (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Ipsos Reid Group", amount="$35,750"},
+    {name="Pollara Strategic Market Research", amount="$22,500"},
+]
+
+# B110/06, pp. 690–692. Four-month comparison, five-month approval inclusive of USL expenses.
+# Exclude the two-month contingency. Billing through RSD05-31 does not make these its
+# construction bids.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=243131&dbid=0#page=690"]
+document = "243131"
+date = "2006-09-08"
+title = "Don River Bridge and Bala Underpass – air quality monitoring"
+award = ["Caledon Industrial Hygiene Inc. and Cannington Group", "$100,856.00"]
+stage = "Quotation submissions"
+header = "Quote for four months (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="SENES", amount="$163,100.00"},
+    {name="Golders", amount="$461,500.00"},
+    {name="Cannington/Caledon", amount="$75,081.60"},
+]
+
+# B112/06, pp. 693–696. The CAO approved on August 25. Three of five writers responded. Use
+# their totals, excluding daily or hourly rates.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=243131&dbid=0#page=693"]
+document = "243131"
+date = "2006-08-25"
+title = "Writing the 2007 Toronto and Region Remedial Action Plan progress report"
+award = ["Kidd Consulting", "$13,500"]
+stage = "Quotation submissions"
+header = "Total cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Suzanne Barrett", amount="$12,675.00"},
+    {name="William M. Glenn", amount="$9100.00", header="Total cost"},
+    {name="Joanna Kidd", amount="$13,500.00"},
+]
+
+# B141/06, pp. 813–814. The CAO approved on September 27. Preserve the two commas in Universal’s
+# price and leave its numeric value unknown.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=243131&dbid=0#page=813"]
+document = "243131"
+date = "2006-09-27"
+title = "5 Shoreham Drive – front door replacement"
+award = ["Superior Lock and Safe", "$16,500.00"]
+stage = "Quotation submissions"
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Superior Lock & Safe", amount="$16,500.00"},
+    {name="Security Centre", amount="$17,845.26"},
+    {name="Universal Door & Equipment Ltd.", amount="$14,292,50"},
+]
+
+# B130/06, pp. 800–801. Teknion manufactures and SCI supplies and installs. Keep one combined
+# supplier as in the comparison and recommendation, excluding the contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=243131&dbid=0#page=800"]
+document = "243131"
+date = "2006-10-13"
+title = "Restoration Services Centre – office furnishings"
+award = ["Teknion/SCI Interiors Limited", "$119,177.98"]
+stage = "Quotation submissions"
+header = "Quote (8% PST included, GST extra)"
+hst_unspecified = true
+bids = [
+    {name="Teknion/SCI Interiors", amount="$119,177.98"},
+    {name="Steelcase/POI Business Interiors", amount="$137,770.20"},
+]
+
+# B150/06, pp. 891–893. The design competition had 17 entries. Only the winner’s subsequent fee
+# proposal is identified. The motion sets separate expense and contingency allowances.
+[items.RSD06-49]
+document = "243131"
+date = "2006-11-03"
+title = "Kortright Centre – architectural services for the Archetype Sustainable House"
+award = ["Building Blocks partnership", "$125,000"]
+stage = "Proposal submissions"
+header = "Fee proposal, price unreported"
+hst_unspecified = true
+bids = [
+    {name="Building Blocks partnership"},
+]
+
+# B179/06, pp. 1038–1040. RFP sent to 11 firms on December 21, 2006. Four proposals cover all 26
+# arenas including GST. Split awards are plus applicable taxes.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=243131&dbid=0#page=1038"]
+document = "243131"
+date = "2007-01-19"
+title = "Mayors’ Megawatt Challenge – energy audits for 26 arenas"
+closed = "2007-01-10"
+lot_awards = [
+    {lot="15 arenas", name="Toronto Hydro Energy Services", amount="$59,042.00"},
+    {lot="11 arenas", name="Finn Projects", amount="$59,500.00"},
+]
+stage = "Proposal submissions"
+header = "Proposal for 26 arenas (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Toronto Hydro Energy Services", amount="$100,013"},
+    {name="Finn Projects", amount="$155,608"},
+    {name="Byrne Engineering Inc.", amount="$218,996"},
+    {name="Mann Engineering Ltd.", amount="$272,918"},
+]

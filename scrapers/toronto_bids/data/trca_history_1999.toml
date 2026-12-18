@@ -1,0 +1,798 @@
+# TRCA 1999 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Sub-Committee.
+# J is the Watershed Management Advisory Board.
+# E is the 2000 Executive Committee book.
+
+[documents]
+194783 = {sha256="9b78671288a396921a04886bd5b9b0d2726ed14fbe468374d193cead21645282"}
+194654 = {sha256="df7babd0f29b57ee44af0112e983cdaf0093988d7a2f9210a7dffe4e3e1d322e"}
+194657 = {sha256="88d56957eab7293e9dc29bd03cf41bff03abae7d4b1b9e4302e7d80e23dd18ab"}
+194740 = {sha256="5606a6d9b8b72f13e96a856775b239cccaee4c08f04316ce95fa7ce16ab8274f"}
+201772 = {sha256="0ec400d15f59088cb7298b6fee9924904e98763ed393d97d992271cd4c2f8551"}
+
+# B18/99, p. 64. T p. 3 gives five bids and eleven prices per tonne. Lee’s tractor-trailer rate
+# is $6.20. Use the conditional estimated total for the award.
+[items.ES99-01]
+document = "194657"
+bid_document = "194783"
+date = "1999-02-12"
+title = "Tommy Thompson Park – supply and delivery of sand fill to Embayment A"
+award = ["Lee Sand and Gravel Limited", "$31,000"]
+stage = "Tender opening"
+header = "Unit price per tonne"
+hst_unspecified = true
+bids = [
+    {name="Lee Sand & Gravel", amount="$7.20", lot="Tandem truck"},
+    {name="Vicdom Sand & Gravel (Ontario) Ltd.", amount="$13.10", lot="Tandem truck"},
+    {name="Lee Sand & Gravel", amount="$7.20", lot="Triaxle truck"},
+    {name="James Dick Construction Ltd.", amount="$9.50", lot="Triaxle truck"},
+    {name="Sandhill Aggregates", amount="$7.12", lot="Triaxle truck"},
+    {name="Vicdom Sand & Gravel (Ontario) Ltd.", amount="$10.45", lot="Triaxle truck"},
+    {name="Lee Sand & Gravel", amount="$6.20", lot="Tractor-trailer"},
+    {name="Dufferin Aggregates", amount="$7.62", lot="Tractor-trailer"},
+    {name="James Dick Construction Ltd.", amount="$8.20", lot="Tractor-trailer"},
+    {name="Sandhill Aggregates", amount="$6.62", lot="Tractor-trailer"},
+    {name="Vicdom Sand & Gravel (Ontario) Ltd.", amount="$9.70", lot="Tractor-trailer"},
+]
+
+# A48/99, p. 29 on B11/99, p. 34. Five offers on T p. 5. A post-tender addendum changed the
+# design. Only the low bidder repriced the work.
+[items.ES99-02]
+document = "194654"
+bid_document = "194783"
+date = "1999-02-26"
+title = "Lower Humber River – fishway construction at the Eglinton Avenue barrier in Raymore Park"
+award = ["Dagmar Construction Inc.", "$137,750"]
+stage = "Tender opening"
+header = "Total tender (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Caledon Contracting Ltd.", amount="$191,080.60"},
+    {name="Civil Underground & Exc. Co. Ltd.", amount="$183,210.75"},
+    {name="Dagmar Construction Inc.", amount="$159,400.81"},
+    {name="Hobden Construction Co.", amount="$176,764.47"},
+    {name="Sartor & Susin Ltd.", amount="$208,569.75"},
+    {name="Dagmar Construction Inc.", amount="$137,750", lot="Post-tender addendum", stage="Revised quotation", header="Price (excluding GST)", document="194657"},
+]
+
+# B17/99, pp. 62–63. T p. 2 gives the reference and a per-thousand comparison for the first
+# stock. Buntin Reid did not bid. No contract amount.
+[items."F&BD99-01"]
+document = "194657"
+date = "1999-02-12"
+title = "1999 paper supplies"
+roster = ["Graphic Resources"]
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Graphic", amount="5.40", status="compliant", lot="50% recycled white, 8½ × 11", header="Price per 1,000 sheets"},
+    {name="Unisource", amount="6.30", lot="50% recycled white, 8½ × 11", header="Price per 1,000 sheets"},
+    {name="Coast", amount="7.20", lot="50% recycled white, 8½ × 11", header="Price per 1,000 sheets"},
+    {name="Graphic", amount="6.89", lot="50% recycled white, 8½ × 14"},
+    {name="Unisource", amount="8.00", lot="50% recycled white, 8½ × 14"},
+    {name="Coast", amount="9.20", lot="50% recycled white, 8½ × 14"},
+    {name="Graphic", amount="10.80", lot="50% recycled white, 11 × 17"},
+    {name="Unisource", amount="12.60", lot="50% recycled white, 11 × 17"},
+    {name="Coast", amount="14.40", lot="50% recycled white, 11 × 17"},
+    {name="Graphic", amount="8.01", lot="50% recycled colours, 8½ × 11"},
+    {name="Unisource", amount="9.40", lot="50% recycled colours, 8½ × 11"},
+    {name="Coast", amount="9.30", lot="50% recycled colours, 8½ × 11"},
+    {name="Graphic", amount="10.21", lot="50% recycled colours, 8½ × 14"},
+    {name="Unisource", amount="12.00", lot="50% recycled colours, 8½ × 14"},
+    {name="Coast", amount="11.85", lot="50% recycled colours, 8½ × 14"},
+    {name="Graphic", amount="16.02", lot="50% recycled colours, 11 × 17"},
+    {name="Unisource", amount="18.80", lot="50% recycled colours, 11 × 17"},
+    {name="Coast", amount="18.60", lot="50% recycled colours, 11 × 17"},
+    {name="Graphic", amount="22.86", lot="50% recycled, 8½ × 11, 24 lb. writing – Royal Fibre or Crushed Leaf"},
+    {name="Unisource", amount="21.11", lot="50% recycled, 8½ × 11, 24 lb. writing – Sandpiper"},
+    {name="Coast", amount="18.63", lot="50% recycled, 8½ × 11, 24 lb. writing – Sandpiper"},
+    {name="Unisource", amount="29.16", lot="50% recycled, 8½ × 11, 24 lb. writing – Nekoosa Opaque"},
+    {name="Coast", amount="28.86", lot="50% recycled, 8½ × 11, 24 lb. writing – Nekoosa Opaque"},
+    {name="Unisource", amount="30.14", lot="50% recycled, 8½ × 11, 24 lb. writing – Concept"},
+    {name="Coast", amount="35.43", lot="50% recycled, 8½ × 11, 24 lb. writing – Concept"},
+    {name="Graphic", amount="12.19", lot="Non-recycled look, 8½ × 11 – Fusion 60 lb."},
+    {name="Unisource", amount="13.87", lot="Non-recycled look, 8½ × 11 – Fusion 60 lb."},
+    {name="Graphic", amount="14.26", lot="Non-recycled look, 8½ × 11 – Fusion 70 lb."},
+    {name="Unisource", amount="16.23", lot="Non-recycled look, 8½ × 11 – Fusion 70 lb."},
+    {name="Graphic", amount="10.48", lot="Non-recycled look, 8½ × 11 – Plainfield 70 lb."},
+    {name="Unisource", amount="12.95", lot="Non-recycled look, 8½ × 11 – Plainfield 70 lb."},
+    {name="Coast", amount="11.35", lot="Non-recycled look, 8½ × 11 – Plainfield 70 lb."},
+    {name="Graphic", amount="11.81", lot="Non-recycled look, 8½ × 11 – Plainfield 80 lb."},
+    {name="Unisource", amount="17.10", lot="Non-recycled look, 8½ × 11 – Plainfield 80 lb."},
+    {name="Coast", amount="13.00", lot="Non-recycled look, 8½ × 11 – Plainfield 80 lb."},
+    {name="Graphic", amount="21.45", lot="Non-recycled look, 8½ × 11 – Brights 60 lb."},
+    {name="Unisource", amount="22.60", lot="Non-recycled look, 8½ × 11 – Brights 60 lb."},
+]
+
+# E B11/00, pp. 39–40. T p. 28 calls the winner Graphic Papers. The January 14, 2000 opening
+# gives the per-thousand unit for the first stock. No contract amount.
+[items."F&BD #01"]
+document = "201772"
+date = "2000-02-11"
+title = "2000 paper supplies"
+roster = ["Graphic Resources"]
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Graphic", amount="6.15", status="compliant", lot="50% recycled white, 8½ × 11", header="Price per 1,000 sheets"},
+    {name="Unisource", amount="7.10", lot="50% recycled white, 8½ × 11", header="Price per 1,000 sheets"},
+    {name="Coast", amount="8.30", lot="50% recycled white, 8½ × 11", header="Price per 1,000 sheets"},
+    {name="Graphic", amount="7.91", lot="50% recycled white, 8½ × 14"},
+    {name="Unisource", amount="9.10", lot="50% recycled white, 8½ × 14"},
+    {name="Coast", amount="10.58", lot="50% recycled white, 8½ × 14"},
+    {name="Graphic", amount="12.60", lot="50% recycled white, 11 × 17"},
+    {name="Unisource", amount="14.20", lot="50% recycled white, 11 × 17"},
+    {name="Coast", amount="16.60", lot="50% recycled white, 11 × 17"},
+    {name="Graphic", amount="8.18", lot="50% recycled colours, 8½ × 11"},
+    {name="Unisource", amount="9.55", lot="50% recycled colours, 8½ × 11"},
+    {name="Coast", amount="9.70", lot="50% recycled colours, 8½ × 11"},
+    {name="Graphic", amount="10.42", lot="50% recycled colours, 8½ × 14"},
+    {name="Unisource", amount="12.20", lot="50% recycled colours, 8½ × 14"},
+    {name="Coast", amount="12.35", lot="50% recycled colours, 8½ × 14"},
+    {name="Graphic", amount="16.36", lot="50% recycled colours, 11 × 17"},
+    {name="Unisource", amount="19.10", lot="50% recycled colours, 11 × 17"},
+    {name="Coast", amount="19.60", lot="50% recycled colours, 11 × 17"},
+    {name="Graphic", amount="22.87", lot="50% recycled, 8½ × 11, 24 lb. writing – Royal Fibre or Crushed Leaf"},
+    {name="Unisource", amount="26.04", lot="50% recycled, 8½ × 11, 24 lb. writing – Sandpiper"},
+    {name="Coast", amount="26.04", lot="50% recycled, 8½ × 11, 24 lb. writing – Sandpiper"},
+    {name="Unisource", amount="31.43", lot="50% recycled, 8½ × 11, 24 lb. writing – Nekoosa Opaque"},
+    {name="Unisource", amount="30.14", lot="50% recycled, 8½ × 11, 24 lb. writing – Concept"},
+    {name="Coast", amount="36.30", lot="50% recycled, 8½ × 11, 24 lb. writing – Concept"},
+    {name="Graphic", amount="10.37", lot="Non-recycled look, 8½ × 11 – Fusion 60 lb."},
+    {name="Unisource", amount="13.87", lot="Non-recycled look, 8½ × 11 – Fusion 60 lb."},
+    {name="Coast", amount="15.48", lot="Non-recycled look, 8½ × 11 – Fusion 60 lb."},
+    {name="Graphic", amount="12.14", lot="Non-recycled look, 8½ × 11 – Fusion 70 lb."},
+    {name="Unisource", amount="16.23", lot="Non-recycled look, 8½ × 11 – Fusion 70 lb."},
+    {name="Coast", amount="18.12", lot="Non-recycled look, 8½ × 11 – Fusion 70 lb."},
+    {name="Graphic", amount="12.55", lot="Non-recycled look, 8½ × 11 – Plainfield 70 lb."},
+    {name="Unisource", amount="13.68", lot="Non-recycled look, 8½ × 11 – Plainfield 70 lb."},
+    {name="Coast", amount="16.50", lot="Non-recycled look, 8½ × 11 – Plainfield 70 lb."},
+    {name="Graphic", amount="14.37", lot="Non-recycled look, 8½ × 11 – Plainfield 80 lb."},
+    {name="Unisource", amount="17.64", lot="Non-recycled look, 8½ × 11 – Plainfield 80 lb."},
+    {name="Coast", amount="21.54", lot="Non-recycled look, 8½ × 11 – Plainfield 80 lb."},
+    {name="Graphic", amount="15.29", lot="Non-recycled look, 8½ × 11 – Brights 60 lb."},
+    {name="Unisource", amount="23.36", lot="Non-recycled look, 8½ × 11 – Brights 60 lb."},
+    {name="Coast", amount="26.13", lot="Non-recycled look, 8½ × 11 – Brights 60 lb."},
+]
+
+# B79/99, p. 301. Use the combined prices for Items A and B. See also T p. 8. Ortech did not
+# bid.
+[items.ES99-03]
+document = "194657"
+date = "1999-05-14"
+title = "Laboratory analytical services for the 1999 field programs"
+award = ["Agra Earth and Environmental", "$40,375"]
+header = "Total for Items A and B"
+hst_unspecified = true
+bids = [
+    {name="Agra Earth & Environmental", amount="$40,375.00"},
+    {name="Fine Laboratories Ltd.", amount="$71,125.00"},
+    {name="Maxxam Analytic Inc.", amount="$63,412.50"},
+    {name="Philip Environmental", amount="$51,580.00"},
+]
+
+# T p. 11. Sylvan 500 tonnes. No corresponding award found.
+[items.ES99-04]
+document = "194783"
+title = "Sylvan Avenue – 2–4 tonne armourstone"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. ROCK", amount="29.11"},
+    {name="LAFARGE CONSTRUCTION MATERIALS", amount="51.18"},
+]
+
+# B80/99, p. 305. Two prices for the 2,500 tonnes on T p. 11.
+[items.ES99-05]
+document = "194657"
+bid_document = "194783"
+date = "1999-05-14"
+title = "Sylvan Avenue – 4–6 tonne armourstone"
+lot_awards = [
+    {lot="Per tonne", name="J.C. Rock Ltd", amount="$29.11"},
+]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. ROCK", amount="29.11"},
+    {name="LAFARGE CONSTRUCTION MATERIALS", amount="51.18"},
+]
+
+# B80/99, p. 305. Three prices for the 1,800 tonnes on T p. 11.
+[items.ES99-06]
+document = "194657"
+bid_document = "194783"
+date = "1999-05-14"
+title = "Sylvan Avenue – 225–450 mm rip rap"
+lot_awards = [
+    {lot="Per tonne", name="J.C. Rock Ltd", amount="$17.01"},
+]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="21.16"},
+    {name="J.C. ROCK", amount="17.01"},
+    {name="LAFARGE CONSTRUCTION MATERIALS", amount="22.96"},
+]
+
+# T p. 11. Fishleigh 800 tonnes. No corresponding award found.
+[items.ES99-07]
+document = "194783"
+title = "Fishleigh Drive – 4–6 tonne armourstone"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. ROCK", amount="28.11"},
+    {name="LAFARGE CONSTRUCTION MATERIALS", amount="51.18"},
+]
+
+# B81/99, p. 309. Two prices for the 1,000 tonnes on T p. 11.
+[items.ES99-08]
+document = "194657"
+bid_document = "194783"
+date = "1999-05-14"
+title = "Colonel Samuel Smith Park – 4–6 tonne armourstone"
+lot_awards = [
+    {lot="Per tonne", name="J. C. Rock Ltd.", amount="$26.74"},
+]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. ROCK", amount="26.74"},
+    {name="LAFARGE CONSTRUCTION MATERIALS", amount="46.18"},
+]
+
+# B82/99, pp. 309–310. The construction method selected was stone slinger. T p. 11 gives all
+# three rates where offered. Exclude staff estimates.
+[items.ES99-09]
+document = "194657"
+bid_document = "194783"
+date = "1999-05-14"
+title = "Springbank Avenue erosion control – 19 mm clear stone"
+lot_awards = [
+    {lot="Stone slinger per tonne", name="Blue Circle Aggregates", amount="$18.24"},
+]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="19.43", lot="Stone slinger"},
+    {name="LAFARGE CONSTRUCTION MATERIALS", amount="21.00", lot="Stone slinger"},
+    {name="BLUE CIRCLE AGGREGATES", amount="18.24", lot="Stone slinger"},
+    {name="DUFFERIN AGGREGATES", amount="17.58", lot="Triaxle"},
+    {name="LAFARGE CONSTRUCTION MATERIALS", amount="18.50", lot="Triaxle"},
+    {name="BLUE CIRCLE AGGREGATES", amount="14.99", lot="Triaxle"},
+    {name="MILTON LIMESTONE", amount="16.57", lot="Triaxle"},
+    {name="DUFFERIN AGGREGATES", amount="16.53", lot="Trailer"},
+    {name="J.C. ROCK", amount="14.53", lot="Trailer"},
+    {name="LAFARGE CONSTRUCTION MATERIALS", amount="17.72", lot="Trailer"},
+    {name="BLUE CIRCLE AGGREGATES", amount="14.64", lot="Trailer"},
+    {name="MILTON LIMESTONE", amount="15.07", lot="Trailer"},
+]
+
+# A142/99, p. 90 on B69/99, pp. 238–239. Use the reviewed hourly rates in B. Retain paired
+# figures and notes 2–4. Omit removed and reclassified cells in note 1 as well as no bids. See T
+# p. 12.
+[items.ES99-10]
+document = "194654"
+bid_document = "194657"
+date = "1999-05-28"
+title = "Rental of operated heavy construction equipment and dump trucks"
+roster = ["Sartor and Susin Limited"]
+header = "Hourly rate"
+hst_unspecified = true
+bids = [
+    {name="SARTOR & SUSIN", amount="$52.50", lot="Crawler bulldozer – 45 kW"},
+    {name="SARTOR & SUSIN", amount="$56.00", lot="Crawler bulldozer – 80 kW"},
+    {name="SARTOR & SUSIN", amount="$63.25", lot="Crawler bulldozer – 100 kW"},
+    {name="SARTOR & SUSIN", amount="$72.00", lot="Crawler bulldozer – 140 kW"},
+    {name="SARTOR & SUSIN", amount="$59.95", lot="Crawler front end loader – 13,500 kg"},
+    {name="SARTOR & SUSIN", amount="$68.50", lot="Crawler front end loader – 21,000 kg"},
+    {name="SARTOR & SUSIN", amount="$77.50", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="SARTOR & SUSIN", amount="$91.75", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="SARTOR & SUSIN", amount="$101.75", lot="Crawler hydraulic backhoe – 50,000 kg"},
+    {name="SARTOR & SUSIN", amount="$67.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="SARTOR & SUSIN", amount="$46.95", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="SARTOR & SUSIN", amount="$68.00", lot="Rock truck – 14,000 kg"},
+    {name="SARTOR & SUSIN", amount="$77.50", lot="Rock truck – 23,000 kg"},
+    {name="SARTOR & SUSIN", amount="$41.95", lot="Tandem dump truck – 24,000 kg"},
+    {name="ELIRPA CONSTRUCTION", amount="$65.00", lot="Crawler bulldozer – 45 kW"},
+    {name="ELIRPA CONSTRUCTION", amount="$85.00", lot="Crawler bulldozer – 100 kW"},
+    {name="ELIRPA CONSTRUCTION", amount="$100.00", lot="Crawler bulldozer – 140 kW"},
+    {name="ELIRPA CONSTRUCTION", amount="$85.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="ELIRPA CONSTRUCTION", amount="$110.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="ELIRPA CONSTRUCTION", amount="$90.00", lot="4WD rubber front end loader – 14,000 kg", header="Hourly rate (not verified)"},
+    {name="ELIRPA CONSTRUCTION", amount="$65.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="ELIRPA CONSTRUCTION", lot="Rock truck – 14,000 kg", header="Hourly rate (model number missing)"},
+    {name="ELIRPA CONSTRUCTION", amount="$45.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$53.00", lot="Crawler bulldozer – 45 kW"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$62.00", lot="Crawler bulldozer – 80 kW"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$62.00", lot="Crawler bulldozer – 100 kW"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$78.00", lot="Crawler bulldozer – 140 kW", header="Hourly rate (not verified)"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$59.00/$68.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$90.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$95.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$67.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$51.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$76.00/$67.00", lot="Rock truck – 14,000 kg"},
+    {name="DAGMAR CONSTRUCTION INC.", amount="$48.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="AMBLER & CO. INC.", amount="$58.00", lot="Crawler bulldozer – 45 kW"},
+    {name="AMBLER & CO. INC.", amount="$80.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="AMBLER & CO. INC.", amount="$88.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="AMBLER & CO. INC.", status="non_compliant", lot="Crawler hydraulic backhoe – 40,000 kg", header="Hourly rate (Gradall offered instead of a backhoe)"},
+    {name="AMBLER & CO. INC.", amount="$58.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="AMBLER & CO. INC.", amount="$52.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$90.00/$75.00", lot="Crawler bulldozer – 45 kW"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$116.00", lot="Crawler bulldozer – 140 kW"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$85.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$105.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$124.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$110.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$75.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$135.00", lot="Rock truck – 14,000 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$55.00", lot="Tandem dump truck – 24,000 kg"},
+]
+
+# B155/99, pp. 617–618. T p. 16 calls Weston the Lower Terrace. Only the low bidder repriced
+# after an addendum. Exclude the shared $10,000 contingency. Governor’s Bridge could be
+# deferred.
+[items.ES99-12]
+document = "194657"
+bid_document = "194783"
+date = "1999-09-10"
+title = "Don Valley Brickworks – Governor’s Bridge and Weston Quarry Garden terraces"
+lot_awards = [
+    {lot="Weston Terrace", name="Alex Landscaping Limited", amount="$34,400"},
+    {lot="Governor’s Bridge Terrace", name="Alex Landscaping Limited", amount="$35,420"},
+]
+stage = "Tender opening"
+header = "Total tender (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Alex Landscaping Limited", amount="$57,590.00", lot="Lower Terrace"},
+    {name="Somerville Construction", amount="$94,892.00", lot="Lower Terrace"},
+    {name="Bruce S. Evans Limited", amount="$98,463.07", lot="Lower Terrace"},
+    {name="Alex Landscaping Limited", amount="$78,116.00", lot="Governor’s Bridge"},
+    {name="Somerville Construction", amount="$81,443.00", lot="Governor’s Bridge"},
+    {name="Bruce S. Evans Limited", amount="$120,464.32", lot="Governor’s Bridge"},
+    {name="Alex Landscaping", amount="$34,400", lot="Weston Terrace – revised", stage="Revised quotation", document="194657"},
+    {name="Alex Landscaping", amount="$35,420", lot="Governor’s Bridge Terrace – revised", stage="Revised quotation", document="194657"},
+]
+
+# A254/99, pp. 175–176 on B171/99, p. 650. T p. 22 corroborates the prices. Approval subject to
+# permits and funding.
+[items.ES99-20]
+document = "194654"
+date = "1999-10-29"
+title = "Toronto Board of Trade Country Club in Woodbridge – fishway construction"
+award = ["Civil Underground & Excavation Company Limited", "$176,966.00"]
+header = "Bid amount (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Civil Underground & Excavating Company Ltd.", amount="$176,966.00"},
+    {name="Dagmar Construction", amount="$226,513.00"},
+    {name="Toronto Zenith Contracting Limited", amount="$206,015.00"},
+]
+
+# B156/99, pp. 618–620. Use the tendered figures on T p. 18. Omit no bids.
+[items.ES99-13]
+document = "194657"
+bid_document = "194783"
+date = "1999-09-10"
+title = "Four-door four-wheel drive sport utility vehicle"
+award = ["Northtown Ford Sales", "$36,193.25"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="ARI", amount="37663.90"},
+    {name="Northtown Ford Sales", amount="36193.25", status="compliant"},
+    {name="Shanahan Ford", amount="36571.00"},
+]
+
+# B156/99, pp. 618–620. Use the tendered figures on T p. 18. Omit no bids.
+[items.ES99-14]
+document = "194657"
+bid_document = "194783"
+date = "1999-09-10"
+title = "One-ton 4×4 chassis cab truck with hydraulic dump box and snow plow"
+award = ["Shanahan Ford Sales", "$46,101.00"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="ARI", amount="51897.46"},
+    {name="Northtown Ford Sales", amount="50035.80"},
+    {name="Shanahan Ford", amount="46101.00", status="compliant"},
+]
+
+# B156/99, pp. 618–620. Use the tendered figures on T p. 18. Omit no bids.
+[items.ES99-15]
+document = "194657"
+bid_document = "194783"
+date = "1999-09-10"
+title = "4×4 crew cab truck"
+award = ["Marvin Starr Pontiac", "$33,910.50"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="King City Motors", amount="34291.20"},
+    {name="North York Chevrolet Oldsmobile Ltd.", amount="34974.60"},
+    {name="Highland Chevolds Cadillac", amount="35875.00"},
+    {name="Marvin Starr Pontiac Buick Cadillac Inc.", amount="33910.50", status="compliant"},
+    {name="ARI", amount="36531.50"},
+    {name="Popham Queensway", amount="35078.45"},
+]
+
+# B156/99, pp. 618–620. Use the tendered figures on T p. 18. Omit no bids.
+[items.ES99-17]
+document = "194657"
+bid_document = "194783"
+date = "1999-09-10"
+title = "Four-door sedan"
+award = ["Highland Chevrolet Oldsmobile Cadillac Ltd.", "$25,340.50"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="King City Motors", amount="25434.05"},
+    {name="North York Chevrolet Oldsmobile Ltd.", amount="25986.20"},
+    {name="Highland Chevolds Cadillac", amount="25340.50", status="compliant"},
+    {name="ARI", amount="26158.15"},
+]
+
+# B156/99, pp. 618–620. Use the tendered figures on T p. 18. Omit no bids.
+[items.ES99-18]
+document = "194657"
+bid_document = "194783"
+date = "1999-09-10"
+title = "Half-ton extended cab pickup truck"
+award = ["Northtown Ford Sales", "$26,296.35"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="ARI", amount="28153.65"},
+    {name="Northtown Ford Sales", amount="26296.35", status="compliant"},
+    {name="Shanahan Ford", amount="26322.90"},
+]
+
+# B194/99, pp. 775–776. T p. 24 gives two single totals and one range. Keep Alex Irvine’s range
+# as printed.
+[items.ES99-16]
+document = "194657"
+bid_document = "194783"
+date = "1999-11-05"
+title = "Cab and chassis dump truck"
+award = ["Humberview Motor Inc.", "$64,056.75"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Humberview GMC Truck Centre", amount="$64,056.75", status="compliant"},
+    {name="Alex Irvine Motors Ltd.", amount="$65,090.00 - $69,965.20"},
+    {name="ARI", amount="$74,143.70"},
+]
+
+# A12499, p. 77 on J D28/99, pp. 140–141. Two written proposals. Demo left disposal unpriced.
+# Two clauses approve the contract and a separate fee limit. Keep the spelling in each.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194654&dbid=0#page=77"]
+document = "194654"
+bid_document = "194740"
+date = "1999-04-30"
+title = "Ashbridges Bay Park – maintenance dredging of Coatsworth Cut"
+lot_awards = [
+    {lot="Maintenance dredging", name="Toronto Harbour Commisssioners", amount="$206,500"},
+    {lot="Disposal fees", name="Toronto Harbour Commissioners", amount="$66,000"},
+]
+stage = "Proposal submissions"
+header = "Total quotation (including disposal)"
+hst_unspecified = true
+bids = [
+    {name="Demo Contracting and Marine Specialist", amount="$248,000", header="Total quotation (excluding disposal)"},
+    {name="Toronto Harbour Commissioners", amount="$272,500"},
+]
+
+# T p. 26. Three no bids and one bidder. No matching award. A235/99, p. 166 is a project
+# estimate for Phase II.
+[items.ES99-22]
+document = "194783"
+title = "Coatsworth Cut – disposal of dredged material"
+stage = "Tender opening"
+header = "Total (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Ltd.", amount="$65.00", lot="Leslie Street – <5000 tonnes"},
+    {name="J.C. Rock Ltd.", amount="$65.00", lot="Leslie Street – 5000 to 8000 tonnes"},
+    {name="J.C. Rock Ltd.", amount="$65.00", lot="Leslie Street – 8000> tonnes"},
+    {name="J.C. Rock Ltd.", amount="$80.00", lot="Leslie Street – Stand-by trucking"},
+    {name="J.C. Rock Ltd.", amount="$5.00", lot="Keele Valley Landfill – <5000 tonnes"},
+    {name="J.C. Rock Ltd.", amount="$5.00", lot="Keele Valley Landfill – 5000 to 8000 tonnes"},
+    {name="J.C. Rock Ltd.", amount="$5.00", lot="Keele Valley Landfill – 8000> tonnes"},
+    {name="J.C. Rock Ltd.", amount="$50.00", lot="Keele Valley Landfill – Stand-by trucking"},
+]
+
+# B116/99, pp. 441–443. Two quotes from five invitees. Keep each combined total including eight
+# drums. The vote gives a minimum estimate. Robinson’s had lower prices on popular sizes.
+[items.CA99-06]
+document = "194657"
+date = "1999-07-09"
+title = "Sugarbush Maple Syrup Festival – pre-packaged maple syrup"
+award = ["Robinson’s Maple Products", "$100,000"]
+header = "Total"
+hst_unspecified = true
+bids = [
+    {name="ROBINSON’S MAPLE PRODUCTS", amount="$99,526.90"},
+    {name="SMOKEY KETTLE MAPLE COMPANY LTD.", amount="$99,465.45"},
+]
+
+# Res. 229/99, pp. 905–907. Five shortlisted firms from eleven respondents. Marketspace’s verbal
+# database estimate is separate. The contract limit covers minor additions.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=905"]
+document = "194657"
+date = "2000-01-14"
+title = "Corporate website development"
+award = ["Competitor Communications Incorporated (CCI)", "$45,000"]
+stage = "Shortlisted proposals"
+header = "Price quoted"
+hst_unspecified = true
+bids = [
+    {name="Competitor Communications Incorporated (CCI)", amount="$37,000"},
+    {name="Daedalian Systems Group", amount="$51,000"},
+    {name="Electra Media", amount="$99,500"},
+    {name="Euphoria Media Solutions", amount="$78,200"},
+    {name="Marketspace", amount="$26,100", header="Price quoted (database excluded)"},
+]
+
+# A328/99, p. 243 on B210/99, pp. 816–818. Use totals with GST. Preserve Dillon’s punctuation.
+# Earth Tech declined and Totten joined another team. E B45/00, pp. 173–175 adds Durham.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194654&dbid=0#page=243"]
+document = "201772"
+bid_document = "194657"
+award_document = "194654"
+date = "2000-01-07"
+title = "York and Peel regions – Groundwater Management Strategy, Phase 1"
+award = ["AGRA Earth & Environmental Limited", "$25,000"]
+change = {date="2000-04-07", lot="Expansion to Durham Region", amount="$15,000"}
+stage = "Proposal submissions"
+header = "Bid (including GST)"
+hst_unspecified = true
+bids = [
+    {name="AGRA Earth and Environmental", amount="$24,743"},
+    {name="Dillon Consulting Engineers", amount="$24,888 + GST = $26.630"},
+    {name="Gartner Lee Associates Ltd.", amount="$26,750"},
+    {name="Marshall Macklin Monaghan Ltd.", amount="$24,974"},
+]
+
+# B20/99, pp. 65–67. Four named and priced proposals despite the report’s reference to seven.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=65"]
+document = "194657"
+date = "1999-02-12"
+title = "Palgrave Pond restoration – technical investigations and detailed design criteria"
+award = ["Paul Theil Associates Limited", "$24,070.00"]
+stage = "Proposal submissions"
+header = "Proposal (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Paul Theil Associates Limited.", amount="$24,070.00"},
+    {name="Aquafor Beech Ltd.", amount="$24,655.00"},
+    {name="Stantec Consulting Ltd.", amount="$24,900.00"},
+    {name="Greenland Engineering Group", amount="$24,900.00"},
+]
+
+# A215/99, p. 155. B147/99, pp. 563–564 covers the selection process. Preserve Aqaufor on the
+# bid and Aquafor on the motion.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194654&dbid=0#page=155"]
+document = "194654"
+date = "1999-09-24"
+title = "Palgrave Mill Pond rehabilitation – detailed designs, tender documents and specifications"
+award = ["Aquafor Beech Limited", "$46,650"]
+stage = "Proposal submissions"
+header = "Proposal (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="M.M. Dillon", amount="$46,490"},
+    {name="Aqaufor Beech Ltd.", amount="$46,650"},
+    {name="Paul Theil Associates Limited", amount="$55,850"},
+    {name="Stantec Consulting Ltd.", amount="$61,900"},
+]
+posted = "1999-09-01"
+
+# B137/99, pp. 536–537. Four teams. No amount in the approval. The $50,000 limit includes GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=536"]
+document = "194657"
+date = "1999-08-13"
+title = "Derry East watersheds 3 and 4 – pond retrofit design"
+roster = ["Greenland International Consulting Inc. with Landscape Planning Limited and PARISH Geomorphic Limited"]
+stage = "Proposal submissions"
+header = "Proposal (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Cumming Cockburn Limited with BioLogic and Allan D. Downey", amount="$41,295"},
+    {name="Greenland International Consulting Inc. with Landscape Planning Limited and PARISH Geomorphic Limited", amount="$46,000"},
+    {name="Golder Associates", amount="$46,716"},
+    {name="Marshall Macklin Monaghan Limited", amount="$48,404"},
+]
+
+# B138/99, pp. 537–538. Three teams. No amount in the approval. The $25,000 limit includes GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=537"]
+document = "194657"
+date = "1999-08-13"
+title = "Bridle Trail Phase V – stormwater pond retrofit design"
+roster = ["Aquafor Beech Limited"]
+stage = "Proposal submissions"
+header = "Proposal (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Gartner Lee Limited", amount="$24,972"},
+    {name="Cosburn Patterson Mather Limited", amount="$25,000"},
+    {name="Aquafor Beech Limited", amount="$23,567"},
+]
+
+# B33/99, pp. 119–120. Three of six firms quoted, with differing sample sizes. Exclude the later
+# writing assignment.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=119"]
+document = "194657"
+date = "1999-03-05"
+title = "Humber Report Card – market research"
+award = ["The Angus Reid Group", "$23,500"]
+stage = "Quotation submissions"
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="The Angus Reid Group", amount="$23,500", lot="900 interviews"},
+    {name="Gallup Canada Incorporated", amount="$36,500", lot="1,000 interviews"},
+    {name="Matrix Research Limited", amount="$57,500", lot="900 interviews"},
+]
+
+# B34/99, pp. 120–123. Request on pp. 124 and 128. Three respondents. A178/99, p. 125 authorizes
+# a 20% success fee on eligible revenue increases through 2002, capped separately from the
+# initial fee.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=120"]
+document = "194657"
+date = "1999-03-05"
+title = "Black Creek Pioneer Village – business plan development and implementation"
+posted = "1998-12-10"
+closed = "1998-12-31"
+lot_awards = [
+    {lot="Initial fee", name="Mason Shaw Andrew, Management Consultants (MSA)", amount="$30,000"},
+    {lot="Contingent success fee ceiling", name="Mason Shaw Andrew, Management Consultants (MSA)", amount="$120,000", date="1999-06-25", document="194654"},
+]
+stage = "Expressions of interest"
+header = "Proposed cost"
+hst_unspecified = true
+bids = [
+    {name="Forrec Ltd./Pannell Kerr Forster", amount="$25,000", lot="Phase one"},
+    {name="KPMG", amount="$69,000..Maximum $81,000", lot="Four phases", header="Minimum and maximum cost (plus taxes and expenses)"},
+    {name="Mason Shaw Andrew (MSA)", amount="$30,000", lot="Initial fee"},
+]
+
+# B37/99, pp. 137–138. Use the four financial rows. The printed prices link to different names
+# than the response list. The successful bidder had the highest cost.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=137"]
+document = "194657"
+date = "1999-03-05"
+title = "Black Creek Pioneer Village – admission tracking, retail point of sale and inventory control"
+award = ["Multi Post Retail Systems", "$40,918"]
+stage = "Proposal submissions"
+header = "Cost (excluding taxes)"
+hst_unspecified = true
+bids = [
+    {name="Multi Post", amount="$40,918"},
+    {name="Retail Control Systems", amount="$40,308"},
+    {name="Vigilant Software", amount="$39,065"},
+    {name="ACS", amount="$33,985"},
+]
+
+# A145/99, pp. 91–92 on B72/99, pp. 245–250. Two offers met specifications. MTI was incomplete.
+# Exclude the call centre and wireless options and possible maintenance adjustment.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194654&dbid=0#page=91"]
+document = "194654"
+bid_document = "194657"
+date = "1999-05-28"
+title = "Head Office and Kortright Centre – supply and installation of a telecommunication system"
+posted = "1999-04-09"
+closed = "1999-04-26"
+award = ["WilTel Communications (Canada) Inc.", "$226,365"]
+stage = "Proposal submissions"
+header = "Cost of key components (excluding taxes)"
+hst_unspecified = true
+bids = [
+    {name="WilTel Communications (Canada) Incorporated", amount="$226,365", status="compliant"},
+    {name="Bell Canada", amount="$255,095", status="compliant"},
+    {name="Modular Telephone Interface Ltd. (MTI/Link Telecom Services)", status="non_compliant"},
+]
+
+# B97/99, pp. 362–363. One-year award at the monthly rate. Exclude the estimated annual cost.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=362"]
+document = "194657"
+date = "1999-06-04"
+title = "Vehicle and equipment pool – fuel and maintenance management system"
+lot_awards = [
+    {lot="Per vehicle per month", name="ARI Financial Services Inc.", amount="$4.50"},
+]
+stage = "Proposal submissions"
+header = "Price per vehicle per month"
+hst_unspecified = true
+bids = [
+    {name="PHH Service Card", amount="$5.50"},
+    {name="Newcourt Financial", amount="$5.00"},
+    {name="ARI Financial Services Inc.", amount="$4.50"},
+]
+
+# B100/99, pp. 370–375. Three firms provided digital pricing. Only Minolta’s three-year rental
+# rates are tabulated. Exclude staff usage estimates, purchase and lease models and analog
+# comparisons.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=370"]
+document = "194657"
+date = "1999-06-04"
+title = "Head Office – rental of two digital photocopiers for 36 months"
+lot_awards = [
+    {lot="Per Di520 per month", name="Minolta Canada", amount="$475"},
+]
+stage = "Quotation submissions"
+header = "Rental cost per month ($)"
+hst_unspecified = true
+bids = [
+    {name="Minolta", amount="475", lot="Di520 connected"},
+    {name="Minolta", amount="555", lot="Di620 connected"},
+    {name="Minolta", amount="395", lot="Di520 not connected"},
+    {name="Minolta", amount="475", lot="Di620 not connected"},
+    {name="Danka", lot="Sharp AR-405", header="Digital offer (no rental rate shown)"},
+    {name="Danka", lot="Kodak 50", header="Digital offer (no rental rate shown)"},
+    {name="Panasonic", lot="FP-D350", header="Digital offer (no rental rate shown)"},
+]
+
+# B183/99, pp. 738–739. Three hourly proposals. Keep the companies. The $10,000 limit is per
+# future assignment. No individual assignment was awarded.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=738"]
+document = "194657"
+date = "1999-10-15"
+title = "Hydrogeological expertise – roster for small short-term assignments"
+roster = ["Terraprobe Limited", "Morrison Environmental Limited", "Gartner Lee Limited"]
+stage = "Proposal submissions"
+header = "Rate per hour"
+hst_unspecified = true
+bids = [
+    {name="Terraprobe Limited", amount="$98.00"},
+    {name="Morrison Environmental Limited", amount="$125 00"},
+    {name="Gartner Lee Limited", amount="$99 00 - 160.00"},
+]
+
+# B180/99, pp. 734–735. Three of four firms submitted. The fee depends on a successful
+# placement. Mandrake was ruled out on cost.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194657&dbid=0#page=734"]
+document = "194657"
+date = "1999-10-15"
+title = "Recruitment services for the Manager of Marketing"
+award = ["Quantum Management Services Limited", "$12,816"]
+stage = "Proposal submissions"
+header = "Fee at maximum starting salary (excluding taxes)"
+hst_unspecified = true
+bids = [
+    {name="Quantum Management Services", amount="$12,816"},
+    {name="Career Path Personnel", amount="$14,420"},
+    {name="Mandrake Consulting", amount="$20,000"},
+]
+
+# A256/99, pp. 182–183 on B185/99, pp. 746–747. Three tenders. The Authority approved Mitchell
+# subject to scope changes to stay within $320,000. Exclude the $300,000 project estimate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=194654&dbid=0#page=182"]
+document = "194654"
+bid_document = "194657"
+date = "1999-10-29"
+title = "Black Creek Pioneer Village – Visitors Centre renovations for the Greater Toronto Services Board"
+award = ["Mitchell Construction Ltd.", "$320,000"]
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="W.A. Stephenson Management Limited", amount="$560,000"},
+    {name="Richard & B.A. Ryan Limited", amount="$460,689"},
+    {name="Mitchell Construction Limited", amount="$367,542"},
+]

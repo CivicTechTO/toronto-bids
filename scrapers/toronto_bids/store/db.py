@@ -3,6 +3,7 @@ from contextlib import closing
 from dataclasses import fields
 from importlib import resources
 
+from toronto_bids.amount import parse_agency_amount
 from toronto_bids.models import (
     AgencyAward,
     AgencyBid,
@@ -146,7 +147,25 @@ def init_db(conn) -> None:
     _rebuild_award_for_line_key(conn, schema)
     _upgrade_bid_table(conn, schema)
     _rebuild_ariba_attachment_for_path(conn, schema)
+    _backfill_agency_amounts(conn)
     conn.commit()
+
+
+def _backfill_agency_amounts(conn) -> None:
+    """Reviewed imports compare entire rows, including derived numbers. Preserve first/last seen."""
+    for table, column in (("agency_award", "award_amount"), ("agency_bid", "bid_price")):
+        updates = []
+        for row_id, raw in conn.execute(
+            f"SELECT id, {column} FROM {table} WHERE {column}_numeric IS NULL AND {column} IS NOT NULL"
+        ):
+            value = parse_agency_amount(raw, bid=table == "agency_bid")
+            if value is not None:
+                updates.append((value, row_id, raw))
+        if updates:
+            conn.executemany(
+                f"UPDATE {table} SET {column}_numeric=? WHERE id=? AND {column}=? AND {column}_numeric IS NULL",
+                updates,
+            )
 
 
 def _retire_legacy_schema(conn, schema: str) -> None:
@@ -408,6 +427,20 @@ def _upsert_keyed(conn, table, cols, values, key_cols, overwrite: bool) -> None:
         f"ON CONFLICT ({conflict}) DO UPDATE SET {assignments}, last_seen = datetime('now')"
     )
     conn.execute(sql, values)
+
+
+def check_distinct_keys(table, rows) -> None:
+    """Require one reviewed row per upsert key, including nullable text normalized by the unique indexes."""
+    seen = set()
+    for row in rows:
+        name, columns = _TABLES[type(row)]
+        if name != table:
+            raise ValueError(f"Expected a {table} record, got {name}")
+        values = (getattr(row, column) for column in columns)
+        key = tuple("" if value is None else value for value in values)
+        if key in seen:
+            raise ValueError(f"Duplicate reviewed key in {table}: {key!r}")
+        seen.add(key)
 
 
 def upsert_row(conn, row, *, overwrite: bool) -> None:

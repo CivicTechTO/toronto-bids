@@ -19,6 +19,10 @@ All 8 active boards run nightly:
 
 Each board downloads PDFs into `background_pdf` (`kind='agency_board'`) and extracts bids and awards via the shared LLM pipeline into `agency_solicitation`, `agency_award`, and `agency_bid`. Reference normalization per agency lives in `linking/agency_reference.py`.
 
+## Historical TRCA minute books
+
+The [1983–2012 review](research/trca-minute-books.md) links each year to the original opening tables and resolutions. Use `tb import-reviewed trca-YYYY` for one reviewed year, or `tb import-reviewed trca-1983-2012` for all 100 archived PDFs. Both commands require local files with matching hashes.
+
 ## CreateTO and Toronto Pan Am Sports Centre
 
 The [public results review](research/createto-tpasc.md) and [169 notices with outstanding questions](research/merx-publication-gaps.md) distinguish shared MERX listings, named clients and independent decisions. Use `tb import-reviewed` with the verified local documents on a release copy.

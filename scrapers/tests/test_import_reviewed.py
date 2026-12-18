@@ -5,7 +5,7 @@ import pytest
 from toronto_bids import cli, config
 from toronto_bids.models import AgencyBid
 from toronto_bids.sources import (
-    createto_history, createto_review, highland_creek, joint_fuel, tpasc_review, tplc_history, waterfront_review,
+    createto_history, createto_review, highland_creek, joint_fuel, tpasc_review, tplc_history, trca_review, waterfront_review,
 )
 from toronto_bids.store import db
 
@@ -22,13 +22,19 @@ def archive(tmp_path, monkeypatch):
     ("createto-history", createto_history, "import_history", "createto"),
     ("tplc-history", tplc_history, "import_history", "createto"),
     ("tpasc", tpasc_review, "import_history", "toronto-pan-am-sports-centre"),
+    ("trca-1983-2012", trca_review, "import_minute_books", "trca"),
+    *[(f"trca-{year}", trca_review, "import_year", "trca") for year in trca_review.HISTORY_YEARS],
     ("joint-fuel", joint_fuel, "import_joint_fuel", "toronto-transit-commission"),
     ("waterfront", waterfront_review, "import_history", "waterfront-toronto"),
 ])
 def test_import_reviewed_links_new_bids_and_reports_counts(
     archive, monkeypatch, capsys, collection, module, function, slug
 ):
-    def import_one(conn, root):
+    def import_one(conn, root, **kwargs):
+        if function == "import_year":
+            assert kwargs == {"year": int(collection[5:])}
+        else:
+            assert not kwargs
         assert root == archive
         buyer = conn.execute("SELECT id FROM buyer WHERE slug=?", (slug,)).fetchone()[0]
         db.upsert_row(conn, AgencyBid(buyer, "123", "A Supplier", source="reviewed"), overwrite=False)

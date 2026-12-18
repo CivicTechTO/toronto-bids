@@ -1,0 +1,566 @@
+# TRCA 2009 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Committee.
+# G is the Partners in Project Green Steering Committee.
+# N is the 2010 Authority book.
+
+[documents]
+399915 = {sha256="f6ec6498ab352252d99524760ec12f595561a06410ead6abfa528177e841d020"}
+400092 = {sha256="2ec4e036721be017f954ee1ae2a8656707cf85ea4a098886c9df71adf58c0d53"}
+399922 = {sha256="e48214ce53d43f0f714679e94abb6d0bb2bb8cbccd2157468a0eebc218c49345"}
+399917 = {sha256="c1cae073c089576f6c194dc3cfd341cf01c8ece5deca5a3269cb03968d31fabd"}
+326032 = {sha256="e420c5f5bf050c2dd5d9a8b01aa94eab05f65cf6e7ef5a5dfac00443d8f7616f"}
+
+# A135/09, p. 285 and B85/09, pp. 510–514. Fourteen suppliers. T pp. 2–4 confirm the 14,000 KG
+# rubber loader size and give the missing Blue Star rock truck price. Use the reviewed Costa
+# rate. A125/10, N pp. 426–427 extends the term. Both $2 million figures are estimates.
+[items.RSD09-18]
+document = "326032"
+bid_document = "399922"
+award_document = "400092"
+date = "2009-07-24"
+title = "Operated heavy construction equipment and dump trucks, 2009–2010 rental rates"
+roster = ["Sartor and Susin Limited"]
+change = {date="2010-07-23", lot="One-year extension to July 31, 2011", name="Sartor & Susin Ltd."}
+header = "Hourly rates (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Blue Star Construction Corp", amount="$65.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Blue Star Construction Corp", amount="$80.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Blue Star Construction Corp", amount="$100.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Blue Star Construction Corp", amount="$70.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Blue Star Construction Corp", amount="$80.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Blue Star Construction Corp", amount="$80.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Blue Star Construction Corp", amount="$125.00", lot="Hydraulic backhoe crawler mounted, Long arm"},
+    {name="Blue Star Construction Corp", amount="$100.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Blue Star Construction Corp", amount="$110.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Blue Star Construction Corp", amount="$85.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Blue Star Construction Corp", amount="$60.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Blue Star Construction Corp.", amount="$95.00", lot="Rock trucks, 14,000 KG", stage="Tender opening", document="399915"},
+    {name="Blue Star Construction Corp", amount="$85.00", lot="Rock trucks, 23,000 KG"},
+    {name="Blue Star Construction Corp", amount="$55.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Blue Star Construction Corp", amount="$70.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Clearway Construction Inc.", amount="$103.92", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Clearway Construction Inc.", amount="$103.92", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Clearway Construction Inc.", amount="$152.51", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Clearway Construction Inc.", amount="$153.51", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Clearway Construction Inc.", amount="$198.65", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Clearway Construction Inc.", amount="$147.25", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Clearway Construction Inc.", amount="$162.25", lot="Hydraulic backhoe crawler mounted, Long arm"},
+    {name="Clearway Construction Inc.", amount="$220.78", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Clearway Construction Inc.", amount="$220.78", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Clearway Construction Inc.", amount="$114.99", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Clearway Construction Inc.", amount="$91.54", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Clearway Construction Inc.", amount="$174.84", lot="Rock trucks, 14,000 KG"},
+    {name="Clearway Construction Inc.", amount="$174.84", lot="Rock trucks, 23,000 KG"},
+    {name="Clearway Construction Inc.", amount="$70.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Clearway Construction Inc.", amount="$80.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Costa Earthmoving", amount="$114.98", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Costa Earthmoving", amount="$156.52", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Costa Earthmoving", amount="$166.04", lot="Hydraulic backhoe crawler mounted, Long arm"},
+    {name="Costa Earthmoving", amount="$174.31", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Costa Earthmoving", amount="$174.31", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Costa Earthmoving", amount="$75.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Don Cordingley Gradall Rental", amount="$145.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Don Cordingley Gradall Rental", amount="$55.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Hamilton Construction Ltd.", amount="$109.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Hamilton Construction Ltd.", amount="$119.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Hamilton Construction Ltd.", amount="$145.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Hamilton Construction Ltd.", amount="$129.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Hamilton Construction Ltd.", amount="$165.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Hamilton Construction Ltd.", amount="$109.00", lot="Rock trucks, 23,000 KG"},
+    {name="D.D.R Landscape Contractors Ltd.", amount="$90.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="D.D.R Landscape Contractors Ltd.", amount="$125.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="D.D.R Landscape Contractors Ltd.", amount="$175.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="D.D.R Landscape Contractors Ltd.", amount="$90.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="D.D.R Landscape Contractors Ltd.", amount="$80.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="D.D.R Landscape Contractors Ltd.", amount="$225.00", lot="Rock trucks, 23,000 KG"},
+    {name="D.D.R Landscape Contractors Ltd.", amount="$85.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Montgomery MacEwen Contracting", amount="$80.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Montgomery MacEwen Contracting", amount="$95.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Montgomery MacEwen Contracting", amount="$110.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Montgomery MacEwen Contracting", amount="$95.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Montgomery MacEwen Contracting", amount="$120.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Montgomery MacEwen Contracting", amount="$120.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Montgomery MacEwen Contracting", amount="$150.00", lot="Hydraulic backhoe crawler mounted, Long arm"},
+    {name="Montgomery MacEwen Contracting", amount="$130.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Montgomery MacEwen Contracting", amount="$150.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Montgomery MacEwen Contracting", amount="$100.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Montgomery MacEwen Contracting", amount="$80.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Montgomery MacEwen Contracting", amount="$110.00", lot="Rock trucks, 14,000 KG"},
+    {name="Montgomery MacEwen Contracting", amount="$125.00", lot="Rock trucks, 23,000 KG"},
+    {name="Montgomery MacEwen Contracting", amount="$80.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Montgomery MacEwen Contracting", amount="$90.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Moretti Excavating", amount="$85.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Moretti Excavating", amount="$100.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Moretti Excavating", amount="$130.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Moretti Excavating", amount="$80.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Moretti Excavating", amount="$130.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Moretti Excavating", amount="$100.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Moretti Excavating", amount="$150.00", lot="Hydraulic backhoe crawler mounted, Long arm"},
+    {name="Moretti Excavating", amount="$120.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Moretti Excavating", amount="$140.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Moretti Excavating", amount="$100.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Moretti Excavating", amount="$68.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Moretti Excavating", amount="$125.00", lot="Rock trucks, 23,000 KG"},
+    {name="Moretti Excavating", amount="$60.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Moretti Excavating", amount="$75.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="K. Mulrooney Trucking", amount="$100.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="K. Mulrooney Trucking", amount="$150.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="K. Mulrooney Trucking", amount="$185.00", lot="Hydraulic backhoe crawler mounted, Long arm"},
+    {name="K. Mulrooney Trucking", amount="$125.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="K. Mulrooney Trucking", amount="$85.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="K. Mulrooney Trucking", amount="$75.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="K. Mulrooney Trucking", amount="$85.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="N. DiCarlo Maintenance & Contracting Ltd.", amount="$90.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="N. DiCarlo Maintenance & Contracting Ltd.", amount="$110.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="N. DiCarlo Maintenance & Contracting Ltd.", amount="$120.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="N. DiCarlo Maintenance & Contracting Ltd.", amount="$135.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="N. DiCarlo Maintenance & Contracting Ltd.", amount="$85.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="N. DiCarlo Maintenance & Contracting Ltd.", amount="$70.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="N. DiCarlo Maintenance & Contracting Ltd.", amount="$80.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$74.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Sartor & Susin Ltd.", amount="$82.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Sartor & Susin Ltd.", amount="$96.50", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Sartor & Susin Ltd.", amount="$79.50", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Sartor & Susin Ltd.", amount="$89.50", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$92.50", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Sartor & Susin Ltd.", amount="$127.50", lot="Hydraulic backhoe crawler mounted, Long arm"},
+    {name="Sartor & Susin Ltd.", amount="$99.95", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$109.50", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$85.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$71.50", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Sartor & Susin Ltd.", amount="$81.00", lot="Rock trucks, 14,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$92.00", lot="Rock trucks, 23,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$54.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$73.75", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Trendco Construction Inc.", amount="$83.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Trendco Construction Inc.", amount="$102.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Trendco Construction Inc.", amount="$108.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Trendco Construction Inc.", amount="$137.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Trendco Construction Inc.", amount="$81.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Trendco Construction Inc.", amount="$105.00", lot="Rock trucks, 14,000 KG"},
+    {name="Trendco Construction Inc.", amount="$80.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Trendco Construction Inc.", amount="$95.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Tri-Nacc Contracting Ltd.", amount="$62.50", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Tri-Nacc Contracting Ltd.", amount="$74.50", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Trisan Construction", amount="$109.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Trisan Construction", amount="$122.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Trisan Construction", amount="$128.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Trisan Construction", amount="$83.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Trisan Construction", amount="$109.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Trisan Construction", amount="$102.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Trisan Construction", amount="$115.00", lot="Hydraulic backhoe crawler mounted, Long arm"},
+    {name="Trisan Construction", amount="$141.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Trisan Construction", amount="$173.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Trisan Construction", amount="$102.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Trisan Construction", amount="$83.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Trisan Construction", amount="$128.00", lot="Rock trucks, 14,000 KG"},
+    {name="Trisan Construction", amount="$160.00", lot="Rock trucks, 23,000 KG"},
+    {name="Trisan Construction", amount="$83.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Trisan Construction", amount="$96.00", lot="Triaxle dump trucks, 32,000 KG"},
+]
+
+# A101/09, p. 203 and B67/09, pp. 360–361. Use the reviewed totals. T p. 1 attributes the
+# highest price to Lafarge.
+[items.RSD09-10]
+document = "400092"
+bid_document = "399922"
+date = "2009-06-26"
+title = "Port Union Waterfront Improvement Project phase 2, 6,000 tonnes of 4–6 tonne armour stone"
+posted = "2009-05-05"
+award = ["J.C. Rock Limited", "$209,880.00"]
+header = "Total value of contract (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Limited", amount="$209,880.00", status="compliant"},
+    {name="Glenn Windrem Trucking", amount="$233,640.00"},
+    {name="Franceschini Brothers Aggregates", amount="$571,140.00"},
+]
+
+# B70/09, pp. 369–370. As for RSD09-10, T p. 1 has Lafarge for the highest price. Retain the
+# reviewed names for both.
+[items.RSD09-11]
+document = "399922"
+date = "2009-06-12"
+title = "Port Union Waterfront Improvement Project phase 2, 4,000 tonnes of 300–600mm riprap"
+posted = "2009-05-05"
+award = ["Glenn Windrem Trucking", "$99,680.00"]
+header = "Total value of contract (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Glenn Windrem Trucking", amount="$99,680.00", status="compliant"},
+    {name="J.C. Rock Limited", amount="$101,920.00"},
+    {name="Brock Aggregates", amount="$128,680.00"},
+    {name="Franceschini Brothers Aggregates", amount="$203,160.00"},
+]
+
+# T p. 1, third price column. A p. 293 gives the same boulder size, four completed bids,
+# supplier and low amount. No independent advertisement date.
+[items.RSD09-19]
+document = "400092"
+bid_document = "399915"
+award_date_unreported = true
+title = "Port Union Waterfront Improvement Project phase 2, 1,800 tonnes of 150–300mm boulders"
+award = ["Glenn Windrem Trucking", "57,294.00"]
+stage = "Tender opening"
+header = "Contract RSD09-19, 150–300mm boulders"
+hst_unspecified = true
+bids = [
+    {name="Brock Aggregates", amount="$73,728"},
+    {name="Glenn Windrem Trucking", amount="$57,294"},
+    {name="J.C. Rock Limited", amount="$68,324"},
+    {name="Nelson Aggregate Co.", amount="$74,214"},
+]
+
+# B166/09, pp. 1056–1057. Fowler differs from T p. 8. Compare at 4,000 tonnes. TRCA exercised
+# the quantity provision for an additional 10% at award.
+[items.RSD09-36]
+document = "399922"
+date = "2009-11-06"
+title = "Port Union Waterfront Improvement Project phase 2, 4–6 tonne armour stone"
+posted = "2009-09-30"
+award = ["J.C. Rock Limited", "$153,692.00"]
+header = "Total value of contract (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Limited", amount="$139,720.00", status="compliant"},
+    {name="Glenn Windrem Trucking", amount="$193,360.00"},
+    {name="Fowler Construction Company", amount="$273,560.00"},
+]
+
+# T p. 8, second price column. A p. 597 matches project, stone size, five completed bids,
+# supplier and low amount.
+[items.RSD09-37]
+document = "400092"
+bid_document = "399915"
+award_date_unreported = true
+title = "Port Union Waterfront Improvement Project phase 2, 2,300 tonnes of 300–600mm riprap stone"
+award = ["Glenn Windrem Trucking", "55,200.00"]
+stage = "Tender opening"
+header = "Contract RSD09-37, riprap stone (300mm–600mm)"
+hst_unspecified = true
+bids = [
+    {name="Brock Aggregates", amount="$70,794.00"},
+    {name="Fowler Construction Co. Ltd.", amount="$105,836.00"},
+    {name="Glenn Windrem", amount="$55,200.00"},
+    {name="J.C.Rock Ltd.", amount="$55,384.00"},
+    {name="Nelson Aggregate Co.", amount="$67,758.00"},
+]
+
+# T p. 5 item 1.1. A p. 600 matches scope, three completed proposals, supplier and amount. The
+# 10% contingency is separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=400092&dbid=0#page=600"]
+document = "400092"
+bid_document = "399915"
+award_date_unreported = true
+title = "Heart Lake Conservation Area outdoor swimming pool, conceptual plan and budget development"
+award = ["Harrington and McAvan Inc.", "80,690.00"]
+stage = "Proposal opening"
+header = "Bid + GST"
+hst_unspecified = true
+bids = [
+    {name="ATA Architects Inc.", amount="$82,480"},
+    {name="Harrington and McAvan Inc.", amount="$80,690"},
+    {name="Intra Architect Inc.", amount="$111,300"},
+]
+
+# T p. 5 item 1.2. This is a distinct RFP from the one for Heart Lake in item 1.1. No matched
+# award.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399915&dbid=0#page=5"]
+document = "399915"
+title = "Petticoat Creek Conservation Area facility redevelopment, conceptual plan and budget development"
+stage = "Proposal opening"
+header = "Bid + GST"
+hst_unspecified = true
+bids = [
+    {name="EDA Collaborative Inc.", amount="$160,000"},
+    {name="Harrington and McAvan Inc.", amount="$117,600"},
+    {name="Intra Architect Inc.", amount="$157,000"},
+    {name="Stefan Bolliger Associates Inc.", amount="$305,000"},
+]
+
+# A179/09, pp. 389–392. T p. 9 lists Accent alone. Use the joint name and four submitted prices
+# from the review. Nine no-bids. Approval contingent on meeting the budget.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=400092&dbid=0#page=389"]
+document = "400092"
+date = "2009-10-23"
+title = "Heart Lake Conservation Area outdoor swimming pool construction"
+posted = "2009-09-15"
+closed = "2009-10-16"
+award = ["Accent Building Sciences Inc./A Plus General Contractors Corp.", "$1,600,000"]
+header = "Cost (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Accent Building Sciences Inc./A Plus General Contractors Corp.", amount="$1,850,000", status="compliant"},
+    {name="Percon Construction Inc.", amount="$2,220,000"},
+    {name="Beta & Associates Inc.", amount="$1,863,500"},
+    {name="BECC Construction Group", amount="$2,076,154"},
+]
+
+# B142/09, pp. 902–903. T p. 6 shows $170,311.20 for Melrose beside a $20,000 contingency. Use
+# the reviewed totals. Serve submitted the wrong form of security.
+[items.RSD09-29]
+document = "399922"
+date = "2009-10-09"
+title = "Tommy Thompson Park south road paving works"
+posted = "2009-09-01"
+award = ["Melrose Paving Company Limited", "$190,311.20"]
+header = "Total (excluding G.S.T.)"
+hst_unspecified = true
+bids = [
+    {name="Melrose Paving Company Limited", amount="$190,311.20", status="compliant"},
+    {name="Serve Construction Limited", amount="$212,857.15", status="disqualified"},
+    {name="Mopal Construction Limited", amount="$234,120.00"},
+]
+
+# A178/09, pp. 387–389. T p. 7 includes GST and gives Bridgecon at $861,735.00. Keep the four
+# reviewed totals and the tax heading on p. 388. Approval conditional on funding and other
+# approvals.
+[items.RSD09-34]
+document = "400092"
+date = "2009-10-23"
+title = "Black Creek channel maintenance at Jane Street and Wilson Avenue"
+posted = "2009-09-21"
+award = ["A-Plus General Contractors", "$430,500.00"]
+header = "Total (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="A-Plus General Contractors", amount="$430,500.00", status="compliant"},
+    {name="Civil Underground and Excavation Company", amount="$569,625.00"},
+    {name="Bridgecon Construction Ltd.", amount="$864,885.00"},
+    {name="G.C. Romano Sons (Toronto) Ltd.", amount="$894,206.25"},
+]
+
+# A160/09, pp. 360–361 and B118/09, pp. 739–741. Three direct quotes after eight invitations.
+# Eagle Bridge was a subcontractor. August 26 is a receipt date.
+[items.RSD09-24]
+document = "400092"
+bid_document = "399922"
+date = "2009-09-25"
+title = "East Don Trail phase 1, supply and installation of a pedestrian footbridge"
+award = ["Hobden Construction Company Limited", "$207,509.94"]
+stage = "Quotation submissions"
+header = "Bid (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Dynex Construction", amount="$302,170.00"},
+    {name="Hobden Construction Co Ltd", amount="$207,509.94", status="compliant"},
+    {name="McPherson-Andrews Contracting", amount="$262,054.54"},
+]
+
+# A116/09, pp. 223–227. Two proposals, three declines and one nonresponse. Liability coverage
+# estimates are separate. Approval subject to TWRC funding and approval, plus a 20% contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=400092&dbid=0#page=223"]
+document = "400092"
+date = "2009-07-24"
+title = "Ashbridge’s Bay environmental assessment, coastal engineering study"
+award = ["Shoreplan Engineering Limited", "$125,000.00"]
+stage = "Proposal submissions"
+header = "Quote (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Shoreplan Engineering Ltd.", amount="$125,000.00"},
+    {name="W.F. Baird & Associates Coastal Engineers Ltd.", amount="$124,951.00"},
+]
+
+# A204/09, pp. 433–436. Five firms invited October 19, two proposals received November 9. TRCA
+# excluded conditional extra costs from the selection. The 20% contingency is separate.
+[items.RSD09-38]
+document = "400092"
+date = "2009-11-27"
+title = "Gibraltar Point erosion control, coastal engineering and detailed design"
+award = ["W.F. Baird and Associates", "$338,205.00"]
+stage = "Proposal submissions"
+header = "Bid proposal (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Shoreplan Engineering", amount="$340,000.00"},
+    {name="W.F. Baird and Associates", amount="$338,205.00"},
+]
+
+# B50/09, pp. 251–253. Three firms invited. Only AECOM is explicitly named as having submitted a
+# proposal. No comparison prices. The $99,000 total includes contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399922&dbid=0#page=251"]
+document = "399922"
+date = "2009-05-08"
+title = "Stormwater Outfall #13 catchment area retrofit study, Etobicoke Creek"
+award = ["AECOM", "$90,000"]
+stage = "Proposal submissions"
+header = "Proposals, no bid prices"
+hst_unspecified = true
+bids = [
+    {name="AECOM"},
+]
+
+# B90/09, pp. 522–525. Three invitations, two proposals. Thermo Energy did not bid. March 29 is
+# a receipt date.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399922&dbid=0#page=522"]
+document = "399922"
+date = "2009-07-10"
+title = "Boyd Centre replacement storage and workshop facility"
+award = ["Post Farm Structures Inc.", "$180,300"]
+stage = "Proposal submissions"
+header = "Bid (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Post Farm Structures Inc.", amount="$180,300.00", status="compliant"},
+    {name="Alstructural Handling Inc.", amount="$216,650.00"},
+]
+
+# B195/09, pp. 1290–1292. Q10-34 appears beside York-Durham as its quote number. The other two
+# quotes are A98239 and 09-1070. AGAT bid but did not participate in the earlier lab assessment.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399922&dbid=0#page=1290"]
+document = "399922"
+date = "2010-01-15"
+title = "Regional Watershed Monitoring Project, 2010 water quality laboratory analysis services"
+award = ["York-Durham Regional Environmental Lab", "$62,048.00"]
+stage = "Quotation submissions"
+header = "Value of contract (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Maxxam Analytics Inc.", amount="$60,714.00"},
+    {name="York-Durham Regional Environmental Lab", amount="$62,048.00"},
+    {name="AGAT Laboratories", amount="$53,416.00"},
+]
+
+# B196/09, pp. 1292–1296 and A p. 599. Three firms and four monthly totals. Ikon represented
+# Ricoh. Exclude current costs and retain the printed totals. The CAO approved an annual
+# estimate for a 60-month lease.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399922&dbid=0#page=1294"]
+document = "399922"
+date = "2009-12-17"
+title = "Replacement head office colour copier, lease and maintenance"
+lot_awards = [
+    {lot="Estimated annual lease and maintenance", name="Canon Canada", amount="$21,813.60"},
+]
+stage = "Quotation submissions"
+header = "Total monthly cost (plus GST & PST)"
+hst_unspecified = true
+bids = [
+    {name="Xerox", amount="$1,975.55", lot="Xerox 700 Digital Press"},
+    {name="Xerox", amount="$1,771.25", lot="Xerox Docucolor 260"},
+    {name="Ikon", amount="$1,700.56", lot="Ricoh MP C6000"},
+    {name="Canon", amount="$1,817.80", lot="Canon C7055"},
+]
+
+# B167/09, pp. 1057–1059 and A p. 292. No named comparison. The original award was in March, day
+# unspecified. The schedule on p. 1059 includes GST. Use the pre-tax figures from pp. 1057–1058.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399922&dbid=0#page=1057"]
+document = "399922"
+award_date_unreported = true
+title = "Construction support for habitat restoration, excavator and operator"
+award = ["Valefield Contracting Inc.", "$94,990.00"]
+change = {date="2009-11-06", lot="Additional habitat restoration construction work", amount="$23,659.23"}
+
+# B12/09, pp. 23–26. Division 2 uses a separate tender. Bruno’s spelling and amount differ
+# between the table and the carried motion. Percon managed the project.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399922&dbid=0#page=25"]
+document = "399922"
+date = "2009-03-06"
+title = "Albion Hills Field Centre retrofit, kitchen mechanical upgrade"
+posted = "2009-01-27"
+closed = "2009-02-09"
+award = ["Bruno Plumbing Contracting", "$178,200.00"]
+header = "Bid (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Bruno Plumbing and Contracting", amount="$176,200.00", status="compliant"},
+    {name="Municipal Mechanical Contracting INC", amount="$185,000.00"},
+    {name="CEC Mechanical INC", amount="$294,000.00"},
+]
+
+# B12/09, pp. 23–26. The division 1 schedule gives January 29. The equipment comparison on p. 26
+# expressly says tenders closed on February 9.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399922&dbid=0#page=26"]
+document = "399922"
+date = "2009-03-06"
+title = "Albion Hills Field Centre retrofit, kitchen equipment upgrade"
+posted = "2009-01-20"
+closed = "2009-02-09"
+award = ["European Hotel and Restaurants Limited", "$106,175.12"]
+header = "Bid (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="European Hotel and Restaurants Limited", amount="$106,175.12", status="compliant"},
+    {name="Hendrix Food Service Equipment", amount="$108,173.08"},
+    {name="Trimen Food Service Equipment", amount="$112,815.13"},
+]
+
+# B143/09, pp. 904–906. Public REOI for up to three pilot projects. Nineteen teams responded.
+# Eight reached an intermediate shortlist. Mark only the four named invitations to the County
+# Court RFP.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399922&dbid=0#page=905"]
+document = "399922"
+title = "EOI – Sustainable Neighbourhood Retrofit Action Plan pilot projects"
+posted = "2009-07-24"
+stage = "Expression of interest"
+header = "Expressions of interest, no bid prices"
+bids = [
+    {name="The Planning Partnership with Greenberg Consultants, Applied Ecological Services, SCS Consulting Group Ltd, Build Green Services, Poulos & Chung, ERA Architects, and Dr. Mitchell E. Kosny", stage="Expression of interest – approved"},
+    {name="Marbek Resource Consultants Ltd with HBS Marketing, Fotenn Planning and Urban Design, LGL Ltd, M Cappe Consulting, Taylor Hazell Architects, Smart Cities Research Services, iTRANs and Urbantech"},
+    {name="LURA and Planning Alliance with ARUP, ERA Architects, Aquafor Beech Ltd and Beacon Environmental", stage="Expression of interest – approved"},
+    {name="GHD with Ogilvie, Ogilvie & Company"},
+    {name="DPRA with Malone Given Parsons Ltd, HDR / iTRANs, Beacon Environmental, Bmi / pace and Environ"},
+    {name="Stantec"},
+    {name="du Toit Allsopp Hillier with TMIG Inc, Schollen & Company, Cobalt Engineering, Savanta Inc and Freeman Associates", stage="Expression of interest – approved"},
+    {name="AECOM"},
+    {name="IBI Group with Baird Sampson Neuert Architects, Cobalt Engineering and Stratos"},
+    {name="Hardy Stevenson and Associates with GENIVAR, HDR / iTRANs, Azimuth Environmental, and Kelleher Environmental"},
+    {name="SeeLine Group"},
+    {name="Halsall with the Design Centre for Sustainability (University of British Columbia)"},
+    {name="Morrison Hershfield with Pound & Stewart"},
+    {name="ENVision – the Hough Group / Dillon Consulting with Sweeny, Sterling Finlayson & Co, N. Barry Lyon Consultants, Enermodal, PlanLab and Evergreen", stage="Expression of interest – approved"},
+    {name="HB Lanarc with Eco-Industrial Solutions and Aquafor Beech"},
+    {name="AMEC Philips with AMEC Earth & Environmental and Macauley Shiomi Howson"},
+    {name="LAND Inc with Enermodal Engineering, Informa, EHC, Breathe Architects, EKOS and N. Barry Lyon Consultants"},
+    {name="AET Group"},
+    {name="Sweeny, Sterling Finlayson & Co with ENVision – the Hough Group / Dillon Consulting, Lord Consulting, N. Barry Lyon Consultants, Evergreen, Enermodal and PlanLab"},
+]
+
+# B143/09, pp. 903–907. All four teams invited August 28 submitted. ENVision’s team differs from
+# the REOI. Three interviews. No price comparison. The $140,000 RFP budget exceeds the approval.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399922&dbid=0#page=903"]
+document = "399922"
+date = "2009-10-09"
+title = "County Court, Brampton, Sustainable Neighbourhood Retrofit Action Plan phases 1 and 2"
+award = ["LURA and Planning Alliance", "$133,280"]
+stage = "Proposal submissions"
+header = "Proposals, no bid prices"
+bids = [
+    {name="The Planning Partnership with Greenberg Consultants, Applied Ecological Services, SCS Consulting Group Ltd, Build Green Services, Poulos & Chung, ERA Architects, and Dr. Mitchell E. Kosny"},
+    {name="LURA and Planning Alliance with ARUP, ERA Architects, Aquafor Beech Ltd and Beacon Environmental"},
+    {name="du Toit Allsopp Hillier with TMIG Inc, Schollen & Company, Cobalt Engineering, Savanta Inc and Freeman Associates"},
+    {name="ENVision – the Hough Group / Dillon Consulting with Sweeny, Sterling Finlayson & Co and N. Barry Lyon Consultants"},
+]
+
+# B91/09, pp. 526–529. Thirteen invited firms. Three proposals met the mandatory criteria.
+# StrategyCorp and Hemson submitted jointly. The fixed budget and award include taxes.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399922&dbid=0#page=526"]
+document = "399922"
+date = "2009-07-10"
+title = "Rouge Park Alliance governance, organization and finance review"
+closed = "2009-06-19"
+award = ["StrategyCorp Inc./Hemson Consulting Ltd.", "$120,000"]
+stage = "Proposal submissions"
+header = "Proposals meeting mandatory criteria, no bid prices"
+bids = [
+    {name="Deloitte & Touche LLP", status="compliant"},
+    {name="StrategyCorp Inc./Hemson Consulting Ltd.", status="compliant"},
+    {name="Oliver Wyman Delta Organization and Leadership", status="compliant"},
+]
+
+# PPG9/09, G pp. 15–16 gives the RFP and deadline. G pp. 33–34 identifies the successful
+# respondent. A p. 296 records eight complete proposals and the ceiling. No prices or other
+# named proposals.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=399917&dbid=0#page=16"]
+document = "399917"
+award_document = "400092"
+award_date_unreported = true
+title = "Partners in Project Green, sector communication strategy and Business Ambassador Program"
+closed = "2009-04-03"
+award = ["Innovolve Group", "72,000.00"]
+stage = "Proposal submissions"
+header = "Successful respondent, no bid price"
+bids = [
+    {name="Innovolve Group"},
+]
