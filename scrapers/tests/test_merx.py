@@ -171,7 +171,140 @@ def test_real_detail_tabs_bind_to_notice_page_identity(conn, tmp_path):
     urls = {r[0] for r in conn.execute('SELECT native_ref FROM agency_bid UNION SELECT portal_url FROM portal_listing')}
     assert urls == {listing.portal_url}
     assert conn.execute('SELECT native_ref FROM portal_listing').fetchone()[0] == 'T06BI26617'
+    assert conn.execute('SELECT result_notice FROM portal_listing').fetchone()[0] == 'bid_results_tab'
     assert not conn.execute('SELECT * FROM agency_award').fetchall()
+
+
+def _field(name, value):
+    return (f'<div class="mets-field"><div class="mets-field-label">{name}</div>'
+            f'<div class="mets-field-body">{value}</div></div>')
+
+
+@pytest.mark.parametrize('owner,expected', [
+    ('CreateTO', 'CreateTO'), ('Build Toronto Inc.', 'Build Toronto Inc.'),
+    ('Toronto Port Lands Company', 'Toronto Port Lands Company'),
+    ('', None), ('Contact name', None),
+])
+def test_shared_merx_profile_uses_the_verified_notice_owner(conn, owner, expected):
+    portal = next(p for p in config.MERX_PORTALS if p['slug'] == 'createto')
+    buyer_id = seed_buyers(conn)['createto']
+    page = mx.parse_page(body('buildtorontotplc.html'), portal, 'open', buyer_id)
+    nid, listing = next(iter(page['listings'].items()))
+    detail = '<div>' + _field('Reference Number', nid) + _field('Owner Organization', owner)
+    detail += _field('Issuing Organization', portal['body']) + _field('Description', 'Build Toronto') + '</div>'
+    mx.capture_details(conn, None, listing, page['links'][nid], nid,
+                       fetch=lambda _: detail.encode(), owner_labels=portal['owner_labels'])
+    row = conn.execute('SELECT * FROM portal_listing').fetchone()
+    assert row['buyer_label'] == expected and row['result_notice'] == 'no_result_tabs'
+    assert row['native_ref'] == listing.native_ref
+    assert not conn.execute('SELECT * FROM agency_award').fetchall()
+
+
+@pytest.mark.parametrize('description,expected', [
+    ('CreateTO (“the Client”) is pleased to issue this RFP.', 'CreateTO'),
+    ('CreateTO (the “Client”) invites submissions.', 'CreateTO'),
+    ('CreateTO on behalf of Build Toronto Inc. (the "Client") is pleased to issue this RFP.', 'Build Toronto Inc.'),
+    ('CreateTO on Behalf of Toronto Economic Development Corporation, c.o.b. Toronto Port Lands Company '
+     '(“TPLC”), (the “Client”) is pleased to issue this RFP.', 'Toronto Port Lands Company'),
+    ('CreateTO on behalf of City of Toronto Economic Development Corporation (the “Client”)',
+     'Toronto Port Lands Company'),
+    ('CreateTO on behalf of Toronto Economic Development Corporation (the “Client”)',
+     'Toronto Port Lands Company'),
+    ('CreateTO on behalf of Build Toronto Inc. OR CreateTO on behalf of Toronto Economic '
+     'Development Corporation (the “Client”) is pleased to issue this RFP.', None),
+    ('CreateTO on behalf of Build Toronto Inc. and the City of Toronto Economic '
+     'Development Corporation (the “Client”) is pleased to issue this RFP.', None),
+    ('CreateTO (the “Client”) and Build Toronto Inc. jointly invite proposals.', None),
+    ('CreateTO (the “Client”) is supporting TPLC (the “Client”).', None),
+    ('The Client is seeking service providers for Build Toronto Inc.', None),
+    ('The Toronto Port Lands Company owns these sites.', None),
+    ('CreateTO on behalf of an individual (the “Client”) invites submissions.', None),
+])
+def test_shared_profile_requires_one_explicit_named_client(description, expected):
+    portal = next(p for p in config.MERX_PORTALS if p['slug'] == 'createto')
+    detail = ('<div>' + _field('Reference Number', '0000209611') + _field('Title', 'Build Toronto')
+              + _field('Issuing Organization', portal['body']) + _field('Description', description) + '</div>')
+    assert mx.detail_metadata(detail, '0000209611', owner_labels=portal['owner_labels'])[1] == expected
+
+
+def test_client_declaration_respects_owner_scope_and_ambiguous_descriptions():
+    portal = next(p for p in config.MERX_PORTALS if p['slug'] == 'createto')
+    labels = portal['owner_labels']
+    client = _field('Description', 'CreateTO on behalf of Build Toronto Inc. (the “Client”)')
+    def owner(issuer, extra='', configured=labels):
+        detail = ('<div>' + _field('Reference Number', '0000209611')
+                  + _field('Issuing Organization', issuer) + client + extra + '</div>')
+        return mx.detail_metadata(detail, '0000209611', owner_labels=configured)[1]
+    assert owner(portal['body'], _field('Owner Organization', 'CreateTO')) == 'CreateTO'
+    assert owner(portal['body'], _field('Owner Organization', 'Individual contact')) is None
+    assert owner(portal['body'], client) is None
+    assert owner('Different issuer') is None
+    assert owner(portal['body'], configured=()) is None
+
+
+def test_legacy_route_is_visible_without_requesting_gated_details():
+    pages = [mx.parse_page(body(f't11-{n}.html'), PORTAL, 'closed', 1) for n in range(1, 10)]
+    listing = next(p['listings']['879704954'] for p in pages if '879704954' in p['listings'])
+    assert listing.result_notice == 'legacy_gated'
+
+
+def test_shared_profile_rejects_notice_links_scoped_to_another_buyer():
+    portal = next(p for p in config.MERX_PORTALS if p['slug'] == 'createto')
+    raw = body('buildtorontotplc.html')
+    # The real notice uses a generic MERX route on the named buyer page.
+    assert mx.parse_page(raw, portal, 'open', 1)['total'] == 1
+    other = raw.replace(b'href="/solicitations/open-bids/', b'href="/torontopolice/solicitations/open-bids/', 1)
+    with pytest.raises(ValueError, match='buyer profile'):
+        mx.parse_page(other, portal, 'open', 1)
+
+
+@pytest.mark.parametrize('detail,nid,internal', [
+    ('award-detail.html', '0000331101', b'4076848809'),
+    ('result-detail.html', '0000333265', b'4109202665'),
+])
+def test_cross_notice_result_tab_is_rejected_before_any_tab_request(conn, detail, nid, internal):
+    listing = mx.PortalListing(seed_buyers(conn)[PORTAL['slug']],
+                               f"https://www.merx.com/ttc/solicitations/Test/{nid}", source='merx')
+    page = body(detail).replace(internal + b'/abstract/bid-results', b'4321000000/abstract/bid-results')
+
+    def fetch(url):
+        assert url == listing.portal_url
+        return page
+
+    with pytest.raises(ValueError, match='different notices'):
+        mx.capture_details(conn, None, listing, listing.portal_url, nid, fetch=fetch)
+    assert not conn.execute('SELECT 1 FROM portal_listing').fetchone()
+    assert not conn.execute('SELECT 1 FROM agency_bid').fetchone()
+
+
+def test_generic_links_cannot_move_ttc_results_to_another_configured_buyer(conn, tmp_path):
+    portal = next(p for p in config.MERX_PORTALS if p['slug'] == 'createto')
+    calls = []
+
+    def respond(req):
+        calls.append(req.url.path)
+        if len(calls) == 1:
+            return httpx.Response(200, content=body('buildtorontotplc.html'))
+        detail = body('result-detail.html').replace(b'0000333265', b'0000333884')
+        return httpx.Response(200, content=detail)
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        report = mx.capture_portal(conn, portal, sections=['open'], details=True,
+                                   client=client, data_dir=tmp_path, sleep=lambda _: None)
+    assert len(calls) == 2
+    assert len(report['failures']) == 1 and 'issuing organization' in report['failures'][0]
+    assert not conn.execute('SELECT 1 FROM agency_bid').fetchone()
+    assert conn.execute('SELECT result_notice FROM portal_listing').fetchone()[0] is None
+
+
+def test_profile_verification_preserves_historical_issuers_but_not_truncated_notice_pages():
+    portal = next(p for p in config.MERX_PORTALS if p['slug'] == 'createto')
+    ref = _field('Reference Number', '0000333884')
+    info = _field('Issuing Organization', 'Build Toronto Inc.') + _field('Owner Organization', 'Build Toronto')
+    args = dict(owner_labels=portal['owner_labels'], expected_issuer=portal['body'])
+    assert mx.detail_metadata('<div>' + ref + info + '</div>', '0000333884', **args)[1] == 'Build Toronto'
+    with pytest.raises(ValueError, match='incomplete notice'):
+        mx.detail_metadata('<div>' + ref, '0000333884', **args)
 
 
 def test_resume_completes_real_nine_page_history_and_rechecks_live_population(conn,tmp_path):

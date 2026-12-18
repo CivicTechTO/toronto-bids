@@ -284,9 +284,32 @@ def test_shared_housing_portal_retains_all_public_postings_without_inventing_awa
     assert housing['name'] == 'Toronto Community Housing and Toronto Seniors Housing'
     assert housing['kind'] == 'corporation' and housing['partnered'] == 0
     assert len(housing['portal_listings']) == 961 and housing['awards'] == housing['bids'] == []
+    assert Counter(r['buyer_label'] for r in housing['portal_listings']) == {
+        'Toronto Community Housing': 905, 'Toronto Seniors Housing': 21, 'TCHC/TSHC': 35,
+    }
+    assert all(r['result_notice'] is None for r in rows if r['status'] == 'Open')
     assert any(a['slug'] == portal['slug'] and 'Toronto Seniors Housing' in a['statement']
                for a in export['meta']['attribution'])
     assert conn.execute('PRAGMA foreign_key_check').fetchall() == []
+
+
+def test_shared_housing_uses_only_the_published_department_for_each_project(conn, tmp_path):
+    portal = next(p for p in config.BONFIRE_PORTALS if p['slug'] == 'toronto-community-housing')
+    opened = json.loads((FIXTURES / 'housing-open.json').read_bytes())
+    payload = opened['payload']
+    row = next(iter(payload['projects'].values()))
+    payload['projects'] = {
+        str(i): dict(row, ProjectID=str(i), ReferenceID='RFP 25270-PP',
+                     ProjectName='Toronto Seniors Housing', DepartmentID=dept)
+        for i, dept in enumerate(('941', '3721', '3720', None, '42'), 1)
+    }
+    payload['departments']['42'] = {'DepartmentName': 'Unreviewed department'}
+    bodies = {LANDING: (FIXTURES / 'housing-portal.html').read_bytes(),
+              OPEN: json.dumps(opened).encode(), PAST: b'{"success":1,"payload":{"projects":[]}}'}
+    run(conn, tmp_path, bodies=bodies, portal=portal)
+    assert [r[0] for r in conn.execute('SELECT buyer_label FROM portal_listing ORDER BY portal_url')] == [
+        'Toronto Community Housing', 'TCHC/TSHC', None, None, None,
+    ]
 
 
 def test_enabled_bonfire_buyers_have_durable_permission_records():
@@ -321,6 +344,9 @@ def test_remaining_bonfire_buyers_use_real_public_responses(conn, tmp_path, slug
     assert len({r['portal_url'] for r in rows}) == expected
     if slug == 'exhibition-place':
         assert len({r['portal_url'] for r in rows if r['native_ref'] == 'EPRFP2025-7745'}) == 2
+    if slug == 'the-atmospheric-fund':
+        assert sum(row['result_notice'] == 'public_award' for row in rows) == 8
+        assert next(row for row in rows if row['native_ref'] == '25Pr02')['result_notice'] == 'public_award'
     # Public Awarded badges carry no winning-supplier/value evidence.
     assert all(conn.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0] == 0
                for table in ('agency_award', 'agency_bid', 'agency_solicitation', 'solicitation', 'award'))

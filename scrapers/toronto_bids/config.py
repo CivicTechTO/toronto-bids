@@ -149,6 +149,7 @@ BONFIRE_PORTALS = [
     {
         'slug': 'toronto-community-housing',
         'body': 'Toronto Community Housing and Toronto Seniors Housing',
+        'department_labels': ('Toronto Community Housing', 'Toronto Seniors Housing', 'TCHC/TSHC'),
         'portal_url': 'https://torontohousing.bonfirehub.ca',
         'enabled': True,
         'permission': 'docs/permissions/2026-10-22-bonfire.md',
@@ -202,6 +203,7 @@ MERX_PORTALS = [
          permission='docs/permissions/2026-10-24-merx.md', listing_buyer_label=False,
          attribution='Source: Toronto Parking Authority, published on MERX.'),
     dict(slug='createto', body='CreateTO (Build Toronto, TPLC)', portal_url='https://www.merx.com/buildtorontotplc', enabled=True,
+         owner_labels=('CreateTO', 'Build Toronto', 'Build Toronto Inc.', 'Toronto Port Lands Company', 'TPLC'),
          permission='docs/permissions/2026-10-24-merx.md', listing_buyer_label=False,
          attribution='Source: CreateTO (Build Toronto, TPLC), published on MERX.'),
     dict(slug='toronto-pan-am-sports-centre', body='Toronto Pan Am Sports Centre', portal_url='https://www.merx.com/torontopanamsportscentre', enabled=True,

@@ -110,8 +110,8 @@ def _unique_object(pairs):
     return result
 
 
-def _section(response):
-    data = json.loads(response.content, object_pairs_hook=_unique_object)
+def parse_section(content):
+    data = json.loads(content, object_pairs_hook=_unique_object)
     success = data.get('success') if isinstance(data, dict) else None
     if not (success is True or (type(success) is int and success == 1)):
         raise ValueError('Bonfire listing request did not report success=true/1')
@@ -146,7 +146,7 @@ def _date(value):
     return datetime.strptime(value, '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
 
 
-def _listing(record, payload, base, buyer_id, now):
+def _listing(record, payload, base, buyer_id, now, *, department_labels=()):
     pid = record.get('ProjectID')
     if not isinstance(pid, str) or not re.fullmatch(r'[1-9]\d*', pid):
         raise ValueError('Bonfire invalid/missing ProjectID')
@@ -180,10 +180,22 @@ def _listing(record, payload, base, buyer_id, now):
         status = 'Awarded'
     if substate == '2':
         status = 'Cancelled'
+    # Department IDs are local to a portal. Only the map in this response can name the buyer.
+    departments = payload.get('departments')
+    department_id = record.get('DepartmentID')
+    buyer_label = None
+    if department_labels and isinstance(departments, dict) and isinstance(department_id, str):
+        entry = departments.get(department_id)
+        if isinstance(entry, dict) and entry.get('DepartmentName') in department_labels:
+            buyer_label = entry['DepartmentName']
+    notice = None
+    if 'IsPublicAward' in record:
+        notice = 'public_award' if public_award else 'no_public_award'
     return PortalListing(buyer_id=buyer_id, portal_url=f'{base}/opportunities/{pid}',
                          native_ref=(reference.strip() or None) if reference is not None else None,
                          title=title, status=status, posted_date=None,
-                         closing_date=close.isoformat(), source='bonfire')
+                         closing_date=close.isoformat(), source='bonfire',
+                         buyer_label=buyer_label, result_notice=notice)
 
 
 def capture_portal(conn, portal, *, client=None, data_dir=None, sleep=time.sleep,
@@ -216,7 +228,7 @@ def capture_portal(conn, portal, *, client=None, data_dir=None, sleep=time.sleep
         for section in sections:
             endpoint = SECTIONS[section]
             response = _get(client, base + endpoint, root, sleep=sleep, clock=clock)
-            projects, payload = _section(response)
+            projects, payload = parse_section(response.content)
             batches.append((projects, payload))
         buyer_ids = seed_buyers(conn)
         buyer_id = buyer_ids[portal['slug']]
@@ -225,7 +237,8 @@ def capture_portal(conn, portal, *, client=None, data_dir=None, sleep=time.sleep
         for projects, payload in batches:
             seen = set()
             for record in projects:
-                listing = _listing(record, payload, base, buyer_id, observed_at)
+                listing = _listing(record, payload, base, buyer_id, observed_at,
+                                   department_labels=portal.get('department_labels', ()))
                 if listing.portal_url in seen:
                     raise ValueError('Bonfire repeated project within one collection')
                 seen.add(listing.portal_url)
