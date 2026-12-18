@@ -1,0 +1,127 @@
+"""Unresolved submissions stay visible even when several URLs share an extraction."""
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+from toronto_bids.extract import EXTRACTOR_VERSION
+from toronto_bids.qualification import count_discrepancy_report, digest
+from toronto_bids.store.db import mark_extracted
+
+SCRIPT = Path(__file__).resolve().parents[2] / "docs/research/verify-count-holds.py"
+spec = importlib.util.spec_from_file_location("verify_count_holds", SCRIPT)
+audit = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(audit)
+
+URL = "https://example.com/report.pdf"
+COPY = "https://example.com/copy.pdf"
+MINUTES = "https://tpsb.ca/minutes.pdf"
+SLICE = MINUTES + "#page=12"
+
+
+@pytest.fixture
+def records(conn):
+    result = {"contracts": [{}, {"reference": "One", "title": "Paper", "declared_submissions": 2}]}
+    mark_extracted(conn, "a"*64, EXTRACTOR_VERSION, result_json=json.dumps(result))
+    conn.executemany("INSERT INTO background_pdf(url,sha256,text) VALUES (?,?,?)", [
+        (URL, "a"*64, "Start\fTwo\n  received"), (COPY, "a"*64, "Start\fTwo\n  received"),
+        (MINUTES, "b"*64, "Annual minutes"), (SLICE, "c"*64, "For  Paper"),
+    ])
+    report = count_discrepancy_report(conn)
+    hold = {"review_key": report["findings"][0]["review_key"], "contract_index": 1,
+            "organization": "Buyer", "review_group": "Count", "reason": "Only the total is given.",
+            "source": [1], "related": {SLICE: {"supporting": [1]}}}
+    book = {
+        URL: {"pdf_sha256": "a"*64, "aliases": [COPY], "holds": [hold],
+              "passages": [[2, 0, 12, digest(b"Two received")]]},
+        SLICE: {"pdf_sha256": "b"*64, "passages": [[12, 4, 5, digest(b"Paper")]]},
+    }
+    return book, report
+
+
+def test_repeated_url_gives_one_review_with_original_position_and_physical_pages(conn, records):
+    rows, proofs = audit.verify(conn, *records)
+    row, = rows
+    assert row["alias_urls"] == COPY
+    assert row["position"] == "2" and row["title"] == "Paper" and row["status"] == "hold"
+    assert row["evidence_pages"] == "2" and row["related_sources"] == SLICE + " pp. 12"
+    assert proofs["b"*64]["passages"] == [(12, "Paper")]
+    assert count_discrepancy_report(conn) == records[1]
+
+
+@pytest.mark.parametrize("failure", [
+    "missing", "duplicate", "wrong key", "contract", "alias", "parent", "slice", "reason",
+    "offset", "page", "hash", "pointer", "missing context", "alias text", "resolved",
+])
+def test_reject_incomplete_or_misdirected_register(conn, records, failure):
+    book, report = records
+    source = book[URL]
+    case, = source["holds"]
+    if failure == "missing":
+        source["holds"].clear()
+    elif failure == "duplicate":
+        source["holds"].append(case)
+    elif failure == "wrong key":
+        case["review_key"] = "0"*64
+    elif failure == "contract":
+        case["contract_index"] = 0
+    elif failure == "alias":
+        source["aliases"] = []
+    elif failure == "parent":
+        book[SLICE]["pdf_sha256"] = "c"*64
+    elif failure == "slice":
+        book[SLICE]["passages"][0][0] = 1
+    elif failure == "reason":
+        case["reason"] = "  "
+    elif failure == "offset":
+        source["passages"][0][1] = -1
+    elif failure == "page":
+        source["passages"][0][0] = 0
+    elif failure == "hash":
+        source["passages"][0][3] = "0"*64
+    elif failure == "pointer":
+        case["source"] = [0]
+    elif failure == "missing context":
+        case["related"] = {}
+    elif failure == "alias text":
+        conn.execute("UPDATE background_pdf SET text='Different' WHERE url=?", (COPY,))
+    elif failure == "resolved":
+        report["findings"][0]["resolved"] = True
+    with pytest.raises(ValueError):
+        audit.verify(conn, book, report)
+
+
+def test_spreadsheet_cells_treat_possible_formulas_as_text():
+    for value in ("=1", "\t-1", "\u200b +1", "＠example", "\ufeff=1", " \n＝1"):
+        assert audit.cell(value).startswith("'")
+    assert audit.cell("One\n two") == "One two"
+    assert audit.cell(None) == ""
+
+
+def test_pdf_must_match_bytes_page_and_raster(tmp_path, monkeypatch):
+    path = tmp_path / "a.pdf"
+    path.write_bytes(b"source")
+    data = {"passages": [(2, "Two received")], "images": {2: digest(b"PNG")}}
+    def fake(args, **kwargs):
+        if args[0] == "pdftoppm":
+            assert args[args.index("-f")+1] == args[args.index("-l")+1] == "2"
+            return b"PNG"
+        return b"Two received\fSeparate\f" if "-layout" in args else b"Start\fTwo received\f"
+    monkeypatch.setattr(audit.subprocess, "check_output", fake)
+    assert audit.physical(path, digest(b"source"), data) == 2
+    with pytest.raises(ValueError, match="digest"):
+        audit.physical(path, "0"*64, data)
+    with pytest.raises(ValueError, match="raster"):
+        audit.physical(path, digest(b"source"), dict(data, images={2: digest(b"wrong")}))
+    with pytest.raises(ValueError, match="passage"):
+        audit.physical(path, digest(b"source"), dict(data, passages=[(2, "Separate Two")]))
+
+
+def test_pinned_count_queue_has_no_decisions_or_embedded_passages():
+    book = audit.register()
+    holds = [row for info in book.values() for row in info.get("holds", [])]
+    assert len(holds) == len({r["review_key"] for r in holds}) == 1080
+    assert all("disposition" not in row and "resolved" not in row for row in holds)
+    assert sum(len(v.get("passages", [])) for v in book.values()) == 2856
+    assert sum(len(v.get("images", {})) for v in book.values()) == 23

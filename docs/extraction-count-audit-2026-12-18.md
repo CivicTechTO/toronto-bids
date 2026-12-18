@@ -54,3 +54,38 @@ uv run --locked --project scrapers python docs/research/verify-count-pages.py /p
 ```
 
 The December 17 check covers 5,334 passages on 263 PDFs containing 6,624 pages. The supplement verifies 26 passages on seven additional PDFs containing 27 pages. Both checks use physical page numbers including blank pages.
+
+## Review the open counts
+
+The [hold register](research/runtime-count-holds-2026-12-18.json) records a reason and page references for **all 1,080 distinct unresolved keys**. The two TRCA URLs for documents 16645 and 16696 repeat 15 keys. One row per key gives 763 empty bid lists and 317 partial lists. The difference between an aggregate declaration and the number of bid rows cannot tell us how many suppliers are missing. Some sources count multiple lots, potential participants, disqualifications or another stage.
+
+| Source | Distinct keys | Empty lists | Partial lists |
+| --- | ---: | ---: | ---: |
+| Toronto Community Housing | 372 | 288 | 84 |
+| Bid Committee | 331 | 229 | 102 |
+| TRCA | 194 | 116 | 78 |
+| Bid Award Panel | 56 | 42 | 14 |
+| Police | 25 | 22 | 3 |
+| City award summaries | 4 | 1 | 3 |
+| Other City and agency reports | 98 | 65 | 33 |
+| **Total** | **1,080** | **763** | **317** |
+
+For example, [Bessarion, pp. 6–7](https://www.toronto.ca/legdocs/mmis/2018/gm/bgrd/backgroundfile-114097.pdf#page=6) distinguishes seven prequalification responses, three qualified contractors and two tenders. [2013.BD129.6](https://www.toronto.ca/legdocs/mmis/2013/bd/bgrd/backgroundfile-59545.pdf#page=3) names two companies in a scan with no archived transcript. Both warnings stay open. The register supplies no count decisions to `extraction-counts`.
+
+Run the [offline verifier](research/verify-count-holds.py) against a private copy of the unchanged public release. It checks the database, regenerates the report, matches every URL and alias, and verifies the contract positions and excerpt digests. The CSV and JSON output paths must be new. The verifier does not contact a provider, change the database or change a score.
+
+```sh
+uv run --locked --offline --project scrapers python docs/research/verify-count-holds.py \
+  "$TB_DATA_DIR/bids.sqlite" --csv open-counts.csv --sources originals.json
+```
+
+The CSV lists the cached reference, title, quantities, review reason, source details and page links. Positions and pages start at one. Formula prefixes are escaped for spreadsheets. The register uses zero-based contract positions within the ordered response. The arrays under `source`, `context` and `supporting` point to one-based entries in the corresponding URL's `passages` array. Each entry stores the physical page, zero-based character offset, character count and SHA-256 of the UTF-8 text. Split archived text at form feeds, then collapse whitespace within each page before counting characters. Police fragments start at the page in the URL and identify the full minutes PDF by its own digest.
+
+To check original pages, stage the files listed in `originals.json` as `<sha256>.pdf`. Add the following check with Poppler available.
+
+```sh
+uv run --locked --offline --project scrapers python docs/research/verify-count-holds.py \
+  "$TB_DATA_DIR/bids.sqlite" --pdf-dir /path/to/hold-evidence
+```
+
+The 4,502 text references use 2,856 distinct passages. Each matched the cited page under layout or reading-order extraction. The verifier also compares the 23 distinct pages cited as images by 49 reviews, including all four pages of the scan above. It hashes the exact PNG bytes from `pdftoppm` at 110 dpi. We used Poppler 26.01.0. Different rendering environments can change those bytes. These checks covered 466 original PDFs containing 13,176 pages. Matching a citation establishes where to inspect the claim. Human review still determines what the source supports.

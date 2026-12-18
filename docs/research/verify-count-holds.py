@@ -1,0 +1,217 @@
+"""Rebuild the open December 18 submission reviews from a private, read-only release copy."""
+
+import argparse
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import unicodedata
+
+from toronto_bids.extract import EXTRACTOR_VERSION, validate_extraction
+from toronto_bids.qualification import (
+    _count_review_flags, count_discrepancy_report, digest, identity, load_count_reviews,
+)
+
+
+BASE = Path(__file__).resolve().parent
+RELEASE = "11a81053b354153d19c84fffff9a82f7c7038917192314f164ac9c5d80b0db41"
+REPORT = "89dd15c8e586b82b59f9411be0f224295f09b811378839a12fe4a885918c10a3"
+REGISTER = "d4794baf2464d319035cf77d81cf1e9dbda6de10627c464df19c836ef3f73568"
+
+
+def require(condition, what):
+    if not condition:
+        raise ValueError(what)
+
+
+def check_file(path, expected):
+    with path.open("rb") as stream:
+        require(hashlib.file_digest(stream, "sha256").hexdigest() == expected, f"Changed digest for {path}")
+
+
+def register():
+    path = BASE / "runtime-count-holds-2026-12-18.json"
+    check_file(path, REGISTER)
+    return load_count_reviews([path])  # Reject duplicate URLs or fields. These are never count decisions.
+
+
+def original(conn, url):
+    row = conn.execute("SELECT sha256,text FROM background_pdf WHERE url=?", (url,)).fetchone()
+    require(row is not None, f"Missing archived source {url}")
+    return tuple(row)
+
+
+def excerpts(conn, url, record, proof):
+    """The archive stores a Police minutes slice from the fragment's page onward."""
+    sha, text = original(conn, url)
+    for alias in record.get("aliases", []):
+        require(original(conn, alias) == (sha, text), f"Changed alias for {url}")
+    base, separator, page = url.partition("#page=")
+    physical_sha = original(conn, base)[0] if separator else sha
+    require(physical_sha == record["pdf_sha256"], f"Changed original for {url}")
+    first = int(page) if separator else 1
+    pages = [" ".join(p.split()) for p in (text or "").split("\f")]
+    for n, offset, length, expected in record.get("passages", []):
+        require(first <= n < first + len(pages), f"Invalid physical page {n} for {url}")
+        require(offset >= 0 and length > 0, f"Invalid transcript range for {url}")
+        quote = pages[n - first][offset:offset + length]
+        require(len(quote) == length and digest(quote.encode()) == expected, f"Changed passage {url} p. {n}")
+        proof["passages"].append((n, quote))
+    for number, raster in record.get("images", {}).items():
+        n = int(number)
+        require(n >= first and re.fullmatch("[0-9a-f]{64}", raster), f"Invalid image for {url}")
+        require(proof["images"].setdefault(n, raster) == raster, f"Conflicting image for {url}")
+    return sha
+
+
+def positions(conn, sha):
+    """Use the same ordered validation and repeated-flag handling as extraction-counts."""
+    row = conn.execute(
+        "SELECT result_json FROM extraction_cache WHERE sha256=? AND extractor_version=?", (sha, EXTRACTOR_VERSION)
+    ).fetchone()
+    require(row is not None, f"Missing cache entry for {sha}")
+    result = validate_extraction(json.loads(row[0]))
+    response = identity(result)
+    for index, flag in _count_review_flags(result):
+        key = identity(dict(document_sha256=sha, prompt_version=EXTRACTOR_VERSION, response_sha256=response, flag=flag))
+        yield key, (index, result["contracts"][index].get("title"), flag)
+
+
+def cell(value):
+    literal = " ".join(str(value).split()) if value is not None else ""
+    check = unicodedata.normalize("NFKC", literal).lstrip("\ufeff\u200b \t\r\n")
+    return "'" + literal if check.startswith(("=", "+", "-", "@")) else literal
+
+
+def verify(conn, book, report):
+    pending = {(f["review_key"], f["url"]) for f in report["findings"] if not f["resolved"]}
+    require(len(pending) == report["unresolved"], "Duplicate or missing unresolved URL flag")
+    proofs = defaultdict(lambda: {"passages": [], "images": {}})
+    used = set()
+    expected = set()
+    rows = []
+
+    def pages(url, refs):
+        require(url in book, f"Unknown supporting document {url}")
+        numbers = set()
+        passages = book[url].get("passages", [])
+        for role in ("source", "context", "supporting"):
+            for i in refs.get(role, []):
+                require(type(i) is int and 1 <= i <= len(passages), f"Invalid passage index for {url}")
+                numbers.add(passages[i - 1][0])
+                used.add((url, "text", i))
+        for page in refs.get("image_pages", []):
+            require(str(page) in book[url].get("images", {}), f"Missing image for {url}")
+            numbers.add(page)
+            used.add((url, "image", page))
+        require(numbers, f"Missing source evidence at {url}")
+        return ", ".join(map(str, sorted(numbers)))
+
+    for url, record in book.items():
+        sha = excerpts(conn, url, record, proofs[record["pdf_sha256"]])
+        expected.update((url, "text", i+1) for i in range(len(record.get("passages", []))))
+        expected.update((url, "image", int(i)) for i in record.get("images", {}))
+        if "holds" not in record:
+            continue
+        aliases = record.get("aliases", [])
+        contracts = dict(positions(conn, sha))
+        for item in record["holds"]:
+            key = item["review_key"]
+            for source in (url, *aliases):
+                require((key, source) in pending, f"Unexpected or duplicate review {key} for {source}")
+                pending.remove((key, source))
+            require(key in contracts, f"Missing discrepancy {key}")
+            index, title, flag = contracts[key]
+            require(index == item["contract_index"], f"Wrong contract for {key}")
+            require(all(item[field].strip() for field in ("organization", "review_group", "reason")),
+                    f"Missing review detail for {key}")
+            related = " | ".join(f"{u} pp. {pages(u, refs)}" for u, refs in sorted(item.get("related", {}).items()))
+            row = dict(status="hold", organization=item["organization"], review_group=item["review_group"],
+                       reference=flag["reference"], meeting_reference=item.get("meeting_reference"), title=title,
+                       declared=flag["declared"], cached_bid_rows=flag["actual"], shortfall=-flag["delta"],
+                       position=index+1, evidence_pages=pages(url, item), source_detail=item.get("source_detail"),
+                       hold_reason=item["reason"], source_url=url, alias_urls=" | ".join(aliases),
+                       related_sources=related, review_key=key)
+            rows.append({k: cell(v) for k, v in row.items()})
+    require(not pending, f"Missing {len(pending)} unresolved URL flags")
+    require(used == expected, "Unreferenced or missing source evidence")
+    return rows, proofs
+
+
+def physical(path, sha, proof):
+    check_file(path, sha)
+
+    def extract(*options):
+        raw = subprocess.check_output(["pdftotext", *options, "-enc", "UTF-8", str(path), "-"])
+        return [" ".join(p.split()) for p in raw.decode().removesuffix("\f").split("\f")]
+
+    layout = extract("-layout")
+    plain = None
+    for n, quote in proof["passages"]:
+        require(1 <= n <= len(layout), f"Invalid page {n} for {path}")
+        if quote not in layout[n - 1]:
+            if plain is None:
+                plain = extract()
+            require(n <= len(plain) and quote in plain[n - 1], f"Missing passage on {path} p. {n}")
+    for n, expected in proof["images"].items():
+        require(1 <= n <= len(layout), f"Invalid image page {n} for {path}")
+        raster = subprocess.check_output([
+            "pdftoppm", "-singlefile", "-png", "-r", "110", "-f", str(n), "-l", str(n), str(path)
+        ])
+        require(digest(raster) == expected, f"Different raster for {path} p. {n}")
+    return len(layout)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("database", type=Path, help="December 18 public bids.sqlite")
+    parser.add_argument("--pdf-dir", type=Path, help="Check original <sha256>.pdf files with Poppler")
+    parser.add_argument("--csv", type=Path, help="Write a new CSV for review, one row per unresolved key")
+    parser.add_argument("--sources", type=Path, help="Write an inventory of original PDF digests and URLs")
+    args = parser.parse_args()
+
+    check_file(args.database, RELEASE)
+    book = register()
+    decisions = load_count_reviews([BASE / f"runtime-count-reviews-2026-12-{d}.json" for d in (17, 18)])
+    with closing(sqlite3.connect(args.database.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)) as conn:
+        report = count_discrepancy_report(conn, reviews=decisions)
+        require(digest((json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode()) == REPORT,
+                "Different count report")
+        rows, proofs = verify(conn, book, report)
+    require(len(rows) == len({r["review_key"] for r in rows}) == 1080, "Incomplete hold register")
+    require(len(proofs) == 466, "Incomplete original document inventory")
+
+    if args.pdf_dir:
+        def check(sha):
+            return physical(args.pdf_dir.resolve() / (sha + ".pdf"), sha, proofs[sha])
+
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            n = sum(pool.map(check, proofs))
+        require(n == 13176, "Different physical page count")
+        print(f"Verified text and raster citations across {n} pages in {len(proofs)} original PDFs.")
+    if args.sources:
+        files = defaultdict(set)
+        for url, entry in book.items():
+            for source in (url, *entry.get("aliases", [])):
+                files[entry["pdf_sha256"]].add(source.partition("#page=")[0])
+        with args.sources.open("x", encoding="utf-8") as out:
+            json.dump({k: sorted(v) for k, v in sorted(files.items())}, out, ensure_ascii=False, indent=2)
+            out.write("\n")
+    if args.csv:
+        with args.csv.open("x", encoding="utf-8-sig", newline="") as out:
+            writer = csv.DictWriter(out, fieldnames=rows[0].keys())
+            writer.writeheader()
+            writer.writerows(rows)
+    print(f"Verified {len(rows)} review keys covering {report['unresolved']} open URL warnings.")
+    if not args.pdf_dir:
+        print("Only release transcripts were checked. Supply --pdf-dir to check original pages and scans.")
+
+
+if __name__ == "__main__":
+    main()
