@@ -19,6 +19,17 @@ All 8 active boards run nightly:
 
 Each board downloads PDFs into `background_pdf` (`kind='agency_board'`) and extracts bids and awards via the shared LLM pipeline into `agency_solicitation`, `agency_award`, and `agency_bid`. Reference normalization per agency lives in `linking/agency_reference.py`.
 
+## CreateTO and Toronto Pan Am Sports Centre
+
+The [public results review](research/createto-tpasc.md) and [169 notices with outstanding questions](research/merx-publication-gaps.md) distinguish shared MERX listings, named clients and independent decisions. Use `tb import-reviewed` with the verified local documents on a release copy.
+
+| Source | Collection |
+| --- | --- |
+| [CreateTO and Build Toronto competitions](research/createto-tpasc.md#reproduce-the-createto-import) | `createto` |
+| [Leslie Slip and modular housing](research/createto-history.md) | `createto-history` |
+| [Toronto Port Lands Company purchases](research/tplc-history.md) | `tplc-history` |
+| [Toronto Pan Am Sports Centre auditor](research/tpasc-results.md) | `tpasc` |
+
 ## Public procurement portals
 
 Portal listings are stored in `portal_listing`, keyed by `(buyer_id, portal_url)` because printed `native_ref` labels can be missing or reused across unrelated postings. Only portals with written permission in `docs/permissions/` are enabled in `config.py`, and their attribution strings are exported in `meta.attribution`.
