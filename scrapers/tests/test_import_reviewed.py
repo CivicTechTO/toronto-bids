@@ -22,6 +22,7 @@ def archive(tmp_path, monkeypatch):
     ("createto-history", createto_history, "import_history", "createto"),
     ("tplc-history", tplc_history, "import_history", "createto"),
     ("tpasc", tpasc_review, "import_history", "toronto-pan-am-sports-centre"),
+    ("trca-1983-2012", trca_review, "import_minute_books", "trca"),
     *[(f"trca-{year}", trca_review, "import_year", "trca") for year in trca_review.HISTORY_YEARS],
     ("joint-fuel", joint_fuel, "import_joint_fuel", "toronto-transit-commission"),
     ("waterfront", waterfront_review, "import_history", "waterfront-toronto"),
@@ -30,7 +31,7 @@ def test_import_reviewed_links_new_bids_and_reports_counts(
     archive, monkeypatch, capsys, collection, module, function, slug
 ):
     def import_one(conn, root, **kwargs):
-        if module is trca_review:
+        if function == "import_year":
             assert kwargs == {"year": int(collection[5:])}
         else:
             assert not kwargs

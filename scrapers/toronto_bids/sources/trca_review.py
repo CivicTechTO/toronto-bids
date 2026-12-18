@@ -106,14 +106,31 @@ def import_year(conn, data_dir, *, year):
     """Load just one year's books."""
     if year not in HISTORY_YEARS:
         raise ValueError(f"No reviewed TRCA minute books for {year}")
-    data = _minute_books(f"trca_history_{year}.toml")
+    return _import_books(conn, data_dir, [year])
 
+
+def import_minute_books(conn, data_dir):
+    """Verify the 30 independent collections together before adding any rows."""
+    return _import_books(conn, data_dir, range(1983, 2013))
+
+
+def _import_books(conn, data_dir, years):
     buyer = conn.execute("SELECT id FROM buyer WHERE slug='trca'").fetchone()
     if not buyer:
         raise ValueError("The TRCA buyer is missing")
     directory = Path(data_dir) / "agencies" / _SOURCE
-    groups = _history_rows(buyer[0], data)
+    documents = {}
+    groups = {"agency_solicitation": [], "agency_bid": [], "agency_award": []}
+    for year in years:
+        data = _minute_books(f"trca_history_{year}.toml")
+        for doc, entry in data["documents"].items():
+            if documents.setdefault(doc, entry) != entry:
+                raise ValueError(f"Conflicting TRCA minute book {doc} in {year}")
+        # Resolve references inside the year that cites them. Overlapping
+        # documents are normal, but a year must declare all of its own sources.
+        for table, rows in _history_rows(buyer[0], data).items():
+            groups[table].extend(rows)
     return import_agency_rows(
-        conn, buyer[0], _new_documents(conn, directory, data["documents"]), groups,
+        conn, buyer[0], _new_documents(conn, directory, documents), groups,
         lambda ref: normalize_agency_reference("trca", ref),
     )

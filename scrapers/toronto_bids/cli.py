@@ -325,6 +325,7 @@ def _reviewed_collections():
         "createto-history": ("createto", createto_history.import_history),
         "tplc-history": ("createto", tplc_history.import_history),
         "tpasc": ("toronto-pan-am-sports-centre", tpasc_review.import_history),
+        "trca-1983-2012": ("trca", trca_review.import_minute_books),
         **{f"trca-{year}": ("trca", partial(trca_review.import_year, year=year))
            for year in trca_review.HISTORY_YEARS},
         "joint-fuel": ("toronto-transit-commission", joint_fuel.import_joint_fuel),
