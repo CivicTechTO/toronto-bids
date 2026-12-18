@@ -1,6 +1,7 @@
 """Orchestrate corpus PDF extraction, classifier gating, caching, and store backfill."""
 
 import copy
+from functools import partial
 import json
 
 import httpx
@@ -407,6 +408,14 @@ def _sweep_scope(corpus, source, table):
     """Only retire old facts where the replacement document has finished extraction."""
     missing = _pending_pdfs(corpus)
     params = (source, EXTRACTOR_VERSION)
+    if corpus == "tpa" and table == "agency_bid":
+        from toronto_bids.sources.tpa_review import scanned_appendices
+
+        # These image-only appendices are reviewed with their summary reports.
+        # Any change in the scan keeps its old bids protected during extraction.
+        for key in sorted(scanned_appendices()):
+            missing += " AND NOT (bp.url=? AND bp.sha256 IS ? AND bp.http_status IS NULL)"
+            params += key
     if corpus == "committee":
         # The individual contracts can belong to different Doc numbers from their parent report.
         condition = f"NOT EXISTS (SELECT 1 {missing})"
@@ -418,6 +427,8 @@ def _sweep_scope(corpus, source, table):
 
 def _agency_review(corpus, conn, rows, buyer_id):
     """Pair each document review with its post-rebuild solicitation corrections."""
+    from toronto_bids.sources import tpa_review
+
     if corpus == "trca":
         from toronto_bids.sources.trca_black_creek import Review
 
@@ -429,7 +440,9 @@ def _agency_review(corpus, conn, rows, buyer_id):
 
         return apply, creek.cleanup
 
-    return None, None
+    return {
+        "tpa": (partial(tpa_review.review_contracts, conn=conn), tpa_review.clean_solicitations),
+    }.get(corpus, (None, None))
 
 
 def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
@@ -476,7 +489,11 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
 
     deferred = set()
     deferred_shas = set()
-    if corpus in ("award_summary", "committee"):
+    if corpus == "tpa" and buyer_id is not None:
+        from toronto_bids.sources.tpa_review import pending_groups
+
+        deferred = pending_groups(conn, buyer_id, rows)
+    elif corpus in ("award_summary", "committee"):
         # Price is part of a City bid's key. Protecting the old row from deletion
         # alone would insert the new price beside it and publish both. Committee
         # schedules can include other document numbers than the parent report.
@@ -508,6 +525,8 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
             # Only a source review can point a result at a different document.
             for contract in contracts:
                 contract.pop("award_report_url", None)
+                if corpus == "tpa":
+                    contract.pop("bid_report_url", None)
                 for award in contract.get("awards", []):
                     award.pop("lot", None)
                 for bid in contract.get("bids", []):
@@ -558,7 +577,7 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
                             status=bid.get("status"),
                             result_stage=bid.get("result_stage"),
                             lot=bid.get("lot"),
-                            report_url=row["url"],
+                            report_url=contract.get("bid_report_url", row["url"]) if corpus == "tpa" else row["url"],
                             source=source,
                         )
                     )
@@ -618,6 +637,9 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
         for table, derived in rebuilt:
             if derived:
                 scope, params = _sweep_scope(corpus, source, table)
+                if corpus == "tpa" and deferred:
+                    scope += f" AND {_report_column(table)} NOT IN ({','.join('?' for _ in deferred)})"
+                    params += tuple(deferred)
                 rebuild_rows(conn, derived, scope=scope, params=params)
             elif removed.get(table):
                 # A review can disqualify the sole result in a partial archive.
@@ -630,9 +652,14 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
                 log(f"  backfill {corpus}: nothing derived for {table}, skipping general sweep")
         for r in solicitations:
             upsert_row(conn, r, overwrite=False)
+        # A completed TPA summary can withdraw a previously reviewed scan.
         if (cleanup and buyer_id is not None
-                and (solicitations or any(removed.values()) or (corpus == "trca" and rows))):
+                and (solicitations or any(removed.values()) or (corpus in ("trca", "tpa") and rows))):
             cleanup(conn, buyer_id)
+        if solicitations:
+            from toronto_bids.linking.agency_portal import apply_reviewed_links
+
+            apply_reviewed_links(conn, buyer_id, source)
         conn.commit()
     except Exception:
         conn.rollback()

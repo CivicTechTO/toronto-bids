@@ -1,0 +1,2056 @@
+# Reviewed primary reports and later recitals, presentation slides or bid evaluations.
+# The named awards and submission counts guard against a changed extraction.
+# Empty price strings are unpriced recipients. Indices are one-based.
+[documents]
+284795 = [2026, "96c83d9c165903e803b2958e37670e7562ebc9a95e4add46fd617fdde1c32249"]
+287044 = [2026, "9d2ab0f968e6b2eb881ba123f0fef005cbecb09fdc4d8d9c3af9ae123adbdbe5"]
+257136 = [2025, "deb803b80bcb2c7f85162493ff27ca9a867287945dd257cdf8403b4a91e068f0"]
+255157 = [2025, "3e48a530f1e87c90ce92c06eba53d62f2ce82a8037f26d7b026ab2035cccfe28"]
+260699 = [2025, "b84f6028dbccfde7554449e07138319fc705e77e3d0256a04f27ef1b3cbae8d7"]
+255158 = [2025, "ea72caa068cfec03fa4bacb2c6d7c37bebdebefeef2a5dad4c9f00302799854e"]
+260688 = [2025, "d6b8bb8ebd97ab3398d7a89578c1ad7c86c3ee98e69e051578f46517460f79c6"]
+284796 = [2026, "16c0592ac1be6ae5a916861b47a9017cc4504145964b705fbae9ee475da7b150"]
+287045 = [2026, "c0e4c112145e26bc8afb1f0ab3462a9e0b3852391d6a9fa969efdc518aab41ed"]
+139875 = [2019, "26215019c0dcbcc7bd391eb4027c4b601426be13917e0f1fe775452c133df2cd"]
+139876 = [2019, "11c5d3c8a5d48ae9946ac7d631106a1dd828094329ffb74ad3ca8ad7f65e8412"]
+139877 = [2019, "0479cd84768a91eb6b3a2b481a0affe16378bb0a6c5dd82a38f125b65874805b"]
+150394 = [2020, "875c5be28565491f69448bbb4e4c6ca8e8d34e651e24aaab7222f6976ea9cea7"]
+152254 = [2020, "b3ded370b6ae9629904d0522a0889b2d034c88dc0684428d5e1985faf17e704c"]
+152256 = [2020, "80f68ef7d95ae6fe80abbbee115b287467372514dcca42ef48a010a042cd53b8"]
+152257 = [2020, "fe68072760a11044d8de84929521ca5861220542a295e2b6810631c5e6f42e28"]
+152258 = [2020, "102eee84a4e3d0b29f31af6846b74db065693f49658b6f4f54a3c02cbafd10a6"]
+152314 = [2020, "8daa723d5b289958b692beb37ff68be8eeeaf103312ab287117b1f12ba9350cd"]
+234561 = [2023, "cf00362e99664736e60df66f15a7931bed1e45696e82e711d33d774bb08bab1e"]
+235656 = [2023, "8f0c7daf4f3b65650323608ebcd115718d6a6519600c34a92c696a7367d49ee5"]
+236450 = [2023, "0fe5ae93c2dca0a5ededd9abe06368f0a4764d45c7437ecb4851009146fbba5b"]
+238151 = [2023, "9e83f1600c456d8483ca9a6e103e1a626c8f37be5346e2772ea816c9c3b62a62"]
+239490 = [2023, "afbe7c061eafdc0da902f6edfb1c6a222f684226177f5e44bd4921821b3483ec"]
+240758 = [2023, "d0024dcf25b484fd78fd092cf4f5172784247920fc8e9e704b46b6561188e7b2"]
+244119 = [2024, "d25d2ea79879ae8b22afcc96a74103939d20f05a1ba771384cbefbffdba09d80"]
+245877 = [2024, "6c905833c04913f03b14e21dc2e76c13105edd289ede4cfa0c3400614faa17cf"]
+247642 = [2024, "d3d3571b11dcde46826ce144042719836db3bcd781ccf461d97a2ca36475af4b"]
+247643 = [2024, "37a0c1a07ebcb17432aa911ca380d2aca85efac5284e93d82d9c5038e321c42b"]
+249350 = [2024, "f38ebdb182baa2ba688303f5729fb36f78fc09f7fc596567b335728bfacbb50a"]
+250753 = [2024, "c894b17e9ebc80aa76edbf71171f84977b38d974f05017f9689f3b56694a90f9"]
+253323 = [2025, "c7620d6d0e1f8926828041b79ce840b82e1744a5a9b4509daed86ca11500d196"]
+257108 = [2025, "dc746eda1025cd5dfb30c908beb0da0f26c268534d03a0df9ba9d6118b5313c6"]
+258971 = [2025, "3425bba79c58a05ac21a2cc6baf2a18b8b68502614989af2cfcf6e6f80f8a689"]
+258972 = [2025, "5e7e2396d598db195aa9170e847d64a67a195909dc3dcbde6502dd8ebfef99a0"]
+260777 = [2025, "0eecfde06d6c580383cdf31e0ad472a6302f6cf35a8aa5f71bf50fdd86eee7e9"]
+160449 = [2021, "d5d865609d0fa7762c71a0089e64a480058176054056dadfddc1b3fd8d60be8b"]
+165048 = [2021, "5a011730e403acd3a0cdeedd830a2da7baa4a910a703a0ad2fa3b2b43fbf2727"]
+166810 = [2021, "21dc55c6f52425678c16939dd8a6ed742c692e8e394fdf4ff2d4491999db1b9e"]
+168988 = [2021, "3b79001ab2a69005f3bea9d5ea5e2d572f49df1101a85023fc911be45e566a12"]
+169140 = [2021, "8cf03115bebbe975e96f1543c3ff4596ae0c2eae1fcf195f57adf3eba7bab16f"]
+170948 = [2021, "e3db2dc238bab43e4b7daf4ae72794ea380ef33c4336d70f27d327ae7f85723e"]
+172976 = [2021, "645f1c52500196557d889db83dbc0e2eabbc822e4c8498e350ce7496a391dece"]
+228678 = [2022, "425c60ad972e70cbbdd2ee0ad5777017e4257fa6959b2a8b496dfc218e782acd"]
+228813 = [2022, "8a5116526418cc0f06c80059efa6d6804c5afb50ce341b3d2c443646daba8e65"]
+229492 = [2022, "95544b4e21f448b0bd5768780f4869538ce61104340ffa8fb80420c580754fc3"]
+165047 = [2021, "29ed3d10f6ba17e232cadb788b6fbf8e66f418d508e0d3048da360f2db060550"]
+105902 = [2017, "68e32bb561415524d9029691774def99cf60dc3cb97c64c7147863e067d4d7c5"]
+107690 = [2017, "873cafaf66f5287b1cbe273c72996e5bce041851ed0365b075833fbb9655e569"]
+109988 = [2017, "335c5c19b873f74f0976e60dccc2c440043ef72f7d641bbb835bc51d1a383179"]
+116762 = [2018, "fe26dccd9a942f1e61ae895a5a94f3d1e2fce5d1e95413af3d9a90bc78f17c20"]
+116773 = [2018, "1733ee0f68c370894f7546d857676069c4929ceba697f65c5639669bd3f7b611"]
+116775 = [2018, "377e7ffbc2616293f89462d75adc64270cbbdf764760b4556da5238feefce8f4"]
+116786 = [2018, "4b0ec94351793b25e77ce65bea3ed7d91fdc761cafc9a67d444bd72f4de1dc33"]
+120824 = [2018, "bdafe833096d878ca890bf09594228cceff8c90f90dd158459c5bf17c439c266"]
+129419 = [2019, "9bd6eb01be574a26ba52786d76303a56212ea0b7e88f52623ff957ed3c16ec8d"]
+132458 = [2019, "b217fd3b2ce82294a3afea22f8bc4347dd427a55c9f88cd07746468359e75f14"]
+137277 = [2019, "19fd2374ac197b727d694ec01893de5ec4ec1babac3bd534a8db771c04af6e6a"]
+140748 = [2019, "0f1ef7bf6dd30b5f560fa578807d8da3f96d99721b0c6b4c69089d3f0ff21e4b"]
+157734 = [2020, "f242b011143cea1ffb7ffd4657b8e445e19223a880d0a9bd4f1ba556af8eeb83"]
+157740 = [2020, "f3d6526eb5f88a2d0a9d2f14713cec592a9fa29670e1e9be7fef3e6a2dd449be"]
+159075 = [2020, "047d3abee0489150abc5d9778d69dc1822be0aae6036105df7076c2cb9301f3e"]
+159083 = [2020, "923070d19c5b723a3c2136fbcc29382a0314441e72d831a9159e3b5d4d6a5d41"]
+258970 = [2025, "5b90815fe118d35f6e1c47cad62ff01182d71b1fe8a5cbde3ec3e30e2536ca0b"]
+259261 = [2025, "1afae6cbe1a56d2098d6cb498a6e39ea9a4736cd008a2c10db837a79d4b8b226"]
+289572 = [2026, "e4254cd04a6982136b40ee3b286b8d128b76ec091cb4533b05ccbacd615e8c57"]
+289573 = [2026, "556a6d7f8416004ba1fc7cadd91998a6da545ad66d8598b2d4a106b409a14034"]
+290560 = [2026, "0bd7e26b707986a48c53ca5f4200d12b43f8b1e630df13f4ebe95f6cef05aad5"]
+290561 = [2026, "44602d1a7b94ac08e3ddb8343f4dc4ceaf30702f0d2779883746d83a1f79330a"]
+291204 = [2027, "a94897f4f46d9f1d3e632fedc16536e5649056a32f63d7e2fdc2a816c4b69999"]
+238119 = [2023, "63cb82c4198a23621d1e7ce9c518beafc4bf08bac46f0bdcd0f3e9e4421ce043"]
+238121 = [2023, "4f253ea8895c8097fa3c08acdeaff67894b1e2b452a3a715cdd0baf721e4d4ab"]
+257161 = [2025, "c8cbd1df340c3e4f411b50f4a379dcb80ce07b16cd22b00569887bd5caa90452"]
+257162 = [2025, "5a0573dd610637dec9f4af29566e66e77794f442b027a5bf17fd667d99cdd0dd"]
+199529 = [2022, "7ad6f59a9738d47ab302e7fcba0e7342e47002360d9a1560f2d66a8cc12013ee"]
+228833 = [2022, "b51e35d8b79c09e89f87de77d940345af1ce8e1249d956c11885351ffd9d660d"]
+229463 = [2022, "b51e35d8b79c09e89f87de77d940345af1ce8e1249d956c11885351ffd9d660d"]
+229507 = [2022, "dfd8495348953837acd4749ff9012476f32faddfd48d40acf783aa30d5feacb1"]
+230203 = [2023, "88c9ddd8215a86f0b804189a245d43ac6a73ed992bb8607be0cdf0103c5cd774"]
+249354 = [2024, "5f07c83bf4d13fa228602491c7e02e2ebbaca0b202063ce123fe0e09bb3044f3"]
+199512 = [2022, "db2720ffccadad91650caf30a3c133859577667ce033c559f82fdd5c6f8c0c72"]
+199513 = [2022, "3828fa00d01be423cccda6a3925b95394ea60d6d8beff248bf3fa37ae5e7215e"]
+239192 = [2023, "943cd9f9dfee73949b4d6f7edac8d90f90db4a144bbe8f3614ac9f2950a6cdf8"]
+239199 = [2023, "1c18e0fe15ca2080776e2d03a292415450f88462066a6b0e5d56a88a26bdc61f"]
+239201 = [2023, "ffeaa45c7451d7e63157f45be8d65b05ad9e8b5c8788037cdc46ca56c3b887d4"]
+240650 = [2023, "5baa254724e0fd34f1edeb3fc408ee57ba70f5eb52ae6699127e87e45ebe24e5"]
+245730 = [2024, "e1463b6136c901b453616fedf08dc00bbb7d8c19f5d793edcf0ce751842d7f25"]
+113801 = [2018, "0025957c55532a55eccfd15a4e6c078cd285de0f375d87313d34570ae25f2b96"]
+113802 = [2018, "77e5cf94207ef014a3aa63da078a1bac84d654796d9dae32e76d2630da880506"]
+105900 = [2017, "7b6528b8aeb9908fa10d2d8cf539b8efe9d1967c60a4d5212f6939d6ad6c3800"]
+105901 = [2017, "b6e53fa98fcc9ae1c7e6c68399f27b7828b8fc6b90574dd2387a845f0cd6287e"]
+133906 = [2019, "f4edce51bc85d4e04edcd04fb0812f1b846f7edf1bf378b0cfa6b1892c72e39d"]
+135347 = [2019, "e6132ad3f8e84a63688acc681aaf53e1fe109316946f45cf0b2d06523aeeed0f"]
+160434 = [2021, "5640f470302b942472e6c46a7d23662c690cc79f7a29f80b09887f0e9877f552"]
+172444 = [2021, "c7d6c4c3613ca04750aafb13bc92591a23fe0623f7a1eae037bef93b5d883e59"]
+172497 = [2021, "ba6143d84e3b395a5e962337be6810c94511ba8d4799125e16e2661d20d62ddd"]
+199517 = [2022, "e83ca0e215dbc75947ad536c7917c738df85fee6c1ddc2ff6dee718c6fb9fd6a"]
+225889 = [2022, "488565ccbcbdafb55634d61f6678d68a0744de0b4e2feb110ec548eea4430c86"]
+225904 = [2022, "795772dcc94ca472a7bbc41bc5c618ea51eeb3d44d386311b66b1096814f2a53"]
+226385 = [2022, "6d15892fde2c954dd94fce21d75f78a4ac3f6c7d1ecdcf164e5011cf10f0eda0"]
+226408 = [2022, "6d15892fde2c954dd94fce21d75f78a4ac3f6c7d1ecdcf164e5011cf10f0eda0"]
+228697 = [2022, "eab8fd4e6d5f88ed746d8d9d38cb3d3437c753df6f0e14e8272f817d6060218d"]
+229502 = [2022, "1d787b386cd324f04ecf1fd91855df8f03f243517f88d073aedbd83259e1d298"]
+230237 = [2023, "3f1aa21d13ea42fde5dd782335c5f9e515c7ca94c949d930bdcb05733618286b"]
+230238 = [2023, "3ddc14b6743730a4857d21ddaca8d90f7c121c7d3d41aaf156e6ff776a7fc9e8"]
+235654 = [2023, "d4b515d85d83b96fc19872663844e2b47d610493cbea50474933a2ec9a4cbef5"]
+236431 = [2023, "b3a5361c736db70c297ebf0ca5978ca1bb80ed3a9e99c5ca7fb9638df5b47af0"]
+239193 = [2023, "2a3ec3de741baac53f50cd4f05ebd57867c3fd9dc2c49d74b6fe439cf3b04fee"]
+247543 = [2024, "028ff47551e672d7dd2d2fc2ee708d57d27b8a9c660c0847f844334ecf2a501c"]
+247544 = [2024, "b678f9cae44defb45decda413423561463e0eed314d3a24e67740d69113bb116"]
+249334 = [2024, "67d3de706ed819e96b323969200543ed96177542883c219322c98e0a78666888"]
+249335 = [2024, "bba4fd575f8cb7142dcf18a21e3b12f918613294dbce71708d73ffefa5b1fadf"]
+250773 = [2024, "f6fc269deb5c69cf3e488dee64f16c4a264200631dc04f8969a582f27d1a48e3"]
+250779 = [2024, "adde7b981e30d4b1d69113e6f01f29f4b595e79aea030fd6d87f0e780f41f2e2"]
+250780 = [2024, "986ca312d88181bbfa661034aa7bbfcc194b49b42f56cb9eeea5ee47df793054"]
+250781 = [2024, "1a6d607ad98d04f174fbab977bafc62450c1caf1a8590095b9f0ae763a8741e9"]
+250782 = [2024, "1b571a62a87cf1f8f5c1c59504dec7b7dae1bd6136ff19ab0a25392635cdbba4"]
+253338 = [2025, "341cc968a73a612d1814b259af16338579ee4abb35ed0bb0dfb6a53896d0adbf"]
+255127 = [2025, "341cc968a73a612d1814b259af16338579ee4abb35ed0bb0dfb6a53896d0adbf"]
+255144 = [2025, "017632ca9e41f1064926a4b154fb310c613cf3c61dc5c4e9f3a864821fc9e255"]
+257138 = [2025, "a4cf389ea6b82ea9aad461237da147df48e8eba8bdc7a536b19709e196b1fced"]
+259209 = [2025, "341cc968a73a612d1814b259af16338579ee4abb35ed0bb0dfb6a53896d0adbf"]
+259210 = [2025, "017632ca9e41f1064926a4b154fb310c613cf3c61dc5c4e9f3a864821fc9e255"]
+291202 = [2027, "44e05363ffeb650e47a8bd84e9d18e71c4ca1e9019c3c947892fad4015daaf45"]
+133894 = [2019, "a333e3bd6292d07e8b36e0fd1c3ffb16ca1a5370cdf03818972f26fea0542e68"]
+133895 = [2019, "d624d1022a9a3b833af596d5c8907f0094d4fa1856d53cdd2e340d51b0127f75"]
+133896 = [2019, "d6a67549f0ea350c1660f2193a5a0bcd7c4712870fb0f6045ee2c0f18aa876fc"]
+133897 = [2019, "35e7b4229097496b47a687352332a2e2ec852e296d1196236cd69f778c884b31"]
+133898 = [2019, "1e65e3579ab9568cf55461e5dc3d89b32b6568bea08387d63cfc47cfaf0b9051"]
+133899 = [2019, "46cad45b367d1c0eb1325d6c81e28100de68649a7f758110e0c22a7c72dd9a28"]
+135251 = [2019, "aeaf2225e1beea60a5c0c497205a9a26ab75f16a78f317429ee52b8d5422a104"]
+135252 = [2019, "9d872b6128210c4090736bf7e20155a4ee227cf878d3c2aaf35f29f9a821b26d"]
+135253 = [2019, "0fcda5889f179d7b0f9d8066635bd934e7e33f588f83c9c2d5264067e2d7e714"]
+135254 = [2019, "9fed90e4ec85174674df2fd6b692dce1aa629a7bd67a785e8a93ff019762b91f"]
+135259 = [2019, "03ca47ad2297a6b755e8c15f02ce4485ee895c11f1ab005ae2d0e975d0746a0a"]
+135260 = [2019, "2009fe4da103c12472cefd264ca20ae8984d147dcdee3f53c53e46de49848a38"]
+135881 = [2019, "550644ee1bd873c208c2c7fc0def1e3cc2bcffb30add895e7bedb8368fe67858"]
+135882 = [2019, "a758a8f12e84f9b4377d9623f5c88db2d8136fac5d3bc8d16091d39e7af8378f"]
+135883 = [2019, "33551a5bd06e161a9f8d41d1f4c29efa9b104f657c2cf239cd92ed2eae7288dc"]
+136225 = [2019, "5249b69871bc21313e5c1bd8926849db3da85c3a1290a41c59d31f2598592e5c"]
+137275 = [2019, "3c69b4ef2a1803f855139a7b6d7e479dc032c15f9f2bcb6c2d61eea756f6708c"]
+137276 = [2019, "fcbbd7d10e6be2a921031398d71e519c715150bd211712f44affd044bed74c69"]
+139873 = [2019, "9239e35662ee243a2dc442ad692425b784aa1cd6866567fe688d051ab302406c"]
+139874 = [2019, "6d9fae6d7225308b0d649a7edd88e8fa32aabb926408c751effc6c44cb054b0d"]
+150454 = [2020, "b3b2921f12a86c25cabc8a74b1326139a990dac03846730ba7713083e2b7dbe4"]
+150494 = [2020, "f6ca7574faf298dbd14f0ff90c3a9bfb962c98db922514dc75a8341f34a00835"]
+152754 = [2020, "20952f5f76d76c2cf6cdd66bc5c626955f8d12cdcd6dc97431d762593b65b20c"]
+165059 = [2021, "3e34919c78c05b403f15ddf316e4c6a413d63aad2212f964ef2c9c9ec38f0529"]
+166301 = [2021, "231b2bf447b3438765861ca545c6112603f9e017a12c2b5e555f94a518e60409"]
+166886 = [2021, "231b2bf447b3438765861ca545c6112603f9e017a12c2b5e555f94a518e60409"]
+170924 = [2021, "90e87f652bc7fd147bda587dff7b849ad2dc407041fa18244b172de3298c2368"]
+170939 = [2021, "9801568fbae3fd00bee7ca8f4f2057695bac08361fbe8b76e640dd3e70d1f40c"]
+172419 = [2021, "db4069c944f7cd6ae1336952a2a2dbd7dcd5be57f271450a67e5f8f238e400b6"]
+172399 = [2021, "ae05ae384e1308b2640e4f0f8c83f89577d352754583efd970479168873413bf"]
+225840 = [2022, "0a6941e594952788a53b4033dafe69df1d658a32f56249670b4d5b6c1c010a31"]
+229900 = [2023, "b58bd379d42d70a6e0eab326b74051e3bfba2d1af1215da4fd48c0869c884e17"]
+230242 = [2023, "a32b911da072e7bd955e504883b32e6f452043eb5e52a2ed8a87593cc99c1739"]
+235665 = [2023, "161934bc29daadaeed551889580fb5d0594527e8ae49bdc8b23a75b5447cbc69"]
+236449 = [2023, "1399702e908eeb8f1bed84e56f659191aae96085ba2d589e8068d00e1d105b60"]
+253333 = [2025, "5631713e87e79e7cec6b0df188b5563cd7d1a94a2374e0c7019860eb5a419e5f"]
+253334 = [2025, "08ebe72fb609023e5197526c7bf8f0c7962d38acb692b2861f1274d20963ab4f"]
+257134 = [2025, "5c20594f899b9e16d221e54dd9a155e4ca31589c58253450bcebee860cdd211e"]
+289568 = [2026, "eb09d4e27d3554197cd6001dcefec427352a5b3876907b4c88e01460dd6309b0"]
+226078 = [2022, "dc2c26ff5e0cc086227ae2794c985f692cc22502356694f6722b3d979d54e63f"]
+235750 = [2023, "4f6a596d241e118d92f7ca955c1e4d17ee136455639ca97dc5952931d69829c9"]
+250808 = [2024, "10bf310e9545e410eafefbd1f3864645bcaac8f62c69d627c0db7c5c8193fff1"]
+250809 = [2024, "08fd9bd7163b4f9993f72d12cf48420917342bb5a5716649a54092c14f1d2994"]
+287048 = [2026, "8e9e4102d849aa0d87bf49d5f54e77a27823a2bf23d22f229581cd9c4a6c5483"]
+168959 = [2021, "3ced3b600a30d42071fe3e570ecd765a672a55b15a1e410caa054ac55c063b7d"]
+229483 = [2022, "1d0764e45c9d77a5e3a6f28e5f3b378e33228e062aff015f82c4e1f2e8a4c38e"]
+229602 = [2022, "5c3d4d8723c16f85aa5d57a88110b1332508af0671f49a30a79af9b8e50ac203"]
+238129 = [2023, "560bb05a83b788cf71affcefc3e013415b00ab08d700c353949b5283fddcf200"]
+244120 = [2024, "68290839fdb934ac41effa4509232868fc5a7479bb6af79e0218b1f7f6db9321"]
+247655 = [2024, "9233afccc107186b85e65793bb5fa0bf0ebe809fc2954975313b19538fb7a418"]
+249353 = [2024, "66922d3f1a7c969f2baa469d358ef232bfca916e1c40d50732917081228b5204"]
+250769 = [2024, "ba8f35ee5577d465d7ea8ff701bf7c2b6024942ee5be35b2b4b22cb27508e692"]
+257137 = [2025, "ca0c20ba4f6c184cd2ed3af311673294de3dd620d2fe26d3b89458e6476b3b91"]
+259262 = [2025, "40a35b1f2c3c308c1bbe1f9d00822e61755c437ec2969064a04d460e0357ef38"]
+287026 = [2026, "7b6596594a02d3a9d0420147da631557078924657ef509953df5efbf9aab68ec"]
+287031 = [2026, "03755677898f52ee94a216097436bf545a7ea4077d2cfc538bcd5c516da4fb6f"]
+287032 = [2026, "36c47944d8508c6c2c129ebd71a2c35f02a3b6cb1984034d04e86f196304fbd2"]
+287033 = [2026, "2c1f178c934c8ebb9a1eab2f796e08b3bc98675224446d1650c71f31c7e1caf6"]
+287034 = [2026, "d84dfabc475b917c3db062ca746f8f67a8ac7b706bb0e927bde9595ac5fb67c7"]
+287035 = [2026, "0f7af679e25c40db7ed898052963000321f1ac8a2aa4342e6a82544b6737d02f"]
+287096 = [2026, "bcd6427158162f09bc32323229152072a276ad79f73a9b1a957a31a8bf6d4808"]
+289556 = [2026, "5a7fa3687a809097169cad15687aa22078f9df3f897a50f99959da7efc12d7cd"]
+289558 = [2026, "4b6eb9fa7fe9e1880028926bd6362406fb0cb1e27d9491a96fb757c70fe67de7"]
+289563 = [2026, "dbb2b88bf5b97824d52907af185d32ad569e919e371918e035050d3c3e7a2995"]
+289566 = [2026, "7babe5fbdb2cd21ec9155126abde66415824d4eabfb655c5b27aa13d14a85638"]
+289567 = [2026, "9e1472b9cc55b8f9773dd557f42eb4fa980822537c06daa22fa56d6d53cda661"]
+289571 = [2026, "dd39a54820dd30cc64e5e5d1ff1b8f60c908e1aa3775b91de5582f23ba3e1ca2"]
+290547 = [2026, "bd56aa64b13f7d117f923c977ab323af9fe15ec234216c30c043b8319d4d4673"]
+290569 = [2026, "3e8edcea8d3bbdd3a4d83dd9bc996d1eec12c509308ff4734aaf50bae6b7d7af"]
+290571 = [2026, "a2f6f1d7419cf25d56c959ad445d98fd9b8c610bed8f4b9c34d878a81b55823f"]
+291205 = [2027, "bd187859063be39e473b8565415d7dcb1ee7365a2f6a5be94c760330adc30961"]
+291208 = [2027, "50460870b301bb7bb3666ba282a48893e674d19b09f74d5de066ed6537108772"]
+119785 = [2018, "75f55e0e0fa722811b7bb48ca1ac4855ab4720f4428ccf2d387ca294919cb317"]
+141506 = [2020, "ad4ca8416fa86efa10f74aebbf7465a40552df825e7b5526dad245470b8871c7"]
+145360 = [2020, "0a49f60f491d41e71fb4275cdf860a23cae613e8eb931448a2eae8a4291e5b2f"]
+145361 = [2020, "643a8cf3e1ee40e5857cf12960d3bc13a90a930c755c94e4ff5c2eb1909c6695"]
+145369 = [2020, "09b5d513580ef217d5d9332818c95298a46a300f4fda0fd961f65850ef921aeb"]
+112842 = [2018, "a2a844e4f1a2243e4bb61a7ce8252c44e5c6ec1a17d132f5d575eb84dcecfa54"]
+132530 = [2019, "9d7ed4b8ac3942b9c5539be1d7a6f6428c10299c7d0075815f594cf7d26dadda"]
+132531 = [2019, "64f35cbb689401ae2da417ddda33e3fa28ab97b68113dcb621f1bccb158b513b"]
+135880 = [2019, "66c07d2827fbd29f9c5741c84878bdbf333a67dc0c68d9b4c201148ee3721f51"]
+140747 = [2019, "4b30762c7e2ce34122e4d387c946fdeaf27ed2127ecb80b297d5d8004bd9e742"]
+244080 = [2024, "ae8bb1265f6e0cb47601651f57150efe608d6af80cc43dc7202093ff919e7334"]
+244081 = [2024, "b479c2855e68e528bcd96d3a1ef393db1845376e62809927d776abea9f169a5b"]
+244082 = [2024, "1e2fa6b3fac63d28a87fb3ea5b65ecbea23a9edef49c434596bb5561a430ecbd"]
+257160 = [2025, "f60c6c1b9e62e06f1adde0fca37d384b997e8b9c5a24961d8b25d93a40a4d7df"]
+260730 = [2025, "9f234abf35a5e274d9ce1074ae7d02bca1ff63269c2906668dea18cbb268533a"]
+
+# The partly scanned appendix has one independent cached offer. The all-image
+# appendix needs no extraction. Neither can replace an existing submission.
+[appendices]
+152256 = {document=152256, scope="2020/2021 Coin Processing Agreement (coin and note counting, processing and deposit services)", bids=0, awards=[["BRINK'S CANADA LIMITED", ""]]}
+238121 = {closed="2023-06-14"}  # PS2023-03 pp. 1, 8 and 15
+257161 = {document=257161, reference="RFP-PARCS-202407", scope="Supply and implementation of a modern, integrated Parking Access and Revenue Control System (PARCS), including hardware, software and permit management solution", bids=0, awards=[], posted_date="2024-08-07", invited_to_tender=["Flash", "HUB Parking Technology", "Precise ParkLink Inc.", "Scheidt & Bachmann Canada Inc."]}
+249334 = {bids=1, awards=[["Dunsky Energy + Climate Advisors", "$69,582.00"]], offers=[["Dunsky Energy + Climate Advisors", "$69,582.00", "not_stated"]]}
+250809 = {scan_only=true}
+
+[[decisions]]
+item = "2019.PA7.6"
+report = {document=135347, bids=0, awards=[["SAP Canada", "$4,645,223"]]}
+date = "2019-06-26"
+reference = "2019.PA7.6"
+repeats = [
+    {document=133906, bids=0, awards=[["SAP Canada", "$4,645,223"]]},
+    {document=239193, index=1, bids=0, awards=[["SAP Canada", "$4,645,223"]]},
+]
+
+[[decisions]]
+item = "2021.PA21.4"
+report = {document=160434, index=1, count=2, scope="Implementation of SAP SuccessFactors and Cloud Analytics software professional services", date="2021-01-25", bids=0, awards=[["SAP Canada", "$365,774"]]}
+date = "2021-02-08"
+repeats = [
+    {document=239193, index=2, bids=0, awards=[["SAP Canada", "$365,774"]]},
+]
+
+[[decisions]]
+item = "2021.PA21.4"
+report = {document=160434, index=2, count=2, scope="Additional project management and financial consulting services", date="2021-01-25", bids=0, awards=[["Addmore Group", "$141,135"]]}
+date = "2021-02-08"
+repeats = [
+    {document=239193, index=3, bids=0, awards=[["Addmore Group", "$141,135"]]},
+]
+
+[[decisions]]
+item = "2021.PA27.6"
+report = {document=172444, reference="DOC2991939737", bids=12, awards=[["Eurotech Safety Inc.", "$266,245.52"]]}
+date = "2021-11-08"
+
+[[decisions]]
+item = "2021.PA27.7"
+report = {document=172497, reference="RFP Number PS2021-02", bids=5, awards=[["Garda Canada Security Corporation", "$7,560,000"]]}
+date = "2021-11-08"
+reference = "PS2021-02"
+
+[[decisions]]
+report = {document=199517, reference="2022-CS-VAR-1040.32.1", bids=6, offers=[["CIMA+", "", "compliant"], ["WSP", "", "compliant"], ["WalterFedy", "", "compliant"], ["RV Anderson", "", "compliant"], ["Ziyutec", "", "compliant"], ["Dillon Consulting", "", "compliant"]], awards=[["CIMA Canada Inc.", "$1,000,000"], ["WSP Canada Inc.", "$1,000,000"]]}
+item = "2022.PA28.8"
+technical_failures = ["Ziyutec", "Dillon Consulting"]
+date = "2022-02-18"
+repeats = [
+    {document=229502, index=4, bids=0, awards=[["CIMA Canada Inc.", "$1,000,000"], ["WSP Canada Inc.", "$1,000,000"]]},
+]
+
+[[decisions]]
+item = "2022.PA30.7"
+report = {document=225889, reference="2022-CON-VAR-D50.1", scope="Electric Vehicle Infrastructure Construction Contract – 75 Holly Street (Car Park 29), 2 Church Street (Car Park 43) and 11 Wellesley Street West (Car Park 304)", date="2022-05-11", bids=2, offers=[["Energy Networking Services Inc.", "$1,043,171.79", "compliant"], ["Black and Mcdonald Ltd", "$1,595,000.00", "not_stated"]], awards=[["Energy Networking Services Inc.", "$1,049,921.79"]]}
+date = "2022-05-27"
+repeats = [
+    {document=226385, index=1, reference="2022-CON-VAR-D50.1", bids=0, awards=[["Energy Networking Services Inc.", "$1,365,000 including contingency"]]},
+    {document=226408, index=1, reference="2022-CON-VAR-D50.1", bids=0, awards=[["Energy Networking Services Inc.", "$1,365,000 including contingency"]]},
+    {document=229502, index=3, bids=1, names=["Energy Networking Services Inc."], awards=[["Energy Networking Services Inc.", "$1,049,921.79"]]},
+]
+
+[[decisions]]
+item = "2022.PA30.8"
+technical_failures = ["Wood Environment & Infrastructure Solutions", "AECOM Canada Ltd."]
+report = {document=225904, reference="RFP 2022-CS-VAR-1040.32.3", date="2022-05-11", bids=5, offers=[["WSP Canada Inc.", "", "compliant"], ["CIMA Canada Inc.", "", "compliant"], ["IBI Group Professional Services (Canada) Inc.", "", "compliant"], ["Wood Environment & Infrastructure Solutions", "", "compliant"], ["AECOM Canada Ltd.", "", "compliant"]], awards=[["CIMA Canada Inc.", "$1,500,000"], ["WSP Canada Inc.", "$1,500,000"]]}
+date = "2022-05-27"
+reference = "2022-CS-VAR-1040.32.3"
+repeats = [
+    {document=226385, index=2, reference="2022-CS-VAR-1040.32.3", bids=0, awards=[["CIMA Canada Inc.", "$1,500,000"], ["WSP Canada Inc.", "$1,500,000"]]},
+    {document=226408, index=2, reference="2022-CS-VAR-1040.32.3", bids=0, awards=[["CIMA Canada Inc.", "$1,500,000"], ["WSP Canada Inc.", "$1,500,000"]]},
+    {document=229502, index=2, bids=0, awards=[["CIMA Canada Inc.", "$1,500,000"], ["WSP Canada Inc.", "$1,500,000"]]},
+]
+
+[[decisions]]
+item = "2022.PA31.7"
+report = {document=228697, index=1, count=2, reference="2022-CON-VAR-D50.2", scope="Electric Vehicle Infrastructure Construction Contract – 365 Lippincott Street (Car Park 51), 14 Arundel Avenue (Car Park 87) and 1612 Danforth Avenue (Car Park 110)", date="2022-07-07", bids=3, offers=[["Kudlak-Baird", "$751,160.00", "compliant"], ["Signature Electric", "$1,003,493.00", "compliant"], ["Ainsworth", "$653,743.47", "disqualified"]], awards=[["Kudlak-Baird Limited", "$751,160"]]}
+date = "2022-07-26"
+repeats = [
+    {document=229502, index=1, reference="2022-CON-VAR-D50.2", bids=0, awards=[["Kudlak-Baird Limited", ""]]},
+]
+
+[[decisions]]
+item = "2023.PA1.9"
+report = {document=230237, scope="Electric Vehicle Charging Detailed Design and Contract Administration Services Vendor of Record", bids=8, offers=[["AECOM", "", "compliant"], ["CIMA+", "", "compliant"], ["Exp", "", "non_compliant"], ["Moon-Matz", "", "non_compliant"], ["Morrison Hershfield", "", "compliant"], ["RV Anderson", "", "compliant"], ["Stantec", "", "compliant"], ["WSP Canada Inc.", "", "compliant"]], awards=[["CIMA Canada Inc.", "$7,948,498"], ["WSP Canada Inc.", "$7,948,498"], ["Stantec", "$7,948,498"]]}
+date = "2022-12-12"
+reference = "2023.PA1.9"
+shared = true
+
+[[decisions]]
+item = "2023.PA1.8"
+report = {document=230238, bids=0, awards=[["ChargePoint Inc.", "$10,618,000"], ["Services FLO Inc.", "$10,618,000"]]}
+date = "2022-12-12"
+reference = "2023.PA1.8"
+shared = true
+repeats = [
+    {document=253338, reference="RFSO 20-57", bids=0, awards=[["ChargePoint Inc.", "$10,618,000"], ["Services FLO Inc.", "$10,618,000"]]},
+    {document=255127, reference="RFSO 20-57", bids=0, awards=[["ChargePoint Inc.", "$10,618,000"], ["Services FLO Inc.", "$10,618,000"]]},
+    {document=259209, reference="RFSO 20-57", bids=0, awards=[["ChargePoint Inc.", "$10,618,000"], ["Services FLO Inc.", "$10,618,000"]]},
+    {document=255144, bids=0, awards=[["Services FLO Inc.", "$10.6 million"]]},
+    {document=259210, bids=0, awards=[["Services FLO Inc.", "$10.6 million"]]},
+    {document=291202, bids=0, awards=[["ChargePoint Canada, Inc.", ""]]},
+]
+
+[[decisions]]
+item = "2023.PA3.8"
+report = {document=235654, bids=0, awards=[["Precise Parklink Inc.", "$2,056,961.25"]]}
+date = "2023-04-21"
+reference = "2023.PA3.8"
+repeats = [
+    {document=236431, reference="2023.PA3.8", bids=0, awards=[["Precise Parklink Inc.", "$2,056,961.25"]]},
+]
+
+# CP221 is a purchase under the gated-equipment roster. The memo's cost
+# table and dated quote support the incremental amendment, not a second total.
+[[decisions]]
+report = {document=247543, scope="Amendment to purchase Parking Access Revenue Control System (PARCS) gated equipment and services for CP 221-Simcoe (234 Simcoe)", date="2024-04-19", bids=0, awards=[["Scheidt and Bachmann", "$460,262.05"]]}
+repeats = [
+    {document=247544, reference="PS2023-03", scope="Parking Gated Equipment Purchase at CP 221 (Simcoe) - purchase and installation of Parking Access Revenue Control System (PARCS) gated equipment at Car park 221", date="2024-04-19", bids=0, awards=[["Scheidt and Bachmann", "$460,262.05, excluding HST"]]},
+]
+title = "Parking Gated Equipment Purchase at CP 221 (Simcoe)"
+original_date = "2023-12-22"
+original = "$401,355.15"
+increase = "$58,906.90"
+quotes = [
+    ["Original base bid", "$364,868.32", "BASE BID TOTAL", ""],
+    ["Revised base bid", "$454,906.88", "BaseBid SubTotal", "plus_HST"],
+]
+
+[[decisions]]
+report = {document=249334, bids=1, awards=[["Dunsky Energy + Climate Advisors", "$69,582.00"]]}
+date = "2024-08-13"
+repeats = [
+    {document=249335, index=6, bids=0, awards=[["Dunsky Energy + Climate Advisors", "$69,582 excluding HST"]]},
+]
+
+# PA12.10, Table 1 excludes optional car park 508. WSP initially recommended
+# Precise ParkLink, then reassessed Energy Network Services in October.
+[[decisions]]
+item = "2024.PA12.10"
+date = "2024-11-29"
+report = {document=250773, index=1, reference="2024-CS-VAR-D50.1", bids=6, offers=[["Energy Network Services Inc.", "$975,284.60", "compliant"], ["Precise ParkLink Inc.", "$1,100,281.35", "not_stated"], ["Bevcon Construction and Paving Ltd.", "$1,296,780.00", "not_stated"], ["Kudlak-Baird (1982) Ltd.", "$1,476,653.92", "not_stated"], ["Canada Construction Ltd.", "$1,507,015.00", "not_stated"], ["Ferguson Electric Company Ltd.", "$1,536,502.00", "not_stated"]], awards=[["Energy Network Services Inc.", "$975,284.60"]]}
+repeats = [
+    {document=250779, reference="2024-CS-VAR-D50.1", bids=6, offers=[["Bevcon Construction and Paving Ltd. (BEVCON)", "$1,582,975.00", "non_compliant"], ["Canada Construction Limited (CCL)", "$1,927,955.00", "non_compliant"], ["Energy Network Services Inc. (ENS)", "$1,254,524.28", "compliant"], ["Ferguson Electric Company Ltd (Ferguson)", "$1,880,931.00", "compliant"], ["Kudlak-Baird (1982) Limited (KB)", "$1,818,733.41", "compliant"], ["Precise ParkLink Inc. (Precise ParkLink)", "$1,398,881.37", "compliant"]], awards=[["Precise ParkLink Inc.", "$1,398,881.37"]]},
+    {document=250780, reference="2024-CS-VAR-D50.1", bids=1, offers=[["Energy Network Services Inc.", "$1,254,524.28", "not_stated"]], awards=[]},
+]
+
+[[decisions]]
+item = "2024.PA12.10"
+date = "2024-11-29"
+report = {document=250773, index=2, reference="2024-CS-VAR-D50.2", bids=6, names=["Bevcon Construction & Paving Ltd.", "Precise ParkLink Inc", "Kudlak-Baird (1982) Ltd.", "Ferguson Electric Company Ltd", "Lifeline Electric", "Energy Network Services Inc"], awards=[["Bevcon Construction & Paving Ltd.", "$1,462,600.00"]]}
+repeats = [
+    {document=250781, reference="2024-CS-VAR-D50.2", bids=6, names=["Bevcon Construction & Paving Ltd", "Precise ParkLink Inc.", "Kudlak-Baird (1982) Limited", "Ferguson Electric Company Ltd", "Lifeline Electric", "Energy Network Services Inc."], awards=[["Bevcon Construction & Paving Ltd", "$1,462,600"]]},
+]
+
+[[decisions]]
+item = "2024.PA12.10"
+date = "2024-11-29"
+report = {document=250773, index=3, reference="2024-CS-VAR-D50.3", bids=7, names=["Bevcon Construction & Paving Ltd.", "Precise ParkLink Inc.", "Black & McDonald Ltd.", "Ferguson Electric Company Ltd.", "Canada Construction Ltd.", "Energy Network Services Inc.", "Lifeline Electric"], awards=[["Bevcon Construction & Paving Ltd.", "$998,700.00"]]}
+repeats = [
+    {document=250782, reference="2024-CS-VAR-D50.3", bids=7, names=["Precise ParkLink Inc. (PP)", "Bevcon Construction & Paving Ltd. (BCP)", "Black & McDonald Ltd. (B&M)", "Ferguson Electric Company Ltd. (FEC)", "Canada Construction Ltd. (CC)", "Energy Network Services Inc. (ENS)", "Lifeline Electric (LE)"], awards=[["Bevcon Construction", "$998,700.00"]]},
+]
+
+[[decisions]]
+item = "2024.PA12.10"
+date = "2024-11-29"
+report = {document=250773, index=4, bids=0, awards=[["Toronto Hydro Electrical Systems Limited", "$2,200,000.00"]]}
+
+[[decisions]]
+item = "2025.PA15.8"
+date = "2025-07-17"
+report = {document=257138, reference="2025-CS-VAR-2030.1", scope="Architectural and Structural Retainer", date="2025-06-27", bids=14, offers=[["Daniel Johnson Architect Inc.", "", "compliant"], ["AXIA Design Associates Inc.", "", "compliant"], ["MTE Consultants Inc.", "", "compliant"], ["Unit A Architecture Inc.", "", "compliant"], ["NORR Architects & Engineers Limited", "", "compliant"], ["Our Cool Blue Architects", "", "compliant"], ["Van Elslander + Associates Architects", "", "compliant"], ["Barry Brian Associates", "", "compliant"], ["J.P. Samuel & Associates", "", "compliant"], ["Concept Dash", "", "compliant"], ["exp Global Inc.", "", "compliant"], ["Arcadis", "", "compliant"], ["Paul Didur Architect Inc.", "", "compliant"], ["Salas O'Brien", "", "compliant"]], awards=[["Daniel Johnson Architect Inc.", "$3,000,000"], ["AXIA Design Associates Inc.", "$3,000,000"]]}
+shared = true
+
+# PA8.9, car park 673. The decision history in 157711 p. 3 records referral only.
+[[decisions]]
+report = {document=135882, bids=8, offers=[["Bevcon Construction & Paving Ltd.", "$820,200.00", "compliant"], ["M+S Architectural Ltd.", "$925,910.00", "not_stated"], ["Joe Pace and Sons Contracting Inc.", "$1,103,725.00", "not_stated"], ["Citycore Construction Inc.", "$1,243,133.10", "not_stated"], ["Melrose Paving Co. Ltd.", "$1,456,950.00", "not_stated"], ["BDA Inc.", "$1,553,900.00", "not_stated"], ["Ashland Paving Ltd.", "$1,647,851.00", "not_stated"], ["Alto Restoration Ltd.", "", "no_bid"]], awards=[["Bevcon Construction & Paving Ltd.", "$820,200"]]}
+reference = "5673-10"
+withheld = true
+repeats = [
+    {document=133894, bids=8, offers=[["Bevcon Construction & Paving Ltd.", "$820,200.00", "compliant"], ["M+S Architectural Ltd.", "$925,910.00", "non_compliant"], ["Joe Pace and Sons Contracting Inc.", "$1,103,725.00", "non_compliant"], ["Citycore Construction Inc.", "$1,243,133.10", "non_compliant"], ["Melrose Paving Co. Ltd.", "$1,456,950.00", "non_compliant"], ["BDA Inc.", "$1,553,900.00", "non_compliant"], ["Ashland Paving Ltd.", "$1,647,851.00", "non_compliant"], ["Alto Restoration Ltd.", "", "no_bid"]], awards=[["Bevcon Construction & Paving Ltd.", "$820,200"]]},
+    {document=135259, bids=8, offers=[["Bevcon Construction & Paving Ltd.", "$820,200.00", "compliant"], ["M+S Architectural Ltd.", "$925,910.00", "not_stated"], ["Joe Pace and Sons Contracting Inc.", "$1,103,725.00", "not_stated"], ["Citycore Construction Inc.", "$1,243,133.10", "not_stated"], ["Melrose Paving Co. Ltd.", "$1,456,950.00", "not_stated"], ["BDA Inc.", "$1,553,900.00", "not_stated"], ["Ashland Paving Ltd.", "$1,647,851.00", "not_stated"], ["Alto Restoration Ltd.", "", "no_bid"]], awards=[["Bevcon Construction & Paving Ltd.", "$820,200"]]},
+    {document=133895, reference="5673-10", bids=7, offers=[["Bevcon Construction & Paving Ltd.", "$820,200.00", "not_stated"], ["M&S Architectural", "$925,910.00", "not_stated"], ["Joe Pace and Sons", "$1,103,725.00", "not_stated"], ["Citycore Construction", "$1,243,133.10", "not_stated"], ["Melrose Paving Co. Ltd.", "$1,456,950.00", "not_stated"], ["BDA Inc.", "$1,553,900.00", "not_stated"], ["Ashland Paving", "$1,647,851.00", "not_stated"]], awards=[]},
+    {document=135260, reference="5673-10", bids=7, offers=[["Bevcon Construction & Paving Ltd.", "$820,200.00", "not_stated"], ["M&S Architectural", "$925,910.00", "not_stated"], ["Joe Pace and Sons", "$1,103,725.00", "not_stated"], ["Citycore Construction", "$1,243,133.10", "not_stated"], ["Melrose Paving Co. Ltd.", "$1,456,950.00", "not_stated"], ["BDA Inc.", "$1,553,900.00", "non_compliant"], ["Ashland Paving", "$1,647,851.00", "not_stated"]], awards=[]},
+    {document=135883, reference="Toronto Parking Authority Car Park No. 673 (Project No. 5673-10)", bids=7, offers=[["Bevcon Construction & Paving Ltd.", "$820,200.00", "not_stated"], ["M&S Architectural", "$925,910.00", "not_stated"], ["Joe Pace and Sons", "$1,103,725.00", "not_stated"], ["Citycore Construction", "$1,243,133.10", "not_stated"], ["Melrose Paving Co. Ltd.", "$1,456,950.00", "not_stated"], ["BDA Inc.", "$1,553,900.00", "not_stated"], ["Ashland Paving", "$1,647,851.00", "not_stated"]], awards=[]},
+]
+
+# PA7.3. 169140 p. 2 confirms the decision. The Board report separates contingency.
+[[decisions]]
+item = "2019.PA7.3"
+report = {document=135251, bids=4, offers=[["Alto Restoration Ltd.", "$555,200.00", "compliant"], ["CanMar Contracting Ltd.", "$597,300.00", "not_stated"], ["Structural Contracting Ltd.", "$641,550.00", "not_stated"], ["Martinway Contracting Ltd.", "$1,018,000.00", "not_stated"]], awards=[["Alto Restoration Inc.", "$610,000"]]}
+reference = "2019.PA7.3"
+date = "2019-06-26"
+approved = "$555,200"
+repeats = [
+    {document=133896, bids=4, offers=[["Alto Restoration Ltd.", "$555,200.00", "compliant"], ["CanMar Contracting Ltd.", "$597,300.00", "not_stated"], ["Structural Contracting Ltd.", "$641,550.00", "not_stated"], ["Martinway Contracting Ltd.", "$1,018,000.00", "not_stated"]], awards=[["Alto Restoration Inc.", "$610,000"]]},
+    {document=133897, reference="MP Project No.: T1715544RS", bids=4, offers=[["Alto Restoration Inc.", "$555,200", "compliant"], ["CanMar Contracting Ltd.", "$597,300", "not_stated"], ["Structural Contracting", "$641,550", "not_stated"], ["Martinway Contracting", "$1,018,000", "not_stated"]], awards=[["Alto Restoration Inc.", "$555,200"]]},
+    {document=135252, reference="MP Project No.: T1715544RS", bids=4, offers=[["Alto Restoration Inc.", "$555,200", "compliant"], ["CanMar Contracting Ltd.", "$597,300", "not_stated"], ["Structural Contracting", "$641,550", "not_stated"], ["Martiunway Contracting", "$1,018,000", "not_stated"]], awards=[["Alto Restoration Inc.", "$555,200"]]},
+]
+
+# PA7.4. 170924 p. 1 identifies July 2 as the award date after June 26 approval.
+[[decisions]]
+item = "2019.PA7.4"
+report = {document=135253, reference="Tender Number 5000-240", bids=2, offers=[["Beckett Electrical Inc.", "$363,500.00", "compliant"], ["Servocraft Limited", "$671,200.00", "not_stated"]], awards=[["Beckett Electrical Inc.", "$363,500"]]}
+reference = "5000-240"
+date = "2019-07-02"
+repeats = [
+    {document=133898, reference="Tender Number 5000-240", bids=2, offers=[["Beckett Electrical Inc.", "$363,500.00", "compliant"], ["Servocraft Limited", "$671,200.00", "not_stated"]], awards=[["Beckett Electrical Inc.", "$363,500"]]},
+    {document=133899, reference="5000-240", bids=2, offers=[["Beckett Electrical Inc.", "$363,500.00", "compliant"], ["Servocraft Limited", "$671,200.00", "compliant"]], awards=[["Beckett Electrical Inc.", "$363,500.00"]]},
+    {document=135254, reference="5000-240", bids=2, offers=[["Beckett Electrical Inc.", "$363,500.00", "compliant"], ["Servocraft Limited", "$671,200.00", "compliant"]], awards=[["Beckett Electrical Inc.", "$363,500.00"]]},
+]
+
+# PA8.11. The July 23 revision supersedes the July 15 report.
+[[decisions]]
+item = "2019.PA8.11"
+report = {document=136225, bids=0, awards=[["HUB Technologies", "$1,473,587"]]}
+reference = "2019.PA8.11"
+date = "2019-07-23"
+repeats = [
+    {document=135881, bids=0, awards=[["HUB Technologies Inc.", "$1,473,587"]]},
+]
+
+# PA9.3. The bid review shows both TPA 5000-249 and the consultant’s LKM file.
+[[decisions]]
+item = "2019.PA9.3"
+report = {document=137275, reference="5000-249", bids=2, offers=[["Rumble Electric Co. Ltd.", "$952,675", "compliant"], ["Beckett Electrical Inc.", "$1,073,610", "not_stated"]], awards=[["Rumble Electric Co. Ltd.", "$952,675"]]}
+date = "2019-09-20"
+repeats = [
+    {document=137276, reference="LKM No. 2018-658927", bids=2, offers=[["Beckett Electrical Inc.", "$1,073,610.00", "not_stated"], ["Rumble Electric Co. Ltd.", "$952,675.00", "compliant"]], awards=[["Rumble Electric Co. Ltd.", "$952,675.00"]]},
+]
+
+# PA16.7a. The supplementary report corrects the arithmetic and records the withdrawal.
+[[decisions]]
+item = "2020.PA16.7"
+report = {document=152754, reference="5000-245", bids=4, offers=[["Platinum Construction Corporation", "$989,000", "withdrawn"], ["Canada Construction", "$1,169,110", "compliant"], ["Citycore Construction", "$1,598,447.12", "not_stated"], ["Brook Restoration", "$2,691,128", "not_stated"]], awards=[["Canada Construction Limited", "$1,169,110"]]}
+date = "2020-08-25"
+repeats = [
+    {document=150454, reference="Construction Tender Number 5000-245", bids=4, offers=[["Platinum Construction Corporation", "$989,000", "compliant"], ["Canada Construction", "$1,118,110", "not_stated"], ["Citycore Construction", "$1,598,447.12", "not_stated"], ["Brook Restoration", "$2,691,128", "not_stated"]], awards=[["Platinum Construction Corporation", "$989,000"]]},
+    {document=150494, reference="TPA5000-245", bids=6, offers=[["Platinum Construction Corporation", "$989,000.00", "compliant"], ["Canada Construction Ltd.", "$1,118,110.00", "compliant"], ["CityCore Construction", "$1,598,447.12", "not_stated"], ["Brook Restoration", "$2,691,128.00", "not_stated"], ["HN Construction", "", "disqualified"], ["SST Group", "", "no_bid"]], awards=[]},
+    {document=165059, index=2, bids=1, offers=[["Canada Construction Limited", "$1,286,110", "compliant"]], awards=[["Canada Construction Limited", "$1,286,110"]]},
+]
+
+# PA24.2. The same report was attached twice. 172419 p. 3 confirms the increase.
+[[decisions]]
+item = "2021.PA24.2"
+report = {document=166886, bids=1, offers=[["Canada Construction Limited", "", "compliant"]], awards=[["Canada Construction Limited", "$1,286,110"]]}
+reference = "5000-245"
+date = "2021-05-14"
+increase = "$290,000"
+repeats = [
+    {document=166301, bids=1, offers=[["Canada Construction Limited", "", "compliant"]], awards=[["Canada Construction Limited", "$1,286,110"]]},
+]
+
+# PA26.6. The later attachment reproduces the Board decision.
+[[decisions]]
+item = "2021.PA26.6"
+report = {document=170939, reference="DOC2738470765", bids=6, offers=[["Ainsworth Inc.", "", "not_stated"], ["Ambient Mechanical Ltd", "", "not_stated"], ["Plan Group Inc.", "", "not_stated"], ["Dunlis Mechanical Services Ltd", "", "not_stated"], ["Smith and Long Limited", "", "not_stated"], ["Standard Mechanical Systems Limited", "$429,982", "not_stated"]], awards=[["Standard Mechanical Systems Ltd.", "$429,982"]]}
+date = "2021-09-29"
+repeats = [
+    {document=289568, reference="DOC 2738470765", bids=0, awards=[["Standard Mechanical Systems Ltd.", "$429,982"]]},
+]
+
+# PA26.8. 170924 summarizes the new funding. 172399 p. 3 confirms the increase.
+[[decisions]]
+item = "2021.PA26.8"
+report = {document=170924, reference="5000-240", bids=1, offers=[["Beckett Electrical Inc.", "", "compliant"]], awards=[["Beckett Electrical Inc.", "$564,500"]]}
+date = "2021-09-29"
+increase = "$184,500.00"
+repeats = [
+    {document=172399, index=2, reference="5000-240", bids=0, awards=[["Beckett Electrical Inc.", "$564,500"]]},
+]
+
+# PA30.11. 229900 separates the June 30 award from the May 27 authority.
+[[decisions]]
+item = "2022.PA30.11"
+report = {document=225840, reference="5068-37", bids=2, offers=[["Canada Construction Ltd.", "$2,507,900", "compliant"], ["Rochon Building Corporation", "$3,377,000", "not_stated"]], awards=[["Canada Construction Ltd.", "$2,507,900"]]}
+date = "2022-06-30"
+repeats = [
+    {document=229900, index=4, reference="PA30.11", bids=0, awards=[["Canada Construction Limited", "$2,507,900"]]},
+]
+
+# State of Good Repair, 257134 pp. 3–4. The decision history cites the original award.
+[[decisions]]
+item = "2025.PA13.8"
+report = {document=253333, reference="2025-CON-CP150-B10", bids=7, offers=[["Heritage Restoration Inc.", "$ 3,144,943.42", "compliant"], ["Complete Concrete Restoration Ltd.", "$ 3,405,500.00", "compliant"], ["Restorers Group Inc.", "$ 3,731,535.00", "compliant"], ["Maxim Group General Contracting Limited", "$ 3,735,425.00", "compliant"], ["Structural Contracting Ltd.", "$ 3,742,190.00", "compliant"], ["Canmar Contracting Ltd", "$ 4,251,270.00", "compliant"], ["Kingsgate Restoration Inc.", "$ 4,267,950.00", "compliant"]], awards=[["Heritage Restoration Inc.", "$3,155,943.42 in base scope, plus $1,100,000.00 in optional items allowance, plus $990,000.00 as a contingency allowance, being the sum total of $5,245,943.42"]]}
+date = "2025-03-04"
+repeats = [
+    {document=257134, index=1, reference="2025-CON-CP150-B10", bids=0, awards=[["Heritage Restoration Inc.", ""]]},
+]
+
+# State of Good Repair, decision history entry 2.
+[[decisions]]
+item = "2025.PA13.9"
+report = {document=253334, reference="2025-CON-CP29-B10", bids=8, offers=[["Complete Concrete Restoration Ltd.", "$4,495,030.00", "compliant"], ["Maxim Group General Contracting Limited", "$4,882,600.00", "compliant"], ["Restorers Group Inc.", "$5,427,000.29", "compliant"], ["Heritage Restoration Inc.", "$5,522,193.00", "compliant"], ["Structural Contracting Ltd.", "$5,941,070.00", "compliant"], ["Macdero Construction Ltd", "$6,323,800.00", "compliant"], ["SMID Construction Ltd.", "$6,480,870.00", "compliant"], ["Canmar Contracting Ltd.", "$6,688,300.00", "compliant"]], awards=[["Complete Concrete Restoration Limited", "$4,495,030.00 in base scope, plus $341,700.00 in selected optional items, plus $1,450,000.00 as a contingency allowance, being the sum total of $6,286,730.00"]]}
+date = "2025-03-04"
+repeats = [
+    {document=257134, index=2, reference="2025-CON-CP29-B10", bids=0, awards=[["Complete Concrete Restoration Limited", ""]]},
+]
+
+# State of Good Repair, decision history entry 3.
+[[decisions]]
+item = "2023.PA4.8"
+report = {document=236449, reference="2023-CON-CP43-B10", bids=4, offers=[["Maxim Group General Contracting Ltd.", "$12,244,382", "compliant"], ["Heritage Restoration Inc.", "$12,327,744", "compliant"], ["Can Mar Contracting Ltd.", "$14,017,400", "compliant"], ["Structural Contracting Ltd.", "$14,291,600", "compliant"]], awards=[["Maxim Group General Contracting Ltd.", "$10,473,650 in base scope, plus $1,770,732 in selected optional items, plus $2,450,000 as a contingency allowance, being the sum total of $14,694,382"]]}
+date = "2023-05-25"
+repeats = [
+    {document=257134, index=3, reference="2023-CON-CP43-B10", bids=0, awards=[["Maxim Group General Contracting Ltd.", ""]]},
+]
+
+# State of Good Repair, decision history entry 4.
+[[decisions]]
+item = "2023.PA3.10"
+report = {document=235665, reference="2023-CON-CP68-B10", bids=7, offers=[["The Restorers Group Inc.", "$5,937,650", "compliant"], ["Across Canada Construction Ltd.", "$6,425,980", "compliant"], ["Structural Contracting Ltd.", "$6,655,865", "compliant"], ["Heritage Restoration Inc.", "$6,978,523", "compliant"], ["United Building Restoration Ltd.", "$7,169,500", "compliant"], ["Can Mar Contracting Limited", "$7,610,000", "compliant"], ["Palmark Construction Ltd.", "$8,589,595", "compliant"]], awards=[["The Restorers Group Inc.", "$6,538,450"]]}
+date = "2023-04-21"
+repeats = [
+    {document=257134, index=4, reference="2023-CON-CP68-B10", bids=0, awards=[["Restorers Group", ""]]},
+]
+
+# State of Good Repair, decision history entry 5.
+[[decisions]]
+item = "2023.PA1.11"
+report = {document=230242, reference="5058-41", bids=8, offers=[["Complete Concrete Restoration Ltd.", "$5,876,500.00", "compliant"], ["Structural Contracting Ltd", "$6,301,850.00", "compliant"], ["Maxim Group General Contracting Ltd.", "$6,337,854.00", "compliant"], ["Delbridge Contracting Ltd.", "$6,362,100.00", "non_compliant"], ["Can Mar Contracting Ltd.", "$6,423,600.00", "compliant"], ["Heritage Restoration Inc.", "$6,679,300.00", "compliant"], ["Alliance Restoration (2012) Ltd.", "$6,690,840.00", "compliant"], ["Macdero Construction (Ontario) Ltd.", "$6,919,900.00", "non_compliant"]], awards=[["Complete Concrete Restoration Ltd.", "$5,876,500"]]}
+date = "2022-12-12"
+repeats = [
+    {document=257134, index=5, reference="5058-41", bids=0, awards=[["Complete Concrete Restoration Ltd.", ""]]},
+]
+
+# Each increase is the difference between the two amounts in that Board motion.
+# The November motion's opening limit differs from the April ceiling by $101.
+[[decisions]]
+item = "2021.PA22.8"
+report = {document=165059, index=1, reference="Purchase Order Number 38191", bids=0, awards=[["Our Cool Blue Architects Inc.", "$92,838"]]}
+reference = "38191"
+date = "2021-04-06"
+increase = "$22,838"
+
+[[decisions]]
+item = "2021.PA27.8"
+report = {document=172419, index=1, reference="Purchase Order No. 38191", bids=0, awards=[["Our Cool Blue Architects", "$134,814"]]}
+reference = "38191"
+date = "2021-11-08"
+increase = "$41,875"
+
+[[decisions]]
+item = "2021.PA27.8"
+report = {document=172419, index=2, reference="TPA5000-245", bids=0, awards=[["Canada Construction Limited", "$1,679,459"]]}
+reference = "5000-245"
+date = "2021-11-08"
+increase = "$103,349"
+
+# Only the revised overall ceiling is clear. The staff table conflicts with its prose.
+[[decisions]]
+item = "2021.PA27.9"
+report = {document=172399, index=1, reference="PO 37520", bids=0, awards=[["AECOM Canada Ltd.", "$133,000"]]}
+date = "2021-11-08"
+
+# 226078 p. 6, memo dated 2021-12-10. Pages 6 and 14 disagree on the Hatch fee. AES failed the mandatory phase.
+[[decisions]]
+report = {document=226078, index=1, count=5, bids=0, awards=[["IBI Group", "$473,826.86"]], date="2021-12-10"}
+title = "Electric Vehicle (EV) Charging Program Deployment Plan - consultant services to support development of a deployment plan for Phase 1 (parking garages) and Phase 2 (surface parking facilities) EV Charging Program, a pricing strategy and a long-term financial plan"
+reference = "5000-255"
+issued = "2021-09-10"
+closed = "2021-10-22"
+stage = "Total proposed fees"
+header = "Total Fees"
+submissions = [
+    ["Hatch Ltd.", "", "compliant"],
+    ["AES Engineering Ltd.", "$227,323.00", "non_compliant"],
+    ["AECOM Canada Ltd.", "$401,304.00", "compliant"],
+    ["IBI Group Inc.", "$430,751.69", "compliant"],
+]
+
+# 226078 p. 18, memo dated 2021-11-22. Pages 18–19 separate the mandatory phase from the technical failure of AECOM.
+# The scoring guide on page 21 refers to 5000-255, not this call.
+[[decisions]]
+report = {document=226078, index=2, count=5, bids=0, awards=[["WSP Canada Inc.", "$355,925"]], date="2021-11-22"}
+title = "EV Charging Site Readiness Assessments - consultant services to assess hydro infrastructure and capacity across 25 TPA facilities"
+reference = "2021-CS-VAR-1040.32.1"
+issued = "2021-10-01"
+stage = "Total proposed fees"
+header = "Total Fees"
+submissions = [
+    ["AECOM Canada Ltd.", "$179,699.00", "non_compliant"],
+    ["WSP Canada Inc.", "$355,925.00", "compliant"],
+    ["CIMA Canada Inc.", "$455,289.25", "compliant"],
+]
+
+# 226078 p. 29, memo dated 2022-03-17. The second post-tender addendum has four prices and one explicit withdrawal.
+[[decisions]]
+report = {document=226078, index=3, count=5, bids=0, awards=[["WSP Canada Inc.", "$350,000"]], date="2022-03-17"}
+title = "Condition Assessment at 110 Queen Street West (Car Park 36)"
+reference = "2021-CS-CP36-1040.32.1"
+issued = "2021-12-01"
+closed = "2022-02-23"
+stage = "Second post-tender addendum"
+header = "Total Fees"
+submissions = [
+    ["WSP Canada Inc.", "$290,300.00", "compliant"],
+    ["Read Jones Christoffersen Ltd.", "$297,573.50", "compliant"],
+    ["Synergy Partners Consulting Limited", "$324,260.00", "compliant"],
+    ["Morrison Hershfield Limited", "$554,100.00", "compliant"],
+    ["Sense Engineering (GTA) Ltd", "", "withdrawn"],
+]
+
+# 226078 p. 42, memo dated 2022-03-10. The three prices and names agree with the evaluation on page 46.
+[[decisions]]
+report = {document=226078, index=5, count=5, bids=0, awards=[["Melrose Paving Co. LTD.", "$290,000"]], date="2022-03-10"}
+title = "Landscaping Enhancements at 242 Danforth Avenue (Car Park 277)"
+reference = "5277-10"
+issued = "2022-01-27"
+closed = "2022-02-11"
+stage = "Tender submissions"
+header = "Total Fees"
+submissions = [
+    ["Melrose Paving Co. LTD.", "$238,757.10", "compliant"],
+    ["Roma Building Restoration LTD.", "$289,627.00", "not_stated"],
+    ["Across Canada Construction LTD.", "$295,821.00", "not_stated"],
+]
+
+# 229900 p. 7, memo dated 2022-08-15. The sole bidder was PTNR. Hanscomb provided the independent estimate.
+[[decisions]]
+report = {document=229900, index=1, count=4, bids=0, awards=[["PTNR Production Inc.", "$256,936.99"]], date="2022-08-15"}
+title = "Wayfinding Signage Upgrades at 10 Portland Street (Car Park 96) and 74 Clinton Street (Car Park 111)"
+reference = "2022-CON-VAR-1040.20.1"
+issued = "2022-05-12"
+closed = "2022-06-02"
+stage = "Tender submissions"
+submissions = [
+    ["PTNR Production Inc.", "", "compliant"],
+]
+
+# 229900 p. 11, memo dated 2022-09-06. Use the corrected price and the four names in Table 1. Pages 10 and 14 disagree on compliance.
+[[decisions]]
+report = {document=229900, index=2, count=4, bids=0, awards=[["Structural Contracting Ltd.", "$340,470"]], date="2022-09-09"}
+title = "Column Structural Repairs - 75 Holly Street (Car Park 29)"
+issued = "2022-08-18"
+closed = "2022-09-01"
+stage = "Reviewed bids after arithmetic correction"
+header = "Bid Price (excl HST)"
+submissions = [
+    ["Structural Contracting Ltd", "$260,470.00", "not_stated"],
+    ["Alliance Restoration 2012 Ltd", "$280,480.00", "not_stated"],
+    ["Macdero Construction (Ontario) Ltd.", "$288,400.00", "not_stated"],
+    ["Heritage Restoration Inc.", "$294,184.00", "not_stated"],
+]
+
+# 229900 p. 26, memo dated 2022-09-07. Page 26 identifies an existing project account shared with the assessment. Preserve this separate call.
+# Table 2 on page 27 prices options separately.
+[[decisions]]
+report = {document=229900, index=3, count=4, bids=0, awards=[["Brook Restoration Ltd.", "$495,000"]], date="2022-10-06"}
+title = "Condition Assessment Priority Repairs - 110 Queen Street West (Car Park 36)"
+issued = "2022-09-06"
+stage = "Base scope excluding optional work"
+header = "Bid Price (excl HST)"
+submissions = [
+    ["Brook Restoration Ltd.", "$148,821.43", "not_stated"],
+    ["Delbridge Contracting Limited", "$379,375.00", "not_stated"],
+    ["Can Mar Contracting Limited", "$397,500.00", "not_stated"],
+]
+
+# 249334 p. 2, memo dated 2024-04-17. The 2024 garage reports list consulting bids before contingency.
+[[decisions]]
+report = {document=249335, index=1, count=6, bids=0, awards=[["Engineering Link", "$405,290 excluding HST"]], date="2024-06-21"}
+title = "Car Park 29 Garage Restoration: 75 Holly Street - Consultant services for Garage Restoration (design, tendering, and construction review/contract administration)"
+appendix = 249334
+reference = "2023-CS-CP29-B10.01"
+issued = "2023-10-27"
+closed = "2023-11-17"
+stage = "Base scope fees"
+header = "Total Base Scope Fees"
+submissions = [
+    ["Engineering Link", "$335,290", "compliant"],
+    ["Sense Engineering (GTA)", "$367,030", "compliant"],
+    ["WSP Canada Inc.", "$435,100", "compliant"],
+    ["RJC Engineers", "$453,500", "compliant"],
+    ["Morrison Hershfield Ltd.", "$468,620", "compliant"],
+]
+
+# 249334 p. 6, memo dated 2024-04-17. The five proponents passed mandatory requirements. Page 7 disagrees on the technical pass count.
+[[decisions]]
+report = {document=249335, index=2, count=6, bids=0, awards=[["Sense Engineering", "$471,850 excluding HST"]], date="2024-06-26"}
+title = "Car Park 150 Garage Restoration: 40 Larch Street - Consultant services for Garage Restoration (design, tendering, and construction review/contract administration)"
+appendix = 249334
+reference = "2023-CS-CP150-B10"
+previous_title = "Garage Restoration at 40 Larch Street (Car Park 150) - consulting contract amendment (additional structural design, construction review and contract administration)"
+issued = "2023-11-17"
+closed = "2023-12-08"
+stage = "Base scope fees"
+header = "Total Base Scope Fees"
+submissions = [
+    ["Sense Engineering Ltd.", "$391,850", "compliant"],
+    ["WSP Canada Inc.", "$444,405", "compliant"],
+    ["Morrison Hershfield Ltd.", "$475,343", "compliant"],
+    ["RJC Engineers", "$482,495", "compliant"],
+    ["Engineering Link Incorporated", "$497,085", "compliant"],
+]
+
+# 249334 p. 10, memo dated 2024-04-17. The selected firm is third by base price. Retain the pricing table spelling for RJC.
+[[decisions]]
+report = {document=249335, index=3, count=6, bids=0, awards=[["Morrison Hershfield", "$472,342 excluding HST"]], date="2024-06-26"}
+title = "Car Park 125 Garage Restoration: 323 Richmond Street East - Consultant services for Garage Restoration (design, tendering, and construction review/contract administration)"
+appendix = 249334
+reference = "2024-CS-CP125-B10"
+issued = "2024-02-20"
+closed = "2024-03-22"
+stage = "Base scope fees"
+header = "Total Base Scope Fees"
+submissions = [
+    ["Engineering Link", "$350,640", "compliant"],
+    ["Sense Engineering (GTA)", "$371,345", "compliant"],
+    ["Morrison Hershfield Ltd.", "$392,342", "compliant"],
+    ["WSP Canada Inc.", "$434,850", "compliant"],
+    ["RJC Engineering", "$482,760", "compliant"],
+]
+
+# 250809 p. 3, memo dated 2024-08-28. The August 28 memo concerns on-street parking. Keep the sensor quantities and award separate from later calls.
+[[decisions]]
+report = {document=250808, index=1, count=3, bids=0, awards=[["Eleven X", "$483,626 excluding HST"]], date="2024-08-30"}
+title = "Phase 2 Occupancy Project for In-Ground Sensors: Installation and operation of 450 in-ground occupancy sensors within on-street paid parking spaces"
+appendix = 250809
+reference = "RFP-PD-202405-01"
+issued = "2024-05-07"
+stage = "Evaluated proposals"
+submissions = [
+    ["eleven-X", "", "not_stated"],
+    ["Electromega Ltd.", "", "not_stated"],
+]
+
+# 250809 p. 13, memo dated 2024-09-12. Page 13 identifies Sensen by its full name. The authorized limit includes an optional year.
+[[decisions]]
+report = {document=250808, index=2, count=3, bids=0, awards=[["Sensen Networks Canada Limited", "$383,000 excluding HST"]], date="2024-09-16"}
+title = "Real Time On-Street Parking Closure Monitoring: In field monitoring and mapping services to identify, document, and consolidate closures of on-street paid parking stalls"
+appendix = 250809
+reference = "RFP-PD-202405-02"
+issued = "2024-05-31"
+stage = "Evaluated proposals"
+submissions = [
+    ["Sensen Networks Canada Limited", "", "compliant"],
+    ["Super GeoAI Technology Inc", "", "not_stated"],
+]
+
+# Schouten's original approval was repriced before execution. The second memo
+# reproduces the four original tenders on p. 15 and revises the costs on p. 16.
+[[decisions]]
+report = {document=235750, index=3, count=11, date="2022-11-14", reference="5673-11", bids=4, offers=[["Schouten Excavating Inc", "$321,515", "compliant"], ["Tri-Phase Group Inc", "$324,208", "compliant"], ["Priestly Demolition Inc", "$329,000", "compliant"], ["Delsan-Aim Environmental Services Inc", "$475,000", "compliant"]], awards=[["Schouten Excavating Inc", "$480,750"]]}
+repeats = [
+    {document=226078, index=4, count=5, date="2022-03-08", bids=0, awards=[["Schouten Excavating Inc.", "$400,000"]]},
+]
+
+# PA19.12 adopted both changes on May 29. Page 6 lists the new funding separately.
+[[decisions]]
+item = "2026.PA19.12"
+report = {document=287048, index=1, count=2, reference="2025-CON-CP150-B10", bids=0, awards=[["Heritage Restoration Inc.", "$12,005,943.42"]]}
+date = "2026-05-29"
+increase = "$6,760,000"
+
+[[decisions]]
+item = "2026.PA19.12"
+report = {document=287048, index=2, count=2, reference="2023-CS-CP150-B10", bids=0, awards=[["Sense Engineering (GTA) Ltd.", "$1,052,260"]]}
+date = "2026-05-29"
+increase = "$500,000"
+
+# PA25.13 p. 2 recites the City’s 2017 BA32.9 study. The Board received the update for information.
+[[decisions]]
+report = {document=168959, reference="Request for Proposal No. 9144-17-7145", date="2017-07-19", bids=0, awards=[["Steer Davies Gleave North America Inc.", "$1,518,705"]]}
+other_buyer = true
+
+# Attachment 1 to PA20.7 reproduces 2021.BA152.7. TPA’s separate Steer work appears in 260688 pp. 5–6.
+[[decisions]]
+report = {document=289563, reference="Ariba Doc Number 2759379269", date="2021-09-09", bids=3, offers=[["Steer Davies Gleave North America Inc.", "", "compliant"], ["Switch Creative Solutions Inc.", "", "compliant"], ["Odysseus Destination Management AB", "", "non_compliant"]], awards=[["Steer Davies Gleave North America Inc.", "$245,941"]]}
+other_buyer = true
+
+# Four accounts of the same January 2022 Alta selection. The second report
+# in PA28 also describes the separate PBSC equipment order (entry 1).
+[[decisions]]
+single_proposal = true
+report = {document=229602, scope="Transportation consultant services to support delivery of the Bike Share Toronto Four-Year Growth Plan study", bids=1, offers=[["Alta Planning + Design", "", "not_stated"]], awards=[["Alta Planning + Design", ""]]}
+repeats = [
+    {document=229483, scope="Transportation consultant services to deliver the Bike Share Toronto Four-Year Growth Plan study", bids=1, offers=[["Alta Planning + Design", "", "not_stated"]], awards=[["Alta Planning + Design", ""]]},
+    {document=199512, scope="Bike Share Toronto Four-Year Growth Plan", bids=1, offers=[["Alta Planning + Design", "", "not_stated"]], awards=[["Alta Planning + Design", ""]]},
+    {document=199513, index=2, count=2, scope="Bike Share Toronto Four-Year Growth Plan", bids=0, awards=[["Alta Planning + Design", ""]]},
+]
+
+# PA6.2, PA7.1 and PA9.2 describe one second-quarter 2023 ERM procurement.
+[[decisions]]
+single_proposal = true
+report = {document=240650, scope="Support for the setup of the Enterprise Risk Management (ERM) Program", bids=1, offers=[["KPMG LLP", "", "not_stated"]], awards=[["KPMG LLP", ""]]}
+repeats = [
+    {document=239192, scope="Enterprise Risk Management (ERM) Program setup support", bids=0, awards=[["KPMG LLP", ""]]},
+    {document=239201, scope="Support for the setup of the Enterprise Risk Management Program", bids=0, awards=[["KPMG LLP", ""]]},
+    {document=245730, scope="Support for the setup of the Enterprise Risk Management (ERM) Program", bids=0, awards=[["KPMG LLP", ""]]},
+]
+
+# PA6.3 pp. 1–2. The January 2023 review followed SAP implementation.
+[[decisions]]
+single_proposal = true
+report = {document=239193, index=4, count=4, scope="Consultant services to conduct a post-implementation review of the SAP S4Hana project", bids=0, awards=[["Deloitte LLP", ""]]}
+repeats = [
+    {document=239199, index=1, count=2, scope="Consultant services to conduct a post-implementation review of the implementation of the SAP S4Hana project", bids=0, awards=[["Deloitte LLP", ""]]},
+]
+
+# The July 29 CP36 memo pp. 27–29 gives the original, revised and additional quotes.
+# The earlier memo confirms receipt alone. The superseding approval includes both scopes.
+[[decisions]]
+report = {document=259262, index=8, count=8, scope="CP36 - 110 Queen St W Fire and Life Safety System Repairs/Replacement", date="2025-07-29", bids=0, awards=[["Eurotech Safety Inc.", "$228,620.34"]], contingency="$11,431.02"}
+stage = "Fire and life safety repairs quotations"
+header = "Amount (Excl. HST)"
+submissions = [
+    ["Eurotech Safety Inc.", "$188,817.35", "not_stated", "Original quote", "Original quote"],
+    ["Eurotech Safety Inc.", "$187,149.85", "not_stated", "Revised Original Quote"],
+    ["Eurotech Safety Inc.", "$41,470.49", "not_stated", "Additional Scope (New Quote)"],
+]
+repeats = [
+    {document=259261, index=8, count=8, scope="CP36 –110 Queen St W Fire and Life Safety System Repairs/Replacement", date="2025-07-29", bids=0, awards=[["Eurotech Safety Inc.", "$240,051.36"]]},
+    {document=257137, index=2, count=2, scope="CP36 – 110 Queen St W Fire System Repairs/Replacement", date="2025-05-29", bids=0, awards=[["Eurotech Safety Inc.", "$188,817.35"]], stage="Original quotation", submissions=[["Eurotech Safety Inc.", "", "not_stated"]]},
+    {document=257136, index=2, count=2, scope="CP36 – 110 Queen St W Fire System Repairs/Replacement", date="2025-05-29", bids=0, awards=[["Eurotech Safety Inc.", "$188,817.35"]]},
+]
+
+# The scanned fee table on p. 2 and evaluation on p. 3 document all five tenders.
+[[decisions]]
+report = {document=257137, index=1, count=2, reference="2025-CON-CP286-B10", date="2025-05-12", bids=1, offers=[["Maxim Group General Contracting Ltd.", "$382,700", "compliant"]], awards=[["Maxim Group General Contracting Ltd.", "$382,700"]]}
+stage = "Base scope fees"
+header = "Total Base Scope Fees"
+verified_bids = [
+    ["Maxim Group General Contracting Ltd.", "$382,700.00", "compliant"],
+    ["The Restorers Group Inc.", "$427,580.00", "not_stated"],
+    ["Macdero Construction (Ontario) Ltd.", "$428,700.00", "not_stated"],
+    ["Heritage Restoration Inc.", "$445,807.00", "not_stated"],
+    ["Complete Concrete Restoration Ltd.", "$475,900.00", "not_stated"],
+]
+
+# Use the dates of the adopted Board decisions. The winter maintenance limit includes a separate option.
+[[decisions]]
+report = {document=238129, reference="FM 2023-04", date="2023-06-26", bids=2, offers=[["Across Canada Construction Ltd.", "$2,423,776.05", "compliant"], ["Gazzola", "$10,589,065.20", "compliant"]], awards=[["Across Canada Construction Ltd.", "$2,423,776.05 plus $1,256,656.90 as an optional year, being the sum total of $3,680,432.95"]]}
+item = "2023.PA5.8"
+# p. 3, tables 1 and 2. The optional year is outside the two-year base.
+total_header = "Total Base Bid"
+terms = [
+    ["2023–2024", "Year One (1) Price", "$1,197,000.00", "$5,294,532.60"],
+    ["2024–2025", "Year Two (2) Price", "$1,226,776.05", "$5,294,532.60"],
+    ["2025–2026 (option)", "Extended One (1) Year Price", "$1,256,656.90", "$5,294,532.60"],
+]
+date = "2023-07-18"
+
+[[decisions]]
+report = {document=244120, bids=1, offers=[["Statements Media Inc.", "", "compliant"]], awards=[["Statements Media Inc.", ""]]}
+item = "2024.PA8.9"
+date = "2024-03-26"
+
+[[decisions]]
+report = {document=247655, reference="2024-CS-VAR-2030.30", date="2024-07-03", bids=3, offers=[["WSP Canada Inc.", "$2,401,380", "compliant"], ["GEI Consultants Canada Inc", "$2,943,075", "compliant"], ["KPMG LLP", "$5,464,999", "compliant"]], awards=[["WSP Canada Inc.", "$2,881,380"]]}
+item = "2024.PA10.7"
+date = "2024-07-19"
+
+[[decisions]]
+report = {document=249353, reference="2024-CS-CP404-C10", date="2024-09-24", bids=3, offers=[["Barry Bryan Associates", "$ 524,500.00", "compliant"], ["Paul Didur Architect Inc.", "$ 334,600.00", "compliant"], ["WSP Canada Inc.", "$ 1,037,107.50", "compliant"]], awards=[["Barry Bryan Associates", "$522,500"]]}
+technical_failures = ["Paul Didur Architect Inc."]
+item = "2024.PA11.7"
+date = "2024-10-18"
+
+# PA12.11 states a $318,039 increase to $809,000 including the additional contingency.
+[[decisions]]
+report = {document=250769, reference="2023-CS-CP43-B10", bids=0, awards=[["Read Jones Christoffersen Ltd.", "$809,000.00"]]}
+item = "2024.PA12.11"
+date = "2024-11-29"
+increase = "$318,039"
+
+[[decisions]]
+report = {document=287026, reference="Tender Number 15875 (Broadband Service); Tender Number 15839 (Managed Network SD-WAN/SASE Services)", bids=0, awards=[["Bell Canada", "$7,109,302"]]}
+item = "2026.PA19.8"
+date = "2026-05-29"
+
+[[decisions]]
+report = {document=287031, reference="RFPEM20250901", date="2026-05-12", bids=2, offers=[["Quality Allied Elevator (QAE)", "$1,927,280.01", "compliant"], ["ATTA Elevators", "$2,362,034.52", "compliant"]], awards=[["Quality Allied Elevator (QAE)", "$1,927,280.01"]]}
+item = "2026.PA19.10"
+# p. 3. The five-year evaluation includes two optional years.
+total_header = "Five (5) Year Total Bid"
+basis = "plus_HST"
+terms = [["Monthly total", "Monthly Total Bid", "$33,251.00", "$37,075.00"]]
+date = "2026-05-29"
+
+[[decisions]]
+report = {document=287032, index=1, count=2, reference="2026-CON-VAR-D50.4", date="2026-05-01", bids=5, offers=[["Black and McDonald Limited", "", "not_stated"], ["Maxim Group General Contracting Limited", "", "not_stated"], ["Bevcon Construction and Paving Limited", "", "not_stated"], ["Arnes Construction Limited", "", "not_stated"], ["Energy Network Services Incorporate", "", "not_stated"]], awards=[["Black and McDonald Limited", "$4,500,000.00"]]}
+item = "2026.PA19.11"
+date = "2026-05-29"
+
+[[decisions]]
+report = {document=287032, index=2, count=2, date="2026-05-01", bids=0, awards=[["Toronto Hydro-Electrical Systems Limited", "$750,000.00"]]}
+item = "2026.PA19.11"
+date = "2026-05-29"
+
+[[decisions]]
+report = {document=287033, reference="RFP-IT-202510-01", date="2026-05-07", bids=4, offers=[["Deloitte Canada", "", "compliant"], ["Teamwork Canada", "", "compliant"], ["ATOS Group Canada Inc.", "", "compliant"], ["EPI-USE Canada Inc.", "", "compliant"]], awards=[["Deloitte Canada", "$1,206,002.76"]]}
+item = "2026.PA19.9"
+date = "2026-05-29"
+
+[[decisions]]
+report = {document=287034, index=1, count=2, reference="2026-CON-CP404-C10", bids=2, offers=[["Koler Construction Inc.", "$4,454,982.72", "compliant"], ["BDA Inc.", "$5,112,036.00", "compliant"]], awards=[["Koler Builders Inc.", "$4,454,982.72"]]}
+item = "2026.PA19.13"
+date = "2026-05-29"
+
+# Only the additional consulting fees are new. The original base award appears in PA11.7.
+[[decisions]]
+report = {document=287034, index=2, count=2, reference="2024-CS-CP404-C10", bids=0, awards=[["Barry Bryan Associates", "$847,500"]]}
+item = "2026.PA19.13"
+date = "2026-05-29"
+increase = "$150,000"
+
+[[decisions]]
+report = {document=287035, reference="2026-CS-VAR-E1030", bids=5, offers=[["Smith and Andersen Consulting Engineering", "", "compliant"], ["AXIA Design Associates Inc.", "", "compliant"], ["Green PI Inc.", "", "compliant"], ["Paul Didur Architect Inc.", "", "compliant"], ["EXP Services Inc.", "", "compliant"]], awards=[["Smith and Andersen Consulting Engineering", "$1,200,000"]]}
+item = "2026.PA19.14"
+date = "2026-05-29"
+
+[[decisions]]
+report = {document=287096, bids=0, awards=[["Microsoft Canada Ltd.", "$3,850,060"]]}
+item = "2026.PA19.7"
+date = "2026-05-29"
+
+[[decisions]]
+report = {document=289556, bids=0, awards=[["Shift Transit Inc.", "$14 million"]]}
+item = "2026.PA20.6"
+date = "2026-07-24"
+
+# Table 2 on p. 3 evaluates each firm separately at each of five car parks.
+[[decisions]]
+report = {document=289558, reference="RFT-OPS2026-01", bids=3, offers=[["Almon Equipment", "CP 261 $269,680.00; CP 26 $557,905.00; CP 34 $367,270.00; CP 42 $255,555.00; CP 286 $294,400.00", "compliant"], ["Philcan Group", "CP 261 $146,922.82; CP 26 $369,604.06; CP 34 $224,602.68; CP 42 $133,878.91; CP 286 $145,011.31", "compliant"], ["Sign Network", "CP 261 $334,085.00; CP 26 $839,816.35; CP 34 $342,455.05; CP 42 $318,567.88; CP 286 $261,087.93", "compliant"]], awards=[["Philcan Group Inc.", "$650,405.79"], ["1700122 Ontario Inc., operating as Sign Network Architectural Products", "$603,542.98"]]}
+item = "2026.PA20.7"
+date = "2026-07-24"
+
+# PA20.9 approves the $800,227 TPA base plus $160,045 contingency. Only Group 3 includes TPA.
+[[decisions]]
+report = {document=289566, reference="Doc5179720264", date="2026-06-23", bids=0, awards=[["Standard Mechanical Systems Ltd.", "$800,227"]]}
+item = "2026.PA20.9"
+date = "2026-07-24"
+repeats = [
+    {document=289567, reference="NRFP No. Doc 5179720264", date="2026-01-27", bids=8, offers=[["Ainsworth Inc.", "", "compliant"], ["Ambient Mechanical Ltd", "", "not_stated"], ["Carmichael Engineering Ltd", "", "compliant"], ["Crystal Mechanical Inc", "", "not_stated"], ["Complete Energy Solutions", "", "not_stated"], ["Standard Mechanical Systems Ltd", "", "compliant"], ["Superior Air Systems Ltd", "", "not_stated"], ["Tri-Air Systems", "", "not_stated"]], awards=[["Ainsworth Inc.", "$36,299,091"], ["Standard Mechanical Systems Limited", "$41,650,771"]]},
+]
+
+[[decisions]]
+report = {document=289571, date="2026-07-09", bids=0, awards=[["Metscan Canada Limited", "$360,000"]]}
+item = "2026.PA20.10"
+date = "2026-07-24"
+
+[[decisions]]
+report = {document=290547, reference="RFP2026-CS-VAR-D5010", bids=4, offers=[["Smith and Andersen Consulting Engineering", "", "compliant"], ["CIMA + Canada Inc", "", "compliant"], ["Stantec Inc", "", "compliant"], ["Mott MacDonald Canada Ltd", "", "compliant"]], awards=[["Smith and Andersen Consulting Engineering", "$1,500,000"]]}
+item = "2026.PA21.6"
+date = "2026-10-19"
+
+[[decisions]]
+report = {document=290569, reference="Doc5520561557", bids=4, offers=[["Across Canada Construction Ltd.", "", "compliant"], ["Forest Ridge Landscaping Inc.", "", "compliant"], ["MR. Mow It All Corp.", "", "compliant"], ["Peter Young Ltd. O/A IPS", "", "compliant"]], awards=[["Across Canada Construction Ltd.", "$7,438,375.90"]]}
+item = "2026.PA21.7"
+date = "2026-10-19"
+
+[[decisions]]
+report = {document=290571, reference="2024-CS-VAR-2030.30", bids=0, awards=[["WSP Canada Inc.", "$2,236,385"]]}
+item = "2026.PA21.5"
+date = "2026-10-19"
+
+[[decisions]]
+report = {document=291205, bids=0, awards=[["PBSC / Lyft Urban Solutions Inc.", "$8,738,350 plus shipping"]]}
+item = "2027.PA1.7"
+date = "2026-12-08"
+
+# Page 4 names one of four compliant proposals. The construction authority is distinct from its bid.
+[[decisions]]
+report = {document=291208, reference="2026-CON-VAR-D5010", bids=0, awards=[["Complete Concrete Restoration Ltd.", "$799,900"]]}
+item = "2027.PA1.9"
+date = "2026-12-08"
+stage = "Negotiated request for proposals"
+verified_bids = [
+    ["Complete Concrete Restoration Ltd.", "", "compliant"],
+]
+
+# Schedule 1 pp. 5–8 is a Toronto Police Services Board report. Only the separate TPA purchase belongs here.
+[[decisions]]
+report = {document=119785, index=1, count=2, reference="1185778-16", date="2017-08-24", bids=3, offers=[["A.C.C.E.O. Solutions Inc.", "$2,898, 100", "compliant"], ["ParkSmart", "", "not_stated"], ["VenTek International", "", "not_stated"]], awards=[["A.C.C.E.O. Solutions Inc.", "$2,898, 100"]]}
+other_buyer = true
+
+[[decisions]]
+report = {document=119785, index=2, count=2, scope="Acquisition of new parking enforcement platform (gtechna), handheld enforcement units, printers, custom development, implementation and training, with support agreement (purchased under TPS RFP piggyback clause)", bids=0, awards=[["A.C.C.E.O Solutions Inc.", "$438,435.90"]], contingency="ten percent (10%), plus HST"}
+agreement_lots = [
+    ["Enforcement platform, equipment and implementation", "$438,435.90"],
+    ["Support after warranty, annual cost for four years", "$94,228.52"],
+]
+item = "2018.PA13.1"
+date = "2018-08-24"
+
+# Table 2 p. 3 and the RFP p. 75 evaluate monthly and incremental fees separately.
+[[decisions]]
+report = {document=141506, reference="Request for Proposal Number 20190821", bids=4, offers=[["Bewegen Technologies Inc.", "$1,054,350 (monthly fees); $1,167,507 (incremental fees)", "compliant"], ["Bicycle Transit Systems", "$1,382,224 (monthly fees); $1,031,150 (incremental fees)", "compliant"], ["CycleHop LLC", "$810,764.50 (monthly fees); $365,200 (incremental fees)", "compliant"], ["Shift Transit Inc.", "$461,700 (monthly fees); $1,496 (incremental fees)", "compliant"]], awards=[["Shift Transit Inc.", "$42,244,200"]]}
+item = "2020.PA12.1"
+date = "2020-01-14"
+price_columns = ["Monthly Fees", "Incremental Fees"]
+
+# The 2020 expansion is a separate purchase under the 2016 equipment agreement.
+[[decisions]]
+report = {document=145369, index=1, count=2, date="2020-01-27", bids=0, awards=[["PBSC Urban Solutions Inc.", "$11,250,000"]]}
+item = "2020.PA13.1"
+date = "2020-02-03"
+
+# Minute 16-031 (112842 p. 10) approved the agreement on February 25. Appendix D p. 78 gives the RFP number.
+[[decisions]]
+report = {document=145369, index=2, count=2, date="2016-02-25", bids=0, awards=[["PBSC Urban Solutions Inc.", ""]]}
+reference = "RFP-2015-BIKESHARE-001"
+stage = "Equipment warranty options for the three finalists"
+price_columns = ["5 Year Warranty", "10 Year Warranty"]
+# The original memo p. 3 and Appendix E list the same six evaluated prices.
+# The $4,888,400 five-year option is an evaluation quantity, with separate initial order costs.
+repeats = [
+    {document=145360, date="2016-02-19", bids=3, offers=[["PBSC Urban Solutions Inc.", "$4,888,400", "not_stated"], ["Bewegen", "$6,541,588", "not_stated"], ["80 Technologies", "$6,590,390", "not_stated"]], awards=[["PBSC Urban Solutions Inc.", "$4,888,400"]]},
+    {document=145361, bids=3, offers=[["PBSC", "$4,888,400 (5 Year Warranty); $5,365,500 (10 Year Warranty)", "not_stated"], ["Bewegen", "$6,541,588 (5 Year Warranty); $7,467,588 (10 Year Warranty)", "not_stated"], ["8D Technologies", "$6,590,390 (5 Year Warranty); $7,799,563 (10 Year Warranty)", "not_stated"]], awards=[]},
+]
+
+# The 2019 extension and the top three bids from the original 2013 competition are separate.
+# Page 5 authorizes public release of the scanned ranking and selected bid on pp. 13–15.
+[[decisions]]
+reference = "https://www.toronto.ca/legdocs/mmis/2019/pa/bgrd/backgroundfile-135880.pdf"
+# Minute 14-012 approved negotiations and a separate legal fee ceiling, pp. 6 and 13.
+prior_awards = [
+    {date="2014-02-27", reference="14-012", title="Legal services for the mobile payment contract (approved ceiling, item 3)", name="Borden Ladner Gervais", amount="$60,000"},
+]
+report = {document=135880, scope="Request for Proposals - Mobile Payments for Parking System for Toronto Parking Authority (GreenP app); extension of Payment Services Agreement", posted_date="2013-08-30", closed_date="2013-10-30", declared_submissions=13, bids=1, offers=[["Passport Parking Inc.", "", "not_stated"]], awards=[["Passport Parking Inc.", "approximately $6,000,000"]]}
+item = "2019.PA8.10"
+date = "2019-07-23"
+stage = "Top three ranked proposals in the 2013 competition"
+header = "Cost for five years"
+basis = "unknown"
+verified_bids = [
+    ["PassportParking LLC", "$2,237,500", "compliant"],
+    ["Mobile!Now", "", "compliant"],
+    ["Gtechna/Parkmobile", "", "compliant"],
+]
+
+# PA8.2 is a separate expansion purchase. The original agreement appears on p. 10.
+[[decisions]]
+report = {document=112842, bids=0, awards=[["PBSC Urban Solutions Inc.", "$5,256,325"]]}
+item = "2018.PA8.2"
+date = "2018-03-05"
+
+# The Board reviewed the east and west tenders separately in 2019 and together in 2024.
+[[decisions]]
+report = {document=132530, reference="RFQ2019-03", date="2019-04-26", bids=1, offers=[["Hank Deenen Landscaping Ltd.", "$547,792.56", "compliant"]], awards=[["Hank Deenen Landscaping Ltd", "$547,792.56"]]}
+item = "2019.PA5.5"
+date = "2019-05-10"
+
+[[decisions]]
+report = {document=132531, reference="RFQ2019-04", bids=2, offers=[["Hank Deenen Landscaping Ltd.", "$569,388.88", "compliant"], ["CSL Group", "$1,005,853.00", "compliant"]], awards=[["Hank Deenen Landscaping Ltd", "$569,388.88"]]}
+item = "2019.PA5.6"
+date = "2019-05-10"
+
+[[decisions]]
+report = {document=140747, reference="Request for Proposal Number 9101 17 7040", bids=7, offers=[["Active Security Enterprises", "", "non_compliant"], ["Paladin Security Group Ltd.", "$3,826,466.72", "compliant"], ["Cannon Security and Patrol Services Ltd.", "", "non_compliant"], ["ValGuard Security Inc.", "", "non_compliant"], ["Garda Canada Security Corporation", "$3,790,008.98", "compliant"], ["A.S.P. Incorporated", "$3,527,778.35", "compliant"], ["Cancom Security Inc.", "$3,064,502.69", "compliant"]], awards=[["Garda Canada Security Corporation", "$3,790,008.98"]]}
+item = "2019.PA11.6"
+date = "2019-12-12"
+
+# The table on p. 5 gives $977,100.82. The report states a base contract of $977,100.83.
+[[decisions]]
+report = {document=244080, index=1, count=2, reference="2024-CON-VAR-D50.4", date="2024-03-11", bids=10, offers=[["Precise ParkLink Inc.", "$977,100.82", "not_stated"], ["Black and McDonald Ltd.", "$1,564,013.38", "not_stated"], ["Bevcon Construction & Paving Ltd.", "$1,571,800.00", "not_stated"], ["Energy Networking Services Inc.", "$1,645,987.45", "not_stated"], ["Can Mar Contracting Ltd.", "$1,732,100.00", "not_stated"], ["Canada Construction Ltd.", "$1,798,960.00", "not_stated"], ["Kudlak-Baird (1982) Ltd.", "$1,822,614.94", "not_stated"], ["Tristar Electric Inc.", "$1,930,935.24", "not_stated"], ["Ferguson Electric Company Ltd.", "$1,931,000.00", "not_stated"], ["Heritage Restoration Inc.", "$2,365,223.49", "not_stated"]], awards=[["Precise ParkLink Inc.", "$977,100.83"]]}
+item = "2024.PA8.10"
+date = "2024-03-26"
+
+[[decisions]]
+report = {document=244080, index=2, count=2, date="2024-03-11", bids=0, awards=[["Toronto Hydro Electrical Systems Limited", "$800,000"]]}
+item = "2024.PA8.10"
+date = "2024-03-26"
+
+[[decisions]]
+report = {document=244081, index=1, count=2, reference="RFP 2024-07", bids=2, offers=[["Forest Ridge Landscaping Inc.", "$547,104.30", "compliant"], ["Hank Deenen Landscaping Limited", "$677,763.00", "compliant"]], awards=[["Forest Ridge Landscaping Inc.", "$547,104.30"]]}
+item = "2024.PA8.11"
+date = "2024-03-26"
+
+[[decisions]]
+report = {document=244081, index=2, count=2, reference="RFP 2024-08", bids=3, offers=[["Forest Ridge Landscaping Inc.", "$367,707.24", "compliant"], ["Hank Deenen Landscaping Limited", "$425,742.00", "compliant"], ["Mr. Mow It All", "$556,004.25", "compliant"]], awards=[["Forest Ridge Landscaping Inc.", "$367,707.24"]]}
+item = "2024.PA8.11"
+date = "2024-03-26"
+
+[[decisions]]
+report = {document=244082, reference="FM 2023-06", date="2024-03-11", bids=1, offers=[["Eurotech Safety Inc.", "$385,830.50", "compliant"]], awards=[["Eurotech Safety Inc.", "$1,449,651.50"]]}
+item = "2024.PA8.12"
+date = "2024-03-26"
+
+# The $631,400 bid and the $2,000 optional thermoplastic paint on p. 3 support the $633,400 award.
+[[decisions]]
+report = {document=257160, reference="2025-CON-CP58-B10", date="2025-06-27", bids=3, offers=[["Ritestart Limited", "$ 631,400.00", "compliant"], ["TruGrp  Ltd.", "$ 641,600.00", "compliant"], ["Duron Ontario Ltd.", "", "disqualified"]], awards=[["Ritestart Limited", "$633,400.00"]]}
+item = "2025.PA15.10"
+date = "2025-07-17"
+
+# PA17.6 allocates one $5 million ceiling across five categories with twelve distinct agencies.
+[[decisions]]
+report = {document=260730, scope="Business Strategy and Marketing Services Vendor of Record", bids=0, awards=[["Behaviour Inc", ""], ["Publicis Canada Inc", ""], ["16X9 Inc", ""], ["Lang Partnerships Network", ""], ["Research Strategy Group", ""], ["The Strategic Counsel", ""], ["Blue Door Communications Inc", ""], ["Mezzanotte Communications", ""], ["Earnscliffe Strategy Group", ""], ["GT & Company Executive Advisors Partnership", ""], ["Academy Inc", ""], ["Dash Marketing Group", ""]]}
+categories = [
+    {lot="Category 1 - Strategy Development & Creative Services Partner", selected=["Behaviour Inc", "Publicis Canada Inc", "16X9 Inc"]},
+    {lot="Category 2 - Strategic Partnerships", selected=["Lang Partnerships Network"]},
+    {lot="Category 3 - Market Research Partner", selected=["Research Strategy Group", "The Strategic Counsel"]},
+    {lot="Category 4 - Public Relations and Communications", selected=["Blue Door Communications Inc", "Mezzanotte Communications", "Earnscliffe Strategy Group", "GT & Company Executive Advisors Partnership"]},
+    {lot="Category 5 - Digital Marketing Partner", selected=["Academy Inc", "Dash Marketing Group", "Earnscliffe Strategy Group", "Publicis Canada Inc"]},
+]
+item = "2025.PA17.6"
+date = "2025-12-12"
+
+# PA2.2 pp. 2–4 and Solucore pp. 1–3 give the same tender in different units.
+# Page 3 of the subsequent elevator tender confirms the original adoption.
+[[decisions]]
+report = {document=105900, bids=4, offers=[["Direct Elevator Service Ltd.", "$1,430,100.00", "not_stated"], ["Vertical Motion Inc.", "$700,500.00", "non_compliant"], ["Quality Allied Elevator", "$792,000.00", "compliant"], ["ThyssenKrupp", "", "disqualified"]], awards=[["Quality Allied Elevator", "$792,000.00"]]}
+repeats = [
+    {document=105901, bid_only=true, bids=4, offers=[["ThyssenKrupp", "", "disqualified"], ["Direct", "$23,835", "not_stated"], ["Vertical Motion", "$11,675", "not_stated"], ["Quality Allied", "$13,200", "compliant"]], awards=[["Quality Allied Elevator", "$13,200"]]},
+]
+item = "2017.PA2.2"
+date = "2017-08-17"
+total_header = "Extended Five (5) Year Total Price"
+basis = "plus_HST"
+terms = [["Monthly total", "Total Monthly Price", "$23,835.00", "$11,675.00", "$13,200.00"]]
+# Car park, Direct, Vertical Motion, Quality Allied. CP1 is an explicit no-bid.
+active = [
+    [1, "$1,590", "", "$800"],
+    [11, "$1,590", "$825", "$800"],
+    [13, "$990", "$600", "$800"],
+    [15, "$2,385", "$1,225", "$1,200"],
+    [26, "$795", "$1,100", "$1,200"],
+    [34, "$4,770", "$335", "$400"],
+    [36, "$4,770", "$2,475", "$2,400"],
+    [43, "$495", "$2,475", "$2,400"],
+    [125, "$495", "$335", "$400"],
+    [150, "$495", "$335", "$400"],
+    [178, "$495", "$325", "$400"],
+    [215, "$990", "$650", "$800"],
+]
+after_warranty = [
+    [49, "$795", "$335", "$400"],
+    [261, "$495", "$325", "$400"],
+    [655, "$795", "$335", "$400"],
+]
+
+# PA10.5 as amended added "to staff". Attachment 1 pp. 1 and 6 supplies the project number.
+[[decisions]]
+item = "2018.PA10.5"
+date = "2018-04-16"
+report = {document=113801, bids=6, offers=[["Melrose Paving Co. Ltd.", "$423,718.50", "compliant"], ["Mopal Construction Ltd.", "", "no_bid"], ["Ashland Paving Ltd.", "", "no_bid"], ["Bevcon construction & Paving Ltd.", "", "no_bid"], ["M+S Architectural Ltd.", "", "no_bid"], ["Alto Restoration Ltd.", "", "no_bid"]], awards=[["Melrose Paving Co. Ltd.", "$423,718.50"]]}
+repeats = [
+    {document=113802, reference="5279-10", bids=6, offers=[["Melrose Paving", "$423,718.50", "not_stated"], ["Alto Restoration", "", "no_bid"], ["M+S Architectural", "", "no_bid"], ["Ashland Paving", "", "no_bid"], ["Bevcon", "", "no_bid"], ["Mopal", "", "no_bid"]], awards=[]},
+]
+reference = "5279-10"
+
+# PA28.9 pp. 2, 4–5. Pass/fail is per category. The recommendation spells
+# 16x9 consistently, unlike the evaluation, and excludes DIG on fees.
+[[decisions]]
+item = "2022.PA28.9"
+date = "2022-02-18"
+report = {document=199529, reference="BD-20211008", scope="Business Strategy and Marketing Services Vendor of Record (five service categories: Strategy Development and Creative Services, Strategic Partnerships, Market Research, Public Relations and Communications, Digital Marketing)", bids=19, offers=[["16x9 Inc.", "", "compliant"], ["Cundari Group Ltd.", "", "compliant"], ["Precise ParkLink Inc.", "", "compliant"], ["Publicis Canada Inc.", "", "compliant"], ["Sid Lee", "", "non_compliant"], ["Union Canada LP", "", "non_compliant"], ["The Mark Inc.", "", "non_compliant"], ["Modern Kraft Inc.", "", "non_compliant"], ["We Us Them Inc.", "", "non_compliant"], ["Kraftwrk Inc.", "", "compliant"], ["Lang Partnerships Network", "", "compliant"], ["Leger", "", "compliant"], ["Research Strategy Group", "", "compliant"], ["DIG Insights Inc.", "", "compliant"], ["Forum Research", "", "non_compliant"], ["Re-Solutions Research Consulting Inc.", "", "non_compliant"], ["Blue Door Communications Inc.", "", "compliant"], ["Mezzanotte Communications", "", "compliant"], ["Sid Lee PR", "", "non_compliant"]], awards=[["Precise ParkLink Inc.", ""], ["Publicis Canada Inc.", ""], ["16x9 Inc.", ""], ["Cundari Group Ltd.", ""], ["Lang Partnerships Network", ""], ["Research Strategy Group", ""], ["Leger", ""], ["Blue Door Communications Inc.", ""], ["Mezzanotte Communications", ""], ["Kraftwrk Inc.", ""]]}
+repeats = [
+    {document=229507, scope="Business Strategy and Marketing Services Vendor of Record", date="2022-02-18", bids=0, awards=[["Precise ParkLink Inc.", ""], ["Publicis Canada Inc.", ""], ["16x9 Inc.", ""], ["Cundari Group Ltd.", ""], ["Lang Partnerships Network", ""], ["Research Strategy Group", ""], ["Leger", ""], ["Blue Door Communications Inc.", ""], ["Mezzanotte Communications", ""], ["Kraftwrk Inc.", ""]]},
+    {document=229463, index=1, count=2, reference="Item PA 28.9", scope="Vendor of Record Agreement for Business Strategy and Marketing consulting services", date="2022-02-18", bids=0, awards=[["Precise ParkLink Inc.", ""], ["Publicis Canada Inc.", ""], ["16x9 Inc.", ""], ["Cundari Group Ltd.", ""], ["Lang Partnerships Network", ""], ["Research Strategy Group", ""], ["Leger", ""], ["Blue Door Communications Inc.", ""], ["Mezzanotte Communications", ""], ["Kraftwrk Inc.", ""]]},
+    {document=228833, index=1, count=2, reference="Item PA 28.9", scope="Vendor of Record Agreement for Business Strategy and Marketing consulting services", date="2022-02-18", bids=0, awards=[["Precise ParkLink Inc.", ""], ["Publicis Canada Inc.", ""], ["16x9 Inc.", ""], ["Cundari Group Ltd.", ""], ["Lang Partnerships Network", ""], ["Research Strategy Group", ""], ["Leger", ""], ["Blue Door Communications Inc.", ""], ["Mezzanotte Communications", ""], ["Kraftwrk Inc.", ""]]},
+    {document=249354, scope="Business Strategy and Marketing Services Vendor of Record - increase of maximum spending limit from $4,421,645 to $6,500,000 (excluding HST)", bids=0, awards=[["Precise ParkLink Inc.", ""], ["Publicis Canada Inc.", ""], ["16x9 Inc.", ""], ["Cundari Group Ltd.", ""], ["Lang Partnerships Network", ""], ["Research Strategy Group", ""], ["Leger", ""], ["Blue Door Communications Inc.", ""], ["Mezzanotte Communications", ""], ["Kraftwrk Inc.", ""]]},
+]
+categories = [
+    {lot="Category 1 - Strategy Development & Creative Services Partner", selected=["16x9 Inc.", "Cundari Group Ltd.", "Precise ParkLink Inc.", "Publicis Canada Inc."], failed=["Sid Lee", "Union Canada LP", "The Mark Inc.", "Modern Kraft Inc.", "We Us Them Inc.", "Kraftwrk Inc."]},
+    {lot="Category 2 - Strategic Partnerships", selected=["Lang Partnerships Network"], failed=["Cundari Group Ltd.", "Kraftwrk Inc."]},
+    {lot="Category 3 - Market Research Partner", selected=["Leger", "Research Strategy Group"], eliminated=["DIG Insights Inc."], failed=["Forum Research", "Cundari Group Ltd.", "Re-Solutions Research Consulting Inc."]},
+    {lot="Category 4 - Public Relations and Communications", selected=["Blue Door Communications Inc.", "Mezzanotte Communications"], failed=["Sid Lee PR", "Cundari Group Ltd."]},
+    {lot="Category 5 - Digital Marketing", selected=["16x9 Inc.", "Publicis Canada Inc.", "Kraftwrk Inc."], failed=["Cundari Group Ltd.", "We Us Them Inc."]},
+]
+
+# PA31.6 was deferred. The same attachment reappears under PA32.6.
+# PA1.6 (230203 p. 2) confirms the later commission-based amendment.
+[[decisions]]
+item = "2022.PA32.6"
+date = "2022-09-29"
+confirmed_by = 230203
+requires_approval = true
+report = {document=229463, index=2, count=2, scope="Contract amendment to add Sponsorship Sales Consulting (commission-based) to Lang Partnerships contract", bids=0, awards=[["Lang Partnerships Network", ""]]}
+repeats = [
+    {document=228833, index=2, count=2, scope="Contract amendment to add Sponsorship Sales Consulting (commission-based) to Lang Partnerships contract", bids=0, awards=[["Lang Partnerships Network", ""]]},
+]
+
+# PA15.11 staff report pp. 6–7 lists every invitee. The probity report
+# pp. 35, 37–39 and 53 confirms exactly four proponents in this closed RFP.
+[[decisions]]
+report = {document=257162, reference="RFP-PARCS-202407", bids=0, awards=[], declared_submissions=4, posted_date="2024-08-07", closed_date="2024-10-07"}
+appendix = 257161
+title = "Parking Access Revenue Control Systems (PARCS) and parking permit solution"
+issued = "2024-08-07"
+closed = "2024-10-07"
+stage = "Initial RFP proposals from all four invited proponents"
+submissions = [
+    ["Flash", "", "not_stated"],
+    ["HUB Parking Technology", "", "not_stated"],
+    ["Precise ParkLink Inc.", "", "not_stated"],
+    ["Scheidt & Bachmann Canada Inc.", "", "not_stated"],
+]
+
+# PA5.7 pp. 2, 6–7. Flash occurs twice in each of the first two
+# recommendations, but only once in each category's evaluation.
+[[decisions]]
+item = "2023.PA5.7"
+date = "2023-07-18"
+confirmed_by = 247544
+appendix = 238121
+title = "Parking Access Revenue Control Systems - Vendor of Record"
+report = {document=238119, index=1, count=4, reference="PS2023-03", scope="Parking Access Revenue Control Systems - Vendor of Record - Category 1: Camera-Based Revenue Control Technologies", bids=6, offers=[["Precise Parklink Inc", "", "compliant"], ["Scheidt & Bachmann", "", "compliant"], ["Flash", "", "compliant"], ["Hub Parking Technology", "", "compliant"], ["Arcadis", "", "non_compliant"], ["Locomobi World", "", "non_compliant"]], awards=[["Flash", ""], ["Hub Parking Technology", ""], ["Precise Parklink Inc", ""], ["Scheidt & Bachmann", ""]], posted_date="2023-05-24", declared_submissions=6, lot="Category 1 - Camera Based Revenue Control Technologies"}
+other_categories = [
+    {document=238119, index=2, count=4, reference="PS2023-03", scope="Parking Access Revenue Control Systems - Vendor of Record - Category 2: Gated Revenue Control Technologies", bids=7, offers=[["Precise Parklink Inc", "", "compliant"], ["Scheidt & Bachmann", "", "compliant"], ["Flash", "", "compliant"], ["Hub Parking Technology", "", "compliant"], ["Amano", "", "non_compliant"], ["Arcadis", "", "non_compliant"], ["Locomobi World", "", "non_compliant"]], awards=[["Flash", ""], ["Hub Parking Technology", ""], ["Precise Parklink Inc", ""], ["Scheidt & Bachmann", ""]], posted_date="2023-05-24", declared_submissions=7, lot="Category 2 - Gated Revenue Control Technologies"},
+    {document=238119, index=3, count=4, reference="PS2023-03", scope="Parking Access Revenue Control Systems - Vendor of Record - Category 3: Multi Space Meter Revenue Control Technologies", bids=4, offers=[["Precise Parklink Inc", "", "compliant"], ["JJ MacKay", "", "compliant"], ["Arcadis", "", "non_compliant"], ["Locomobi World", "", "non_compliant"]], awards=[["JJ MacKay", ""], ["Precise Parklink Inc", ""]], posted_date="2023-05-24", declared_submissions=4, lot="Category 3 - Multi Space Meter Revenue Control Technologies"},
+    {document=238119, index=4, count=4, reference="PS2023-03", scope="Parking Access Revenue Control Systems - Vendor of Record - Category 4: Digital Payments and Resellers", bids=7, offers=[["Honk", "", "compliant"], ["Precise Parklink Inc", "", "compliant"], ["Flash", "", "compliant"], ["Scheidt & Bachmann", "", "compliant"], ["Hub Parking Technology", "", "non_compliant"], ["Arcadis", "", "non_compliant"], ["Locomobi World", "", "non_compliant"]], awards=[["Flash", ""], ["Honk", ""], ["Precise Parklink Inc", ""], ["Scheidt & Bachmann", ""]], posted_date="2023-05-24", declared_submissions=7, lot="Category 4 - Digital Payments and Resellers"},
+]
+
+# The cover report dates only the instrument. Its signed memoranda
+# attest the emailed submissions on pp. 12–13 and 19–20.
+[[decisions]]
+report = {document=290560, index=2, count=6, scope="Intercom integration with Microsoft Teams (24-month contract for 300 CyberGate licenses)", date="2026-08-05", bids=0, awards=[["CyberTwice", "$179,056.00"]]}
+memo_day = true
+
+[[decisions]]
+report = {document=290560, index=4, count=6, scope="Hub Car Parks PinPad upgrade to UX301 (40 Verifone UX301 Moneris pinpads)", date="2026-08-14", bids=0, awards=[["Hub Parking Technology Canada Ltd.", "$ 199,956.92"]]}
+memo_day = true
+
+[[decisions]]
+report = {document=290561, index=2, count=6, date="2026-05-08", bids=0, awards=[["CyberTwice", "$179,056.00 CAD"]], posted_date="2026-06-16", closed_date="2026-06-30"}
+date = "2026-08-05"
+title = "CyberGate licenses (300) for Intercom integration with Microsoft Teams"
+stage = "Direct RFQ by email"
+submissions = [["CyberTwice", "", "not_stated"]]
+
+[[decisions]]
+report = {document=290561, index=4, count=6, date="2026-08-14", bids=0, awards=[["Hub Parking Technology Canada Ltd.", "$199,956.92"]], posted_date="2025-12-16", closed_date="2026-01-31"}
+title = "40 Verifone UX301 Moneris pinpads for Hub gated parking equipment"
+stage = "Direct RFQ by email"
+submissions = [["Hub Parking Technology Canada Ltd.", "", "not_stated"]]
+
+# Intertek's direct ISO audit proposal (pp. 11–16) is separate from
+# WSP's services. The CSAT study proposal is listed on pp. 19–20.
+[[decisions]]
+report = {document=291204, index=3, count=5, date="2026-09-09", bids=0, awards=[["Intertek Canada", "$86,523.56"]], contingency="$14,420.60"}
+approved = "$72,102.96"
+title = "Safety Management System - ISO 45001 audit services (Safety Management System Consulting Services)"
+stage = "Direct ISO audit proposal 20260716-RM"
+submissions = [["Intertek Canada", "", "not_stated"]]
+
+[[decisions]]
+report = {document=291204, index=4, count=5, date="2026-09-15", bids=0, awards=[["Research Strategy Group Inc", "$111,900"]]}
+title = "Bike Share Toronto CSAT Wave 4"
+stage = "Direct proposal for CSAT Wave 4"
+submissions = [["Research Strategy Group Inc", "", "not_stated"]]
+
+# 259262 pp. 14–16 gives the competitive offers and a separate Phase 3
+# development proposal. 289573 pp. 16–19 documents the original approval,
+# both extension scopes and the later implementation proposal.
+[[decisions]]
+title = "Safety Management System Consulting Services"
+original_total = "$84,348.00"
+implementation_proposal = "2026CA569576"
+increase = "$110,888.00"
+report = {document=259262, index=4, count=8, reference="RFP SAFETY 2024-01-SMS", scope="Safety Management System Consulting Services - Extension of Contract to Complete Phase 3 of Project", date="2025-06-11", bids=6, offers=[["RMG Consulting Group", "27,475.00", "not_stated"], ["Mentor Safety Consultants Inc.", "31,912.00", "not_stated"], ["Cross Safety", "82,000.00", "not_stated"], ["WSP Canada Inc.", "76,680.00", "not_stated"], ["Cortech Safety Solutions Inc.", "99,360.00", "not_stated"], ["National Safety Services Inc.", "103,800.00", "not_stated"]], awards=[["WSP Canada Inc.", "$133,965.00"]], declared_submissions=6, posted_date="2024-05-06", closed_date="2024-05-31", contingency="$20,095.00 (15%)"}
+repeats = [
+    {document=289573, index=5, count=9, reference="2024CA276860 / Proposal No.2026CA569576", scope="Safety Management System Consulting Services - Phase 3 2026 Implementation (contract extension)", date="2026-05-13", bids=0, awards=[["WSP Canada Inc.", "$244,853.00"]], contingency="Including contingency"},
+    {document=259261, index=4, count=8, scope="Safety Management System Consulting Services - Extension of Contract to Complete Phase 3 of Project", date="2025-06-11", bids=0, awards=[["WSP Canada Inc.", "$154,060.00"]]},
+    {document=289572, index=5, count=9, scope="Safety Management System Consulting Services – Contract Extension", date="2026-05-13", bids=0, awards=[["WSP Canada Inc.", "$ 110,888.00"]]},
+]
+
+# 259262 pp. 1–4. Structural submitted two quotes for one purchase
+# order. No supplier received an allocated share of the contingency.
+[[decisions]]
+report = {document=259262, index=1, count=8, scope="Emergency Vent Shaft Shoring at Car Park 52 (40 York Street): shoring engineering, structural engineering support and construction services", date="2023-12-19", bids=0, awards=[["LFLongo Engineering Incorporated", "$10,800"], ["Engineering Link Incorporated", "$4,700"], ["Structural Contracting Ltd.", "$203,460"]]}
+stage = "Direct emergency shoring quote"
+award_lots = ["Shoring design", "Structural engineering support", "Shoring, scaffolding and fencing"]
+submissions = [
+    ["LFLongo Engineering Incorporated", "", "not_stated", "Shoring design"],
+    ["Engineering Link Incorporated", "", "not_stated", "Structural engineering support"],
+    ["Structural Contracting Ltd.", "", "not_stated", "Steel shoring"],
+    ["Structural Contracting Ltd.", "", "not_stated", "Scaffolding and fencing"],
+]
+
+# PA16.9 p. 2 gives base, optional and total prices. Page 3 distinguishes
+# the RFT issue from initiation, and confirms the dated consultancy.
+[[decisions]]
+report = {document=258970, reference="2025-CON-CP52-D3060", scope="Vent Shaft Repairs at 40 York St. (Car Park 52)", date="2025-10-07", bids=5, offers=[["Structural Contracting Ltd", "$1,607,205.00", "compliant"], ["Verdi Alliance Group of Companies", "$1,718,140.00", "compliant"], ["Maxim Group General Contracting Limited", "$1,764,900.00", "compliant"], ["Heritage Restoration Inc.", "$1,788,302.00", "compliant"], ["Canmar Contracting Ltd", "$1,749,800.00", "compliant"]], awards=[["Structural Contracting Ltd.", "$1,493,355.00 in base scope, plus $113,850.00 in provisional items, plus $500,000.00 as a contingency allowance, being the sum total of $2,107,205.00"]], posted_date="2025-08-15", closed_date="2025-09-11", declared_submissions=5, contingency="$500,000.00"}
+item = "2025.PA16.9"
+date = "2025-10-16"
+issued = "2025-08-18"
+components = [
+    ["Base bid", "Base Bid (A)", "$1,493,355", "$1,584,840", "$1,608,600", "$1,632,086", "$1,676,300"],
+    ["Optional items", "Total Optional Items (B)", "$113,850.00", "$133,300.00", "$156,300.00", "$156,216.00", "$73,500.00"],
+]
+engagement = {name="Sense Engineering (GTA) Ltd.", date="2023-12-22", title="Design, tendering, permits and contract administration for CP52 vent shaft repairs"}
+
+# PA2.1 pp. 2–3. The 15 tendered amounts sum to Melrose’s base price.
+[[decisions]]
+item = "2017.PA2.1"
+date = "2017-08-17"
+report = {document=105902, scope="2017 Surface Carpark Pavement Repair Program", bids=4, offers=[["Melrose Paving Co Ltd.", "$521,040.75", "compliant"], ["Ashland Paving Ltd.", "$544,620.00", "not_stated"], ["Across Canada Construction", "$574,646.25", "not_stated"], ["CanMar Contracting Ltd", "$580,241.00", "not_stated"]], awards=[["Melrose Paving Co. Ltd.", "$521,040.75"]]}
+total_header = "Bid Price"
+component_header = "Tendered Amount"
+component_stage = "Tendered price by car park"
+components = [
+    ["Car park 5", "$45,350.00"],
+    ["Car park 12", "$53,484.00"],
+    ["Car park 39", "$38,384.00"],
+    ["Car park 51", "$37,158.50"],
+    ["Car park 71", "$14,450.00"],
+    ["Car park 181", "$63,563.00"],
+    ["Car park 216", "$25,742.50"],
+    ["Car park 219", "$27,340.00"],
+    ["Car park 401", "$29,520.00"],
+    ["Car park 403", "$22,307.50"],
+    ["Car park 412", "$23,435.00"],
+    ["Car park 502", "$26,207.00"],
+    ["Car park 602", "$23,771.25"],
+    ["Car park 700", "$41,412.00"],
+    ["Car park 710", "$48,916.00"],
+]
+
+# TPA operates the lots for the owner. CBRE acts for Infrastructure Ontario.
+[[decisions]]
+report = {document=107690, scope="Parking Services Agreement - CBRE Ltd. on behalf of Infrastructure Ontario: West Don Lands Parking Lots (Municipal Carparks 289 and 290)", bids=0, awards=[["CBRE Limited", ""]]}
+other_buyer = true
+
+# Extension of TPA’s parking services, CP289 only.
+[[decisions]]
+report = {document=109988, scope="Parking Services Agreement Extension - West Don Lands Parking Lot (Municipal Carpark 289), 373 Front Street East, approximately 450 surface parking spaces, January 1 to March 31, 2018", bids=0, awards=[["CBRE Limited", ""]]}
+other_buyer = true
+
+[[decisions]]
+item = "2018.PA12.2"
+date = "2018-06-25"
+report = {document=116762, scope="Fire Alarm and Sprinkler System Upgrades for Carparks 42 (91 Via Italia) and 111 (74 Clinton Street)", date="2018-05-23", bids=5, offers=[["General Sprinklers Inc.", "$599,000.00", "compliant"], ["Classic Fire Protection Inc.", "$620,000.00", "not_stated"], ["Paul and Douglas Automatic Sprinklers Ltd.", "$649,000.00", "not_stated"], ["Superior Sprinkler Co. Ltd.", "$659,000.00", "not_stated"], ["Forest City Fire Protection", "", "no_bid"]], awards=[["General Sprinklers Inc.", "$599,000.00"]]}
+
+[[decisions]]
+item = "2018.PA12.4"
+date = "2018-06-25"
+report = {document=116786, scope="Extension of Bike Share Program Agreement (system operating contract) by one year to December 31, 2019", bids=0, awards=[["Shift Transit Inc.", ""]]}
+
+# As amended. Vehicle price excludes upfitting and revised contingency.
+[[decisions]]
+item = "2018.PA12.5"
+date = "2018-06-25"
+report = {document=116773, reference="OSS-00589311", scope="Purchase of eight replacement fleet vehicles (five service mini-vans, two 1/2-tonne pick-up trucks, one 1-tonne pick-up truck) with up-fitting", bids=0, awards=[["ARI Fleet Management Services", "$238,416"]], contingency="$15,948"}
+
+# PA12.6 pp. 1–2. Initial term, including hardware. Options are separate.
+[[decisions]]
+item = "2018.PA12.6"
+date = "2018-06-25"
+report = {document=116775, reference="OSS-00415819", scope="Provision of Wireless Telecommunications Services and Hardware (wireless, mobile and data services and associated hardware) via Province of Ontario Vendor of Record", bids=0, awards=[["Rogers Communications Canada Inc.", "$200,275 inclusive of operating and one-time hardware charges of $44,360, net of HST recovery (initial term); total estimated $594,163 including all option years, net of HST recovery"]]}
+approved = "$200,275"
+
+# PA15.4 p. 2. Years four and five are optional.
+[[decisions]]
+item = "2018.PA15.4"
+date = "2018-10-24"
+report = {document=120824, scope="Carbon Monoxide Systems Preventative Maintenance Program (2018-2023)", bids=2, offers=[["Tektronix Canada Inc.", "$719,400.00", "not_stated"], ["Arjay Engineering Ltd.", "$307,160.00", "compliant"]], awards=[["Arjay Engineering Limited", "$307,160.00"]]}
+basis = "net_of_taxes"
+total_header = "Extended Five (5)-Year Total Price"
+terms = [
+    ["Year 1", "Year 1 Price (2018)", "$143,880.00", "$61,432.00"],
+    ["Year 2", "Year 2 Price (2019)", "$143,880.00", "$61,432.00"],
+    ["Year 3", "Year 3 Price (2020)", "$143,880.00", "$61,432.00"],
+    ["Year 4", "Year 4 Price (2021)", "$143,880.00", "$61,432.00"],
+    ["Year 5", "Year 5 Price (2022)", "$143,880.00", "$61,432.00"],
+]
+
+# PA11.7 pp. 4, 6. Only the recommended vendor’s 2020 unit prices appear.
+[[decisions]]
+item = "2019.PA11.7"
+date = "2019-12-12"
+report = {document=140748, reference="RFPTPAU-2019", scope="Supply and Delivery of Uniforms and Work Apparel for Toronto Parking Authority", bids=2, offers=[["Outdoor Outfits Ltd.", "$150,430.40", "compliant"], ["Martin & Levesque Inc.", "$171,084.30", "compliant"]], awards=[["Outdoor Outfits Limited", "$305,217.90"]]}
+total_header = "Year 1 Price (2020)"
+component_header = "UNIT PRICE (2020)"
+component_stage = "Uniforms and work apparel unit price"
+components = [
+    ["SAFETY PARKA INSULATED TWO TONE", "$175.00"],
+    ["SAFETY RAIN JACKET TWO TONE", "$165.00"],
+    ["SAFETY OVERAL BIB INSULATED COVERALL", "$145.00"],
+    ["SAFETY POLO TWO TONE (MEN'S LONG SLEEVE)", "$79.70"],
+    ["SAFETY POLO TWO TONE (MEN'S SHORT SLEEVE)", "$73.70"],
+    ["SAFETY POLO TWO TONE (WOMEN'S LONG SLEEVE)", "$79.70"],
+    ["SAFETY POLO TWO TONE (WOMEN'S SHORT SLEEVE)", "$73.70"],
+    ["MEN'S WORK SHIRT (LONG SLEEVE)", "$84.70"],
+    ["MEN'S WORK SHIRT (SHORT SLEEVE)", "$84.70"],
+    ["SWEATER (UNLINED)", "$89.70"],
+    ["SWEATER (LINED)", "$89.70"],
+    ["CASUAL NON-PLEATED PANT (MEN'S)", "$59.70"],
+    ["CASUAL NON-PLEATED PANT (WOMEN'S)", "$59.70"],
+    ["CARGO PANT (MEN'S)", "$69.70"],
+    ["CARGO PANT (WOMEN'S)", "$69.70"],
+    ["MEN'S WORK PANT", "$64.70"],
+    ["CASUAL NON-PLEATED SHORTS (MEN'S)", "$56.70"],
+    ["CASUAL NON-PLEATED SHORTS (WOMEN'S)", "$56.70"],
+    ["CARGO SHORTS (MEN'S)", "$66.70"],
+    ["CARGO SHORTS (WOMEN'S)", "$66.70"],
+    ["WEATHER REPELLENT ALL SEASON OVER-PANT", "$96.70"],
+    ["BASEBALL CAP", "$15.65"],
+    ["TOQUE", "$15.65"],
+    ["100% COTTON WHITE DRESS SHIRT (LONG SLEEVE)", "$50.70"],
+    ["100% COTTON WHITE DRESS SHIRT (SHORT SLEEVE)", "$48.70"],
+]
+
+[[decisions]]
+item = "2019.PA3.2"
+date = "2019-02-28"
+report = {document=129419, scope="Purchase of new Bike Share Toronto equipment in 2019 (approximately 1,250 bicycles, 105 stations, 2,292 docks and ancillary elements, including supply, delivery and installation) under the Equipment Supply Agreement dated March 22, 2016", bids=0, awards=[["PBSC Urban Solutions Inc.", "$7,500,000"]]}
+
+# PA5.4 p. 3. Years three and four repeat the first two schedules.
+[[decisions]]
+item = "2019.PA5.4"
+date = "2019-05-10"
+report = {document=132458, reference="RFQ2019-01", scope="Pavement Marking, Outdoor Surface Parking Lots (2019-2022)", date="2019-04-26", bids=3, offers=[["Diamond Line Painting", "$338,253.50", "compliant"], ["Brook Restoration Ltd.", "$581,319.50", "not_stated"], ["Heritage Restoration Inc.", "$1,026,865.92", "not_stated"]], awards=[["Diamond Line Painting", "$338,253.50"]]}
+basis = "net_of_taxes"
+total_header = "Extended Four (4)-Year Total Price"
+terms = [
+    ["Year 1", "Year 1 Price Schedule 1 (2019)", "$89,232.00", "$152,421.00", "$271,266.56"],
+    ["Year 2", "Year 2 Price Schedule 2 (2020)", "$79,894.75", "$138,238.75", "$242,166.40"],
+    ["Year 3", "Year 3 Price Schedule 1 (2021)", "$89,232.00", "$152,421.00", "$271,266.56"],
+    ["Year 4", "Year 4 Price Schedule 2 (2022)", "$79,894.75", "$138,238.75", "$242,166.40"],
+]
+
+[[decisions]]
+item = "2019.PA9.1"
+date = "2019-09-20"
+report = {document=137277, scope="Bike Share Toronto - Marketing and Promotion Agreement (three-year) with the Canadian Automobile Association (South Central Ontario)", bids=0, awards=[["Canadian Automobile Association (South Central Ontario)", ""]]}
+
+# PA18.8 pp. 2 and 4. The 2020 evaluation excludes CP413.
+[[decisions]]
+item = "2020.PA18.8"
+date = "2020-11-03"
+report = {document=157734, reference="FM2020-01", scope="Winter Maintenance Services (snow clearing, snow removal and salting) at Toronto Parking Authority Off-Street Parking Facilities", bids=4, offers=[["Across Canada Construction Ltd (ACC)", "$2,521,378", "compliant"], ["Gazzola Paving", "$9,971,421", "compliant"], ["Campus Group", "", "non_compliant"], ["Snow Wrangler", "", "non_compliant"]], awards=[["Across Canada Construction Ltd. (ACC)", "$2,521,378"]]}
+basis = "net_of_taxes"
+total_header = "Total for Year 1 and 2 (2020 to 2022)"
+terms = [["Option year", "Extended 1 Year Price (2022-2023)", "$1,296,417", "$4,985,711"]]
+prior_awards = [
+    {date="2015-09-17", title="Winter maintenance services for TPA off-street facilities (2015–2020)", name="Across Canada Construction Limited (ACC)", amount="$4,748,375"},
+]
+
+[[decisions]]
+item = "2020.PA18.9"
+date = "2020-11-03"
+report = {document=157740, reference="6302-19-0229", scope="Supply and Delivery of Various Industrial Supplies, Equipment and Services for Various City of Toronto Divisions", date="2020-10-13", bids=0, awards=[["Acklands Grainger Inc.", "$250,000"]]}
+
+# TPA manages CP289 for WDL, the lot owner.
+[[decisions]]
+report = {document=159075, scope="Parking Management Agreement for 196-space surface parking lot at 373 Front Street East (Car Park 289)", bids=0, awards=[["WDL 3/4/7 LP", ""]]}
+other_buyer = true
+
+[[decisions]]
+item = "2020.PA20.8"
+date = "2020-12-14"
+report = {document=159083, reference="3401-16-3008", scope="Credit/Debit Card Payment Processing Services", bids=0, awards=[["Moneris Solution Corporation", "$7.7 million"]]}
+
+# PA21.5 p. 4. The amendment adds reporting duties, leaving the two-year estimate intact.
+[[decisions]]
+item = "2021.PA21.5"
+date = "2021-02-08"
+report = {document=160449, reference="TPA20200915", scope="SAP Level 2 Support & Enhancement Services", bids=2, offers=[["EPI-USE Canada", "$667,446.00", "compliant"], ["Illumiti", "$777,413.00", "compliant"]], awards=[["EPI-USE Canada", "$667,446.00"]]}
+basis = "plus_HST"
+total_header = "Total for Year 1 and 2 (2021 and 2022)"
+terms = [
+    ["Year 1", "Year 1 Price (2021)", "$351,030.00", "$396,725.00"],
+    ["Year 2", "Year 2 Price (2022)", "$316,416.00", "$380,688.00"],
+]
+
+# PA22.4 p. 3 names the supplier, initial amount and original PA11.6 authority.
+[[decisions]]
+item = "2021.PA22.4"
+date = "2021-04-06"
+report = {document=165048, scope="Amendment to existing contract for expansion of mobile and static security guard services at Toronto Parking Authority off-street parking facilities", bids=0, awards=[["Garda Canada Security Corporation", "$1,100,000"]]}
+amends = true
+confirmed_by = 140747
+
+# PA23.6 pp. 3–4. Eight submissions include three candidates from TradeStream.
+[[decisions]]
+item = "2021.PA23.6"
+date = "2021-05-12"
+report = {document=166810, reference="PMO2021-01", scope="PMO Program Manager Services for Toronto Parking Authority", bids=10, offers=[["AECOM Canada Ltd", "", "not_stated"], ["BDO Canada LLP", "", "not_stated"], ["Calian Ltd", "$365,040", "compliant"], ["GEF Consulting Inc.", "", "not_stated"], ["Opaline Inc.", "", "not_stated"], ["Roans Ltd", "$312,000", "not_stated"], ["TradeStream Technologies (Candidate 1)", "$442,650", "not_stated"], ["TradeStream Technologies (Candidate 2)", "", "not_stated"], ["TradeStream Technologies (Candidate 3)", "$419,250", "not_stated"], ["YM Project Management Inc.", "$436,800", "not_stated"]], awards=[["Calian Ltd", "$608,400"]], declared_submissions=8}
+
+# PA25.4 pp. 3–4. Only the City’s umbrella RFQ has a named bidder.
+[[decisions]]
+item = "2021.PA25.4"
+date = "2021-07-19"
+report = {document=168988, reference="3202-17-5080", scope="Supply and installation of CCTV cameras, emergency intercoms and door access readers (access control, intercom and video surveillance equipment) at nine Toronto Parking Authority off-street parking facilities", bids=1, offers=[["Met-Scan Canada Ltd.", "", "not_stated"]], awards=[["Met-Scan Canada Ltd.", "$4,269,717"]], declared_submissions=1}
+
+# PA25.5 pp. 2–3. Four consultants submitted. Morrison expressly declined.
+[[decisions]]
+item = "2021.PA25.5"
+date = "2021-07-19"
+report = {document=169140, scope="Consulting services for building condition assessment, tender drawings and specifications, and contract administration for 2021 Garage Restoration at Car Park 58, 9 Bedford Road", bids=4, offers=[["Read Jones Christoffersen Ltd.", "$323,350", "compliant"], ["Sense Engineering (GTA) Ltd.", "$324,050", "not_stated"], ["WSP Canada Inc.", "$453,400", "not_stated"], ["Synergy Partners Consulting Limited", "$517,015", "not_stated"]], awards=[["Read Jones Christoffersen Ltd.", "$323,350"]], declared_submissions=4}
+basis = "plus_HST"
+total_header = "Total Fee"
+term_stage = "Evaluated fee components"
+terms = [
+    ["Base fee", "Base Fee", "$319,050", "$316,350", "$438,400", "$507,215"],
+    ["Optional fee", "Optional Fee", "$4,300", "$7,700", "$15,000", "$9,800"],
+]
+no_bid = "Morrison Hershfield"
+
+# PA26.7 p. 3. The final row in each table is N/A and names the other package’s winner.
+[[decisions]]
+item = "2021.PA26.7"
+date = "2021-09-29"
+report = {document=170948, index=1, count=2, reference="5000-253", scope="Building Condition Assessments at Car Parks 29, 42, 125, 150, 261, & 286", bids=5, offers=[["Read Jones Christoffersen Ltd.", "$225,660.00", "compliant"], ["Morrison Hershfield", "$262,600.00", "not_stated"], ["Sense Engineering (GTA) Ltd.", "$264,205.00", "not_stated"], ["WSP Canada Inc", "$326,900.00", "not_stated"], ["Synergy Partners Consulting Limited", "", "not_stated"]], awards=[["Read Jones Christoffersen Ltd.", "$225,660"]]}
+
+# PA26.7 p. 3. The final row in each table is N/A and names the other package’s winner.
+[[decisions]]
+item = "2021.PA26.7"
+date = "2021-09-29"
+report = {document=170948, index=2, count=2, reference="5000-254", scope="Building Condition Assessments at Car Parks 13, 34, 43, 68, & 404", bids=5, offers=[["Synergy Partners Consulting Limited", "$232,480.00", "compliant"], ["Sense Engineering (GTA) Ltd.", "$247,940.00", "not_stated"], ["Morrison Hershfield", "$249,200.00", "not_stated"], ["WSP", "$280,350.00", "not_stated"], ["Read Jones Christoffersen Ltd.", "", "not_stated"]], awards=[["Synergy Partners Consulting Limited", "$232,480"]]}
+
+# PA27.10 pp. 1–3. Revised service agreements replace the proposed licence terms.
+[[decisions]]
+item = "2021.PA27.10"
+date = "2021-11-08"
+report = {document=172976, scope="Retention of Toronto Hydro-Electric System Limited to deploy and operate thirty-two electric vehicle chargers at TPA facilities under two agreements for a three-year period", bids=0, awards=[["Toronto Hydro-Electric System Limited", ""]]}
+agreement_lots = [["9 replacement chargers", ""], ["23 additional chargers", ""]]
+repeats = [
+    {document=165047, scope="Electric vehicle charging infrastructure agreements (two 3-year agreements) with Toronto Hydro-Electric System Limited to pilot deployment of 32 EV chargers at TPA parking facilities", bids=0, awards=[["Toronto Hydro-Electric System Limited", ""]], earlier_item="2021.PA22.3", earlier_date="2021-04-06"},
+]
+
+[[decisions]]
+item = "2022.PA28.7"
+date = "2022-02-18"
+report = {document=199513, index=1, count=2, scope="Bike Share 2022 Equipment Purchase (new bicycles, stations, docks and ancillary elements) under the Equipment Supply Agreement dated March 22, 2016", bids=0, awards=[["PBSC Urban Solutions Inc.", "$3,038,726"]]}
+
+[[decisions]]
+item = "2022.PA31.7"
+date = "2022-07-26"
+report = {document=228697, index=2, count=2, scope="Purchase Order for hydro service upgrades at Car Parks 51, 87 and 110", date="2022-07-07", bids=0, awards=[["Toronto Hydro Electric-System Limited", "$175,000"]]}
+
+[[decisions]]
+item = "2022.PA31.8"
+date = "2022-07-26"
+report = {document=228678, reference="2022-CS-CP51-G2020", scope="General Upgrades – 365 Lippincott Street (Car Park 51): resurfacing, lighting enhancements, line painting and fence repairs", date="2022-07-06", bids=3, offers=[["Bevcon Construction and Paving", "$460,150.00", "compliant"], ["Melrose", "$557,133.45", "not_stated"], ["Ashland", "$694,050.00", "not_stated"]], awards=[["Bevcon Construction & Paving Limited", "$460,150"]]}
+
+[[decisions]]
+item = "2022.PA31.9"
+date = "2022-07-26"
+report = {document=228813, reference="5043-47", scope="Exit Stairwell Rehabilitation at 2 Church Street (Car Park 43)", date="2022-07-12", bids=4, offers=[["Rite Start Limited", "$4,330,389.00", "compliant"], ["Canada Construction Ltd", "$6,040,100.00", "compliant"], ["Rochon Building Corporation", "$7,899,857.00", "compliant"], ["Brook Restoration LTD", "", "non_compliant"]], awards=[["Ritestart Limited", "$4,330,389"]]}
+
+# The 2023 order includes the $2,990,000 deposit, paid in advance.
+[[decisions]]
+item = "2022.PA32.4"
+date = "2022-09-29"
+report = {document=229492, scope="Bike Share 2023 Equipment Purchase: supply and delivery of approximately 1,300 E-FIT pedal assist bikes, 515 Iconic bicycles, 30 e-charging stations, 130 solar paneled stations and ancillary elements, purchased under the existing Equipment Supply Agreement", bids=0, awards=[["PBSC Urban Solutions Inc.", "$11,028,019"]]}
+
+[[decisions]]
+item = "2023.PA2.3"
+date = "2023-03-03"
+report = {document=234561, index=1, count=5, reference="2023-CS-VAR-D50.1", scope="Electric Vehicle Charger Infrastructure Installation at CP 1, 36, 42, 52 & 286", bids=5, offers=[["Black & McDonald Limited", "$1,683,749.00", "compliant"], ["Four Seasons Site Development Ltd", "$1,283,575.00", "not_stated"], ["Ferguson Electric Company Ltd", "$1,691,000.00", "not_stated"], ["Energy Network Services Inc.", "$1,931,894.30", "not_stated"], ["Kudlak Baird (1982) Limited", "$2,127,826.09", "not_stated"]], awards=[["Black and McDonald", "$1,683,749"]]}
+
+[[decisions]]
+item = "2023.PA2.3"
+date = "2023-03-03"
+report = {document=234561, index=2, count=5, reference="2023-CS-VAR-D50.2", scope="Electric Vehicle Charger Infrastructure Installation at CP 13, 96, 111, 261 & 655", bids=6, offers=[["Ferguson Electric Company Ltd", "$641,000.00", "compliant"], ["Black & McDonald Limited", "$776,029.90", "not_stated"], ["Precise ParkLink Inc.", "$901,433.00", "not_stated"], ["Energy Network Services Inc.", "$948,753.49", "not_stated"], ["Kudlak Baird (1982) Limited", "$953,324.87", "not_stated"], ["Four Seasons Site Development Ltd", "$1,031,300.00", "not_stated"]], awards=[["Ferguson Electric Company Ltd.", "$641,000"]]}
+
+# PA2.3 pp. 3, 13. Keep the table’s $757,200, despite the $757,207 in the financial section.
+[[decisions]]
+item = "2023.PA2.3"
+date = "2023-03-03"
+report = {document=234561, index=3, count=5, reference="2023-CS-VAR-D50.3", scope="Electric Vehicle Charger Infrastructure Installation at CP 78, 170, 183 & 855", bids=5, offers=[["Ferguson Electric Company Ltd", "$1,141,793.00", "compliant"], ["Bevcon Construction & Paving Ltd", "$1,035,530.00", "not_stated"], ["Four Seasons Site Development Ltd", "$1,379,050.00", "not_stated"], ["ON-TEK ELECTRIC", "$1,479,209.13", "not_stated"], ["Energy Network Services Inc.", "$1,667,391.25", "not_stated"]], awards=[["Ferguson Electric Company Ltd.", "$1,141,793"]], contingency="$379,800 and optional items costing $757,207"}
+headers = ["Bid Price (excl HST)", "Optional Items Price (excl HST)", "Total Sum Price"]
+price_rows = [
+    ["$1,141,793.00", "$757,200", "$1,899,000"],
+    ["$1,035,530.00", "$894,050", "$1,929,580"],
+    ["$1,379,050.00", "$732,200", "$2,111,250"],
+    ["$1,479,209.13", "$1,042,786", "$2,521,995"],
+    ["$1,667,391.25", "$911,069", "$2,578,460"],
+]
+
+# PA2.3 p. 14. Some printed totals differ from the sum of the two preceding columns.
+[[decisions]]
+item = "2023.PA2.3"
+date = "2023-03-03"
+report = {document=234561, index=4, count=5, reference="2023-CS-VAR-D50.4", scope="Electric Vehicle Charger Infrastructure Installation at CP 91, 231, 532 & 533", bids=6, offers=[["Bevcon Construction & Paving Ltd", "$833,000.00", "compliant"], ["Ferguson Electric Company Ltd", "$826,745.00", "not_stated"], ["Precise ParkLink Inc.", "$851,990.00", "not_stated"], ["Energy Network Services Inc.", "$951,227.41", "not_stated"], ["Four Seasons Site Development Ltd", "$958,000.00", "not_stated"], ["Kudlak Baird (1982) Limited", "$961,122.89", "not_stated"]], awards=[["Bevcon Construction and Paving Ltd.", "$833,000"]], contingency="$255,980 and optional items costing $446,900"}
+headers = ["Bid Price (excl HST)", "Optional Items Price (excl HST)", "Total Sum Price"]
+price_rows = [
+    ["$833,000.00", "$446,900", "$1,279,900"],
+    ["$826,745.00", "$443,976", "$1,295,966"],
+    ["$851,990.00", "$567,255", "$1,394,000"],
+    ["$951,227.41", "$543,902", "$1,495,130"],
+    ["$958,000.00", "$503,000", "$1,461,000"],
+    ["$961,122.89", "$637,989", "$1,599,112"],
+]
+
+[[decisions]]
+item = "2023.PA2.3"
+date = "2023-03-03"
+report = {document=234561, index=5, count=5, scope="Purchase Order for electrical upgrades required for development of TPA's off-street EV charging network in 2023", bids=0, awards=[["Toronto Hydro Electrical Systems Limited", "$1,000,000"]]}
+
+# PA3.9 pp. 2–4. Base scope only. The optional work allowance has no itemized prices.
+[[decisions]]
+item = "2023.PA3.9"
+date = "2023-04-21"
+report = {document=235656, reference="2023-CON-CP286-B10", scope="Localized Waterproofing Repairs at 51 Dockside Drive (Car Park 286)", date="2023-04-05", bids=5, offers=[["Maxim Group General Contracting Ltd.", "$809,337.00", "compliant"], ["Restorex Contracting Ltd.", "$875,820.00", "compliant"], ["Structural Contracting Ltd.", "$1,008,525.00", "compliant"], ["Heritage Restoration Inc.", "$1,097,575.00", "compliant"], ["Canmar Contracting Ltd.", "$1,260,000.00", "compliant"]], awards=[["Maxim Group General Contracting Ltd.", "$809,337 plus $190,663 as an optional work allowance, and $60,000 as a contingency allowance, being the sum total of $1,060,000"]], contingency="$60,000"}
+approved = "$809,337"
+
+[[decisions]]
+item = "2023.PA4.7"
+date = "2023-05-25"
+report = {document=236450, index=1, count=3, reference="2023-CS-VAR-D50.5", scope="Electric Vehicle Infrastructure Construction Contract - Electric Vehicle Charger Infrastructure Installation at 16 Locations in Wards 3, 4, 5, 11 and 18", bids=3, offers=[["Black & McDonald Limited", "$349,325.90", "compliant"], ["Valard Construction LP", "$565,129.23", "not_stated"], ["Tristar Electric Inc.", "$884,449.07", "not_stated"]], awards=[["Black and McDonald Limited", "$349,326"]]}
+
+[[decisions]]
+item = "2023.PA4.7"
+date = "2023-05-25"
+report = {document=236450, index=2, count=3, reference="2023-CS-VAR-D50.6", scope="Electric Vehicle Infrastructure Construction Contract - Electric Vehicle Charger Infrastructure Installation at 14 Locations in Wards 10, 14 and 19", bids=4, offers=[["Black & McDonald Limited", "$278,859.46", "compliant"], ["Ainsworth Inc.", "$609,604.00", "not_stated"], ["Valard Construction LP", "$620,290.77", "not_stated"], ["Tristar Electric Inc.", "$862,393.00", "not_stated"]], awards=[["Black and McDonald Limited", "$278,860"]]}
+
+[[decisions]]
+item = "2023.PA4.7"
+date = "2023-05-25"
+report = {document=236450, index=3, count=3, scope="Purchase Order for utility application and electrical connection support for on-street EV charging network", bids=0, awards=[["Toronto Hydro Electrical Systems Limited", "$500,000"]]}
+
+# PA5.9 p. 3 explicitly authorizes an additional order following the April PO.
+[[decisions]]
+item = "2023.PA5.9"
+date = "2023-07-18"
+report = {document=238151, scope="Electrical upgrades required for the implementation of TPA's 2023 Off-street EV Charging Program (Purchase Order to Toronto Hydro Electrical Systems Limited)", bids=0, awards=[["Toronto Hydro Electrical Systems Limited", "$1,000,000"]]}
+
+[[decisions]]
+item = "2023.PA6.8"
+date = "2023-10-06"
+report = {document=239490, index=1, count=2, scope="Purchase of 47 existing on-street electric vehicle charging stations and supporting electrical equipment from Toronto Hydro-Electric System Limited", bids=0, awards=[["Toronto Hydro-Electric System Limited", "$835,786"]]}
+
+[[decisions]]
+item = "2023.PA6.8"
+date = "2023-10-06"
+report = {document=239490, index=2, count=2, scope="Pole Occupancy Agreement for licensed occupancy of THESL-owned power utility distribution poles to support pole-mounted on-street EV chargers", bids=0, awards=[["Toronto Hydro-Electric System Limited", "$85.00 per pole per year"]]}
+
+[[decisions]]
+item = "2023.PA7.8"
+date = "2023-11-23"
+report = {document=240758, scope="Bike Share Toronto 2024 Equipment Purchase (new bicycles, solar stations, electric charging docks and ancillary elements) under the Equipment Supply Agreement with PBSC", bids=0, awards=[["PBSC Urban Solutions Inc.", "$4,287,604.37"]]}
+
+# PA10.10 pp. 2–3. The ceiling adds $183,901 contingency.
+[[decisions]]
+item = "2024.PA10.10"
+date = "2024-07-19"
+report = {document=247643, reference="RFP-IT-202405-01", scope="Distributed Antenna System (DAS) Cell Phone Repeater Project at four car parks (262: 10 Soho Street, 150: 40 Larch Street, 215: 74 Yorkville Avenue, 286: 51 Dockside Drive)", date="2024-07-05", bids=2, offers=[["Linkwave Wireless Solutions Inc.", "$1,226,003", "compliant"], ["PRECISE PARKLINK INC.", "$1,152,107", "compliant"]], awards=[["Linkwave Wireless Solutions Inc.", "$1,409,904"]], contingency="$183,901"}
+approved = "$1,226,003"
+
+[[decisions]]
+item = "2024.PA10.9"
+date = "2024-07-19"
+report = {document=247642, scope="Phase 2 Pay by Plate Equipment Purchase - 339 Pay by Plate (PbP) parking meters", date="2024-07-04", bids=0, awards=[["Precise Park Link (PPL)", "$3,112,698"]]}
+
+# PA11.6 pp. 3–5 confirms the 2019 extension and estimates the commitment including the option.
+[[decisions]]
+item = "2024.PA11.6"
+date = "2024-10-18"
+report = {document=249350, scope="Extension of Payment Services Agreement (Green P Parking App mobile payment solution) for two years with one additional option year", bids=0, awards=[["Passport Parking Inc.", "approximately $6.3 million"]]}
+amends = true
+confirmed_by = 135880
+# PA11.6, p. 4 identifies the original contract approval as S5.1, without an amount.
+prior_awards = [
+    {date="2014-06-23", name="Passport Parking Inc.", lot="Original mobile payments agreement"},
+]
+
+[[decisions]]
+item = "2024.PA12.8"
+date = "2024-11-29"
+report = {document=250753, scope="Bike Share Toronto 2025 Equipment Purchase (new bicycles, solar stations, e-docks, e-bikes and ancillary elements) under the Equipment Supply Agreement", bids=0, awards=[["PBSC Urban Solutions Inc.", "$9,074,261.95"]]}
+
+# PA8.8 pp. 1–2. Four years were approved. The estimate explicitly covers three.
+[[decisions]]
+item = "2024.PA8.8"
+date = "2024-03-26"
+report = {document=244119, scope="Contract renewal for Credit/Debit Card Processing Services", bids=0, awards=[["Moneris Solution Corporation", "$18 million"]]}
+amends = true
+confirmed_by = 159083
+term_conflict = true
+
+# PA9.16 pp. 3–4. All three bids were compliant despite the unanswered clarification.
+[[decisions]]
+item = "2024.PA9.16"
+date = "2024-05-28"
+report = {document=245877, reference="2024-CON-VAR-D5010.10", scope="Emergency Generators Replacement at 37 Queen St E (CP 26), 75 Holly St (CP 29), 2 Church St (CP 43)", date="2024-05-03", bids=3, offers=[["Martinway Contracting Ltd.", "$ 2,768,900.00", "compliant"], ["Ritestart Limited", "$ 2,778,800.00", "compliant"], ["Duron Ontario Ltd.", "$ 3,514,350.00", "compliant"]], awards=[["Ritestart Limited", "$2,778,800.00 in base scope"]], contingency="$555,760.00"}
+approved = "$2,778,800.00"
+
+[[decisions]]
+item = "2025.PA13.4"
+date = "2025-03-04"
+report = {document=253323, scope="Phase 3 Pay by Plate (PbP) parking equipment purchase - 1,900 Pay-by-Plate parking machines, purchased under the existing Master Services Agreement dated July 1, 2016", bids=0, awards=[["Precise Parklink Inc.", "$15.6 million"]]}
+
+# PA15.9 p. 3. Only five bids include complete optional pricing. Page 4 says all seven complied.
+[[decisions]]
+item = "2025.PA15.9"
+date = "2025-07-17"
+report = {document=257108, reference="2025-CON-CP43-B10", scope="Garage Restoration at 2 Church Street (Car Park 43 East)", date="2025-06-27", bids=7, offers=[["United Building Restoration Ltd.", "$5,681,700", "compliant"], ["Roma Building Restoration Ltd.", "$3,802,500", "compliant"], ["Structural Contracting Ltd.", "$4,109,400", "compliant"], ["Maxim Group General Contracting Ltd.", "$5,694,815", "compliant"], ["The Restorers Group Inc.", "$7,122,960", "compliant"], ["CanMar Contracting Ltd.", "$7,474,730", "compliant"], ["Macdero Construction (Ontario) Ltd.", "$7,498,650", "compliant"]], awards=[["United Building Restoration Ltd.", "$7,386,210.00"]], contingency="$1,704,510.00"}
+headers = ["Base Bid (A)", "Total Optional Items (B)", "Total Price (A+B)"]
+price_rows = [
+    ["$3,636,800", "$2,044,900", "$5,681,700"],
+    ["$3,802,500", "", ""],
+    ["$4,109,400", "", ""],
+    ["$4,397,165", "$1,297,650", "$5,694,815"],
+    ["$6,141,360", "$981,599.97", "$7,122,960"],
+    ["$5,716,530", "$1,758,200", "$7,474,730"],
+    ["$5,808,150", "$1,690,500", "$7,498,650"],
+]
+
+# PA16.10 pp. 2, 4. The ceiling adds $550,184.07 contingency.
+[[decisions]]
+item = "2025.PA16.10"
+date = "2025-10-16"
+report = {document=258971, reference="RFP-ITDAS-202503-01", scope="Distributed Antenna System (DAS) Cell Phone Repeater Project at eight car parks", bids=4, offers=[["Rogers Communications Canada Inc.", "$3,667,893.83", "compliant"], ["Genwave Technologies Inc", "$3,947,319.10", "compliant"], ["Cartel Communication Systems Inc", "$4,381,676.13", "compliant"], ["Linkwave Wireless Solutions Inc.", "$10,960,785", "compliant"]], awards=[["Rogers Communications Canada Inc.", "$4,218,077.90"]], contingency="15% contingency ($550,184.07)"}
+approved = "$3,667,893.83"
+
+# PA16.11 p. 3. TPA’s initial five-year estimate. Two optional terms are separate.
+[[decisions]]
+item = "2025.PA16.11"
+date = "2025-10-16"
+report = {document=258972, reference="Tender Number 18677", scope="Supply of Wireless, Data Services and Accessories (Province of Ontario VOR for Mobile Devices and Services)", date="2025-09-24", bids=0, awards=[["Rogers", "$1,890,268.00"]]}
+approved = "$1,012,372.00"
+supplier = "Rogers Communications Canada"
+
+[[decisions]]
+item = "2025.PA17.5"
+date = "2025-12-12"
+report = {document=260777, scope="Bike Share Toronto 2026 Equipment Purchase (new bicycles, stations, docks, and ancillary elements for state of good repair) under the existing Equipment Supply Agreement", bids=0, awards=[["PBSC / Lyft Urban Solutions Inc.", "$8,462,716"]]}
+
+# PA16.6 attachments 6–8. File 3300-80 is printed on the 2011 and 2016 memoranda.
+# Attachment 6 p. 3 compares three bidders, in-house processing and incumbent costs.
+[[decisions]]
+report = {document=152257, index=1, count=2, scope="Coin processing services agreement renewal (3-year agreement)", date="2011-03-23", bids=0, awards=[["Brinks Canada Limited", "estimated annual cost of $144,000 based on current volumes"]]}
+reference = "3300-80"
+contract_title = "Coin and note processing services"
+award_scope = "Estimated annual cost, three-year agreement"
+approved = "$144,000"
+stage = "Coin processing quotation by volume or unit"
+header = "Annual cost"
+basis = "unknown"
+submissions = [
+    ["Brinks", "$0.0535", "not_stated", "Per roll", "Per roll"],
+    ["Gemsys", "$0.077", "not_stated", "Per roll", "Per roll"],
+    ["Inkas", "$0.088", "not_stated", "Per roll", "Per roll"],
+    ["Brinks", "$129.07", "not_stated", "Per pickup", "Per pickup"],
+    ["Brinks", "$133,917", "not_stated", "1,900,000 rolls"],
+    ["Gemsys", "$145,667", "not_stated", "1,900,000 rolls"],
+    ["Inkas", "$167,200", "not_stated", "1,900,000 rolls"],
+    ["Brinks", "$139,267", "not_stated", "2,000,000 rolls"],
+    ["Gemsys", "$153,333", "not_stated", "2,000,000 rolls"],
+    ["Inkas", "$176,000", "not_stated", "2,000,000 rolls"],
+    ["Brinks", "$144,617", "not_stated", "2,100,000 rolls"],
+    ["Gemsys", "$161,000", "not_stated", "2,100,000 rolls"],
+    ["Inkas", "$184,800", "not_stated", "2,100,000 rolls"],
+]
+
+# The owner’s offer for the used lift truck is separate from the quotation table.
+[[decisions]]
+report = {document=152257, index=2, count=2, scope="Purchase of used electric lift truck currently on loan to the TPA", date="2011-03-23", bids=0, awards=[["Coinage Distribution Inc.", "not to exceed $3,000"]]}
+award_scope = "Used electric lift truck, purchase limit"
+approved = "$3,000"
+stage = "Owner’s offer to sell the used truck"
+header = "Offer"
+basis = "unknown"
+submissions = [["Coinage Distribution Inc.", "$3,000", "not_stated"]]
+
+# April 30 is the stamped approval date. April 24 is the memorandum date.
+[[decisions]]
+report = {document=152314, scope="Coin processing agreement renewal (sort, count, roll and bank coin from meters and pay and display equipment), May 1, 2014 to April 30, 2018", date="2014-04-30", bids=0, awards=[["Brinks Canada Limited", "Year 1 annual cost $132,600; Year 2 $134,920; Year 3 $137,281; Year 4 $137,281"]]}
+amends = true
+confirmed_by = 152258
+award_scope = "Four-year renewal, annual estimates"
+
+# Minute 16-190 ratifies the directors’ poll. The amendment itself is dated December 1.
+[[decisions]]
+report = {document=152258, scope="Brink's Note and Coin Processing Agreement Addendum - expansion of existing coin processing contract to include Pay-on-Foot notes and coins", date="2016-12-16", bids=0, awards=[["Brink's", ""]]}
+reference = "3300-80"
+contract_title = "Coin and note processing services"
+award_scope = "Pay-on-foot notes and coins"
+
+# The July 16 cover report deferred recommendations to the July 20 report.
+[[decisions]]
+report = {document=150394, scope="Contract amendment to extend agreement for coin and note processing (sorting, counting, rolling and banking of cash revenue from on- and off-street machines)", bids=0, awards=[["Brink's Canada Limited", ""]]}
+preliminary = true
+
+# The narrative and the two period amounts support $228,321 despite the printed subtotal.
+[[decisions]]
+item = "2020.PA16.6"
+date = "2020-07-24"
+report = {document=152254, index=1, count=2, scope="Amendment to extend Brink's Canada Limited coin and note processing agreement (dated April 30, 2014) from April 30, 2018 to April 30, 2020", bids=0, awards=[["Brink's Canada Limited", "$228,321"]]}
+amends = true
+confirmed_by = 152258
+award_scope = "May 2018 to April 2020 extension"
+
+# Attachment 5 p. 1 recites a quotation. It is unsigned and gives no quoted total.
+[[decisions]]
+item = "2020.PA16.6"
+date = "2020-07-24"
+report = {document=152254, index=2, count=2, scope="One-year coin and note processing agreement with Brink's Canada Limited (May 1, 2020 to April 30, 2021)", bids=0, awards=[["Brink's Canada Limited", "$100,000"]]}
+appendix = 152256
+stage = "Quotation recited in proposed one-year agreement"
+submissions = [["BRINK'S CANADA LIMITED", "", "not_stated"]]
+
+[[decisions]]
+report = {document=152256, scope="2020/2021 Coin Processing Agreement (coin and note counting, processing and deposit services)", bids=0, awards=[["BRINK'S CANADA LIMITED", ""]]}
+preliminary = true
+
+# The April 2026 award memo p. 10 names the earlier contracts. Preserve PS2031- 01 as printed.
+[[decisions]]
+report = {document=289573, index=3, count=9, scope="Cash counting services (sorting, counting, rolling, banking, replenishment)", date="2026-04-04", bids=0, awards=[["Brink’s Canada Limited", "$222,729.22"]]}
+prior_awards = [
+    {date="2021-04-15", reference="CA17824", title="Cash processing services, one year with one-year option", name="Brinks"},
+    {date="2023-09-01", reference="RFP PS2031- 01", title="Cash processing services, one year with two-year option", name="Brinks"},
+]
+
+# PA10.3 attaches four approvals under file 5001-43. Consulting and construction
+# have different scopes. The 2019 litigation decision does not award either contract.
+# Minute 09-032, pp. 1–3 and 24. Phase I retention was a separate earlier decision.
+[[decisions]]
+report = {document=139874, reference="5001-43", scope="Carpark No. 1 - 20 Charles Street, Proposed Adding of Two Parking Levels - Consulting Services Contract", date="2009-03-25", bids=0, awards=[["Read Jones Christoffersen Ltd", "$630,000"]], contingency="$50,000"}
+reference = "5001-43"
+contract_title = "Car Park 1 at 20 Charles Street East - consulting and construction for two additional levels"
+award_scope = "Consulting ceiling"
+repeats = [
+    {document=139873, index=1, count=2, scope="Consulting Services for Municipal Car Park 1, 20 Charles Street East (additional levels and upgrades)", date="2009-03-25", bids=0, awards=[["Read Jones Christoffersen Ltd.", "$630,000"]]},
+]
+prior_awards = [
+    {date="1993-03-24", title="Prime consulting services, Car Park 1 Phase I (Minute 93-045)", name="Read Jones Christoffersen Ltd."},
+]
+stage = "Original consulting proposal"
+header = "Upset Fee"
+basis = "unknown"
+submissions = [
+    ["Read Jones Christoffersen Ltd.", "$27,250", "not_stated", "2009 - Data assembly"],
+    ["Read Jones Christoffersen Ltd.", "$43,600", "not_stated", "2009 - Preliminary design"],
+    ["Read Jones Christoffersen Ltd.", "$54,500", "not_stated", "2009 - Site plan approval"],
+    ["Read Jones Christoffersen Ltd.", "$190,750", "not_stated", "2009 - Detailed design and tender documents"],
+    ["Read Jones Christoffersen Ltd.", "$32,700", "not_stated", "2009 - Building permit service"],
+    ["Read Jones Christoffersen Ltd.", "$32,700", "not_stated", "2009 - Tendering and review service"],
+    ["Read Jones Christoffersen Ltd.", "$136,250", "not_stated", "2009 - Contract administration service"],
+    ["Read Jones Christoffersen Ltd.", "$27,250", "not_stated", "2009 - Warranty follow-up service"],
+    ["Read Jones Christoffersen Ltd.", "$545,000", "not_stated", "2009 - Total quoted fee", "Total Upset Fee"],
+    ["Read Jones Christoffersen Ltd.", "$30,000", "not_stated", "2009 - TTC finite element analysis if required", "Additional fee"],
+]
+
+# Minute 13-164, pp. 1–2 and 25. $630,000 to $760,000. Minute 14-052 p. 1
+# confirms $760,000 despite the $730,000 in the 2019 decision history.
+[[decisions]]
+report = {document=139875, scope="Amendment to Consulting Services contract for proposed two additional parking levels at Carpark No. 1 - 20 Charles Street (prime consultant services, including renovation of existing components, finite analysis, reimbursables and contingency)", bids=0, awards=[["Read Jones Christoffersen Ltd", "$760,000"]], contingency="$75,000"}
+reference = "5001-43"
+contract_title = "Car Park 1 at 20 Charles Street East - consulting and construction for two additional levels"
+award_scope = "Consulting ceiling increase"
+date = "2013-11-20"
+approved = "$130,000"
+stage = "Revised consulting proposal"
+header = "Upset Fee"
+basis = "plus_HST"
+submissions = [
+    ["Read Jones Christoffersen Ltd.", "$27,250", "not_stated", "2013 - Data assembly"],
+    ["Read Jones Christoffersen Ltd.", "$43,600", "not_stated", "2013 - Preliminary design"],
+    ["Read Jones Christoffersen Ltd.", "$54,500", "not_stated", "2013 - Site plan approval"],
+    ["Read Jones Christoffersen Ltd.", "$190,750", "not_stated", "2013 - Detailed design and tender documents"],
+    ["Read Jones Christoffersen Ltd.", "$99,000", "not_stated", "2013 - Renovation of existing structure"],
+    ["Read Jones Christoffersen Ltd.", "$32,700", "not_stated", "2013 - Building permit service"],
+    ["Read Jones Christoffersen Ltd.", "$32,700", "not_stated", "2013 - Tendering and review service"],
+    ["Read Jones Christoffersen Ltd.", "$136,250", "not_stated", "2013 - Contract administration service"],
+    ["Read Jones Christoffersen Ltd.", "$27,250", "not_stated", "2013 - Warranty follow-up service"],
+    ["Read Jones Christoffersen Ltd.", "$644,000", "not_stated", "2013 - Total quoted fee", "Total Upset Fee"],
+    ["Read Jones Christoffersen Ltd.", "$30,000", "not_stated", "2013 - TTC finite element analysis if required", "Additional fee"],
+]
+
+# Minute 14-052, pp. 1–4. $760,000 to $908,000 including expenses and contingency.
+# The consultant separately quoted the additional work. Exclude the two declined items.
+[[decisions]]
+report = {document=139876, scope="Carpark No. 1 - 20 Charles Street East, Proposed Two Additional Parking Levels - Amendment No. 2 to Consulting Services Contract (added renovation design for retail spaces, stairwells, customer service area, washroom, emergency generator, boilers)", date="2014-04-30", bids=0, awards=[["Read Jones Christoffersen Ltd", "$908,000"]], contingency="$80,000"}
+reference = "5001-43"
+contract_title = "Car Park 1 at 20 Charles Street East - consulting and construction for two additional levels"
+award_scope = "Consulting ceiling increase"
+approved = "$148,000"
+stage = "Additional consulting proposal"
+header = "Upset Fee"
+basis = "plus_HST"
+submissions = [
+    ["Read Jones Christoffersen Ltd.", "$17,400", "not_stated", "2014 - Stairwell guards and handrails", "Additional services"],
+    ["Read Jones Christoffersen Ltd.", "$19,350", "not_stated", "2014 - Customer service area", "Additional services"],
+    ["Read Jones Christoffersen Ltd.", "$6,500", "not_stated", "2014 - Public washroom", "Additional services"],
+    ["Read Jones Christoffersen Ltd.", "$13,000", "not_stated", "2014 - Emergency generator", "Additional services"],
+    ["Read Jones Christoffersen Ltd.", "($6,750)", "not_stated", "2014 - Boiler replacement with electric heaters", "Additional services"],
+    ["Read Jones Christoffersen Ltd.", "$90,650", "not_stated", "2014 - Retail areas", "Additional services"],
+    ["Read Jones Christoffersen Ltd.", "$140,150", "not_stated", "2014 - Total quoted fee", "Total additional fee"],
+]
+
+# Minute 15-199, pp. 1–2 and 4–9. The two separate tender options precede
+# Form A’s itemized prices for Harbridge & Cross and Kenaidan, in that order.
+[[decisions]]
+report = {document=139877, reference="5001-43", scope="Carpark No. 1 - 20 Charles Street, Proposed Addition of Two Parking Levels - Construction Award Contract", date="2015-12-16", bids=3, offers=[["Harbridge & Cross Limited", "$11,722,000", "not_stated"], ["Kenaidan Contracting Ltd.", "$12,897,000", "not_stated"], ["Eastern Construction Company Ltd", "$14,500,000", "non_compliant"]], awards=[["Harbridge & Cross Ltd.", "$11,722,000"]], posted_date="2015-09-30", closed_date="2015-10-28", declared_submissions=3, contingency="$563,000"}
+reference = "5001-43"
+contract_title = "Car Park 1 at 20 Charles Street East - consulting and construction for two additional levels"
+award_scope = "Construction base price"
+repeats = [
+    {document=139873, index=2, count=2, scope="Construction Contract for two additional levels and upgrades to Municipal Car Park 1, 20 Charles Street East", date="2015-12-16", bids=0, awards=[["Harbridge + Cross Limited", "$12,300,000"]]},
+]
+occupied = ["$11,822,000", "$13,079,000", "$15,500,000"]
+# The consultant p. 8 records two differences from the comparison table.
+discrepancies = [
+    ["Form 00011, unoccupied - numerals", "$11,722,600"],
+    ["Form 00012, occupied - words", "$11,820,000"],
+]
+tender_a = [
+    ["1.1a Base scope excluding itemized work", "$11,019,000.00", "$12,210,500.00"],
+    ["1.1.1 Aluminium louvers", "$40,000.00", "$42,000.00"],
+    ["1.1.2 Textured concrete", "$5,000.00", "$12,000.00"],
+    ["1.1.3 Doors per architectural drawings", "$3,000.00", "$19,000.00"],
+    ["1.1.4 Other doors", "$5,000.00", "$4,000.00"],
+    ["1.1.5a Planter A, lines 2 and 2x", "$13,000.00", "$10,500.00"],
+    ["1.1.5b Planter A, lines 5 and 7", "$13,000.00", "$10,500.00"],
+    ["1.1.5c Planter E, lines 2 and 2x", "$16,000.00", "$16,500.00"],
+    ["1.1.6 Stairwell 2 railings", "$7,000.00", "$6,000.00"],
+    ["1.1.7b Replace damaged block and brick", "", "$5,000.00"],
+    ["1.1.8 Green roof", "$15,000.00", "$17,500.00"],
+    ["1.1.9b Replace south retail fence", "$4,000.00", "$5,000.00"],
+    ["1.1.10b Replace deck traffic topping", "$320,000.00", "$273,000.00"],
+    ["1.1.11 Textured precast base", "$2,000.00", "$4,000.00"],
+    ["1.1.13 Existing window washing equipment", "$5,000.00", "$1,500.00"],
+    ["1.1.14 TTC vent shaft extension", "$55,000.00", "$60,000.00"],
+    ["1.1.15 TTC vent shaft sound attenuation", "$200,000.00", "$200,000.00"],
+]
+# Separate Cost columns, excluded from the tender totals.
+costs = [
+    ["1.1.7a Repair cracks", "", "$15,000.00"],
+    ["1.1.7b Replace damaged block and brick", "$15,000.00", ""],
+    ["1.1.9a Protect and repair south retail fence", "$2,000.00", "$5,000.00"],
+    ["1.1.10a Protect and repair deck traffic topping", "$195,000.00", "$125,000.00"],
+    ["1.1.10c Replace topping with asphalt", "$195,000.00", "$57,000.00"],
+]
+
+# Delegated direct quotations. The Passport tables give two items and their total.
+[[decisions]]
+report = {document=260688, index=6, count=7, scope="Accelerated Custom Development for EV Charging (FLO Integration) and Business / Fleet Accounts for the Green P App", date="2025-09-18", bids=0, awards=[["Passport Parking Inc.", "$215,055.00"]]}
+memo_only = "proposal"
+repeats = [
+    {document=260699, index=6, count=7, scope="Award to Purchase Accelerated Custom Development from Passport Parking Inc.", date="2025-09-18", bids=0, awards=[["Passport Parking Inc.", "$215,055.00"]]},
+]
+stage = "Quotation received September 16, 2025"
+header = "Amount (Excl. HST)"
+submissions = [
+    ["Passport Parking Inc.", "$37,395.00", "not_stated", "EV Charging (FLO Integration)"],
+    ["Passport Parking Inc.", "$177,660.00", "not_stated", "Business / Fleet Accounts"],
+    ["Passport Parking Inc.", "$215,055.00", "not_stated", "Total"],
+]
+
+[[decisions]]
+report = {document=287045, index=9, count=10, scope="Accelerated Custom Development (Green P App permit display and business account enhancements)", date="2026-03-19", bids=0, awards=[["Passport Parking Inc.", "$248,756.90"]]}
+stage = "Quotation received March 16, 2026"
+header = "Amount (Excl. HST)"
+submissions = [
+    ["Passport Parking Inc.", "$63,512.40", "not_stated", "Display Permit Info in Green P App / Integration with S&B"],
+    ["Passport Parking Inc.", "$185,244.50", "not_stated", "Business Account Enhancements"],
+    ["Passport Parking Inc.", "$248,756.90", "not_stated", "Total"],
+]
+
+# The attachments are named, but each memo only provides approved or recommended amounts.
+[[decisions]]
+report = {document=284796, index=3, count=4, scope="ChargePoint/Passport Integration for EV charging in the GreenP App - development work", date="2025-12-09", bids=0, awards=[["ChargePoint Canada Inc.", "$122,000.00"]]}
+stage = "Quotation for integration work"
+submissions = [["ChargePoint Canada Inc.", "", "not_stated"]]
+
+[[decisions]]
+report = {document=259262, index=6, count=8, scope="CP58 - Emergency Retaining Wall Assessment", date="2025-07-02", bids=0, awards=[["AECOM Canada ULC", "$57,724.44"]], contingency="$11,548.49"}
+stage = "Proposal received June 10, 2025"
+submissions = [["AECOM Canada ULC", "", "not_stated"]]
+
+[[decisions]]
+report = {document=255158, index=9, count=9, scope="21 Pleasant Blvd. - Emergency Drainage Repairs in TTC Tunnel (Car Park 11)", date="2025-02-21", bids=0, awards=[["AECOM Canada Ltd.", "$55,370.00"]], contingency="$15,000.00"}
+memo_only = "undated"
+repeats = [
+    {document=255157, index=9, count=9, scope="CP11 Emergency Drainage Repairs in TTC Tunnel", date="2025-03-06", bids=0, awards=[["AECOM", "$55,370"]]},
+]
+stage = "Proposal received February 5, 2025"
+submissions = [["AECOM Canada Ltd.", "", "not_stated"]]
+
+# The signed change order adds four vice presidents to the June 30 consulting contract.
+[[decisions]]
+report = {document=260688, index=7, count=7, scope="Succession Planning Project - Contract Amount Increase (consultant services)", date="2025-10-17", bids=0, awards=[["Korn Ferry", "$108,300"]]}
+repeats = [
+    {document=260699, index=7, count=7, scope="Succession Planning Project - Contract Amount Increase", date="2025-10-17", bids=0, awards=[["Korn Ferry", "$108,300.00"]]},
+]
+contract_title = "Succession planning consulting services"
+award_scope = "Change order for four vice president positions"
+approved = "$11,400"
+prior_awards = [
+    {date="2025-06-30", name="Korn Ferry", amount="$96,900", lot="Seven director and associate director roles"},
+]
+
+# The extension repeats the original approval date. The three quotations cover consulting only.
+[[decisions]]
+report = {document=259262, index=3, count=8, scope="Extension of Professional Services contract for procurement consulting services towards PARCS RFS project", date="2024-05-23", bids=0, awards=[["The Procurement Office", "$107,532"]], contingency="$12,000"}
+repeats = [
+    {document=259261, index=3, count=8, scope="Contract Extension - Consulting for Procurement of Parking Access Revenue Control System (PARCS)", date="2024-05-23", bids=0, awards=[["The Procurement Advisory Office", "$119,532.00"]]},
+]
+contract_title = "Procurement consulting services for the PARCS selection"
+award_scope = "Extended consulting services"
+memo_day = true
+prior_awards = [
+    {date="2024-05-23", name="The Procurement Office", lot="Original consulting services"},
+]
+stage = "May 2024 consulting quotations"
+submissions = [
+    ["BLG", "", "not_stated"],
+    ["Osler", "", "not_stated"],
+    ["The Procurement Office", "", "not_stated"],
+]
+
+# The signed award cites a Steer design quotation. The attachment was withheld.
+[[decisions]]
+stage = "Design services quotation"
+submissions = [["Steer Davies Gleave North America Inc.", "", "not_stated"]]
+report = {document=260688, index=2, count=7, scope="Wayfinding Design Consulting Services for five priority garages (CP26, CP34, CP42, CP261, CP286)", date="2025-09-03", bids=0, awards=[["Steer Davies Gleave North America Inc.", "$250,725.00"]], contingency="fifteen percent (15%) $37,608.75; Total Estimated Procurement Value: $288,333.75 (excluding HST)"}
+repeats = [
+    {document=260699, index=2, count=7, scope="Contract Award for Wayfinding Design Consulting Services", date="2025-09-03", bids=0, awards=[["Steer Davies Gleave North America Inc.", "$288,333.75"]]},
+]
+
+# p. 2 gives the six-month contract fee and contingency. The printed total is $20 below their sum.
+[[decisions]]
+approved = "$109,220.00"
+report = {document=284796, index=1, count=4, scope="Additional six-month engagement for SAP interface development and support (SAP Interfaces, EV charging, University of Toronto integration, PARCS Revamp)", date="2025-10-24", bids=0, awards=[["D & Y Consulting", "$125,000"]], contingency="$15,800.00"}
+repeats = [
+    {document=284795, index=1, count=4, scope="SAP integration services extension (SAP Interfaces) - six-month extension", date="2025-10-24", bids=0, awards=[["D & Y Consulting (Daniel Li)", "$125,000.00"]]},
+]
+
+# pp. 21–24 separate the initial three months from the optional three months.
+[[decisions]]
+award_scope = "Initial three months, including contingency"
+approved = "$60,000.00"
+report = {document=287045, index=7, count=10, scope="Extension of SAP Third-Party Vendor Support", date="2026-02-27", bids=0, awards=[["EPI-USE", "$120,000"]], contingency="inclusive of contingency"}
+repeats = [
+    {document=287044, index=7, count=10, scope="Extension of SAP Third-Party Vendor Support to EPI-USE", date="2026-02-27", bids=0, awards=[["EPI-USE", "$120,000.00"]]},
+]
+
+# Both March 2026 documents report an engagement completed in December 2025.
+[[decisions]]
+memo_day = true
+report = {document=290561, index=6, count=6, scope="SAP SuccessFactors implementation and support services (FY 2025)", date="2026-03-13", bids=0, awards=[["Mr. Adam Li (Dezhi Consulting)", "$155,250"]]}
+repeats = [
+    {document=290560, index=6, count=6, scope="SAP SuccessFactors Support Services in FY 2025", date="2026-03-13", bids=0, awards=[["Dezhi Consulting (Mr. Adam Li)", "$155,250.00"]]},
+]
+
+# p. 21. Only the first year is firm. The cover note states a memo date and both years' limit.
+[[decisions]]
+report = {document=289573, index=6, count=9, scope="Enforcement Equipment and Platform Support Agreement one-year extension", date="2026-05-15", bids=0, awards=[["ACCEO Solutions Inc. (gTechna)", "$196,582.96"]]}
+award_scope = "Support extension, 2026 to 2027"
+approved = "$91,016.08"
+repeats = [
+    {document=289572, index=6, count=9, scope="Enforcement Equipment and Platform Support Agreement", date="2026-05-15", bids=0, awards=[["ACCEO Solutions Inc. (gTechna)", "$196,582.96"]], memo_day=true},
+]

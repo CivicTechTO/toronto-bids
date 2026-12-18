@@ -593,6 +593,34 @@ def test_refresh_applies_city_prices_while_an_unrelated_summary_is_pending(ready
     assert [r[0] for r in conn.execute("SELECT bid_price FROM bid ORDER BY document_number")] == ["$100", "$90"]
 
 
+def test_refresh_cannot_acknowledge_a_deferred_parking_report(ready, conn):
+    queue, api, path = ready
+    base = "https://www.toronto.ca/legdocs/mmis/2023/pa/bgrd/backgroundfile-"
+    summary, memo = base + "235749.pdf", base + "235750.pdf"
+    conn.execute("UPDATE background_pdf SET url=? WHERE sha256='pdf-sha'", (summary,))
+    conn.execute("INSERT INTO background_pdf(url,kind,sha256) VALUES(?,'agency_board','pending')", (memo,))
+    conn.execute(
+        """INSERT INTO agency_award(buyer_id,native_ref,supplier_name_raw,award_amount,source,report_url)
+           SELECT id,'EP01-2026','Supplier','$90','tpa_board',? FROM buyer WHERE slug='toronto-parking-authority'""",
+        (summary,),
+    )
+    conn.commit()
+    exports = []
+    for _ in range(2):
+        result = refresh(queue, conn, export=lambda: exports.append('unexpected'), manifest_path=path)
+        assert not result['ready_documents'] and not result['ignored_documents'] and not result['errors']
+        assert not exports and not path.exists()
+        assert queue.status()['documents'] == {'cached': 1}
+        assert conn.execute("SELECT award_amount FROM agency_award").fetchone()[0] == "$90"
+    db.mark_extracted(conn, "pending", EXTRACTOR_VERSION, '{"contracts":[]}')
+    result = refresh(queue, conn, export=lambda: exports.append('ready'), manifest_path=path)
+    assert result['ready_documents'] == json.loads(path.read_text())['documents']
+    assert exports == ['ready'] and not result['errors']
+    assert [r[0] for r in conn.execute("SELECT award_amount FROM agency_award")] == ["$100"]
+    queue.acknowledge(result['ready_documents'])
+    assert len(api.posts) == 1
+
+
 def test_refresh_restores_lost_cache_from_unacknowledged_jobs_only(ready, conn):
     queue, api, path = ready
     assert queue.collect(conn)["cached"] == 1
