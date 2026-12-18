@@ -317,7 +317,7 @@ def _reviewed_collections():
     from toronto_bids.linking import archived_calls
     from toronto_bids.sources import (
         city_panel, city_prices, city_submissions, createto_history, createto_review, highland_creek, joint_fuel,
-        tpasc_review, tplc_history, waterfront_review,
+        tpasc_review, tplc_history, trca_review, waterfront_review,
     )
 
     return {
@@ -325,6 +325,8 @@ def _reviewed_collections():
         "createto-history": ("createto", createto_history.import_history),
         "tplc-history": ("createto", tplc_history.import_history),
         "tpasc": ("toronto-pan-am-sports-centre", tpasc_review.import_history),
+        **{f"trca-{year}": ("trca", partial(trca_review.import_year, year=year))
+           for year in trca_review.HISTORY_YEARS},
         "joint-fuel": ("toronto-transit-commission", joint_fuel.import_joint_fuel),
         "highland-creek": (None, highland_creek.import_highland_creek),
         "archived-calls": (None, archived_calls.import_links),
