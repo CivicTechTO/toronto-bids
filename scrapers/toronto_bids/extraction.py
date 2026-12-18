@@ -425,9 +425,40 @@ def _sweep_scope(corpus, source, table):
     return f"source = ? AND {condition}", params
 
 
+def _report_check(conn, corpus, rows, buyer_id):
+    """Distinguish a missing primary source from pending evidence retained by the sweep."""
+    cached = {row["url"]: row["sha256"] for row in rows}
+
+    def available(url, digest, *, award=None, bids=False, combined_with=None):
+        if url in cached:
+            if cached[url] != digest:
+                label = {"zoo": "Zoo source", "ep": "Exhibition Place report"}[corpus]
+                raise RuntimeError(f"Reviewed {label} changed at {url}")
+            return True
+        # A replacement without a current extraction protects just the existing
+        # facts from this document. A genuinely missing report, or one with no
+        # retained evidence of this role, still needs the fallback.
+        # Status from a supplement can be stored on the primary bid rows.
+        # Require the previously reviewed supplement as well as those rows.
+        if combined_with and not is_extracted(conn, digest, EXTRACTOR_VERSION):
+            return False
+        table = "agency_bid" if bids else "agency_award"
+        # An unrelated line on the same procurement committee agenda cannot
+        # justify suppressing the only surviving copy of this purchase.
+        claim = "AND supplier_name_raw=? AND award_amount IS ?" if award else ""
+        return conn.execute(
+            f"""SELECT 1 FROM background_pdf WHERE url=? AND {CORPORA[corpus]}
+                AND EXISTS (SELECT 1 FROM {table}
+                            WHERE buyer_id=? AND source=? AND {_report_column(table)}=? {claim})""",
+            (url, buyer_id, _CORPUS_SOURCE[corpus], combined_with or url, *(award or ())),
+        ).fetchone() is not None
+
+    return available
+
+
 def _agency_review(corpus, conn, rows, buyer_id):
     """Pair each document review with its post-rebuild solicitation corrections."""
-    from toronto_bids.sources import tpa_review
+    from toronto_bids.sources import ep_review, tpa_review
 
     if corpus == "trca":
         from toronto_bids.sources.trca_black_creek import Review
@@ -440,8 +471,10 @@ def _agency_review(corpus, conn, rows, buyer_id):
 
         return apply, creek.cleanup
 
+    available = _report_check(conn, corpus, rows, buyer_id) if corpus == "ep" else None
     return {
         "tpa": (partial(tpa_review.review_contracts, conn=conn), tpa_review.clean_solicitations),
+        "ep": (partial(ep_review.review_contracts, available=available), ep_review.cleanup_solicitations),
     }.get(corpus, (None, None))
 
 

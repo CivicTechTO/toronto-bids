@@ -5,6 +5,7 @@ import pytest
 from toronto_bids import cli, config
 from toronto_bids.models import AgencyBid
 from toronto_bids.sources import (
+    ep_consulting, ep_history, ep_review,
     createto_history, createto_review, highland_creek, joint_fuel, tpasc_review, tplc_history, trca_review, waterfront_review,
 )
 from toronto_bids.store import db
@@ -25,6 +26,9 @@ def archive(tmp_path, monkeypatch):
     ("trca-1983-2012", trca_review, "import_minute_books", "trca"),
     *[(f"trca-{year}", trca_review, "import_year", "trca") for year in trca_review.HISTORY_YEARS],
     ("joint-fuel", joint_fuel, "import_joint_fuel", "toronto-transit-commission"),
+    ("ep", ep_review, "import_results", "exhibition-place"),
+    ("ep-history", ep_history, "import_history", "exhibition-place"),
+    ("ep-consulting", ep_consulting, "import_orders", "exhibition-place"),
     ("waterfront", waterfront_review, "import_history", "waterfront-toronto"),
 ])
 def test_import_reviewed_links_new_bids_and_reports_counts(

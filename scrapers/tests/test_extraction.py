@@ -836,6 +836,34 @@ def test_dead_pdf_cannot_block_a_price_correction(conn, corpus, kind, code):
         assert [r[0] for r in conn.execute("SELECT bid_price FROM bid")] == [amount]
 
 
+@pytest.mark.parametrize("corpus,code,slug", [("ep", "EP", "exhibition-place")])
+def test_retire_only_verified_empty_board_meeting_keys(conn, corpus, code, slug):
+    source = f"{corpus}_board"
+    conn.execute("INSERT INTO buyer(id,slug,name) VALUES (1,?,?)", (slug, slug))
+    for n in range(1, 9):
+        ref = f"2020.{code}{n}"
+        url = f"https://www.toronto.ca/legdocs/mmis/2020/{code.lower()}/bgrd/backgroundfile-{9000+n}.pdf"
+        _cache_doc(conn, url=url, sha=f"{n}" * 64, reference=ref, text="Important  purchase\nreport",
+                   extraction={"contracts": [{"reference": f"Contract {n}", "bids": [{"supplier_name": "Firm"}]}]})
+        conn.execute(
+            "INSERT INTO agency_solicitation(buyer_id,native_ref,title,status,source,posted_date,portal_url) "
+            "VALUES(1, ?, ?, ?, ?, ?, ?)",
+            (ref + ".7" if n == 2 else ref, "A different title" if n == 3 else "Important purchase report",
+             "cancelled" if n == 4 else "awarded", source, "2020-05-04" if n == 5 else None, url if n == 6 else None),
+        )
+        if n == 7:
+            conn.execute("INSERT INTO agency_bid(buyer_id,native_ref,bidder_name_raw,source) "
+                         "VALUES(1, ?, 'Another bidder', 'other')", (ref,))
+        if n == 8:
+            conn.execute("INSERT INTO agency_award(buyer_id,native_ref,supplier_name_raw,source) "
+                         "VALUES(1, ?, 'Another winner', 'other')", (ref,))
+    for _ in range(2):
+        backfill_from_extraction(conn, corpus)
+        remaining = {r[0] for r in conn.execute("SELECT native_ref FROM agency_solicitation WHERE native_ref LIKE '2020.%'")}
+        assert remaining == {f"2020.{code}2.7", *(f"2020.{code}{n}" for n in range(3, 9))}
+        assert conn.execute("SELECT count(*) FROM background_pdf").fetchone()[0] == 8
+
+
 @pytest.mark.parametrize("failure_point", ["upsert", "sweep"])
 def test_backfill_rolls_back_on_swap_or_sweep_failure(conn, monkeypatch, failure_point):
     import toronto_bids.store.db as db

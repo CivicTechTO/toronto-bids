@@ -6,6 +6,121 @@ from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation, Back
 from toronto_bids.store import db
 
 
+_PORTAL = "https://explace.bonfirehub.ca/opportunities/63685"
+_REPORT = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-236830.pdf"
+_TITLE = "Industry Building Roof Replacement and Mid-Arch Snow Shed Structure Upgrades"
+_REF = "EP102-2023"
+
+
+@pytest.fixture
+def buyer(conn):
+    buyer_id = seed_buyers(conn)["exhibition-place"]
+    for row in (
+        PortalListing(buyer_id, _PORTAL, "RFT " + _REF, _TITLE,
+                      closing_date="2023-03-22T16:00:00+00:00", source="bonfire"),
+        AgencySolicitation(buyer_id, _REF, _TITLE, closing_date="2023-03-22", source="ep_board"),
+        BackgroundPdf(_REPORT, kind="agency_board",
+                      sha256="ab67c30d7b5d402942888f4f4197f1d89fadda3f527150d28b3467a156a17d41"),
+        AgencyAward(buyer_id, _REF, "Firm", source="ep_board",
+                    report_url="https://example.org/minutes", staff_report_url=_REPORT),
+    ):
+        db.upsert_row(conn, row, overwrite=False)
+    conn.commit()
+    return buyer_id
+
+
+def test_reviewed_link_uses_the_staff_report_and_preserves_raw_references(conn, buyer):
+    assert apply_reviewed_links(conn, buyer, "ep_board") == 1
+    assert apply_reviewed_links(conn, buyer, "ep_board") == 0
+    assert tuple(conn.execute(
+        "SELECT s.native_ref, p.native_ref, s.portal_url FROM agency_solicitation s "
+        "JOIN portal_listing p USING(buyer_id, portal_url)"
+    ).fetchone()) == (_REF, "RFT " + _REF, _PORTAL)
+    conn.rollback()
+    assert conn.execute("SELECT portal_url FROM agency_solicitation").fetchone()[0] is None
+
+
+def test_bid_report_alone_can_confirm_a_competition_without_an_award(conn, buyer):
+    conn.execute("DELETE FROM agency_award")
+    db.upsert_row(conn, AgencyBid(buyer, _REF, "Bidder", report_url=_REPORT, source="ep_board"), overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "ep_board") == 1
+    assert not conn.execute("SELECT * FROM agency_award").fetchone()
+
+
+@pytest.mark.parametrize("source", ["ep_board", "manual"])
+def test_existing_claim_to_a_notice_blocks_a_second_automatic_link(conn, buyer, source):
+    db.upsert_row(conn, AgencySolicitation(buyer, "OTHER", "Other project", portal_url=_PORTAL, source=source),
+                  overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "ep_board") == 0
+    assert list(map(tuple, conn.execute(
+        "SELECT native_ref,portal_url FROM agency_solicitation WHERE portal_url IS NOT NULL"
+    ))) == [("OTHER", _PORTAL)]
+
+
+def test_reposted_competition_with_different_rfx_prefix_blocks_new_links_only(conn, buyer):
+    url = "https://example.org/reposted"
+    db.upsert_row(conn, PortalListing(buyer, url, "EP102-2023", source="bonfire"), overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "ep_board") == 0
+    assert conn.execute("SELECT portal_url FROM agency_solicitation").fetchone()[0] is None
+    conn.execute("DELETE FROM portal_listing WHERE portal_url=?", (url,))
+    assert apply_reviewed_links(conn, buyer, "ep_board") == 1
+    db.upsert_row(conn, PortalListing(buyer, url, "ep102-2023", source="bonfire"), overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "ep_board") == 0
+    assert conn.execute("SELECT portal_url FROM agency_solicitation").fetchone()[0] == _PORTAL
+
+
+@pytest.mark.parametrize("notice,duplicate", [
+    ("RFP #2023-01", "RFP 2023-01"),
+    ("EXP 2025-09", "EXP2025-09"),
+    ("EXP2026-02", "RFP EXP 2026 – 02"),
+    ("EP 109-2026", "EP109-2026"),
+])
+def test_exhibition_place_reposts_block_matching_without_rewriting_the_notice(conn, notice, duplicate):
+    buyer = seed_buyers(conn)["exhibition-place"]
+    record = next(r for r in reviewed_links("ep_board") if r["portal_ref"] == notice)
+    for row in (
+        PortalListing(buyer, record["portal_url"], notice, record["portal_title"],
+                      closing_date=record["portal_closing_date"], source="bonfire"),
+        AgencySolicitation(buyer, record["native_ref"], record["title"],
+                           closing_date=record["closing_date"], source="ep_board"),
+        AgencyBid(buyer, record["native_ref"], "Firm", report_url=record["report_url"], source="ep_board"),
+        BackgroundPdf(record["report_url"], kind="agency_board", sha256=record["sha256"]),
+        PortalListing(buyer, "https://example.org/repost", duplicate, source="bonfire"),
+    ):
+        db.upsert_row(conn, row, overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "ep_board") == 0
+    conn.execute("DELETE FROM portal_listing WHERE portal_url='https://example.org/repost'")
+    assert apply_reviewed_links(conn, buyer, "ep_board") == 1
+    assert conn.execute("SELECT native_ref FROM portal_listing").fetchone()[0] == notice
+
+
+@pytest.mark.parametrize("change", [
+    "UPDATE portal_listing SET native_ref='EP102-2023'",
+    "UPDATE portal_listing SET title='Another contract'",
+    "UPDATE portal_listing SET source='merx'",
+    "UPDATE portal_listing SET buyer_label='Another buyer'",
+    "UPDATE portal_listing SET closing_date='2023-03-22T18:00:00+00:00'",
+    "UPDATE portal_listing SET portal_url='https://example.org/reissue'",
+    "UPDATE portal_listing SET buyer_id=(SELECT id FROM buyer WHERE slug='trca')",
+    "UPDATE agency_solicitation SET title='Another phase'",
+    "UPDATE agency_solicitation SET closing_date=NULL",
+    "UPDATE agency_solicitation SET source='other'",
+    "UPDATE agency_solicitation SET portal_url='https://example.org/existing-link'",
+    "UPDATE background_pdf SET sha256='replacement'",
+    "UPDATE background_pdf SET http_status=404",
+    "UPDATE agency_award SET staff_report_url='https://example.org/different.pdf'",
+    "UPDATE agency_award SET native_ref='OTHER'",
+    "DELETE FROM agency_award",
+    "INSERT INTO portal_listing(buyer_id, native_ref, portal_url) "
+    "SELECT buyer_id, native_ref, 'https://example.org/second' FROM portal_listing",
+])
+def test_number_alone_never_overrides_missing_or_conflicting_evidence(conn, buyer, change):
+    conn.execute(change)
+    before = conn.total_changes
+    assert apply_reviewed_links(conn, buyer, "ep_board") == 0
+    assert conn.total_changes == before
+
+
 @pytest.mark.parametrize("number", ["0000248205", "0000208196", "0000296147", "0000269703", "879565045"])
 def test_parking_notices_preserve_both_project_numbers_and_source_dates(conn, number):
     buyer = seed_buyers(conn)["toronto-parking-authority"]
