@@ -836,7 +836,7 @@ def test_dead_pdf_cannot_block_a_price_correction(conn, corpus, kind, code):
         assert [r[0] for r in conn.execute("SELECT bid_price FROM bid")] == [amount]
 
 
-@pytest.mark.parametrize("corpus,code,slug", [("ep", "EP", "exhibition-place")])
+@pytest.mark.parametrize("corpus,code,slug", [("ep", "EP", "exhibition-place"), ("zoo", "ZB", "toronto-zoo")])
 def test_retire_only_verified_empty_board_meeting_keys(conn, corpus, code, slug):
     source = f"{corpus}_board"
     conn.execute("INSERT INTO buyer(id,slug,name) VALUES (1,?,?)", (slug, slug))

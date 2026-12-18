@@ -19,6 +19,30 @@ All 8 active boards run nightly:
 
 Each board downloads PDFs into `background_pdf` (`kind='agency_board'`) and extracts bids and awards via the shared LLM pipeline into `agency_solicitation`, `agency_award`, and `agency_bid`. Reference normalization per agency lives in `linking/agency_reference.py`.
 
+## Replaying Exhibition Place, Toronto Zoo and Parking Authority results
+
+Run from `scrapers/` with `TB_DATA_DIR` set to an archive copy. Keep the original Board PDF records, extraction cache and portal listings together. The commands below use the saved responses. A PDF replacement that still needs extraction keeps its earlier results until the replacement is ready.
+
+```sh
+uv run --locked tb extract --corpus ep --limit 0 --backfill
+uv run --locked tb extract --corpus zoo --limit 0 --backfill
+uv run --locked tb extract --corpus tpa --limit 0 --backfill
+```
+
+The [Parking Authority review](research/issue-379-tpa.md) uses those records alone. For the other two buyers, stage the additional documents listed in each review before running `uv run --locked tb import-reviewed COLLECTION`. Each collection checks the archived files and the affected records.
+
+| Source | Collection |
+| --- | --- |
+| [Exhibition Place cancelled tender](research/issue-375-ep.md#standalone-tabulations) | `ep` |
+| [Earlier tenders and adopted minutes](research/issue-375-ep.md#earlier-approvals-and-original-tenders) | `ep-history` |
+| [Exhibition Place consulting orders](research/ep-consulting.md) | `ep-consulting` |
+| [City title and link for tender 169-2016](research/ep-city-tender-169.md) | `ep-tender-169` |
+| [Zoo historical agreements](research/issue-383-zoo.md#offline-replay) | `zoo` |
+| [Original Zoo invitations and deadlines](research/zoo-calls.md) | `zoo-calls` |
+| [Zoo consulting orders](research/zoo-consulting.md) | `zoo-consulting` |
+
+The bid tables preserve separately priced lots, phases, options and explicit no-bids. Count distinct suppliers within each call and exclude no-bids when measuring participation.
+
 ## Historical TRCA minute books
 
 The [1983–2012 review](research/trca-minute-books.md) links each year to the original opening tables and resolutions. Use `tb import-reviewed trca-YYYY` for one reviewed year, or `tb import-reviewed trca-1983-2012` for all 100 archived PDFs. Both commands require local files with matching hashes.

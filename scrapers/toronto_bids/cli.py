@@ -316,7 +316,7 @@ def _cmd_enrich_ariba_attachments(args) -> int:
 def _reviewed_collections():
     from toronto_bids.linking import archived_calls, ep_city
     from toronto_bids.sources import (
-        ep_consulting, ep_history, ep_review,
+        ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
         city_panel, city_prices, city_submissions, createto_history, createto_review, highland_creek, joint_fuel,
         tpasc_review, tplc_history, trca_review, waterfront_review,
     )
@@ -339,6 +339,9 @@ def _reviewed_collections():
         "ep-history": ("exhibition-place", ep_history.import_history),
         "ep-consulting": ("exhibition-place", ep_consulting.import_orders),
         "ep-tender-169": (None, ep_city.isolate),
+        "zoo": ("toronto-zoo", zoo_history.import_history),
+        "zoo-calls": ("toronto-zoo", zoo_calls.import_history),
+        "zoo-consulting": ("toronto-zoo", zoo_consulting.import_orders),
         "waterfront": ("waterfront-toronto", waterfront_review.import_history),
     }
 

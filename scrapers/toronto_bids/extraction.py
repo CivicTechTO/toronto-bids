@@ -458,7 +458,7 @@ def _report_check(conn, corpus, rows, buyer_id):
 
 def _agency_review(corpus, conn, rows, buyer_id):
     """Pair each document review with its post-rebuild solicitation corrections."""
-    from toronto_bids.sources import ep_review, tpa_review
+    from toronto_bids.sources import ep_review, tpa_review, zoo_review
 
     if corpus == "trca":
         from toronto_bids.sources.trca_black_creek import Review
@@ -471,8 +471,9 @@ def _agency_review(corpus, conn, rows, buyer_id):
 
         return apply, creek.cleanup
 
-    available = _report_check(conn, corpus, rows, buyer_id) if corpus == "ep" else None
+    available = _report_check(conn, corpus, rows, buyer_id) if corpus in ("zoo", "ep") else None
     return {
+        "zoo": (partial(zoo_review.review_contracts, available=available, conn=conn), zoo_review.cleanup_solicitations),
         "tpa": (partial(tpa_review.review_contracts, conn=conn), tpa_review.clean_solicitations),
         "ep": (partial(ep_review.review_contracts, available=available), ep_review.cleanup_solicitations),
     }.get(corpus, (None, None))
@@ -509,6 +510,11 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
             f"backfill {corpus}: only {len(rows)} of {ever_extracted} extracted documents "
             f"are cached at {EXTRACTOR_VERSION}; refusing partial rebuild"
         )
+
+    if corpus == "zoo":
+        from toronto_bids.sources.zoo_review import supplemental_rows
+
+        rows.extend(supplemental_rows(conn))
 
     buyer_id = None
     if corpus in _CORPUS_BUYER_SLUG:
@@ -554,7 +560,8 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
         buyer_slug = _CORPUS_BUYER_SLUG[corpus]
         review, cleanup = _agency_review(corpus, conn, rows, buyer_id)
         for row in rows:
-            contracts = cached_contracts(row)
+            supplemental = isinstance(row, dict) and row.get("_zoo_history")
+            contracts = [] if supplemental else cached_contracts(row)
             # Only a source review can point a result at a different document.
             for contract in contracts:
                 contract.pop("award_report_url", None)
@@ -632,6 +639,10 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
                             source=source,
                         )
                     )
+        if corpus == "zoo" and buyer_id is not None:
+            from toronto_bids.sources.zoo_review import unnamed_solicitations
+
+            solicitations.extend(unnamed_solicitations(conn, buyer_id, rows, solicitations))
         rebuilt = [("agency_bid", bids), ("agency_award", awards)]
 
     elif corpus in ("award_summary", "committee"):

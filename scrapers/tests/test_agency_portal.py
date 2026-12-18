@@ -121,6 +121,31 @@ def test_number_alone_never_overrides_missing_or_conflicting_evidence(conn, buye
     assert conn.total_changes == before
 
 
+def test_reused_zoo_number_needs_the_right_project_and_both_reviewed_urls(conn):
+    zoo = seed_buyers(conn)["toronto-zoo"]
+    pair = [d for d in reviewed_links("zoo_board") if d["portal_ref"] == "RFT-56"]
+    assert {d["native_ref"] for d in pair} == {"RFT 56", "RFT-56"}
+    for d in pair:
+        ref = d["native_ref"]
+        for record in (
+            PortalListing(zoo, d["portal_url"], d["portal_ref"], d["portal_title"],
+                          closing_date=d["portal_closing_date"], source="bids_tenders"),
+            BackgroundPdf(d["report_url"], kind="agency_board", sha256=d["sha256"]),
+            AgencySolicitation(zoo, ref, d["title"], source="zoo_board"),
+            AgencyAward(zoo, ref, "Contractor", report_url=d["report_url"], source="zoo_board"),
+        ):
+            db.upsert_row(conn, record, overwrite=False)
+    db.upsert_row(conn, PortalListing(zoo, "https://example.org/third", "RFT-56"), overwrite=False)
+    assert apply_reviewed_links(conn, zoo, "zoo_board") == 0
+    conn.execute("DELETE FROM portal_listing WHERE portal_url='https://example.org/third'")
+    assert apply_reviewed_links(conn, zoo, "zoo_board") == 2
+    titles = dict(conn.execute(
+        "SELECT s.native_ref, p.title FROM agency_solicitation s JOIN portal_listing p USING(buyer_id, portal_url)"
+    ))
+    assert "ROOF REPLACEMENT" in titles["RFT-56"]
+    assert "PARKING LOT 2" in titles["RFT 56"]
+
+
 @pytest.mark.parametrize("number", ["0000248205", "0000208196", "0000296147", "0000269703", "879565045"])
 def test_parking_notices_preserve_both_project_numbers_and_source_dates(conn, number):
     buyer = seed_buyers(conn)["toronto-parking-authority"]

@@ -1,0 +1,176 @@
+# The index and its archived documents identify the call. Only a Board report supplies a winner.
+# Dates without an explicit release, or with conflicting publication evidence, stay unset.
+
+[calls."RFP 63 (2014-12)"]
+title = "Recruitment for the Toronto Zoo fundraising board"
+report = "2016/93485"
+closed = 2014-12-19
+evidence = ["list-2014", "foundation", "foundation-1"]
+
+[calls."RFP 01 (2015-03)"]
+title = "Building audit consulting services"
+report = "2015/83331"
+closed = 2015-04-24
+evidence = ["list-2015", "audit", "audit-1", "audit-2", "audit-3"]
+
+[calls."RFP 16 (2016-11)"]
+title = "Building asset management system (web based)"
+posted = 2016-11-07
+closed = 2016-11-30
+evidence = ["list-2016", "assets"]
+
+[calls."RFP 12 (2017-07)"]
+title = "Wayfinding consulting services"
+posted = 2017-08-04
+closed = 2017-09-01
+evidence = ["list-2017", "design", "design-1"]
+
+[calls."RFQ 04 (2018-01)"]
+title = "Generator installation at the African Rainforest Pavilion"
+closed = 2018-05-11
+evidence = ["list-2018", "generator"]
+status = "cancelled"
+
+[calls."RFP 12 (2018-03)"]
+title = "Site services study"
+closed = 2018-05-04
+evidence = ["list-2018", "study", "study-1"]
+
+[calls."RFP 12 (2018-03) REV"]
+title = "Site services study (utilities infrastructure condition assessment)"
+posted = 2018-06-11
+closed = 2018-07-19
+evidence = ["list-2018", "revision", "revision-1", "revision-2"]
+
+[calls."RFPQ 01 (2018-07)"]
+title = "Prequalification for wayfinding fabrication and installation"
+closed = 2018-08-01
+evidence = ["list-2018", "fabrication", "fabrication-1"]
+
+[calls."RFP 10 (2018-09)"]
+title = "Asset management system software implementation and maintenance"
+posted = 2018-09-18
+closed = 2018-10-05
+evidence = ["list-2018", "software", "software-1"]
+
+[calls."RFP 28 (2018-09)"]
+title = "Public washroom improvements consulting services"
+closed = 2018-11-16
+evidence = ["list-2018", "washrooms-extension"]
+
+[calls."RFP 04 (2021-02)"]
+title = "Zoolife Livecam Program"
+report = "2022/199184"
+closed = 2021-02-18
+evidence = ["list-2021", "livecam"]
+
+# Archived publisher files. The second value is the SHA-256 digest of the original bytes.
+[files]
+list-2014 = [
+    "https://web.archive.org/web/20210118031124id_/https://www.torontozoo.com/business/2014",
+    "eec569b57eee91384b4fbbd2554671df5e855646bbe2a4c235edd5c2f6a188a2",
+]
+foundation = [
+    "https://web.archive.org/web/20201031095558id_/https://www.torontozoo.com/pdfs/rfp/2014/RFP%2063%20(2014-12)%20FOUNDATION%20RECRUITMENT%20SERVICES.pdf",
+    "4c07b2c8927e25c2c7a55d2a6364a155b84b7f7baab8329c8ce971be862584ee",
+]
+foundation-1 = [
+    "https://web.archive.org/web/20201031104825id_/https://www.torontozoo.com/pdfs/rfp/2014/Addendum%201%20RFP%2063.pdf",
+    "d8c1de2ccba192185743635789487b953fc451c36fde7073ac4ae872065089ef",
+]
+list-2015 = [
+    "https://web.archive.org/web/20201019155309id_/https://www.torontozoo.com/business/2015",
+    "b2c9ef8eeec3638bc7682ce4bdc82bea433568615264b2b1bd1a95bf51509ccc",
+]
+audit = [
+    "https://web.archive.org/web/20160408072850id_/http://www.torontozoo.com/pdfs/rfp/RFP%2001%20(2015-03)%20Building%20Audit%20updated%202015-03-31PV_updat.pdf",
+    "45b84bfa9135d85c81d6219cab48e4ce20b3e270106b8d75e05cfa944119a29b",
+]
+audit-1 = [
+    "https://web.archive.org/web/20201022184400id_/https://www.torontozoo.com/pdfs/rfp/2015/Addendum%201%20RFP%2001.2015.03.pdf",
+    "6c1228776b49177e2310f30744a4f6af60ece68fa0e1485b2d28ffb0f744f221",
+]
+audit-2 = [
+    "https://web.archive.org/web/20160408095915id_/http://www.torontozoo.com/pdfs/rfp/Addendum%202_Building%20Audit.pdf",
+    "bf7980fb5eff6474f16b8896277b4c7d76a399188a9baca7d3298acfb296455b",
+]
+audit-3 = [
+    "https://web.archive.org/web/20201022184836id_/https://www.torontozoo.com/pdfs/rfp/2015/Addendum%203-%20updated%202015-04-172.pdf",
+    "660cc42bedcda3c425e865567bc1eafe90a78777651b7ca5228251db72200693",
+]
+list-2016 = [
+    "https://web.archive.org/web/20210118051025id_/https://www.torontozoo.com/business/2016",
+    "6d23a5ebe22dd87deb8c2e6604fcce3b59e1d557ca45fc7facd856bc87eaee05",
+]
+assets = [
+    "https://web.archive.org/web/20201022185449id_/https://www.torontozoo.com/pdfs/rfp/2016/RFP%2016%20(2016-11)%20Building%20Asset%20ManagementSystem.Final.pdf",
+    "0c57afe509d2a13b8610f4bfd9e2aa7cea9645d5ec6ec3ecea4b250a582eca57",
+]
+list-2017 = [
+    "https://web.archive.org/web/20210118032606id_/https://www.torontozoo.com/business/2017",
+    "027961fe04dbcdb02150912ad251c00d00b95678423bd2402338fc2093c0e363",
+]
+design = [
+    "https://web.archive.org/web/20171025113652id_/http://www.torontozoo.com:80/pdfs/rfp/2017/RFP%2012%20(2017-07)%20Wayfinding.pdf",
+    "a0ffd54bbf8f75664c1d09ff01bf4302aad802676915194eabda0eb243f03082",
+]
+design-1 = [
+    "https://web.archive.org/web/20171025113647id_/http://www.torontozoo.com:80/pdfs/rfp/2017/Addendum%201%20RFP%2012%20(2017-07).pdf",
+    "40c5171cc5031a32d1ac0dee89fc99ca86089f80200d346f833cfbff21ab48e1",
+]
+list-2018 = [
+    "https://web.archive.org/web/20210118043548id_/https://www.torontozoo.com/business/2018",
+    "9b6e5c3451c4b00ed245e5b64f7bd47360e626ed748805986608e13001b023c6",
+]
+generator = [
+    "https://web.archive.org/web/20180729001131id_/http://www.torontozoo.com:80/pdfs/rfp/2018/04.2018.01%20NOTIFICATION.pdf",
+    "6eb7c320187c063d7acab70abb699eb0cbd89318e28000aab16b2a7041ade28d",
+]
+study = [
+    "https://web.archive.org/web/20180728235554id_/http://www.torontozoo.com:80/pdfs/rfp/2018/NOTICE%20RFP%2012.2018.03%20SITE%20SERVICES%20STUDY.pdf",
+    "f0d9b23b5fae85d86f9168389959787114edb65e88bca4f5e2be938868b45760",
+]
+study-1 = [
+    "https://web.archive.org/web/20180729001214id_/http://www.torontozoo.com:80/pdfs/rfp/2018/RFQ%2012.2018.01%20ADDEDNDUM%201.pdf",
+    "935ad5e8c464032d4a24187f7ad4bdba037da24b4d15a0b333a91e584821b567",
+]
+revision = [
+    "https://web.archive.org/web/20180728235910id_/http://www.torontozoo.com:80/pdfs/rfp/2018/Site%20Services%20Study%20RFP%2012%20(2018-03)%20REV.pdf?a",
+    "403570518cd56cd0f995d1ab429371c423b852b293c236ca8d9b163a574580d1",
+]
+revision-1 = [
+    "https://web.archive.org/web/20180729001209id_/http://www.torontozoo.com:80/pdfs/rfp/2018/RFQ%2012%20(REV)%20(2018-03)%20-%20Addendum%201.pdf",
+    "e002f71939f913d84846370e0f9d2e33bde8554245285512f85b227611bcfddd",
+]
+revision-2 = [
+    "https://web.archive.org/web/20180728235836id_/http://www.torontozoo.com:80/pdfs/rfp/2018/RFP%2012%20(2018-03)%20REV%20-%20Addendum%202.pdf",
+    "d297ba37f236177addc1628f6b852279729e75aeed0773d50b05b8333157f93d",
+]
+fabrication = [
+    "https://web.archive.org/web/20180729001506id_/http://www.torontozoo.com:80/pdfs/rfp/2018/Wayfinding%20Pre-Qualification.pdf?a",
+    "0473b8e4ac274a46e5ded50adf8bc67fac41538fa23ecfe1df543c583b0d129c",
+]
+fabrication-1 = [
+    "https://web.archive.org/web/20180729001415id_/http://www.torontozoo.com:80/pdfs/rfp/2018/RFPQ%2001.2018.07%20ADDEDNDUM%201.pdf",
+    "b95e5ab849f8bcb61106fc51c885f10a0bedc5aeb83a2a68fdd3287e69b2a507",
+]
+software = [
+    "https://web.archive.org/web/20201031100912id_/https://www.torontozoo.com/pdfs/rfp/2018/RFP%2010%20(2018-09)%20Building%20Asset%20Management%20SoftwareV2.pdf",
+    "db5cde74012a3b8abcf44d9db32f6a7b8849cbe11e5381e8248298522707862d",
+]
+software-1 = [
+    "https://web.archive.org/web/20201031103416id_/https://www.torontozoo.com/pdfs/rfp/2018/RFP%2010%20(2018-09)%20-%20Addendum%201.pdf",
+    "19042b67326a3035bcd53728c04ad266e3194a7bf5e1acdd1e5598f669b100b9",
+]
+washrooms-extension = [
+    "https://web.archive.org/web/20201031105802id_/https://www.torontozoo.com/pdfs/rfp/2018/RFP28%202018.10%20ADDENDUM%203.pdf",
+    "b05df7b026d211b2710ff9225ee44c8ce891ba55bf844b8562a016f982591701",
+]
+list-2021 = [
+    "https://web.archive.org/web/20210506155004id_/https://www.torontozoo.com/business",
+    "b2d42853161828e1a06dd49b67816624ae492abe956f08ca46f3bca089accd14",
+]
+livecam = [
+    "https://web.archive.org/web/20210208133657id_/https://www.torontozoo.com/pdfs/rfp/2021/RFP%2004-2021.02%20LIVE%20CAMERA%20SUBSCRIPTION%20-%20February%204%20FINAL.pdf",
+    "71be71d529386becde139e228f8673afadeeae6579c36b42077e442b1ec3d694",
+]
