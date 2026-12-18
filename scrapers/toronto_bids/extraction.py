@@ -432,12 +432,20 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
     solicitations, bids, awards = [], [], []
     contracts_skipped = 0
 
+    creek = None
+    if corpus == "trca":
+        from toronto_bids.sources.trca_black_creek import Review
+
+        creek = Review()
+
     if corpus in _CORPUS_BUYER_SLUG:
         from toronto_bids.linking.agency_reference import normalize_agency_reference, report_reference
 
         buyer_slug = _CORPUS_BUYER_SLUG[corpus]
         for row in rows:
             contracts = json.loads(row["result_json"]).get("contracts", [])
+            if creek:
+                creek.apply(row, contracts)
             for index, contract in enumerate(contracts):
                 if not (contract.get("bids") or contract.get("awards")):
                     continue
@@ -542,9 +550,20 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
                     " WHERE ec.sha256=bp.sha256 AND ec.extractor_version=?))"
                 )
                 params += (EXTRACTOR_VERSION,)
+            if creek:
+                # Retain evidence for a replacement that has not been extracted yet.
+                report = "COALESCE(staff_report_url, report_url)" if table == "agency_award" else "report_url"
+                scope += (
+                    f" AND {report} NOT IN (SELECT bp.url FROM background_pdf bp WHERE {sql_where}"
+                    f" AND {RETRYABLE_PDF} AND NOT EXISTS (SELECT 1 FROM extraction_cache ec"
+                    " WHERE ec.sha256=bp.sha256 AND ec.extractor_version=?))"
+                )
+                params += (EXTRACTOR_VERSION,)
             rebuild_rows(conn, derived, scope=scope, params=params)
         for r in solicitations:
             upsert_row(conn, r, overwrite=False)
+        if creek and buyer_id is not None:
+            creek.cleanup(conn, buyer_id)
         conn.commit()
     except Exception:
         conn.rollback()

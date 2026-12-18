@@ -4,7 +4,9 @@ import pytest
 
 from toronto_bids import cli, config
 from toronto_bids.models import AgencyBid
-from toronto_bids.sources import highland_creek, joint_fuel, waterfront_review
+from toronto_bids.sources import (
+    createto_history, createto_review, highland_creek, joint_fuel, tpasc_review, tplc_history, waterfront_review,
+)
 from toronto_bids.store import db
 
 
@@ -16,6 +18,10 @@ def archive(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("collection,module,function,slug", [
+    ("createto", createto_review, "import_history", "createto"),
+    ("createto-history", createto_history, "import_history", "createto"),
+    ("tplc-history", tplc_history, "import_history", "createto"),
+    ("tpasc", tpasc_review, "import_history", "toronto-pan-am-sports-centre"),
     ("joint-fuel", joint_fuel, "import_joint_fuel", "toronto-transit-commission"),
     ("waterfront", waterfront_review, "import_history", "waterfront-toronto"),
 ])
