@@ -6,7 +6,7 @@ import json
 import httpx
 
 from toronto_bids.batch_extraction import ExtractionPending
-from toronto_bids.extract import EXTRACTOR_VERSION
+from toronto_bids.extract import EXTRACTOR_VERSION, cached_contracts, validate_extraction
 from toronto_bids.store.db import RETRYABLE_PDF, get_extraction, is_extracted, mark_extracted
 
 CORPORA = {
@@ -352,10 +352,11 @@ def extract_corpus(
             elif len(chunks) > 1:
                 all_contracts = []
                 for chunk in chunks:
-                    all_contracts.extend(client.extract(chunk).get("contracts", []))
+                    all_contracts.extend(validate_extraction(client.extract(chunk))["contracts"])
                 result = {"contracts": dedup_contracts(all_contracts)}
             else:
                 result = client.extract(text)
+            validate_extraction(result)
             flags = check_declared_counts(result)
             if flags:
                 result["_flags"] = flags
@@ -390,6 +391,47 @@ def _contract_document_number(contract: dict, fallback: str | None) -> str | Non
     return normalize_document_number(ref) or fallback
 
 
+def _report_column(table):
+    # A decision may be shared by several staff reports, each with its own cache.
+    return "COALESCE(staff_report_url, report_url)" if table == "agency_award" else "report_url"
+
+
+def _pending_pdfs(corpus):
+    return (
+        f"FROM background_pdf bp WHERE {CORPORA[corpus]} AND {RETRYABLE_PDF} AND NOT EXISTS "
+        "(SELECT 1 FROM extraction_cache ec WHERE ec.sha256=bp.sha256 AND ec.extractor_version=?)"
+    )
+
+
+def _sweep_scope(corpus, source, table):
+    """Only retire old facts where the replacement document has finished extraction."""
+    missing = _pending_pdfs(corpus)
+    params = (source, EXTRACTOR_VERSION)
+    if corpus == "committee":
+        # The individual contracts can belong to different Doc numbers from their parent report.
+        condition = f"NOT EXISTS (SELECT 1 {missing})"
+    else:
+        column, parent = ("document_number", "document_number") if corpus == "award_summary" else (_report_column(table), "url")
+        condition = f"{column} NOT IN (SELECT bp.{parent} {missing} AND bp.{parent} IS NOT NULL)"
+    return f"source = ? AND {condition}", params
+
+
+def _agency_review(corpus, conn, rows, buyer_id):
+    """Pair each document review with its post-rebuild solicitation corrections."""
+    if corpus == "trca":
+        from toronto_bids.sources.trca_black_creek import Review
+
+        creek = Review()
+
+        def apply(row, contracts):
+            creek.apply(row, contracts)
+            return contracts
+
+        return apply, creek.cleanup
+
+    return None, None
+
+
 def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
     """Rebuild derived bid/award tables from cached extractions via mark-and-sweep."""
     from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation, Bid
@@ -400,11 +442,14 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
         raise ValueError(f"Unknown corpus {corpus!r}")
     source = _CORPUS_SOURCE[corpus]
 
+    # Repeated reports can contribute to the same row. Keep the original
+    # archive sequence for first titles and subsequent evidence regardless of
+    # the query plan. Source reviews resolve disagreements before the merge.
     rows = conn.execute(
         f"SELECT bp.sha256, bp.url, bp.document_number, bp.reference, ec.result_json "
         f"FROM background_pdf bp "
         f"JOIN extraction_cache ec ON ec.sha256 = bp.sha256 "
-        f"WHERE {sql_where} AND bp.sha256 IS NOT NULL AND ec.extractor_version = ?",
+        f"WHERE {sql_where} AND bp.sha256 IS NOT NULL AND ec.extractor_version = ? ORDER BY bp.id",
         (EXTRACTOR_VERSION,),
     ).fetchall()
 
@@ -429,23 +474,52 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
         elif rows:
             raise RuntimeError(f"backfill {corpus}: buyer is not seeded")
 
+    deferred = set()
+    deferred_shas = set()
+    if corpus in ("award_summary", "committee"):
+        # Price is part of a City bid's key. Protecting the old row from deletion
+        # alone would insert the new price beside it and publish both. Committee
+        # schedules can include other document numbers than the parent report.
+        pending = {r[0] for r in conn.execute(
+            f"SELECT bp.document_number {_pending_pdfs(corpus)}", (EXTRACTOR_VERSION,),
+        )}
+        if pending:
+            deferred = {r["url"] for r in rows if corpus == "committee" or r["document_number"] in pending}
+    if deferred:
+        log(f"  backfill {corpus}: retaining related reports while replacements are pending: {sorted(deferred)}")
+        for row in rows:
+            if row["url"] in deferred:
+                cached_contracts(row)  # A malformed response still stops the rebuild.
+                deferred_shas.add(row["sha256"])
+        rows = [row for row in rows if row["url"] not in deferred]
+
     solicitations, bids, awards = [], [], []
     contracts_skipped = 0
-
-    creek = None
-    if corpus == "trca":
-        from toronto_bids.sources.trca_black_creek import Review
-
-        creek = Review()
+    cleanup = None
+    removed = {"agency_bid": [], "agency_award": []}
 
     if corpus in _CORPUS_BUYER_SLUG:
         from toronto_bids.linking.agency_reference import normalize_agency_reference, report_reference
 
         buyer_slug = _CORPUS_BUYER_SLUG[corpus]
+        review, cleanup = _agency_review(corpus, conn, rows, buyer_id)
         for row in rows:
-            contracts = json.loads(row["result_json"]).get("contracts", [])
-            if creek:
-                creek.apply(row, contracts)
+            contracts = cached_contracts(row)
+            # Only a source review can point a result at a different document.
+            for contract in contracts:
+                contract.pop("award_report_url", None)
+                for award in contract.get("awards", []):
+                    award.pop("lot", None)
+                for bid in contract.get("bids", []):
+                    bid.pop("result_stage", None)
+                    bid.pop("lot", None)
+            if review:
+                roles = {"agency_bid": "bids", "agency_award": "awards"}
+                present = [table for table, role in roles.items() if any(c.get(role) for c in contracts)]
+                contracts = review(row, contracts)
+                for table in present:
+                    if not any(c.get(roles[table]) for c in contracts):
+                        removed[table].append(row["url"])
             for index, contract in enumerate(contracts):
                 if not (contract.get("bids") or contract.get("awards")):
                     continue
@@ -482,6 +556,8 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
                             hst_basis=_hst_basis(bid),
                             price_header=bid.get("price_header"),
                             status=bid.get("status"),
+                            result_stage=bid.get("result_stage"),
+                            lot=bid.get("lot"),
                             report_url=row["url"],
                             source=source,
                         )
@@ -498,7 +574,9 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
                             award_amount=award.get("amount_raw"),
                             value_confidential=1 if award.get("value_confidential") else 0,
                             award_date=contract.get("decision_date") or contract.get("award_date"),
-                            report_url=row["url"],
+                            report_url=contract.get("award_report_url", row["url"]),
+                            staff_report_url=row["url"] if "award_report_url" in contract else None,
+                            lot=award.get("lot"),
                             source=source,
                         )
                     )
@@ -506,7 +584,8 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
 
     elif corpus in ("award_summary", "committee"):
         for row in rows:
-            for contract in json.loads(row["result_json"]).get("contracts", []):
+            contracts = cached_contracts(row)
+            for contract in contracts:
                 doc_num = (
                     _contract_document_number(contract, row["document_number"])
                     if corpus == "committee"
@@ -537,33 +616,23 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
 
             aliases = normalize_stored_references(conn, _CORPUS_BUYER_SLUG[corpus], buyer_id, source)
         for table, derived in rebuilt:
-            if not derived:
-                log(f"  backfill {corpus}: nothing derived for {table}, existing rows kept")
-                continue
-            scope, params = "source = ?", (source,)
-            if corpus == "committee":
-                # One parent report can cover several document numbers. Its old
-                # bids are safe to retire only once every replacement is ready.
-                scope += (
-                    f" AND NOT EXISTS (SELECT 1 FROM background_pdf bp WHERE {sql_where}"
-                    f" AND {RETRYABLE_PDF} AND NOT EXISTS (SELECT 1 FROM extraction_cache ec"
-                    " WHERE ec.sha256=bp.sha256 AND ec.extractor_version=?))"
+            if derived:
+                scope, params = _sweep_scope(corpus, source, table)
+                rebuild_rows(conn, derived, scope=scope, params=params)
+            elif removed.get(table):
+                # A review can disqualify the sole result in a partial archive.
+                # Revoke just the reviewed reports, never an empty corpus.
+                conn.executemany(
+                    f"DELETE FROM {table} WHERE buyer_id=? AND source=? AND {_report_column(table)}=?",
+                    [(buyer_id, source, url) for url in removed[table]],
                 )
-                params += (EXTRACTOR_VERSION,)
-            if creek:
-                # Retain evidence for a replacement that has not been extracted yet.
-                report = "COALESCE(staff_report_url, report_url)" if table == "agency_award" else "report_url"
-                scope += (
-                    f" AND {report} NOT IN (SELECT bp.url FROM background_pdf bp WHERE {sql_where}"
-                    f" AND {RETRYABLE_PDF} AND NOT EXISTS (SELECT 1 FROM extraction_cache ec"
-                    " WHERE ec.sha256=bp.sha256 AND ec.extractor_version=?))"
-                )
-                params += (EXTRACTOR_VERSION,)
-            rebuild_rows(conn, derived, scope=scope, params=params)
+            else:
+                log(f"  backfill {corpus}: nothing derived for {table}, skipping general sweep")
         for r in solicitations:
             upsert_row(conn, r, overwrite=False)
-        if creek and buyer_id is not None:
-            creek.cleanup(conn, buyer_id)
+        if (cleanup and buyer_id is not None
+                and (solicitations or any(removed.values()) or (corpus == "trca" and rows))):
+            cleanup(conn, buyer_id)
         conn.commit()
     except Exception:
         conn.rollback()
@@ -572,6 +641,7 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
     return {
         "corpus": corpus,
         "docs_processed": len(rows),
+        "deferred_sha256": sorted(deferred_shas),
         "contracts_skipped": contracts_skipped,
         "aliases_normalized": aliases["normalized"],
         "aliases_merged": aliases["merged"],

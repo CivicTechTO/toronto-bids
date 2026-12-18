@@ -73,8 +73,6 @@ _CONFLICT_TARGETS = {
 # Permanent HTTP status codes recorded on background_pdf.http_status so dead PDFs
 # are logged as warnings rather than retried indefinitely or treated as nightly failures.
 PERMANENT_HTTP_STATUSES = frozenset({404, 410})
-
-
 # A dead URL with no bytes will never acquire an extraction. Keep pending
 # replacements protected, including transient failures with no digest yet.
 RETRYABLE_PDF = (
@@ -481,13 +479,15 @@ def _rebuild_upsert(conn, row) -> None:
         for c in non_key
     )
     conflict = _CONFLICT_TARGETS.get(table) or ", ".join(key_cols)
-    (row_id,) = conn.execute(
+    result = conn.execute(
         f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({', '.join('?' for _ in cols)}) "
         f"ON CONFLICT ({conflict}) DO UPDATE SET {sets}, last_seen = datetime('now') "
+        f"WHERE NOT EXISTS (SELECT 1 FROM {_TOUCHED} WHERE id={table}.id AND protected) "
         f"RETURNING id",
         values,
-    ).fetchall()[0]
-    conn.execute(f"INSERT OR IGNORE INTO {_TOUCHED} (id) VALUES (?)", (row_id,))
+    ).fetchone()
+    if result is not None:
+        conn.execute(f"INSERT OR IGNORE INTO {_TOUCHED} (id) VALUES (?)", (result[0],))
 
 
 def rebuild_rows(conn, rows, *, scope: str, params=()) -> int:
@@ -499,9 +499,16 @@ def rebuild_rows(conn, rows, *, scope: str, params=()) -> int:
     if len(tables) != 1:
         raise ValueError(f"rebuild_rows needs rows of exactly one table, got {tables}")
     (table,) = tables
-    conn.execute("CREATE TEMP TABLE IF NOT EXISTS _rebuild_touched (id INTEGER PRIMARY KEY)")
+    conn.execute(f"CREATE TEMP TABLE IF NOT EXISTS {_TOUCHED} "
+                 "(id INTEGER PRIMARY KEY, protected INTEGER NOT NULL DEFAULT 0)")
     conn.execute(f"DELETE FROM {_TOUCHED}")
     try:
+        # A pending source may share a unique key with a second report. Protect
+        # out-of-scope facts at update time too, using the scope before any writes.
+        conn.execute(
+            f"INSERT INTO {_TOUCHED} (id, protected) SELECT id, 1 FROM {table} WHERE ({scope}) IS NOT TRUE",
+            tuple(params),
+        )
         for r in rows:
             _rebuild_upsert(conn, r)
         return conn.execute(

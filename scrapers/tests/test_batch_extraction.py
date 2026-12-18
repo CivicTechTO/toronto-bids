@@ -547,6 +547,52 @@ def test_refresh_derives_exports_then_waits_for_publication_ack(ready, conn):
     assert exports == ['export'] and len(api.posts) == 1
 
 
+@pytest.mark.parametrize("kind", ["award_summary", "committee_award"])
+def test_refresh_defers_superseded_city_prices_until_related_reports_are_complete(ready, conn, kind):
+    queue, api, path = ready
+    document = "1234567890"
+    # Committee schedules can cover another contract number than the parent PDF.
+    related = "2222222222" if kind == "committee_award" else document
+    conn.execute("UPDATE background_pdf SET kind=?, document_number=? WHERE sha256='pdf-sha'", (kind, document))
+    conn.execute("INSERT INTO background_pdf(url,kind,sha256,document_number) VALUES('other',?,'pending',?)",
+                 (kind, related))
+    conn.execute("INSERT INTO bid(document_number,bidder_name_raw,bid_price,source) VALUES(?,'Supplier','$90',?)",
+                 (document, kind))
+    conn.commit()
+    exports = []
+
+    def export():
+        exports.append([r[0] for r in conn.execute("SELECT bid_price FROM bid")])
+
+    for _ in range(2):
+        result = refresh(queue, conn, export=export, manifest_path=path)
+        assert [r[0] for r in conn.execute("SELECT bid_price FROM bid")] == ["$90"]
+        assert not result["ready_documents"] and not result["ignored_documents"] and not result["errors"]
+        assert not exports and not path.exists()
+        assert queue.status()["documents"] == {"cached": 1}
+
+    db.mark_extracted(conn, "pending", EXTRACTOR_VERSION, '{"contracts":[]}')
+    result = refresh(queue, conn, export=export, manifest_path=path)
+    assert result["ready_documents"] == json.loads(path.read_text())["documents"]
+    assert exports == [["$100"]] and not result["errors"]
+    queue.acknowledge(result["ready_documents"])
+    assert len(api.posts) == 1
+
+
+def test_refresh_applies_city_prices_while_an_unrelated_summary_is_pending(ready, conn):
+    queue, _, path = ready
+    conn.execute("UPDATE background_pdf SET kind='award_summary', document_number='1234567890'")
+    conn.execute("INSERT INTO background_pdf(url,kind,sha256,document_number) "
+                 "VALUES('other','award_summary','pending','2222222222')")
+    conn.execute("INSERT INTO bid(document_number,bidder_name_raw,bid_price,source) "
+                 "VALUES('2222222222','Other','$90','award_summary')")
+    conn.commit()
+    result = refresh(queue, conn, export=lambda: None, manifest_path=path)
+    assert result["ready_documents"] == json.loads(path.read_text())["documents"]
+    assert not result["errors"]
+    assert [r[0] for r in conn.execute("SELECT bid_price FROM bid ORDER BY document_number")] == ["$100", "$90"]
+
+
 def test_refresh_restores_lost_cache_from_unacknowledged_jobs_only(ready, conn):
     queue, api, path = ready
     assert queue.collect(conn)["cached"] == 1
