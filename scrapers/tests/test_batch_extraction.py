@@ -161,6 +161,11 @@ def test_reordered_results_import_only_complete_document_and_charge_half(setup, 
     assert conn.execute('SELECT COUNT(*) FROM extraction_cache').fetchone()[0] == 1
     assert charges(queue) == [(2000, 'reported'), (2000, 'reported')]
     assert queue.collect(conn)['cached'] == 0
+    conn.execute("DELETE FROM extraction_cache")
+    conn.commit()
+    assert queue.collect(conn)['cached'] == 1
+    assert json.loads(db.get_extraction(conn, 'whole-pdf', EXTRACTOR_VERSION)) == cached
+    assert charges(queue) == [(2000, 'reported'), (2000, 'reported')]
     assert len(api.posts) == 1
 
 
@@ -542,6 +547,95 @@ def test_refresh_derives_exports_then_waits_for_publication_ack(ready, conn):
     assert exports == ['export'] and len(api.posts) == 1
 
 
+def test_refresh_restores_lost_cache_from_unacknowledged_jobs_only(ready, conn):
+    queue, api, path = ready
+    assert queue.collect(conn)["cached"] == 1
+    extracted = db.get_extraction(conn, "pdf-sha", EXTRACTOR_VERSION)
+    bill = charges(queue)
+    conn.execute("DELETE FROM extraction_cache")
+    conn.commit()
+    result = refresh(queue, conn, export=lambda: None, manifest_path=path)
+    assert result["cached"] == 1 and not result["errors"]
+    assert db.get_extraction(conn, "pdf-sha", EXTRACTOR_VERSION) == extracted
+    assert conn.execute("SELECT count(*) FROM agency_bid").fetchone()[0] == 1
+    assert json.loads(path.read_text())["documents"] == result["ready_documents"]
+    queue.acknowledge(result["ready_documents"])
+    conn.execute("DELETE FROM extraction_cache")
+    conn.commit()
+    assert queue.collect(conn)["cached"] == 0
+    assert not db.is_extracted(conn, "pdf-sha", EXTRACTOR_VERSION)
+    assert len(api.posts) == 1 and charges(queue) == bill
+
+
+@pytest.mark.parametrize("replacement", [None, '{"contracts":[]}', '{"contracts":[{"reference":"newer"}]}'])
+def test_cached_batch_does_not_replace_an_independent_result(ready, conn, replacement):
+    queue, _, _ = ready
+    assert queue.collect(conn)["cached"] == 1
+    db.mark_extracted(conn, "pdf-sha", EXTRACTOR_VERSION, replacement)
+    before = tuple(conn.execute("SELECT * FROM extraction_cache").fetchone())
+    assert queue.collect(conn)["cached"] == 0
+    assert tuple(conn.execute("SELECT * FROM extraction_cache").fetchone()) == before
+
+
+@pytest.mark.parametrize("sql", [
+    "DELETE FROM batch_job", "UPDATE batch_job SET version='other'",
+    "UPDATE batch_document SET jobs='[]'", "UPDATE batch_job SET result='{}'",
+    "UPDATE batch_job SET status='submitted'", "UPDATE batch_document SET sha256='other-document'",
+])
+def test_lost_cache_without_complete_current_results_cannot_enter_handoff(ready, conn, sql):
+    queue, _, path = ready
+    assert queue.collect(conn)["cached"] == 1
+    conn.execute("DELETE FROM extraction_cache")
+    conn.commit()
+    ops = queue._connect()
+    try:
+        with ops:
+            ops.execute(sql)
+    finally:
+        ops.close()
+    result = refresh(queue, conn, export=lambda: pytest.fail("Cannot publish an absent cache"), manifest_path=path)
+    assert result["errors"] and not result["ready_documents"] and not path.exists()
+    assert queue.status()["documents"] == {"cached": 1}
+    assert not db.is_extracted(conn, "pdf-sha", EXTRACTOR_VERSION)
+
+
+def test_award_summary_with_blank_bidder_finishes_collection(setup, conn, tmp_path):
+    """#394: the sixth of eight published prices has an empty supplier cell."""
+    queue, api, body = setup
+    conn.execute(
+        "INSERT INTO background_pdf (url,kind,sha256,document_number) "
+        "VALUES ('https://secure.toronto.ca/summary','award_summary','summary','5713434353')"
+    )
+    conn.commit()
+    enqueue(queue, body, doc='summary', source='pdf')
+    queue.submit()
+
+    def blank_bidder(lines):
+        content = lines[0]['result']['message']['content'][0]
+        content['text'] = json.dumps({'contracts': [{'reference': '26ECS-BE-13SB', 'bids': [
+            {'supplier_name': 'Grascan Construction Ltd.', 'amount_raw': '$71,990,000.00'},
+            {'supplier_name': '', 'amount_raw': '$73,571,824.34'},
+        ]}]})
+        return lines
+
+    api.mutate_lines = blank_bidder
+    path = tmp_path / 'handoff.json'
+    exports = []
+    result = refresh(queue, conn, export=lambda: exports.append('export'), manifest_path=path)
+    assert result['errors'] == [] and result['cached'] == 1
+    bids = conn.execute(
+        "SELECT bidder_name_raw, bid_price_numeric, supplier_id FROM bid "
+        "WHERE document_number='5713434353' ORDER BY bid_price_numeric"
+    ).fetchall()
+    assert len(bids) == 2 and bids[0]['supplier_id'] is not None
+    assert tuple(bids[1]) == ('[Unnamed bidder]', 73571824.34, None)
+    queue.acknowledge(json.loads(path.read_text())['documents'])
+    path.unlink()
+    again = refresh(queue, conn, export=lambda: exports.append('export'), manifest_path=path)
+    assert again['errors'] == [] and again['ready_documents'] == []
+    assert not path.exists() and exports == ['export'] and len(api.posts) == 1
+
+
 def test_failed_export_keeps_work_ready_and_source_identity_stable(ready, conn):
     queue, api, path = ready
 
@@ -557,19 +651,51 @@ def test_failed_export_keeps_work_ready_and_source_identity_stable(ready, conn):
     assert len(api.posts) == 1
 
 
+@pytest.mark.parametrize("sql", [
+    "UPDATE batch_document SET jobs='[]'",
+    "UPDATE batch_document SET jobs='invalid'",
+    "UPDATE batch_document SET sha256='other-document'",
+])
+def test_cached_result_cannot_cover_a_damaged_document_manifest(ready, conn, sql):
+    queue, _, path = ready
+    assert queue.collect(conn)["cached"] == 1
+    doc_id = queue.ready_documents()[0]["id"]
+    db.mark_extracted(conn, "other-document", EXTRACTOR_VERSION, '{"contracts":[]}')
+    ops = queue._connect()
+    try:
+        with ops:
+            ops.execute(sql)
+    finally:
+        ops.close()
+    result = refresh(queue, conn, export=lambda: pytest.fail("Unexpected publication"), manifest_path=path)
+    assert result["errors"] and not result["ready_documents"] and not path.exists()
+    assert not queue.ready_documents()
+    with pytest.raises(ValueError):
+        queue.acknowledge([doc_id])
+    assert queue.status()["documents"] == {"cached": 1}
+
+
+@pytest.mark.parametrize("raw", [None, "null", "{}", '{"contracts":{}}', '{"contracts":[{"bids":[{}]}]}'])
+def test_invalid_independent_cache_remains_for_review(ready, conn, raw):
+    queue, api, path = ready
+    assert queue.collect(conn)["cached"] == 1
+    db.mark_extracted(conn, "pdf-sha", EXTRACTOR_VERSION, raw)
+    result = refresh(queue, conn, export=lambda: pytest.fail("Unexpected publication"), manifest_path=path)
+    assert result["errors"] and not result["ready_documents"] and not path.exists()
+    assert queue.status()["documents"] == {"cached": 1}
+    assert db.get_extraction(conn, "pdf-sha", EXTRACTOR_VERSION) == raw
+    assert len(api.posts) == 1
+
+
 def test_acknowledges_only_exported_ids_when_more_results_arrive(ready, conn):
     queue, api, path = ready
     result = refresh(queue, conn, export=lambda: None, manifest_path=path)
     ids = result['ready_documents']
-    ops = queue._connect()
-    with ops:
-        ops.execute(
-            "INSERT INTO batch_document (id,sha256,version,jobs,status,source) VALUES ('new','new',?,'[]','cached','pdf')",
-            (EXTRACTOR_VERSION,),
-        )
-    ops.close()
+    # A later document can share a completed request with an earlier one.
+    queue.document("new", EXTRACTOR_VERSION, [api.posts[0]["requests"][0]["params"]])
+    assert queue.collect(conn)["cached"] == 1
     queue.acknowledge(ids)
-    assert [d['id'] for d in queue.ready_documents()] == ['new']
+    assert [d["sha256"] for d in queue.ready_documents()] == ["new"]
 
 
 def test_offline_waterfront_replay_uses_held_snapshot_and_never_extracts(conn, tmp_path, monkeypatch):
