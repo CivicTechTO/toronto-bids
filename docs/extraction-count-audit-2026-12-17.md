@@ -1,5 +1,7 @@
 # Cached submission count audit, December 17, 2026
 
+[December 18 supplement](extraction-count-audit-2026-12-18.md) adds seven decisions for newly cached Library reports. The figures below use only the December 17 release.
+
 The 11:27 UTC public SQLite release produced **2,168 warnings, 1,094 unresolved**. The previous audit left 2,164 unresolved. A warning means the cached response declares more submissions than it lists in `bids`. The count alone cannot establish missing bidders, prices, or model failures. This check uses no provider calls and changes no extracted facts.
 
 | Measure | Count |

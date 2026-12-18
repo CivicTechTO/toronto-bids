@@ -781,6 +781,26 @@ def _resolve_shared_counts(contracts, checked):
             checked[i]["resolved"] = True
 
 
+def load_count_reviews(paths):
+    """Combine dated evidence without silently replacing a decision or one of its fields."""
+    def unique(items):
+        result = dict(items)
+        if len(result) != len(items):
+            raise ValueError("Duplicate count review key or field")
+        return result
+
+    reviews = {}
+    for path in paths:
+        decisions = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=unique)
+        if not isinstance(decisions, dict):
+            raise ValueError("Count reviews must be an object keyed by review identity")
+        duplicates = reviews.keys() & decisions.keys()
+        if duplicates:
+            raise ValueError(f"Duplicate count review in {path}: {min(duplicates)}")
+        reviews.update(decisions)
+    return reviews
+
+
 def count_discrepancy_report(conn, *, reviews=None):
     """Read cached runtime shortfalls, binding every review to unchanged evidence.
 

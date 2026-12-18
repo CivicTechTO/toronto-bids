@@ -799,3 +799,64 @@ def test_count_cli_does_not_create_a_missing_database(tmp_path, monkeypatch, cap
     assert cli.main(["extraction-counts"]) == 1
     assert not missing.exists()
     assert "unable to open" in capsys.readouterr().err
+
+
+def test_count_review_supplements_keep_every_dated_decision(tmp_path, monkeypatch, capsys):
+    from toronto_bids import cli
+    from toronto_bids.store import db
+
+    monkeypatch.setattr(cli.config, "DB_PATH", tmp_path / "snapshot.sqlite")
+    first, second = tmp_path / "first.json", tmp_path / "second.json"
+    with db.connect(cli.config.DB_PATH) as conn:
+        db.init_db(conn)
+        value = extraction()
+        value["contracts"][0]["declared_submissions"] = 4
+        for n in [1, 2]:
+            conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES (?,?,?)",
+                         (f"https://example.org/{n}", str(n), "Four bids. Only Supplier Ltd. named."))
+            mark_extracted(conn, str(n), EXTRACTOR_VERSION, result_json=json.dumps(value))
+        one, two = count_discrepancy_report(conn)["findings"]
+    record = {"reason": "Only one supplier is named.", "disposition": "published_subset",
+              "evidence": ["Only Supplier Ltd. named."]}
+    first.write_text(json.dumps({one["review_key"]: record}))
+    second.write_text(json.dumps({two["review_key"]: record}))
+    report = tmp_path / "counts.json"
+    args = ["extraction-counts", "--out", str(report), "--reviews", str(first)]
+    assert cli.main(args) == 1
+    assert json.loads(report.read_text())["unresolved"] == 1
+    args.extend(["--reviews", str(second)])
+    assert cli.main(args) == 0
+    assert json.loads(report.read_text())["unresolved"] == 0
+
+    published = report.read_bytes()
+    second.write_text(json.dumps({one["review_key"]: dict(record, reason="Revised")}))
+    assert cli.main(args) == 1
+    assert "Duplicate count review" in capsys.readouterr().err
+    assert report.read_bytes() == published
+    second.write_text("[]")
+    assert cli.main(args) == 1
+    assert "must be an object" in capsys.readouterr().err
+    assert report.read_bytes() == published
+    second.write_text('{"repeated": {}, "repeated": {}}')
+    assert cli.main(args) == 1
+    assert "Duplicate count review" in capsys.readouterr().err
+    assert report.read_bytes() == published
+
+
+def test_december_18_supplement_binds_only_seven_new_library_count_subsets():
+    base = Path(__file__).resolve().parents[2] / "docs/research"
+    prior = json.loads((base / "runtime-count-reviews-2026-12-17.json").read_text())
+    updates = json.loads((base / "runtime-count-reviews-2026-12-18.json").read_text())
+    assert len(updates) == 7 and not prior.keys() & updates.keys()
+    assert sum(v["flag"]["declared"] for v in updates.values()) == 45
+    assert sum(v["flag"]["actual"] for v in updates.values()) == 8
+    assert sum(len(v["evidence"]) for v in updates.values()) == 26
+    for key, review in updates.items():
+        assert review["url"].startswith("https://cdn-web-main.bibliocms.com/")
+        assert review["disposition"] == "published_subset"
+        assert key == identity({k: review[k] for k in ("document_sha256", "prompt_version", "response_sha256", "flag")})
+        names = review.get("named_bidders") or [review["named_bidder"]]
+        assert len(names) == review["flag"]["actual"]
+        assert all(any(name in quote for quote in review["evidence"]) for name in names)
+        assert len(review["text_sha256"]) == 64
+        assert len(review["evidence"]) == len(review["evidence_pages"]) and min(review["evidence_pages"]) > 0

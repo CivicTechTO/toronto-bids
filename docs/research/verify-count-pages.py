@@ -58,9 +58,12 @@ def verify(reviews, directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="Directory of <sha256>.pdf files")
+    parser.add_argument("--date", choices=["2026-12-17", "2026-12-18"], default="2026-12-17",
+                        help="Verify the original audit or the December 18 supplement")
     args = parser.parse_args()
-    source = Path(__file__).with_name("runtime-count-reviews-2026-12-17.json")
+    source = Path(__file__).with_name(f"runtime-count-reviews-{args.date}.json")
     totals = verify(json.loads(source.read_text(encoding="utf-8")), args.directory.resolve())
-    if totals != (263, 6624, 5334):
-        raise ValueError(f"Incomplete 2026-12-17 evidence set {totals}")
+    expected = {"2026-12-17": (263, 6624, 5334), "2026-12-18": (7, 27, 26)}
+    if totals != expected[args.date]:
+        raise ValueError(f"Incomplete {args.date} evidence set {totals}")
     print(f"Verified {totals[2]} passages across {totals[0]} PDFs containing {totals[1]} pages.")
