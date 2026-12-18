@@ -74,6 +74,14 @@ _CONFLICT_TARGETS = {
 PERMANENT_HTTP_STATUSES = frozenset({404, 410})
 
 
+# A dead URL with no bytes will never acquire an extraction. Keep pending
+# replacements protected, including transient failures with no digest yet.
+RETRYABLE_PDF = (
+    "(sha256 IS NOT NULL OR http_status IS NULL OR http_status NOT IN "
+    f"({','.join(map(str, sorted(PERMANENT_HTTP_STATUSES)))}))"
+)
+
+
 # Published table set shared by export and counts().
 EXPORT_TABLES = [
     "solicitation",

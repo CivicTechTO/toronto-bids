@@ -874,3 +874,31 @@ def test_extract_and_backfill_failure_reporting(conn, monkeypatch, client_factor
         if expected_failures:
             assert sum(m.startswith("  FAILED") for m in logged) == 2
             assert any("2 errors, 0 count flags" in m for m in logged)
+
+
+@pytest.mark.parametrize("digest,status", [("new", None), (None, None), (None, 503)])
+def test_committee_sweep_waits_for_all_parent_reports(conn, digest, status):
+    for i in range(2):
+        _cache_doc(conn, url=f"https://example.com/{i}.pdf", kind="committee_award", sha=f"s{i}", doc_num="1111111111",
+                   extraction={"contracts": [{"reference": f"RFT 123456789{i}", "bids": [{"supplier_name": f"Bid {i}"}]}]})
+    backfill_from_extraction(conn, "committee")
+    conn.execute("UPDATE background_pdf SET sha256=?, http_status=? WHERE sha256='s1'", (digest, status))
+    backfill_from_extraction(conn, "committee")
+    assert {r[0] for r in conn.execute("SELECT bidder_name_raw FROM bid")} == {"Bid 0", "Bid 1"}
+    conn.execute("UPDATE background_pdf SET sha256='new', http_status=NULL WHERE url='https://example.com/1.pdf'")
+    _cache_award_summary(conn, "new", EXTRACTOR_VERSION, "Corrected")
+    backfill_from_extraction(conn, "committee")
+    assert {r[0] for r in conn.execute("SELECT bidder_name_raw FROM bid")} == {"Bid 0", "Corrected"}
+
+
+@pytest.mark.parametrize("code", [404, 410])
+def test_dead_pdf_cannot_block_a_committee_price_correction(conn, code):
+    _insert_pdf(conn, url="https://example.com/report", sha="report", kind="committee_award", doc_num="1234567890")
+    _insert_pdf(conn, url="https://example.com/gone", sha=None, kind="committee_award",
+                doc_num="2222222222")
+    conn.execute("UPDATE background_pdf SET http_status=? WHERE sha256 IS NULL", (code,))
+    for amount in ("$100", "$110"):
+        extraction = {"contracts": [{"bids": [{"supplier_name": "Firm", "amount_raw": amount}]}]}
+        mark_extracted(conn, "report", EXTRACTOR_VERSION, json.dumps(extraction))
+        backfill_from_extraction(conn, "committee")
+        assert [r[0] for r in conn.execute("SELECT bid_price FROM bid")] == [amount]

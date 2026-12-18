@@ -7,7 +7,7 @@ import httpx
 
 from toronto_bids.batch_extraction import ExtractionPending
 from toronto_bids.extract import EXTRACTOR_VERSION
-from toronto_bids.store.db import get_extraction, is_extracted, mark_extracted
+from toronto_bids.store.db import RETRYABLE_PDF, get_extraction, is_extracted, mark_extracted
 
 CORPORA = {
     "ttc_tmmis": "kind='agency_board' AND url LIKE '%/legdocs/mmis/%/ttc/%'",
@@ -532,7 +532,17 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
             if not derived:
                 log(f"  backfill {corpus}: nothing derived for {table}, existing rows kept")
                 continue
-            rebuild_rows(conn, derived, scope="source = ?", params=(source,))
+            scope, params = "source = ?", (source,)
+            if corpus == "committee":
+                # One parent report can cover several document numbers. Its old
+                # bids are safe to retire only once every replacement is ready.
+                scope += (
+                    f" AND NOT EXISTS (SELECT 1 FROM background_pdf bp WHERE {sql_where}"
+                    f" AND {RETRYABLE_PDF} AND NOT EXISTS (SELECT 1 FROM extraction_cache ec"
+                    " WHERE ec.sha256=bp.sha256 AND ec.extractor_version=?))"
+                )
+                params += (EXTRACTOR_VERSION,)
+            rebuild_rows(conn, derived, scope=scope, params=params)
         for r in solicitations:
             upsert_row(conn, r, overwrite=False)
         conn.commit()
