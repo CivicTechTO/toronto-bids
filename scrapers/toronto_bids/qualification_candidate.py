@@ -19,8 +19,10 @@ import re
 
 from toronto_bids.claude import DEFAULT_MODEL, EXTRACTION_SCHEMA, extraction_request
 from toronto_bids.extract import EXTRACTOR_VERSION, build_prompt, validate_extraction
-from toronto_bids.qualification import _evaluate, _text, digest, identity, load_cohort, qualification_report
-from toronto_bids.qualification_comparison import _normal_name, _unpriced_checks
+from toronto_bids.qualification import (
+    _evaluate, _text, digest, identity, load_cohort, load_count_reviews, qualification_report,
+)
+from toronto_bids.qualification_comparison import _normal_name
 from toronto_bids.qualification_trials import prepare_trials
 
 
@@ -41,6 +43,8 @@ def _build_candidate_schema():
 
 
 CANDIDATE_SCHEMA = _build_candidate_schema()
+BID_ROW = 'bid_row_v2'
+_VERBATIM = 'verbatim_v1'
 
 CANDIDATE_CLARIFICATIONS = """SOURCE-RELATION CLARIFICATIONS FOR THIS EVALUATION:
 
@@ -61,9 +65,12 @@ allocation, upset limit, combined ceiling, contingency, option-year total, annua
 service-spending forecast, funding budget or estimated demand is not a submitted
 price. Unallocated forecasts/shared limits are not individual award values either.
 For every entry in bids:
-- If amount_raw is non-null, set amount_evidence to the verbatim literal passage
-  from the document text containing the exact amount_raw string and establishing
-  it as that bidder's submitted bid/tender price (not an award or upset limit).
+- If amount_raw is non-null, quote the bidder's actual row or submission sentence
+  in amount_evidence. Include the bidder name and exact price together, including
+  wrapped lines. A column heading alone cannot establish the price. In a table
+  with "Tender Price Received" and "Recommended Contract Price", use the former
+  for bids and reserve the latter for awards. Recheck the contract heading when
+  the same firm bids on several contracts.
 - If no submitted bid price is published for that bidder, set amount_raw to null
   and amount_evidence to "". Never copy an award value or "for up to" award ceiling
   into bids[].amount_raw unless the document explicitly states that exact figure
@@ -71,14 +78,20 @@ For every entry in bids:
 Choose the stated initial-term award rather than an optional-renewal or
 total-potential figure. Keep explicit per-supplier allocations distinct from
 whole-tender prices and shared limits.
+When a Contract Award Value gives a total followed by a breakdown, preserve the
+printed total. For example, "$110,000 ($100,000 plus $10,000 contingency)" means
+award amount_raw "$110,000" and contingency_raw "$10,000". Never add a separate
+contingency authorization to a printed base award or compute an unstated total.
 
 3. Tax basis (amount_basis) is strictly local to the clause or column heading
 governing that specific amount. Read tax qualifiers in column headings and
 narrative, not only beside a number:
-- Use plus_HST ONLY when that amount's own clause/heading explicitly states
-  plus/excluding/excl. HST.
-- Use net_of_taxes ONLY when explicitly net of all applicable taxes.
-- Use including_HST ONLY when HST inclusion is explicit.
+- "Bid Price Excluding HST and Contingency", "Excl. HST", "Fee (Plus HST)"
+  and an award's own "(excluding HST)" all establish plus_HST. A qualifier
+  still applies when it wraps onto another line in the same column.
+- "net of all applicable taxes and charges" means net_of_taxes. This wording
+  explicitly establishes the net basis even without the letters HST.
+- "Bid Price (Incl. HST)" and "including HST" mean including_HST.
 - Generic wording such as "plus applicable taxes" or "including applicable taxes"
   (without naming HST), or pre-HST "net of G.S.T.", MUST be unknown. NEVER infer
   plus_HST on an award from a separate bid table or another amount in the document.
@@ -94,6 +107,11 @@ the bidder did not meet mandatory/technical requirements or specifications (for
 example, failing a minimum technical threshold). Keep a category-specific
 disqualification attached to that participation only. Do not mark every listed
 firm compliant just because the contract has a winner.
+"The firm recommended for award is the lowest bidder meeting specifications"
+establishes compliant for the named recommended bidder. A complete list of
+five firms with exactly two marked as failing and an explicit statement that
+three passed the technical threshold establishes compliant for the other three,
+including losing firms. A partial list or a bare count cannot establish this.
 
 5. The prequalified array means prequalification-ONLY firms: strictly exclude any
 firm that proceeded to invited_to_tender or bids. Never repeat a firm from
@@ -148,7 +166,107 @@ def _is_award_ceiling_quote(evidence_norm, amount_norm):
     return bool(pattern.search(evidence_norm))
 
 
-def validate_candidate_extraction(extraction, source_text):
+# The first price column is the only one this rule can verify. A later
+# recommendation column may have a different value for the same supplier.
+_PRICE_HEADING = re.compile(
+    r'\b(?:(?P<bid>bid price|bids received|tender price|total evaluated|proponent fee|price submissions)'
+    r'|^awards?(?=:?$)|award(?:ed)? (?:value|amount|price)|contract(?:or)? awards?|contract (?:amount|value)'
+    r'|(?:recommended|selected) (?:contract|supplier|amount|price)|upset limit)\b'
+)
+_PRINTED_REFERENCE = re.compile(r'\b(?:rf[qtp]|contract|tender)\s*(?:no\.?\s*#?|#)\s*((?=[\w-]*\d)[\w-]+)\b')
+_ROW_PREFIX = re.compile(r'^(?:\d+[.)] )?\** *')
+_PRICE = re.compile(r'(?:\$ ?)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)')
+_SUBMISSION = re.compile(r' submitted (?:a )?(?:bid|tender) (?:of|for)\b')
+
+
+def _source_rows(text, contracts):
+    """Track table headers and explicit reference boundaries within this input."""
+    lines = [_normal_name(s) for s in text.splitlines()]
+    references = {}
+    # A missing contract in the response must not make its prices available to
+    # another bidder table. Track explicit headings even for a single result.
+    scoped = len(contracts) > 1 or any(_PRINTED_REFERENCE.search(line) for line in lines)
+    if scoped:
+        for contract in contracts:
+            ref = contract.get('reference')
+            if ref:
+                # Printed headings can alternate between "RFQ No. 12345" and
+                # "Contract #12345" within a single report.
+                key = _normal_name(ref)
+                if match := _PRINTED_REFERENCE.fullmatch(key):
+                    key = match[1]
+                references[ref] = (key, re.compile(r'(?<![\w-])' + re.escape(key) + r'(?![\w-])'))
+
+    current, bid_table = None, None
+    for i, line in enumerate(lines):
+        printed = set(_PRINTED_REFERENCE.findall(line))
+        matches = [ref for ref, (key, pattern) in references.items() if pattern.search(line) and printed <= {key}]
+        if printed or matches:
+            current = matches[0] if len(matches) == 1 else None
+            bid_table = None
+        heading = _PRICE_HEADING.search(line)
+        if heading:
+            bid_table = bool(heading['bid'])
+        numbered_row = bid_table is None and re.match(r'^\d+[.)] ', line)
+        if not (bid_table or numbered_row or _SUBMISSION.search(line)):
+            continue
+        if scoped and current is None:
+            continue
+        yield current, lines[i - 1] if i else '', line, lines[i + 1] if i + 1 < len(lines) else ''
+
+
+def _quoted_bid_row(bid, reference, rows, source):
+    """Bind the quoted price to this supplier, allowing wrapped PDF table cells."""
+    name = _normal_name(bid['supplier_name'])
+    evidence = _normal_name(bid['amount_evidence'])
+    amount = _PRICE.fullmatch(_text(bid['amount_raw']))
+    if not amount or not name:
+        return False
+    # PDF extraction can put the currency symbol in a separate column. Match
+    # complete figures only, with no rounding or partial matches on digits.
+    symbol = r'\$ ?' if amount[0].startswith('$') else r'(?:\$ )?'
+    # A space may separate thousands or introduce a multiplier, currency or rate.
+    end = r'(?! (?:\d|[%/]|(?:thousand|million|billion|per|usd|cad|eur|u\.?s)\b))(?=$| |[*†‡]|[.,](?! *\d))'
+    price = symbol + re.escape(amount[1]) + end
+    amount_token = re.compile(r'(?<!\S)' + price)
+    for current, prior, line, following in rows:
+        if current is not None and current != reference:
+            continue
+        match = amount_token.search(line)
+        if not match:
+            continue
+        # A supplier name can wrap above and below a price-only line.
+        printed_lead = (line[:match.start()] or prior).rstrip()
+        lead = _ROW_PREFIX.sub('', printed_lead).rstrip(' *†‡')
+        sentence = _SUBMISSION.search(lead)
+        if sentence:
+            if (lead[:sentence.start()] == name and sentence.end() == len(lead)
+                    and evidence in source and lead + ' ' + match[0] in evidence):
+                return True
+            continue
+        if not lead or name not in (lead, lead + ' ' + following):
+            continue
+        core = r'(?:^| )(?:\d+[.)] )?\** *' + re.escape(lead) + r'[*†‡]* ' + re.escape(match[0]) + end
+        quoted = re.search(core, evidence)
+        # A header and row may both be literal despite intervening columns.
+        # Reject an invented prefix, including a longer, different supplier.
+        if not quoted or not (printed_lead + ' ' + match[0]).endswith(quoted[0].strip()):
+            continue
+        row_quote = evidence[quoted.start():].strip()
+        if row_quote not in source:
+            # A bidder may quote the corresponding asterisk note from beneath
+            # the table in parentheses. Verify both parts, including the marker.
+            row, _, note = row_quote.partition(' (* ')
+            if not (row.endswith('*') and row in source and note.endswith(')') and '* ' + note[:-1] in source):
+                continue
+        intro = evidence[:quoted.start()]
+        heading = _PRICE_HEADING.search(intro)
+        if not intro or (heading and heading['bid'] and intro in source):
+            return True
+    return False
+
+
+def validate_candidate_extraction(extraction, source_text, *, price_rule=BID_ROW):
     """Apply deterministic, source-bound validation to a raw candidate extraction.
 
     Returns (validated_extraction, interventions) without mutating `extraction`.
@@ -158,7 +276,10 @@ def validate_candidate_extraction(extraction, source_text):
     validate_extraction(extraction)
     validated = copy.deepcopy(extraction)
     interventions = []
-    source_norm = _text(source_text)
+    if price_rule not in (BID_ROW, _VERBATIM):
+        raise ValueError(f'Unknown candidate price rule: {price_rule}')
+    source_norm = _text(source_text) if price_rule == _VERBATIM else _normal_name(source_text)
+    rows = list(_source_rows(source_text, validated['contracts'])) if price_rule == BID_ROW else []
 
     kept_contracts = []
     for contract in validated['contracts']:
@@ -214,7 +335,11 @@ def validate_candidate_extraction(extraction, source_text):
             reason = None
             if not isinstance(evidence, str) or not evidence.strip():
                 reason = 'missing amount_evidence for non-null submitted bid price'
+            elif price_rule == BID_ROW:
+                if not _quoted_bid_row(bid, ref, rows, source_norm):
+                    reason = 'amount_evidence does not ground this supplier and submitted price in a source row'
             else:
+                # Keep the original rule for reproducing the frozen November campaign.
                 evidence_norm = _text(evidence)
                 if evidence_norm not in source_norm:
                     reason = 'amount_evidence is not a verbatim substring of source text'
@@ -281,6 +406,7 @@ def prepare_candidate_campaign(cohort_path, output_dir, *, campaign_id, prior_co
         'cohort_sha256': digest(cohort_path.read_bytes()),
         'prior_cohort_sha256s': prior_hashes,
         'base_prompt_version': EXTRACTOR_VERSION,
+        'price_rule': BID_ROW,
         'prompt_version': 'eval-' + digest(prefix.encode())[:12],
         'clarifications_sha256': digest(CANDIDATE_CLARIFICATIONS.encode()),
         'schema_sha256': identity(CANDIDATE_SCHEMA),
@@ -309,21 +435,49 @@ def prepare_candidate_campaign(cohort_path, output_dir, *, campaign_id, prior_co
     return manifest
 
 
-def summarize_candidate_campaign(root, *, prior_cohorts=()):
+def _review_counts(row, doc, attempt, root, reviews):
+    """Annotate only the count findings from the original, unprojected response."""
+    keys = {warning['review_key'] for warning in row['count_discrepancies']} & reviews.keys()
+    if not keys:
+        return
+    frozen = doc.get('count_reviews', {})
+    required = {'document_sha256', 'text_sha256', 'response_sha256', 'prompt_version',
+                'contract_index', 'flag', 'evidence_pages'}
+    for key in keys:
+        review = reviews[key]
+        if (key in frozen or not isinstance(review, dict) or not required <= review.keys()
+                or review.get('document') != doc['id']
+                or not review.get('url') or review['url'] != (doc.get('url') or doc.get('source_url'))):
+            raise ValueError(f'Invalid or conflicting candidate count review: {key}')
+
+    # Reuse the evaluator's exact count, supplier, page and response checks.
+    # The original qualification report, scores and trial files stay untouched.
+    supplement = {key: reviews[key] for key in keys}
+    checked = _evaluate(dict(doc, count_reviews={**frozen, **supplement}), attempt, root)
+    row['count_discrepancies'] = checked['count_discrepancies']
+
+
+def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, count_reviews=None):
     """Reproduce offline prompt-only vs evidence-backed validation measurements."""
     root = Path(root)
     manifest = json.loads((root / 'campaign.manifest').read_text())
+    if price_rule is None:
+        price_rule = manifest.get('price_rule', _VERBATIM)
+    if price_rule not in (_VERBATIM, BID_ROW):
+        raise ValueError(f'Unknown candidate price rule: {price_rule}')
     cohort_path = root / 'cohort.json'
     if digest(cohort_path.read_bytes()) != manifest['cohort_sha256']:
         raise ValueError('Frozen candidate cohort changed')
     cohort = load_cohort(cohort_path)
     docs = {d['id']: d for d in cohort['documents']}
     held_out = manifest['partitions']['held_out_new_corpora']
-    regression = manifest['partitions']['regression']
-    if set(held_out) & set(regression) or set(held_out) | set(regression) != set(docs):
+    memberships = {doc_id: name for name, ids in manifest['partitions'].items() for doc_id in ids}
+    if (sum(map(len, manifest['partitions'].values())) != len(docs)
+            or memberships != {key: doc['evaluation_partition'] for key, doc in docs.items()}):
         raise ValueError('Campaign partition membership changed')
 
-    for p in prior_cohorts:
+    prior_paths = {root / path for path in manifest['prior_cohort_sha256s']}
+    for p in prior_paths.union(prior_cohorts):
         p = Path(p)
         key = os.path.relpath(p.resolve(), root.resolve())
         expected_sha = manifest['prior_cohort_sha256s'].get(key)
@@ -340,44 +494,64 @@ def summarize_candidate_campaign(root, *, prior_cohorts=()):
     raw_rows = []
     validated_rows = []
     interventions_log = []
-    profiles = set()
-
+    priced_bids = 0
+    request_hashes = {}
+    planned = {(mode, repeat) for mode in ('sync', 'batch') for repeat in (1, 2)}
+    if manifest['modes'] != ['sync', 'batch'] or manifest['repeats'] != 2:
+        raise ValueError('Trial modes or repeats differ from the candidate plan')
     for path in paths:
         run = json.loads(path.read_text())
         if run['cohort_sha256'] != manifest['cohort_sha256']:
             raise ValueError('Trial label identity changed')
+        mode, repeat = run['mode'], run['repeat']
+        expected = [key for key, doc in docs.items() if repeat == 1 or doc.get('difficult')]
+        if ((mode, repeat) not in planned or run['campaign'] != manifest['id']
+                or run['id'] != f"{manifest['id']}-{mode}-{repeat}"
+                or run['selected_documents'] != expected):
+            raise ValueError('Trial identity or selections differ from the candidate plan')
+        planned.remove((mode, repeat))
         for row in by_run[run['id']]['documents']:
             doc_id = row['document']
             attempt = run['attempts'].get(doc_id)
+            if row['state'] == 'not_selected':
+                continue
+            observation = dict(run=run['id'], mode=run['mode'], repeat=run['repeat'], **row)
+            raw_rows.append(observation)
             if attempt is None:
+                validated_rows.append(observation)
                 continue
             p = attempt['provenance']
-            if (p.get('model') != manifest['model'] or p.get('effort') != manifest['effort']
+            if (p.get('mode') != mode or p.get('model') != manifest['model'] or p.get('effort') != manifest['effort']
                     or p.get('prompt_version') != manifest['prompt_version']
                     or p.get('schema_sha256') != manifest['schema_sha256']):
                 raise ValueError('Trial configuration differs from frozen candidate manifest')
-            profiles.add((p['prompt_version'], p['schema_sha256']))
-            raw_rows.append(dict(run=run['id'], mode=run['mode'], repeat=run['repeat'], **row))
-
-            if attempt['state'] == 'success':
+            request_hash = p.get('request_sha256')
+            if request_hash and request_hashes.setdefault(doc_id, request_hash) != request_hash:
+                raise ValueError(f'Inconsistent candidate request identity for {doc_id}')
+            if row['state'] == 'success':
+                if row.get('provenance_issues'):
+                    raise ValueError(f'Unverified candidate response provenance for {doc_id}: {row["provenance_issues"]}')
+                if count_reviews is not None:
+                    _review_counts(observation, docs[doc_id], attempt, root, count_reviews)
+                priced_bids += sum(b.get('amount_raw') is not None
+                                   for c in attempt['extraction']['contracts'] for b in c.get('bids', []))
                 source_text = (root / docs[doc_id]['text_path']).read_text()
-                validated_ext, interventions = validate_candidate_extraction(attempt['extraction'], source_text)
+                validated_ext, interventions = validate_candidate_extraction(
+                    attempt['extraction'], source_text, price_rule=price_rule,
+                )
                 if interventions:
                     interventions_log.append({
                         'run': run['id'], 'mode': run['mode'], 'repeat': run['repeat'],
                         'document': doc_id, 'interventions': interventions,
                     })
-                # Evaluate the validated projection using the same scorer.
-                validated_attempt = copy.deepcopy(attempt)
-                validated_attempt['extraction'] = validated_ext
-                validated_attempt['provenance']['response_sha256'] = identity(validated_ext)
-                v_row = _evaluate(docs[doc_id], validated_attempt, root)
+                # Never replace the raw model response identity with that of the projection.
+                v_row = _evaluate(docs[doc_id], attempt, root, projection=validated_ext)
                 validated_rows.append(dict(run=run['id'], mode=run['mode'], repeat=run['repeat'], **v_row))
             else:
-                validated_rows.append(dict(run=run['id'], mode=run['mode'], repeat=run['repeat'], **row))
+                validated_rows.append(observation)
 
-    if len(profiles) != 1:
-        raise ValueError('Campaign must use one isolated candidate prompt/schema profile')
+    if planned or len(raw_rows) != manifest['planned_requests']:
+        raise ValueError('Trial selections differ from the frozen candidate plan')
 
     def aggregate(selected):
         scored = [r for r in selected if r['state'] == 'success' and 'metrics' in r]
@@ -406,10 +580,18 @@ def summarize_candidate_campaign(root, *, prior_cohorts=()):
                 aggregate(selected),
                 by_mode={mode: aggregate([r for r in selected if r['mode'] == mode]) for mode in manifest['modes']},
             )
-        return {'total': aggregate(rows), 'partitions': partitions}
+        view = {'total': aggregate(rows), 'partitions': partitions}
+        if price_rule == BID_ROW:
+            view['by_corpus'] = {
+                corpus: aggregate([r for r in rows if r['corpus'] == corpus])
+                for corpus in sorted({d['corpus'] for d in docs.values()})
+            }
+        return view
 
     ids = [r['provenance'].get('response_id') for r in raw_rows if r['state'] == 'success']
-    return {
+    if len(ids) != len(set(ids)):
+        raise ValueError('Every successful trial requires an independent response ID')
+    summary = {
         'campaign': manifest['id'],
         'cohort_sha256': manifest['cohort_sha256'],
         'prompt_version': manifest['prompt_version'],
@@ -424,3 +606,41 @@ def summarize_candidate_campaign(root, *, prior_cohorts=()):
         'production_qualified': report['qualified'],
         'limitations': manifest['limitations'],
     }
+    if price_rule == BID_ROW:
+        summary['price_rule'] = price_rule
+        summary['submitted_prices'] = priced_bids
+    if price_rule == BID_ROW or count_reviews is not None:
+        # Keep reviews bound to the actual model response, never the projection.
+        summary['count_reviews'] = [
+            {key: row[key] for key in ('run', 'document', 'count_discrepancies', 'count_declaration_errors')}
+            for row in raw_rows if row.get('count_discrepancies') or row.get('count_declaration_errors')
+        ]
+        summary['unresolved_adjudications'] = {
+            corpus: data['unresolved_adjudications'] for corpus, data in report['corpora'].items()
+            if data['unresolved_adjudications']
+        }
+    if count_reviews is not None:
+        warnings = [f for row in summary['count_reviews'] for f in row['count_discrepancies']]
+        keys = {f['review_key'] for f in warnings}
+        resolved = sum(f['resolved'] for f in warnings)
+        summary['count_review_summary'] = {
+            'warnings': len(warnings), 'distinct_keys': len(keys), 'resolved': resolved,
+            'unresolved': len(warnings) - resolved,
+            'declaration_errors': sum(len(r['count_declaration_errors']) for r in summary['count_reviews']),
+            'unused_review_keys': sorted(count_reviews.keys() - keys),
+        }
+    return summary
+
+
+if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser(description='Replay a frozen candidate campaign offline, writing only to stdout.')
+    parser.add_argument('campaign', type=Path)
+    parser.add_argument('--price-rule', choices=(_VERBATIM, BID_ROW), help='Override the original validation rule')
+    parser.add_argument('--reviews', type=Path, action='append',
+                        help='Show post-trial count decisions without altering scores. Repeat for disjoint files.')
+    args = parser.parse_args()
+    reviews = load_count_reviews(args.reviews) if args.reviews else None
+    result = summarize_candidate_campaign(args.campaign, price_rule=args.price_rule, count_reviews=reviews)
+    print(json.dumps(result, indent=2, ensure_ascii=False))

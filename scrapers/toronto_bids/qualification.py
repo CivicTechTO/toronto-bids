@@ -8,6 +8,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import re
 
 from toronto_bids.extract import validate_extraction
 from toronto_bids.extraction import CORPORA, check_declared_counts
@@ -304,7 +305,7 @@ def _provenance(doc, attempt, extraction, text):
     return issues
 
 
-def _evaluate(doc, attempt, base):
+def _evaluate(doc, attempt, base, *, projection=None):
     row = {"document": doc["id"], "corpus": doc["corpus"],
            "scope_complete": doc.get('scope_complete', True),
            "input_scope": doc.get('input_scope', 'selected document'),
@@ -325,6 +326,9 @@ def _evaluate(doc, attempt, base):
     try:
         extraction = attempt["extraction"]
         row["provenance_issues"] = _provenance(doc, attempt, extraction, (base / doc["text_path"]).read_text())
+        if projection is not None:
+            extraction = projection
+            row['projection_sha256'] = identity(projection)
         source_errors = []
         if doc['corpus'] == 'waterfront':
             actual, source_errors = waterfront_relationships(doc, extraction, base)
@@ -366,18 +370,21 @@ def _evaluate(doc, attempt, base):
         row["contract_omissions"] = list((expected_refs - actual_refs).elements())
         row["contract_extras"] = list((actual_refs - expected_refs).elements())
         row["count_discrepancies"] = []
-        flags = check_declared_counts(extraction)
+        # Count reviews always describe the original response, even when
+        # relationship scoring uses a separately validated projection.
+        response = attempt["extraction"]
+        flags = _count_review_flags(response)
         row['source_count_checks'] = []
         row['count_declaration_errors'] = []
         for source_count in doc.get('source_counts', []):
             reference, expected = source_count['reference'], source_count['submissions']
-            contracts = [c for c in extraction['contracts']
+            contracts = [(i, c) for i, c in enumerate(response['contracts'])
                          if aliases.get(_text(c.get('reference')), _text(c.get('reference'))) == reference]
             if len(contracts) != 1:
                 row['source_count_checks'].append({'reference': reference, 'expected': expected,
                                                  'state': 'contract_missing_or_ambiguous'})
                 continue
-            contract = contracts[0]
+            index, contract = contracts[0]
             actual = len(contract.get('bids', []))
             declaration = contract.get('declared_submissions')
             row['source_count_checks'].append({'reference': reference, 'expected': expected,
@@ -387,16 +394,21 @@ def _evaluate(doc, attempt, base):
                                                        'expected': expected, 'model_declaration': declaration})
             flag = {'reference': reference, 'declared': expected, 'actual': actual, 'delta': actual - expected}
             already_flagged = any(aliases.get(_text(f['reference']), _text(f['reference'])) == reference
-                                  and f['declared'] == expected and f['actual'] == actual for f in flags)
+                                  and f['declared'] == expected and f['actual'] == actual for _, f in flags)
             if actual < expected and not already_flagged:
-                flags.append({**flag, 'basis': 'independent_source'})
-        for flag in flags:
+                flags.append((index, {**flag, 'basis': 'independent_source'}))
+        for index, flag in flags:
             # Reviews bind the source, response, reference and exact counts. A changed
             # response cannot silently inherit a previous subset justification.
-            key = identity({"text_sha256": doc["text_sha256"],
-                            "response_sha256": identity(extraction), "flag": flag})
+            binding = {"text_sha256": doc["text_sha256"], "response_sha256": identity(response), "flag": flag}
+            key = identity(binding)
             review = doc.get("count_reviews", {}).get(key)
-            resolved = count_review_resolved(review, (base / doc["text_path"]).read_text())
+            resolved = count_review_resolved(
+                review, (base / doc["text_path"]).read_text(), contract=response['contracts'][index],
+                multiple_contracts=len(response["contracts"]) > 1, contract_index=index,
+                document_sha256=doc.get('document_sha256'),
+                prompt_version=row['provenance'].get('prompt_version'), **binding,
+            )
             row["count_discrepancies"].append({**flag, "review_key": key,
                                                "review": review, "resolved": resolved})
     except QualificationEvidenceError as exc:
@@ -546,12 +558,247 @@ def qualification_report(cohort_path, run_paths):
                           and r.get('dispatch') != 'prepared' for r in all_rows)}}
 
 
-def count_review_resolved(review, text):
-    return bool(isinstance(review, dict) and isinstance(review.get("reason"), str) and review["reason"].strip()
-                and isinstance(review.get("evidence"), list) and review["evidence"]
-                and review.get("disposition") in {"published_subset", "unpublished_bidders"}
-                and all(isinstance(q, str) and q.strip() and _text(q) in _text(text)
-                        for q in review["evidence"]))
+def _count_review_flags(extraction):
+    """Distinguish repeated shortfalls without invalidating unique legacy reviews."""
+    indexed = [(index, flag) for index, contract in enumerate(extraction["contracts"])
+               for flag in check_declared_counts({"contracts": [contract]})]
+    counts = Counter(identity(flag) for _, flag in indexed)
+    # References can repeat or be absent. The full response hash already binds
+    # contract order, so its zero-based index distinguishes even identical rows.
+    return [(index, {**flag, "contract_index": index} if counts[identity(flag)] > 1 else flag)
+            for index, flag in indexed]
+
+
+def _page_contains(page, quote):
+    """A quote must not turn 1234 or 123-PP into an apparent reference to 123."""
+    phrase = _text(quote)
+    start = r"(?<![\w‐‑–-])" if phrase[0].isalnum() else ""
+    end = r"(?![\w‐‑–-])" if phrase[-1].isalnum() else ""
+    return re.search(start + re.escape(phrase) + end, _text(page)) is not None
+
+
+def _quotes_reference(reference, quote):
+    """Keep the call type and complete identifiers in order within one passage."""
+    def words(value):
+        return re.findall(r"[^\W_]+(?:-[^\W_]+)*-?", re.sub("[‐‑–]", "-", value.casefold()))
+
+    # A meeting date can interrupt a City call and contract number. Other
+    # columns can interrupt a project title or a hyphenated code at a line break.
+    wanted = words(reference)
+    tokens = iter(words(quote))
+    for word in wanted:
+        for token in tokens:
+            if token == word:
+                break
+            if token.endswith("-") and word.startswith(token):
+                word = word[len(token):]  # e.g. "25061-" followed by "PP" on the next line
+        else:
+            return False
+    return bool(wanted)
+
+
+def _wrapped_vendor(review, text, reference):
+    """Read the named supplier from a quoted row of a fixed-width PDF transcript."""
+    column = review["vendor_column"]
+    if not isinstance(column, dict) or not review.get("text_sha256") or not review.get("evidence_pages"):
+        return False
+    fields = ("page", "first_line", "last_line", "start", "stop")
+    if any(type(column.get(k)) is not int for k in fields):
+        return False
+    # Physical pages and lines start at one. Column positions use Python slices.
+    page, first, last, start, stop = (column[k] for k in fields)
+    if page not in review["evidence_pages"] or not 0 <= start < stop:
+        return False
+    lines = text.split("\f")[page - 1].splitlines()
+    if not 1 <= first <= last <= len(lines):
+        return False
+    row = lines[first - 1:last]
+    return ((not reference or _quotes_reference(reference, " ".join(row)))
+            and _text(" ".join(line[start:stop] for line in row)) == review.get("named_bidder")
+            and any(p == page and _text(quote) == _text(" ".join(row))
+                    for p, quote in zip(review["evidence_pages"], review["evidence"])))
+
+
+def _minutes_evidence(review, text, url, parent):
+    """Bind a Police Board report slice to its original minutes and physical pages."""
+    if (parent is None or not isinstance(url, str) or review.get("url") != url
+            or "url_aliases" in review or not review.get("evidence_pages")
+            or not review.get("text_sha256") or review.get("document_sha256") != review["text_sha256"]):
+        return False
+    match = re.fullmatch(r"https://tpsb\.ca/[^?#\s]+\.pdf#page=([1-9][0-9]*)", url)
+    sha, full_text = parent
+    if (not match or not isinstance(sha, str) or not re.fullmatch("[0-9a-f]{64}", sha)
+            or full_text is not None and not isinstance(full_text, str)
+            or review.get("minutes_pdf_sha256") != sha):
+        return False
+    numbers = review.get("minutes_pdf_pages")
+    if not isinstance(numbers, list) or len(numbers) != len(review["evidence"]):
+        return False
+    # The archive normally holds a digest-only parent. The slice's added
+    # meeting header cannot establish a quotation on its first PDF page.
+    first_page = text.partition("\f")[0]
+    if first_page.startswith("Toronto Police Service Board — Public Minutes"):
+        first_page = first_page.partition("\n\n")[2]
+    pages = full_text.split("\f") if full_text is not None else None
+    for local, physical, quote in zip(review["evidence_pages"], numbers, review["evidence"]):
+        if type(physical) is not int or str(physical - local + 1) != match[1]:
+            return False
+        if local == 1 and _text(quote) not in _text(first_page):
+            return False
+        if pages is not None and (physical > len(pages) or _text(quote) not in _text(pages[physical - 1])):
+            return False
+    return True
+
+
+def _report_evidence(source, record, primary_url, primary_sha):
+    """A second publication can confirm an ambiguous count without a model response."""
+    if not isinstance(source, dict) or record is None:
+        return False
+    url, sha, text = record
+    if (not isinstance(url, str) or not url.strip() or url == primary_url or source.get("url") != url
+            or not isinstance(sha, str) or not re.fullmatch("[0-9a-f]{64}", sha)
+            or sha == primary_sha or source.get("document_sha256") != sha
+            or not isinstance(text, str) or source.get("text_sha256") != digest(text.encode())):
+        return False
+    pages = text.split("\f")
+    positions, quotes = source.get("evidence_pages"), source.get("evidence")
+    return (isinstance(positions, list) and isinstance(quotes, list) and len(positions) == len(quotes) > 0
+            and all(type(page) is int and 1 <= page <= len(pages)
+                    and isinstance(quote, str) and quote.strip() and _page_contains(pages[page - 1], quote)
+                    for page, quote in zip(positions, quotes)))
+
+
+def count_review_resolved(review, text, *, contract=None, multiple_contracts=False, minutes_parent=None,
+                          supporting_record=None, **binding):
+    # A new transcript of the same PDF may reveal names outside the quoted passages.
+    if not isinstance(review, dict) or not isinstance(text, str):
+        return False
+    if "text_sha256" in review and review["text_sha256"] != digest(text.encode()):
+        return False
+    # Legacy reviews carry only the key. When a review also states its source
+    # or contract identity, a copied key cannot excuse contradictory evidence.
+    url = binding.get("url")
+    if "supporting_report" in review:
+        if (not review.get("evidence_pages") or not review.get("text_sha256") or review.get("url") != url
+                or not _report_evidence(review["supporting_report"], supporting_record, url,
+                                        binding.get("document_sha256"))):
+            return False
+    if "url_aliases" in review:
+        # Multiple archive links can point at identical PDF bytes. The key
+        # still binds the response and the full transcript must be identical.
+        aliases = review["url_aliases"]
+        primary = review.get("url")
+        if (not isinstance(primary, str) or not primary or not isinstance(aliases, list) or not aliases
+                or not all(isinstance(url, str) and url.strip() for url in aliases)
+                or len(set(aliases)) != len(aliases) or primary in aliases
+                or not review.get("text_sha256") or not review.get("evidence_pages")
+                or binding.get("url") not in [primary, *aliases]):
+            return False
+        binding.pop("url")
+    if any(identity(review[k]) != identity(v) for k, v in binding.items() if k in review):
+        return False
+    quotes = review.get("evidence")
+    if not (isinstance(review.get("reason"), str) and review["reason"].strip()
+            and isinstance(quotes, list) and quotes
+            and review.get("disposition") in ("published_subset", "unpublished_bidders")
+            and all(isinstance(q, str) and q.strip() and _text(q) in _text(text) for q in quotes)):
+        return False
+    if "evidence_pages" in review:
+        pages, numbers = text.split("\f"), review["evidence_pages"]
+        if not (isinstance(numbers, list) and len(numbers) == len(quotes)
+                and all(type(n) is int and 1 <= n <= len(pages) and _page_contains(pages[n - 1], q)
+                        for n, q in zip(numbers, quotes))):
+            return False
+        if not isinstance(contract, dict):
+            return False
+        if contract.get("bids"):
+            if "named_bidder" not in review and "named_bidders" not in review:
+                return False
+        elif review["disposition"] != "unpublished_bidders":
+            return False
+    if ("minutes_pdf_sha256" in review or "minutes_pdf_pages" in review
+            or isinstance(url, str) and "#page=" in url):
+        if not _minutes_evidence(review, text, url, minutes_parent):
+            return False
+    # One bidder can appear against several calls in the same document.
+    # Keep legacy key-only decisions, but require a quoted reference when
+    # a structured review identifies a contract in a multi-contract report.
+    reference = None
+    if multiple_contracts and any(k in review for k in ("flag", "contract_index", "evidence_pages",
+                                                        "named_bidder", "named_bidders")):
+        if not isinstance(contract, dict):
+            return False
+        reference = contract.get("reference")
+        if reference is not None and not isinstance(reference, str):
+            return False
+        if reference and "vendor_column" not in review and not any(_quotes_reference(reference, q) for q in quotes):
+            return False
+    if any(k in review for k in ("named_bidder", "named_bidders", "vendor_column")):
+        if review["disposition"] != "published_subset" or not isinstance(contract, dict):
+            return False
+        if "named_bidders" in review:
+            # A report can name several proponents at closing while withholding
+            # others. Verify the complete named subset in cached response order.
+            names = review["named_bidders"]
+            if ("named_bidder" in review or "vendor_column" in review
+                    or not review.get("evidence_pages") or not review.get("text_sha256")
+                    or not isinstance(names, list) or len(names) < 2):
+                return False
+        else:
+            names = [review.get("named_bidder")]
+        if (not all(isinstance(name, str) and name.strip() for name in names)
+                or len(set(names)) != len(names)
+                or [b["supplier_name"] for b in contract.get("bids", [])] != names):
+            return False
+        if "vendor_column" in review:
+            return _wrapped_vendor(review, text, reference)
+        return all(any(_page_contains(q, name) for q in quotes) for name in names)
+    return True
+
+
+def _resolve_shared_counts(contracts, checked):
+    """Require the same documented call total across every one-bid part."""
+    for ref in {contracts[i].get("reference") for i in checked}:
+        if not ref:
+            continue
+        parts = [i for i, c in enumerate(contracts) if c.get("reference") == ref]
+        if len(parts) < 2 or any(i not in checked or contracts[i].get("stage") != "single_stage"
+                                 or contracts[i].get("declared_submissions") != len(parts) for i in parts):
+            continue
+        reviews = [checked[i]["review"] for i in parts]
+        required = {"flag", "contract_index", "url", "document_sha256", "prompt_version", "response_sha256",
+                    "text_sha256", "evidence_pages", "named_bidder", "count_quote"}
+        if any(not required.issubset(r) or "vendor_column" in r for r in reviews):
+            continue
+        common = {identity({k: v for k, v in r.items() if k not in {"flag", "contract_index", "named_bidder"}})
+                  for r in reviews}
+        names = {_text(r["named_bidder"]) for r in reviews}
+        quote = reviews[0]["count_quote"]
+        if (len(common) != 1 or len(names) != len(parts) or quote not in reviews[0]["evidence"]
+                or not re.fullmatch(rf"Number of Bids:\s*\w+\s*\({len(parts)}\)", quote, re.IGNORECASE)):
+            continue
+        for i in parts:
+            checked[i]["resolved"] = True
+
+
+def load_count_reviews(paths):
+    """Combine dated evidence without silently replacing a decision or one of its fields."""
+    def unique(items):
+        result = dict(items)
+        if len(result) != len(items):
+            raise ValueError("Duplicate count review key or field")
+        return result
+
+    reviews = {}
+    for path in paths:
+        decisions = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=unique)
+        if not isinstance(decisions, dict):
+            raise ValueError("Count reviews must be an object keyed by review identity")
+        duplicates = reviews.keys() & decisions.keys()
+        if duplicates:
+            raise ValueError(f"Duplicate count review in {path}: {min(duplicates)}")
+        reviews.update(decisions)
+    return reviews
 
 
 def count_discrepancy_report(conn, *, reviews=None):
@@ -575,14 +822,40 @@ def count_discrepancy_report(conn, *, reviews=None):
         url, sha256, text, raw = row
         try:
             result = validate_extraction(json.loads(raw))
-            for flag in check_declared_counts(result):
-                key = identity({"document_sha256": sha256, "prompt_version": EXTRACTOR_VERSION,
-                                "response_sha256": identity(result), "flag": flag})
+            flags = _count_review_flags(result)
+            if not flags:
+                continue
+            response_sha256 = identity(result)
+            shared = {}
+            for index, flag in flags:
+                binding = {"document_sha256": sha256, "prompt_version": EXTRACTOR_VERSION,
+                           "response_sha256": response_sha256, "flag": flag}
+                key = identity(binding)
                 review = reviews.get(key)
-                findings.append({"url": url, "document_sha256": sha256,
-                                 "prompt_version": EXTRACTOR_VERSION, **flag,
-                                 "review_key": key, "review": review,
-                                 "resolved": count_review_resolved(review, text or "")})
+                parent = None
+                if review and "#page=" in url:
+                    parent = conn.execute("SELECT sha256,text FROM background_pdf WHERE url=?",
+                                          (url.partition("#")[0],)).fetchone()
+                supporting = review.get("supporting_report") if isinstance(review, dict) else None
+                record = None
+                if isinstance(supporting, dict) and isinstance(supporting.get("url"), str):
+                    record = conn.execute("SELECT url,sha256,text FROM background_pdf WHERE url=?",
+                                          (supporting["url"],)).fetchone()
+                # A whole-call declaration is never resolved by one partial review.
+                # First verify each published subset, then require the complete group.
+                grouped = isinstance(review, dict) and review.get("disposition") == "shared_declaration"
+                resolved = count_review_resolved(
+                    dict(review, disposition="published_subset") if grouped else review,
+                    text, contract=result["contracts"][index], contract_index=index, url=url,
+                    multiple_contracts=len(result["contracts"]) > 1, minutes_parent=parent,
+                    supporting_record=record, **binding,
+                )
+                finding = {"url": url, "document_sha256": sha256, "prompt_version": EXTRACTOR_VERSION,
+                           **flag, "review_key": key, "review": review, "resolved": resolved and not grouped}
+                if grouped and resolved:
+                    shared[index] = finding
+                findings.append(finding)
+            _resolve_shared_counts(result["contracts"], shared)
         except (ValueError, TypeError, KeyError) as exc:
             malformed.append({"url": url, "reason": str(exc)})
     return {"reviewed_cache_documents": len(rows), "findings": findings, "malformed": malformed,
