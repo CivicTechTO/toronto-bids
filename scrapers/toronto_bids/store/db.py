@@ -53,9 +53,9 @@ _TABLES = {
     AgencySolicitation: ("agency_solicitation", ["buyer_id", "native_ref"]),
     AgencyAward: (
         "agency_award",
-        ["buyer_id", "native_ref", "supplier_name_raw", "award_amount", "source"],
+        ["buyer_id", "native_ref", "supplier_name_raw", "award_amount", "source", "lot"],
     ),
-    AgencyBid: ("agency_bid", ["buyer_id", "native_ref", "bidder_name_raw", "source"]),
+    AgencyBid: ("agency_bid", ["buyer_id", "native_ref", "bidder_name_raw", "source", "lot"]),
 }
 
 # Expression-index conflict targets; must match the COALESCE unique indexes in schema.sql.
@@ -65,7 +65,8 @@ _CONFLICT_TARGETS = {
     "bid": "COALESCE(reference, ''), COALESCE(document_number, ''), bidder_name_raw, "
     "COALESCE(bid_price, ''), source",
     "agency_award": "buyer_id, native_ref, COALESCE(supplier_name_raw, ''), "
-    "COALESCE(award_amount, ''), source",
+    "COALESCE(award_amount, ''), source, COALESCE(lot, '')",
+    "agency_bid": "buyer_id, native_ref, bidder_name_raw, source, COALESCE(lot, '')",
 }
 
 # Permanent HTTP status codes recorded on background_pdf.http_status so dead PDFs
@@ -174,7 +175,10 @@ def _retire_legacy_schema(conn, schema: str) -> None:
                 fk[2] in retired_set
                 for fk in conn.execute(f"PRAGMA foreign_key_list({table})")
             )
-            if (have_cols - want_cols) or retired_fk:
+            # The old bidder UNIQUE constraint remains in force after ADD COLUMN.
+            # Rebuild both tables before creating indexes that reference lot.
+            old_lot_key = table in ("agency_bid", "agency_award") and "lot" not in have_cols
+            if (have_cols - want_cols) or retired_fk or old_lot_key:
                 to_rebuild.append(table)
 
         if not to_drop and not to_rebuild:
@@ -338,14 +342,25 @@ def _add_missing_columns(conn, schema: str) -> None:
         ref.close()
 
 
+def _merged_column(table, column, overwrite):
+    first, second = ("excluded", table) if overwrite else (table, "excluded")
+    if table == "agency_bid" and column == "bid_price_numeric":
+        # A non-numeric price such as “No Bid” must also clear the corresponding number.
+        return (f"CASE WHEN {first}.bid_price IS NOT NULL THEN {first}.bid_price_numeric "
+                f"ELSE {second}.bid_price_numeric END")
+    if table == "agency_award" and column in ("award_date", "report_url", "staff_report_url", "value_confidential"):
+        # A reviewed staff/decision pair is a single attribution, including any
+        # unknown approval date. An ordinary recap cannot fill its blanks.
+        return (f"CASE WHEN {first}.staff_report_url IS NOT NULL THEN {first}.{column} "
+                f"WHEN {second}.staff_report_url IS NOT NULL THEN {second}.{column} "
+                f"ELSE COALESCE({first}.{column}, {second}.{column}) END")
+    return f"COALESCE({first}.{column}, {second}.{column})"
+
+
 def _upsert_keyed(conn, table, cols, values, key_cols, overwrite: bool) -> None:
     placeholders = ", ".join("?" for _ in cols)
     non_key = [c for c in cols if c not in key_cols]
-    sets = {}
-    for column in non_key:
-        existing, incoming = f"{table}.{column}", f"excluded.{column}"
-        first, fallback = (incoming, existing) if overwrite else (existing, incoming)
-        sets[column] = f"COALESCE({first}, {fallback})"
+    sets = {column: _merged_column(table, column, overwrite) for column in non_key}
     if table == "solicitation" and not overwrite:
         ckan_award = """
             solicitation.source = 'ckan_open' AND solicitation.status = 'Open'
@@ -414,13 +429,13 @@ def _rebuild_upsert(conn, row) -> None:
     """Upsert one row for rebuild_rows and record its id in _TOUCHED.
 
     First touch replaces non-key columns verbatim (including NULL); later touches in the same
-    run merge with COALESCE(excluded, existing). Preserves id and first_seen.
+    run merge like an overwrite upsert. Preserves id and first_seen.
     """
     table, key_cols, cols, values = _row_values(row)
     non_key = [c for c in cols if c not in key_cols]
     seen = f"{table}.id IN (SELECT id FROM {_TOUCHED})"
     sets = ", ".join(
-        f"{c} = CASE WHEN {seen} THEN COALESCE(excluded.{c}, {table}.{c}) "
+        f"{c} = CASE WHEN {seen} THEN {_merged_column(table, c, True)} "
         f"ELSE excluded.{c} END"
         for c in non_key
     )

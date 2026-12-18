@@ -14,6 +14,24 @@ _NOISE = re.compile(
     re.IGNORECASE)
 _NONCOMPLIANT = re.compile(r'\*?\s*non-?compliant.*$', re.IGNORECASE)
 
+# Some source records number unnamed parties to keep independent observations
+# distinct. A row label or an ordinal cannot identify an organization.
+_UNNAMED = re.compile(
+    r"\[unnamed bidder\]|unnamed bidder(?: \(not identified in document\))?|"
+    r"unnamed proponent \(second proposal\)|unnamed invited supplier [1-9]\d*|"
+    r"unknown \(row [1-9]\d* supplier name not shown\)", re.IGNORECASE,
+)
+
+# These values describe publication or procurement status. Preserve the text
+# even on priced rows. An undisclosed award need not identify an unnamed bid.
+_STATUS_LABEL = re.compile(
+    r"confidential|undisclosed|none|n/?a|not applicable|no bid|"
+    r"no bids received(?: \(re-issued as [\d-]+\))?|"
+    r"cancelled part [a-z](?: and part [a-z])?|"
+    r"lot [a-z] [–-] table \d+ specification no\. [\w-]+ cancelled at recommendation",
+    re.IGNORECASE,
+)
+
 # Anchored footnote prefixes (not real firm names).
 _FOOTNOTE = re.compile(
     r"^(?:please see|see prequalif|see the|refer to|as per|various\b|bid prices|"
@@ -51,17 +69,22 @@ def _salvage(text: str) -> str:
     return _WS.sub(" ", text).strip(' *"')
 
 
+def is_unnamed_bidder(name: str) -> bool:
+    return _UNNAMED.fullmatch(name.strip()) is not None
+
+
 def supplier_key(raw: str | None) -> str:
-    """Compute a deterministic supplier key (see docs/supplier-entity-resolution.md).
+    """Compute a deterministic supplier key (see docs/sources.md#supplier-normalization-rules-supplier_key).
 
     Order: salvage noise and drop pure footnotes -> #<corp_no> (with province token) ->
     trade-name legal base (or #<corp_no> if leading digits, skipping generic bases) ->
-    conservative normalization. Returns "" for blank or footnote strings.
+    conservative normalization. Returns "" for blanks, footnotes and status labels.
     """
     if raw is None:
         return ""
     salvaged = _salvage(raw)
-    if not salvaged or salvaged.lower() == "[unnamed bidder]" or _FOOTNOTE.search(salvaged):
+    if (not salvaged or is_unnamed_bidder(salvaged) or _STATUS_LABEL.fullmatch(salvaged)
+            or _FOOTNOTE.search(salvaged)):
         return ""
     m = _CORP.search(salvaged)
     if m:

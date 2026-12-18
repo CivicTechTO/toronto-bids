@@ -5,8 +5,10 @@ import os
 from pathlib import Path
 import tempfile
 
+from toronto_bids.extract import EXTRACTOR_VERSION, validate_extraction
 from toronto_bids.extraction import CORPORA, backfill_from_extraction
 from toronto_bids.linking.supplier import build_supplier_dimension
+from toronto_bids.store.db import get_extraction
 
 
 def refresh(queue, archive, *, export, manifest_path, log=print):
@@ -20,7 +22,19 @@ def refresh(queue, archive, *, export, manifest_path, log=print):
             result["errors"].append(f"batch submission: {exc}")
         result["queue"] = queue.status()
 
-    documents = queue.ready_documents()
+    # A matching background PDF alone cannot establish a successful handoff.
+    documents = []
+    for doc in queue.ready_documents():
+        raw = get_extraction(archive, doc["sha256"], EXTRACTOR_VERSION)
+        if raw is None:
+            result["errors"].append(f"apply:{doc['id']}: no cached result in this archive")
+            continue
+        try:
+            validate_extraction(json.loads(raw))
+        except (TypeError, ValueError) as exc:
+            result["errors"].append(f"apply:{doc['id']}: invalid cached result: {exc}")
+            continue
+        documents.append(doc)
     result["ready_documents"] = []
     result["ignored_documents"] = []
     if not documents:
