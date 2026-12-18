@@ -25,40 +25,44 @@ For example, the [2011 opening table, page 2](https://laserfiche.trca.ca/WebLink
 
 Work from `scrapers/`. Set `TB_DATA_DIR` to a scratch directory containing a copy of the release database named `bids.sqlite`. For each selected year, stage the PDF files listed in its guide at `$TB_DATA_DIR/agencies/trca_history/<sha256>.pdf`. The full collection occupies about 3.6 GB. The same book can supply a tender opening in one year and a later approval in another.
 
-If a copy is missing, the public links in the guides identify the originals. This optional example stages one year and verifies source digests before writing files. Use `years = range(1983, 2013)` for the full set.
+Use the PDFs preserved for the [historical collection](https://github.com/CivicTechTO/toronto-bids/issues/224) when available. The public Laserfiche links identify the sources. A direct request can return a viewer page or an empty response. Only the archived edition with the listed SHA-256 is accepted.
+
+This optional check lists any missing files, their expected names and the public source links. It checks all 30 years offline. Set `years = [2011]` to check a single year.
 
 ```sh
 uv run --locked python - <<'PY'
 from pathlib import Path
 import hashlib
 import os
-import time
-
-import httpx
 
 from toronto_bids.sources.trca_review import _minute_books, _url
 
-years = [2011]
+years = range(1983, 2013)
 folder = Path(os.environ["TB_DATA_DIR"]) / "agencies/trca_history"
-folder.mkdir(parents=True, exist_ok=True)
-with httpx.Client(timeout=90, follow_redirects=True) as client:
-    for year in years:
-        books = _minute_books(f"trca_history_{year}.toml")["documents"]
-        for doc, entry in books.items():
-            sha = entry["sha256"]
-            path = folder / (sha + ".pdf")
-            if path.exists():
-                continue
-            pdf = client.get(_url(doc)).raise_for_status().content
-            if hashlib.sha256(pdf).hexdigest() != sha:
+checked = set()
+missing = 0
+for year in years:
+    books = _minute_books(f"trca_history_{year}.toml")["documents"]
+    for doc, entry in books.items():
+        sha = entry["sha256"]
+        if sha in checked:
+            continue
+        checked.add(sha)
+        path = folder / (sha + ".pdf")
+        if not path.is_file():
+            print(_url(doc), path.name)
+            missing += 1
+            continue
+        with path.open("rb") as source:
+            if hashlib.file_digest(source, "sha256").hexdigest() != sha:
                 raise ValueError(f"Changed TRCA book {doc}")
-            with path.open("xb") as out:
-                out.write(pdf)
-            time.sleep(1.5)
+print(f"Verified {len(checked) - missing} files, {missing} missing")
+if missing:
+    raise SystemExit(1)
 PY
 ```
 
-Run `uv run --locked tb import-reviewed trca-2011` for that example, or `uv run --locked tb import-reviewed trca-1983-2012` after staging all 100 PDFs. The [importer](../../scrapers/toronto_bids/sources/trca_review.py) works offline. It checks each file’s SHA-256 digest and the existing database rows before inserting the reviewed material. One conflicting record or missing file stops the collection. A full run verifies each shared book once and refreshes supplier links once if rows were added.
+Run `uv run --locked tb import-reviewed trca-2011` for 2011, or `uv run --locked tb import-reviewed trca-1983-2012` after staging all 100 PDFs. The [importer](../../scrapers/toronto_bids/sources/trca_review.py) works offline. It checks each file’s SHA-256 digest and the existing database rows before inserting the reviewed material. One conflicting record or missing file stops the collection. A full run verifies each shared book once and refreshes supplier links once if rows were added.
 
 On copies of the December 18, 2026 release, both chronological orders and the single command produced identical `trca_history` facts. The original six calls, 37 bids and five approvals remained in place. The resulting totals were **1,230 calls, 8,338 bid observations and 1,345 approvals**. Repeating either approach added zero rows.
 
