@@ -1,0 +1,702 @@
+# TRCA 2008 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Committee.
+# N is the 2009 Authority book.
+
+[documents]
+326025 = {sha256="d954ff3ffe936b5ba49fdfb368208fb9f38e4376cbb6daa145084075f15aeaef"}
+326015 = {sha256="8d36c446b0f306c0d6251fa475f3bb108e2cf2d6766f37677ef3a451cebf4878"}
+326019 = {sha256="2e8ca5e507e9cf5020c1914cde7ad7bc55e2a13c0b635f25ac2dcb78ee2ede9e"}
+400092 = {sha256="2ec4e036721be017f954ee1ae2a8656707cf85ea4a098886c9df71adf58c0d53"}
+
+# B31/08, pp. 252–255. Four proposals from eight invitations. The table gives Story. March 28 is
+# a receipt date. A205/09, N pp. 437–439 names the original firm, motion, date, ceiling and
+# additional amount.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326019&dbid=0#page=252"]
+document = "400092"
+bid_document = "326019"
+award_document = "326019"
+date = "2008-04-11"
+title = "Tommy Thompson Park infrastructure design project, architectural services"
+award = ["Montgomery Sisam", "$148,150"]
+change = {date="2009-11-27", lot="Additional infrastructure design work", amount="$77,627.87", name="Montgomery Sisam Architects"}
+stage = "Proposal submissions"
+header = "Amount (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Oleson Worland Architects", amount="$138,300"},
+    {name="Montgomery Sisam", amount="$148,150"},
+    {name="Brown and Story Architects", amount="$156,000"},
+    {name="PLANT Architect Inc.", amount="$165,540"},
+]
+
+# A125/08, p. 335. B38/08, pp. 279–280 and T p. 1. Ten attendees, three No Bid entries. The
+# approval includes $25,000 contingency.
+[items.RSD08-08]
+document = "326015"
+bid_document = "326019"
+date = "2008-05-23"
+title = "Mimico Waterfront Linear Park boardwalk"
+posted = "2008-03-26"
+award = ["The Ontario Construction Company Ltd.", "$348,955"]
+header = "Estimated value of contract (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="The Ontario Construction Company Ltd.", amount="$348,955.00", status="compliant"},
+    {name="Somerville Construction", amount="$510,500.00"},
+    {name="Pine Valley Enterprises Inc.", amount="$776,300.00"},
+    {name="Marbridge Construction Ltd.", amount="$493,000.00"},
+    {name="Martinway Contracting Ltd.", amount="$503,599.00"},
+    {name="Loc Pave Construction Limited", amount="$597,000.00"},
+    {name="APlus General Contractor", amount="$485,000.00"},
+]
+
+# T p. 2. Omit No Bid cells, including all three for Provincial Industrial. The later RSD08-14
+# award has a distinct number.
+[items.RSD08-04]
+document = "326025"
+title = "Black Creek Pioneer Village Visitor’s Centre roof replacement and modification"
+stage = "Tender opening"
+header = "Total by option (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Trio Roofing Systems Inc.", amount="$233,000.00", lot="Option A"},
+    {name="Eileen Roofing Inc.", amount="$260,600.00", lot="Option A"},
+    {name="Nortex Roofing Ltd.", amount="$234,400.00", lot="Option A"},
+    {name="Dufferin Roofing Ltd.", amount="$272,400.00", lot="Option A"},
+    {name="Viana Roofing & Sheetmetal Ltd.", amount="$294,000.00", lot="Option A"},
+    {name="Applewood Roofing", amount="$299,000.00", lot="Option A"},
+    {name="Solar Roofing", amount="$217,000.00", lot="Option A"},
+    {name="Triumph Aluminum & Sheet Metal Inc.", amount="$301,822.00", lot="Option A1"},
+    {name="Trio Roofing Systems Inc.", amount="$242,000.00", lot="Option A1"},
+    {name="Eileen Roofing Inc.", amount="$273,000.00", lot="Option A1"},
+    {name="ASEAL Roofing & Sheet Metal Limited", amount="$297,600.00", lot="Option A1"},
+    {name="Nortex Roofing Ltd.", amount="$236,900.00", lot="Option A1"},
+    {name="Dufferin Roofing Ltd.", amount="$360,900.00", lot="Option A1"},
+    {name="Viana Roofing & Sheetmetal Ltd.", amount="$300,000.00", lot="Option A1"},
+    {name="Applewood Roofing", amount="$321,000.00", lot="Option A1"},
+    {name="Solar Roofing", amount="$243,000.00", lot="Option A1"},
+    {name="Triumph Aluminum & Sheet Metal Inc.", amount="$338,294.00", lot="Option B"},
+    {name="Eileen Roofing Inc.", amount="$380,000.00", lot="Option B"},
+    {name="Nortex Roofing Ltd.", amount="$314,000.00", lot="Option B"},
+    {name="Dufferin Roofing Ltd.", amount="$346,600.00", lot="Option B"},
+    {name="Applewood Roofing", amount="$395,000.00", lot="Option B"},
+    {name="Solar Roofing", amount="$250,000.00", lot="Option B"},
+]
+
+# A148/08, p. 419. B54/08, pp. 412–413 repeats the same All-Bond entry. T p. 4 supplies the
+# eighth name and price as opened. No bond alone gives no decision on Topline.
+[items.RSD08-14]
+document = "326015"
+bid_document = "326019"
+date = "2008-06-27"
+title = "Black Creek Pioneer Village Visitor’s Centre roof replacement and modification"
+award = ["Flynn Canada Ltd.", "$298,180.00"]
+header = "Total (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Flynn Canada Ltd.", amount="$298,180.00", status="compliant"},
+    {name="T. Hamilton & Sons Roofing", amount="$300,243.00"},
+    {name="Provincial Industrial Roofing & Sheet Metal Co. Ltd.", amount="$333,217.00"},
+    {name="Topline Roofing", amount="$344,990.00"},
+    {name="Atlas-Apex Roofing", amount="$363,423.00"},
+    {name="All-Bond Roofing", amount="$454,750.00"},
+    {name="Dean-Chandler", amount="$406,075.00"},
+    {name="Bothwell-Accuarte", amount="$347,600.00", stage="Tender opening", document="326025"},
+]
+
+# T p. 4. A p. 813 records Melrose at the same price for the same work and 13 complete bids from
+# 16 requests in the second half.
+[items.RSD08-18]
+document = "326025"
+award_document = "326015"
+award_date_unreported = true
+title = "Mimico Waterfront Linear Park phase 1, pedestrian trail paving"
+award = ["Melrose Paving Company Limited", "69,775.00"]
+stage = "Tender opening"
+header = "Total (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="A. Wesley Paving Ltd.", amount="$72,375.00"},
+    {name="Bevcon Construction & Paving Ltd", amount="$91,000.00"},
+    {name="Center-Line Paving and Construction Ltd.", amount="$94,550.00"},
+    {name="Dig-Con International Limited", amount="$112,875.00"},
+    {name="Gazzola Paving Limited", amount="$110,350.00"},
+    {name="IL-Duca Contracting Inc.", amount="$93,945.00"},
+    {name="Lafarge North America", amount="$91,425.98"},
+    {name="Melrose Paving Co. Ltd.", amount="$69,775.00"},
+    {name="Mopal Construction Limited", amount="$93,500.00"},
+    {name="Multiseal Inc. Waterproofing & Paving", amount="$147,200.00"},
+    {name="Pacific Paving Limited", amount="$75,085.00"},
+    {name="Pave-Al Limited", amount="$87,635.00"},
+    {name="York Paving Asphalt", amount="$102,000.00"},
+]
+
+# T p. 3, first column. A p. 813 lists the same supplier and size, 1,700 tonnes for 78,370.00
+# with six complete bids. Keep the opening prices and the award ceiling separate.
+[items.RSD08-11]
+document = "326025"
+award_document = "326015"
+award_date_unreported = true
+title = "Port Union Waterfront Improvement Project phase 2, 0.5 to 1 tonne armour stone"
+award = ["Glenn Windrem Trucking", "78,370.00"]
+stage = "Tender opening"
+header = "0.5–1 tonne armour stone, opening rates"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates, Flamboro Quarry", amount="$110.20"},
+    {name="Glenn Windrem Trucking", amount="$46.10"},
+    {name="J.C. Rock Ltd.", amount="$79.27"},
+    {name="Lafarge Aggregates", amount="$80.00"},
+    {name="Nelson Aggregate Co.", amount="$60.61"},
+    {name="York Paving and Asphalt", amount="$68.20"},
+]
+
+# A149/08, p. 419. B55/08, pp. 413–414 supplies estimates for 6,600 tonnes. T p. 3 gives rates.
+[items.RSD08-12]
+document = "326015"
+bid_document = "326019"
+date = "2008-06-27"
+title = "Port Union Waterfront Improvement Project phase 2, 4 to 6 tonne armour stone"
+award = ["Stonescape Quarry", "$297,000.00"]
+header = "Estimated value of contract (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Stonescape Quarry", amount="$297,000.00", status="compliant"},
+    {name="Glenn Windrem Trucking", amount="$319,044.00"},
+    {name="Dufferin Aggregates", amount="$399,960.00"},
+    {name="Nelson Aggregate Co.", amount="$448,800.00"},
+    {name="York Paving", amount="$450,120.00"},
+    {name="Lafarge Aggregates", amount="$508,200.00"},
+    {name="J.C. Rock Ltd", amount="$523,182.00"},
+]
+
+# B65/08, pp. 547–548. Estimated totals for 3,800 tonnes. T p. 3 gives rates. Stonescape
+# submitted no price.
+[items.RSD08-13]
+document = "326019"
+date = "2008-06-13"
+title = "Port Union Waterfront Improvement Project phase 2, 250 to 600 mm riprap stone"
+award = ["J.C. Rock Ltd.", "$104,994.00"]
+header = "Estimated value of contract (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Ltd", amount="$104,994.00", status="compliant"},
+    {name="Nelson Aggregate Co.", amount="$118,484.00"},
+    {name="Dufferin Aggregates", amount="$125,172.00"},
+    {name="Glenn Windrem Trucking", amount="$134,444.00"},
+    {name="York Paving", amount="$175,370.00"},
+    {name="Lafarge Aggregates", amount="$182,400.00"},
+]
+
+# B95/08, pp. 792–793 and T p. 7. Use total contract values including the $5,000 contingency.
+[items.RSD08-19]
+document = "326019"
+date = "2008-08-08"
+title = "Coatsworth Cut channel maintenance dredging, Ashbridge’s Bay Park"
+posted = "2008-06-26"
+award = ["Galcon Marine", "$165,372.50"]
+header = "Total contract value (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Galcon Marine", amount="$165,372.50", status="compliant"},
+    {name="Ontario Construction Company", amount="$224,150.00"},
+    {name="McNally Construction", amount="$453,250.00"},
+]
+
+# B87/08, pp. 682–683 and T p. 5. The ceiling includes $20,000 contingency.
+[items.RSD08-21]
+document = "326019"
+date = "2008-07-11"
+title = "Derrydowns pedestrian bridge construction"
+award = ["McPherson-Andrews Contracting Limited", "$164,016.00"]
+header = "Total (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="McPherson-Andrews Contracting Ltd.", amount="$164,016.00", status="compliant"},
+    {name="Dig-Con International Limited", amount="$171,638.00"},
+    {name="R-Chad General Contracting Ltd.", amount="$219,300.00"},
+    {name="Aplus General Contractor", amount="$223,750.00"},
+    {name="Bob Hendricksen Construction Ltd.", amount="$287,740.00"},
+]
+
+# T p. 5. A p. 813 matches the site, supplier, price and five complete bids. Date unreported.
+[items.RSD08-22]
+document = "326025"
+award_document = "326015"
+award_date_unreported = true
+title = "Rowntree Mills Park pedestrian bridge rehabilitation"
+award = ["Dig-Con International Limited", "89,862.50"]
+stage = "Tender opening"
+header = "Rowntree Mills Park pedestrian bridge (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Aplus General Contractor", amount="$120,000"},
+    {name="Bob Hedricksen Construction Ltd.", amount="$168,900"},
+    {name="Dig-Con International Limited", amount="$89,862.50"},
+    {name="McPherson-Andrews Contracting Limited", amount="$126,321.50"},
+    {name="R-Chad General Contracting Inc.", amount="$92,750"},
+]
+
+# T p. 5. A p. 813 matches the site, supplier, price and five complete bids. Date unreported.
+[items.RSD08-23]
+document = "326025"
+award_document = "326015"
+award_date_unreported = true
+title = "Burbank Drive pedestrian bridge rehabilitation"
+award = ["McPherson-Andrews Contracting Limited", "47,030.00"]
+stage = "Tender opening"
+header = "Burbank Drive pedestrian bridge (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Aplus General Contractor", amount="$66,670"},
+    {name="Bob Hedricksen Construction Ltd.", amount="$118,560"},
+    {name="Dig-Con International Limited", amount="$50,010"},
+    {name="McPherson-Andrews Contracting Limited", amount="$47,030"},
+    {name="R-Chad General Contracting Inc.", amount="$62,000"},
+]
+
+# T p. 9 includes Stonescape’s misplaced envelope. A p. 810 matches the project, stone size,
+# bidder, price and six submitted bids.
+[items.RSD08-29]
+document = "326025"
+award_document = "326015"
+award_date_unreported = true
+title = "Guildwood Parkway phase 2, 4 to 6 tonne armour stone"
+award = ["Stonescape Quarry", "90,000.00"]
+stage = "Tender opening"
+header = "RSD08-29 4 to 6 tonne armour stone"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$112,100"},
+    {name="Glenn Windrem Trucking", amount="$96,600"},
+    {name="J.C. Rock Ltd.", amount="$98,400"},
+    {name="Lafarge Aggregates", amount="$132,000"},
+    {name="Nelson Aggregate Co.", amount="$132,500"},
+    {name="Stonescape Quarry", amount="$90,000"},
+]
+
+# T p. 9 includes Stonescape’s misplaced envelope. A p. 810 matches the project, stone size,
+# bidder, price and six submitted bids.
+[items.RSD08-33]
+document = "326025"
+award_document = "326015"
+award_date_unreported = true
+title = "Guildwood Parkway phase 2, 2 to 3 tonne armour stone"
+award = ["Stonescape Quarry", "22,500.00"]
+stage = "Tender opening"
+header = "RSD08-33 2 to 3 tonne armour stone"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$28,025"},
+    {name="Glenn Windrem Trucking", amount="$26,680"},
+    {name="J.C. Rock Ltd.", amount="$24,600"},
+    {name="Lafarge Aggregates", amount="$33,000"},
+    {name="Nelson Aggregate Co.", amount="$33,125"},
+    {name="Stonescape Quarry", amount="$22,500"},
+]
+
+# T p. 9 includes Stonescape’s misplaced envelope. A p. 810 matches the project, stone size,
+# bidder, price and six submitted bids. The register calls this armour stone.
+[items.RSD08-34]
+document = "326025"
+award_document = "326015"
+award_date_unreported = true
+title = "Guildwood Parkway phase 2, 0.5 to 1 tonne riprap"
+award = ["Stonescape Quarry", "22,500.00"]
+stage = "Tender opening"
+header = "RSD08-34 0.5 to 1 tonne riprap"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$57,395"},
+    {name="Glenn Windrem Trucking", amount="$24,590"},
+    {name="J.C. Rock Ltd.", amount="$24,600"},
+    {name="Lafarge Aggregates", amount="$33,000"},
+    {name="Nelson Aggregate Co.", amount="$58,225"},
+    {name="Stonescape Quarry", amount="$22,500"},
+]
+
+# B138/08, pp. 1145–1147 and T p. 10. Staff disqualified J.C. Rock on both tenders for an
+# uncertified cheque. The conditional approval selects the next lowest bidder.
+[items.RSD08-38]
+document = "326019"
+date = "2008-11-07"
+title = "Morningside storm sewer outfall shoreline protection, 4 to 6 tonne armour stone"
+posted = "2008-09-24"
+award = ["Glenn Windrem Trucking", "$111,700.00"]
+header = "Total value of contract (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Limited", amount="$110,225.00", status="disqualified"},
+    {name="Glenn Windrem Trucking", amount="$111,700.00", status="compliant"},
+    {name="Stonescape Quarry", amount="$117,500.00"},
+    {name="Lafarge Aggregates", amount="$165,000.00"},
+    {name="Nelson Aggregate Company", amount="$167,500.00"},
+    {name="Salandria Limited", amount="$270,000.00"},
+]
+
+# B138/08, pp. 1145–1147 and T p. 10. Staff disqualified J.C. Rock on both tenders for an
+# uncertified cheque. The conditional approval selects the next lowest bidder.
+[items.RSD08-39]
+document = "326019"
+date = "2008-11-07"
+title = "Morningside storm sewer outfall shoreline protection, 300 to 600 mm riprap stone"
+posted = "2008-09-24"
+award = ["Dufferin Aggregates", "$55,900.00"]
+header = "Total value of contract (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Limited", amount="$54,540.00", status="disqualified"},
+    {name="Dufferin Aggregates", amount="$55,900.00", status="compliant"},
+    {name="Glenn Windrem Trucking", amount="$58,400.00"},
+    {name="Nelson Aggregate Company", amount="$61,400.00"},
+    {name="Lafarge Aggregates", amount="$72,000.00"},
+    {name="Salandria Limited", amount="$76,960.00"},
+    {name="Stonescape Quarry", amount="$94,000.00"},
+]
+
+# T p. 11. A p. 810 lists 50–150 mm for the coarse gravel but matches Port Union, material,
+# Lafarge, price and five complete submissions. The 50–150 mm cobbles have a separate award in
+# B139/08.
+[items.RSD08-40]
+document = "326025"
+award_document = "326015"
+award_date_unreported = true
+title = "Port Union Waterfront Improvement Project phase 2, 25 to 50 mm coarse gravel"
+award = ["Lafarge Aggregates", "28,800.00"]
+stage = "Tender opening"
+header = "25–50 mm coarse gravel"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$38,424"},
+    {name="Glenn Windrem Trucking", amount="$38,520"},
+    {name="J.C. Rock Ltd.", amount="$47,592"},
+    {name="Lafarge Aggregates", amount="$28,800"},
+    {name="Nelson Aggregate Co.", amount="$30,600"},
+]
+
+# B139/08, pp. 1147–1148. Retain the reviewed $162,036.00 instead of T p. 11’s malformed amount.
+# No disqualification stated here.
+[items.RSD08-41]
+document = "326019"
+date = "2008-11-07"
+title = "Port Union Waterfront Improvement Project phase 2, 50 to 150 mm cobbles"
+posted = "2008-09-24"
+award = ["Nelson Aggregate Company", "$111,636.00"]
+header = "Total value of contract (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Nelson Aggregate Company", amount="$111,636.00", status="compliant"},
+    {name="Lafarge Aggregates", amount="$117,600.00"},
+    {name="Glenn Windrem Trucking", amount="$134,820.00"},
+    {name="J.C. Rock Limited", amount="$162,036.00"},
+]
+
+# A238/08, pp. 609–610. T p. 11 has the quotation number, address, five prices and Progreen
+# Demolition Inc. Use the reviewed firm names.
+[items."22/08"]
+document = "326015"
+date = "2008-10-24"
+title = "Demolition of former Canada Post buildings at 1352 Lakeshore Road East, Mississauga"
+award = ["Lions Group Inc.", "$168,000"]
+stage = "Quotation submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Lions Group Inc.", amount="$168,000.00", status="compliant"},
+    {name="Progreen Demolition L.T.D.", amount="$168,042.00"},
+    {name="Murray Demolition", amount="$292,530.00"},
+    {name="Priestly Demolition Inc.", amount="$364,102.00"},
+    {name="Greenspoon Specialty Contracting", amount="$420,230.00"},
+]
+
+# A239/08, pp. 611–613. One September call for four trades. Omit six No Bid entries. Each trade
+# has its own motion amount.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326015&dbid=0#page=611"]
+document = "326015"
+date = "2008-10-24"
+title = "Albion Hills Field Centre roof replacement"
+lot_awards = [
+    {lot="Roof work", name="Pollard Roofing", amount="$134,000"},
+    {lot="Masonry", name="JVH", amount="$9,000"},
+    {lot="Carpentry", name="IN 2 DEEP", amount="$44,870"},
+    {lot="Painting", name="Platinum Painting", amount="$8,975"},
+]
+header = "Summary of bids by component"
+hst_unspecified = true
+bids = [
+    {name="Pollard Roofing", amount="$134,000", status="compliant", lot="Roof work"},
+    {name="Nortex Roofing", amount="$149,000", lot="Roof work"},
+    {name="Rogue Roofing", amount="$139,000", lot="Roof work"},
+    {name="Dufferin Roofing", amount="$194,000", lot="Roof work"},
+    {name="JVH", amount="$9,000", status="compliant", lot="Masonry"},
+    {name="Nelvex Masonry", amount="$11,000", lot="Masonry"},
+    {name="NR Woodwork", amount="$54,000", lot="Carpentry"},
+    {name="Grecio Carpentry", amount="$60,000", lot="Carpentry"},
+    {name="IN 2 DEEP", amount="$44,870", status="compliant", lot="Carpentry"},
+    {name="Platinum Painting", amount="$8,975", status="compliant", lot="Painting"},
+    {name="P&D Painting", amount="$12,325", lot="Painting"},
+    {name="JGL Painting", amount="$13,865", lot="Painting"},
+]
+
+# A240/08, pp. 613–616. Four bids from nine invitations. T p. 12 opens October 10 after the
+# October 9 close. The conditional award caps negotiated costs, including contingencies, plus
+# applicable taxes.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326015&dbid=0#page=613"]
+document = "326015"
+date = "2008-10-24"
+title = "Albion Hills Conservation Area splash pad and wading pool"
+closed = "2008-10-09"
+award = ["Ferdom Construction", "$775,000.00"]
+header = "Bid (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Ferdom Construction", amount="$856,485.00", status="compliant"},
+    {name="Gateman-Milloy Landscape Contractors", amount="$1,261,242.66"},
+    {name="Pine Valley Ent. Inc", amount="$930,756.75"},
+    {name="Sommerville Construction", amount="$1,393,350.00"},
+]
+
+# A268/08, pp. 681–683. One bid from five invitations. T p. 13 shows $208,880.43 without a tax
+# heading. Use the reviewed comparison plus GST. The approval includes contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326015&dbid=0#page=681"]
+document = "326015"
+date = "2008-11-28"
+title = "Claireville Conservation Area, Paul Flood Building revitalization"
+closed = "2008-11-13"
+award = ["BLT Construction Services", "$198,933.75"]
+header = "Bid (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="BLT Construction Services", amount="$198,933.75", status="compliant"},
+]
+
+# B180/08, pp. 1325–1326. The December 12 opening on T p. 14 precedes the January approval. Keep
+# the shorter Stonescape name in the comparison.
+[items.RSD08-55]
+document = "326019"
+date = "2009-01-16"
+title = "Port Union Waterfront Improvement Project phase 2, 4 to 6 tonne armour stone, 3,000 tonnes"
+posted = "2008-12-08"
+award = ["Stonescape Quarry", "$120,000.00"]
+header = "Total value of contract (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Stonescape", amount="$120,000.00", status="compliant"},
+    {name="J.C. Rock Limited", amount="$129,000.00"},
+    {name="Glenn Windrem Trucking", amount="$130,950.00"},
+    {name="Lafarge Aggregates", amount="$177,000.00"},
+    {name="Fowler Construction", amount="$211,170.00"},
+]
+
+# T p. 14 has four prices and a blank for Stonescape. A p. 810 identifies J.C. Rock Limited at
+# the same price, project, size and four complete bids.
+[items.RSD08-56]
+document = "326025"
+award_document = "326015"
+award_date_unreported = true
+title = "Port Union Waterfront Improvement Project phase 2, 300 to 600 mm riprap stone"
+award = ["J.C. Rock Limited", "47,124.00"]
+stage = "Tender opening"
+header = "300–600 mm riprap stone"
+hst_unspecified = true
+bids = [
+    {name="Fowler Construction", amount="$89,514"},
+    {name="Glenn Windrem Trucking", amount="$48,402"},
+    {name="J.C. Rock Ltd.", amount="$47,124"},
+    {name="Lafarge Aggregates", amount="$55,800"},
+]
+
+# B9/08, pp. 92–95. Three tenders from eight invitations. The approval caps base costs after
+# negotiation. Keep the separate ten percent contingency out of the base.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326019&dbid=0#page=92"]
+document = "326019"
+date = "2008-03-07"
+title = "Heart Lake Conservation Area Beach Centre renovation"
+closed = "2008-02-11"
+award = ["Surrey Construction", "$130,000"]
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Berkim Construction Inc.", amount="$257,145.00"},
+    {name="BWK Construction", amount="$299,250.00"},
+    {name="Surrey Construction", amount="$188,257.72", status="compliant"},
+]
+
+# A47/08, pp. 104–105. BILD and the design team reviewed multiple candidates for the contract
+# and named only the preferred applicant. The $75,000 funding limit and 2006 design competition
+# are separate.
+[items.RSD08-07]
+document = "326015"
+date = "2008-03-28"
+title = "Archetype Sustainable House, construction manager at Kortright Centre"
+award = ["Mr. Alan MacDonald of Teak Enterprises", "$70,500"]
+stage = "Preferred applicant"
+header = "Preferred applicant, no bid price"
+hst_unspecified = true
+bids = [
+    {name="Mr. Alan MacDonald of Teak Enterprises", status="compliant"},
+]
+
+# A87/08, p. 210 and B21/08, pp. 122–124. Four bids and one explicit non-submission. The totals
+# use estimated hours. The approval is at hourly unit prices by role and year.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326015&dbid=0#page=210"]
+document = "326015"
+bid_document = "326019"
+date = "2008-04-25"
+title = "Security services at 5 Shoreham Drive, Black Creek Pioneer Village and other facilities"
+roster = ["Reilly's Security Services"]
+header = "Three-year bids based on estimated hours, excluding additional taxes"
+hst_unspecified = true
+bids = [
+    {name="G4S Security Services Canada Ltd.", amount="$369,931.52"},
+    {name="Reilly's Security Services", amount="$396,283.20", status="compliant"},
+    {name="Garda Security", amount="$402,472.16"},
+    {name="Knights on Guard Protective Services", amount="$474,455.00"},
+]
+
+# A245/08, p. 624 and B111/08, pp. 923–925. Of 17 proposals received, only the five invited to
+# present their proposals are named. Preserve Ltd. in the shortlist and Inc. in the conditional
+# approval.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326015&dbid=0#page=624"]
+document = "326015"
+bid_document = "326019"
+date = "2008-10-24"
+title = "Redevelopment of TRCA’s website"
+closed = "2008-09-05"
+award = ["The Jonah Group Inc.", "$210,000.00"]
+stage = "Proposal submissions"
+header = "Proposals selected for presentation, no bid prices"
+hst_unspecified = true
+bids = [
+    {name="Applinx"},
+    {name="eSolutions Group"},
+    {name="Inorbital Inc"},
+    {name="Moveable/Public Good"},
+    {name="The Jonah Group Ltd.", status="compliant"},
+]
+
+# B194/08, pp. 1408–1409. Five quotations opened on January 30, 2009 from fourteen invitations.
+# Use the total in the resolution and table.
+[items.FM2009-04]
+document = "326019"
+date = "2009-02-13"
+title = "Three 2009 4x4 crew cab hybrid trucks"
+award = ["Plaza Pontiac Buick GMC", "$121,878.00"]
+stage = "Quotation submissions"
+header = "Quote (plus PST & GST)"
+hst_unspecified = true
+bids = [
+    {name="Plaza Pontiac Buick GMC", amount="$121,878.00", status="compliant"},
+    {name="Pine View Pontiac Buick Sales Ltd", amount="$123,900.00"},
+    {name="Woodbine Pontiac Buick GMC Ltd.", amount="$123,954.00"},
+    {name="Humberview GMC Truck Centre", amount="$124,002.00"},
+    {name="Dean Myers Chevrolet Ltd.", amount="$124,665.00"},
+]
+
+# B49/08, pp. 404–405 and A p. 503. CAO approval. Trilcor could supply only powder-coated metal.
+# Laurentian submitted no quote.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326019&dbid=0#page=405"]
+document = "326019"
+date = "2008-04-10"
+title = "Manufacture of 200 galvanized steel picnic table frames"
+award = ["Precision Custom Welding", "$21,790.00"]
+stage = "Quotation submissions"
+header = "Cost (plus taxes)"
+hst_unspecified = true
+bids = [
+    {name="Trilcor Correction Ind.", amount="$19,950"},
+    {name="Precision Custom Welding", amount="$21,790"},
+]
+
+# B67/08, pp. 549–550 and A p. 503. The Director of Finance and Business Services approved the
+# decision on May 26.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326019&dbid=0#page=550"]
+document = "326019"
+date = "2008-05-26"
+title = "Exterior doors and window replacement, former Jacobs property in Woodbridge"
+award = ["Welda Windows Industries", "$9,939.05"]
+stage = "Quotation submissions"
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="George Kent Home Improvement Ltd.", amount="$7,580.95"},
+    {name="Welda Windows Industries", amount="$9,939.05"},
+]
+
+# B88/08, pp. 683–686 and A p. 503. First of two June 9 CAO approvals. Use the name on the
+# attachment and summary rather than the cover’s Decore.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326019&dbid=0#page=685"]
+document = "326019"
+date = "2008-06-09"
+title = "Bob Hunter Lands, Reesor Road bathroom, kitchen and side entrance renovations"
+award = ["Nova Decor Construction", "$19,750.00"]
+stage = "Quotation submissions"
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="B.W. Doucette", amount="$17,142.90"},
+    {name="Benaqua Contracting", amount="$21,300.00"},
+    {name="Nova Decor Construction Ltd", amount="$19,750.00"},
+]
+
+# B88/08, pp. 683–684, 687–688 and A p. 503. The 14th Avenue quotes are separate, despite the
+# same date, firms and seven invitations.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326019&dbid=0#page=687"]
+document = "326019"
+date = "2008-06-09"
+title = "Bob Hunter Lands, 14th Avenue basement bathroom renovations and general repairs"
+award = ["Benaqua Contracting", "$14,300.00"]
+stage = "Quotation submissions"
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="B.W. Doucette", amount="$12,139.05"},
+    {name="Benaqua Contracting", amount="$14,300.00"},
+    {name="Nova Decor Construction Ltd", amount="$17,300.00"},
+]
+
+# B98/08, pp. 797–799. The receipt and enclosed report identify the health and safety provider
+# despite the cover’s reference to renovations. CAO approval.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326019&dbid=0#page=798"]
+document = "326019"
+date = "2008-07-21"
+title = "Health and safety training for TRCA staff"
+award = ["Municipal Health and Safety Association", "$28,500"]
+stage = "Quotation submissions"
+header = "Bid amount (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Municipal Health & Safety Association", amount="$28,500"},
+    {name="Association of Ontario Road Supervisors", amount="$23,650"},
+]
+
+# B183/08, pp. 1329–1332 and A p. 812. Two quotes from three invitations. CAO approval covers
+# the user needs assessment, separate from earlier development work.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326019&dbid=0#page=1330"]
+document = "326019"
+date = "2008-12-17"
+title = "Region of Peel Spill Decision Support System, user needs assessment"
+award = ["Angus GeoSolutions", "$17,900"]
+stage = "Quotation submissions"
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="LURA Consulting", amount="$17,000"},
+    {name="AGSI", amount="$17,900"},
+]
+
+# B195/08, pp. 1409–1412. January 23 CAO approval. N p. 294 confirms three submissions for the
+# plan. N p. 293 records a separate Humber book.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326019&dbid=0#page=1411"]
+document = "326019"
+date = "2009-01-23"
+title = "Printing the Humber River Watershed Plan"
+award = ["Swiss Print International", "$18,869.00"]
+stage = "Quotation submissions"
+header = "Estimated cost (plus GST, PST and shipping)"
+hst_unspecified = true
+bids = [
+    {name="Swiss Print International", amount="$18,869.00"},
+    {name="Creative Path", amount="$18,600.00"},
+    {name="Warren's Waterless Printing", amount="$25,929.00"},
+]
