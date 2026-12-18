@@ -17,6 +17,8 @@ The new rule accepts 123 of 124 submitted price observations. It checks the comp
 
 A separate regression test uses the [TRCA D02 tables](ground-truth/extraction-qualification/followups/2026-11-22/sources/trca-D02.txt). Four firms bid different prices for two contracts. When the response omits either contract, validation keeps all four prices from the stated contract and rejects the other four. Tests also cover truncated amounts, invented quotes, inconsistent request hashes and duplicate response IDs. These synthetic cases are excluded from the 72 measured responses.
 
+The [December 18 source review](extraction-source-review-2026-12-18.md) traces all 72 missing exact relationships to individual responses and verifies the evidence for all five cohorts.
+
 ## Results by corpus
 
 | Corpus | Exact document responses | Exact relationships | Numeric matches | Attribute errors | False joins |
