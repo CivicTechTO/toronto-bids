@@ -518,3 +518,64 @@ def test_revalidate_frozen_responses_without_rewriting_the_experiment():
     assert (gap['document'], gap['mode'], gap['repeat']) == ('award-summary', 'batch', 1)
     issue, = gap['interventions']
     assert issue['original_evidence'].strip().endswith('Bid Price (Excl. HST)')
+
+
+def _candidate_count_decisions():
+    from toronto_bids.qualification import load_count_reviews
+
+    return load_count_reviews([REPO / 'docs/research/candidate-count-reviews-2026-12-18.json'])
+
+
+def test_post_trial_count_evidence_does_not_change_frozen_scores():
+    from toronto_bids.qualification_candidate import BID_ROW
+
+    original = summarize_candidate_campaign(CAMPAIGN_22, price_rule=BID_ROW)
+    decisions = _candidate_count_decisions()
+    reviewed = summarize_candidate_campaign(CAMPAIGN_22, price_rule=BID_ROW, count_reviews=decisions)
+    for field in ('prompt_only', 'evidence_validated', 'unresolved_adjudications',
+                  'validation_interventions', 'cohort_sha256', 'production_qualified'):
+        assert reviewed[field] == original[field]
+    assert reviewed['production_qualified'] is False
+    assert reviewed['count_review_summary'] == {
+        'warnings': 20, 'distinct_keys': 19, 'resolved': 20, 'unresolved': 0,
+        'declaration_errors': 1, 'unused_review_keys': [],
+    }
+    # Two distinct trials returned identical content for the same 2009 report.
+    shared = [f for row in reviewed['count_reviews'] if row['document'] == 'held-composite'
+              for f in row['count_discrepancies']]
+    assert len(shared) == 4 and len({f['review_key'] for f in shared}) == 3
+    assert all(f['resolved'] and f['review']['named_bidder'] == 'Sanscon Construction Ltd.' for f in shared)
+    assert [row['document'] for row in reviewed['count_reviews'] if row['count_declaration_errors']] == ['trca-D01']
+    assert all(not f['resolved'] for row in original['count_reviews'] for f in row['count_discrepancies'])
+    assert _candidate_count_decisions() == decisions
+
+
+def test_partial_and_changed_count_decisions_remain_reviewable():
+    decisions = _candidate_count_decisions()
+    keys = [k for k, d in decisions.items() if d['document'] == 'composite']
+    for key, (field, changed) in zip(keys, [
+        ('response_sha256', 'a' * 64), ('prompt_version', 'different'), ('text_sha256', 'b' * 64),
+        ('document_sha256', 'c' * 64), ('contract_index', 9), ('flag', {}), ('named_bidder', 'Other'),
+        ('evidence_pages', [1]), ('evidence', ['unpublished phrase']),
+    ]):
+        decisions[key][field] = changed
+    del decisions[keys[9]]
+    decisions['d' * 64] = decisions[keys[0]]
+    replay = summarize_candidate_campaign(CAMPAIGN_22, count_reviews=decisions)
+    totals = replay['count_review_summary']
+    assert totals['resolved'] == 10
+    assert totals['unresolved'] == 10
+    assert totals['unused_review_keys'] == ['d' * 64]
+    assert replay['production_qualified'] is False
+
+
+@pytest.mark.parametrize('change', ['document', 'url', 'evidence_pages', 'response_sha256'])
+def test_post_trial_decisions_require_an_identified_report_and_full_binding(change):
+    decisions = _candidate_count_decisions()
+    decision = next(iter(decisions.values()))
+    if change in ('document', 'url'):
+        decision[change] = 'another-report'
+    else:
+        decision.pop(change)
+    with pytest.raises(ValueError, match='candidate count review'):
+        summarize_candidate_campaign(CAMPAIGN_22, count_reviews=decisions)

@@ -58,12 +58,18 @@ def verify(reviews, directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="Directory of <sha256>.pdf files")
-    parser.add_argument("--date", choices=["2026-12-17", "2026-12-18"], default="2026-12-17",
-                        help="Verify the original audit or the December 18 supplement")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--date", choices=["2026-12-17", "2026-12-18"], default="2026-12-17",
+                       help="Verify a dated runtime audit")
+    group.add_argument("--candidate", action="store_true", help="Verify the December 18 candidate trial review")
     args = parser.parse_args()
-    source = Path(__file__).with_name(f"runtime-count-reviews-{args.date}.json")
+    if args.candidate:
+        source = Path(__file__).with_name("candidate-count-reviews-2026-12-18.json")
+        expected = (3, 18, 61)
+    else:
+        source = Path(__file__).with_name(f"runtime-count-reviews-{args.date}.json")
+        expected = {"2026-12-17": (263, 6624, 5334), "2026-12-18": (7, 27, 26)}[args.date]
     totals = verify(json.loads(source.read_text(encoding="utf-8")), args.directory.resolve())
-    expected = {"2026-12-17": (263, 6624, 5334), "2026-12-18": (7, 27, 26)}
-    if totals != expected[args.date]:
-        raise ValueError(f"Incomplete {args.date} evidence set {totals}")
+    if totals != expected:
+        raise ValueError(f"Incomplete evidence set {source.name}: {totals}")
     print(f"Verified {totals[2]} passages across {totals[0]} PDFs containing {totals[1]} pages.")

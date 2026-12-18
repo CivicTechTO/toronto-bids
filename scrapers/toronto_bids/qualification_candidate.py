@@ -19,7 +19,9 @@ import re
 
 from toronto_bids.claude import DEFAULT_MODEL, EXTRACTION_SCHEMA, extraction_request
 from toronto_bids.extract import EXTRACTOR_VERSION, build_prompt, validate_extraction
-from toronto_bids.qualification import _evaluate, _text, digest, identity, load_cohort, qualification_report
+from toronto_bids.qualification import (
+    _evaluate, _text, digest, identity, load_cohort, load_count_reviews, qualification_report,
+)
 from toronto_bids.qualification_comparison import _normal_name
 from toronto_bids.qualification_trials import prepare_trials
 
@@ -433,7 +435,29 @@ def prepare_candidate_campaign(cohort_path, output_dir, *, campaign_id, prior_co
     return manifest
 
 
-def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None):
+def _review_counts(row, doc, attempt, root, reviews):
+    """Annotate only the count findings from the original, unprojected response."""
+    keys = {warning['review_key'] for warning in row['count_discrepancies']} & reviews.keys()
+    if not keys:
+        return
+    frozen = doc.get('count_reviews', {})
+    required = {'document_sha256', 'text_sha256', 'response_sha256', 'prompt_version',
+                'contract_index', 'flag', 'evidence_pages'}
+    for key in keys:
+        review = reviews[key]
+        if (key in frozen or not isinstance(review, dict) or not required <= review.keys()
+                or review.get('document') != doc['id']
+                or not review.get('url') or review['url'] != (doc.get('url') or doc.get('source_url'))):
+            raise ValueError(f'Invalid or conflicting candidate count review: {key}')
+
+    # Reuse the evaluator's exact count, supplier, page and response checks.
+    # The original qualification report, scores and trial files stay untouched.
+    supplement = {key: reviews[key] for key in keys}
+    checked = _evaluate(dict(doc, count_reviews={**frozen, **supplement}), attempt, root)
+    row['count_discrepancies'] = checked['count_discrepancies']
+
+
+def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, count_reviews=None):
     """Reproduce offline prompt-only vs evidence-backed validation measurements."""
     root = Path(root)
     manifest = json.loads((root / 'campaign.manifest').read_text())
@@ -507,6 +531,8 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None):
             if row['state'] == 'success':
                 if row.get('provenance_issues'):
                     raise ValueError(f'Unverified candidate response provenance for {doc_id}: {row["provenance_issues"]}')
+                if count_reviews is not None:
+                    _review_counts(observation, docs[doc_id], attempt, root, count_reviews)
                 priced_bids += sum(b.get('amount_raw') is not None
                                    for c in attempt['extraction']['contracts'] for b in c.get('bids', []))
                 source_text = (root / docs[doc_id]['text_path']).read_text()
@@ -583,6 +609,7 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None):
     if price_rule == BID_ROW:
         summary['price_rule'] = price_rule
         summary['submitted_prices'] = priced_bids
+    if price_rule == BID_ROW or count_reviews is not None:
         # Keep reviews bound to the actual model response, never the projection.
         summary['count_reviews'] = [
             {key: row[key] for key in ('run', 'document', 'count_discrepancies', 'count_declaration_errors')}
@@ -591,6 +618,16 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None):
         summary['unresolved_adjudications'] = {
             corpus: data['unresolved_adjudications'] for corpus, data in report['corpora'].items()
             if data['unresolved_adjudications']
+        }
+    if count_reviews is not None:
+        warnings = [f for row in summary['count_reviews'] for f in row['count_discrepancies']]
+        keys = {f['review_key'] for f in warnings}
+        resolved = sum(f['resolved'] for f in warnings)
+        summary['count_review_summary'] = {
+            'warnings': len(warnings), 'distinct_keys': len(keys), 'resolved': resolved,
+            'unresolved': len(warnings) - resolved,
+            'declaration_errors': sum(len(r['count_declaration_errors']) for r in summary['count_reviews']),
+            'unused_review_keys': sorted(count_reviews.keys() - keys),
         }
     return summary
 
@@ -601,6 +638,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Replay a frozen candidate campaign offline, writing only to stdout.')
     parser.add_argument('campaign', type=Path)
     parser.add_argument('--price-rule', choices=(_VERBATIM, BID_ROW), help='Override the original validation rule')
+    parser.add_argument('--reviews', type=Path, action='append',
+                        help='Show post-trial count decisions without altering scores. Repeat for disjoint files.')
     args = parser.parse_args()
-    result = summarize_candidate_campaign(args.campaign, price_rule=args.price_rule)
+    reviews = load_count_reviews(args.reviews) if args.reviews else None
+    result = summarize_candidate_campaign(args.campaign, price_rule=args.price_rule, count_reviews=reviews)
     print(json.dumps(result, indent=2, ensure_ascii=False))

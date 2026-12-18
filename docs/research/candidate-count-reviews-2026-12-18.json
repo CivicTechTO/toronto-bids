@@ -1,0 +1,542 @@
+{
+  "29203d68eca0067fb7d8ae93f8474cc752c48ffa93c3a11b8575dcd2a64b3478": {
+    "document": "held-composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20026.pdf",
+    "document_sha256": "201cf844638e7918e4d2c3a5d23739650fd5e0d76cc736bcf67a2b6802300a19",
+    "text_sha256": "1700d711c6d2dd5ea6340f075269480c09742e2f36d2a6b058cd3f76c02e57b1",
+    "response_sha256": "72ffb42c04b2832e15256c9346bfe5602b14a2dd8054d1347584e089efc50cac",
+    "flag": {
+      "reference": "Tender Call No. 48-2009, Contract No. 09TE-01RD",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "Six bids include one informal submission. The recommendation identifies Sanscon alone.",
+    "named_bidder": "Sanscon Construction Ltd.",
+    "evidence": [
+      "Tender Call No. 48-2009, Contract No. 09TE-01RD",
+      "Recommended Bidder: Sanscon Construction Ltd.",
+      "Number of Bids: Six (6) bids"
+    ],
+    "evidence_pages": [
+      3,
+      3,
+      3
+    ]
+  },
+  "3cd4c6cc24e69ee1f7409e7dc39414d69affb2a5aa4f0052bafa2c0ac727c8a6": {
+    "document": "zoo-fence",
+    "url": "https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-260182.pdf",
+    "document_sha256": "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6",
+    "text_sha256": "ec85b8f4fadc6db957f8abafcd0ceab21995426e71561bf1b51fbb501caf8275",
+    "response_sha256": "cc101d69da120ec4a7ffcb37585145bc95c2de778086b76aec0b77e293ed7660",
+    "flag": {
+      "reference": "RFT-42",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "The three-page report names one bidder. The separate comparison attachment falls outside the evaluation input.",
+    "named_bidder": "Imperial Fence, Inc.",
+    "evidence": [
+      "RFT-42",
+      "Imperial Fence, Inc.",
+      "four submitted bids",
+      "Attachment 1 - Comparison of Request for Tenders Bids"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      2,
+      3
+    ]
+  },
+  "17369e0260f7c9c47aaa9959cec9919c1351f1bcddc2627dc2869a672bbc790c": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "5b017306427f63098ec3f6b6f34a5e1f1d9bc4940529e08adb910ed771be3992",
+    "flag": {
+      "reference": "6302-12-0219",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "Four formal and two informal bids. The appendix identifies the recommended bidder alone.",
+    "named_bidder": "Guillevin International Co.",
+    "evidence": [
+      "Request for Quotation 6302-12-0219",
+      "Recommended Bidder: Guillevin International Co.",
+      "Four (4) Formal Bids, Two (2) Informal Bids, Total: Six (6) Bids"
+    ],
+    "evidence_pages": [
+      4,
+      4,
+      5
+    ]
+  },
+  "501a286cd7bee2961237214f4d59a7e836df1cdca6931d75ec65cd59a7d19721": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "5b017306427f63098ec3f6b6f34a5e1f1d9bc4940529e08adb910ed771be3992",
+    "flag": {
+      "reference": "3917-12-7226",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 1,
+    "disposition": "published_subset",
+    "reason": "The appendix counts two bids and identifies one recommended bidder for this quotation.",
+    "named_bidder": "Accrue Contracting Ltd.",
+    "evidence": [
+      "Request for Quotation 3917-12-7226",
+      "Recommended Bidder: Accrue Contracting Ltd.",
+      "Number of Bids: Two (2)"
+    ],
+    "evidence_pages": [
+      6,
+      6,
+      7
+    ]
+  },
+  "9be215749f59c1420a3caea80e3dc36b1d3ee63dcef8dfc3c5f0f3fe62d54d47": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "5b017306427f63098ec3f6b6f34a5e1f1d9bc4940529e08adb910ed771be3992",
+    "flag": {
+      "reference": "192-2012",
+      "declared": 11,
+      "actual": 1,
+      "delta": -10
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 2,
+    "disposition": "published_subset",
+    "reason": "The tender appendix names the recommendation and counts eleven bids across two classes.",
+    "named_bidder": "Steelcore Construction Ltd.",
+    "evidence": [
+      "Tender Call 192-2012",
+      "Recommended Bidder: Steelcore Construction Ltd.",
+      "Ten (10) Formal Bids, One (1) Informal Bid"
+    ],
+    "evidence_pages": [
+      9,
+      9,
+      9
+    ]
+  },
+  "cccbc6afa7df380833de4b1564c52de3fc9c08d5178ad88a52ac8c23391bc596": {
+    "document": "zoo-fence",
+    "url": "https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-260182.pdf",
+    "document_sha256": "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6",
+    "text_sha256": "ec85b8f4fadc6db957f8abafcd0ceab21995426e71561bf1b51fbb501caf8275",
+    "response_sha256": "c1b146fd698b5262f1cae2d69d7f0c8e13d128b6b6312e6e8121a656133b6dc6",
+    "flag": {
+      "reference": "RFT-42",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "The three-page report names one bidder. The separate comparison attachment falls outside the evaluation input.",
+    "named_bidder": "Imperial Fence, Inc.",
+    "evidence": [
+      "RFT-42",
+      "Imperial Fence, Inc.",
+      "four submitted bids",
+      "Attachment 1 - Comparison of Request for Tenders Bids"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      2,
+      3
+    ]
+  },
+  "6e373b96992eb5fb7e01ddba20cca7d0f0d477e338143ea4632e1ec37bf1e3c9": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "65573f838848724e35de80723e788b116ab5d0c83e1351ee55e9dff5ea36e3db",
+    "flag": {
+      "reference": "6302-12-0219",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "Four formal and two informal bids. The appendix identifies the recommended bidder alone.",
+    "named_bidder": "Guillevin International Co.",
+    "evidence": [
+      "Request for Quotation 6302-12-0219",
+      "Recommended Bidder: Guillevin International Co.",
+      "Four (4) Formal Bids, Two (2) Informal Bids, Total: Six (6) Bids"
+    ],
+    "evidence_pages": [
+      4,
+      4,
+      5
+    ]
+  },
+  "60728426fe59e5357d30feac1e4c5bccbfdf33287523ab3e16a7ea52559c67c8": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "65573f838848724e35de80723e788b116ab5d0c83e1351ee55e9dff5ea36e3db",
+    "flag": {
+      "reference": "3917-12-7226",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 1,
+    "disposition": "published_subset",
+    "reason": "The appendix counts two bids and identifies one recommended bidder for this quotation.",
+    "named_bidder": "Accrue Contracting Ltd.",
+    "evidence": [
+      "Request for Quotation 3917-12-7226",
+      "Recommended Bidder: Accrue Contracting Ltd.",
+      "Number of Bids: Two (2)"
+    ],
+    "evidence_pages": [
+      6,
+      6,
+      7
+    ]
+  },
+  "1c493908738b2c5ef58d76eda7761571d4d57a7c8167c1873533429c26ca99ca": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "65573f838848724e35de80723e788b116ab5d0c83e1351ee55e9dff5ea36e3db",
+    "flag": {
+      "reference": "192-2012",
+      "declared": 11,
+      "actual": 1,
+      "delta": -10
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 2,
+    "disposition": "published_subset",
+    "reason": "The tender appendix names the recommendation and counts eleven bids across two classes.",
+    "named_bidder": "Steelcore Construction Ltd.",
+    "evidence": [
+      "Tender Call 192-2012",
+      "Recommended Bidder: Steelcore Construction Ltd.",
+      "Ten (10) Formal Bids, One (1) Informal Bid"
+    ],
+    "evidence_pages": [
+      9,
+      9,
+      9
+    ]
+  },
+  "c69a485a63652aae16a6ab7e54585be08b3eb4f8fb7fb872fe45294e62248164": {
+    "document": "held-composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20026.pdf",
+    "document_sha256": "201cf844638e7918e4d2c3a5d23739650fd5e0d76cc736bcf67a2b6802300a19",
+    "text_sha256": "1700d711c6d2dd5ea6340f075269480c09742e2f36d2a6b058cd3f76c02e57b1",
+    "response_sha256": "0ee1584be2fdf05ff612804e52a6170b3795540af6b9bb74c14327b7838d31b9",
+    "flag": {
+      "reference": "Tender Call No. 48-2009, Contract No. 09TE-01RD",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "Six bids include one informal submission. The recommendation identifies Sanscon alone.",
+    "named_bidder": "Sanscon Construction Ltd.",
+    "evidence": [
+      "Tender Call No. 48-2009, Contract No. 09TE-01RD",
+      "Recommended Bidder: Sanscon Construction Ltd.",
+      "Number of Bids: Six (6) bids"
+    ],
+    "evidence_pages": [
+      3,
+      3,
+      3
+    ]
+  },
+  "b2eab20f8224c001e6873caa5583d23b425a2fe039256c9b3a13b72e7493de97": {
+    "document": "zoo-fence",
+    "url": "https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-260182.pdf",
+    "document_sha256": "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6",
+    "text_sha256": "ec85b8f4fadc6db957f8abafcd0ceab21995426e71561bf1b51fbb501caf8275",
+    "response_sha256": "ce47fbef4e746bd417c9c22f8594a81f6b2930b8c631b2c1fd864e9477f149e0",
+    "flag": {
+      "reference": "RFT-42",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "The three-page report names one bidder. The separate comparison attachment falls outside the evaluation input.",
+    "named_bidder": "Imperial Fence, Inc.",
+    "evidence": [
+      "RFT-42",
+      "Imperial Fence, Inc.",
+      "four submitted bids",
+      "Attachment 1 - Comparison of Request for Tenders Bids"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      2,
+      3
+    ]
+  },
+  "237a39a211af7729abcc0550d8b1696c3aef460dd87f2fe53ecd10d575a27934": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "7054fa941e2b17baa0a5af2064ff7dbde1ffeebbe2a65b3f6256f1f326592aaf",
+    "flag": {
+      "reference": "6302-12-0219",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "Four formal and two informal bids. The appendix identifies the recommended bidder alone.",
+    "named_bidder": "Guillevin International Co.",
+    "evidence": [
+      "Request for Quotation 6302-12-0219",
+      "Recommended Bidder: Guillevin International Co.",
+      "Four (4) Formal Bids, Two (2) Informal Bids, Total: Six (6) Bids"
+    ],
+    "evidence_pages": [
+      4,
+      4,
+      5
+    ]
+  },
+  "74cc58174a91918414135b2a3ad019a29eebe6060c6a1429750ef57360123d63": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "7054fa941e2b17baa0a5af2064ff7dbde1ffeebbe2a65b3f6256f1f326592aaf",
+    "flag": {
+      "reference": "3917-12-7226",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 1,
+    "disposition": "published_subset",
+    "reason": "The appendix counts two bids and identifies one recommended bidder for this quotation.",
+    "named_bidder": "Accrue Contracting Ltd.",
+    "evidence": [
+      "Request for Quotation 3917-12-7226",
+      "Recommended Bidder: Accrue Contracting Ltd.",
+      "Number of Bids: Two (2)"
+    ],
+    "evidence_pages": [
+      6,
+      6,
+      7
+    ]
+  },
+  "ba4d8ebdc50b09d3c0cf266e01549706c09ea8513feb243c54693addad2456f6": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "7054fa941e2b17baa0a5af2064ff7dbde1ffeebbe2a65b3f6256f1f326592aaf",
+    "flag": {
+      "reference": "192-2012",
+      "declared": 11,
+      "actual": 1,
+      "delta": -10
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 2,
+    "disposition": "published_subset",
+    "reason": "The tender appendix names the recommendation and counts eleven bids across two classes.",
+    "named_bidder": "Steelcore Construction Ltd.",
+    "evidence": [
+      "Tender Call 192-2012",
+      "Recommended Bidder: Steelcore Construction Ltd.",
+      "Ten (10) Formal Bids, One (1) Informal Bid"
+    ],
+    "evidence_pages": [
+      9,
+      9,
+      9
+    ]
+  },
+  "ab6831624e1b5f70aadaadaca37a19c079ace8d00c0933f8a33806947ad0c1fc": {
+    "document": "held-composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20026.pdf",
+    "document_sha256": "201cf844638e7918e4d2c3a5d23739650fd5e0d76cc736bcf67a2b6802300a19",
+    "text_sha256": "1700d711c6d2dd5ea6340f075269480c09742e2f36d2a6b058cd3f76c02e57b1",
+    "response_sha256": "ffcc2f90a0fd64731581e9bc66258f1e1a662d59e387058b2cfd00d835628ec9",
+    "flag": {
+      "reference": "Tender Call No. 48-2009, Contract No. 09TE-01RD",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "Six bids include one informal submission. The recommendation identifies Sanscon alone.",
+    "named_bidder": "Sanscon Construction Ltd.",
+    "evidence": [
+      "Tender Call No. 48-2009, Contract No. 09TE-01RD",
+      "Recommended Bidder: Sanscon Construction Ltd.",
+      "Number of Bids: Six (6) bids"
+    ],
+    "evidence_pages": [
+      3,
+      3,
+      3
+    ]
+  },
+  "ac14ee3e219fdb5fc1e1e6e49c2cca8b47648c8e0a4529644798ea674ff3a7ed": {
+    "document": "zoo-fence",
+    "url": "https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-260182.pdf",
+    "document_sha256": "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6",
+    "text_sha256": "ec85b8f4fadc6db957f8abafcd0ceab21995426e71561bf1b51fbb501caf8275",
+    "response_sha256": "0de7bab02c6fb026e2767aa355ed2d0f2a953a34132fefd07d31937c112bc698",
+    "flag": {
+      "reference": "RFT-42",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "The three-page report names one bidder. The separate comparison attachment falls outside the evaluation input.",
+    "named_bidder": "Imperial Fence, Inc.",
+    "evidence": [
+      "RFT-42",
+      "Imperial Fence, Inc.",
+      "four submitted bids",
+      "Attachment 1 - Comparison of Request for Tenders Bids"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      2,
+      3
+    ]
+  },
+  "6bc8d47a247ac3d111a6e38d3b979f4c4c49fbadcb8e08802f89c8aacb984d66": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "4cb0188cfd63cb69921d73ea6c566df9bb37cf078bc6fe4a85ad1e7e1f651c05",
+    "flag": {
+      "reference": "6302-12-0219",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 0,
+    "disposition": "published_subset",
+    "reason": "Four formal and two informal bids. The appendix identifies the recommended bidder alone.",
+    "named_bidder": "Guillevin International Co.",
+    "evidence": [
+      "Request for Quotation 6302-12-0219",
+      "Recommended Bidder: Guillevin International Co.",
+      "Four (4) Formal Bids, Two (2) Informal Bids, Total: Six (6) Bids"
+    ],
+    "evidence_pages": [
+      4,
+      4,
+      5
+    ]
+  },
+  "181f944c5a8bddc426e4f9464c17f25299d0aa2c84c5b5517b9924efb2485df2": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "4cb0188cfd63cb69921d73ea6c566df9bb37cf078bc6fe4a85ad1e7e1f651c05",
+    "flag": {
+      "reference": "3917-12-7226",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 1,
+    "disposition": "published_subset",
+    "reason": "The appendix counts two bids and identifies one recommended bidder for this quotation.",
+    "named_bidder": "Accrue Contracting Ltd.",
+    "evidence": [
+      "Request for Quotation 3917-12-7226",
+      "Recommended Bidder: Accrue Contracting Ltd.",
+      "Number of Bids: Two (2)"
+    ],
+    "evidence_pages": [
+      6,
+      6,
+      7
+    ]
+  },
+  "30236d828bb68983e5a6be67ac7243f9d65db77b027b779663ae5baab6720b1e": {
+    "document": "composite",
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "text_sha256": "8c215821c896b6040f971bba85cd7108b36174060e0cab3c78854d860060072c",
+    "response_sha256": "4cb0188cfd63cb69921d73ea6c566df9bb37cf078bc6fe4a85ad1e7e1f651c05",
+    "flag": {
+      "reference": "192-2012",
+      "declared": 11,
+      "actual": 1,
+      "delta": -10
+    },
+    "prompt_version": "eval-ba22775bee20",
+    "contract_index": 2,
+    "disposition": "published_subset",
+    "reason": "The tender appendix names the recommendation and counts eleven bids across two classes.",
+    "named_bidder": "Steelcore Construction Ltd.",
+    "evidence": [
+      "Tender Call 192-2012",
+      "Recommended Bidder: Steelcore Construction Ltd.",
+      "Ten (10) Formal Bids, One (1) Informal Bid"
+    ],
+    "evidence_pages": [
+      9,
+      9,
+      9
+    ]
+  }
+}
