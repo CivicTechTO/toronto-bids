@@ -241,7 +241,7 @@ def build_export_document(conn, generated_at: str | None = None) -> dict:
                     for r in _rows(
                         conn,
                         f"SELECT * FROM agency_award WHERE buyer_id={bid_} "
-                        "ORDER BY native_ref, supplier_name_raw",
+                        "ORDER BY native_ref, supplier_name_raw, lot",
                     )
                 ],
                 "bids": [
@@ -249,7 +249,7 @@ def build_export_document(conn, generated_at: str | None = None) -> dict:
                     for r in _rows(
                         conn,
                         f"SELECT * FROM agency_bid WHERE buyer_id={bid_} "
-                        "ORDER BY native_ref, bidder_name_raw",
+                        "ORDER BY native_ref, bidder_name_raw, lot",
                     )
                 ],
             }

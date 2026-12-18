@@ -93,8 +93,8 @@ def normalize_stored_references(conn, buyer_slug, buyer_id, source):
     """
     keys = {
         "agency_solicitation": ("buyer_id", "native_ref"),
-        "agency_bid": ("buyer_id", "native_ref", "bidder_name_raw", "source"),
-        "agency_award": ("buyer_id", "native_ref", "supplier_name_raw", "award_amount", "source"),
+        "agency_bid": ("buyer_id", "native_ref", "bidder_name_raw", "source", "lot"),
+        "agency_award": ("buyer_id", "native_ref", "supplier_name_raw", "award_amount", "source", "lot"),
     }
     counts = {"normalized": 0, "merged": 0}
     for table, key in keys.items():
@@ -121,6 +121,12 @@ def normalize_stored_references(conn, buyer_slug, buyer_id, source):
                 canonical = dict(found)
                 merged = {column: value if value is not None else old[column]
                           for column, value in canonical.items() if column != "id"}
+                if table == "agency_bid" and canonical["bid_price"] is not None:
+                    merged["bid_price_numeric"] = canonical["bid_price_numeric"]
+                if table == "agency_award" and (canonical["staff_report_url"] or old["staff_report_url"]):
+                    decision = canonical if canonical["staff_report_url"] else old
+                    for column in ("award_date", "report_url", "staff_report_url", "value_confidential"):
+                        merged[column] = decision[column]
                 merged["first_seen"] = min(old["first_seen"], canonical["first_seen"])
                 merged["last_seen"] = max(old["last_seen"], canonical["last_seen"])
                 conn.execute(f"UPDATE {table} SET " + ", ".join(f"{c}=?" for c in merged)

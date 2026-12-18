@@ -23,6 +23,7 @@ _ENUM_COLUMNS = {
     ("sync_run", "status"),
     ("background_pdf", "kind"),
     ("agency_award", "value_confidential"),
+    ("portal_listing", "result_notice"),
 }
 
 

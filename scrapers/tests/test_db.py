@@ -3,6 +3,8 @@ import sqlite3
 import pytest
 
 from toronto_bids.models import (
+    AgencyAward,
+    AgencyBid,
     AribaPosting,
     Award,
     BackgroundPdf,
@@ -671,3 +673,109 @@ def test_extraction_cache_stores_and_updates_result_json(conn):
     db.mark_extracted(conn, "abc123", "v1", result_json='{"contracts": [{"ref": "X"}]}')
     assert db.get_extraction(conn, "abc123", "v1") == '{"contracts": [{"ref": "X"}]}'
     assert conn.execute("SELECT COUNT(*) FROM extraction_cache").fetchone()[0] == 1
+
+
+def test_reopen_public_agency_lots_and_staff_links(tmp_path):
+    """The December 18 release has repeated awards distinguished only by lot."""
+    conn = db.connect(tmp_path / "release.sqlite")
+    conn.executescript("""
+        CREATE TABLE agency_award (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            buyer_id INTEGER, native_ref TEXT, supplier_name_raw TEXT,
+            award_amount TEXT, source TEXT, lot TEXT, staff_report_url TEXT,
+            first_seen TEXT, last_seen TEXT
+        );
+        CREATE UNIQUE INDEX agency_award_line_key ON agency_award (
+            buyer_id,native_ref,COALESCE(supplier_name_raw,''),COALESCE(award_amount,''),source,COALESCE(lot,'')
+        );
+        INSERT INTO agency_award VALUES
+            (71, 2, '10021054', 'Firm', NULL, 'trca_board', 'Original', 'staff', 'day1', 'day2'),
+            (72, 2, '10021054', 'Firm', NULL, 'trca_board', 'Extension', 'staff', 'day1', 'day2');
+    """)
+    query = "SELECT id,lot,staff_report_url,first_seen,last_seen FROM agency_award ORDER BY id"
+    expected = list(map(tuple, conn.execute(query)))
+    for _ in range(2):
+        db.init_db(conn)
+        assert list(map(tuple, conn.execute(query))) == expected
+        assert conn.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+    conn.close()
+
+
+@pytest.mark.parametrize("reverse", [True, False])
+@pytest.mark.parametrize("date", [None, "2019-10-24"])
+def test_repeated_award_keeps_the_reviewed_decision_and_date_together(conn, reverse, date):
+    rows = [
+        AgencyAward(1, "A", "Firm", "$1", award_date=date, report_url="vote", staff_report_url="staff", source="ep_board"),
+        AgencyAward(1, "A", "Firm", "$1", award_date="2021-01-01", report_url="recap", source="ep_board"),
+    ]
+    db.rebuild_rows(conn, rows[::-1] if reverse else rows, scope="1=1")
+    assert tuple(conn.execute("SELECT award_date,report_url,staff_report_url FROM agency_award").fetchone()) == (
+        date, "vote", "staff")
+    db.rebuild_rows(conn, rows[1:], scope="1=1")
+    assert tuple(conn.execute("SELECT award_date,report_url,staff_report_url FROM agency_award").fetchone()) == (
+        "2021-01-01", "recap", None)
+
+
+def test_numeric_price_always_matches_the_selected_raw_bid(conn):
+    priced = AgencyBid(1, "A", "Firm", "$123", source="trca_board")
+    declined = AgencyBid(1, "A", "Firm", "No Bid", status="no_bid", source="trca_board")
+    db.rebuild_rows(conn, [priced, declined], scope="1=1")
+    assert tuple(conn.execute("SELECT bid_price,bid_price_numeric FROM agency_bid").fetchone()) == ("No Bid", None)
+    db.upsert_row(conn, priced, overwrite=False)
+    assert tuple(conn.execute("SELECT bid_price,bid_price_numeric FROM agency_bid").fetchone()) == ("No Bid", None)
+    db.upsert_row(conn, priced, overwrite=True)
+    db.upsert_row(conn, declined, overwrite=True)
+    assert tuple(conn.execute("SELECT bid_price,bid_price_numeric FROM agency_bid").fetchone()) == ("No Bid", None)
+
+
+def test_lot_migration_preserves_existing_ids_and_key_for_unspecified_lots(tmp_path):
+    conn = db.connect(tmp_path / "prior.sqlite")
+    conn.executescript("""
+        CREATE TABLE agency_bid (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, buyer_id INTEGER, native_ref TEXT, bidder_name_raw TEXT,
+            source TEXT, first_seen TEXT, UNIQUE(buyer_id,native_ref,bidder_name_raw,source)
+        );
+        CREATE TABLE agency_award (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, buyer_id INTEGER, native_ref TEXT, supplier_name_raw TEXT,
+            award_amount TEXT, source TEXT, first_seen TEXT
+        );
+        CREATE UNIQUE INDEX agency_award_line_key ON agency_award (
+            buyer_id, native_ref, COALESCE(supplier_name_raw,''), COALESCE(award_amount,''), source
+        );
+        INSERT INTO agency_bid VALUES (41, 1, 'A', 'Firm', 'board', '2019-01-01');
+        INSERT INTO agency_award VALUES (42, 1, 'A', 'Firm', '$5', 'board', '2019-01-01');
+        UPDATE sqlite_sequence SET seq=100;
+    """)
+    for _ in range(2):
+        db.init_db(conn)
+        for lot in (None, "A", "B"):
+            db.upsert_row(conn, AgencyBid(1, "A", "Firm", "$5", source="board", lot=lot), overwrite=True)
+            db.upsert_row(conn, AgencyAward(1, "A", "Firm", "$5", source="board", lot=lot), overwrite=True)
+        conn.commit()
+        for table, old_id in (("agency_bid", 41), ("agency_award", 42)):
+            rows = conn.execute(f"SELECT lot,id,first_seen FROM {table} ORDER BY lot").fetchall()
+            assert [r["lot"] for r in rows] == [None, "A", "B"]
+            assert tuple(rows[0]) == (None, old_id, "2019-01-01")
+            assert min(r["id"] for r in rows[1:]) > 100
+        assert not list(conn.execute("PRAGMA foreign_key_check"))
+        assert conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1
+    conn.close()
+
+
+def test_rekeying_a_call_keeps_other_lots_and_preserves_the_matching_review(conn):
+    from toronto_bids.linking.agency_reference import normalize_stored_references
+
+    for ref, lot in (("10043380", "A"), ("10043380-A", "A"), ("10043380-B", "B")):
+        raw = ref == "10043380"
+        db.upsert_row(conn, AgencyBid(1, ref, "Firm", "No Bid" if raw else "$5", source="s", lot=lot),
+                      overwrite=False)
+        db.upsert_row(conn, AgencyAward(1, ref, "Firm", "$5", source="s", lot=lot,
+                                       report_url="recap" if raw else "vote", staff_report_url=None if raw else "staff",
+                                       award_date="2025-01-01" if raw else None), overwrite=False)
+    normalize_stored_references(conn, "trca", 1, "s")
+    assert list(map(tuple, conn.execute(
+        "SELECT native_ref,lot,bid_price_numeric FROM agency_bid ORDER BY lot"
+    ))) == [("10043380", "A", None), ("10043380", "B", 5)]
+    assert list(map(tuple, conn.execute(
+        "SELECT native_ref,lot,report_url,staff_report_url,award_date FROM agency_award ORDER BY lot"
+    ))) == [("10043380", lot, "vote", "staff", None) for lot in ("A", "B")]
