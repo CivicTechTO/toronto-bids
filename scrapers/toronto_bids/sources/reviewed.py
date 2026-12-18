@@ -28,6 +28,7 @@ def retire_empty_alias(conn, buyer_id, source, ref, title, posted=None, closed=N
 
 def missing_rows(conn, table, rows, where, params):
     """Return absent records and reject conflicts, ignoring generated supplier IDs."""
+    db.check_distinct_keys(table, rows)
     missing = {astuple(row): row for row in rows}
     columns = ", ".join(f.name for f in fields(rows[0]))
     for row in conn.execute(f"SELECT {columns} FROM {table} WHERE {where}", params):
@@ -42,6 +43,7 @@ def import_agency_rows(conn, buyer_id, documents, groups, normalize_ref):
     refs = {row.native_ref for row in groups["agency_solicitation"]}
     counts = {}
     for table, rows in groups.items():
+        db.check_distinct_keys(table, rows)
         missing = {astuple(r): r for r in rows}
         columns = ", ".join(f.name for f in fields(rows[0])) if rows else "native_ref"
         for row in conn.execute(f"SELECT {columns} FROM {table} WHERE buyer_id=?", (buyer_id,)):

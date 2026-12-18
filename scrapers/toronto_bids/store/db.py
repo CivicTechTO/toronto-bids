@@ -429,6 +429,20 @@ def _upsert_keyed(conn, table, cols, values, key_cols, overwrite: bool) -> None:
     conn.execute(sql, values)
 
 
+def check_distinct_keys(table, rows) -> None:
+    """Require one reviewed row per upsert key, including nullable text normalized by the unique indexes."""
+    seen = set()
+    for row in rows:
+        name, columns = _TABLES[type(row)]
+        if name != table:
+            raise ValueError(f"Expected a {table} record, got {name}")
+        values = (getattr(row, column) for column in columns)
+        key = tuple("" if value is None else value for value in values)
+        if key in seen:
+            raise ValueError(f"Duplicate reviewed key in {table}: {key!r}")
+        seen.add(key)
+
+
 def upsert_row(conn, row, *, overwrite: bool) -> None:
     table, key_cols, cols, values = _row_values(row)
     _upsert_keyed(conn, table, cols, values, key_cols, overwrite)
