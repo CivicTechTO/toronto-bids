@@ -1,0 +1,986 @@
+# TRCA 1998 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Sub-Committee.
+# C is the Finance and Business Development Advisory Board.
+# N is the 1999 Authority book.
+
+[documents]
+211880 = {sha256="6c79608bbd492097f45d3477919c08282ee18dbf2f4f0d7e981d7e6c8e3a5fdf"}
+211871 = {sha256="bfe0c28127bd362a1080716f348eb57c070227f8ade3badb8abfa986cb7e21ee"}
+211868 = {sha256="c73c165eb3450883cf904d802e0e835f4b7a0a8215bfeee42452b315ff0a95f8"}
+211874 = {sha256="878fd4281da5936be81e302480133a6d91b51590d2b77ee617e05a4b4c82ae64"}
+194654 = {sha256="df7babd0f29b57ee44af0112e983cdaf0093988d7a2f9210a7dffe4e3e1d322e"}
+
+# T p. 3 and B p. 21. A31/98, p. 23 on B6/98, p. 20. Nelson’s rate was corrected for arithmetic.
+[items.ES98-01]
+document = "211871"
+bid_document = "211880"
+date = "1998-03-27"
+title = "Colonel Samuel Smith Park – 4–6 tonne armour stone"
+award = ["J. C. Rock Limited", "$106,960"]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$40.08"},
+    {name="J.C. ROCK LTD.", amount="$26.74"},
+    {name="NELSON AGGREGATES", amount="34.75"},
+]
+
+# T p. 3 and B p. 21. A31/98, p. 23 on B6/98, p. 20.
+[items.ES98-02]
+document = "211871"
+bid_document = "211880"
+date = "1998-03-27"
+title = "Colonel Samuel Smith Park – 300–600 mm rip rap"
+award = ["J. C. Rock Limited", "$36,225"]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$24.33"},
+    {name="J.C. ROCK LTD.", amount="$14.49"},
+    {name="LAFARGE CONSTR. MATERIALS", amount="$29.50"},
+    {name="NELSON AGGREGATES", amount="$17.44"},
+    {name="REDLAND QUARRY INC.", amount="$28.20"},
+]
+
+# T p. 3 and B p. 21. No award found. Exclude the estimated contract value.
+[items.ES98-03]
+document = "211880"
+title = "Colonel Samuel Smith Park – 225–450 mm rip rap"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$24.33"},
+    {name="J.C. ROCK LTD.", amount="$14.49"},
+    {name="LAFARGE CONSTR. MATERIALS", amount="$29.50"},
+    {name="NELSON AGGREGATES", amount="$14.78"},
+]
+
+# T p. 3 and B p. 21. No award found. Exclude the estimated contract value.
+[items.ES98-04]
+document = "211880"
+title = "Colonel Samuel Smith Park – 75–125 mm gabion stone"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$17.40"},
+    {name="J.C. ROCK LTD.", amount="$15.03"},
+    {name="LAFARGE CONSTR. MATERIALS", amount="$24.50"},
+    {name="NELSON AGGREGATES", amount="$13.04"},
+    {name="REDLAND QUARRY INC.", amount="$20.80"},
+    {name="BLUE CIRCLE AGGREGATES", amount="$16.39"},
+]
+
+# T p. 3 and B p. 21. B12/98, p. 52 approves $80,000 subject to funding. The table shows
+# $80,220.
+[items.ES98-05]
+document = "211868"
+bid_document = "211880"
+date = "1998-03-06"
+title = "Humber Bay West Park – 4–6 tonne armour stone"
+award = ["J. C. Rock Limited", "$80,000"]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$40.08"},
+    {name="J.C. ROCK LTD.", amount="$26.74"},
+    {name="NELSON AGGREGATES", amount="$35.00"},
+]
+
+# T p. 3 and B p. 21. No award found. Exclude the estimated contract value.
+[items.ES98-06]
+document = "211880"
+title = "Humber Bay West Park – 300–400 mm rip rap"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$23.82"},
+    {name="J.C. ROCK LTD.", amount="$14.49"},
+    {name="LAFARGE CONSTR. MATERIALS", amount="$24.50"},
+    {name="NELSON AGGREGATES", amount="$17.44"},
+    {name="REDLAND QUARRY INC.", amount="$30.20"},
+]
+
+# T p. 3 and B p. 21. B11/98, p. 51.
+[items.ES98-07]
+document = "211868"
+bid_document = "211880"
+date = "1998-03-06"
+title = "Etobicoke Motel Strip – Humber Shores – 4–6 tonne armour stone"
+award = ["J. C. Rock limited", "$40,110"]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$40.08"},
+    {name="J.C. ROCK LTD.", amount="$26.74"},
+    {name="NELSON AGGREGATES", amount="$35.00"},
+]
+
+# T p. 3 and B p. 21. No award found. Exclude the estimated contract value.
+[items.ES98-08]
+document = "211880"
+title = "Etobicoke Motel Strip – Humber Shores – 2–4 tonne armour stone"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$40.08"},
+    {name="J.C. ROCK LTD.", amount="$26.74"},
+    {name="NELSON AGGREGATES", amount="$35.00"},
+    {name="REDLAND QUARRY INC.", amount="$48.18"},
+]
+
+# T p. 3 and B p. 21. B11/98, p. 51.
+[items.ES98-09]
+document = "211868"
+bid_document = "211880"
+date = "1998-03-06"
+title = "Etobicoke Motel Strip – Humber Shores – 225–450 mm rip rap"
+award = ["J. C. Rock Limited", "$65,205"]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$23.82"},
+    {name="J.C. ROCK LTD.", amount="$14.49"},
+    {name="LAFARGE CONSTR. MATERIALS", amount="$28.50"},
+    {name="NELSON AGGREGATES", amount="$14.78"},
+    {name="REDLAND QUARRY INC.", amount="$30.20"},
+]
+
+# T p. 3 and B p. 21. B13/98, p. 53.
+[items.ES98-10]
+document = "211868"
+bid_document = "211880"
+date = "1998-03-06"
+title = "Sylvan Avenue – 4–6 tonne armour stone"
+award = ["J. C. Rock Limited", "$71,850"]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$44.16"},
+    {name="J.C. ROCK LTD.", amount="$28.74"},
+    {name="NELSON AGGREGATES", amount="$38.50"},
+]
+
+# T p. 3 and B p. 21. No award found. Exclude the estimated contract value.
+[items.ES98-11]
+document = "211880"
+title = "Sylvan Avenue – 2–4 tonne armour stone"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$44.16"},
+    {name="J.C. ROCK LTD.", amount="$28.74"},
+    {name="NELSON AGGREGATES", amount="$38.50"},
+    {name="REDLAND QUARRY INC.", amount="$53.18"},
+]
+
+# T p. 3 and B p. 21. B13/98, p. 53. The rationale gives $15.50 but the two tables and approved
+# total support $16.49.
+[items.ES98-12]
+document = "211868"
+bid_document = "211880"
+date = "1998-03-06"
+title = "Sylvan Avenue – 225–450 mm rip rap"
+award = ["J. C. Rock Limited", "$24,735"]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="$27.90"},
+    {name="J.C. ROCK LTD.", amount="$16.49"},
+    {name="LAFARGE CONSTR. MATERIALS", amount="$23.50"},
+    {name="NELSON AGGREGATES", amount="$17.43"},
+    {name="REDLAND QUARRY INC.", amount="$32.20"},
+]
+
+# B84/98, p. 294. T p. 5 gives three delivery methods. Milton’s tandem cell says LUMP SUM.
+# Dufferin’s $16.93 per tonne by stone slinger was accepted.
+[items.ES98-13]
+document = "211868"
+bid_document = "211880"
+date = "1998-06-12"
+title = "Crescentwood Road Parkette – supply and delivery of clear stone"
+award = ["Dufferin Aggregates Limited", "$33,860"]
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="DUFFERIN AGGREGATES", amount="16.93", lot="Stone slinger"},
+    {name="LAFARGE CONSTR. MATERIALS", amount="17.88", lot="Stone slinger"},
+    {name="NELSON AGGREGATES", amount="21.83", lot="Stone slinger"},
+    {name="JAMES DICK CONSTRUCTION", amount="20.9", lot="Stone slinger"},
+    {name="VICDOM SAND & GRAVEL", amount="18.00", lot="Stone slinger"},
+    {name="HALTON", amount="23.91", lot="Stone slinger"},
+    {name="DUFFERIN AGGREGATES", amount="15.48", lot="Tandem"},
+    {name="MILTON LIMESTONE", lot="Tandem", header="Lump sum (amount unreported)"},
+    {name="LAFARGE CONSTR. MATERIALS", amount="14.88", lot="Tandem"},
+    {name="NELSON AGGREGATES", amount="15.79", lot="Tandem"},
+    {name="REDLAND QUARRY INC.", amount="16.64", lot="Tandem"},
+    {name="JAMES DICK CONSTRUCTION", amount="15.9", lot="Tandem"},
+    {name="VICDOM SAND & GRAVEL", amount="14.00", lot="Tandem"},
+    {name="HALTON", amount="16.51", lot="Tandem"},
+    {name="DUFFERIN AGGREGATES", amount="13.41", lot="Trailer"},
+    {name="J.C. ROCK LTD.", amount="15.61", lot="Trailer"},
+    {name="LAFARGE CONSTR. MATERIALS", amount="14.38", lot="Trailer"},
+    {name="NELSON AGGREGATES", amount="14.59", lot="Trailer"},
+    {name="REDLAND QUARRY INC.", amount="16.64", lot="Trailer"},
+    {name="JAMES DICK CONSTRUCTION", amount="14.3", lot="Trailer"},
+    {name="VICDOM SAND & GRAVEL", amount="13.60", lot="Trailer"},
+    {name="HALTON", amount="14.91", lot="Trailer"},
+]
+
+# B86/98, p. 297. T p. 15 gives five firms and seven rates. The lowest quote for either method
+# was $6.55 per cubic metre.
+[items.ES98-24]
+document = "211868"
+bid_document = "211880"
+date = "1998-06-12"
+title = "Etobicoke Motel Strip – supply and delivery of screened topsoil"
+award = ["J. Jenkins & Son, Landscape Contractors Ltd.", "$32,750"]
+stage = "Tender opening"
+header = "Unit price per cubic metre (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J. JENKINS & SONS LANDSCAPE CONTRACTORS", amount="6.55", lot="Tandem"},
+    {name="MAVIS GARDEN CENTRE", amount="11.50", lot="Tandem"},
+    {name="EARTHCO SOIL MIXTURES", amount="8.00", lot="Tandem"},
+    {name="SAN-LEE TOPSOIL", amount="8.25", lot="Tandem"},
+    {name="J. JENKINS & SONS LANDSCAPE CONTRACTORS", amount="6.55", lot="Trailer"},
+    {name="J.C. ROCK LIMITED", amount="16.43", lot="Trailer"},
+    {name="EARTHCO SOIL MIXTURES", amount="7.00", lot="Trailer"},
+]
+
+# B60/98, pp. 180–181. Keep T p. 6 prices by item. Agra’s $6,420.00 differs from the review’s
+# $6,467.25 on deferred Item C. Approvals for A and B include GST.
+[items.ES98-14]
+document = "211868"
+bid_document = "211880"
+date = "1998-05-08"
+title = "Laboratory analytical services for 1998 field programs"
+lot_awards = [
+    {lot="Item A", name="Agra Earth and Environmental", amount="$20,437"},
+    {lot="Item B", name="Agra Earth and Environmental", amount="$33,250.25"},
+]
+stage = "Tender opening"
+header = "Total price"
+hst_unspecified = true
+bids = [
+    {name="AGRA EARTH AND ENVIRONMENTAL", amount="20,437.00", lot="Item A"},
+    {name="MAXXAM ANALYTIC INC.", amount="33,244.90", lot="Item A"},
+    {name="PHILIP ENVIRONMENTAL (PHILIP ANALYTICAL SERVICES)", amount="27,799.20", lot="Item A"},
+    {name="WALKER LABORATORIES", amount="37,798.56", lot="Item A"},
+    {name="AGRA EARTH AND ENVIRONMENTAL", amount="33,250.25", lot="Item B"},
+    {name="MAXXAM ANALYTIC INC.", amount="65,350.25", lot="Item B"},
+    {name="PHILIP ENVIRONMENTAL (PHILIP ANALYTICAL SERVICES)", amount="55,998.00", lot="Item B"},
+    {name="WALKER LABORATORIES", amount="66,284.76", lot="Item B"},
+    {name="AGRA EARTH AND ENVIRONMENTAL", amount="6,420.00", lot="Item C"},
+    {name="MAXXAM ANALYTIC INC.", amount="4,467.25", lot="Item C"},
+    {name="PHILIP ENVIRONMENTAL (PHILIP ANALYTICAL SERVICES)", amount="4,806.00", lot="Item C"},
+    {name="WALKER LABORATORIES", amount="5,917.10", lot="Item C"},
+]
+
+# A83/98, p. 142 on B49/98, pp. 137–138. B identifies the contract obscured on T p. 7. Keep
+# Cormar’s corrected figures and the two reclassified Miele rates.
+[items.ES98-15]
+document = "211871"
+bid_document = "211868"
+date = "1998-05-29"
+title = "Rental of operated heavy construction equipment and dump trucks"
+roster = ["Sartor and Susin Limited"]
+header = "Hourly rate"
+hst_unspecified = true
+bids = [
+    {name="JAMES DICK CONSTR. LTD.", amount="$65.00", lot="Crawler bulldozer – 45 kW"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$88.00", lot="Crawler bulldozer – 80 kW"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$126.00", lot="Crawler bulldozer – 140 kW"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$81.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$102.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$107.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$156.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$91.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$66.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$142.00", lot="Rock truck – 14,000 kg"},
+    {name="JAMES DICK CONSTR. LTD.", amount="$50.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$60.00", lot="Crawler bulldozer – 45 kW"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$70.00", lot="Crawler bulldozer – 80 kW"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$95.00", lot="Crawler bulldozer – 100 kW"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$115.00", lot="Crawler bulldozer – 140 kW"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$70.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$95.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$100.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$110.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$190.00", lot="Crawler hydraulic backhoe – 50,000 kg"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$90.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$60.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$140.00", lot="Rock truck – 14,000 kg"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$170.00", lot="Rock truck – 23,000 kg"},
+    {name="DYNEX CONSTRUCTION LTD.", amount="$50.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="G. C. ROMANO & SONS", amount="$65.00", lot="Crawler bulldozer – 45 kW"},
+    {name="G. C. ROMANO & SONS", amount="$65.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="G. C. ROMANO & SONS", amount="$100.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="G. C. ROMANO & SONS", amount="$105.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="G. C. ROMANO & SONS", amount="$75.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="G. C. ROMANO & SONS", amount="$70.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="SARTOR & SUSIN LTD.", amount="$54.50", lot="Crawler bulldozer – 45 kW"},
+    {name="SARTOR & SUSIN LTD.", amount="$56.00", lot="Crawler bulldozer – 80 kW"},
+    {name="SARTOR & SUSIN LTD.", amount="$63.25", lot="Crawler bulldozer – 100 kW"},
+    {name="SARTOR & SUSIN LTD.", amount="$72.00", lot="Crawler bulldozer – 140 kW"},
+    {name="SARTOR & SUSIN LTD.", amount="$60.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="SARTOR & SUSIN LTD.", amount="$67.50", lot="Crawler front end loader – 21,000 kg"},
+    {name="SARTOR & SUSIN LTD.", amount="$77.50", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="SARTOR & SUSIN LTD.", amount="$93.50", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="SARTOR & SUSIN LTD.", amount="$105.00", lot="Crawler hydraulic backhoe – 50,000 kg"},
+    {name="SARTOR & SUSIN LTD.", amount="$67.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="SARTOR & SUSIN LTD.", amount="$46.50", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="SARTOR & SUSIN LTD.", amount="$66.00", lot="Rock truck – 14,000 kg"},
+    {name="SARTOR & SUSIN LTD.", amount="$75.25", lot="Rock truck – 23,000 kg"},
+    {name="SARTOR & SUSIN LTD.", amount="$41.95", lot="Tandem dump truck – 24,000 kg"},
+    {name="MIELE ENTERPRISES", amount="$50.00", lot="Crawler bulldozer – 45 kW"},
+    {name="MIELE ENTERPRISES", amount="$80.00", lot="Crawler bulldozer – 100 kW"},
+    {name="MIELE ENTERPRISES", amount="$60.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="MIELE ENTERPRISES", amount="$85.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="MIELE ENTERPRISES", amount="$99.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="MIELE ENTERPRISES", amount="$50.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="MIELE ENTERPRISES", amount="$45.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="MIELE ENTERPRISES", amount="$42.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="CORMAR CONTRACTING", amount="$58.00", lot="Crawler bulldozer – 45 kW"},
+    {name="CORMAR CONTRACTING", amount="$65.00", lot="Crawler bulldozer – 80 kW"},
+    {name="CORMAR CONTRACTING", amount="$75.00", lot="Crawler bulldozer – 100 kW"},
+    {name="CORMAR CONTRACTING", amount="$78.00", lot="Crawler bulldozer – 140 kW"},
+    {name="CORMAR CONTRACTING", amount="$78.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="CORMAR CONTRACTING", amount="$78.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="CORMAR CONTRACTING", amount="$85.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="CORMAR CONTRACTING", amount="$85.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="CORMAR CONTRACTING", amount="$110.00", lot="Crawler hydraulic backhoe – 50,000 kg"},
+    {name="CORMAR CONTRACTING", amount="$80.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="CORMAR CONTRACTING", amount="$58.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="CORMAR CONTRACTING", amount="$85.00", lot="Rock truck – 14,000 kg"},
+    {name="CORMAR CONTRACTING", amount="$100.00", lot="Rock truck – 23,000 kg"},
+    {name="CORMAR CONTRACTING", amount="$45.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="TOM LARUE EXCAVATING LTD.", amount="$60.00", lot="Crawler bulldozer – 80 kW"},
+    {name="TOM LARUE EXCAVATING LTD.", amount="$100.00", lot="Crawler bulldozer – 140 kW"},
+    {name="TOM LARUE EXCAVATING LTD.", amount="$85.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="TOM LARUE EXCAVATING LTD.", amount="$95.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="INTERNATIONAL PAVING", amount="$69.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="INTERNATIONAL PAVING", amount="$50.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="INTERNATIONAL PAVING", amount="$55.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="DAGMAR CONSTRUCTION", amount="$58.00", lot="Crawler bulldozer – 45 kW"},
+    {name="DAGMAR CONSTRUCTION", amount="$65.00", lot="Crawler bulldozer – 80 kW"},
+    {name="DAGMAR CONSTRUCTION", amount="$70.00", lot="Crawler bulldozer – 100 kW"},
+    {name="DAGMAR CONSTRUCTION", amount="$100.00", lot="Crawler bulldozer – 140 kW"},
+    {name="DAGMAR CONSTRUCTION", amount="$75.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="DAGMAR CONSTRUCTION", amount="$85.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="DAGMAR CONSTRUCTION", amount="$85.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="DAGMAR CONSTRUCTION", amount="$95.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="DAGMAR CONSTRUCTION", amount="$110.00", lot="Crawler hydraulic backhoe – 50,000 kg"},
+    {name="DAGMAR CONSTRUCTION", amount="$85.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="DAGMAR CONSTRUCTION", amount="$52.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="DAGMAR CONSTRUCTION", amount="$100.00", lot="Rock truck – 14,000 kg"},
+    {name="DAGMAR CONSTRUCTION", amount="$120.00", lot="Rock truck – 23,000 kg"},
+    {name="DAGMAR CONSTRUCTION", amount="$49.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="RON ROBINSON", amount="$75.00", lot="Crawler bulldozer – 45 kW"},
+    {name="RON ROBINSON", amount="$80.00", lot="Crawler bulldozer – 80 kW"},
+    {name="RON ROBINSON", amount="$90.00", lot="Crawler bulldozer – 100 kW"},
+    {name="RON ROBINSON", amount="$100.00", lot="Crawler bulldozer – 140 kW"},
+    {name="RON ROBINSON", amount="$120.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="RON ROBINSON", amount="$170.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="RON ROBINSON", amount="$170.00", lot="Crawler hydraulic backhoe – 50,000 kg"},
+    {name="RON ROBINSON", amount="$80.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="RON ROBINSON", amount="$65.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="RON ROBINSON", amount="$98.00", lot="Rock truck – 14,000 kg"},
+    {name="RON ROBINSON", amount="$50.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="MORETTI EXCAVATING", amount="$54.00", lot="Crawler bulldozer – 45 kW"},
+    {name="MORETTI EXCAVATING", amount="$67.00", lot="Crawler bulldozer – 80 kW"},
+    {name="MORETTI EXCAVATING", amount="$75.00", lot="Crawler bulldozer – 100 kW"},
+    {name="MORETTI EXCAVATING", amount="$144.00", lot="Crawler bulldozer – 140 kW"},
+    {name="MORETTI EXCAVATING", amount="$70.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="MORETTI EXCAVATING", amount="$87.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="MORETTI EXCAVATING", amount="$107.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="MORETTI EXCAVATING", amount="$145.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="MORETTI EXCAVATING", amount="$210.00", lot="Crawler hydraulic backhoe – 50,000 kg"},
+    {name="MORETTI EXCAVATING", amount="$61.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="MORETTI EXCAVATING", amount="$55.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="MORETTI EXCAVATING", amount="$150.00", lot="Rock truck – 14,000 kg"},
+    {name="MORETTI EXCAVATING", amount="$185.00", lot="Rock truck – 23,000 kg"},
+    {name="MORETTI EXCAVATING", amount="$59.50", lot="Tandem dump truck – 24,000 kg"},
+]
+
+# B62/98, pp. 186–188. T p. 5 gives the reference. See also T pp. 8–10.
+[items.ES98-19]
+document = "211868"
+date = "1998-05-08"
+title = "Two heavy duty extended cargo vans"
+award = ["Marvin Starr Pontiac Buick Cadillac GMC Inc.", "$57,219.40"]
+header = "Tendered price"
+hst_unspecified = true
+bids = [
+    {name="Marvin Starr Pontiac Buick Cadillac GMC Inc", amount="$57,219.40", status="compliant"},
+    {name="Northtown Ford Sales", amount="$57,507.70"},
+    {name="Park Lincoln Mercury Sales Ltd", amount="$59,656.22"},
+]
+
+# B62/98, pp. 186–188. T p. 5 gives the reference. See also T pp. 8–10.
+[items.ES98-20]
+document = "211868"
+date = "1998-05-08"
+title = "Twelve passenger van"
+award = ["Northtown Ford Sales", "$30,307.90"]
+header = "Tendered price"
+hst_unspecified = true
+bids = [
+    {name="Northtown Ford Sales", amount="$30,307.90", status="compliant"},
+    {name="Park Lincoln Mercury Sales Ltd", amount="$32,029.39"},
+    {name="Marvin Starr Pontiac Buick Cadillac GMC Inc", amount="$32,250.90"},
+]
+
+# B62/98, pp. 186–188. T p. 5 gives the reference. See also T pp. 8–10.
+[items.ES98-21]
+document = "211868"
+date = "1998-05-08"
+title = "Compact pickup with extended cab"
+award = ["Northtown Ford Sales", "$22,777.70"]
+header = "Tendered price"
+hst_unspecified = true
+bids = [
+    {name="Northtown Ford Sales", amount="$22,777.70", status="compliant"},
+    {name="Marvin Starr Pontiac Buick Cadillac GMC Inc", amount="$22,957.45"},
+    {name="Park Lincoln Mercury Sales Ltd", amount="$23,106.76"},
+    {name="King City Sales Ltd.", amount="$23,444.70"},
+]
+
+# B62/98, pp. 186–188. T p. 5 gives the reference. The $35,347.21 cell on B p. 188 and T p. 10
+# has one combined label.
+[items.ES98-22]
+document = "211868"
+date = "1998-05-08"
+title = "Four-door four-wheel drive sport utility vehicle"
+award = ["Marvin Starr Pontiac Buick Cadillac GMC Inc.", "$33,645.55"]
+header = "Tendered price"
+hst_unspecified = true
+bids = [
+    {name="Marvin Starr Pontiac Buick Cadillac GMC Inc", amount="$33,645.55", status="compliant"},
+    {name="Northtown Ford Sales", amount="$34,505.40"},
+    {name="Park Lincoln Mercury Sales Ltd", amount="$34,784.21"},
+    {name="Park Lincoln Mercury Sales Ltd Northtown Ford Sales", amount="$35,347.21"},
+    {name="King City Sales Ltd.", amount="$38,755.80"},
+]
+
+# B88/98, pp. 298–299. T p. 27 gives three tenders.
+[items.ES98-28]
+document = "211868"
+bid_document = "211880"
+date = "1998-06-12"
+title = "Four-wheel drive backhoe loader"
+award = ["B. E. Larkin Equipment Limited", "$95,565"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="B.E. LARKIN EQUIPMENT LTD.", amount="$95,565.00", status="compliant"},
+    {name="SHERIDAN EQUIPMENT (DIVISION OF STRONGCO INC.)", amount="$97,483.20"},
+    {name="TOROMONT CAT", amount="$96,600.00"},
+]
+
+# B89/98, pp. 299–300. The opening lists this tender on T p. 17 but only one distributor was
+# invited. No independent bid table.
+[items.ES98-26]
+document = "211868"
+date = "1998-06-12"
+title = "Bruce’s Mill Conservation Area – Toro Groundsmaster 580-D rotary mower"
+award = ["Turf Care Products Canada Limited", "$80,721.95"]
+
+# B87/98, pp. 297–298. T pp. 20–21 give the sole submission. Five invited, one quotation at
+# $2.75 per pound.
+[items.CA98-02]
+document = "211868"
+bid_document = "211880"
+date = "1998-06-12"
+title = "Bulk maple syrup – sixty drums for the 1999 program"
+award = ["Robinson Maple Products", "$67,650"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Robinson Maple Products", amount="$67,650.00", status="compliant"},
+]
+
+# B85/98, pp. 294–296. Staff used estimated weights and adjusted PCB Disposal’s total for extra
+# charges. The $53,248 approval excludes GST.
+[items.ES98-23]
+document = "211868"
+date = "1998-06-12"
+title = "Removal and disposal of polychlorinated biphenyls"
+award = ["Sanexen Environmental Services Inc.", "$53,248"]
+stage = "Quotation submissions"
+header = "Total package price (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Green-Port Environmental", amount="$63,254.83", status="compliant"},
+    {name="PCB Disposal Inc.", amount="$70,106.67", status="non_compliant"},
+    {name="Proeco Corporation", amount="$63,733.00", status="compliant"},
+    {name="Sanexen Environmental", amount="$57,404.13", status="compliant"},
+    {name="TS Environmental", amount="$89,464.76", status="compliant"},
+]
+
+# B93/98, pp. 304–305. Six contractors invited, two quotations received.
+[items."ES98-25(2)"]
+document = "211868"
+date = "1998-06-12"
+title = "Spadina Quay Wetland Demonstration Project – structural steel framework, metal screens and handrails"
+award = ["Somerville Construction", "$28,800"]
+stage = "Quotation submissions"
+header = "Quotation (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Somerville Construction", amount="$28,800"},
+    {name="Hobden Construction", amount="$32,320"},
+]
+
+# B105/98, p. 373. Six contractors invited, two quotations received.
+[items."ES98-25(5)"]
+document = "211868"
+date = "1998-07-10"
+title = "Spadina Quay Wetland Demonstration Project – east boardwalk"
+award = ["Hobden Construction Company", "$29,300"]
+stage = "Quotation submissions"
+header = "Quotation (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Somerville Construction", amount="$37,300"},
+    {name="Hobden Construction", amount="$29,300"},
+]
+
+# B105/98, p. 373. Six contractors invited, two quotations received.
+[items."ES98-25(6)"]
+document = "211868"
+date = "1998-07-10"
+title = "Spadina Quay Wetland Demonstration Project – south bridge"
+award = ["Hobden Construction Company", "$34,050"]
+stage = "Quotation submissions"
+header = "Quotation (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Somerville Construction", amount="$42,300"},
+    {name="Hobden Construction", amount="$34,050"},
+]
+
+# T pp. 39–47. T p. 45 distinguishes the closing date from the October 16 opening. Referred for
+# review.
+[items.DOC98-01]
+document = "211880"
+title = "Black Creek Pioneer Village – Doctor’s House cedar shingle roof replacement"
+closed = "1998-10-14"
+stage = "Tender opening"
+header = "Dollar amount"
+hst_unspecified = true
+bids = [
+    {name="Roof Tile Mgt. Inc.", amount="$14,203.00"},
+    {name="Dell'Angelo Bros. Roofing Ltd.", amount="$15,402.65"},
+    {name="Avenue Road Roofing", amount="$18,778.50"},
+]
+
+# A165/98, p. 208 on B134/98, pp. 481–486. The approved estimate excludes GST. T pp. 32–33.
+# Woodington’s combined rate spans haulage and disposal.
+[items.ES98-31]
+document = "211871"
+bid_document = "211880"
+date = "1998-09-25"
+title = "Arsenal Lands – haulage and disposal of non-hazardous soils"
+posted = "1998-08-21"
+award = ["Safety Kleen Inc.", "$573,750"]
+stage = "Tender opening"
+header = "Unit price per tonne"
+hst_unspecified = true
+bids = [
+    {name="Philip Serv.", amount="$7.00", lot="Over 30,000 tonnes – registrable – haulage"},
+    {name="Safety-Kleen", amount="$6.00", lot="Over 30,000 tonnes – registrable – haulage"},
+    {name="Cdn. Waste Services Inc.", amount="$11.00", lot="Over 30,000 tonnes – registrable – haulage"},
+    {name="Philip Serv.", amount="$19.00", lot="Over 30,000 tonnes – registrable – disposal"},
+    {name="Safety-Kleen", amount="$16.95", lot="Over 30,000 tonnes – registrable – disposal"},
+    {name="Cdn. Waste Services Inc.", amount="$14.00", lot="Over 30,000 tonnes – registrable – disposal"},
+    {name="Woodington", amount="$25.75", lot="Over 30,000 tonnes – registrable – haulage and disposal"},
+    {name="Green Soils", amount="$3.50", lot="Over 30,000 tonnes – non-registrable – haulage"},
+    {name="Philip Serv.", amount="$7.00", lot="Over 30,000 tonnes – non-registrable – haulage"},
+    {name="Safety-Kleen", amount="$6.00", lot="Over 30,000 tonnes – non-registrable – haulage"},
+    {name="Cdn. Waste Services Inc.", amount="$11.00", lot="Over 30,000 tonnes – non-registrable – haulage"},
+    {name="Green Soils", amount="$23.00", lot="Over 30,000 tonnes – non-registrable – disposal"},
+    {name="Philip Serv.", amount="$17.00", lot="Over 30,000 tonnes – non-registrable – disposal"},
+    {name="Safety-Kleen", amount="$16.95", lot="Over 30,000 tonnes – non-registrable – disposal"},
+    {name="Cdn. Waste Services Inc.", amount="$14.00", lot="Over 30,000 tonnes – non-registrable – disposal"},
+    {name="Woodington", amount="$25.75", lot="Over 30,000 tonnes – non-registrable – haulage and disposal"},
+    {name="Philip Serv.", amount="$7.00", lot="Over 25,000 tonnes – registrable – haulage"},
+    {name="Safety-Kleen", amount="$6.00", lot="Over 25,000 tonnes – registrable – haulage"},
+    {name="Cdn. Waste Services Inc.", amount="$11.00", lot="Over 25,000 tonnes – registrable – haulage"},
+    {name="Philip Serv.", amount="$19.00", lot="Over 25,000 tonnes – registrable – disposal"},
+    {name="Safety-Kleen", amount="$16.95", lot="Over 25,000 tonnes – registrable – disposal"},
+    {name="Cdn. Waste Services Inc.", amount="$14.00", lot="Over 25,000 tonnes – registrable – disposal"},
+    {name="Woodington", amount="$25.75", lot="Over 25,000 tonnes – registrable – haulage and disposal"},
+    {name="Green Soils", amount="$3.50", lot="Over 25,000 tonnes – non-registrable – haulage"},
+    {name="Philip Serv.", amount="$7.00", lot="Over 25,000 tonnes – non-registrable – haulage"},
+    {name="Safety-Kleen", amount="$6.00", lot="Over 25,000 tonnes – non-registrable – haulage"},
+    {name="Cdn. Waste Services Inc.", amount="$11.00", lot="Over 25,000 tonnes – non-registrable – haulage"},
+    {name="Green Soils", amount="$23.00", lot="Over 25,000 tonnes – non-registrable – disposal"},
+    {name="Philip Serv.", amount="$17.00", lot="Over 25,000 tonnes – non-registrable – disposal"},
+    {name="Safety-Kleen", amount="$16.95", lot="Over 25,000 tonnes – non-registrable – disposal"},
+    {name="Cdn. Waste Services Inc.", amount="$14.00", lot="Over 25,000 tonnes – non-registrable – disposal"},
+    {name="Woodington", amount="$25.75", lot="Over 25,000 tonnes – non-registrable – haulage and disposal"},
+    {name="Philip Serv.", amount="$7.00", lot="Over 20,000 tonnes – registrable – haulage"},
+    {name="Safety-Kleen", amount="$6.00", lot="Over 20,000 tonnes – registrable – haulage"},
+    {name="Cdn. Waste Services Inc.", amount="$11.00", lot="Over 20,000 tonnes – registrable – haulage"},
+    {name="Philip Serv.", amount="$19.00", lot="Over 20,000 tonnes – registrable – disposal"},
+    {name="Safety-Kleen", amount="$16.95", lot="Over 20,000 tonnes – registrable – disposal"},
+    {name="Cdn. Waste Services Inc.", amount="$14.00", lot="Over 20,000 tonnes – registrable – disposal"},
+    {name="Woodington", amount="$25.75", lot="Over 20,000 tonnes – registrable – haulage and disposal"},
+    {name="Green Soils", amount="$3.50", lot="Over 20,000 tonnes – non-registrable – haulage"},
+    {name="Philip Serv.", amount="$7.00", lot="Over 20,000 tonnes – non-registrable – haulage"},
+    {name="Safety-Kleen", amount="$6.00", lot="Over 20,000 tonnes – non-registrable – haulage"},
+    {name="Cdn. Waste Services Inc.", amount="$11.00", lot="Over 20,000 tonnes – non-registrable – haulage"},
+    {name="Green Soils", amount="$23.00", lot="Over 20,000 tonnes – non-registrable – disposal"},
+    {name="Philip Serv.", amount="$17.00", lot="Over 20,000 tonnes – non-registrable – disposal"},
+    {name="Safety-Kleen", amount="$16.95", lot="Over 20,000 tonnes – non-registrable – disposal"},
+    {name="Cdn. Waste Services Inc.", amount="$14.00", lot="Over 20,000 tonnes – non-registrable – disposal"},
+    {name="Woodington", amount="$25.75", lot="Over 20,000 tonnes – non-registrable – haulage and disposal"},
+    {name="Philip Serv.", amount="$7.00", lot="Over 15,000 tonnes – registrable – haulage"},
+    {name="Safety-Kleen", amount="$6.00", lot="Over 15,000 tonnes – registrable – haulage"},
+    {name="Cdn. Waste Services Inc.", amount="$11.00", lot="Over 15,000 tonnes – registrable – haulage"},
+    {name="Philip Serv.", amount="$19.00", lot="Over 15,000 tonnes – registrable – disposal"},
+    {name="Safety-Kleen", amount="$16.95", lot="Over 15,000 tonnes – registrable – disposal"},
+    {name="Cdn. Waste Services Inc.", amount="$14.00", lot="Over 15,000 tonnes – registrable – disposal"},
+    {name="Woodington", amount="$25.75", lot="Over 15,000 tonnes – registrable – haulage and disposal"},
+    {name="Green Soils", amount="$3.50", lot="Over 15,000 tonnes – non-registrable – haulage"},
+    {name="Philip Serv.", amount="$7.00", lot="Over 15,000 tonnes – non-registrable – haulage"},
+    {name="Safety-Kleen", amount="$6.00", lot="Over 15,000 tonnes – non-registrable – haulage"},
+    {name="Cdn. Waste Services Inc.", amount="$11.00", lot="Over 15,000 tonnes – non-registrable – haulage"},
+    {name="Green Soils", amount="$23.00", lot="Over 15,000 tonnes – non-registrable – disposal"},
+    {name="Philip Serv.", amount="$17.00", lot="Over 15,000 tonnes – non-registrable – disposal"},
+    {name="Safety-Kleen", amount="$16.95", lot="Over 15,000 tonnes – non-registrable – disposal"},
+    {name="Cdn. Waste Services Inc.", amount="$14.00", lot="Over 15,000 tonnes – non-registrable – disposal"},
+    {name="Woodington", amount="$25.75", lot="Over 15,000 tonnes – non-registrable – haulage and disposal"},
+    {name="Philip Serv.", amount="$7.00", lot="Under 15,000 tonnes – registrable – haulage"},
+    {name="Safety-Kleen", amount="$6.00", lot="Under 15,000 tonnes – registrable – haulage"},
+    {name="Cdn. Waste Services Inc.", amount="$11.00", lot="Under 15,000 tonnes – registrable – haulage"},
+    {name="Philip Serv.", amount="$19.00", lot="Under 15,000 tonnes – registrable – disposal"},
+    {name="Safety-Kleen", amount="$16.95", lot="Under 15,000 tonnes – registrable – disposal"},
+    {name="Cdn. Waste Services Inc.", amount="$14.00", lot="Under 15,000 tonnes – registrable – disposal"},
+    {name="Woodington", amount="$25.75", lot="Under 15,000 tonnes – registrable – haulage and disposal"},
+    {name="Green Soils", amount="$3.50", lot="Under 15,000 tonnes – non-registrable – haulage"},
+    {name="Philip Serv.", amount="$7.00", lot="Under 15,000 tonnes – non-registrable – haulage"},
+    {name="Safety-Kleen", amount="$6.00", lot="Under 15,000 tonnes – non-registrable – haulage"},
+    {name="Cdn. Waste Services Inc.", amount="$11.00", lot="Under 15,000 tonnes – non-registrable – haulage"},
+    {name="Green Soils", amount="$23.00", lot="Under 15,000 tonnes – non-registrable – disposal"},
+    {name="Philip Serv.", amount="$17.00", lot="Under 15,000 tonnes – non-registrable – disposal"},
+    {name="Safety-Kleen", amount="$16.95", lot="Under 15,000 tonnes – non-registrable – disposal"},
+    {name="Cdn. Waste Services Inc.", amount="$14.00", lot="Under 15,000 tonnes – non-registrable – disposal"},
+    {name="Woodington", amount="$25.75", lot="Under 15,000 tonnes – non-registrable – haulage and disposal"},
+]
+
+# A165/98, p. 208 on B134/98, pp. 481–486. The approved estimate excludes GST. T p. 33. Two
+# firms price four weight bands.
+[items.ES98-32]
+document = "211871"
+bid_document = "211880"
+date = "1998-09-25"
+title = "Arsenal Lands – haulage and disposal of hazardous soils"
+posted = "1998-08-21"
+award = ["Philip Services Corp.", "$1,365,000"]
+stage = "Tender opening"
+header = "Unit price per tonne"
+hst_unspecified = true
+bids = [
+    {name="Philip Serv.", amount="$9.00", lot="Over 20,000 tonnes – haulage"},
+    {name="Safety-Kleen", amount="$19.99", lot="Over 20,000 tonnes – haulage"},
+    {name="Philip Serv.", amount="$82.00", lot="Over 20,000 tonnes – disposal"},
+    {name="Safety-Kleen", amount="$72.49", lot="Over 20,000 tonnes – disposal"},
+    {name="Philip Serv.", amount="$9.00", lot="Over 15,000 tonnes – haulage"},
+    {name="Safety-Kleen", amount="$19.99", lot="Over 15,000 tonnes – haulage"},
+    {name="Philip Serv.", amount="$82.00", lot="Over 15,000 tonnes – disposal"},
+    {name="Safety-Kleen", amount="$72.49", lot="Over 15,000 tonnes – disposal"},
+    {name="Philip Serv.", amount="$9.00", lot="Over 10,000 tonnes – haulage"},
+    {name="Safety-Kleen", amount="$19.99", lot="Over 10,000 tonnes – haulage"},
+    {name="Philip Serv.", amount="$82.00", lot="Over 10,000 tonnes – disposal"},
+    {name="Safety-Kleen", amount="$72.49", lot="Over 10,000 tonnes – disposal"},
+    {name="Philip Serv.", amount="$9.00", lot="Under 10,000 tonnes – haulage"},
+    {name="Safety-Kleen", amount="$19.99", lot="Under 10,000 tonnes – haulage"},
+    {name="Philip Serv.", amount="$82.00", lot="Under 10,000 tonnes – disposal"},
+    {name="Safety-Kleen", amount="$72.49", lot="Under 10,000 tonnes – disposal"},
+]
+
+# A165/98, p. 208 on B134/98, pp. 481–486. The approved estimate excludes GST. T p. 33.
+# Safety-Kleen quotes per cubic metre. Use the typed Green Soils rates. T p. 38 differs under
+# 10,000 tonnes.
+[items.ES98-33]
+document = "211871"
+bid_document = "211880"
+date = "1998-09-25"
+title = "Arsenal Lands – haulage and disposal of industrial and commercial quality soils"
+posted = "1998-08-21"
+award = ["Green Soils Inc.", "$35,000"]
+stage = "Tender opening"
+header = "Unit price per tonne"
+hst_unspecified = true
+bids = [
+    {name="Green Soils", amount="$5.00", lot="Over 10,000 tonnes – haulage"},
+    {name="Philip Serv.", amount="$7.50", lot="Over 10,000 tonnes – haulage"},
+    {name="Safety-Kleen", amount="$10.50/m³", lot="Over 10,000 tonnes – haulage", header="Unit price per cubic metre"},
+    {name="Green Soils", amount="$2.00", lot="Over 10,000 tonnes – disposal"},
+    {name="Philip Serv.", amount="$2.50", lot="Over 10,000 tonnes – disposal"},
+    {name="Safety-Kleen", amount="$4.50/m³", lot="Over 10,000 tonnes – disposal", header="Unit price per cubic metre"},
+    {name="Woodington", amount="$31.75", lot="Over 10,000 tonnes – haulage and disposal"},
+    {name="Green Soils", amount="$5.00", lot="Under 10,000 tonnes – haulage"},
+    {name="Philip Serv.", amount="$7.50", lot="Under 10,000 tonnes – haulage"},
+    {name="Safety-Kleen", amount="$10.50/m³", lot="Under 10,000 tonnes – haulage", header="Unit price per cubic metre"},
+    {name="Green Soils", amount="$2.00", lot="Under 10,000 tonnes – disposal"},
+    {name="Philip Serv.", amount="$2.50", lot="Under 10,000 tonnes – disposal"},
+    {name="Safety-Kleen", amount="$4.50/m³", lot="Under 10,000 tonnes – disposal", header="Unit price per cubic metre"},
+    {name="Woodington", amount="$31.75", lot="Under 10,000 tonnes – haulage and disposal"},
+]
+
+# T pp. 34–36. Seven prices and a no-bid. Referred to staff for review.
+[items.ES98-34]
+document = "211880"
+title = "East Point Park – haulage and disposal of petroleum contaminated non-hazardous soils"
+stage = "Tender opening"
+header = "Total contract price"
+hst_unspecified = true
+bids = [
+    {name="Canadian Waste Services", amount="$12,412.00"},
+    {name="Green Soil Inc.", amount="$13,054.00"},
+    {name="General Environmental Group", amount="$23,968.00"},
+    {name="Harbour Remediation & Transfer Inc.", amount="$11,128.00"},
+    {name="Philip Services Corp.", amount="$10,486.00"},
+    {name="Solid Waste Reclamation Inc.", amount="$14,980.00"},
+    {name="Walker Industries (Woodington Systems)", amount="$17,120.00"},
+]
+
+# B17/98, pp. 55–58. Six submissions. Intertec missed the training requirement. The motion
+# accepts Primary Response’s quote without a stated amount.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211868&dbid=0#page=55"]
+document = "211868"
+date = "1998-03-06"
+title = "Head Office and Black Creek Pioneer Village – security services"
+roster = ["Primary Response Inc."]
+stage = "Quotation submissions"
+header = "Yearly contract including eight statutory holidays (plus taxes)"
+hst_unspecified = true
+bids = [
+    {name="Metropol Security", amount="$93,846.40"},
+    {name="Intercept Security", amount="$92,512.00"},
+    {name="Primary Response Inc.", amount="$88,336.00", status="compliant"},
+    {name="Intertec Security and Investigations Ltd.", amount="$88,276.96", status="non_compliant"},
+    {name="Group 4 C.P.S. Ltd.", amount="$87,962.84"},
+    {name="Wackenhut of Canada Ltd.", amount="$87,220.16"},
+]
+
+# A48/98, pp. 77–78 after deferral at B14/98, p. 54. Four proposals. The $30,000 limit and
+# $29,906 fee do not appear in the carried motion.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211871&dbid=0#page=77"]
+document = "211871"
+date = "1998-03-27"
+title = "Killian Lamar – stormwater management retrofit and stream corridor regeneration design"
+roster = ["Landscape Planning Limited in association with Greenland Engineering and Limnoterra Limited"]
+stage = "Proposal submissions"
+header = "Price (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Soils Enrichment Inc. in association with Terraplan Landscape Architects Limited and Conestoga-Rovers and Associates Consulting Engineers", amount="$29,594"},
+    {name="Landscape Planning Limited in association with Greenland Engineering and Limnoterra Ltd.", amount="$29,906"},
+    {name="Basciano Parkin Limited", amount="$30,000"},
+    {name="Don Naylor and Associates in association with Gartner Lee and Andrew Brodie", amount="$31,886"},
+]
+
+# B34/98, pp. 118–119. The Alliance invited proposals on February 2. Six attended the
+# pre-bidders meeting. Two responded. Approximate approval.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211868&dbid=0#page=118"]
+document = "211868"
+date = "1998-04-03"
+title = "Rouge Park Natural and Cultural Heritage Interpretation Plan"
+posted = "1998-02-02"
+closed = "1998-03-23"
+award = ["Schollen and Company Inc. - Lura Group", "$15,000"]
+
+# B57/98, pp. 171–173. Keep hourly rates apart from Phase 1 ceilings. Nash gave no quotation for
+# Phases 2 and 3. The motion covers all three phases. B188/98, p. 737 separately authorizes
+# hourly work to finalize outstanding appeals.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211868&dbid=0#page=171"]
+document = "211868"
+date = "1998-05-08"
+title = "Realty tax assessments – review, negotiations and appeals"
+award = ["Yeoman & Associates Inc.", "$10,000"]
+stage = "Quotation submissions"
+header = "Per hour rate"
+hst_unspecified = true
+bids = [
+    {name="Yeoman and Associates Inc.", amount="$75", lot="Phase 1 – hourly rate"},
+    {name="Yeoman and Associates Inc.", amount="$125", lot="Phase 2 – hourly rate"},
+    {name="Yeoman and Associates Inc.", amount="$150", lot="Phase 3 – hourly rate"},
+    {name="Yeoman and Associates Inc.", amount="$8,000", lot="Phase 1 – upset limit", header="Up set limit (plus GST and expenses)"},
+    {name="I. I. Nash Associates Ltd.", amount="$10,000", lot="Phase 1 – flat fee", header="Flat fee"},
+    {name="Rickard Realty Advisors", amount="$100", lot="Phase 1 – hourly rate"},
+    {name="Rickard Realty Advisors", amount="$20,000", lot="Phase 1 – upset limit", header="Up set limit (plus GST and expenses)"},
+    {name="Rickard Realty Advisors", amount="$125 or 50% of tax savings", lot="Phases 2 and 3", header="Per hour rate or percentage of tax savings"},
+]
+change = {date="1998-12-11", lot="Finalize outstanding 1998 assessment appeals", amount="$30,000"}
+
+# B90/89 as printed, pp. 300–302 of the June 12, 1998 meeting. Exclude Shoreplan’s $5,350
+# option.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211868&dbid=0#page=300"]
+document = "211868"
+date = "1998-06-12"
+title = "Coatsworth Cut sedimentation and Ashbridge’s Bay Park shoreline stability study"
+award = ["W. F. Baird & Associates, Coastal Engineers Ltd.", "$37,285"]
+stage = "Proposal submissions"
+header = "Total cost (including GST)"
+hst_unspecified = true
+bids = [
+    {name="W. F. Baird & Associates, Coastal Engineers Ltd.", amount="$37,285"},
+    {name="Shoreplan Engineering Limited", amount="$31,993"},
+    {name="MacViro Consultants Inc.", amount="$37,289"},
+]
+
+# C41/98 attachment, pp. 145–147. Five named submissions in the table. The selection paragraph
+# explicitly retains KPMG, BDO and Deloitte. Ernst & Young declined.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211874&dbid=0#page=146"]
+document = "211874"
+title = "Joint GTA external audit services – expressions of interest"
+closed = "1998-09-30"
+stage = "Expressions of interest"
+header = "Expressions of interest without fees"
+hst_unspecified = true
+bids = [
+    {name="Allen & Miles Chartered Accountants"},
+    {name="BDO Dunwoody Chartered Accountants"},
+    {name="KPMG"},
+    {name="Naway Taub, Chartered Accountants"},
+    {name="Partridge Iggulden"},
+    {name="Deloitte & Touche Chartered Accountants"},
+]
+
+# C41/98, pp. 143–147 and N A25/99, p. 16. Only KPMG’s new proposal lists TRCA fees, including
+# Foundation services. Appointment subject to satisfactory performance.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211874&dbid=0#page=143"]
+document = "211874"
+award_document = "194654"
+date = "1999-01-29"
+title = "Joint GTA external audit services – Toronto and Region, 1998–2002"
+roster = ["KPMG, Chartered Accountants"]
+stage = "Quotation submissions"
+header = "New proposal – annual fee"
+hst_unspecified = true
+bids = [
+    {name="KPMG", amount="32,400", lot="1998"},
+    {name="KPMG", amount="32,400", lot="1999"},
+    {name="KPMG", amount="33,300", lot="2000"},
+    {name="KPMG", amount="33,300", lot="2001"},
+    {name="KPMG", amount="33,300", lot="2002"},
+    {name="BDO Dunwoody", header="Fee quotation, amount unreported"},
+    {name="Deloitte & Touche", header="Fee quotation, amount unreported"},
+]
+
+# B135/98, pp. 487–488. Executive approval in Section II, repeated at A178/98, p. 214. The
+# approved sum includes GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211868&dbid=0#page=487"]
+document = "211868"
+date = "1998-09-11"
+title = "Burnhamthorpe Road – slope remedial design and class environmental assessment"
+award = ["Aquafor Beech Limited", "$15,515"]
+stage = "Proposal submissions"
+header = "Proposal price"
+hst_unspecified = true
+bids = [
+    {name="Aquafor Beech Limited", amount="$15,515"},
+    {name="Golder Associates Ltd.", amount="$21,523"},
+    {name="M. M. Dillon Limited", amount="$23,968"},
+]
+
+# B154/98, pp. 602–603. Three per-unit written quotes. The approved $27,300 excludes GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211868&dbid=0#page=602"]
+document = "211868"
+date = "1998-10-16"
+title = "Conservation Journeys – package printing and mailing"
+award = ["EPI Graphic Communications", "$27,300"]
+stage = "Quotation submissions"
+header = "Per unit price"
+hst_unspecified = true
+bids = [
+    {name="EPI Graphic Communications", amount="$2.17", status="compliant"},
+    {name="Proforma Printing Services", amount="$2.40"},
+    {name="Stags", amount="$2.99"},
+]
+
+# B185/98, pp. 731–732. Of three verbal quotes, only RBR met specifications. The approved sum
+# excludes additional telemarketing wages.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211868&dbid=0#page=731"]
+document = "211868"
+date = "1998-12-11"
+title = "Conservation Journeys – research and sales telemarketing"
+award = ["RBR Development Associates Ltd.", "$9,630"]
+stage = "Quotation submissions"
+header = "Verbal quotes, amounts unreported"
+hst_unspecified = true
+bids = [
+    {name="Ontario Science Centre (in-house team)", status="non_compliant"},
+    {name="Minacs", status="non_compliant"},
+    {name="RBR Development Associates Ltd.", status="compliant"},
+]
+
+# B167/98, pp. 669–670. Schollen and Gartner Lee submitted one joint design proposal. Dillon and
+# Landplan declined.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211868&dbid=0#page=669"]
+document = "211868"
+date = "1998-11-13"
+title = "Don Valley Brick Works – Mud Creek reconnection and fish passage design"
+award = ["Schollen & Company Inc.", "$19,459.02"]
+stage = "Proposal submissions"
+header = "Cost proposal (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Schollen & Company and Gartner Lee", amount="$19,459.02", status="compliant"},
+]
+
+# B168/98, pp. 670–671. The third price best fulfilled the terms of reference. Approval includes
+# GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211868&dbid=0#page=670"]
+document = "211868"
+date = "1998-11-13"
+title = "Lower Humber River – fish passage design at the Eglinton Avenue barrier"
+award = ["Aquafor Beech", "$21,282.30"]
+stage = "Proposal submissions"
+header = "Proposal price (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="MIE Consulting Engineers Ltd.", amount="$19,520.00"},
+    {name="AGRA Earth & Environmental", amount="$19,710.00"},
+    {name="Aquafor Beech Ltd.", amount="$19,890.00", status="compliant"},
+    {name="Gartner Lee Ltd.", amount="$20,492.50"},
+    {name="Harrington and Hoyle Ltd.", amount="$25,000.00"},
+]
+
+# B203/98, pp. 781–783. Seven proposals for design. Meeting 11/98 took place on January 22,
+# 1999.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211868&dbid=0#page=781"]
+document = "211868"
+date = "1999-01-22"
+title = "Main Humber River – fish passage design at the Board of Trade Golf Course"
+award = ["Aquafor Beech Ltd.", "$19,015.00"]
+stage = "Proposal submissions"
+header = "Proposal price (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="AGRA Earth & Environmental Ltd.", amount="$20,640.00"},
+    {name="Aquafor Beech Ltd.", amount="$19,015.00", status="compliant"},
+    {name="Gartner Lee Ltd.", amount="$20,492.50"},
+    {name="Golder Associates Ltd.", amount="$19,860.00"},
+    {name="Harrington Hoyle Ltd.", amount="$23,000.00"},
+    {name="MIE Consulting Engineers Ltd.", amount="$19,540.00"},
+    {name="Marshall Macklin Monaghan", amount="$23,427.00"},
+]
