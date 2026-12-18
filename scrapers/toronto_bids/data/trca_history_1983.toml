@@ -380,12 +380,13 @@ bids = [
 ]
 
 # B, p. 317, June 1 opening. B, p. 299, Res. 146, lowest proper tender. Res. 147 changes the
-# earlier channel improvements contract.
+# earlier channel improvements contract. B, pp. 357, 422 and 719, Res. 220, 260 and 364
+# explicitly identify Phase II orders 1–6. B, pp. 631 and 732 distinguish the contracts. Exclude
+# Res. 221 due to conflicting phase and order numbers.
 [items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198219&dbid=0#page=317"]
 document = "198219"
 date = "1983-06-15"
 title = "Bolton flood control works – Phase II"
-award = ["Sonterlan Construction Corporation", "$859,099.41"]
 stage = "Tender opening"
 header = "Tender amount"
 hst_unspecified = true
@@ -396,6 +397,15 @@ bids = [
     {name="Mardave Construction Ltd.", amount="1,026,510.00"},
     {name="Starnino Construction", amount="1,045,080.00"},
     {name="Looby Builders (Dublin) Ltd.", amount="1,121,435.00"},
+]
+lot_awards = [
+    {name="Sonterlan Construction Corporation", amount="$859,099.41"},
+    {lot="Extra work order 1, Ministry approval requested", name="Sonterlan Construction Corporation", date="1983-08-31"},
+    {lot="Extra work order 2, Ministry approval requested", name="Sonterlan Construction Corporation", date="1983-10-05", amount="$747.00"},
+    {lot="Extra work order 3, Ministry approval requested", name="Sonterlan Construction Corporation", date="1983-10-05", amount="$12,847.00"},
+    {lot="Extra work order 4, Ministry approval requested", name="Sonterlan Construction Corporation", date="1984-01-25", amount="$2,425.75"},
+    {lot="Extra work order 5, Ministry approval requested", name="Sonterlan Construction Corporation", date="1984-01-25", amount="$936.60"},
+    {lot="Extra work order 6, Ministry approval requested", name="Sonterlan Construction Corporation", date="1984-01-25", amount="$945.00"},
 ]
 
 # B, p. 300, Res. 150 and p. 365, Res. 234. The revised proposal on pp. 369–371 follows the

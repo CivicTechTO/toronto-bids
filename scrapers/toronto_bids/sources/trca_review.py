@@ -69,7 +69,7 @@ def _history_rows(buyer_id, data):
             elif not date and not timing.get("award_date_unreported"):
                 date = data["documents"][award_doc]["date"]
             awards.append(AgencyAward(
-                buyer_id, ref, decision["name"], decision.get("amount"), award_date=date, lot=decision["lot"],
+                buyer_id, ref, decision["name"], decision.get("amount"), award_date=date, lot=decision.get("lot"),
                 report_url=url, source=_SOURCE,
             ))
         if change := item.get("change"):

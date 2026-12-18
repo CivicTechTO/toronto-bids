@@ -145,16 +145,47 @@ def test_1983_kortright_chairs_and_wind_system_and_village_printing(conn, books)
     assert print_order["award_date"] == "1983-05-04" and print_order["award_amount_numeric"] == 3644.68
 
 
-def test_1983_bolton_phase_two_has_its_own_six_tenders_and_one_award(conn, books):
+def test_1983_bolton_phase_two_has_its_own_six_tenders_and_six_changes(conn, books):
     review.import_year(conn, books, year=1983)
     ref = EXECUTIVE + "#page=317"
     rows = _bids(conn, ref)
     assert [b["bid_price_numeric"] for b in rows] == [859099.41, 1007159, 1013280.50, 1026510, 1045080, 1121435]
     assert rows[0]["bidder_name_raw"] == "Sonterlan Construction Corp."
     assert rows[3]["bidder_name_raw"] == "Mardave Construction Ltd."
-    award, = _awards(conn, ref)
+    award, *changes = _awards(conn, ref)
+    assert award["lot"] is None
     assert award["supplier_name_raw"] == "Sonterlan Construction Corporation"
     assert award["award_date"] == "1983-06-15" and award["award_amount_numeric"] == 859099.41
+    assert [r["lot"].split(",")[0] for r in changes] == [f"Extra work order {n}" for n in range(1, 7)]
+    assert [r["award_date"] for r in changes] == [
+        "1983-08-31", "1983-10-05", "1983-10-05", "1984-01-25", "1984-01-25", "1984-01-25",
+    ]
+    assert [r["award_amount_numeric"] for r in changes] == [None, 747, 12847, 2425.75, 936.60, 945]
+    assert changes[0]["award_amount"] is None
+    assert all(r["supplier_name_raw"] == award["supplier_name_raw"] for r in changes)
+    assert all("Ministry" in r["lot"] and r["report_url"] == EXECUTIVE for r in changes)
+
+
+def test_1983_bolton_changes_upgrade_in_place_with_the_original_award_key(conn, books, monkeypatch):
+    filename = "trca_history_1983.toml"
+    ref = EXECUTIVE + "#page=317"
+    current = review._minute_books(filename)
+    original = dict(current["items"][ref])
+    original.pop("lot_awards", None)
+    original["award"] = ["Sonterlan Construction Corporation", "$859,099.41"]
+    previous = {**current, "items": {**current["items"], ref: original}}
+    with monkeypatch.context() as patch:
+        patch.setattr(review, "_minute_books", {filename: previous}.__getitem__)
+        assert review.import_year(conn, books, year=1983)["agency_award"] == 85
+    first, = _awards(conn, ref)
+    assert first["lot"] is None
+    assert review.import_year(conn, books, year=1983) == {
+        "agency_solicitation": 0, "agency_bid": 0, "agency_award": 6,
+    }
+    preserved, *changes = _awards(conn, ref)
+    assert preserved["id"] == first["id"] and preserved["lot"] is None
+    assert len(changes) == 6
+    assert not any(review.import_year(conn, books, year=1983).values())
 
 
 def test_1983_flooring_has_four_suppliers_and_a_separate_carpentry_cap(conn, books):
@@ -428,7 +459,7 @@ def test_1983_january_1984_kitchen_approvals_remain_with_original_volume(conn, b
 def test_1983_books_load_independently_and_repeat(conn, books):
     slug, load = _reviewed_collections()["trca-1983"]
     assert slug == "trca"
-    assert load(conn, books) == {"agency_solicitation": 58, "agency_bid": 281, "agency_award": 85}
+    assert load(conn, books) == {"agency_solicitation": 58, "agency_bid": 281, "agency_award": 91}
     build_supplier_dimension(conn)
     bids = list(conn.execute("SELECT * FROM agency_bid ORDER BY id"))
     assert len(bids) == 281 and all(b["supplier_id"] for b in bids)
