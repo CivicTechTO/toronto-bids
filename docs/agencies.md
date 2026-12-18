@@ -30,3 +30,7 @@ Portal listings are stored in `portal_listing`, keyed by `(buyer_id, portal_url)
 ## Waterfront Toronto awards (`tb capture-waterfront-awards`)
 
 `sources/waterfront.py` fetches Waterfront Toronto's monthly awarded-contracts HTML page, saves content-addressed HTML snapshots under `<DATA_DIR>/waterfront/`, extracts each month via the shared LLM cache (`extraction_cache`), and writes awards directly into `agency_award` (`source='waterfront'`).
+
+For the March 2023 Chamber CC6567 dewatering work, the [monthly ledger](https://www.waterfrontoronto.ca/opportunities/procurement/awarded-contracts) gives the $313,750 award value and names Ellis Don as the awarding manager. The [Finance, Audit and Risk Management Committee package, p. 27](https://www.waterfrontoronto.ca/sites/default/files/2023-05/Meeting%20Book%20-%20Finance%2C%20Audit%20%26%20Risk%20Management%20Committee%20-%20May%2029%2C%202023_0.pdf#page=27) identifies WJ Groundwater on the same job under TPBR182 / CM#2023-03. The correction requires the exact ledger entry and corresponding extraction. The dashboard's estimate and approved budget remain separate from the award value. Neither source supplies competing bids.
+
+For offline review, use [the competition evidence](research/issue-385-waterfront.md) with `tb import-reviewed waterfront`. Published submissions and the [monthly award references](research/waterfront-references.md) have separate sources. The [consulting comparison](research/waterfront-consulting.md) exports a separate CSV and does not write to the ledger.

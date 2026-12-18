@@ -1,0 +1,92 @@
+# Fixed read-only comparison between City workbooks and the December 18 ledger.
+# References are for comparison only. The workbook order numbers are absent from the ledger.
+ledger_sha256 = "c726616e2d5834c02a6640c1122f61f342d8f21a37789f2aa67ae2d8ef80e324"
+ledger_rows_sha256 = "5cf67c11b489502dfdb293f80848e57c4e6534a4d88d1aabe022dc7283005e02"
+blocks = 517
+distinct_cells = 115
+secretariat = 12
+conflicts = ["2640.R03"]
+
+[counts]
+2019 = 34
+2020 = 26
+2021 = 31
+2022 = 30
+2023 = 27
+2024 = 22
+2025 = 20
+
+[workbooks]
+2012-2016 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/09ded087-6958-4487-81b4-33e1e4ce1954/download/2012-2016-consulting-database-xlsx.xlsx",
+    "2028ebf259291590e18c7a60f701e43cf76106637df148e8ed86242367a7ad08",
+]
+2017-2021 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/8e5bde15-436d-45d7-b9a9-ad28992b12f2/download/2017-2021-consulting-database-xlsx.xlsx",
+    "c0c410da83ae328be78759a3293d29712d53da40d3c5c6d5d6d097c588f4c067",
+]
+2022-2023 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/e5aedced-8db9-429c-9cb4-c01cf1393160/download/2022-2023-consulting-database-xlsx.xlsx",
+    "de62ea9ec9e1fc8ab0c3f6818a1a4743c10f276a611ce425c321bd9747a4b5b1",
+]
+2024 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/8f0725a9-8010-464a-925e-0208b5151a8d/download/2024-consulting-database-xlsx.xlsx",
+    "ab5c801466f8bbd8d7946fd12a5d75259eb67112a347ca55a76b66dd2d4d6207",
+]
+2025 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/52eea9e1-444c-490a-b5a6-28007d47373c/download/2025-consulting-database-xlsx.xlsx",
+    "e0ae983f53343c96ea5b4178ff41ef7c272ace11ecc05e2f790f0cdfa40d80ea",
+]
+
+# Printed contract cell = [one comparison candidate, reason].
+[comparisons]
+"2060.R01" = ["2019-02#5", "Land value and financial reviews. The ledger spells the name Lyons."]
+"2241" = ["2019-03#9", "Quayside public engagement, same contract month."]
+"2281" = ["2019-01#3", "Carbon reduction social finance strategy. The ledger spells the firm Descovery."]
+"2294" = ["2019-05#3", "Architectural review. The June contract date follows the May publication."]
+"2300" = ["2019-05#4", "Urban planning review. The workbook identifies East Bayfront."]
+"2310" = ["2019-07#3", "Public realm review. The contract date falls in August."]
+"2331" = ["2019-07#4", "Economic development review. The contract date falls in August."]
+"2352" = ["2019-11#3", "Fundraising advisory services, same contract month."]
+"2368" = ["2019-12#4", "Fundraising legal work, same contract month."]
+"2402" = ["2019-12#1", "Human rights review. The proposal versions differ in the titles."]
+"2405" = ["2019-12#9", "Corporate responsibility and sustainability reporting. The contract date falls in January."]
+"2479.R01" = ["2020-08#3", "Green building requirements. The contract date is six months later."]
+"2484" = ["2020-09#1", "Quayside fairness advice. The contract date falls in August."]
+"2568" = ["2021-05#2", "CreateTO easements. Compare Weirfolds in the workbook with Weirfoulds in the ledger."]
+"2577" = ["2021-05#1", "Reputation assessment and tracking. The contract date falls in April."]
+"2593" = ["2021-06#1", "Accessibility framework and design guidelines. The contract date falls in July."]
+"2601" = ["2021-08#3", "Diversity, equity and inclusion services, same contract month."]
+"2610" = ["2021-09#4", "Villiers Island greenhouse gas and energy modelling, same contract month."]
+"2660" = ["2022-02#2", "Greenhouse gas accounting and climate disclosure, same contract month."]
+"2835" = ["2023-07#2", "Water taxi and seabus feasibility, same contract month."]
+"2849" = ["2023-08#1", "School feasibility, same contract month. Only the ledger identifies Block 5."]
+"2908" = ["2023-12#4", "Keating Channel East framework and precinct plan. The contract date falls in January."]
+
+# Ambiguous, grouped or related records without a single comparison target.
+[holds]
+"1839.R01-05, R12 and R13, R2638.R02-R07" = "Grouped references overlap other Dentons cells. Compare 2020-11#2."
+"1839.R02-05 and R12" = "Multiple Quayside legal engagements including 2018-04#3 and 2020-11#2. The cell spans releases."
+"1839.R12, 2638.R02-08" = "The Quayside procurement entry on 2020-11#2 names Dentons. Several references share this cell."
+"1863.NRP" = "Compare 2019-10#2. The date and property details do not establish a shared contract."
+"1901 and 2056.R01" = "Grouped Quayside advisory work. Compare the later 2020-11#1 financial advisory entry."
+"1901, 2056.R01 and 2056.R03" = "Multiple numbers and repeated Quayside engagements. Compare 2020-11#1."
+"2003 & 2123" = "Several Quayside legal engagements including 2017-04#2 and 2018-06#1 share a firm. The cell spans two numbers."
+"2003, 2123, 2510, 2786" = "Grouped references overlap other McCarthy cells. Compare the Quayside legal engagements."
+"2056.R03, 2948" = "Grouped references overlap earlier KPMG advisory work. Compare 2020-11#1."
+"2060.R02 and 03" = "The housing pillar appears on 2019-03#8. Two identifiers share this cell."
+"2132" = "Strategic communications also appear under 2019-01#1 and 2020-01#1. The workbook gives an earlier contract date."
+"2134" = "Compare Hill and Knowlton Canada with Hill+Knowlton Strategies on 2019-03#7. The dates and assignments differ."
+"2204.R01/R02, 2474" = "The 2018-11#2 planning proceedings and the 2025 contract dates do not identify one engagement."
+"2218" = "McCarthy has multiple ledger entries. Corporate legal advice alone does not identify one of them."
+"2296" = "The marine strategy update on 2019-06#2 names WSP. This order names Lura."
+"2321" = "Compare content management work with the later SharePoint project on 2024-03#1."
+"2365" = "The ledger describes land transactions on 2019-06#1. The workbook names a non-disturbance agreement."
+"2508" = "Land transfer tax is distinct from the financial plan and Quayside review. No exact reference."
+"2510, 2786" = "These numbers recur in a larger McCarthy group."
+"2640.R01-R07" = "The range includes 2640.R03, which has two payees in 2023."
+"2640.R03" = "Two payees and contract dates for the same printed reference in 2023 rows 231 and 232."
+"2790.R01" = "Infrastructure sensitivity analysis may relate to later work such as 2025-12#2."
+"2932" = "The payee cell includes an intermediary. Do not split it into multiple firms."
+"3025" = "Leadership assessment differs from the executive search on 2018-04#2."
+"3077" = "Compare 2025-10#2. Risk governance and a framework peer review have overlapping descriptions."
