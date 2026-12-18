@@ -60,3 +60,5 @@ Reference documentation for the Toronto Bids archive and scraper.
   - [Revised Sonnet prompt: held-out cases, repeats and batch testing](extraction-sonnet-revised-followup-2026-11-15.md)
   - [Evidence-backed Sonnet candidate and expanded holdout](extraction-sonnet-evidence-followup-2026-11-22.md)
   - [December release count audit and review identities](extraction-count-audit-2026-12-17.md)
+  - [December 18 count decisions and unresolved review register](extraction-count-audit-2026-12-18.md)
+  - [Source checks for all five trial cohorts and each missed relationship](extraction-source-review-2026-12-18.md)
