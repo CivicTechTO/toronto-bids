@@ -76,6 +76,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_bonfire = sub.add_parser("capture-bonfire-listings", help="Capture public Bonfire portal listings")
     p_bonfire.add_argument("--only", choices=[p["slug"] for p in config.BONFIRE_PORTALS])
 
+    p_review = sub.add_parser("import-reviewed", help="Import reviewed records from verified local documents")
+    p_review.add_argument("collection", choices=_reviewed_collections())
+
     p_merx = sub.add_parser("capture-merx", help="Capture public MERX listings and award/bid result tabs")
     p_merx.add_argument("--only", choices=[p["slug"] for p in config.MERX_PORTALS])
     p_merx.add_argument("--backfill", action="store_true", help="Walk full history instead of recent window")
@@ -426,6 +429,44 @@ def _cmd_capture_bonfire(args) -> int:
         conn.close()
 
 
+def _reviewed_collections():
+    from toronto_bids.linking import archived_calls
+    from toronto_bids.sources import city_panel, city_prices, city_submissions, highland_creek, joint_fuel
+
+    return {
+        "joint-fuel": ("toronto-transit-commission", joint_fuel.import_joint_fuel),
+        "highland-creek": (None, highland_creek.import_highland_creek),
+        "archived-calls": (None, archived_calls.import_links),
+        "city-bid-prices": (None, city_prices.import_prices),
+        "city-panel-review": (None, city_panel.import_review),
+        "city-submissions": (None, city_submissions.import_submissions),
+    }
+
+
+def _cmd_import_reviewed(args) -> int:
+    from toronto_bids.buyers import DEFAULT_BUYERS
+    from toronto_bids.linking.supplier import build_supplier_dimension
+
+    slug, load = _reviewed_collections()[args.collection]
+    conn = _open_db()
+    try:
+        with conn:
+            conn.execute("BEGIN IMMEDIATE")
+            if slug and not conn.execute("SELECT 1 FROM buyer WHERE slug=?", (slug,)).fetchone():
+                buyer = next(b for b in DEFAULT_BUYERS if b.slug == slug)
+                db.upsert_row(conn, buyer, overwrite=False)
+            added = load(conn, config.DATA_DIR)
+            if any(count for table, count in added.items() if table not in ("solicitation_link", "background_pdf")):
+                build_supplier_dimension(conn)
+        print(json.dumps(added, indent=2))
+        return 0
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        print(f"Reviewed import ({args.collection}): {exc}", file=sys.stderr)
+        return 1
+    finally:
+        conn.close()
+
+
 def _cmd_capture_merx(args, parser) -> int:
     from toronto_bids.sources.merx import capture_portal
 
@@ -614,6 +655,7 @@ def main(argv: list[str] | None = None) -> int:
         "enrich-ariba-attachments": _cmd_enrich_ariba_attachments,
         "enrich-agencies": _cmd_enrich_agencies,
         "capture-bonfire-listings": _cmd_capture_bonfire,
+        "import-reviewed": _cmd_import_reviewed,
         "extract": _cmd_extract,
         "extraction-batches": _cmd_extraction_batches,
     }

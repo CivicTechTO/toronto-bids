@@ -384,6 +384,65 @@ def test_pre_ariba_bid_bridges_to_its_solicitation(seeded):
     assert council + nested + len(doc["unlinked_bids"]) == doc["meta"]["counts"]["bid"]
 
 
+@pytest.fixture
+def reviewed_panel(conn):
+    """The City's IBM server RFQ uses a native call and a different Ariba Doc."""
+    db.upsert_row(conn, Solicitation(
+        document_number="3412190273", source="odata", odata_id="b5059cd9-be8f-4152-98fe-454fb8d0959b",
+    ), overwrite=True)
+    db.upsert_row(conn, CouncilItem(reference="2020.BA65.4"), overwrite=True)
+    db.upsert_row(conn, BackgroundPdf(
+        url="https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-145732.pdf",
+        reference="2020.BA65.4", kind="bgrd", document_number="3412190273",
+        sha256="cd48351b3ffe7f25cabec53d54ea09d331ec811e8cd1ac90adf9ef9c9975adf2",
+    ), overwrite=True)
+    for name in ("OnX Enterprise Solutions Ltd", "The Streaming Tech Inc."):
+        db.upsert_row(conn, Bid(
+            bidder_name_raw=name, reference="2020.BA65.4", document_number="2036198510",
+            source="bid_award_panel",
+        ), overwrite=True)
+    conn.commit()
+    return conn
+
+
+def test_reviewed_panel_alias_nests_existing_bids_and_report_once(reviewed_panel):
+    reviewed_panel.execute("PRAGMA query_only=ON")
+    doc = build_export_document(reviewed_panel, generated_at="t")
+    sol = doc["solicitations"][0]
+    assert sol["document_number"] == "3412190273"
+    assert [b["bidder_name_raw"] for b in sol["bids"]] == [
+        "OnX Enterprise Solutions Ltd", "The Streaming Tech Inc.",
+    ]
+    assert all(b["reference"] == "2020.BA65.4" for b in sol["bids"])
+    assert all(b["document_number"] == "2036198510" for b in sol["bids"])
+    assert [d["name"] for d in sol["documents"]] == ["backgroundfile-145732.pdf"]
+    assert doc["council_items"][0]["bids"] == doc["unlinked_bids"] == []
+    assert {r[0] for r in reviewed_panel.execute("SELECT document_number FROM bid")} == {"2036198510"}
+
+
+@pytest.mark.parametrize("change", [
+    "UPDATE background_pdf SET sha256='replaced'",
+    "UPDATE background_pdf SET http_status=410",
+    "UPDATE background_pdf SET document_number='1234567891'",
+    "UPDATE background_pdf SET url='https://other.example/report.pdf'",
+    "INSERT INTO background_pdf (reference, kind, url) VALUES ('2020.BA65.4', 'bgrd', 'other')",
+    "UPDATE solicitation SET odata_id='other'",
+    "INSERT INTO solicitation (document_number) VALUES ('2036198510')",
+    "UPDATE bid SET bidder_name_raw='Unreviewed' WHERE id=1",
+    "UPDATE bid SET source='other'",
+    "INSERT INTO bid (reference, document_number, bidder_name_raw, source, bid_price) "
+    "SELECT reference, document_number, bidder_name_raw, source, '$1' FROM bid WHERE id=1",
+    "UPDATE bid SET document_number='2036198511'",
+    "INSERT INTO solicitation_link VALUES ('2020.BA65.4', '1234567891', 'other')",
+])
+def test_reviewed_panel_alias_rejects_changed_or_competing_evidence(reviewed_panel, change):
+    reviewed_panel.execute(change)
+    doc = build_export_document(reviewed_panel, generated_at="t")
+    sol = next(s for s in doc["solicitations"] if s["document_number"] == "3412190273")
+    assert sol["bids"] == sol["documents"] == []
+    assert len(doc["council_items"][0]["bids"]) == doc["meta"]["counts"]["bid"]
+
+
 def test_ambiguous_council_reference_bridge_does_not_misattach_reports_or_bids(seeded):
     db.upsert_row(seeded, Solicitation(document_number="5672751292", status="Open",
                                        title="Second Solicitation", source="odata"), overwrite=True)
@@ -408,6 +467,23 @@ def test_ambiguous_council_reference_bridge_does_not_misattach_reports_or_bids(s
         assert all(b["bidder_name_raw"] != "Ambiguous Bidder" for b in sol["bids"])
     ci = next(c for c in doc["council_items"] if c["reference"] == "2020.BA9.1")
     assert any(b["bidder_name_raw"] == "Ambiguous Bidder" for b in ci["bids"])
+
+
+def test_city_bulk_reports_require_a_direct_key_and_a_held_pdf(seeded):
+    seeded.executemany(
+        "INSERT INTO background_pdf (url, kind, document_number, sha256, http_status) "
+        "VALUES (?, 'city_bulk', ?, ?, ?)",
+        [
+            ("https://example.org/report.pdf", "5672751291", "a" * 64, None),
+            ("https://example.org/missing.pdf", "5672751291", None, None),
+            ("https://example.org/removed.pdf", "5672751291", "b" * 64, 404),
+            ("https://example.org/gone.pdf", "5672751291", "c" * 64, 410),
+            ("https://example.org/other.pdf", "1111111111", "d" * 64, None),
+        ],
+    )
+    sol, = build_export_document(seeded)["solicitations"]
+    report, = sol["documents"]
+    assert (report["source"], report["url"]) == ("staff_report", "https://example.org/report.pdf")
 
 
 def test_unbridged_staff_report_stays_out_of_documents(seeded):
