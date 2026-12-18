@@ -1,0 +1,692 @@
+# TRCA 1993 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Sub-Committee.
+# G is the Executive Committee appendices.
+# E is the 1994 Executive Committee book.
+
+[documents]
+212487 = {sha256="f0b3feec2c269e7239c5c0b16583dc7d8bd1afbe2f556f613a8d7e79c24936df"}
+212482 = {sha256="70f8182b82be4342ccf96a1112e01d23f4234cb9abd21692f2b801e814b02843"}
+212486 = {sha256="86fb4968e83b7874dd0d1f917a84caab0fd41720f4e1de3af1732f26df15f7e2"}
+212493 = {sha256="83083bf2363ece1860b22019482c4a4717955b745dc17ba910c5bb694c1907eb"}
+212461 = {sha256="174e4399aa5a24fccf62fe2786fe3716b8d1adcb76a9365eeebeb1ddc88f128f"}
+
+# Report 1A/93, T pp. 2–3. E18/93, pp. 19–20. Staff had already approved the purchase.
+[items.FOD93-02]
+document = "212486"
+bid_document = "212487"
+award_date_unreported = true
+title = "One-ton stake truck, trade-in of vehicle 42"
+award = ["Stoneleigh Motors Limited", "$19,905.51"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Hearn GMC", amount="$22,919.90"},
+    {name="King City Motors", amount="$20,680.25"},
+    {name="Northtown Ford Sales", amount="$23,002.70"},
+    {name="Stoneleigh Motors", amount="$19,905.51", status="compliant"},
+]
+
+# Report 1A/93, T pp. 2–3. E18/93, pp. 19–20. Staff had already approved the purchase.
+[items.FOD93-06]
+document = "212486"
+bid_document = "212487"
+award_date_unreported = true
+title = "GMC Suburban, trade-in of vehicle 40"
+award = ["King City Motor Products Ltd.", "$24,233.75"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="King City Motors", amount="$24,233.75", status="compliant"},
+    {name="Stonely Motors", amount="$24,254.45"},
+    {name="Hernly Motors", amount="$25,604.00"},
+]
+
+# Report 1A/93, T pp. 2–3. E18/93, pp. 19–20. Staff had already approved the purchase.
+[items.FOD93-07]
+document = "212486"
+bid_document = "212487"
+award_date_unreported = true
+title = "Extended minivan, trade-in of vehicle 27"
+award = ["Northtown Ford Sales", "$14,919.35"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="King City Motors", amount="$15,246.15"},
+    {name="Northtown Ford Sales", amount="$14,919.35", status="compliant"},
+    {name="Stoneleigh Motors", amount="$15,640.97"},
+    {name="Hearn GMC", amount="$15,964.70"},
+]
+
+# Report 1A/93, T pp. 2–3. E18/93, pp. 19–20.
+[items.FOD93-10]
+document = "212486"
+bid_document = "212487"
+date = "1993-03-12"
+title = "Two outfront rotary mowers with cabs and snowblowers"
+award = ["Nobleton Farm Service Ltd.", "$45,448.00"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="MK Power Products Corporation", amount="$55,078.10"},
+    {name="Nobleton Farm Service", amount="$45,448.00", status="compliant"},
+    {name="Schomberg Ford Equipment Sales", amount="$53,640.00"},
+    {name="Tractor Barn", amount="$61,152.40"},
+    {name="Westmetro Ford Equipment", amount="$50,979.50"},
+]
+
+# Report 1A/93, T pp. 2–3. E18/93, pp. 19–20. Staff had already approved the purchase. Keep both
+# tied low bids and Valance’s two models.
+[items.FOD93-15]
+document = "212486"
+bid_document = "212487"
+award_date_unreported = true
+title = "Outfront rotary mower to replace Model 88 flail"
+award = ["Core Rentals Limited", "$18,580.55"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Core Rentals Ltd.", amount="$18,580.55", status="compliant"},
+    {name="Schomber Ford Equipment Sales Ltd.", amount="$18,852.33"},
+    {name="Tractor Barn", amount="$21,233.60"},
+    {name="Westmetro Ford Equipment", amount="$18,580.55"},
+    {name="Valance", amount="$21,505.00", lot="F2400"},
+    {name="Valance", amount="$20,240.00", lot="F2100"},
+]
+
+# Report 12/93, T p. 26. E243/93, p. 302. Staff had already approved the purchase.
+[items.FOD94-01]
+document = "212486"
+bid_document = "212487"
+award_date_unreported = true
+title = "One-ton stake truck with dumpbox, trade-in of vehicle 20"
+award = ["Stoneleigh Motors Ltd.", "$24,930.00"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Stoneleigh Motors", amount="$24,930.00"},
+    {name="Hearn GMC Truck Centre", amount="$28,847.24"},
+    {name="King City Motors", amount="$25,330.70"},
+    {name="Northtown Ford Sales", amount="$26,795.80"},
+    {name="Wilson Niblett Motors", amount="$26,381.80"},
+]
+
+# Report 12/93, T p. 26. E243/93, p. 302.
+[items.FOD94-02]
+document = "212486"
+bid_document = "212487"
+date = "1994-02-11"
+title = "One-ton crew cab stake truck with dumpbox, trade-in of vehicle 21"
+award = ["Northtown Ford Sales", "$31,970.80"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Stoneleigh Motors", amount="$32,960.00"},
+    {name="Hearn GMC Truck Centre", amount="$37,972.73"},
+    {name="King City Motors", amount="$32,995.45"},
+    {name="Northtown Ford Sales", amount="$31,970.80", status="compliant"},
+    {name="Wilson Niblett Motors", amount="$34,590.50"},
+]
+
+# Report 12/93, T p. 26. E243/93, p. 302. Staff had already approved the purchase.
+[items.FOD94-03]
+document = "212486"
+bid_document = "212487"
+award_date_unreported = true
+title = "Half-ton extended cab pickup, trade-in of vehicle 31"
+award = ["Northtown Ford Sales", "$13,688.10"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Stoneleigh Motors", amount="$16,765.00"},
+    {name="Hearn GMC Truck Centre", amount="$18,918.84"},
+    {name="King City Motors", amount="$15,774.20"},
+    {name="Northtown Ford Sales", amount="$13,688.10", status="compliant"},
+    {name="Wilson Niblett Motors", amount="$17,913.20"},
+]
+
+# Report 12/93, T p. 26. E243/93, p. 302.
+[items.FOD94-04]
+document = "212486"
+bid_document = "212487"
+date = "1994-02-11"
+title = "One-ton 4×4 stake truck with dumpbox and snowplow, trade-in of vehicle 34"
+award = ["King City Motor Products Limited", "$26,657.80"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Stoneleigh Motors", amount="$26,990.00"},
+    {name="Hearn GMC Truck Centre", amount="$33,016.67"},
+    {name="King City Motors", amount="$26,657.80", status="compliant"},
+    {name="Northtown Ford Sales", amount="$29,554.65"},
+    {name="Wilson Niblett Motors", amount="$28,461.00"},
+]
+
+# Report 1B/93, p. 4. Nine tenders referred to staff. E18/93 concerns the fleet only.
+[items.ED93-01]
+document = "212487"
+title = "Laboratory services for the Improved Lakefill Quality Control Program"
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Barringer", amount="$23,647.00"},
+    {name="BAS Laboratories Ltd.", amount="19,126.25"},
+    {name="Entech Laboratories", amount="23,647.00"},
+    {name="Enviroclean", amount="28,515.50"},
+    {name="Environmental Protection Laboratories", amount="40,339.00"},
+    {name="Ortech International", amount="41,451.80"},
+    {name="TSL Environmental", amount="22,256.00"},
+    {name="Walker Laboratories", amount="26,429.00"},
+    {name="HBT Aggregates", amount="31,297.00"},
+]
+
+# E50/93, p. 54 and T pp. 5–6 identify ED93-05 despite ED93-02 on G p. 7. Use hourly rates on G
+# pp. 8–9, opening names for clear abbreviations and fifteen other T entries. Keep Trendco and
+# Trenco Contraction as printed. The motion names one supplier.
+[items.ED93-05]
+document = "212486"
+bid_document = "212493"
+date = "1993-04-02"
+title = "Heavy construction equipment and operator rental"
+roster = ["Sartor and Susin Limited"]
+header = "Rate per hour"
+hst_unspecified = true
+bids = [
+    {name="Sartor & Susin Limited", amount="56.00", lot="Crawler tractor bulldozer – 80 kW"},
+    {name="Fernview", amount="57.50", lot="Crawler tractor bulldozer – 80 kW"},
+    {name="Trendco", amount="65.00", lot="Crawler tractor bulldozer – 80 kW"},
+    {name="Vic Priestly Contractors Ltd.", amount="64.95", lot="Crawler tractor bulldozer – 80 kW"},
+    {name="Wasero", amount="70.00", lot="Crawler tractor bulldozer – 80 kW"},
+    {name="Dagmar Construction Ltd.", amount="72.00", lot="Crawler tractor bulldozer – 80 kW"},
+    {name="T&M Construction", amount="97.00", lot="Crawler tractor bulldozer – 80 kW"},
+    {name="Sartor & Susin Limited", amount="63.50", lot="Crawler tractor bulldozer – 100 kW"},
+    {name="Fernview", amount="66.00", lot="Crawler tractor bulldozer – 100 kW"},
+    {name="Trendco", amount="70.00", lot="Crawler tractor bulldozer – 100 kW"},
+    {name="Vic Priestly Contractors Ltd.", amount="69.95", lot="Crawler tractor bulldozer – 100 kW"},
+    {name="Wasero", amount="72.50", lot="Crawler tractor bulldozer – 100 kW"},
+    {name="Dagmar Construction Ltd.", amount="82.00", lot="Crawler tractor bulldozer – 100 kW"},
+    {name="T&M Construction", amount="73.00", lot="Crawler tractor bulldozer – 100 kW"},
+    {name="Sartor & Susin Limited", amount="68.00", lot="Crawler tractor bulldozer – 140 kW"},
+    {name="Fernview", amount="73.00", lot="Crawler tractor bulldozer – 140 kW"},
+    {name="Trendco", amount="84.00", lot="Crawler tractor bulldozer – 140 kW"},
+    {name="Vic Priestly Contractors Ltd.", amount="94.95", lot="Crawler tractor bulldozer – 140 kW"},
+    {name="Wasero", amount="80.00", lot="Crawler tractor bulldozer – 140 kW"},
+    {name="Dagmar Construction Ltd.", amount="95.00", lot="Crawler tractor bulldozer – 140 kW"},
+    {name="T&M Construction", amount="144.00", lot="Crawler tractor bulldozer – 140 kW"},
+    {name="Sartor & Susin Limited", amount="56.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="Fernview", amount="58.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="Trendco", amount="64.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="Vic Priestly Contractors Ltd.", amount="69.95", lot="Crawler front end loader – 13,500 kg"},
+    {name="Wasero", amount="78.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="Dagmar Construction Ltd.", amount="76.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="T&M Construction", amount="74.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="Sartor & Susin Limited", amount="62.50", lot="Crawler front end loader – 21,000 kg"},
+    {name="Fernview", amount="69.50", lot="Crawler front end loader – 21,000 kg"},
+    {name="Trendco", amount="70.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="Vic Priestly Contractors Ltd.", amount="85.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="Wasero", amount="96.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="Dagmar Construction Ltd.", amount="120.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="T&M Construction", amount="144.00", lot="Crawler front end loader – 21,000 kg"},
+    {name="Sartor & Susin Limited", amount="68.75", lot="Crawler hydraulic backhoe – 24,500 kg"},
+    {name="Fernview", amount="76.50", lot="Crawler hydraulic backhoe – 24,500 kg"},
+    {name="Trendco", amount="80.00", lot="Crawler hydraulic backhoe – 24,500 kg"},
+    {name="Vic Priestly Contractors Ltd.", amount="81.95", lot="Crawler hydraulic backhoe – 24,500 kg"},
+    {name="Wasero", amount="85.00", lot="Crawler hydraulic backhoe – 24,500 kg"},
+    {name="Dagmar Construction Ltd.", amount="96.00", lot="Crawler hydraulic backhoe – 24,500 kg"},
+    {name="T&M Construction", amount="85.00", lot="Crawler hydraulic backhoe – 24,500 kg"},
+    {name="Sartor & Susin Limited", amount="93.50", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="Fernview", amount="104.50", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="Trendco", amount="98.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="Vic Priestly Contractors Ltd.", amount="114.95", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="Wasero", amount="90.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="Dagmar Construction Ltd.", amount="106.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="T&M Construction", amount="172.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="Sartor & Susin Limited", amount="61.75", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="Fernview", amount="69.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="Trendco", amount="75.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="Vic Priestly Contractors Ltd.", amount="66.95", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="Wasero", amount="70.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="Dagmar Construction Ltd.", amount="85.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="T&M Construction", amount="75.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="Sartor & Susin Limited", amount="42.50", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="Fernview", amount="45.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="Trendco", amount="48.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="Vic Priestly Contractors Ltd.", amount="44.85", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="Wasero", amount="50.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="Dagmar Construction Ltd.", amount="58.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="T&M Construction", amount="49.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="Sartor & Susin Limited", amount="69.75", lot="Rock truck – 14,000 kg"},
+    {name="Fernview", amount="75.00", lot="Rock truck – 14,000 kg"},
+    {name="Trendco", amount="88.00", lot="Rock truck – 14,000 kg"},
+    {name="Vic Priestly Contractors Ltd.", amount="67.95", lot="Rock truck – 14,000 kg"},
+    {name="Wasero", amount="85.00", lot="Rock truck – 14,000 kg"},
+    {name="Dagmar Construction Ltd.", amount="140.00", lot="Rock truck – 14,000 kg"},
+    {name="T&M Construction", amount="106.00", lot="Rock truck – 14,000 kg"},
+    {name="Sartor & Susin Limited", amount="79.00", lot="Rock truck – 23,000 kg"},
+    {name="Fernview", amount="85.00", lot="Rock truck – 23,000 kg"},
+    {name="Trendco", amount="95.00", lot="Rock truck – 23,000 kg"},
+    {name="Vic Priestly Contractors Ltd.", amount="95.95", lot="Rock truck – 23,000 kg"},
+    {name="Wasero", amount="120.00", lot="Rock truck – 23,000 kg"},
+    {name="Dagmar Construction Ltd.", amount="140.00", lot="Rock truck – 23,000 kg"},
+    {name="T&M Construction", amount="134.00", lot="Rock truck – 23,000 kg"},
+    {name="Sartor & Susin Limited", amount="38.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="Fernview", amount="45.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="Trendco", amount="40.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="Vic Priestly Contractors Ltd.", amount="41.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="Wasero", amount="45.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="Dagmar Construction Ltd.", amount="55.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="T&M Construction", amount="45.00", lot="Tandem dump truck – 24,000 kg"},
+    {name="Ambler-Courtney Limited", stage="Tender opening", header="Tender", document="212487"},
+    {name="Andy Son", stage="Tender opening", header="Tender", document="212487"},
+    {name="Aurald Enterprises Limited", stage="Tender opening", header="Tender", document="212487"},
+    {name="Bradwick Paving", stage="Tender opening", header="Tender", document="212487"},
+    {name="Canadian Independent", stage="Tender opening", header="Tender", document="212487"},
+    {name="Don Cordingly", stage="Tender opening", header="Tender", document="212487"},
+    {name="Elibpa Contracting and Materials", stage="Tender opening", header="Tender", document="212487"},
+    {name="Erosion Control - Babien Limited", stage="Tender opening", header="Tender", document="212487"},
+    {name="Gottardo Brothers Excavating Ltd.", stage="Tender opening", header="Tender", document="212487"},
+    {name="M&M Excavating Ltd.", stage="Tender opening", header="Tender", document="212487"},
+    {name="Metric Excavating", stage="Tender opening", header="Tender", document="212487"},
+    {name="Pit-On Holding and Leasing", stage="Tender opening", header="Tender", document="212487"},
+    {name="PVM Contracting", stage="Tender opening", header="Tender", document="212487"},
+    {name="Sloan", stage="Tender opening", header="Tender", document="212487"},
+    {name="Trenco Contraction", stage="Tender opening", header="Tender", document="212487"},
+]
+
+# E66/93, p. 70. T p. 8 lists six prices, including 95,356.26 for Environment Protection Lab
+# against 95,356.00 on review. Walker submitted an empty envelope.
+[items.RMS93-01]
+document = "212486"
+bid_document = "212487"
+date = "1993-05-07"
+title = "Waterfront monitoring program – laboratory analytical services"
+award = ["BAS Laboratories Ltd.", "$48,459.23"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="BAS Laboratories Ltd.", amount="$48,459.23"},
+    {name="Barringer Lab", amount="67,322.26"},
+    {name="Entech (Agri-Service Lab)", amount="51,921.75"},
+    {name="Enviroclean Ltd.", amount="51,160.45"},
+    {name="Environment Protection Lab", amount="95,356.26"},
+    {name="Ortech Lab", amount="60,727.85"},
+]
+
+# E167/93, p. 201. T p. 16 lists four prices including $24,235.50, printed as 24,325.00 on
+# review. MacLaren could not quote.
+[items.RMS93-02]
+document = "212486"
+bid_document = "212487"
+date = "1993-10-08"
+title = "Waterfront monitoring program – benthic invertebrate taxonomic identification"
+award = ["BII Consultants Ltd.", "$12,095.25"]
+stage = "Tender opening"
+header = "Quotation (including GST)"
+hst_unspecified = true
+bids = [
+    {name="BII Consultants", amount="$12,095.25"},
+    {name="Beak Consultants Ltd.", amount="$12,786.50"},
+    {name="Integrated Explorations", amount="$13,161.00"},
+    {name="Invertebrate Taxonomic Services", amount="$24,235.50"},
+]
+
+# Report 11/93, pp. 23–24. Four responses, one without a total. E12/94, E p. 12 reports prior
+# staff acceptance of Cambrian Parsons. No annual value given.
+[items."F&A 94-01"]
+document = "212487"
+award_document = "212461"
+award_date_unreported = true
+title = "Office supplies for 1994"
+roster = ["Cambrian Parsons Office Supplies"]
+stage = "Tender opening"
+header = "Quote on list of specified items"
+hst_unspecified = true
+bids = [
+    {name="Brown and Collette"},
+    {name="Cambrian Parsons Office Supplies", amount="$26.65", status="compliant"},
+    {name="Markid Business Products Limited", amount="$28.57"},
+    {name="Superior Office Products", amount="$31.05"},
+]
+
+# Report 11/93, pp. 23–24. Three rates for recycled letter-size white paper. E12/94, E p. 12
+# chooses Graphic Papers across all stock. No annual value given.
+[items."F&A 94-02"]
+document = "212487"
+award_document = "212461"
+date = "1994-03-04"
+title = "Paper supplies for 1994"
+roster = ["Graphic Papers"]
+stage = "Tender opening"
+header = "Quote per thousand sheets, 8½ × 11"
+hst_unspecified = true
+bids = [
+    {name="Barber Ellis Fine Papers (Unisource)", amount="$5.50"},
+    {name="Inter City Papers", amount="$5.42"},
+    {name="Graphic Papers", amount="$5.50"},
+]
+
+# Resolution 87/93, pp. 100–101. T pp. 9–10. One armour stone award across ED93-02 and ED93-03.
+# No allocation by site. Keep the shared amount here only.
+[items.ED93-02]
+document = "212486"
+bid_document = "212487"
+date = "1993-06-11"
+title = "Kingsbury Crescent erosion control – supply of armour stone"
+lot_awards = [
+    {lot="Armour stone – combined ED93-02 and ED93-03", name="J. C. Wiles & Sons", amount="$82,800"},
+]
+stage = "Tender opening"
+header = "Per metric ton"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$24.00", lot="Armour stone"},
+    {name="Nelson Aggregates", amount="27.00", lot="Armour stone"},
+    {name="Steetley Quarry Products", amount="29.00", lot="Armour stone"},
+    {name="J.C. Wiles & Sons", amount="22.40", lot="Armour stone"},
+]
+
+# Resolution 87/93, pp. 100–101. T pp. 9–10 place all rip rap prices for this pair under
+# ED93-03. The combined armour stone approval appears on ED93-02.
+[items.ED93-03]
+document = "212486"
+bid_document = "212487"
+date = "1993-06-11"
+title = "Fishleigh Drive erosion control – supply of armour stone and rip rap"
+lot_awards = [
+    {lot="Rip rap stone", name="Nelson Aggregates Co.", amount="$41,175"},
+]
+stage = "Tender opening"
+header = "Per metric ton"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$24.00", lot="Armour stone"},
+    {name="Nelson Aggregates", amount="27.00", lot="Armour stone"},
+    {name="Steetley Quarry Products", amount="29.00", lot="Armour stone"},
+    {name="J.C. Wiles & Sons", amount="22.40", lot="Armour stone"},
+    {name="Dufferin Aggregates", amount="$19.50", lot="Rip rap stone"},
+    {name="Nelson Aggregates", amount="15.25", lot="Rip rap stone"},
+    {name="Standard Aggregates", amount="19.75", lot="Rip rap stone"},
+    {name="Steetley Quarry Products", amount="18.00", lot="Rip rap stone"},
+    {name="United Aggregates", amount="22.20", lot="Rip rap stone"},
+    {name="J.C. Wiles & Sons", amount="16.70", lot="Rip rap stone"},
+]
+
+# Report 4/93, pp. 9–10. Rate columns by delivery type. Resolution 87/93 concerns ED93-02 and
+# ED93-03 only.
+[items.ED93-04]
+document = "212487"
+title = "5 Kingsbury Crescent slope stabilization – clear stone and rip rap"
+stage = "Tender opening"
+header = "Per metric ton"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$16.75", lot="Clear stone by slinger"},
+    {name="Standard Aggregates", amount="17.95", lot="Clear stone by slinger"},
+    {name="Dufferin Aggregates", amount="$14.50", lot="Rip rap stone by Tandum"},
+    {name="Nelson Aggregates", amount="14.20", lot="Rip rap stone by Tandum"},
+    {name="Standard Aggregates", amount="13.95", lot="Rip rap stone by Tandum"},
+]
+
+# Report 4/93, pp. 9–10. Two firms bid only on tandem delivery. No acceptance in this report.
+[items.ED93-06]
+document = "212487"
+title = "5 Kingsbury Crescent slope stabilization – clear gravel"
+stage = "Tender opening"
+header = "Per metric ton"
+hst_unspecified = true
+bids = [
+    {name="Miller Paving Limited", amount="$19.40", lot="Clear gravel by stone slingers"},
+    {name="Standard Aggregates", amount="17.95", lot="Clear gravel by stone slingers"},
+    {name="Vicdom Sand and Gravel", amount="16.50", lot="Clear gravel by stone slingers"},
+    {name="Highland Creek Sand and Gravel", amount="$14.70", lot="Clear gravel by tandem"},
+    {name="Miller Paving Limited", amount="14.25", lot="Clear gravel by tandem"},
+    {name="Nelson Aggregates", amount="17.50", lot="Clear gravel by tandem"},
+    {name="Standard Aggregates", amount="13.95", lot="Clear gravel by tandem"},
+    {name="Vicdom Sand and Gravel", amount="13.50", lot="Clear gravel by tandem"},
+]
+
+# A170/93, p. 114. T p. 14 lists two prices per tender and separate bonds. The optional bridge
+# depends on reallocation of surplus waterfront funding.
+[items.ED93-09]
+document = "212482"
+bid_document = "212487"
+date = "1993-09-24"
+title = "Colonel Samuel Smith Park – promenade boardwalk and pedestrian bridge"
+lot_awards = [
+    {lot="Boardwalk, including GST", name="Gateman Milloy", amount="$319,818.08"},
+    {lot="Pedestrian bridge, excluding GST, subject to funding reallocation", name="Gateman Milloy", amount="$72,000"},
+]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Gateman Milloy", amount="$319,818.08", lot="Boardwalk"},
+    {name="Mopal", amount="$340,378.22", lot="Boardwalk"},
+    {name="Gateman Milloy", amount="$72,000.00", lot="Bridge"},
+    {name="Mopal", amount="$196,000.00", lot="Bridge"},
+]
+
+# A213/93, p. 141. Four bids on T p. 20. Exclude separate $20,000 deposits. B pp. 229–230
+# reviews the low tender.
+[items.ED93-20]
+document = "212482"
+bid_document = "212487"
+date = "1993-11-26"
+title = "Ward’s Island – Inner Harbour Wall C shoreline protection"
+award = ["Canadian Dredge and Dock Inc.", "$256,439.41"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Canadian Dredge and Dock Inc.", amount="$256,439.41"},
+    {name="S. McNally and Sons Ltd.", amount="$287,776.50"},
+    {name="Sartor & Susin Ltd.", amount="$356,096.00"},
+    {name="Somerville Construction", amount="$287,723.00"},
+]
+
+# E191/93, pp. 237–238. T p. 22 gives five base prices and five additional insulation rates.
+# Pollard also expresses the sheet rate per square foot. Extra quantities unknown.
+[items.FOD93-35]
+document = "212486"
+bid_document = "212487"
+date = "1993-11-26"
+title = "Claremont Conservation Field Centre – roof replacement"
+award = ["B.W. Doucette", "$32,314"]
+stage = "Tender opening"
+header = "Tender price"
+hst_unspecified = true
+bids = [
+    {name="B.W. Doucette", amount="$32,314.00", lot="Roof replacement"},
+    {name="Bothwell Accurate", amount="$57,444.71", lot="Roof replacement"},
+    {name="Cairns Roofing", amount="$37,940.29", lot="Roof replacement"},
+    {name="Pollard Roofing", amount="$39,408.00", lot="Roof replacement"},
+    {name="Ron Wilson Construction", amount="$38,697.00", lot="Roof replacement"},
+    {name="B.W. Doucette", amount="$24.00", lot="Additional insulation", header="Individual sheet price (2′ × 4′), plus tax"},
+    {name="Bothwell Accurate", amount="$30.72", lot="Additional insulation", header="Individual sheet price (2′ × 4′), plus tax"},
+    {name="Cairns Roofing", amount="$3.00", lot="Additional insulation", header="Individual sheet price (2′ × 4′), plus tax"},
+    {name="Pollard Roofing", amount="$16.00", lot="Additional insulation", header="Individual sheet price (2′ × 4′), plus tax"},
+    {name="Ron Wilson Construction", amount="$4.25", lot="Additional insulation", header="Individual sheet price (2′ × 4′), plus tax"},
+]
+
+# B p. 7 names three firms selected from five expressions of interest received. Fourteen
+# invitations.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=212486&dbid=0#page=7"]
+document = "212486"
+title = "Toronto Islands shoreline management study – expressions of interest"
+stage = "Expressions of interest"
+header = "Expressions of interest without fees"
+hst_unspecified = true
+bids = [
+    {name="Atria Engineering Hydraulics Inc."},
+    {name="W.F. Baird and Associates"},
+    {name="MacLaren Plansearch"},
+]
+
+# A53/93, p. 32. B pp. 7–9 report the original proposals received February 8. Separate
+# additional work for the same study in E131/93, B p. 155 and E246/93, B pp. 307–309. Exclude
+# the later wall construction here.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=212482&dbid=0#page=32"]
+document = "212482"
+bid_document = "212486"
+date = "1993-03-26"
+title = "Toronto Islands shoreline management study"
+lot_awards = [
+    {lot="Phase one, excluding GST", name="W.F. Baird and Associates Coastal Engineers Ltd.", amount="$218,000"},
+    {lot="Ward’s Island wall repair design", name="W. F. Baird and Associates", amount="$21,000", document="212486", date="1993-08-13"},
+    {lot="Gibraltar Point erosion study, plus GST, subject to provincial approval", name="W. F. Baird and Associates", amount="$85,000", document="212486", date="1994-02-11"},
+]
+stage = "Proposal submissions"
+header = "Total cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="W.F. Baird and Associates", amount="$189,657", status="compliant"},
+    {name="MacLaren Plansearch", amount="$240,795"},
+    {name="Atria Engineering Hydraulics", amount="$299,014"},
+]
+
+# E38/93, pp. 38–39. The revised ceiling includes $500 for disbursements and $2,500 contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=212486&dbid=0#page=38"]
+document = "212486"
+date = "1993-04-02"
+title = "Colonel Samuel Smith Park – final site lighting design"
+award = ["Proctor and Redfern Limited", "$12,200"]
+stage = "Proposal submissions"
+header = "Proposal cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Proctor and Redfern Ltd.", amount="$9,200."},
+    {name="Marshall Macklin Monaghan Ltd.", amount="19,560."},
+    {name="Moon-Matz Ltd.", amount="19,900."},
+]
+
+# E65/93, pp. 68–69. Five proposals. Hotson’s figure is an upper limit. The construction tenders
+# appear separately under ED93-09.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=212486&dbid=0#page=68"]
+document = "212486"
+date = "1993-05-07"
+title = "Colonel Samuel Smith Park – final boardwalk and bridge design"
+award = ["Hans Sustronk and Associates Limited", "$47,850"]
+stage = "Proposal submissions"
+header = "Proposal cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Marshall Macklin Monaghan Ltd.", amount="$31,600."},
+    {name="Hans Sustronk and Associates Ltd.", amount="47,850."},
+    {name="Hotson Bakker Architects", amount="49,000."},
+    {name="Daniel Benson Architects", amount="52,450."},
+    {name="Ferris Quinn Associates Inc.", amount="52,500."},
+]
+
+# E49/93, pp. 52–53. Include the late submission with no price. Cummings Cockburn declined.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=212486&dbid=0#page=52"]
+document = "212486"
+date = "1993-04-02"
+title = "Toronto Waterfront Habitat Workshop – facilitation and proceedings"
+award = ["Gartner Lee Limited", "$11,550"]
+stage = "Proposal submissions"
+header = "Proposal cost"
+hst_unspecified = true
+bids = [
+    {name="Gartner Lee Limited", amount="$11,550"},
+    {name="Tarrandus Associates", stage="Submitted after closing time"},
+    {name="Beak Consultants Limited", amount="$12,000"},
+]
+
+# E68/93, pp. 71–72. Three writers submitted letters and attended interviews. The initial
+# contract had already been performed. The conditional ceiling is for further work without
+# another proposal call.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=212486&dbid=0#page=71"]
+document = "212486"
+award_date_unreported = true
+title = "Don Watershed Strategy – writing the vision and draft strategy"
+lot_awards = [
+    {lot="Initial Vision and Principles section", name="Pat Ohlendorf-Moffat"},
+    {lot="Draft strategy, up to $25,000 including GST, subject to funding", name="Pat Ohlendorf-Moffat", amount="$25,000", date="1993-05-07"},
+]
+stage = "Letters of interest"
+header = "Letters of interest without prices"
+hst_unspecified = true
+bids = [
+    {name="Pat Ohlendorf-Moffat"},
+    {name="Mary Rowe"},
+    {name="Ann Silversides"},
+]
+
+# E108/93, pp. 123–124. Three firms responded to eleven invitations. The award includes taxes.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=212486&dbid=0#page=123"]
+document = "212486"
+date = "1993-07-09"
+title = "Kortright Centre for Conservation – Acid Rain Aquaria Display"
+award = ["Aquatic Designs", "$11,379"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Aquarium Consultants", amount="$10,333."},
+    {name="Aquatic Designs", amount="$11,379."},
+    {name="Art d’Eau", amount="$24,725."},
+]
+
+# E132/93, pp. 156–157. All four firms submitted proposals. The report says each estimated
+# $20,000 including GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=212486&dbid=0#page=156"]
+document = "212486"
+date = "1993-08-13"
+title = "Stormwater Management Planning and Design Seminar for New Development – educational materials"
+award = ["Gore and Storrie Ltd.", "$20,000"]
+stage = "Proposal submissions"
+header = "Estimated cost (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Envired", amount="$20,000"},
+    {name="Aquafor Engineering Ltd.", amount="$20,000"},
+    {name="Marshall Macklin Monaghan Ltd.", amount="$20,000"},
+    {name="Gore and Storrie Ltd.", amount="$20,000"},
+]
+
+# E168/93 and E169/93, pp. 202–206. Four proposals by firm or team. Marshall Macklin Monaghan
+# and LGL withdrew on the September 29 deadline. The separate $5,000 amendment failed.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=212486&dbid=0#page=202"]
+document = "212486"
+date = "1993-10-08"
+title = "Don River Watershed Regeneration Management Plans"
+closed = "1993-09-29"
+award = ["Gartner Lee Limited, in association with Paul Cosburn and Associates", "$89,880.00"]
+stage = "Proposal submissions"
+header = "Total cost including G.S.T."
+hst_unspecified = true
+bids = [
+    {name="BEAK CONSULTANTS with Geomatics International Inc., Ogilvie, Ogilvie & Company, Todhunter, Schollen & Associates, Weintein, Leeming & Associates", amount="$88,010.00"},
+    {name="GARTNER LEE LIMITED with Paul Cosburn & Associates", amount="$89,880.00"},
+    {name="HOUGH STANSBURY WOODLAND LIMITED with Gore & Storrie Limited", amount="$89,980.00"},
+    {name="LANDPLAN COLLABORATIVE with Geomatics International Inc., Dames & Moore Canada", amount="$89,209.23"},
+]
+
+# E245/93, pp. 305–307. Proposals submitted January 31, 1994. All three PCB proposals met the
+# terms of reference. Exclude the staff adjustment to Krytiuk’s price. One pre-tax cap covers
+# both surveys.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=212486&dbid=0#page=305"]
+document = "212486"
+date = "1994-02-11"
+title = "1400 Lakeshore Road East, former Canada Post property – PCB and asbestos surveys"
+award = ["Pinchin & Associates", "$11,610.00"]
+stage = "Proposal submissions"
+header = "Proposal"
+hst_unspecified = true
+bids = [
+    {name="Pinchin & Associates", amount="$3,650.00", status="compliant", lot="PCB"},
+    {name="PPM Canada Inc.", amount="$4,605.00", status="compliant", lot="PCB"},
+    {name="Trillium Environmental Corporation", amount="$7,350.75", status="compliant", lot="PCB"},
+    {name="P. Krytiuk & Assoc, Ltd.", amount="$5,980.00", lot="Asbestos"},
+    {name="Pinchin & Associates", amount="$7,960.00", lot="Asbestos"},
+]
