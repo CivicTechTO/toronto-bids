@@ -1,0 +1,1177 @@
+# TRCA 1984 minute books (#384). Pages count from one in each PDF.
+# B is the Executive Committee.
+
+[documents]
+198135 = {sha256="fc604619f646f4b976e881b1bf4d45ec156f983d3cc1f396811812b82feb2681"}
+
+# B, p. 8, Res. 8 and Schedule B, pp. 115–117. Hourly totals, moving rates and container quote.
+# The decision authorizes rentals as required.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=8"]
+document = "198135"
+date = "1984-02-22"
+title = "Water Resource and Conservation Land Management Divisions – 1984 construction equipment rentals"
+roster = ["Sartor & Susin Limited", "Mark O'Connor Disposal Limited"]
+stage = "Quotation submissions"
+header = "Hourly rate"
+hst_unspecified = true
+bids = [
+    {name="Kay Equipment", amount="50.00", lot="Cat Traxcavator 977L with Ripper"},
+    {name="Kay Equipment", amount="42.00", lot="Caterpillar 955"},
+    {name="Kay Equipment", amount="44.00", lot="Aveling Barford 125"},
+    {name="Kay Equipment", amount="40.00", lot="Case 6 Way 850H"},
+    {name="Kay Equipment", amount="48.00", lot="Caterpillar D7"},
+    {name="Kay Equipment", amount="75.00", lot="Koehring 666"},
+    {name="Kay Equipment", amount="36.00", lot="Case Load/Hoe 580"},
+    {name="Kay Equipment", amount="32.00", lot="Tandem Dumps with Operator, 10 to 15 yd. boxes"},
+    {name="Kay Equipment", amount="50.00", lot="Mack, 1 only, 25 yd. box"},
+    {name="Mardave Construction Ltd.", amount="39.00", lot="580 Case Rubber Tire Backhoe"},
+    {name="Mardave Construction Ltd.", amount="45.00", lot="955L Front-end Loader"},
+    {name="Mardave Construction Ltd.", amount="55.00", lot="977L Front-end Loader"},
+    {name="Mardave Construction Ltd.", amount="75.00", lot="235 Cat Backhoe"},
+    {name="Mardave Construction Ltd.", amount="68.00", lot="225 Cat Backhoe"},
+    {name="Mardave Construction Ltd.", amount="32.00", lot="Tandem Trucks"},
+    {name="Mardave Construction Ltd.", amount="38.00", lot="6-Way Blade Bulldozer"},
+    {name="Mardave Construction Ltd.", amount="65.00", lot="660 Gradall"},
+    {name="Mardave Construction Ltd.", amount="70.00", lot="800 Gradall"},
+    {name="Mardave Construction Ltd.", amount="75.00", lot="880 Gradall"},
+    {name="Mardave Construction Ltd.", amount="95.00", lot="G1000 Gradall"},
+    {name="Mark O'Connor Disposal Demolition", amount="37.50", lot="580D 4 Wheel Drive"},
+    {name="Mark O'Connor Disposal Demolition", amount="35.00", lot="580 Case Backhoe"},
+    {name="Mark O'Connor Disposal Demolition", amount="53.50", lot="C-14A HeinWarner Backhoe"},
+    {name="Mark O'Connor Disposal Demolition", amount="55.00", lot="Warner Swayse Hopto #700"},
+    {name="Mark O'Connor Disposal Demolition", amount="35.00", lot="450 Case Dozer/6Way Blade"},
+    {name="Mark O'Connor Disposal Demolition", amount="37.00", lot="D-31A Komatsu Dozer 6 Way Blade"},
+    {name="Mark O'Connor Disposal Demolition", amount="48.50", lot="D-53A Komatsu Dozer 12' Blade"},
+    {name="Mark O'Connor Disposal Demolition", amount="54.50", lot="D-6 Cat Dozer/Angle Blade"},
+    {name="Mark O'Connor Disposal Demolition", amount="38.00", lot="D-55S Komatsu Loader"},
+    {name="Mark O'Connor Disposal Demolition", amount="45.00", lot="D-57S Komatsu Loader"},
+    {name="Mark O'Connor Disposal Demolition", amount="55.00", lot="D-75S Komatsu Loader"},
+    {name="Mark O'Connor Disposal Demolition", amount="45.00", lot="W-20 Case Wheel Loader"},
+    {name="Mark O'Connor Disposal Demolition", amount="55.00", lot="4400 Volvo Wheel Loader"},
+    {name="Mark O'Connor Disposal Demolition", amount="40.00", lot="1150 B. Case Loader"},
+    {name="Mark O'Connor Disposal Demolition", amount="48.00", lot="1450 Case Loader"},
+    {name="Mark O'Connor Disposal Demolition", amount="58.65", lot="G-600 Gradall"},
+    {name="Mark O'Connor Disposal Demolition", amount="35.00", lot="D-12 Car Grader"},
+    {name="Mark O'Connor Disposal Demolition", amount="35.00", lot="Tandem Dump Trucks"},
+    {name="Mark O'Connor Disposal Demolition", amount="$80.00", lot="Up to 15 tons", header="Moving equipment"},
+    {name="Mark O'Connor Disposal Demolition", amount="$120.00", lot="Over 15 tons, minimum", header="Moving equipment"},
+    {name="Mark O'Connor Disposal Demolition", amount="$80.00 plus dumping", lot="Containers, 14 to 50 cubic yards", header="Containers"},
+    {name="Salvador Excavating Contractors", amount="48.00", lot="977H Cat Front End Loader"},
+    {name="Salvador Excavating Contractors", amount="45.00", lot="955L Cat Front End Loader"},
+    {name="Salvador Excavating Contractors", amount="40.00", lot="941B Cat Front End Loader"},
+    {name="Salvador Excavating Contractors", amount="37.00", lot="450B Case Front End Loader"},
+    {name="Salvador Excavating Contractors", amount="37.00", lot="450B Case Dozer Blade-6 Way"},
+    {name="Salvador Excavating Contractors", amount="38.00", lot="580C Case Rubber Tire Backhoe"},
+    {name="Salvador Excavating Contractors", amount="60.00", lot="225 Cat Long Deep Stick Backhoe Excavator"},
+    {name="Salvador Excavating Contractors", amount="75.00", lot="666 Kohering Long Deep Stick"},
+    {name="Salvador Excavating Contractors", amount="40.00", lot="450 Front End Loader with Backhoe"},
+    {name="Salvador Excavating Contractors", amount="32.00", lot="Dump Trucks Tandem 48000 RGW"},
+    {name="Salvador Excavating Contractors", amount="28.00", lot="Single Axle"},
+    {name="Sartor & Susin Ltd.", amount="34.00", lot="580 Case Backhoe"},
+    {name="Sartor & Susin Ltd.", amount="41.00", lot="955 Cat. Crawler"},
+    {name="Sartor & Susin Ltd.", amount="41.00", lot="D6B Cat. Dozer"},
+    {name="Sartor & Susin Ltd.", amount="45.00", lot="D6J Dozer"},
+    {name="Sartor & Susin Ltd.", amount="45.00", lot="977 Cat Crawler"},
+    {name="Sartor & Susin Ltd.", amount="54.00", lot="Hopto Backhoe"},
+    {name="Sartor & Susin Ltd.", amount="41.00", lot="951 Cat Crawler"},
+    {name="Sartor & Susin Ltd.", amount="32.00", lot="Tandem Truck"},
+    {name="Sartor & Susin Ltd.", amount="90.00", lot="All equipment, flat rate", header="Float moves"},
+    {name="Vic Priestly Contracting Ltd.", amount="38.00", lot="T.D. 7E Dozer, 6-Way Blade"},
+    {name="Vic Priestly Contracting Ltd.", amount="48.00", lot="955L Crawler Loader"},
+    {name="Vic Priestly Contracting Ltd.", amount="63.00", lot="977L Crawler Loader"},
+    {name="Vic Priestly Contracting Ltd.", amount="44.00", lot="1700 Yale Rubber Tire Loader"},
+    {name="Vic Priestly Contracting Ltd.", amount="70.00", lot="Linkbelt 5000 Excavator"},
+    {name="Vic Priestly Contracting Ltd.", amount="48.00", lot="H.D. 11 Dozer"},
+    {name="Vic Priestly Contracting Ltd.", amount="65.00", lot="Volvo Rock Trucks"},
+    {name="Vic Priestly Contracting Ltd.", amount="32.00", lot="Tandem Dump Trucks"},
+    {name="York Excavating & Grading Co. Ltd.", amount="70.00", lot="3500 Hydraulic Exc."},
+    {name="York Excavating & Grading Co. Ltd.", amount="45.00", lot="O & K RH9 Backhoe"},
+    {name="York Excavating & Grading Co. Ltd.", amount="70.00", lot="O & K RH 25 Backhoe"},
+    {name="York Excavating & Grading Co. Ltd.", amount="60.00", lot="2000 Insley Backhoe"},
+    {name="York Excavating & Grading Co. Ltd.", amount="60.00", lot="Hydromac Excavator"},
+    {name="York Excavating & Grading Co. Ltd.", amount="60.00", lot="H3000 Insley Backhoe"},
+    {name="York Excavating & Grading Co. Ltd.", amount="40.00", lot="John Deere 555 Loader"},
+    {name="York Excavating & Grading Co. Ltd.", amount="40.00", lot="D6C Cat. Bulldozer"},
+    {name="York Excavating & Grading Co. Ltd.", amount="50.00", lot="977L Loader"},
+    {name="York Excavating & Grading Co. Ltd.", amount="40.00", lot="941 Loader"},
+    {name="York Excavating & Grading Co. Ltd.", amount="40.00", lot="941B Loader"},
+    {name="York Excavating & Grading Co. Ltd.", amount="40.00", lot="TD7 6-Way Dozer"},
+    {name="York Excavating & Grading Co. Ltd.", amount="60.00", lot="D8H Dozer"},
+    {name="York Excavating & Grading Co. Ltd.", amount="35.00", lot="Mack Tandem Dump Truck"},
+    {name="York Excavating & Grading Co. Ltd.", amount="150.00", lot="Float Service"},
+    {name="Zorro Excavating & Grading Ltd.", amount="42.00", lot="J.D. 450C Cr. Dozer 6-Way"},
+    {name="Zorro Excavating & Grading Ltd.", amount="42.00", lot="J.D. 450C Cr. Loader"},
+    {name="Zorro Excavating & Grading Ltd.", amount="44.00", lot="J.D. 450C Loader/Backhoe"},
+    {name="Zorro Excavating & Grading Ltd.", amount="42.00", lot="Cat. 955H Cr. Loader"},
+    {name="Zorro Excavating & Grading Ltd.", amount="46.00", lot="Cat. 955L Cr. Loader"},
+    {name="Zorro Excavating & Grading Ltd.", amount="50.00", lot="Cat. 977L Cr. Loader"},
+    {name="Zorro Excavating & Grading Ltd.", amount="75.00", lot="Cat. D8 Dozer"},
+    {name="Zorro Excavating & Grading Ltd.", amount="80.00", lot="Cat. D8 Dozer with Ripper"},
+    {name="Zorro Excavating & Grading Ltd.", amount="80.00", lot="Terex 82-40 Dozer with Ripper"},
+    {name="Zorro Excavating & Grading Ltd.", amount="75.00", lot="TS-14 Twin Eng. Scraper"},
+    {name="Zorro Excavating & Grading Ltd.", amount="85.00", lot="TS-24 Twin Eng. Scraper"},
+    {name="Zorro Excavating & Grading Ltd.", amount="50.00", lot="Euclid Earth Compactor"},
+    {name="Zorro Excavating & Grading Ltd.", amount="75.00", lot="Koehring 666 Backhoe"},
+    {name="Zorro Excavating & Grading Ltd.", amount="3 x hrly rate", lot="Floatmoves", header="Float moves"},
+    {name="Don Risk Equipment Ltd.", amount="17.50", lot="John Deere 410B Wheel Loader Backhoe", header="Hourly rate without operator"},
+    {name="Don Risk Equipment Ltd.", amount="17.50", lot="Case 580 Super E Wheel Loader Backhoe", header="Hourly rate without operator"},
+    {name="Don Risk Equipment Ltd.", amount="40.00", lot="John Deere 544C Wheel Loader", header="Hourly rate without operator"},
+    {name="Don Risk Equipment Ltd.", amount="15.00", lot="Case W4 Loader", header="Hourly rate without operator"},
+    {name="Don Risk Equipment Ltd.", amount="15.00", lot="John Deere 300B Wheel Loader", header="Hourly rate without operator"},
+    {name="Don Risk Equipment Ltd.", amount="17.50", lot="John Deere 350C Crawler Dozer", header="Hourly rate without operator"},
+    {name="Don Risk Equipment Ltd.", amount="20.00", lot="John Deere 450D Crawler Dozer", header="Hourly rate without operator"},
+    {name="Don Risk Equipment Ltd.", amount="17.50", lot="John Deere 350C Crawler Loader", header="Hourly rate without operator"},
+    {name="Don Risk Equipment Ltd.", amount="20.00", lot="John Deere 450 Crawler Loader", header="Hourly rate without operator"},
+    {name="Don Risk Equipment Ltd.", amount="25.00", lot="John Deere 450 with 9300 Backhoe", header="Hourly rate without operator"},
+]
+
+# B, p. 11, Res. 13. Canada Bolt & Hook has dashes only.
+[items.CLM84-02]
+document = "198135"
+date = "1984-02-22"
+title = "Plastic garbage bags for Authority operations"
+lot_awards = [
+    {lot="Including all taxes", name="Fenton Company", amount="$2,809.43"},
+]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Fenton Company", amount="$2,809.43"},
+    {name="Poly Tarp Company", amount="$2,868.08"},
+    {name="Apache Plastics", amount="$2,889.40"},
+    {name="F&B Industrial Hardware", amount="$3,003.06"},
+]
+
+# B, p. 12, Res. 16. The decision spells Wood without the final s and omits the amount.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=12"]
+document = "198135"
+date = "1984-02-22"
+title = "Albion Hills Conservation Field Centre – cafeteria folding door"
+roster = ["W.G. Wood Sales"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="W.G. Woods Sales", amount="$4,476.00"},
+    {name="Lawrence-Paine Ltd.", amount="$4,495.00"},
+    {name="Robert-Hunt-Villeneuve", amount="$5,000.00"},
+    {name="Arpro", amount="$5,000.00"},
+]
+
+# B, p. 125, Res. 21. Lowest proper quotation. Bishop quoted two models.
+[items.CLM84-03]
+document = "198135"
+date = "1984-03-07"
+title = "Two new 1984 diesel-powered tractors similar to Ford Model 3910"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Westmetro Ford Sales Ltd.", amount="$31,614.22"},
+]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Westmetro Ford Sales Ltd.", amount="$31,614.22", status="compliant"},
+    {name="Edwards Equipment", amount="$33,159.30"},
+    {name="Markham Ford", amount="$34,896.98"},
+    {name="Merv Sharpe Equipment", amount="$34,936.00"},
+    {name="Don Vallance Equipment", amount="$35,085.30"},
+    {name="Pro Farm Equipment", amount="$35,625.74"},
+    {name="Bishop Tractor & Equipment", amount="$36,273.00", lot="MF250"},
+    {name="Bishop Tractor & Equipment", amount="$38,948.00", lot="MF270"},
+]
+
+# B, p. 125, Res. 22. Separate contracts for supply and installation.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=125&search=Pyrotronics"]
+document = "198135"
+date = "1984-03-07"
+title = "Albion Hills Conservation Field Centre – Pyrotronics 3 smoke and fire detection system"
+lot_awards = [
+    {lot="Supply", name="Integrated Protection Inc.", amount="$4,255.00"},
+    {lot="Installation", name="Momm Electric", amount="$3,200.00"},
+]
+stage = "Quotation submissions"
+header = "Installation"
+hst_unspecified = true
+bids = [
+    {name="Adams Electric", amount="$5,430.00", lot="Supply", header="Supply"},
+    {name="Budge Electronics", amount="$4,845.00", lot="Supply", header="Supply"},
+    {name="Cronin Fire Equipment", amount="$4,845.00", lot="Supply", header="Supply"},
+    {name="Integrated Protection Inc.", amount="$4,255.00", lot="Supply", header="Supply"},
+    {name="Momm Electric", amount="$6,534.00", lot="Supply", header="Supply"},
+    {name="Adams Electric", amount="$3,695.00", lot="Installation"},
+    {name="Budge Electronics", amount="$4,800.00", lot="Installation"},
+    {name="Cronin Fire Equipment", amount="$5,635.00", lot="Installation"},
+    {name="Integrated Protection Inc.", amount="$4,600.00", lot="Installation"},
+    {name="Momm Electric", amount="$3,200.00", lot="Installation"},
+]
+
+# B, pp. 125–126, Res. 23.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=125&search=Timber"]
+document = "198135"
+date = "1984-03-07"
+title = "Kortright Centre for Conservation – Woodland Pavilion structural timber"
+award = ["Argo Lumber", "$9,229.77"]
+stage = "Quotation submissions"
+header = "Total price quoted (includes Fed. & Prov. Taxes)"
+hst_unspecified = true
+bids = [
+    {name="Argo Lumber", amount="$9,229.77"},
+    {name="Cadillac Building Products", amount="$9,410.14"},
+    {name="Rocket Lumber", amount="$9,659.19"},
+    {name="Card Building Supplies Ltd.", amount="$10,708.68"},
+    {name="United Lumber", amount="$11,173.73"},
+]
+
+# B, p. 126, Res. 24. The table lists Adams twice without distinguishing models or scope.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=126&search=Claremont"]
+document = "198135"
+date = "1984-03-07"
+title = "Claremont Conservation Field Centre – smoke and fire detection system"
+award = ["Adams Electric", "$7,900.00"]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Adams Electric", amount="$7,900.00", lot="First listed price"},
+    {name="Adams Electric", amount="$9,350.00", lot="Second listed price"},
+    {name="Frank Sullivan", amount="$10,560.00"},
+    {name="Integrated Protection Inc.", amount="$11,590.00"},
+    {name="Alarmex", amount="$11,670.00"},
+]
+
+# B, p. 126, Res. 25.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=126&search=Floor"]
+document = "198135"
+date = "1984-03-07"
+title = "Albion Hills Conservation Field Centre – dining room vinyl floor"
+award = ["Keefe Brothers", "$2,745.00"]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Keefe Brothers", amount="$2,745.00"},
+    {name="Stradwick's", amount="$2,795.00"},
+    {name="Simpson's Commercial Interiors", amount="$2,807.74"},
+]
+
+# B, pp. 126–127, Res. 26. Canada Chair could not meet the required delivery date.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=126&search=Tables"]
+document = "198135"
+date = "1984-03-07"
+title = "Albion Hills Conservation Field Centre – 12 circular cafeteria tables"
+award = ["Artistic Restaurant Equipment Ltd.", "$1,191.60"]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Canada Chair", amount="$1,176.00", status="non_compliant"},
+    {name="Artistic Restaurant Equipment Ltd.", amount="$1,191.60"},
+    {name="Simpson's Commercial Interiors", amount="$2,100.00"},
+]
+
+# B, p. 127, Res. 27.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=127"]
+document = "198135"
+date = "1984-03-07"
+title = "Albion Hills Conservation Field Centre – dormitory carpet"
+award = ["Keefe Brothers", "$3,890.00"]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Keefe Brothers", amount="$3,890.00"},
+    {name="Stradwick's", amount="$4,925.00"},
+    {name="Simpson's Commercial Interiors", amount="$5,166.00"},
+]
+
+# B, p. 131, Res. 37 requests funding approval. B, p. 476, Res. 216 appoints Golder. B, p. 816,
+# Res. 351 adds monitoring in January 1985.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=476"]
+document = "198135"
+date = "1984-09-05"
+title = "14–20 Stanwood Crescent, North York – erosion control and slope stability study"
+lot_awards = [
+    {lot="Estimated study cost", name="Golder Associates Ltd.", amount="$10,000.00"},
+]
+change = {date="1985-01-23", lot="Additional geotechnical investigation and monitoring, estimated cost", amount="$4,500.00", name="Golder Associates Limited"}
+
+# B, pp. 136–137, Tender Opening Report 1 and Res. 46. Michael Bros. figures are as printed. The
+# motion approves only the hourly rate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=136"]
+document = "198135"
+date = "1984-03-21"
+title = "Colonel Samuel Smith Waterfront Area – crawler bulldozer and operator rental"
+award = ["R.C. Contracting Ltd.", "$24.00 per hour"]
+stage = "Tender opening"
+header = "Total"
+hst_unspecified = true
+bids = [
+    {name="R.C. Contracting Inc.", amount="$24.00/hr.", lot="Hourly rate", header="Unit price"},
+    {name="J.P.C. Wrecking Ltd.", amount="$35.25/hr.", lot="Hourly rate", header="Unit price"},
+    {name="Meld Development Ltd.", amount="$39.65/hr.", lot="Hourly rate", header="Unit price"},
+    {name="Sartor & Susin Ltd.", amount="$44.50/hr.", lot="Hourly rate", header="Unit price"},
+    {name="Vic Priestly Contracting Ltd.", amount="$46.25/hr.", lot="Hourly rate", header="Unit price"},
+    {name="Michael Bros. Excavating", amount="$44.66/hr.", lot="Hourly rate", header="Unit price"},
+    {name="Mark O'Connor Ltd.", amount="$50.00/hr.", lot="Hourly rate", header="Unit price"},
+    {name="Moredale Construction Ltd.", amount="$59.00/hr.", lot="Hourly rate", header="Unit price"},
+    {name="Trydon Developments Ltd.", amount="$78.00/hr.", lot="Hourly rate", header="Unit price"},
+    {name="R.C. Contracting Inc.", amount="$36,000.", lot="Estimated 1,500 hours"},
+    {name="J.P.C. Wrecking Ltd.", amount="$52,875.", lot="Estimated 1,500 hours"},
+    {name="Meld Development Ltd.", amount="$59,475.", lot="Estimated 1,500 hours"},
+    {name="Sartor & Susin Ltd.", amount="$66,750.", lot="Estimated 1,500 hours"},
+    {name="Vic Priestly Contracting Ltd.", amount="$69,375.", lot="Estimated 1,500 hours"},
+    {name="Michael Bros. Excavating", amount="$69,990.", lot="Estimated 1,500 hours"},
+    {name="Mark O'Connor Ltd.", amount="$75,000.", lot="Estimated 1,500 hours"},
+    {name="Moredale Construction Ltd.", amount="$88,500.", lot="Estimated 1,500 hours"},
+    {name="Trydon Developments Ltd.", amount="$117,000.", lot="Estimated 1,500 hours"},
+]
+
+# B, p. 138, Res. 50. Lowest acceptable quotation.
+[items.CLM84-04]
+document = "198135"
+date = "1984-03-21"
+title = "Three 1984 three-quarter-ton trucks with cab, chassis and platform"
+lot_awards = [
+    {lot="Including licences", name="Highland Chev Olds", amount="$33,570.65"},
+]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Highland Chev Olds", amount="$33,570.65", status="compliant"},
+    {name="Stewart Chev Olds Ltd.", amount="$35,911.85"},
+    {name="Woodbridge Motors Limited", amount="$39,598.56 + Licence"},
+    {name="Northtown Ford Sales", amount="$40,189.20"},
+    {name="Kinnear Pontiac Buick Ltd.", amount="$41,623.65"},
+    {name="GMC Truck Centre", amount="$43,277.22"},
+    {name="Thorncrest Ford Sales", amount="$45,463.23 + Licence"},
+]
+
+# B, p. 138, Res. 51. Lowest acceptable quotation.
+[items.CLM84-05]
+document = "198135"
+date = "1984-03-21"
+title = "One 1984 four-door station wagon"
+lot_awards = [
+    {lot="Plus licence", name="Thorncrest Ford Sales", amount="$10,358.67"},
+]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Thorncrest Ford Sales", amount="$10,358.67 + Licence", status="compliant"},
+    {name="Northtown Ford Sales", amount="$10,646.50 + Licence"},
+    {name="Woodbridge Motors Limited", amount="$11,137.63 + Licence"},
+    {name="Stewart Chev Oldsmobile Ltd.", amount="$11,834.86"},
+    {name="Kinnear Pontiac Buick Ltd.", amount="$12,368.96"},
+]
+
+# B, p. 138, Res. 52. Lowest acceptable quotation.
+[items.CLM84-06]
+document = "198135"
+date = "1984-03-21"
+title = "One 1984 window van"
+lot_awards = [
+    {lot="Including licences", name="Stewart Chev Olds Ltd.", amount="$12,614.38"},
+]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Stewart Chev Olds Ltd.", amount="$12,614.38", status="compliant"},
+    {name="Northtown Ford Sales", amount="$13,455.25 + Licence"},
+    {name="Highland Chev Olds Ltd.", amount="$13,734.64 + Licence"},
+    {name="GMC Truck Centre", amount="$13,738.80 + Licence"},
+    {name="Kinnear Pontiac Buick Ltd.", amount="$13,916.64"},
+    {name="Thorncrest Ford Sales", amount="$13,976.34 + Licence"},
+]
+
+# B, p. 139, Res. 53. Lowest acceptable quotation. Woodbridge quoted vehicles that did not meet
+# specifications.
+[items.CLM84-07]
+document = "198135"
+date = "1984-03-21"
+title = "Four 1984 four-door sedans"
+lot_awards = [
+    {lot="Plus licences", name="Northtown Ford Sales", amount="$45,205.36"},
+]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Northtown Ford Sales", amount="$45,205.36 + Licence", status="compliant"},
+    {name="Thorncrest Ford Sales", amount="$46,232.56 + Licence"},
+    {name="Stewart Chev Oldsmobile Ltd.", amount="$49,752.31"},
+    {name="Kinnear Pontiac Buick Ltd.", amount="$51,213.52"},
+    {name="Woodbridge Motors Limited", status="non_compliant"},
+]
+
+# B, p. 139, Res. 54. Lowest proper quotation.
+[items.CLM84-09]
+document = "198135"
+date = "1984-03-21"
+title = "One 1984 Mott hammer knife mower"
+award = ["Duke Lawn Equipment", "$4,768.99"]
+stage = "Quotation submissions"
+header = "Price (including Federal and Provincial Sales Taxes)"
+hst_unspecified = true
+bids = [
+    {name="Duke Lawn Equipment", amount="$4,768.99", status="compliant"},
+    {name="Milton Equipment Co.", amount="$4,835.33"},
+    {name="Don Vallance Equipment", amount="$4,868.50"},
+]
+
+# B, p. 139, Res. 55. Lowest proper quotation.
+[items.CLM84-10]
+document = "198135"
+date = "1984-03-21"
+title = "One 1984 wood chipper"
+award = ["Duke Lawn Equipment", "$7,249.25"]
+stage = "Quotation submissions"
+header = "Price (including Federal and Provincial Sales Taxes)"
+hst_unspecified = true
+bids = [
+    {name="Duke Lawn Equipment", amount="$7,249.25", status="compliant"},
+    {name="Milton Equipment Co.", amount="$8,386.13"},
+]
+
+# B, p. 140, Res. 56. Lowest proper quotation.
+[items.CLM84-11]
+document = "198135"
+date = "1984-03-21"
+title = "One 1984 roto-tiller"
+award = ["Duke Lawn Equipment", "$3,042.01"]
+stage = "Quotation submissions"
+header = "Price (including Federal and Provincial Sales Taxes)"
+hst_unspecified = true
+bids = [
+    {name="Duke Lawn Equipment", amount="$3,042.01", status="compliant"},
+    {name="Don Vallance Equipment", amount="$3,440.05"},
+    {name="Milton Equipment Co.", amount="$3,527.79"},
+]
+
+# B, p. 140, Res. 57.
+[items.CLM84-12]
+document = "198135"
+date = "1984-03-21"
+title = "Glen Haffy Forest and Wildlife Area – 400 feet of wire mesh fence material"
+lot_awards = [
+    {lot="Plus Provincial Sales Tax", name="Bramalea Fence Ltd.", amount="$2,637.87"},
+]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Bramalea Fence Ltd.", amount="$2,637.87 + PST"},
+    {name="Roma Fence Ltd.", amount="$3,008.11 + PST"},
+    {name="Powell Contracting Ltd.", amount="$3,050.00 + PST"},
+    {name="Stagg Distributors", amount="$3,696.07 + PST"},
+]
+
+# B, p. 140, Res. 58. G.H. Woods has a dash under one ply.
+[items.CLM84-08]
+document = "198135"
+date = "1984-03-21"
+title = "Paper products for Conservation Areas and Authority facilities"
+lot_awards = [
+    {lot="500 cases of one-ply toilet paper", name="Fenton Products", amount="$8,800.75"},
+]
+stage = "Quotation submissions"
+header = "Two ply (including all applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="The Fenton Products", amount="$8,800.75", lot="One ply", header="One ply (including all applicable taxes)"},
+    {name="Kebarco Paper Ltd.", amount="$9,041.50", lot="One ply", header="One ply (including all applicable taxes)"},
+    {name="The Fenton Products", amount="$9,223.40", lot="Two ply"},
+    {name="G.H. Woods", amount="$9,469.50", lot="Two ply"},
+    {name="Kebarco Paper Ltd.", amount="$9,501.60", lot="Two ply"},
+]
+
+# B, p. 141, Res. 59.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=141&search=Steel"]
+document = "198135"
+date = "1984-03-21"
+title = "Kortright Centre for Conservation – Woodland Pavilion steel brackets"
+award = ["Milvan Iron Works Ltd.", "$1,360.00"]
+stage = "Quotation submissions"
+header = "Price (including Federal & Provincial Taxes)"
+hst_unspecified = true
+bids = [
+    {name="Milvan Iron Works Ltd.", amount="$1,360.00"},
+    {name="Gu-Tes Fabrication Ltd.", amount="$1,685.35"},
+    {name="Clarke Industries", amount="$2,632.50"},
+    {name="J. Van Noort Limited", amount="$2,821.28"},
+]
+
+# B, p. 141, Res. 60. Imperial Bedding gave no quote.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=141&search=Mattresses"]
+document = "198135"
+date = "1984-03-21"
+title = "Albion Hills Conservation Field Centre – foam mattresses"
+lot_awards = [
+    {lot="44 mattresses, subject to confirmation of fire safety requirements", name="Eaton's Contract Division", amount="$2,345.20"},
+]
+stage = "Quotation submissions"
+header = "Total quantity (44 mattresses)"
+hst_unspecified = true
+bids = [
+    {name="Eaton's Contract Division", amount="$53.30", lot="Each", header="Price each (Fed. Tax Inc.)"},
+    {name="Simpson's Commercial Interiors", amount="$66.00", lot="Each", header="Price each (Fed. Tax Inc.)"},
+    {name="Eaton's Contract Division", amount="$2,345.20", lot="44 mattresses"},
+    {name="Simpson's Commercial Interiors", amount="$2,904.00", lot="44 mattresses"},
+]
+
+# B, p. 146, Res. 68. Lowest acceptable quotation. The decision gives two separate totals.
+[items.CLM84-13]
+document = "198135"
+date = "1984-04-04"
+title = "Cold Creek Conservation Area – clay birds and ammunition for resale"
+lot_awards = [
+    {lot="Clay birds", name="Searle's Targets Ltd.", amount="$12,360.00"},
+    {lot="Ammunition", name="Searle's Targets Ltd.", amount="$15,350.00"},
+]
+stage = "Quotation submissions"
+header = "Quotation (Provincial Sales Tax exempt)"
+hst_unspecified = true
+bids = [
+    {name="Searle's Targets Ltd.", amount="$12,360.00", status="compliant", lot="2,000 cases of clay birds"},
+    {name="Searle's Targets Ltd.", amount="$13,000.00", status="compliant", lot="100 cases, 12 gauge"},
+    {name="Hallam Sporting Goods Ltd.", amount="$13,900.00", lot="100 cases, 12 gauge"},
+    {name="Searle's Targets Ltd.", amount="$600.00", status="compliant", lot="5 cases, 20 gauge"},
+    {name="Hallam Sporting Goods Ltd.", amount="$660.00", lot="5 cases, 20 gauge"},
+    {name="Searle's Targets Ltd.", amount="$1,750.00", status="compliant", lot="7 cases, .22 calibre"},
+    {name="Hallam Sporting Goods Ltd.", amount="$1,526.00", lot="7 cases, .22 calibre"},
+    {name="Searle's Targets Ltd.", amount="$15,350.00", status="compliant", lot="Ammunition total"},
+    {name="Hallam Sporting Goods Ltd.", amount="$16,086.00", lot="Ammunition total"},
+]
+
+# B, p. 154, Res. 83.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=154"]
+document = "198135"
+date = "1984-04-18"
+title = "Fishleigh Site, Scarborough – parking lot lighting"
+award = ["Guild Electric Limited", "$7,300.00"]
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Guild Electric Limited", amount="$7,300.00"},
+    {name="Stacey Electric Co. Ltd.", amount="$7,720.00"},
+    {name="Pearl & Russell Ltd.", amount="$8,119.00"},
+    {name="Leslie & Palmer Co. Ltd.", amount="$8,950.00"},
+    {name="Ontario Electrical Construction Co. Ltd.", amount="$9,290.00"},
+]
+
+# B, pp. 154–155, Res. 84.
+[items.CLM84-19]
+document = "198135"
+date = "1984-04-18"
+title = "Cold Creek Conservation Area Trap Building – 50 stacking chairs and 12 folding tables"
+award = ["John Lemieux", "$2,169.96"]
+stage = "Quotation submissions"
+header = "Amount (including Provincial Sales Tax)"
+hst_unspecified = true
+bids = [
+    {name="John Lemieux", amount="$2,169.96"},
+    {name="Freeman Mfg. Ltd.", amount="$2,302.34"},
+]
+
+# B, p. 155, Res. 85.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=155"]
+document = "198135"
+date = "1984-04-18"
+title = "Albion Hills Conservation Farm – manure storage for dairy operation"
+award = ["Gord Wilder Construction", "$13,200.00"]
+stage = "Quotation submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Gord Wilder Construction", amount="$13,200.00"},
+    {name="Vern Leonard Construction Co. Ltd.", amount="$13,608.00"},
+    {name="Charles Snider Construction", amount="$14,495.00"},
+]
+
+# B, pp. 178–179, Res. 106. B, p. 490, Res. 243 approves a separate increase subject to Ministry
+# approval of the reallocation of funds.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=178"]
+document = "198135"
+date = "1984-05-02"
+title = "1984 Waterfront Monitoring Program – environmental analyses"
+lot_awards = [
+    {lot="Analysis fee ceiling", name="MacLaren Plansearch Inc.", amount="$39,853.00"},
+]
+change = {date="1984-10-03", lot="Additional sediment chemistry and invertebrate taxonomy at Aquatic Park and East Point Park, subject to Ministry approval", amount="$8,200.00", name="MacLaren Plansearch Inc."}
+stage = "Proposal submissions"
+header = "Proposal amount"
+hst_unspecified = true
+bids = [
+    {name="MacLaren Plansearch Inc.", amount="$39,853.00"},
+    {name="Proctor and Redfern Ltd.", amount="$42,435.00"},
+    {name="Environmental Applications Group", amount="$43,538.00"},
+    {name="Amik Resources Ltd.", amount="$46,051.50"},
+    {name="IEC Beak Consultants Ltd.", amount="$47,502.00"},
+    {name="Ontario Research Foundation", amount="$72,526.00"},
+]
+
+# B, p. 179, Res. 107.
+[items.CLM84-14]
+document = "198135"
+date = "1984-05-02"
+title = "One new 1984 five-ton truck"
+lot_awards = [
+    {lot="Plus PST and licence", name="GMC Truck Centre", amount="$36,225.00"},
+]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="GMC Truck Centre", amount="$36,225.00 + PST + Licence"},
+    {name="Kinnear Pontiac Buick", amount="$36,727.00 + PST + Licence"},
+    {name="Stewart Chev Olds", amount="$39,866.00 + PST + Licence"},
+    {name="Northtown Ford Sales", amount="$40,500.00 + PST + Licence"},
+    {name="Highland Chev Olds", amount="$41,605.50 + PST + Licence"},
+]
+
+# B, p. 179, Res. 108.
+[items.CLM84-15]
+document = "198135"
+date = "1984-05-02"
+title = "One 1984 diesel-powered mowing unit with a 60-inch front mower"
+lot_awards = [
+    {lot="Alternative A – Cushman", name="Duke Lawn Equipment Ltd.", amount="$12,305.00"},
+]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Duke Lawn Equipment Ltd.", amount="$12,305.00", lot="Alternative A"},
+    {name="Duke Lawn Equipment Ltd.", amount="$12,733.00", lot="Alternative B"},
+    {name="Turf Care Products Ltd.", amount="$13,000.50"},
+    {name="Milton Equipment Co. Ltd.", amount="$13,967.01"},
+]
+
+# B, p. 179, Res. 109.
+[items.CLM84-17]
+document = "198135"
+date = "1984-05-02"
+title = "One 1984 gas-powered riding tractor with underslung mowing unit"
+award = ["Southam's Lawn Mower Service", "$3,190.74"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Southam's Lawn Mower Service", amount="$3,190.74"},
+    {name="Outdoor Power Equipment Ltd.", amount="$4,627.84"},
+    {name="Pro Farm Equipment", amount="$5,131.72"},
+    {name="Mark Moore Motors", amount="$5,794.00"},
+    {name="Turf Care Products Ltd.", amount="$5,885.00"},
+    {name="Otto Richter & Son Equip. Ltd.", amount="$7,515.32"},
+]
+
+# B, p. 282, Tender Opening Report 2 and Res. 134. The lowest figure omits the transformer.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=282"]
+document = "198135"
+date = "1984-05-30"
+title = "Bluffers Park Phase II, Scarborough – padmount transformer and parking lot lighting"
+award = ["Pearl & Russell Limited", "$23,947.00"]
+stage = "Tender opening"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Dinardo Electric Limited", amount="$10,531.00", lot="Excluding padmount transformer"},
+    {name="Pearl & Russell Limited", amount="$23,947.00"},
+    {name="Kara Consultants Inc.", amount="$24,440.00"},
+    {name="K-Line Maintenance", amount="$24,454.00"},
+]
+
+# B, p. 354, Res. 162. The motion names Roma and omits the amount.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=354&search=Bolton"]
+document = "198135"
+date = "1984-06-27"
+title = "Bolton Flood Control Channel – 150 metres of black vinyl chain link fence"
+roster = ["Roma Fence Ltd."]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Roma Fence Ltd.", amount="$4,614.00 tax included"},
+    {name="Powell Contracting Ltd.", amount="$5,780.00 tax included"},
+]
+
+# B, p. 354, Res. 164.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=354&search=Bayview"]
+document = "198135"
+date = "1984-06-27"
+title = "Don River at Bayview Avenue – preliminary engineering study"
+award = ["Cumming Cockburn & Associates Ltd.", "$19,365.00"]
+stage = "Proposal submissions"
+header = "Proposal amount"
+hst_unspecified = true
+bids = [
+    {name="Acres Engineering Ltd.", amount="$28,777.00"},
+    {name="Anderson Engineering Ltd.", amount="$23,250.00"},
+    {name="Cumming Cockburn Ltd.", amount="$19,365.00"},
+]
+
+# B, p. 357, Res. 172. Res. 171 covers the wider $190,000 project. Nelson did not bid on armour
+# stone.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=357"]
+document = "198135"
+date = "1984-06-27"
+title = "Scarborough Bluffs – quarry stone for Springbank Avenue and Lakehurst Crescent"
+lot_awards = [
+    {lot="Armour stone at $14.00 per tonne", name="Canada Crushed Stone", amount="$50,400.00"},
+    {lot="Rip rap stone by tandem trucks at $11.30 per tonne", name="Nelson Aggregates", amount="$16,950.00"},
+]
+stage = "Quotation submissions"
+header = "Price per tonne"
+hst_unspecified = true
+bids = [
+    {name="Canada Crushed Stone", amount="$14.00", lot="Armour stone"},
+    {name="Indusmin Limited", amount="$15.95", lot="Armour stone"},
+    {name="Dufferin Aggregates", amount="$17.20", lot="Armour stone"},
+    {name="Canada Crushed Stone", amount="$12.50", lot="Rip rap stone"},
+    {name="Indusmin Limited", amount="$13.65", lot="Rip rap stone"},
+    {name="Dufferin Aggregates", amount="$17.20", lot="Rip rap stone"},
+    {name="Nelson Aggregates", amount="$11.30", lot="Rip rap stone by tandem trucks"},
+]
+
+# B, p. 395, Res. 178. B, p. 805, Res. 335 in the January 1985 meeting approves the additional
+# administration fee.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=395"]
+document = "198135"
+date = "1984-07-18"
+title = "Goodwood Pumping Station – detailed engineering and contract administration"
+lot_awards = [
+    {lot="Estimated engineering and administration fee", name="Chisholm, Fleming & Associates", amount="$31,900.00"},
+]
+change = {date="1985-01-09", lot="Additional contract administration", amount="$6,550.00", name="Chisholm Fleming and Associates Limited"}
+
+# B, p. 396, Res. 181. B, p. 797, Res. 328 adds geotechnical work to this study. The design and
+# survey in Res. 180 are separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=396&search=Bellamy"]
+document = "198135"
+date = "1984-07-18"
+title = "Bellamy Road Ravine – erosion control and slope stabilization study"
+lot_awards = [
+    {lot="Estimated study cost plus a mapping allowance", name="Cumming-Cockburn & Associates Limited", amount="$27,400.00"},
+]
+change = {date="1984-12-12", lot="Additional geotechnical work, estimated cost", amount="$2,000.00", name="Cumming-Cockburn & Associates Ltd."}
+
+# B, pp. 396–397, Res. 182. Nelson submitted no price. The $298,915 revetment estimate includes
+# other costs.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=396&search=Marine"]
+document = "198135"
+date = "1984-07-18"
+title = "South Marine Drive, Scarborough – quarry stone for shoreline protection"
+lot_awards = [
+    {lot="Armour stone at $13.78 per tonne, estimated total", name="Dufferin Aggregates", amount="$110,240.00"},
+    {lot="Rip rap stone at $12.50 per tonne, estimated total", name="Canada Crushed Stone", amount="$55,000.00"},
+]
+stage = "Quotation submissions"
+header = "Price per tonne"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$13.78", lot="Armour stone"},
+    {name="Wiles Transport", amount="$16.53", lot="Armour stone"},
+    {name="Indusmin Limited", amount="$16.86", lot="Armour stone"},
+    {name="Canada Crushed Stone", amount="$17.25", lot="Armour stone"},
+    {name="Indusmin Limited", amount="$13.00", lot="Rip rap stone"},
+    {name="Canada Crushed Stone", amount="$12.50", lot="Rip rap stone"},
+]
+
+# B, pp. 470–471, Res. 204–205. August 16 is the receipt date. B, p. 793, Res. 315–316 approve
+# six orders to the improvements contract through the contract administrator. Order 5 is a
+# credit.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=470"]
+document = "198135"
+date = "1984-08-22"
+title = "Goodwood Pumping Station improvements – construction in Uxbridge"
+lot_awards = [
+    {lot="Construction contract", name="Hadovic Construction Ltd.", amount="$148,261.00"},
+    {lot="Extra Work Order 1 – 600V radiant heater", name="Hadovic Construction Ltd.", amount="$680.00", date="1984-12-12"},
+    {lot="Extra Work Order 2 – stainless steel hose replacement", name="Hadovic Construction Ltd.", amount="$1,412.00", date="1984-12-12"},
+    {lot="Extra Work Order 3 – aluminium inlet baffle", name="Hadovic Construction Ltd.", amount="$949.31", date="1984-12-12"},
+    {lot="Extra Work Order 4 – sump pump connections and electrical works", name="Hadovic Construction Ltd.", amount="$3,831.55", date="1984-12-12"},
+    {lot="Extra Work Order 5 – delete hydro seeding", name="Hadovic Construction Ltd.", amount="$800.00 (credit)", date="1984-12-12"},
+    {lot="Extra Work Order 6 – additional pipe braces", name="Hadovic Construction Ltd.", amount="$256.00", date="1984-12-12"},
+]
+stage = "Tender opening"
+header = "Tender amount"
+hst_unspecified = true
+bids = [
+    {name="Hadovic Construction Ltd.", amount="$148,261.00"},
+    {name="Mitchell Construction Ltd.", amount="148,767.00"},
+    {name="Brown and Huston Ltd.", amount="153,153.00"},
+    {name="W.A. Stephenson Construction Co. Ltd.", amount="154,000.00"},
+    {name="Maple Engineering & Construction Canada Ltd.", amount="159,400.00"},
+    {name="Renzetti Construction Ltd.", amount="175,520.00"},
+    {name="Kast Engineering & Construction Ltd.", amount="175,850.00"},
+    {name="Bandiera & Associates Ltd.", amount="186,549.00"},
+    {name="Rono Construction Company Ltd.", amount="199,390.00"},
+]
+
+# B, p. 471, Res. 207. Swim Eq Products and Orris Pool Service were unable to quote. Lowest
+# acceptable quotation.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=471"]
+document = "198135"
+date = "1984-08-22"
+title = "Bruce’s Mill Conservation Area – nine sections of swimming curtain"
+award = ["Soper's Engineered Fabric Products", "$5,523.84"]
+stage = "Quotation submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Soper's Engineered Fabric Products", amount="$5,523.84", status="compliant"},
+    {name="Fell-Fab Products", amount="$9,029.97"},
+]
+
+# B, p. 479, Res. 223. The motion names KARHU-TITAN, the comparison says KARHU-TITAL. The four
+# accepted pair counts and unit prices match printed totals adding to $6,125.75 including
+# federal sales tax.
+[items.CLM84-28]
+document = "198135"
+date = "1984-09-05"
+title = "Albion Hills and Bruce’s Mill Conservation Areas – replacement cross-country ski equipment"
+lot_awards = [
+    {lot="Skis – 50 pairs at $39.00 and 12 at $28.00", name="KARHU-TITAN LTD.", amount="$2,286.00"},
+    {lot="Bindings – 50 pairs at $5.50", name="KARHU-TITAN LTD.", amount="$275.00"},
+    {lot="Boots – 151 pairs at $15.00 and 61 at $10.50", name="BIC INC.", amount="$2,909.50"},
+    {lot="Poles – 110 pairs at $5.35 and 15 at $4.45", name="VIKSKI CANADA LTD.", amount="$655.25"},
+]
+stage = "Quotation submissions"
+header = "Price per pair"
+hst_unspecified = true
+bids = [
+    {name="KARHU-TITAL LTD.", amount="$39.00", lot="Skis, 50 pairs"},
+    {name="VIKSKI CANADA LTD.", amount="$42.75", lot="Skis, 50 pairs"},
+    {name="BIC INC.", amount="$39.00", lot="Skis, 50 pairs"},
+    {name="KARHU-TITAL LTD.", amount="$28.00", lot="Skis, 12 pairs"},
+    {name="VIKSKI CANADA LTD.", amount="$24.75", lot="Skis, 12 pairs"},
+    {name="BIC INC.", amount="$28.05", lot="Skis, 12 pairs"},
+    {name="KARHU-TITAL LTD.", amount="$2,286.00", lot="Skis", header="Total"},
+    {name="VIKSKI CANADA LTD.", amount="$2,435.50", lot="Skis", header="Total"},
+    {name="BIC INC.", amount="$2,286.60", lot="Skis", header="Total"},
+    {name="VIKSKI CANADA LTD.", amount="$20.95", lot="Boots, 166 pairs"},
+    {name="VIKSKI CANADA LTD.", amount="$19.50", lot="Boots, 46 pairs"},
+    {name="BIC INC.", amount="$15.00", lot="Boots, 151 pairs"},
+    {name="BIC INC.", amount="$10.50", lot="Boots, 61 pairs"},
+    {name="VIKSKI CANADA LTD.", amount="$4,374.70", lot="Boots", header="Total"},
+    {name="BIC INC.", amount="$2,909.50", lot="Boots", header="Total"},
+    {name="KARHU-TITAL LTD.", amount="$7.50", lot="Poles, 125 pairs"},
+    {name="VIKSKI CANADA LTD.", amount="$5.35", lot="Poles, 110 pairs"},
+    {name="BIC INC.", amount="$5.95", lot="Poles, 110 pairs"},
+    {name="VIKSKI CANADA LTD.", amount="$4.45", lot="Poles, 15 pairs"},
+    {name="BIC INC.", amount="$4.25", lot="Poles, 15 pairs"},
+    {name="KARHU-TITAL LTD.", amount="$937.50", lot="Poles", header="Total"},
+    {name="VIKSKI CANADA LTD.", amount="$655.25", lot="Poles", header="Total"},
+    {name="BIC INC.", amount="$718.25", lot="Poles", header="Total"},
+    {name="KARHU-TITAL LTD.", amount="$5.50", lot="Bindings, 50 pairs"},
+    {name="KARHU-TITAL LTD.", amount="$275.00", lot="Bindings", header="Total"},
+]
+
+# B, p. 490, Res. 244.
+[items.CLM84-26]
+document = "198135"
+date = "1984-10-03"
+title = "Self-propelled articulated tractor with tree spade, front end loader and winch"
+award = ["Merv Sharpe Equipment Ltd.", "$76,005.59"]
+stage = "Quotation submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Merv Sharpe Equipment Ltd.", amount="$76,005.59"},
+    {name="Vermeer of Canada Limited", amount="80,159.05"},
+    {name="Marsh Bros. Tractor Inc.", amount="88,810.00"},
+]
+
+# B, pp. 490–491, Res. 245.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=490"]
+document = "198135"
+date = "1984-10-03"
+title = "Lake St George Conservation Field Centre – replace Davies Hall shingle roof and eavestrough"
+award = ["Roy Burton Roofing", "$5,175.00"]
+stage = "Quotation submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Roy Burton Roofing", amount="$5,175.00"},
+    {name="Ed Pilote Roofing", amount="5,206.00"},
+    {name="McBride Building Services", amount="6,115.00"},
+    {name="Industrial Roofing", amount="9,784.00"},
+]
+
+# B, p. 493, Res. 253 receives a tender report without a list of prices. B, p. 682, Res. 276
+# gives both components and the revised total without stating a net increase.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=493"]
+document = "198135"
+date = "1984-10-03"
+title = "Humber Bay West Waterfront Area – pathway construction"
+award = ["Associated Paving Co. Ltd.", "$40,520.00"]
+change = {date="1984-10-31", lot="Change Order 1 – 408 metres of asphalt $7,772.00, 64 metres of gravel base deleted for credit $1,113.00, revised total $47,179.00"}
+
+# B, pp. 675–676, Res. 269. The table gives the original quotation. A note explains its
+# correction for an addition error.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=675"]
+document = "198135"
+date = "1984-10-17"
+title = "Ajax Waterfront – asphalt pathway from Anstead Crescent East toward Love Crescent"
+award = ["Associated Paving Co. Ltd.", "$26,745.00"]
+stage = "Quotation submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Associated Paving Co. Ltd.", amount="$26,746.25"},
+    {name="Ashland Paving Ltd.", amount="$27,800.00"},
+    {name="Wyndale Paving Co. Ltd.", amount="$29,071.00"},
+    {name="Empire Paving Ltd.", amount="$33,275.00"},
+]
+
+# B, p. 682, Res. 278. B, p. 795, Res. 321 identifies the general contractor and approves two
+# separate changes.
+[items.CLM84-24]
+document = "198135"
+date = "1984-10-31"
+title = "Claireville Conservation Area washroom and refreshment building – general construction including electrical and mechanical services"
+lot_awards = [
+    {lot="Labour, supervision and equipment", name="J.D. Strachan Construction Ltd.", amount="$92,300.00"},
+    {lot="Change Order 1 – extra foundation work", name="J.D. Strachan Construction Ltd.", amount="$1,260.16", date="1984-12-12"},
+    {lot="Change Order 2 – security lighting and hand dryers", name="J.D. Strachan Construction Ltd.", amount="$700.00", date="1984-12-12"},
+]
+stage = "Quotation submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="J.D. Strachan Construction Ltd.", amount="$92,300.00"},
+    {name="Rutherford Contracting Services", amount="$106,400.00"},
+]
+
+# B, p. 683, Res. 279.
+[items.CLM84-35]
+document = "198135"
+date = "1984-10-31"
+title = "Claireville Conservation Area washroom and refreshment building – 200-amp hydro service"
+award = ["Jack Langen Electric Ltd.", "$8,250.00"]
+stage = "Quotation submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Jack Langen Electric Ltd.", amount="$8,250.00"},
+    {name="Sturdy Power Lines", amount="$9,435.00"},
+]
+
+# B, pp. 683–684, Res. 280. The table calls the quantity rows unit prices. Both suppliers quote
+# the same amounts before set-up.
+[items.CLM84-36]
+document = "198135"
+date = "1984-10-31"
+title = "Claireville Conservation Area washroom and refreshment building – architectural and standard blocks"
+lot_awards = [
+    {lot="Plus Provincial Sales Tax", name="Primeau Argo", amount="$9,378.40"},
+]
+stage = "Quotation submissions"
+header = "Unit prices quoted (excluding Provincial Sales Tax)"
+hst_unspecified = true
+bids = [
+    {name="Primeau Argo", amount="$2,401.00", lot="2,450 standard blocks, 8 inch"},
+    {name="Canada Building Materials", amount="$2,401.00", lot="2,450 standard blocks, 8 inch"},
+    {name="Primeau Argo", amount="507.00", lot="650 standard blocks, 6 inch"},
+    {name="Canada Building Materials", amount="507.00", lot="650 standard blocks, 6 inch"},
+    {name="Primeau Argo", amount="870.00", lot="1,500 standard blocks, 4 inch"},
+    {name="Canada Building Materials", amount="870.00", lot="1,500 standard blocks, 4 inch"},
+    {name="Primeau Argo", amount="1,814.50", lot="860 architectural blocks, 8 inch"},
+    {name="Canada Building Materials", amount="1,814.50", lot="860 architectural blocks, 8 inch"},
+    {name="Primeau Argo", amount="2,516.00", lot="1,700 architectural blocks, 6 inch"},
+    {name="Canada Building Materials", amount="2,516.00", lot="1,700 architectural blocks, 6 inch"},
+    {name="Primeau Argo", amount="630.00", lot="500 architectural blocks, 4 inch"},
+    {name="Canada Building Materials", amount="630.00", lot="500 architectural blocks, 4 inch"},
+    {name="Primeau Argo", amount="489.90", lot="230 architectural corners"},
+    {name="Canada Building Materials", amount="489.90", lot="230 architectural corners"},
+    {name="Primeau Argo", amount="9,228.40", lot="Subtotal"},
+    {name="Canada Building Materials", amount="9,228.40", lot="Subtotal"},
+    {name="Primeau Argo", amount="150.00", lot="Set-up charges"},
+    {name="Canada Building Materials", amount="2,000.00", lot="Set-up charges"},
+    {name="Primeau Argo", amount="$9,378.40", lot="Total price"},
+    {name="Canada Building Materials", amount="$11,228.40", lot="Total price"},
+]
+
+# B, p. 738, Res. 293. The motion records only the accepted quotation.
+[items.CLM84-37]
+document = "198135"
+date = "1984-11-14"
+title = "Claireville Conservation Area washroom and refreshment building – septic system"
+award = ["J.C. Gilbert & Sons", "$7,950.00"]
+
+# B, p. 787, Res. 301. Total prices include a $650 IBM rebate, Provincial Sales Tax and $200 for
+# delivery and installation.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=787"]
+document = "198135"
+date = "1984-11-28"
+title = "Water Resource Division – IBM-XT computer system with printer, modem and installation"
+lot_awards = [
+    {lot="System cost ceiling", name="ASAP Computer Products", amount="$8,979.35"},
+]
+stage = "Quotation submissions"
+header = "Total price"
+hst_unspecified = true
+bids = [
+    {name="Abacus Computers", amount="$10,519.08"},
+    {name="ASAP Computer Products", amount="8,979.35"},
+    {name="Compu Group Business Systems Ltd.", amount="9,713.65", lot="Display/printer adapter not included"},
+    {name="Computer Innovations (Simpson's)", amount="9,546.89", lot="Modem and printer not included"},
+    {name="Computerland (Downsview)", amount="9,878.15", lot="Display/printer adapter not included"},
+    {name="Eaton's Business Centre", amount="9,151.80"},
+    {name="Micronic Computer Centres Ltd.", amount="9,280.02"},
+    {name="Personal Computer Institute", amount="9,457.64", lot="Cables for printer and modem not included"},
+    {name="Datatree Ltd.", amount="10,331.56"},
+]
+
+# B, p. 789, Res. 305. Only the accepted package price is given.
+[items.CLM84-38]
+document = "198135"
+date = "1984-11-28"
+title = "Cross-country ski trail groomers – Bachler single and double tracksetters and renovators"
+award = ["Track Vehicle Repair", "$14,179.47"]
+
+# B, p. 794, Res. 318. Baker’s Trailer Sales did not quote. The motion selects the nearer dealer
+# from two equal quotations.
+[items.CLM84-41]
+document = "198135"
+date = "1984-12-12"
+title = "Bruce’s Mill Conservation Area – 1985 Skidoo Alpine snowmobile"
+lot_awards = [
+    {lot="With 1976 Alpine trade-in", name="Central Outboard Marine Equipment", amount="$6,381.87"},
+]
+stage = "Quotation submissions"
+header = "Amount with 1976 Alpine trade-in, 7% Provincial Sales Tax and licence"
+hst_unspecified = true
+bids = [
+    {name="Central Outboard Marine Equipment", amount="$6,381.87"},
+    {name="Don Coffey Sales Ltd.", amount="$6,381.87"},
+]
+
+# B, p. 795, Res. 319.
+[items.CLM84-42]
+document = "198135"
+date = "1984-12-12"
+title = "Bruce’s Mill Conservation Area – 500 feet of six-inch foam flotation collar for the swimming curtain"
+award = ["Kristo Foam Industries Inc.", "$1,871.43"]
+stage = "Quotation submissions"
+header = "Amount (including all taxes)"
+hst_unspecified = true
+bids = [
+    {name="Kristo Foam Industries Inc.", amount="$1,871.43"},
+    {name="Republic Packaging", amount="$2,024.44"},
+]
+
+# B, p. 795, Res. 320. The motion names the second quotation without rejecting the first.
+[items.CLM84-45]
+document = "198135"
+date = "1984-12-12"
+title = "Bruce’s Mill Conservation Area – two self-contained breathing apparatus units and three extra air tanks"
+award = ["Mine Safety Appliances", "$4,773.27"]
+stage = "Quotation submissions"
+header = "Amount (including all taxes)"
+hst_unspecified = true
+bids = [
+    {name="Safety Supply Company", amount="$4,723.25"},
+    {name="Mine Safety Appliances", amount="$4,773.27"},
+    {name="Cronin Fire Equipment", amount="$4,979.39"},
+]
+
+# B, p. 797, Res. 326.
+[items.CLM84-43]
+document = "198135"
+date = "1984-12-12"
+title = "Claireville Conservation Area washroom and refreshment building – cedar roof decking for shelter ceiling"
+lot_awards = [
+    {lot="Plus Provincial Sales Tax", name="Hanford Lumber", amount="$3,536.00"},
+]
+stage = "Quotation submissions"
+header = "Total (excluding Provincial Sales Tax)"
+hst_unspecified = true
+bids = [
+    {name="Hanford Lumber", amount="$1.04", lot="Per linear foot", header="Unit price (excluding Provincial Sales Tax)"},
+    {name="Card Lumber", amount="$1.10", lot="Per linear foot", header="Unit price (excluding Provincial Sales Tax)"},
+    {name="United Lumber", amount="$1.24", lot="Per linear foot", header="Unit price (excluding Provincial Sales Tax)"},
+    {name="Lumber King", amount="$1.36", lot="Per linear foot", header="Unit price (excluding Provincial Sales Tax)"},
+    {name="Hanford Lumber", amount="$3,536.00", lot="3,400 linear feet"},
+    {name="Card Lumber", amount="$3,740.00", lot="3,400 linear feet"},
+    {name="United Lumber", amount="$4,216.00", lot="3,400 linear feet"},
+    {name="Lumber King", amount="$4,624.00", lot="3,400 linear feet"},
+]
+
+# B, p. 797, Res. 327.
+[items.CLM84-46]
+document = "198135"
+date = "1984-12-12"
+title = "Bruce’s Mill Conservation Area – concrete block building for chlorination and pumping equipment"
+award = ["Ballantrae Contracting Ltd.", "$7,920.00"]
+stage = "Quotation submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Ballantrae Contracting Ltd.", amount="$7,920.00"},
+    {name="Robert Bruce Construction Ltd.", amount="$8,600.00"},
+    {name="A & S Construction", amount="$11,815.00"},
+]
+
+# B, p. 798, Res. 329.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=798"]
+document = "198135"
+date = "1984-12-12"
+title = "Kortright Centre for Conservation – Woodland Pavilion glass and glazing"
+award = ["Mississauga Glass & Mirror Ltd.", "$35,200.00"]
+stage = "Quotation submissions"
+header = "Amount (including Federal and Provincial Sales Taxes)"
+hst_unspecified = true
+bids = [
+    {name="Mississauga Glass & Mirror Ltd.", amount="$35,200.00"},
+    {name="Emery Glass & Aluminum Ltd.", amount="$35,500.00"},
+    {name="Canadian Glass", amount="$35,870.00"},
+    {name="Albion Glass Ltd.", amount="$37,946.00"},
+]
+
+# B, p. 817, Res. 353. January 1985 decision. Only the accepted quote is given.
+[items.CLM84-44]
+document = "198135"
+date = "1985-01-23"
+title = "Albion Hills Conservation Area – Bombardier Bombi tracked vehicle"
+lot_awards = [
+    {lot="With 1971 J-5 trade-in", name="Inland Tracked Equipment", amount="$31,736.20"},
+]
+
+# B, p. 817, Res. 354. January 1985 decision. Lowest proper quotation. Edwards lists two models.
+[items.CLM85-01]
+document = "198135"
+date = "1985-01-23"
+title = "Three new 1984 diesel-powered industrial tractors with front-end loaders"
+award = ["West Metro Ford Sales Ltd.", "$72,638.02"]
+stage = "Quotation submissions"
+header = "Amount (including Federal and Provincial Sales Taxes)"
+hst_unspecified = true
+bids = [
+    {name="West Metro Ford Sales Ltd.", amount="$72,638.02", status="compliant", lot="Model 340B"},
+    {name="Merv Sharp Equipment", amount="$75,114.00", lot="Model 340B"},
+    {name="Edwards Equipment", amount="$76,198.98", lot="MF30E"},
+    {name="Edwards Equipment", amount="$81,084.60", lot="MF50E"},
+    {name="Markham Ford", amount="$83,453.58", lot="Model 340B"},
+]
+
+# B, p. 818, Res. 355. Two prices accepted separately in January 1985.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198135&dbid=0#page=818"]
+document = "198135"
+date = "1985-01-23"
+title = "Kortright Centre for Conservation – Woodland Pavilion overhead and fire doors"
+lot_awards = [
+    {lot="Overhead doors, six", name="Amstel Manufacturing Inc.", amount="$11,382.00"},
+    {lot="Fire doors, three", name="Amstel Manufacturing Inc.", amount="$4,465.00"},
+]
+stage = "Quotation submissions"
+header = "Amount (including Federal and Provincial Sales Taxes)"
+hst_unspecified = true
+bids = [
+    {name="Amstel Manufacturing Inc.", amount="$11,382.00", lot="Six overhead doors"},
+    {name="Burrell Overhead Door Limited", amount="$18,714.00", lot="Six overhead doors"},
+    {name="Amstel Manufacturing Inc.", amount="$4,465.00", lot="Three fire doors"},
+]
