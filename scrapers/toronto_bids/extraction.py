@@ -395,6 +395,11 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
     from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation, Bid
     from toronto_bids.store.db import rebuild_rows, upsert_row
 
+    if corpus == "award_summary":
+        from toronto_bids.sources.summary_review import reviewed_contracts as cached_contracts
+    else:
+        from toronto_bids.extract import cached_contracts
+
     sql_where = CORPORA.get(corpus)
     if sql_where is None:
         raise ValueError(f"Unknown corpus {corpus!r}")
@@ -498,7 +503,8 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
 
     elif corpus in ("award_summary", "committee"):
         for row in rows:
-            for contract in json.loads(row["result_json"]).get("contracts", []):
+            contracts = cached_contracts(row)
+            for contract in contracts:
                 doc_num = (
                     _contract_document_number(contract, row["document_number"])
                     if corpus == "committee"

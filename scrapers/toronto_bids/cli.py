@@ -92,7 +92,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_extract = sub.add_parser("extract", help="Run LLM extraction for a document (--dry-run) or corpus")
     p_extract.add_argument("--dry-run", action="store_true", help="Print extraction result without storing")
     p_extract.add_argument("--corpus", choices=sorted(CORPORA), help="Extract documents in this corpus")
-    p_extract.add_argument("--limit", type=int, help="Max documents to extract")
+    p_extract.add_argument("--limit", type=int, help="Max documents to extract (0 uses only the local corpus cache)")
     p_extract.add_argument("--model", help="Override LLM model")
     p_extract.add_argument("--backfill", action="store_true", help="Backfill store tables from cache")
     p_extract.add_argument("--batch", action="store_true", help="Queue extraction via Claude Message Batches")
@@ -486,6 +486,12 @@ def _cmd_extract(args) -> int:
     if args.backfill and not args.corpus:
         print("--backfill requires --corpus", file=sys.stderr)
         return 1
+    if args.limit is not None and (args.limit < 0 or not args.corpus):
+        print("--limit requires --corpus and a nonnegative value", file=sys.stderr)
+        return 1
+    if args.batch and args.limit == 0:
+        print("Offline replay (--limit 0) cannot submit --batch jobs", file=sys.stderr)
+        return 1
     if args.batch:
         if not args.corpus or args.dry_run:
             print("--batch requires --corpus and cannot be combined with --dry-run", file=sys.stderr)
@@ -506,17 +512,31 @@ def _cmd_extract(args) -> int:
         print(f"Corpus: {args.corpus}")
         conn = _open_db()
         try:
-            client = ExtractionClient(models=[args.model] if args.model else None)
-            stats = extract_corpus(conn, args.corpus, client=client, limit=args.limit, log=print)
-            print("\nResults:")
-            for key, val in stats.items():
-                print(f"  {key}: {val}")
+            rc = 0
+            if args.limit == 0:
+                print("Offline replay, no extraction requests")
+            else:
+                client = ExtractionClient(models=[args.model] if args.model else None)
+                stats = extract_corpus(conn, args.corpus, client=client, limit=args.limit, log=print)
+                print("\nResults:")
+                for key, val in stats.items():
+                    print(f"  {key}: {val}")
+                rc = 1 if stats["errors"] else 2 if stats["pending"] else 0
             if args.backfill:
-                result = backfill_from_extraction(conn, args.corpus)
+                from toronto_bids.linking.supplier import build_supplier_dimension
+
+                before = conn.total_changes
+                result = backfill_from_extraction(conn, args.corpus, log=print)
+                if conn.total_changes != before:
+                    with conn:
+                        build_supplier_dimension(conn)
                 print(f"\nBackfill ({args.corpus}):")
                 for key, val in result.items():
                     print(f"  {key}: {val}")
-            return 1 if stats["errors"] else 2 if stats["pending"] else 0
+            return rc
+        except (ValueError, RuntimeError, sqlite3.Error) as exc:
+            print(f"Extraction ({args.corpus}): {exc}", file=sys.stderr)
+            return 1
         finally:
             conn.close()
 

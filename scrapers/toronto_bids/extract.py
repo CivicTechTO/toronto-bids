@@ -166,7 +166,14 @@ def build_prompt(text: str) -> str:
     return _PROMPT_TEMPLATE.format(text=text)
 
 
-def validate_extraction(data) -> dict:
+def _check_text(record, keys, index):
+    for key in keys:
+        value = record.get(key)
+        if value is not None and not isinstance(value, str):
+            raise ValueError(f"'{key}' in contract {index} must be text or null")
+
+
+def validate_extraction(data, *, from_cache=False) -> dict:
     """Validate extraction JSON shape, raising ValueError on any structural mismatch."""
     if not isinstance(data, dict):
         raise ValueError(
@@ -179,12 +186,24 @@ def validate_extraction(data) -> dict:
     for i, contract in enumerate(data["contracts"]):
         if not isinstance(contract, dict):
             raise ValueError(f"Contract {i} is not a dict")
+        _check_text(contract, ("reference", "title", "posted_date", "closed_date", "decision_date", "award_date"), i)
         for key in ("bids", "awards"):
             if not isinstance(contract.get(key, []), list):
                 raise ValueError(f"'{key}' in contract {i} must be a list")
+            # Skip legacy empty cells only alongside named parties. Keep even a
+            # falsey amount or status for validation before replacing prior rows.
+            entries = contract.get(key, [])
+            if from_cache and any(isinstance(e, dict) and e.get("supplier_name") for e in entries):
+                contract[key] = [
+                    e for e in entries if not (
+                        isinstance(e, dict) and "supplier_name" in e
+                        and all(value in ("", None) for value in e.values())
+                    )
+                ]
         for bid in contract.get("bids", []):
             if not isinstance(bid, dict):
                 raise ValueError(f"Bid in contract {i} is not a dict")
+            _check_text(bid, ("amount_raw", "amount_basis", "status", "price_header"), i)
             name = bid.get("supplier_name")
             if not isinstance(name, str):
                 raise ValueError(
@@ -201,11 +220,23 @@ def validate_extraction(data) -> dict:
         for award in contract.get("awards", []):
             if not isinstance(award, dict):
                 raise ValueError(f"Award in contract {i} is not a dict")
+            _check_text(award, ("amount_raw", "amount_basis"), i)
+            if not isinstance(award.get("value_confidential", False), bool):
+                raise ValueError(f"'value_confidential' in contract {i} must be a boolean")
             if "supplier_name" not in award or not isinstance(award["supplier_name"], str) or not award["supplier_name"].strip():
                 raise ValueError(
                     f"Award in contract {i} missing required 'supplier_name'"
                 )
     return data
+
+
+def cached_contracts(row):
+    """Identify the affected report even when a review reads a related document first."""
+    try:
+        result = json.loads(row["result_json"])
+        return validate_extraction(result, from_cache=True)["contracts"]
+    except (ValueError, TypeError) as exc:
+        raise ValueError(f"Invalid cached extraction for {row['url']}: {exc}") from exc
 
 
 def parse_llm_response(response: dict) -> dict:
