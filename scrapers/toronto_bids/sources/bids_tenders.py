@@ -1,9 +1,13 @@
 """Capture public bids&tenders portal listings via the JSON grid endpoint (requires enabled permission)."""
+from contextlib import closing
 import hashlib
 import json
 import re
+import sqlite3
+import tempfile
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 
 import httpx
 
@@ -16,6 +20,7 @@ _LANDING = "Module/Tenders/en"
 _SEARCH = "Module/Tenders/en/Tender/Search/"
 _NODE_RE = re.compile(r'id="NodeId"[^>]*value="([^"]+)"')
 _TOKEN_RE = re.compile(r'name="__RequestVerificationToken"[^>]*value="([^"]+)"')
+_LISTING_ID = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", re.I)
 # Empty status queries "All"; numeric status codes silently return total=0.
 _STATUS_FILTERS = ("",)
 _PAGE = 50
@@ -39,8 +44,9 @@ def _search_payload(resp, slug: str, status: str, start: int) -> dict:
         raise RuntimeError(f"{where} with a non-JSON body") from None
     if not isinstance(payload, dict):
         raise RuntimeError(f"{where} with a non-object JSON body")
-    if payload.get("success", True) is False:
-        raise RuntimeError(f"{where} with success=false")
+    success = payload.get("success", True)
+    if success is not True and not (type(success) is int and success == 1):
+        raise RuntimeError(f"{where} with success={json.dumps(success)}")
     rows, total = payload.get("data"), payload.get("total")
     if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
         raise RuntimeError(f"{where} with invalid/missing data rows")
@@ -51,20 +57,31 @@ def _search_payload(resp, slug: str, status: str, start: int) -> dict:
     return payload
 
 
+def _check_record(rec, slug, seen):
+    rid = rec.get("Id")
+    if not isinstance(rid, str) or not _LISTING_ID.fullmatch(rid) or rid.lower() in seen:
+        raise ValueError(f"bids&tenders {slug}: invalid or duplicate listing Id")
+    if not isinstance(rec.get("Title"), str) or not rec["Title"].strip():
+        raise ValueError(f"bids&tenders {slug}: missing listing title")
+    seen.add(rid.lower())
+
+
 def fetch_listings(portal: dict, *, delay: float = _DELAY, log=lambda _m: None):
     """Yield all public listings from an enabled portal using the All filter, paged and rate-limited.
 
     Uses a dedicated httpx.Client so the landing-page antiforgery cookie persists to search POSTs.
     """
-    if not portal.get("enabled"):
+    if not portal.get("enabled") or not portal.get("permission"):
         raise PermissionError(
-            f"bids&tenders portal '{portal['slug']}' is not enabled: fetching requires the "
+            f"bids&tenders portal '{portal['slug']}' is not enabled with recorded permission: fetching requires the "
             f"body's written permission recorded in docs/permissions/ (see #135 / #103). "
             f"Current permission record: {portal.get('permission')!r}")
     base = portal["portal_url"].rstrip("/") + "/"
     client = httpx.Client(
         headers={"User-Agent": config.USER_AGENT, "X-Requested-With": "XMLHttpRequest"},
-        timeout=config.HTTP_TIMEOUT, follow_redirects=True)
+        # A successor portal needs its own permission. Never forward the form or
+        # attribute redirected listings to the original buyer.
+        timeout=config.HTTP_TIMEOUT, follow_redirects=False)
     try:
         response = client.get(base + _LANDING)
         response.raise_for_status()
@@ -88,10 +105,7 @@ def fetch_listings(portal: dict, *, delay: float = _DELAY, log=lambda _m: None):
                     raise RuntimeError(f"bids&tenders {portal['slug']}: total changed during pagination")
                 expected_total = total
                 for rec in rows:
-                    rid = rec.get("Id")
-                    if not isinstance(rid, str) or not rid or rid in seen:
-                        raise RuntimeError(f"bids&tenders {portal['slug']}: missing/duplicate listing Id")
-                    seen.add(rid)
+                    _check_record(rec, portal["slug"], seen)
                     yield {**rec, "buyer_slug": portal["slug"], "status_filter": status or "All"}
                 start += len(rows)
                 if start >= total:
@@ -186,22 +200,91 @@ def store_listings(conn, records, buyer_ids: dict) -> int:
     return len(rows)
 
 
-def record_listings(records, out_dir) -> int:
-    """Write content-addressed raw record snapshots without overwriting existing files."""
-    import pathlib
-    out = pathlib.Path(out_dir)
+def _write_verified(path, data):
+    if not path.exists():
+        with tempfile.NamedTemporaryFile(dir=path.parent) as tmp:
+            tmp.write(data)
+            tmp.flush()
+            try:
+                path.hardlink_to(tmp.name)
+            except FileExistsError:
+                pass  # Another capture published the same content. Verify it too.
+    if path.read_bytes() != data:
+        raise ValueError(f"SHA-256 file content mismatch: {path.name}")
+
+
+def record_listings(records, out_dir, *, checksums=None) -> int:
+    """Archive raw listings, optionally collecting sha256sum entries for this run."""
+    out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     n = 0
     for record in records:
         slug = record.get("buyer_slug", "unknown")
         status = record.get("status_filter", record.get("status_code", "x"))
-        encoded = json.dumps(record, indent=1, default=str, sort_keys=True)
-        digest = hashlib.sha256(encoded.encode()).hexdigest()[:16]
-        path = out / f"{slug}-{status}-{digest}.json"
-        if not path.exists():
-            path.write_text(encoded)
+        encoded = json.dumps(record, indent=1, default=str, sort_keys=True).encode()
+        digest = hashlib.sha256(encoded).hexdigest()
+        path = out / f"{slug}-{status}-{digest[:16]}.json"
+        _write_verified(path, encoded)
+        if checksums is not None:
+            checksums.append(f"{digest}  {path.name}\n")
         n += 1
     return n
+
+
+def _snapshot(slug, checksums):
+    """Only called after pagination, parsing and database storage all succeeded."""
+    directory = config.PORTAL_RECORDINGS_DIR / "snapshots"
+    directory.mkdir(parents=True, exist_ok=True)
+    captured = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    data = "".join(checksums).encode()
+    digest = hashlib.sha256(data).hexdigest()
+    path = directory / f"{slug}-{captured}-{len(checksums)}-{digest}.sha256"
+    _write_verified(path, data)
+    return path
+
+
+def verify_snapshot(manifest, database=None):
+    """Check one completed All search offline. A database can contain older listings too."""
+    path = Path(manifest)
+    match = re.fullmatch(r"([a-z-]+)-(\d{8}T\d{6}Z)-([1-9]\d*)-([0-9a-f]{64})\.sha256", path.name)
+    if not match or match[1] not in _PORTAL_BASE or path.parent.name != "snapshots":
+        raise ValueError("Expected a dated bids&tenders snapshot under snapshots/")
+    slug, stamp, count, digest = match.groups()
+    datetime.strptime(stamp, "%Y%m%dT%H%M%SZ")
+    data = path.read_bytes()
+    lines = data.decode("ascii").splitlines()
+    if hashlib.sha256(data).hexdigest() != digest or len(lines) != int(count):
+        raise ValueError(f"Snapshot count or digest differs for {slug}")
+
+    seen, rows = set(), {}
+    for line in lines:
+        key, _, name = line.partition("  ")
+        if not re.fullmatch("[0-9a-f]{64}", key) or name != f"{slug}-All-{key[:16]}.json":
+            raise ValueError(f"Invalid {slug} snapshot entry")
+        raw = (path.parent.parent / name).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != key:
+            raise ValueError(f"Listing digest differs for {name}")
+        record = json.loads(raw)
+        if (not isinstance(record, dict) or record.get("buyer_slug") != slug
+                or record.get("status_filter") != "All"):
+            raise ValueError(f"Different buyer or filter for {name}")
+        _check_record(record, slug, seen)
+        row = parse_listing(record, buyer_id=0)
+        rows[row.portal_url] = (row.native_ref, row.title, row.status, row.posted_date, row.closing_date)
+
+    if database is not None:
+        uri = Path(database).resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as conn:
+            stored = {url: tuple(fields) for url, *fields in conn.execute("""
+                SELECT portal_url, native_ref, title, status, posted_date, closing_date
+                FROM portal_listing p JOIN buyer b ON b.id=p.buyer_id
+                WHERE b.slug=? AND p.source='bids_tenders'
+            """, (slug,))}
+        for url, listing in rows.items():
+            if stored.get(url) != listing:
+                raise ValueError(f"Database listing differs at {url}")
+    return {"buyer": slug, "captured_utc": stamp, "sha256": digest, "listings": len(rows),
+            "references": len({ref for ref, *_ in rows.values() if ref})}
 
 
 def run_portal_capture(conn, *, record: bool = False, only=None, log=lambda _m: None) -> dict:
@@ -214,15 +297,23 @@ def run_portal_capture(conn, *, record: bool = False, only=None, log=lambda _m: 
         if only and portal["slug"] not in only:
             continue
         try:
-            records = []
+            records, checksums = [], []
             try:
                 for item in fetch_listings(portal, log=log):
                     records.append(item)
             finally:
                 if records or record:
-                    written = record_listings(records, config.PORTAL_RECORDINGS_DIR)
+                    written = record_listings(records, config.PORTAL_RECORDINGS_DIR, checksums=checksums)
                     log(f"  {portal['slug']}: recorded {written} raw record(s)")
-            result[portal["slug"]] = store_listings(conn, records, buyer_ids)
+            slug = portal["slug"]
+            if not records and conn.execute(
+                "SELECT 1 FROM portal_listing WHERE buyer_id=? AND source='bids_tenders' LIMIT 1",
+                (buyer_ids[slug],),
+            ).fetchone():
+                raise ValueError("empty All search for a previously populated portal")
+            result[slug] = store_listings(conn, records, buyer_ids)
+            if records:
+                log(f"  {slug}: verified snapshot {_snapshot(slug, checksums)}")
             log(f"  {portal['slug']}: {result[portal['slug']]} listing(s) stored")
         except Exception as exc:
             result[portal["slug"]] = f"FAILED: {exc}"

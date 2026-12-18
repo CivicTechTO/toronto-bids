@@ -29,6 +29,10 @@ SECTIONS = {'open': ('open-bids', 'Open Solicitations'),
             'awarded': ('awarded-bids', 'Awarded Solicitations')}
 
 
+class NoticeScopeError(ValueError):
+    """An advertised link, issuing organization or tab points to a different notice or buyer."""
+
+
 def _class(name):
     return 'contains(concat(" ",normalize-space(@class)," ")," ' + name + ' ")'
 
@@ -55,13 +59,19 @@ def _url(value):
     return url
 
 
-def notice_identity(href):
+def notice_identity(href, *, profile_url=None):
     """Extract the numeric MERX notice ID from a modern or legacy notice URL."""
     path = urlsplit(_url(href)).path
     modern = re.fullmatch(r'/(?:(?:[^/]+/){0,2})solicitations/(?:[^/]+/)*?(\d{10})', path)
     legacy = re.fullmatch(r'/public/supplier/interception/view-notice/(\d+)', path)
     if not (modern or legacy):
         raise ValueError('MERX unfamiliar public notice route: ' + path)
+    # Generic links are common on named buyer pages. A scoped link must
+    # belong to this profile, including its purchasing subdivisions.
+    if modern and profile_url:
+        profile = urlsplit(profile_url).path.rstrip('/') + '/'
+        if not path.startswith(('/solicitations/', profile)):
+            raise NoticeScopeError('MERX link outside configured buyer profile')
     return (modern or legacy)[1]
 
 
@@ -90,7 +100,7 @@ def parse_page(content, portal, section, buyer_id):
         raise ValueError('MERX missing selected page')
     listings, links = {}, {}
     for anchor in tree.xpath('//a[' + _class('solicitation-link') + ']'):
-        nid = notice_identity(anchor.get('href', ''))
+        nid = notice_identity(anchor.get('href', ''), profile_url=portal['portal_url'])
         if nid in listings:
             raise ValueError('MERX duplicate notice within page')
         row = anchor.xpath('ancestor::tr[1]')
@@ -113,9 +123,11 @@ def parse_page(content, portal, section, buyer_id):
         if len(references) > 1:
             raise ValueError('MERX ambiguous printed reference')
         native_ref = _text(references[0]) if references else None
-        listings[nid] = PortalListing(buyer_id=buyer_id, portal_url=_url(anchor.get('href')).split('?')[0],
+        page_url = _url(anchor.get('href')).split('?')[0]
+        listings[nid] = PortalListing(buyer_id=buyer_id, portal_url=page_url,
             title=_text(anchor), native_ref=native_ref, status={'open': 'Open', 'closed': 'Closed'}.get(section),
-            posted_date=dates[0], closing_date=dates[1], source='merx')
+            posted_date=dates[0], closing_date=dates[1], source='merx',
+            result_notice='legacy_gated' if '/public/supplier/interception/' in page_url else None)
         links[nid] = _url(anchor.get('href'))
     expected = min(25, max(0, total - (page - 1) * 25))
     if len(listings) != expected:
@@ -327,37 +339,87 @@ def parse_awards(content, buyer_id, page_url, source_url, notice_id):
     return rows
 
 
-def capture_details(conn, session, listing, detail_url, notice_id, *, fetch=None, observations=None):
-    """Fetch a notice detail page and advertised bid-results/award AJAX tabs; caller resolves procurement identity after the batch (#305)."""
-    # Legacy interception links are account-gated; keep the public listing only.
+def _createto_client(tree):
+    """Match the whole opening Client declaration on a shared CreateTO notice."""
+    try:
+        fields = _fields(tree, {'Issuing Organization', 'Description'})
+    except ValueError:
+        return None  # Repeated, ambiguous descriptions do not invalidate the result tabs.
+    if fields.get('Issuing Organization') != 'CreateTO (Build Toronto, TPLC)':
+        return None
+    text = fields.get('Description', '').replace('“', '"').replace('”', '"').casefold()
+    parts = re.split(r' \((?:the "client"|"the client")\)', text)
+    if len(parts) != 2 or (parts[1] and not re.match(r' (?:is|invites)\b', parts[1])):
+        return None
+    # A project, property owner or list of organizations elsewhere does not
+    # establish the Client. Both corporate spellings below refer to TPLC.
+    return {
+        'createto': 'CreateTO',
+        'createto on behalf of build toronto inc.': 'Build Toronto Inc.',
+        'createto on behalf of city of toronto economic development corporation': 'Toronto Port Lands Company',
+        'createto on behalf of toronto economic development corporation': 'Toronto Port Lands Company',
+        'createto on behalf of toronto economic development corporation, c.o.b. '
+        'toronto port lands company ("tplc"),': 'Toronto Port Lands Company',
+    }.get(parts[0])
+
+
+def detail_metadata(content, notice_id, *, owner_labels=(), expected_issuer=None):
+    """Read a verified public notice independently of any results in its tabs."""
+    tree = _tree(content)
+    wanted = {'Reference Number', 'Solicitation Number'}
+    if expected_issuer:
+        wanted.add('Issuing Organization')
+    if owner_labels:
+        wanted.add('Owner Organization')
+    fields = _fields(tree, wanted)
+    if fields.get('Reference Number') != notice_id:
+        raise ValueError('MERX detail reference differs from listing')
+    # TTC prints its purchasing branch after " - ". Reject an explicit
+    # different profile, leaving historical names and subsidiary owners intact.
+    issuer = fields.get('Issuing Organization', '').partition(' - ')[0]
+    if expected_issuer and issuer != expected_issuer and any(issuer == p['body'] for p in config.MERX_PORTALS):
+        raise NoticeScopeError(f'MERX issuing organization belongs to another profile ({issuer})')
+    # On some profiles the owner field holds a contact name. Keep only reviewed organizations.
+    owner = fields.get('Owner Organization')
+    if not owner and 'CreateTO' in owner_labels:
+        owner = _createto_client(tree)
+    tabs = {}
+    routes = set(tree.xpath('//*[@data-ajax-url]/@data-ajax-url'))
+    # MERX's internal tab ID differs from the printed reference. All the
+    # notice's tabs must agree before fetching a result without its own ID.
+    internal_ids = {m[1] for path in routes if (m := re.match(r'/public/solicitations/(\d+)/abstract/', path))}
+    if len(internal_ids) > 1:
+        raise NoticeScopeError('MERX public tabs point to different notices')
+    if expected_issuer and not issuer and not internal_ids:
+        raise NoticeScopeError('MERX incomplete notice without issuer or public tabs')
+    if internal_ids:
+        base = f'/public/solicitations/{internal_ids.pop()}/abstract/'
+        tabs = {tab: _url(base + tab) for tab in ('bid-results', 'award') if base + tab in routes}
+    notice = {(): 'no_result_tabs', ('award',): 'award_tab', ('bid-results',): 'bid_results_tab',
+              ('bid-results', 'award'): 'bid_results_and_award_tabs'}[tuple(tabs)]
+    return fields.get('Solicitation Number'), owner if owner in owner_labels else None, notice, tabs
+
+
+def capture_details(conn, session, listing, detail_url, notice_id, *, fetch=None, observations=None,
+                    owner_labels=(), expected_issuer=None):
+    """Fetch a notice detail page and advertised bid-results/award AJAX tabs."""
     if '/public/supplier/interception/' in urlsplit(detail_url).path:
         raise PermissionError('legacy detail entitlement unverified; public listing retained')
     fetch = fetch or (lambda url: session.get(url).content)
-    tree = _tree(fetch(detail_url))
-    fields = _fields(tree, {'Reference Number', 'Solicitation Number'})
-    if fields.get('Reference Number') != notice_id:
-        raise ValueError('MERX detail reference differs from listing')
-    native_ref = fields.get('Solicitation Number')
+    native_ref, owner, notice, tabs = detail_metadata(
+        fetch(detail_url), notice_id, owner_labels=owner_labels, expected_issuer=expected_issuer)
     rows = []
     notes = []
-    for tab in ('bid-results', 'award'):
-        paths = set(tree.xpath('//*[@data-ajax-url]/@data-ajax-url'))
-        paths = {p for p in paths if re.fullmatch(r'/public/solicitations/\d+/abstract/' + tab, p)}
-        if len(paths) > 1:
-            raise ValueError('MERX ambiguous public tab route')
-        if paths:
-            url = _url(paths.pop())
-            raw = fetch(url)
-            parser = parse_bids if tab == 'bid-results' else parse_awards
-            args = (raw, listing.buyer_id, listing.portal_url, url)
-            parsed = parser(*args) if tab == 'bid-results' else parser(*args, notice_id)
-            rows.extend(parsed)
-            if tab == 'bid-results' and not parsed:
-                notes.append(dict(notice_id=notice_id, kind='no_bidder_disclosure', source_url=url,
-                    reason='Public result tab contains no bidder entries and explicitly reports no result files.'))
+    for tab, url in tabs.items():
+        args = (fetch(url), listing.buyer_id, listing.portal_url, url)
+        parsed = parse_bids(*args) if tab == 'bid-results' else parse_awards(*args, notice_id)
+        rows.extend(parsed)
+        if tab == 'bid-results' and not parsed:
+            notes.append(dict(notice_id=notice_id, kind='no_bidder_disclosure', source_url=url,
+                reason='Public result tab contains no bidder entries and explicitly reports no result files.'))
     with conn:
-        if native_ref:
-            db.upsert_row(conn, replace(listing, native_ref=native_ref), overwrite=True)
+        db.upsert_row(conn, replace(listing, native_ref=native_ref or listing.native_ref,
+                                    buyer_label=owner, result_notice=notice), overwrite=True)
         for row in rows:
             db.upsert_row(conn, row, overwrite=True)
     if observations is not None:
@@ -477,7 +539,8 @@ def capture_portal(conn, portal, *, backfill=False, resume=False, details=False,
             for nid, listing in all_listings.items():
                 try:
                     report['detail_facts'] += capture_details(conn, session, listing, all_links[nid], nid,
-                        fetch=fetch_page if backfill else None, observations=report['detail_notes'])
+                        fetch=fetch_page if backfill else None, observations=report['detail_notes'],
+                        owner_labels=portal.get('owner_labels', ()), expected_issuer=portal['body'])
                 except PermissionError as exc:
                     report['detail_gaps'].append(dict(notice_id=nid, reason=str(exc)))
                 except Exception as exc:
