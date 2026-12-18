@@ -168,6 +168,21 @@ def physical(path, sha, proof):
     return len(layout)
 
 
+def inventory(book, decisions):
+    """Map both audits and the hold register to the original PDFs, including companion reports."""
+    files = defaultdict(set)
+    for url, entry in book.items():
+        for source in (url, *entry.get("aliases", [])):
+            files[entry["pdf_sha256"]].add(source.partition("#page=")[0])
+    legacy = load_count_reviews([BASE / "legacy-count-pages-2026-12-17.json"])
+    for key, review in decisions.items():
+        for record in (legacy.get(key, review), review.get("supporting_report")):
+            if record:
+                sha = record.get("minutes_pdf_sha256", record["document_sha256"])
+                files[sha].add(record["url"].partition("#page=")[0])
+    return {k: sorted(v) for k, v in sorted(files.items())}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("database", type=Path, help="December 18 public bids.sqlite")
@@ -196,12 +211,9 @@ def main():
         require(n == 13176, "Different physical page count")
         print(f"Verified text and raster citations across {n} pages in {len(proofs)} original PDFs.")
     if args.sources:
-        files = defaultdict(set)
-        for url, entry in book.items():
-            for source in (url, *entry.get("aliases", [])):
-                files[entry["pdf_sha256"]].add(source.partition("#page=")[0])
+        files = inventory(book, decisions)
         with args.sources.open("x", encoding="utf-8") as out:
-            json.dump({k: sorted(v) for k, v in sorted(files.items())}, out, ensure_ascii=False, indent=2)
+            json.dump(files, out, ensure_ascii=False, indent=2)
             out.write("\n")
     if args.csv:
         with args.csv.open("x", encoding="utf-8-sig", newline="") as out:

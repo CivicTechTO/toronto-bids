@@ -125,3 +125,34 @@ def test_pinned_count_queue_has_no_decisions_or_embedded_passages():
     assert all("disposition" not in row and "resolved" not in row for row in holds)
     assert sum(len(v.get("passages", [])) for v in book.values()) == 2856
     assert sum(len(v.get("images", {})) for v in book.values()) == 23
+
+
+def test_legacy_source_pages_cover_only_the_five_preexisting_decisions_and_keep_scores():
+    module = SCRIPT.with_name("verify-count-pages.py")
+    spec = importlib.util.spec_from_file_location("verify_legacy_pages", module)
+    checker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checker)
+    path = SCRIPT.with_name("runtime-count-reviews-2026-12-17.json")
+    frozen = json.loads(path.read_text(encoding="utf-8"))
+    coordinates = checker.legacy_pages(frozen)
+    assert len(coordinates) == 5
+    assert set(coordinates) == {k for k, r in frozen.items() if "evidence_pages" not in r}
+    assert len({r["document_sha256"] for r in coordinates.values()}) == 3
+    assert frozen == json.loads(path.read_text(encoding="utf-8"))
+    for key, r in coordinates.items():
+        assert r["evidence"][:len(frozen[key]["evidence"])] == frozen[key]["evidence"]
+        assert len(r["evidence_pages"]) == len(r["evidence"])
+    frozen.pop(next(iter(coordinates)))
+    with pytest.raises(ValueError):
+        checker.legacy_pages(frozen)
+
+
+def test_joint_inventory_includes_legacy_and_companion_sources_once_by_original_digest():
+    decisions = audit.load_count_reviews([SCRIPT.with_name(f"runtime-count-reviews-2026-12-{d}.json")
+                                           for d in (17, 18)])
+    files = audit.inventory(audit.register(), decisions)
+    assert len(files) == 657
+    assert all("#page=" not in u for links in files.values() for u in links)
+    assert any(len(links) == 2 and any("16696" in u for u in links) for links in files.values())
+    assert any("backgroundfile-52208.pdf" in u for links in files.values() for u in links)
+    assert all(links == sorted(set(links)) for links in files.values())

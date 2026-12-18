@@ -17,11 +17,23 @@ def pages(path, *, layout):
     return [" ".join(page.split()) for page in data.removesuffix("\f").split("\f")]
 
 
+def legacy_pages(reviews):
+    """Locate every earlier quote and the full count phrase without changing the reviewed report."""
+    source = Path(__file__).with_name("legacy-count-pages-2026-12-17.json")
+    coordinates = json.loads(source.read_text(encoding="utf-8"))
+    if set(coordinates) != {k for k, v in reviews.items() if "evidence_pages" not in v}:
+        raise ValueError("Missing or unexpected legacy count keys")
+    return {
+        key: dict(document_sha256=record["document_sha256"],
+                  evidence_pages=[*record["evidence_pages"], record["count_page"]],
+                  evidence=[*reviews[key]["evidence"], record["count_quote"]])
+        for key, record in coordinates.items()
+    }
+
+
 def verify(reviews, directory):
     quotes = defaultdict(list)
     for key, review in reviews.items():
-        if "evidence_pages" not in review:
-            continue  # Five legacy decisions have no source coordinates.
         sources = [review]
         if "supporting_report" in review:
             sources.append(review["supporting_report"])
@@ -62,6 +74,7 @@ if __name__ == "__main__":
     group.add_argument("--date", choices=["2026-12-17", "2026-12-18"], default="2026-12-17",
                        help="Verify a dated runtime audit")
     group.add_argument("--candidate", action="store_true", help="Verify the December 18 candidate trial review")
+    group.add_argument("--legacy", action="store_true", help="Check the five reviews predating the dated audits")
     args = parser.parse_args()
     if args.candidate:
         source = Path(__file__).with_name("candidate-count-reviews-2026-12-18.json")
@@ -69,7 +82,14 @@ if __name__ == "__main__":
     else:
         source = Path(__file__).with_name(f"runtime-count-reviews-{args.date}.json")
         expected = {"2026-12-17": (263, 6624, 5334), "2026-12-18": (7, 27, 26)}[args.date]
-    totals = verify(json.loads(source.read_text(encoding="utf-8")), args.directory.resolve())
+    reviews = json.loads(source.read_text(encoding="utf-8"))
+    if not args.candidate and args.date == "2026-12-17":
+        prior = legacy_pages(reviews)
+        if args.legacy:
+            reviews, expected = prior, (3, 18, 21)
+        else:
+            reviews = {k: v for k, v in reviews.items() if k not in prior}
+    totals = verify(reviews, args.directory.resolve())
     if totals != expected:
         raise ValueError(f"Incomplete evidence set {source.name}: {totals}")
     print(f"Verified {totals[2]} passages across {totals[0]} PDFs containing {totals[1]} pages.")

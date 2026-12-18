@@ -51,9 +51,12 @@ For each review, save the referenced PDF as `<sha256>.pdf`. For Police Board exc
 ```sh
 uv run --locked --project scrapers python docs/research/verify-count-pages.py /path/to/count-evidence
 uv run --locked --project scrapers python docs/research/verify-count-pages.py /path/to/count-evidence --date 2026-12-18
+uv run --locked --project scrapers python docs/research/verify-count-pages.py /path/to/count-evidence --legacy
 ```
 
-The December 17 check covers 5,334 passages on 263 PDFs containing 6,624 pages. The supplement verifies 26 passages on seven additional PDFs containing 27 pages. Both checks use physical page numbers including blank pages.
+The December 17 check covers 5,334 passages on 263 PDFs containing 6,624 pages. The supplement verifies 26 passages on seven additional PDFs containing 27 pages. All checks use physical page numbers including blank pages.
+
+The [separate coordinates](research/legacy-count-pages-2026-12-17.json) for the five earlier reviews leave the December 17 decisions untouched. The legacy check matches 16 earlier quotations and five fuller count statements across 18 pages of three PDFs. The [2012 composite](https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf#page=4) gives the individual recommendations and counts on pages 4–5, 6–7 and 9. The [Zoo](https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-260182.pdf#page=1) confirms four bids on pages 1–2. [TRCA, p. 3](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=18300#page=3) separates six prequalification submissions from three tenders. Only the TRCA count is unresolved among those five.
 
 ## Review the open counts
 
@@ -81,7 +84,7 @@ uv run --locked --offline --project scrapers python docs/research/verify-count-h
 
 The CSV lists the cached reference, title, quantities, review reason, source details and page links. Positions and pages start at one. Formula prefixes are escaped for spreadsheets. The register uses zero-based contract positions within the ordered response. The arrays under `source`, `context` and `supporting` point to one-based entries in the corresponding URL's `passages` array. Each entry stores the physical page, zero-based character offset, character count and SHA-256 of the UTF-8 text. Split archived text at form feeds, then collapse whitespace within each page before counting characters. Police fragments start at the page in the URL and identify the full minutes PDF by its own digest.
 
-To check original pages, stage the files listed in `originals.json` as `<sha256>.pdf`. Add the following check with Poppler available.
+The joint inventory lists 657 distinct original PDFs for the decisions and holds, including supporting reports. To check original pages, stage the files listed in `originals.json` as `<sha256>.pdf`. Add the following check with Poppler available.
 
 ```sh
 uv run --locked --offline --project scrapers python docs/research/verify-count-holds.py \
