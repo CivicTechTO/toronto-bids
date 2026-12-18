@@ -1,0 +1,1121 @@
+# TRCA 2005 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Sub-Committee.
+# C is the Business Excellence Advisory Board.
+# J is the 2006 Business Excellence Advisory Board.
+# N is the 2006 Authority book.
+# E is the 2006 Executive Committee book.
+
+[documents]
+214643 = {sha256="84e865712b57b6ef353b05f260e317c1e2ea83acdebdfd58f822d0d7fe5ec27e"}
+214627 = {sha256="8338630ee7705bab09a825b3096789ad5553ed77467cdc59e1c94756c5df2e4e"}
+214633 = {sha256="07c0bd1f2ed6519d018f36ffb2f350acd05c8a394eed6f04f32e35da42069629"}
+214636 = {sha256="d7d80c314ce38a2322511a8e3fee2edf7fcf54a684596a8460fdaf9bafeeb89e"}
+243137 = {sha256="e1b6710750e530863c96ed8732c95866de5e3b888d81e71f2a6a3edac4768835"}
+243104 = {sha256="651b768802b190278227e552afd5293232171320fb908e5653a708f56298f2bd"}
+243131 = {sha256="15a735b2afadc16b168539258a5e4ae917d39638cac42e7cf03d9951a54869a3"}
+
+# A168/05, pp. 232–233 and A165/06, N pp. 137–138. B81/05, pp. 347–348, T pp. 25–26. Lakeside’s
+# three starred backhoe rates failed the weight minimum. The award is as needed.
+[items.RSD05-05]
+document = "243104"
+bid_document = "214633"
+award_document = "214627"
+date = "2005-07-22"
+title = "Hourly rental of operated heavy construction equipment and dump trucks"
+roster = ["Sartor & Susin Limited"]
+change = {date="2006-07-28", lot="One-year extension to July 31, 2007", name="Sartor & Susin Ltd."}
+header = "Hourly rates (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Concord Earth Moving Ltd.", amount="$70.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Ferpac Paving Inc.", amount="$150.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Lakeside Contracting", amount="$75.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="NLG Construction Ltd.", amount="$125.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Sartor & Susin Ltd.", amount="$62.50", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Concord Earth Moving Ltd.", amount="$100.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Lakeside Contracting", amount="$100.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Sartor & Susin Ltd.", amount="$73.50", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Concord Earth Moving Ltd.", amount="$120.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Sartor & Susin Ltd.", amount="$87.50", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Concord Earth Moving Ltd.", amount="$120.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Sartor & Susin Ltd.", amount="$65.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Concord Earth Moving Ltd.", amount="$150.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$75.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Concord Earth Moving Ltd.", amount="$130.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Lakeside Contracting", amount="$90.00*", status="non_compliant", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="NLG Construction Ltd.", amount="$135.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Sartor & Susin Ltd.", amount="$84.98", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Sartor & Susin Ltd.", amount="$125.00", lot="Hydraulic backhoe crawler mounted, long arm"},
+    {name="Concord Earth Moving Ltd.", amount="$140.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Lakeside Contracting", amount="$95.00*", status="non_compliant", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$95.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Concord Earth Moving Ltd.", amount="$180.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Lakeside Contracting", amount="$100.00*", status="non_compliant", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$117.50", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Concord Earth Moving Ltd.", amount="$120.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Ferpac Paving Inc.", amount="$150.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Lakeside Contracting", amount="$100.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="NLG Construction Ltd.", amount="$105.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$75.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Concord Earth Moving Ltd.", amount="$80.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Lakeside Contracting", amount="$75.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="NLG Construction Ltd.", amount="$85.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Sartor & Susin Ltd.", amount="$58.50", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Sartor & Susin Ltd.", amount="$65.00", lot="Rock truck, 14,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$82.35", lot="Rock truck, 23,000 KG"},
+    {name="Concord Earth Moving Ltd.", amount="$60.00", lot="Tandem dump truck, 22,000 KG"},
+    {name="Defina Haulage Ltd.", amount="$76.97", lot="Tandem dump truck, 22,000 KG"},
+    {name="Ferpac Paving Inc.", amount="$80.00", lot="Tandem dump truck, 22,000 KG"},
+    {name="Lakeside Contracting", amount="$65.00", lot="Tandem dump truck, 22,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$48.25", lot="Tandem dump truck, 22,000 KG"},
+    {name="Concord Earth Moving Ltd.", amount="$80.00", lot="Triaxle dump truck, 32,000 KG"},
+    {name="Defina Haulage Ltd.", amount="$97.97", lot="Triaxle dump truck, 32,000 KG"},
+    {name="Ferpac Paving Inc.", amount="$90.00", lot="Triaxle dump truck, 32,000 KG"},
+    {name="Lakeside Contracting", amount="$70.00", lot="Triaxle dump truck, 32,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$67.99", lot="Triaxle dump truck, 32,000 KG"},
+]
+
+# A169/05, p. 233 and B82/05, pp. 349–350. Six priced delivery cells.
+[items.RSD05-06]
+document = "214627"
+bid_document = "214633"
+date = "2005-07-22"
+title = "Port Union Waterfront – 6,000 tonnes of 300–600 mm rip rap stone"
+award = ["J.C. Rock Ltd.", "$175,680"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Limited", amount="$29.28", lot="Trailers"},
+    {name="Nelson Aggregate Co.", amount="$31.18", lot="Triaxle"},
+    {name="P.D. Brooks", amount="$36.43", lot="Trailers"},
+    {name="P.D. Brooks", amount="$38.93", lot="Triaxle"},
+    {name="Fowler Construction", amount="$31.86", lot="Trailers"},
+    {name="Fowler Construction", amount="$33.74", lot="Triaxle"},
+]
+
+# A169/05, p. 233 and B82/05, pp. 349–350. One merged cell per bidder. J.C. Rock’s $743,400
+# substitute requires Rigbe’s failure to supply.
+[items.RSD05-07]
+document = "214627"
+bid_document = "214633"
+date = "2005-07-22"
+title = "Port Union Waterfront – 15,000 tonnes of 4–6 tonne armour stone"
+award = ["Rigbe's Quarry", "$720,000"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$78.00"},
+    {name="J.C. Rock Limited", amount="$49.56"},
+    {name="Nelson Aggregate Co.", amount="$71.06"},
+    {name="Rigbe's Quarry", amount="$48.00"},
+    {name="Redstone Quarries", amount="$62.48"},
+    {name="P.D. Brooks", amount="$56.98"},
+    {name="Fowler Construction", amount="$73.30"},
+]
+
+# A169/05, p. 233 and B82/05, pp. 349–350. Staff corrected Lafarge’s starred rates.
+[items.RSD05-08]
+document = "214627"
+bid_document = "214633"
+date = "2005-07-22"
+title = "Port Union Waterfront – 7,000 tonnes of 25–50 mm cobble stone"
+award = ["Dufferin Aggregates Ltd.", "$141,750"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$20.25", lot="Trailers"},
+    {name="J.C. Rock Limited", amount="$36.54", lot="Trailers"},
+    {name="J.C. Rock Limited", amount="$36.54", lot="Triaxle"},
+    {name="Nelson Aggregate Co.", amount="$24.05", lot="Trailers"},
+    {name="Nelson Aggregate Co.", amount="$26.37", lot="Triaxle"},
+    {name="Vicdom Sand & Gravel", amount="$40.00", lot="Trailers"},
+    {name="Vicdom Sand & Gravel", amount="$41.00", lot="Triaxle"},
+    {name="Lafarge Construction Materials", amount="$87.50*", lot="Trailers"},
+    {name="Lafarge Construction Materials", amount="$85.50*", lot="Triaxle"},
+    {name="P.D. Brooks", amount="$29.88", lot="Trailers"},
+    {name="P.D. Brooks", amount="$35.38", lot="Triaxle"},
+    {name="Fowler Construction", amount="$32.86", lot="Trailers"},
+    {name="Fowler Construction", amount="$34.74", lot="Triaxle"},
+]
+
+# A169/05, p. 233 and B82/05, pp. 349–350. Staff corrected Lafarge’s starred rates.
+[items.RSD05-09]
+document = "214627"
+bid_document = "214633"
+date = "2005-07-22"
+title = "Port Union Waterfront – 10,000 tonnes of 50–150 mm cobble stone"
+award = ["Dufferin Aggregates Ltd.", "$213,500"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$21.35", lot="Trailers"},
+    {name="J.C. Rock Limited", amount="$34.40", lot="Trailers"},
+    {name="J.C. Rock Limited", amount="$34.40", lot="Triaxle"},
+    {name="Nelson Aggregate Co.", amount="$25.35", lot="Trailers"},
+    {name="Nelson Aggregate Co.", amount="$27.67", lot="Triaxle"},
+    {name="Vicdom Sand & Gravel", amount="$35.00", lot="Trailers"},
+    {name="Vicdom Sand & Gravel", amount="$36.00", lot="Triaxle"},
+    {name="Lafarge Construction Materials", amount="$87.50*", lot="Trailers"},
+    {name="Lafarge Construction Materials", amount="$85.50*", lot="Triaxle"},
+    {name="P.D. Brooks", amount="$33.00", lot="Trailers"},
+    {name="P.D. Brooks", amount="$35.50", lot="Triaxle"},
+    {name="Fowler Construction", amount="$32.86", lot="Trailers"},
+    {name="Fowler Construction", amount="$34.74", lot="Triaxle"},
+]
+
+# A31/05, pp. 27–31. Three team leads from 47 firms receiving the BidNavigator call. Keep the
+# lead spelling on p. 31.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214627&dbid=0#page=27"]
+document = "214627"
+title = "EOI – Lower Don River West remedial flood protection, Component 1 consulting"
+posted = "2005-02-10"
+closed = "2005-02-24"
+stage = "Expressions of interest"
+header = "Expressions of interest, no prices"
+hst_unspecified = true
+bids = [
+    {name="URS Canada Inc."},
+    {name="Morrison Hershfield Limited"},
+    {name="Totten Simms Hubicki Associates Limited"},
+]
+
+# A99/05, pp. 157–159 and confirmation p. 292. All three teams met mandatory requirements. Page
+# 158 expands the fixed-fee table abbreviations. The approved total includes anticipated
+# non-fixed fees. A185/06, N p. 158 adds $307,843.89 separately from contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214627&dbid=0#page=157"]
+document = "243104"
+bid_document = "214627"
+award_document = "214627"
+date = "2005-05-27"
+title = "Lower Don River West – Component 1 detailed design and construction administration"
+posted = "2005-04-08"
+award = ["Totten Sims Hubicki and Earth Tech", "$1,114,721.11"]
+change = {date="2006-09-29", lot="Detailed design and construction administration addenda", amount="$307,843.89"}
+stage = "Proposal submissions"
+header = "Fixed fee proposal total including disbursements"
+hst_unspecified = true
+bids = [
+    {name="Morrison Hershfield", amount="$1,317,111.00", status="compliant"},
+    {name="URS Canada", amount="$1,674,555.00", status="compliant"},
+    {name="Totten Sims Hubicki", amount="$525,587.21", status="compliant"},
+]
+
+# A299/05, pp. 341–344. TRCA led Contract B. The full package went out January 3. The January 13
+# addendum set February 3 as the deadline. T pp. 59–60 record the February 10 opening without
+# prices. B110/06, E p. 691 confirms all conditions met and award April 11.
+[items.RSD05-31]
+document = "214627"
+bid_document = "214643"
+award_document = "243131"
+date = "2006-04-11"
+title = "Contract B – Don River channel and Bala pedestrian and bikeway underpass"
+posted = "2006-01-03"
+closed = "2006-02-03"
+roster = ["Underground Services (1983) Limited"]
+stage = "Tender opening"
+header = "In-camera opening, no published prices"
+hst_unspecified = true
+bids = [
+    {name="AECON Construction"},
+    {name="Dagmar Construction"},
+    {name="Dufferin Construction"},
+    {name="USL Construction"},
+]
+
+# B18/05, pp. 65–67.
+[items.FM2005-01]
+document = "214633"
+date = "2005-03-04"
+title = "One cargo van"
+award = ["Ontario Chrysler", "$19,291.00"]
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Ontario Chrysler", amount="$19,291.00", status="compliant"},
+    {name="Columbo Chrysler", amount="$19,346.00"},
+]
+
+# B18/05, pp. 65–67. Motion $33,477.00, comparison $33,447.00.
+[items.FM2005-02]
+document = "214633"
+date = "2005-03-04"
+title = "Passenger van"
+award = ["Foster Pontiac Buick GMC Inc.", "$33,477.00"]
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Foster Pontiac Buick GMC Inc.", amount="$33,447.00", status="compliant"},
+    {name="Golden Mile Motors Ltd.", amount="$33,547.00"},
+    {name="King City Motors", amount="$34,014.00"},
+    {name="Humberview GMC Truck Centre", amount="$34,551.00"},
+    {name="Hogan Chevrolet Oldsmobile", amount="$34,882.00"},
+]
+
+# B18/05, pp. 65–67.
+[items.FM2005-03]
+document = "214633"
+date = "2005-03-04"
+title = "4x4 chassis cab with hydraulic dump"
+award = ["King City Motor Sales Ltd.", "$34,325.00"]
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="King City Motors", amount="$34,325.00", status="compliant"},
+    {name="Humberview GMC Truck Centre", amount="$34,590.00"},
+    {name="Foster Pontiac Buick GMC. Inc.", amount="$34,612.00"},
+    {name="Golden Mile Motors Ltd.", amount="$35,262.00"},
+]
+
+# B18/05, pp. 65–67.
+[items.FM2005-04]
+document = "214633"
+date = "2005-03-04"
+title = "Two compact station wagons"
+award = ["Golden Mile Motors Ltd.", "$37,532.00"]
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Golden Mile Motors", amount="$37,532.00", status="compliant"},
+    {name="King City Motors", amount="$37,812.00"},
+    {name="Humberview GMC Truck Centre", amount="$37,832.00"},
+    {name="Hogan Chevrolet Oldsmobile", amount="$38,126.00"},
+]
+
+# B69/05, pp. 322–323.
+[items.FM2005-05]
+document = "214633"
+date = "2005-06-03"
+title = "2005 mid-size pickup"
+award = ["Dermac Nissan Inc.", "$25,564.00"]
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="Dermac Nissan Inc.", amount="$25,564.00", status="compliant"},
+    {name="Airport Nissan Corp.", amount="$25,764.00"},
+    {name="Scarborough Nissan", amount="$25,949.00"},
+    {name="Alta Nissan", amount="$26,563.00"},
+]
+
+# Meeting 8/05, T p. 43. C94/05, C p. 364 gives the approved cost plus applicable taxes.
+[items.FM2005-08]
+document = "214643"
+award_document = "214636"
+award_date_unreported = true
+title = "2006 mini passenger van"
+award = ["North York Chrysler", "23,503.00"]
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Brampton Dodge", amount="$25,248.25"},
+    {name="Colombo Chrysler Dodge Limited", amount="$25,277.00"},
+    {name="Markham Dodge Chrysler", amount="$32,013.70"},
+    {name="North York", amount="$27,028.45"},
+    {name="Ontario Plymouth Chrysler Ltd.", amount="$25,247.10"},
+]
+
+# Meeting 8/05, T p. 43. C94/05, C p. 364 gives the approved cost plus applicable taxes.
+[items.FM2005-09]
+document = "214643"
+award_document = "214636"
+award_date_unreported = true
+title = "Heavy duty cargo van"
+award = ["Marvin Starr Pontiac Buick Cadillac GMC. Inc.", "25,387.00"]
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Golden Mile", amount="$29,772.35"},
+    {name="Humberview GMC Truck Centre", amount="$29,283.60"},
+    {name="Marvin Starr Pontiac Buick Cadillac Inc.", amount="$29,195.05"},
+    {name="Popham Pontiac Buick GMC Corp.", amount="$30,475.00"},
+]
+
+# Meeting 8/05, T p. 43. C94/05, C p. 364 gives the approved cost plus applicable taxes.
+[items.FM2005-10]
+document = "214643"
+award_document = "214636"
+award_date_unreported = true
+title = "Passenger van"
+award = ["Marvin Starr Pontiac Buick Cadillac GMC. Inc.", "33,808.00"]
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Golden Mile", amount="$39,456.50"},
+    {name="Humberview GMC Truck Centre", amount="$38,967.75"},
+    {name="Marvin Starr Pontiac Buick Cadillac Inc.", amount="$38,879.20"},
+    {name="Popham Pontiac Buick GMC Corp.", amount="$40,480.00"},
+]
+
+# Meeting 8/05, T p. 44. C94/05, C p. 364 gives the approved cost plus applicable taxes. Star
+# means 2005 model only.
+[items.FM2005-11]
+document = "214643"
+award_document = "214636"
+award_date_unreported = true
+title = "Cutaway chassis / van body"
+award = ["Dixie Ford Sales Ltd.", "38,613.00"]
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Al Palladini's Pine Tree Lincoln Mercury", amount="$45,303.10"},
+    {name="Bramview Ford Inc.", amount="$42,102.65*"},
+    {name="Dixie Ford Sales", amount="$43,521.75"},
+    {name="Donway Ford Sales", amount="$47,452.45"},
+]
+
+# Meeting 8/05, T p. 44. C94/05, C p. 364 gives the approved cost plus applicable taxes. The
+# register questions whether Number 7 Honda’s price covers two vehicles.
+[items.FM2005-12]
+document = "214643"
+award_document = "214636"
+award_date_unreported = true
+title = "Two new 2006 4x4 crew cab trucks"
+award = ["Parkway Honda", "69,498.00"]
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Castle Honda", amount="$82,800.00"},
+    {name="Classic Honda", amount="$82,544.70"},
+    {name="Number 7 Honda", amount="$40,089.06 (x2?)"},
+    {name="Parkway Honda", amount="$79,922.70"},
+    {name="Sisley for Honda", amount="$81,314.20"},
+]
+
+# Meeting 1/06, T p. 51. C62/06, J pp. 278–279 gives the approved cost.
+[items.FM2006-01]
+document = "214643"
+award_document = "243137"
+award_date_unreported = true
+title = "2006 Nissan mid-size SUV"
+award = ["Scarborough Nissan", "$33,699.00"]
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Airport Nissan", amount="$40,866.40"},
+    {name="Brampton North Nissan Limited", amount="$38,840.10"},
+    {name="Morningside Nissan", amount="$38,272.00"},
+    {name="Scarborough Nissan", amount="$38,753.85"},
+]
+
+# Meeting 1/06, T p. 51. C62/06, J pp. 278–279 gives the approved cost.
+[items.FM2006-02]
+document = "214643"
+award_document = "243137"
+award_date_unreported = true
+title = "New Holland utility tractor"
+award = ["Stewarts New Holland", "$42,173.00"]
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Morrow Farm Equipment Ltd.", amount="$49,893.90"},
+    {name="Stewart's New Holland Ltd.", amount="$48,498.95"},
+    {name="Westmetro Equipment Sales Ltd.", amount="$51,738.50"},
+]
+
+# Meeting 1/06, T p. 52. C62/06, J pp. 278–279 gives the approved cost.
+[items.FM2006-03]
+document = "214643"
+award_document = "243137"
+award_date_unreported = true
+title = "John Deere loader and tractor"
+award = ["Nobleton Farm Service", "$43,800.00"]
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="Hutchinson Farm Supply Inc.", amount="$51,678.70"},
+    {name="Nobleton Farm Service Ltd.", amount="$50,370.00"},
+]
+
+# T p. 23. Lafarge’s starred addition sent to staff for review.
+[items.RSD05-10]
+document = "214643"
+title = "Fishleigh Drive – 75–200 mm cobble stone"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$21.35"},
+    {name="J.C. Rock Ltd.", amount="$34.60"},
+    {name="Lafarge Construction Materials", amount="$85.80*"},
+    {name="Nelson Aggregate Co.", amount="$29.88"},
+    {name="Vicdom Sand and Gravel", amount="$36.00"},
+    {name="P.D. Brooks", amount="$39.77"},
+    {name="Fowler Construction Company Ltd.", amount="$34.69"},
+]
+
+# T p. 23. Keep each priced cell once.
+[items.RSD05-11]
+document = "214643"
+title = "Guildwood Parkway – 4–6 tonne armour stone"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$59.80"},
+    {name="J.C. Rock Ltd.", amount="$49.56"},
+    {name="Nelson Aggregate Co.", amount="$70.06"},
+    {name="Rigbe's Quarry", amount="$48.00"},
+    {name="Redstone Quarries", amount="$62.48"},
+    {name="P.D. Brooks", amount="$56.98"},
+    {name="Fowler Construction Company Ltd.", amount="$85.66"},
+]
+
+# T p. 23. Keep each priced cell once.
+[items.RSD05-12]
+document = "214643"
+title = "Guild Inn – 4–6 tonne armour stone"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$59.80"},
+    {name="J.C. Rock Ltd.", amount="$49.56"},
+    {name="Nelson Aggregate Co.", amount="$70.06"},
+    {name="Rigbe's Quarry", amount="$48.00"},
+    {name="Redstone Quarries", amount="$62.48"},
+    {name="P.D. Brooks", amount="$57.85"},
+    {name="Fowler Construction Company Ltd.", amount="$85.66"},
+]
+
+# T p. 23. Keep each priced cell once.
+[items.RSD05-13]
+document = "214643"
+title = "Don Mills / York Mills – 600–750 mm boulders"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Ltd.", amount="$35.47", lot="Trailers"},
+    {name="J.C. Rock Ltd.", amount="$35.47", lot="Triaxle"},
+    {name="P.D. Brooks", amount="$48.46", lot="Trailers"},
+    {name="P.D. Brooks", amount="$54.00", lot="Triaxle"},
+]
+
+# T p. 23. Keep each priced cell once.
+[items.RSD05-14]
+document = "214643"
+title = "Etobicoke – 250–600 mm boulders"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Lafarge Construction Materials", amount="$131.00"},
+    {name="Nelson Aggregate Co.", amount="$46.54"},
+    {name="P.D. Brooks", amount="$55.44"},
+]
+
+# T p. 23. Keep each priced cell once.
+[items.RSD05-15]
+document = "214643"
+title = "Wickstead Avenue – 150–300 mm boulders"
+stage = "Tender opening"
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Lafarge Construction Materials", amount="$102.00", lot="Trailers"},
+    {name="Lafarge Construction Materials", amount="$104.00", lot="Triaxle"},
+    {name="Nelson Aggregate Co.", amount="$30.47", lot="Trailers"},
+    {name="Nelson Aggregate Co.", amount="$34.58", lot="Triaxle"},
+    {name="P.D. Brooks", amount="$48.73", lot="Trailers"},
+    {name="P.D. Brooks", amount="$55.26", lot="Triaxle"},
+    {name="Fowler Construction Company Ltd.", amount="$35.00", lot="Trailers"},
+    {name="Fowler Construction Company Ltd.", amount="$40.14", lot="Triaxle"},
+]
+
+# T p. 37. A175/05, p. 236 authorizes the work without naming a contractor.
+[items.RSD05-17]
+document = "214643"
+title = "Coatsworth Cut dredging project"
+stage = "Tender opening"
+header = "Total tender amount (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dean Construction Company Ltd.", amount="$153,467.00"},
+    {name="Galcon Marine", amount="$135,930.00"},
+    {name="Ontario Construction Company Ltd.", amount="$79,900.00"},
+]
+
+# T p. 48. The two contract numbers head the columns. Omit no-bid cells.
+[items.RSD05-33]
+document = "214643"
+title = "Humber Bay Shores Waterfront Project – 25–75 mm cobble stone"
+stage = "Tender opening"
+header = "Cobble stone (25–75 mm)"
+hst_unspecified = true
+bids = [
+    {name="Drain Bros. Excavating Ltd.", amount="$52.50", lot="Trailers"},
+    {name="Drain Bros. Excavating Ltd.", amount="$54.50", lot="Triaxle"},
+    {name="Dufferin Aggregates", amount="$17.75", lot="Trailers"},
+    {name="James Dick Construction Limited", amount="$23.15", lot="Trailers"},
+    {name="James Dick Construction Limited", amount="$25.80", lot="Triaxle"},
+    {name="Lafarge North America", amount="$35.50", lot="Trailers"},
+    {name="Lafarge North America", amount="$40.00", lot="Triaxle"},
+    {name="Nelson Aggregate Co. (Wayne Co.)", amount="$16.99", lot="Trailers"},
+    {name="Nelson Aggregate Co. (Wayne Co.)", amount="$19.84", lot="Triaxle"},
+]
+
+# T p. 48. The two contract numbers head the columns. Omit no-bid cells.
+[items.RSD05-34]
+document = "214643"
+title = "Humber Bay Shores Waterfront Project – 50–150 mm cobble stone"
+stage = "Tender opening"
+header = "Cobble stone (50–150 mm)"
+hst_unspecified = true
+bids = [
+    {name="Drain Bros. Excavating Ltd.", amount="$48.00", lot="Trailers"},
+    {name="Drain Bros. Excavating Ltd.", amount="$50.00", lot="Triaxle"},
+    {name="Dufferin Aggregates", amount="$17.18", lot="Trailers"},
+    {name="Dufferin Aggregates", amount="$19.54", lot="Triaxle"},
+    {name="James Dick Construction Limited", amount="$23.15", lot="Trailers"},
+    {name="James Dick Construction Limited", amount="$25.80", lot="Triaxle"},
+    {name="Lafarge North America", amount="$35.50", lot="Trailers"},
+    {name="Lafarge North America", amount="$40.00", lot="Triaxle"},
+    {name="Nelson Aggregate Co. (Wayne Co.)", amount="$19.36", lot="Trailers"},
+    {name="Nelson Aggregate Co. (Wayne Co.)", amount="$22.21", lot="Triaxle"},
+]
+
+# Meeting 6/05, T pp. 38–39. No tender number.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214643&dbid=0#page=39"]
+document = "214643"
+title = "Boyd Field Office municipal water service watermain"
+stage = "Tender opening"
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="A. Van Egmond", amount="$196,398.50"},
+    {name="Dig-Con International", amount="$158,386.75"},
+    {name="Drain Star", amount="$299,600.00"},
+]
+
+# Meeting 9/05, T p. 46. C94/05, C p. 364 matches the later opening by project, firm and amount.
+[items.104-022]
+document = "214643"
+award_document = "214636"
+award_date_unreported = true
+title = "Boyd Field Office municipal water service"
+award = ["Avertex Utility Solutions Inc.", "98,088.00"]
+stage = "Tender opening"
+header = "Bid (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="ALSI Contracting Ltd.", amount="$162,490.00"},
+    {name="A. van Egmond Construction Ltd.", amount="$138,870.00"},
+    {name="Avertex Utility Solutions Inc.", amount="$98,088.00"},
+    {name="Dig-Con International Limited", amount="$101,475.00"},
+    {name="Drainstar Contracting Limited", amount="$230,500.00"},
+    {name="Robert B. Somerville", amount="$105,000.00"},
+    {name="Trisan Construction", amount="$156,730.00"},
+]
+
+# Meeting 7/05, T p. 41. C94/05, C pp. 363–364 describes the use of tender procedure and names
+# the four sites, contractor and approved cost plus applicable taxes.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214643&dbid=0#page=41"]
+document = "214643"
+award_document = "214636"
+award_date_unreported = true
+title = "Office cleaning – Head Office, Downsview Park, Boyd and Kortright Centre"
+award = ["MBM Cleaning Services", "87,696.00"]
+stage = "Tender opening"
+header = "Total bid (+ taxes)"
+hst_unspecified = true
+bids = [
+    {name="Altimira Maintenance/Janitorial Ltd.", amount="$228,410.76"},
+    {name="MBM Cleaning Services Inc.", amount="$93,834.72"},
+    {name="Pro-Clean Professional Janitorial Service", amount="$81, 546.84"},
+    {name="Pro Cleaners Inc.", amount="$138, 421.62"},
+    {name="Q Maintenance", amount="$145, 219.33"},
+    {name="ServiceMaster Clean", amount="$138,736.20"},
+    {name="State Building Maintenance Ltd.", amount="$125,385.81"},
+]
+
+# Meeting 5/06, T pp. 61–62. Original bids for matching frames. The separate deductions apply to
+# other frames.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214643&dbid=0#page=62"]
+document = "214643"
+title = "Head Office windows"
+stage = "Tender opening"
+header = "Bid (for window frames matching existing frames)"
+hst_unspecified = true
+bids = [
+    {name="Deciantis Construction", amount="$378,459.00"},
+    {name="Hillcrest Construction", amount="$196,447.50"},
+    {name="Tasis Contractors", amount="$394,830.00"},
+]
+
+# B33/05, pp. 145–150, received A91/05, p. 136. Use the reviewed comparison for the requested
+# services. The motion awards 14 locations, grouping Claremont and Albion Hills. It gives no
+# contract totals. Heart Lake’s cardboard row displays two prices without decimal points.
+[items.CA05-001]
+document = "214633"
+date = "2005-04-08"
+title = "Waste and recycling removal service"
+lot_awards = [
+    {lot="Kortright Centre", name="BFI Canada Inc."},
+    {lot="Bruces Mill", name="BFI Canada Inc."},
+    {lot="Petticoat Creek", name="BFI Canada Inc."},
+    {lot="Claremont", name="BFI Canada Inc."},
+    {lot="Lake St. George F.C.", name="BFI Canada Inc."},
+    {lot="Albion Hills", name="BFI Canada Inc."},
+    {lot="Indian Line", name="BFI Canada Inc."},
+    {lot="Glen Haffy", name="BFI Canada Inc."},
+    {lot="Black Creek Pioneer Village", name="BFI Canada Inc."},
+    {lot="Boyd C.A.", name="Martin Disposal Limited"},
+    {lot="Heart Lake", name="Martin Disposal Limited"},
+    {lot="Boyd Field Office", name="Martin Disposal Limited"},
+    {lot="Conservation Services", name="Martin Disposal Limited"},
+    {lot="Head Office", name="Martin Disposal Limited"},
+]
+header = "Price per container per lift (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="U-Pak Disposals (1989) Ltd.", amount="$34.00", lot="Kortright Centre for Conservation – Solid waste, 6 yard"},
+    {name="BFI Canada Inc.", amount="$36.00", lot="Kortright Centre for Conservation – Solid waste, 6 yard"},
+    {name="Martin Disposal Ltd.", amount="$36.00", lot="Kortright Centre for Conservation – Solid waste, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$52.00", lot="Kortright Centre for Conservation – Solid waste, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$25.00", lot="Kortright Centre for Conservation – Corrugated cardboard, 6 yard"},
+    {name="BFI Canada Inc.", amount="$20.00", lot="Kortright Centre for Conservation – Corrugated cardboard, 6 yard"},
+    {name="Martin Disposal Ltd.", amount="$24.00", lot="Kortright Centre for Conservation – Corrugated cardboard, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$35.00", lot="Kortright Centre for Conservation – Corrugated cardboard, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$20.00", lot="Boyd Conservation Area – Solid waste, 2 yard"},
+    {name="BFI Canada Inc.", amount="$20.00", lot="Boyd Conservation Area – Solid waste, 2 yard"},
+    {name="Martin Disposal Ltd.", amount="$19.00", lot="Boyd Conservation Area – Solid waste, 2 yard"},
+    {name="Waste Management of Canada Corporation", amount="$30.00", lot="Boyd Conservation Area – Solid waste, 2 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$25.00", lot="Boyd Conservation Area – Solid waste, 4 yard"},
+    {name="BFI Canada Inc.", amount="$32.00", lot="Boyd Conservation Area – Solid waste, 4 yard"},
+    {name="Martin Disposal Ltd.", amount="$28.00", lot="Boyd Conservation Area – Solid waste, 4 yard"},
+    {name="Waste Management of Canada Corporation", amount="$44.00", lot="Boyd Conservation Area – Solid waste, 4 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$25.00", lot="Bruce's Mill Conservation Area – Solid waste, 4 yard"},
+    {name="BFI Canada Inc.", amount="$32.00", lot="Bruce's Mill Conservation Area – Solid waste, 4 yard"},
+    {name="Waste Management of Canada Corporation", amount="$44.00", lot="Bruce's Mill Conservation Area – Solid waste, 4 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$130.00 per lift $70.00 tipping fee", lot="Bruce's Mill Conservation Area – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="BFI Canada Inc.", amount="$130.00 per lift $70.00 tipping fee", lot="Bruce's Mill Conservation Area – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="Waste Management of Canada Corporation", amount="$210.00 per lift $75.00 tipping fee", lot="Bruce's Mill Conservation Area – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$25.00", lot="Petticoat Creek Conservation Area – Solid waste, 4 yard"},
+    {name="BFI Canada Inc.", amount="$32.00", lot="Petticoat Creek Conservation Area – Solid waste, 4 yard"},
+    {name="Waste Management of Canada Corporation", amount="$44.00", lot="Petticoat Creek Conservation Area – Solid waste, 4 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$34.00", lot="Petticoat Creek Conservation Area – Solid waste, 6 yard"},
+    {name="BFI Canada Inc.", amount="$36.00", lot="Petticoat Creek Conservation Area – Solid waste, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$52.00", lot="Petticoat Creek Conservation Area – Solid waste, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$85.00 per lift $70.00 tipping fee", lot="Petticoat Creek Conservation Area – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="BFI Canada Inc.", amount="$130.00 per lift $70.00 tipping fee", lot="Petticoat Creek Conservation Area – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="Waste Management of Canada Corporation", amount="$210.00 per lift $75.00 tipping fee", lot="Petticoat Creek Conservation Area – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$85.00 per lift $70.00 tipping fee", lot="Claremont Land Management – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="BFI Canada Inc.", amount="$130.00 per lift $70.00 tipping fee", lot="Claremont Land Management – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="Waste Management of Canada Corporation", amount="$210.00 per lift $75.00 tipping fee", lot="Claremont Land Management – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$34.00", lot="Claremont Field Centre – Solid waste, 6 yard"},
+    {name="BFI Canada Inc.", amount="$36.00", lot="Claremont Field Centre – Solid waste, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$52.00", lot="Claremont Field Centre – Solid waste, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$15.00", lot="Claremont Field Centre – Corrugated cardboard, 4 yard"},
+    {name="BFI Canada Inc.", amount="$20.00", lot="Claremont Field Centre – Corrugated cardboard, 4 yard"},
+    {name="Waste Management of Canada Corporation", amount="$35.00", lot="Claremont Field Centre – Corrugated cardboard, 4 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$8.00", lot="Claremont Field Centre – Recycling, 0.3 roll out"},
+    {name="BFI Canada Inc.", amount="$10.00", lot="Claremont Field Centre – Recycling, 0.3 roll out"},
+    {name="Waste Management of Canada Corporation", amount="$8.00", lot="Claremont Field Centre – Recycling, 0.3 roll out"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$38.00", lot="Lake St. George – Solid waste, 6 yard"},
+    {name="BFI Canada Inc.", amount="$36.00", lot="Lake St. George – Solid waste, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$52.00", lot="Lake St. George – Solid waste, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$38.00", lot="Albion Hills Field Centre – Solid waste, 6 yard"},
+    {name="BFI Canada Inc.", amount="$36.00", lot="Albion Hills Field Centre – Solid waste, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$52.00", lot="Albion Hills Field Centre – Solid waste, 6 yard"},
+    {name="Wasteco", amount="$54.00", lot="Albion Hills Field Centre – Solid waste, 6 yard"},
+    {name="Sandhill Disposal and Recycling", amount="$52.00", lot="Albion Hills Field Centre – Solid waste, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$9.00", lot="Albion Hills Field Centre – Recycling, 0.3 roll out"},
+    {name="BFI Canada Inc.", amount="$10.00", lot="Albion Hills Field Centre – Recycling, 0.3 roll out"},
+    {name="Waste Management of Canada Corporation", amount="$8.00", lot="Albion Hills Field Centre – Recycling, 0.3 roll out"},
+    {name="Sandhill Disposal and Recycling", amount="$2.00", lot="Albion Hills Field Centre – Recycling, 0.3 roll out"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$25.00", lot="Albion Hills Conservation Area – Solid waste, 4 yard"},
+    {name="BFI Canada Inc.", amount="$32.00", lot="Albion Hills Conservation Area – Solid waste, 4 yard"},
+    {name="Waste Management of Canada Corporation", amount="$44.00", lot="Albion Hills Conservation Area – Solid waste, 4 yard"},
+    {name="Wasteco", amount="$36.00", lot="Albion Hills Conservation Area – Solid waste, 4 yard"},
+    {name="Sandhill Disposal and Recycling", amount="$42.00", lot="Albion Hills Conservation Area – Solid waste, 4 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$34.00", lot="Albion Hills Conservation Area – Solid waste, 6 yard"},
+    {name="BFI Canada Inc.", amount="$36.00", lot="Albion Hills Conservation Area – Solid waste, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$52.00", lot="Albion Hills Conservation Area – Solid waste, 6 yard"},
+    {name="Wasteco", amount="$54.00", lot="Albion Hills Conservation Area – Solid waste, 6 yard"},
+    {name="Sandhill Disposal and Recycling", amount="$52.00", lot="Albion Hills Conservation Area – Solid waste, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$15.00", lot="Albion Hills Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="BFI Canada Inc.", amount="$20.00", lot="Albion Hills Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$35.00", lot="Albion Hills Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="Wasteco", amount="$15.00", lot="Albion Hills Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="Sandhill Disposal and Recycling", amount="$15.00", lot="Albion Hills Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$275.00 per lift, $70.00 tipping fee", lot="Albion Hills Conservation Area – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="BFI Canada Inc.", amount="$130.00 per lift $70.00 tipping fee", lot="Albion Hills Conservation Area – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="Waste Management of Canada Corporation", amount="$210.00 per lift $75.00 tipping fee", lot="Albion Hills Conservation Area – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="Wasteco", amount="$169.00 per lift $90.00 tipping fee", lot="Albion Hills Conservation Area – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="Sandhill Disposal and Recycling", amount="$150.00 per lift $90.00 per metric tonne", lot="Albion Hills Conservation Area – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$34.00", lot="Indian Line Campground – Solid waste, 6 yard"},
+    {name="BFI Canada Inc.", amount="$36.00", lot="Indian Line Campground – Solid waste, 6 yard"},
+    {name="Martin Disposal Ltd.", amount="$60.00", lot="Indian Line Campground – Solid waste, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$52.00", lot="Indian Line Campground – Solid waste, 6 yard"},
+    {name="Wasteco", amount="$54.00", lot="Indian Line Campground – Solid waste, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$15.00", lot="Indian Line Campground – Corrugated cardboard, 6 yard"},
+    {name="BFI Canada Inc.", amount="$20.00", lot="Indian Line Campground – Corrugated cardboard, 6 yard"},
+    {name="Martin Disposal Ltd.", amount="$30.00", lot="Indian Line Campground – Corrugated cardboard, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$35.00", lot="Indian Line Campground – Corrugated cardboard, 6 yard"},
+    {name="Wasteco", amount="$15.00", lot="Indian Line Campground – Corrugated cardboard, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$38.00", lot="Glen Haffy Conservation Area – Solid waste, 6 yard"},
+    {name="BFI Canada Inc.", amount="$36.00", lot="Glen Haffy Conservation Area – Solid waste, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$52.00", lot="Glen Haffy Conservation Area – Solid waste, 6 yard"},
+    {name="Sandhill Disposal and Recycling", amount="$52.00", lot="Glen Haffy Conservation Area – Solid waste, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$25.00", lot="Heart Lake Conservation Area – Solid waste, 4 yard"},
+    {name="BFI Canada Inc.", amount="$32.00", lot="Heart Lake Conservation Area – Solid waste, 4 yard"},
+    {name="Martin Disposal Ltd.", amount="$28.00", lot="Heart Lake Conservation Area – Solid waste, 4 yard"},
+    {name="Waste Management of Canada Corporation", amount="$44.00", lot="Heart Lake Conservation Area – Solid waste, 4 yard"},
+    {name="Wasteco", amount="$36.00", lot="Heart Lake Conservation Area – Solid waste, 4 yard"},
+    {name="Sandhill Disposal and Recycling", amount="$42.00", lot="Heart Lake Conservation Area – Solid waste, 4 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$15.00", lot="Heart Lake Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="BFI Canada Inc.", amount="$20 00", lot="Heart Lake Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="Martin Disposal Ltd.", amount="$24.00", lot="Heart Lake Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$35.00", lot="Heart Lake Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="Wasteco", amount="$15.00", lot="Heart Lake Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="Sandhill Disposal and Recycling", amount="$15 00", lot="Heart Lake Conservation Area – Corrugated cardboard, 6 yard"},
+    {name="BFI Canada Inc.", amount="$130.00 per lift $70.00 tipping fee", lot="Heart Lake Conservation Area – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="Martin Disposal Ltd.", amount="$85.00 per lift, $80.00 per metric tonne + $20.00 per month", lot="Heart Lake Conservation Area – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="Waste Management of Canada Corporation", amount="$210.00 per lift $75.00 tipping fee", lot="Heart Lake Conservation Area – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="Wasteco", amount="$169.00 per lift $90.00 tipping fee", lot="Heart Lake Conservation Area – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="Sandhill Disposal and Recycling", amount="$150.00 per lift $90.00 per metric tonne", lot="Heart Lake Conservation Area – Roll-off service, 20 or 25 yard", header="Price per container (excluding GST)"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$34.00", lot="Boyd Field Office – Solid waste, 6 yard"},
+    {name="BFI Canada Inc.", amount="$36.00", lot="Boyd Field Office – Solid waste, 6 yard"},
+    {name="Martin Disposal Ltd.", amount="$36.00", lot="Boyd Field Office – Solid waste, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$52.00", lot="Boyd Field Office – Solid waste, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$7.50", lot="Boyd Field Office – Recycling, 0.3 roll out"},
+    {name="BFI Canada Inc.", amount="$10.00", lot="Boyd Field Office – Recycling, 0.3 roll out"},
+    {name="Martin Disposal Ltd.", amount="$6.50", lot="Boyd Field Office – Recycling, 0.3 roll out"},
+    {name="Waste Management of Canada Corporation", amount="$8.00", lot="Boyd Field Office – Recycling, 0.3 roll out"},
+    {name="BFI Canada Inc.", amount="$32.00", lot="Conservation Services Nursery – Solid waste, 4 yard"},
+    {name="Martin Disposal Ltd.", amount="$27.00", lot="Conservation Services Nursery – Solid waste, 4 yard"},
+    {name="Waste Management of Canada Corporation", amount="$44.00", lot="Conservation Services Nursery – Solid waste, 4 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$15.00", lot="Conservation Services Nursery – Corrugated cardboard, 4 yard"},
+    {name="BFI Canada Inc.", amount="$20.00", lot="Conservation Services Nursery – Corrugated cardboard, 4 yard"},
+    {name="Waste Management of Canada Corporation", amount="$35.00", lot="Conservation Services Nursery – Corrugated cardboard, 4 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$44.00", lot="Black Creek Pioneer Village – Solid waste, 8 yard"},
+    {name="BFI Canada Inc.", amount="$42.00", lot="Black Creek Pioneer Village – Solid waste, 8 yard"},
+    {name="Martin Disposal Ltd.", amount="$56.00", lot="Black Creek Pioneer Village – Solid waste, 8 yard"},
+    {name="Waste Management of Canada Corporation", amount="$65.00", lot="Black Creek Pioneer Village – Solid waste, 8 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$15.00", lot="Black Creek Pioneer Village – Corrugated cardboard, 8 yard"},
+    {name="BFI Canada Inc.", amount="$20.00", lot="Black Creek Pioneer Village – Corrugated cardboard, 8 yard"},
+    {name="Martin Disposal Ltd.", amount="$26.00", lot="Black Creek Pioneer Village – Corrugated cardboard, 8 yard"},
+    {name="Waste Management of Canada Corporation", amount="$35.00", lot="Black Creek Pioneer Village – Corrugated cardboard, 8 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$85.00 per lift $70.00 tipping fee", lot="Black Creek Pioneer Village – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="BFI Canada Inc.", amount="$130.00 per lift $70.00 tipping fee", lot="Black Creek Pioneer Village – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="Martin Disposal Ltd.", amount="$85.00 per lift, $80.00 per metric tonne + $50.00 per month", lot="Black Creek Pioneer Village – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="Waste Management of Canada Corporation", amount="$210.00 per lift $75.00 tipping fee", lot="Black Creek Pioneer Village – Roll-off service, 40 yard", header="Price per container (excluding GST)"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$7.00", lot="Black Creek Pioneer Village – Recycling, 0.3 roll out"},
+    {name="BFI Canada Inc.", amount="$10.00", lot="Black Creek Pioneer Village – Recycling, 0.3 roll out"},
+    {name="Martin Disposal Ltd.", amount="$5.00", lot="Black Creek Pioneer Village – Recycling, 0.3 roll out"},
+    {name="Waste Management of Canada Corporation", amount="$8.00", lot="Black Creek Pioneer Village – Recycling, 0.3 roll out"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$34.00", lot="TRCA - Head Office – Solid waste, 6 yard"},
+    {name="BFI Canada Inc.", amount="$36.00", lot="TRCA - Head Office – Solid waste, 6 yard"},
+    {name="Martin Disposal Ltd.", amount="$36.00", lot="TRCA - Head Office – Solid waste, 6 yard"},
+    {name="Waste Management of Canada Corporation", amount="$52.00", lot="TRCA - Head Office – Solid waste, 6 yard"},
+    {name="U-Pak Disposals (1989) Ltd.", amount="$5.63", lot="TRCA - Head Office – Recycling, 0.3 roll out"},
+    {name="BFI Canada Inc.", amount="$10.00", lot="TRCA - Head Office – Recycling, 0.3 roll out"},
+    {name="Martin Disposal Ltd.", amount="$3.75", lot="TRCA - Head Office – Recycling, 0.3 roll out"},
+    {name="Waste Management of Canada Corporation", amount="$8.00", lot="TRCA - Head Office – Recycling, 0.3 roll out"},
+]
+
+# B57/05, pp. 253–254, received p. 174 in A. Three responses to ten invitations. April 15
+# closing, April 18 opening.
+[items.CA05-002]
+document = "214633"
+date = "2005-05-06"
+title = "Bruce’s Mill Conservation Area – Class A swimming pool and concrete deck"
+closed = "2005-04-15"
+award = ["Aveco Pool Services Ltd.", "$66,481.80"]
+header = "Total price (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Aveco Pool Services Ltd.", amount="$66,481.80", status="compliant"},
+    {name="Jones Pools", amount="$80,500.00"},
+    {name="Bonavista Pools Ltd.", amount="$79,400.00"},
+]
+
+# B17/05, pp. 64–65. Five priced submissions from six invited consultants.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214633&dbid=0#page=64"]
+document = "214633"
+date = "2005-03-04"
+title = "Albion Hills Palgrave water connection – detail design and construction administration"
+award = ["R.J. Burnside and Associates", "$66,517"]
+stage = "Proposal submissions"
+header = "Proposal (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="R.J. Burnside & Associates", amount="$66,517", status="compliant"},
+    {name="Valdor Engineering Inc.", amount="$84,820"},
+    {name="Gamsby and Mannerow Ltd", amount="$87,385"},
+    {name="Stantec Consulting Ltd.", amount="$91,600"},
+    {name="Marshal Macklin Monaghan", amount="$141,093"},
+]
+
+# A194/05, p. 252 and B101/05, pp. 507–508. Use the reviewed prices before applicable taxes. T
+# p. 33 gives other totals.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214627&dbid=0#page=252"]
+document = "214627"
+bid_document = "214633"
+date = "2005-09-30"
+title = "Albion Hills Conservation Area – construction of the Palgrave water connection"
+award = ["Avertex Utility Solutions", "$779,445.00"]
+header = "Bid plus applicable taxes"
+hst_unspecified = true
+bids = [
+    {name="Avertex Utility Solutions", amount="$779,445.00", status="compliant"},
+    {name="Trisan Construction", amount="$1,056,899.00"},
+    {name="Clearway Construction", amount="$1,165,077.00"},
+    {name="Metric Construction", amount="$1,282,210.00"},
+    {name="Marcrest Construction Ltd.", amount="$1,409,809.00"},
+    {name="Dig-Con International", amount="$1,440,031.00"},
+    {name="ALSI Contracting Ltd.", amount="$2,159,406.60"},
+]
+
+# A195/05, p. 253 and B102/05, pp. 508–509. Nine sealed bids from 18 packages. Use Clearway’s
+# reviewed $312,533.93. T p. 28 shows $312,533.76.
+[items.RSD05-19]
+document = "214627"
+bid_document = "214633"
+date = "2005-09-30"
+title = "Port Union Waterfront Improvement Project – storm sewer extension"
+award = ["Safire Infrastructure Inc.", "$230,000"]
+header = "Total cost (not including GST)"
+hst_unspecified = true
+bids = [
+    {name="Safire Infrastructure Inc.", amount="$230,000.00"},
+    {name="Drainstar Contracting Ltd.", amount="$244,354.90"},
+    {name="Cormer Group Ltd.", amount="$270,789.00"},
+    {name="Hollingworth Construction Co.", amount="$285,223.00"},
+    {name="E.R.P. Savini Construction Co.", amount="$303,215.00"},
+    {name="Clearway Construction", amount="$312,533.93"},
+    {name="Dig-Con International Ltd.", amount="$401,312.00"},
+    {name="Alsi Contracting Ltd.", amount="$442,703.10"},
+    {name="Elirpa Construction & Materials", amount="$444,069.00"},
+]
+
+# B108/05, pp. 570–571. Net bids, T p. 35. Associated missed the site requirements. Vaughan’s
+# lower unit rate of $0.78 per square foot won. The motion caps the initial work at $146,000.
+[items.CA05-03]
+document = "214633"
+date = "2005-09-09"
+title = "Albion Hills and Indian Line Campgrounds – interior road paving"
+award = ["Vaughan Paving Limited", "$146,000"]
+header = "Net bid (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="A-1 Ashphalt Maintenance Ltd", amount="$161,820.00"},
+    {name="AECON Construction & Materials", amount="$169,482.00"},
+    {name="Associated Paving Company", amount="$144,420.00", status="non_compliant"},
+    {name="Dig-Con International Ltd.", amount="$276,242.40"},
+    {name="Fermar Paving Ltd", amount="$266,700.00"},
+    {name="Gazzola Paving Company", amount="$298,215.20"},
+    {name="Graham Construction", amount="$184,860.00"},
+    {name="King City Paving Ltd.", amount="$214,020.00"},
+    {name="Melrose Paving Company", amount="$154,337.63"},
+    {name="Mopal Construction Ltd", amount="$219,600.00"},
+    {name="Pacific Paving", amount="$147,900.00"},
+    {name="Pave-AL Limited", amount="$256,749.21"},
+    {name="Serve Construction Ltd", amount="$225,500.00"},
+    {name="Vasco Paving Ltd", amount="$203,588.00"},
+    {name="Vaughan Paving Ltd.", amount="$146,523.00", status="compliant"},
+    {name="Walton Paving Ltd.", amount="$194,880.00"},
+]
+
+# B112/05, pp. 578–579. Expanded tender after the earlier stone-only package. A161/05, pp.
+# 226–227 delegated a conditional award. All bids exceeded the budget and none was accepted.
+[items.RSD05-16]
+document = "214633"
+title = "Western Beaches Watercourse Facility – breakwater stone and construction"
+posted = "2005-06-20"
+closed = "2005-07-14"
+header = "Offer (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Aecon Construction and Materials Limited", amount="$26,978,750", lot="Breakwater Alternative 1"},
+    {name="Peter Kiewit Sons Company", amount="$28,315,832", lot="Breakwater Alternative 4"},
+    {name="NcNally Construction Incorporated", amount="$29,981,700", lot="Breakwater Alternative 4"},
+]
+
+# B112/05, pp. 579–580. Restricted re-tender of RSD05-16. Use the reviewed Aecon offer and the
+# August 25 acceptance letter total including $266,700 in options. T p. 31 shows $19,758,850 and
+# McNally. The report prints NcNally in both rounds.
+[items.RSD05-20]
+document = "214633"
+date = "2005-08-25"
+title = "Western Beaches Watercourse Facility – re-tender for reduced breakwater scope"
+posted = "2005-08-16"
+closed = "2005-08-22"
+award = ["Aecon Construction and Materials Limited", "$20,005,550"]
+header = "Offer (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Aecon Construction and Materials Limited", amount="$19,738,850", lot="Breakwater Alternative 1"},
+    {name="NcNally Construction Incorporated", amount="$20,338,600", lot="Breakwater Alternative 4"},
+    {name="Peter Kiewit Sons Company", amount="$25,483,680", lot="Breakwater Alternative 4"},
+]
+
+# B8/05, pp. 16–18. The four named team leads submitted pre-qualification letters. Only two were
+# shortlisted.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214633&dbid=0#page=18"]
+document = "214633"
+title = "RFPQ – Little Rouge Corridor Management Plan Study"
+stage = "Prequalification"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Dougan and Associates"},
+    {name="EDA and Associates"},
+    {name="Schollen and Company Inc.", stage="Prequalification passed"},
+    {name="ENVision - The Hough Group", stage="Prequalification passed"},
+]
+
+# A38/05, pp. 36–37 and B8/05, pp. 16–19. Both shortlisted teams submitted a detailed proposal.
+# TRCA contracts on behalf of the Rouge Park Alliance.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214627&dbid=0#page=36"]
+document = "214627"
+bid_document = "214633"
+date = "2005-03-11"
+title = "Little Rouge Corridor Management Plan Study"
+award = ["ENVision - The Hough Group", "$119,439"]
+stage = "Proposal submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Schollen and Company Inc.", amount="$117,275.50"},
+    {name="ENVision - The Hough Group", amount="$119,439"},
+]
+
+# A40/05, pp. 37–38 and B10/05, pp. 22–26. Two proposals from a list of seven pre-qualified
+# invitees. Both totals include disbursements. Separate 10% allowance.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214627&dbid=0#page=37"]
+document = "214627"
+bid_document = "214633"
+date = "2005-03-11"
+title = "Western Beaches Watercourse Facility – project and construction management"
+award = ["UMA Engineering Ltd.", "$516,142.00"]
+stage = "Proposal submissions"
+header = "Total (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="UMA", amount="$516,142.00"},
+    {name="Vanbots", amount="$890,654.22"},
+]
+
+# B20/05, pp. 68–70. Four prices in the February 28 proposal call.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214633&dbid=0#page=68"]
+document = "214633"
+date = "2005-03-04"
+title = "Port Union Waterfront Improvement Project – Phase I pedestrian node landscape design"
+closed = "2005-02-28"
+award = ["PMA Landscape Architects Ltd.", "$19,005.96"]
+stage = "Proposal submissions"
+header = "Price (exclusive of taxes)"
+hst_unspecified = true
+bids = [
+    {name="PMA Landscape Architects Ltd.", amount="$19,005.96"},
+    {name="MBTW Group", amount="$21,712.00"},
+    {name="TSH (Totten Simms Hubicki)", amount="$33,937.95"},
+    {name="EDA Collaborative Inc.", amount="$29,112.50"},
+]
+
+# B34/05, pp. 150–152. Use the cost column before GST. Two invitees submitted no quotation. The
+# motion sets a rounded ceiling before taxes.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214633&dbid=0#page=150"]
+document = "214633"
+date = "2005-04-08"
+title = "Heart Lake Conservation Area public use and recreation study"
+award = ["ENVision - The Hough Group", "$55,728"]
+stage = "Proposal submissions"
+header = "Cost (before GST)"
+hst_unspecified = true
+bids = [
+    {name="ENVision - The Hough Group", amount="$55,727.60"},
+    {name="Monteith Brown Planning Consultants", amount="$55,912.50"},
+    {name="The Planning Partnership Limited", amount="$54,330.00"},
+]
+
+# B38/05, pp. 161–163. Four responses. The contingency for additional mapping is separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214633&dbid=0#page=161"]
+document = "214633"
+date = "2005-04-08"
+title = "Digital flood plain estimation mapping for 1,000 km of headwater tributaries"
+award = ["Dillon Consulting Limited", "$86,495"]
+stage = "Proposal submissions"
+header = "Total study cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Earth Tech Canada Inc.", amount="$78,730.00"},
+    {name="Dillon Consulting Ltd.", amount="$86,495.00"},
+    {name="Amec Earth & Environmental Ltd.", amount="$144,560.50"},
+    {name="Greenland International Consulting Ltd.", amount="$152,920.00"},
+]
+
+# B60/05, pp. 259–260. Dillon and Greck declined to submit.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214633&dbid=0#page=259"]
+document = "214633"
+date = "2005-05-06"
+title = "Pine Creek and Dunbarton Creek digital floodline mapping"
+award = ["Greenland International Consulting Ltd", "$22,280"]
+stage = "Proposal submissions"
+header = "Proposal (+ GST)"
+hst_unspecified = true
+bids = [
+    {name="Greenland International Consulting Ltd.", amount="$22,280"},
+    {name="Earth Tech Canada Inc.", amount="$24,818"},
+]
+
+# B70/05, pp. 323–325. Three proposals and two declines.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214633&dbid=0#page=323"]
+document = "214633"
+date = "2005-06-03"
+title = "West Etobicoke Creek channel naturalization and rehabilitation – regeneration study"
+award = ["Parish Geomorphic", "$57,012"]
+stage = "Proposal submissions"
+header = "Cost (plus taxes)"
+hst_unspecified = true
+bids = [
+    {name="Aquafor Beech", amount="$49,997"},
+    {name="Parish Geomorphic", amount="$57,012"},
+    {name="Sernas", amount="$73,490"},
+]
+
+# C22/05, C p. 62 states the April 22 deadline. A97/05, pp. 147–149. Six submitted budgets. PMG
+# Design gave no quote. The AMEC team bid together and AMEC holds the award. The $20,000
+# contingency is separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214627&dbid=0#page=147"]
+document = "214627"
+date = "2005-05-27"
+title = "Oak Ridges Corridor Park Management Plan"
+closed = "2005-04-22"
+award = ["AMEC Earth and Environmental", "$126,450"]
+stage = "Proposal submissions"
+header = "Submitted budget (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="EDA Collaborative Inc.", amount="$244,872.00"},
+    {name="PMA Landscape Architects Ltd.", amount="$231,500.00"},
+    {name="Schollen & Company Inc.", amount="$184,125.50"},
+    {name="MBTW Group", amount="$160,379.75"},
+    {name="Landplan Cooperative Ltd.", amount="$130,395.00"},
+    {name="AMEC Earth and Environmental, Envision-The Hough Group", amount="$126,450.00"},
+]
+
+# A190/05, pp. 246–249. Two suppliers quote outright purchase by model. Staff compare the
+# expected costs of buying and leasing. The motion gives no total for four leases and one
+# purchase.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214627&dbid=0#page=246"]
+document = "214627"
+date = "2005-09-30"
+title = "Contract for black and white and colour multifunction copiers"
+roster = ["Ikon Office Solutions"]
+stage = "Quotation submissions"
+header = "Outright purchase"
+hst_unspecified = true
+bids = [
+    {name="Ikon Office Solutions", amount="$18,734", lot="ImageRunner 5570 black and white"},
+    {name="Canon Direct Sales", amount="$21,053", lot="ImageRunner 5570 black and white"},
+    {name="Ikon Office Solutions", amount="$14,237.", lot="ImageRunner C3100 colour"},
+    {name="Canon Direct Sales", amount="$14,476.", lot="ImageRunner C3100 colour"},
+]
