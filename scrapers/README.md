@@ -45,7 +45,7 @@ Set `TB_DATA_DIR` to store `bids.sqlite` and downloads somewhere other than `scr
 
 ### LLM extraction
 - `tb extract --corpus CORPUS [--limit N] [--backfill] [--batch]` — Extract bids and awards from PDFs with the configured provider. Preview one document with `tb extract --dry-run <sha256>`.
-- `tb extraction-batches {status,submit,collect,refresh,acknowledge,attach,retry,list-remote}` — Manage the selected [OpenAI or Claude queue](../docs/extraction.md#batch-extraction).
+- `tb extraction-batches {status,submit,collect,refresh,acknowledge,attach,recover-upload,retry,list-remote}` — Manage the selected [OpenAI or Claude queue](../docs/extraction.md#batch-extraction).
 
 ## Keyspaces & data caveats
 

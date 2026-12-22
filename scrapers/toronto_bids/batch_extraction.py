@@ -24,6 +24,10 @@ _API = 'https://api.anthropic.com/v1/messages/batches'
 _MAX_BYTES = 64 * 1024 * 1024
 
 
+class _InvalidBatchFile(ValueError):
+    """The provider confirmed input validation failed before any execution."""
+
+
 class ExtractionPending(Exception):
     """Raised when document extraction is queued or in-flight rather than complete."""
 
@@ -149,12 +153,18 @@ def _verify_openai_body(body):
         raise ValueError('Unreviewed OpenAI batch request')
 
 
+def _batch_provider(provider):
+    if provider is None:
+        provider = os.environ.get('TB_LLM_PROVIDER', 'openai')
+    if provider not in ('openai', 'anthropic'):
+        raise ValueError(f'Batch extraction unsupported for TB_LLM_PROVIDER={provider}')
+    return provider
+
+
 class BatchQueue:
     def __init__(self, path=None, *, budget=None, http=None, api_key=None, provider=None):
         from toronto_bids.config import DATA_DIR
-        self.provider = provider if provider is not None else os.environ.get('TB_LLM_PROVIDER', 'openai')
-        if self.provider not in ('openai', 'anthropic'):
-            raise ValueError(f'Batch extraction unsupported for TB_LLM_PROVIDER={self.provider}')
+        self.provider = _batch_provider(provider)
         # Keep old collectors and restores isolated. Never interpolate user input into SQL.
         prefix = 'openai_batch_' if self.provider == 'openai' else 'batch_'
         self._job, self._document, self._submission = prefix + 'job', prefix + 'document', prefix + 'submission'
@@ -188,6 +198,9 @@ class BatchQueue:
             if 'source' not in {r[1] for r in conn.execute(f'PRAGMA table_info({self._document})')}:
                 conn.execute(f"ALTER TABLE {self._document} ADD COLUMN source TEXT NOT NULL DEFAULT 'unspecified'")
             if self.provider == 'openai':
+                columns = {r[1] for r in conn.execute(f'PRAGMA table_info({self._job})')}
+                if 'result_sha256' not in columns:
+                    conn.execute(f"ALTER TABLE {self._job} ADD COLUMN result_sha256 TEXT")
                 columns = {r[1] for r in conn.execute(f'PRAGMA table_info({self._submission})')}
                 if 'input_file_id' not in columns:
                     conn.execute(f"ALTER TABLE {self._submission} ADD COLUMN input_file_id TEXT")
@@ -231,7 +244,9 @@ class BatchQueue:
                                  (key, version, _request_json(body)))
                 conn.execute(f'INSERT OR IGNORE INTO {self._document} (id,sha256,version,jobs,source) VALUES (?,?,?,?,?)',
                              (manifest, sha256, version, _json(keys), source))
-            rows = [conn.execute(f'SELECT * FROM {self._job} WHERE id=?', (key,)).fetchone() for key in keys]
+            rows = self._ordered_jobs(conn, keys, version)
+            if any(r['status'] == 'uncertain' for r in rows):
+                raise ValueError('Batch extraction requires billing and receipt review')
             errors = [r['error'] for r in rows if r['status'] == 'failed']
             if errors:
                 raise ValueError('Batch extraction failed; inspect extraction-batches status and retry: ' + '; '.join(errors))
@@ -298,8 +313,9 @@ class BatchQueue:
                     conn.execute(f"UPDATE {self._job} SET status='submitting',submission=?,reservation=? WHERE id=?",
                                  (local_id, reservation, row['id']))
                 if requests:
-                    conn.execute(f'INSERT INTO {self._submission} (id,status,created_at,manifest) VALUES (?,\'submitting\',?,?)',
-                                 (local_id, datetime.now(timezone.utc).isoformat(), _json(manifest)))
+                    state = 'uploading' if openai else 'submitting'
+                    conn.execute(f'INSERT INTO {self._submission} (id,status,created_at,manifest) VALUES (?,?,?,?)',
+                                 (local_id, state, datetime.now(timezone.utc).isoformat(), _json(manifest)))
             if not requests:
                 if budget_error:
                     raise BudgetExceeded(budget_error)
@@ -310,8 +326,11 @@ class BatchQueue:
                 if openai:
                     upload = openai_responses.upload(self.http, headers, requests)
                     with conn:
-                        conn.execute(f'UPDATE {self._submission} SET input_file_id=? WHERE id=?',
-                                     (upload['id'], local_id))
+                        cursor = conn.execute(
+                            f"UPDATE {self._submission} SET input_file_id=?, status='submitting' "
+                            "WHERE id=? AND status='uploading'", (upload['id'], local_id))
+                        if cursor.rowcount != 1:
+                            raise ValueError('Input upload already recovered')
                     creating = True
                     remote = openai_responses.create_batch(self.http, headers, upload['id'])['id']
                 else:
@@ -330,8 +349,11 @@ class BatchQueue:
                 )
                 with conn:
                     conn.execute('BEGIN IMMEDIATE')
-                    conn.execute(f'UPDATE {self._submission} SET status=?,error=? WHERE id=?',
-                                 ('rejected' if rejected else 'uncertain', error_detail, local_id))
+                    cursor = conn.execute(
+                        f"UPDATE {self._submission} SET status=?,error=? WHERE id=? AND status IN ('uploading','submitting')",
+                        ('rejected' if rejected else 'uncertain', error_detail, local_id))
+                    if cursor.rowcount != 1:
+                        raise
                     for item in manifest.values():
                         if credit_error:
                             conn.execute(
@@ -378,6 +400,10 @@ class BatchQueue:
             files = dict(openai_responses.result_files(self.http, headers, data))
             if store is not None:
                 store(_json({'batch': data, 'files': files}))
+            if (data['status'] == 'failed' and not files and data.get('in_progress_at') is None
+                    and (data.get('request_counts') or {}).get('completed') == 0
+                    and (data.get('errors') or {}).get('data')):
+                raise _InvalidBatchFile('OpenAI rejected the input file before execution')
             return list(openai_responses.results(files, manifest).values())
 
         remote = self._get('/' + _remote_id(remote_id)).json()
@@ -391,22 +417,28 @@ class BatchQueue:
         return lines
 
     def _record_openai(self, conn, item, line):
+        from toronto_bids.extract import EXTRACTION_SCHEMA
+
+        status = 'uncertain'
         result, error = line.get('response'), line.get('error')
         message = result.get('body') if isinstance(result, dict) and result.get('status_code') == 200 else None
         try:
             if not result and isinstance(error, dict) and error.get('code') == 'batch_expired':
                 self.budget.settle(item['reservation'], 0, 'rejected', conn=conn)
+                status = 'failed'
                 raise ValueError('OpenAI batch request expired')
             if error or not isinstance(message, dict):
                 raise ValueError('OpenAI request failed with unknown billing')
             charge = openai_responses.charge(message, batch=True)
             self.budget.settle(item['reservation'], charge, 'reported', message['usage'], conn=conn)
-            data = openai_responses.parse_response(message)
+            status = 'failed'
+            data = openai_responses.parse_response(message, schema=EXTRACTION_SCHEMA)
         except (ValueError, TypeError, AttributeError) as exc:
-            conn.execute(f"UPDATE {self._job} SET status='failed',error=? WHERE id=?", (str(exc), item['job']))
+            conn.execute(f"UPDATE {self._job} SET status=?,error=? WHERE id=?", (status, str(exc), item['job']))
         else:
-            conn.execute(f"UPDATE {self._job} SET status='ready',result=?,error=NULL WHERE id=?",
-                         (_json(data), item['job']))
+            saved = _json(data)
+            conn.execute(f"UPDATE {self._job} SET status='ready',result=?,result_sha256=?,error=NULL WHERE id=?",
+                         (saved, _sha(saved), item['job']))
 
     def _record(self, conn, item, line):
         row = conn.execute(f'SELECT * FROM {self._job} WHERE id=?', (item['job'],)).fetchone()
@@ -451,7 +483,11 @@ class BatchQueue:
         conn = self._connect()
         errors = []
         try:
-            for batch in conn.execute(f"SELECT * FROM {self._submission} WHERE status IN ('submitting','uncertain','submitted') ORDER BY created_at").fetchall():
+            active = f"SELECT * FROM {self._submission} WHERE status IN ('uploading','submitting','uncertain','submitted')"
+            for batch in conn.execute(active + ' ORDER BY created_at').fetchall():
+                if batch['status'] == 'uploading':
+                    errors.append(f"Input upload {batch['id']} incomplete. After interruption use recover-upload")
+                    continue
                 if not batch['remote_id']:
                     errors.append(f"Submission {batch['id']} has an uncertain receipt; use extraction-batches attach")
                     continue
@@ -468,7 +504,12 @@ class BatchQueue:
                         for line in lines:
                             self._record(conn, manifest[line['custom_id']], line)
                         conn.execute(f"UPDATE {self._submission} SET status='ended',error=NULL WHERE id=?", (batch['id'],))
-                except (ValueError, TypeError, httpx.HTTPError) as exc:
+                except _InvalidBatchFile as exc:
+                    with conn:
+                        conn.execute('BEGIN IMMEDIATE')
+                        self._reject_before_execution(conn, batch['id'], 'submitted', str(exc))
+                    errors.append(f"{batch['id']}: {exc}")
+                except (AttributeError, KeyError, ValueError, TypeError, httpx.HTTPError) as exc:
                     errors.append(f"{batch['id']}: {exc}")
                     with conn:
                         conn.execute(f'UPDATE {self._submission} SET error=? WHERE id=?', (str(exc), batch['id']))
@@ -476,9 +517,55 @@ class BatchQueue:
             failures = conn.execute(f"SELECT COUNT(*) FROM {self._job} WHERE status='failed' AND version=?", (EXTRACTOR_VERSION,)).fetchone()[0]
             if failures:
                 errors.append(f'{failures} batch request(s) failed; inspect extraction-batches status and retry')
+            uncertain = conn.execute(f"SELECT COUNT(*) FROM {self._job} WHERE status='uncertain'").fetchone()[0]
+            if uncertain:
+                errors.append(f'{uncertain} batch request(s) require billing and receipt review')
             return {'cached': imported, 'errors': errors, 'queue': self.status()}
         finally:
             conn.close()
+
+    def _reject_before_execution(self, conn, key, state, reason):
+        """Release a verified non-execution once. Caller owns the write transaction."""
+        cursor = conn.execute(f"UPDATE {self._submission} SET status='rejected',error=? WHERE id=? AND status=?",
+                              (reason, key, state))
+        if cursor.rowcount != 1:
+            raise ValueError('Submission is no longer recoverable')
+        saved = conn.execute(f"SELECT manifest FROM {self._submission} WHERE id=?", (key,)).fetchone()
+        jobs = conn.execute(f"SELECT * FROM {self._job} WHERE submission=?", (key,)).fetchall()
+        expected = {_sha(key + job['id']): {'job': job['id'], 'reservation': job['reservation']} for job in jobs}
+        if not jobs or json.loads(saved['manifest']) != expected:
+            raise ValueError('Jobs differ from the reserved submission')
+        for job in jobs:
+            if job['status'] not in ('submitted', 'submitting'):
+                raise ValueError('Unexpected job state during recovery')
+            conn.execute(f"UPDATE {self._job} SET status='failed',error=? WHERE id=?", (reason, job['id']))
+            self.budget.settle(job['reservation'], 0, 'rejected', conn=conn)
+
+    def recover_upload(self, local_id):
+        """Fence off an interrupted upload before a create operation could start."""
+        if self.provider != 'openai':
+            raise ValueError('Only an interrupted OpenAI upload can be recovered here')
+        conn = self._connect()
+        try:
+            with conn:
+                conn.execute('BEGIN IMMEDIATE')
+                row = conn.execute(f"SELECT * FROM {self._submission} WHERE id=?", (local_id,)).fetchone()
+                if not row or row['input_file_id'] or row['remote_id']:
+                    raise ValueError('Cannot release a possible batch creation')
+                self._reject_before_execution(conn, local_id, 'uploading', 'Input upload interrupted')
+        finally:
+            conn.close()
+
+    def _ordered_jobs(self, conn, keys, version):
+        jobs = [conn.execute(f'SELECT * FROM {self._job} WHERE id=?', (key,)).fetchone() for key in keys]
+        if any(job is None or job['version'] != version
+               or _job_key(version, json.loads(job['body'])) != job['id'] for job in jobs):
+            raise ValueError('Missing or incompatible batch request')
+        if self.provider == 'openai' and any(
+                job['status'] == 'ready' and (not job['result'] or _sha(job['result']) != job['result_sha256'])
+                for job in jobs):
+            raise ValueError('Stored answer differs from the verified batch result')
+        return jobs
 
     def _import(self, conn, archive, errors):
         imported = 0
@@ -494,9 +581,7 @@ class BatchQueue:
                 # A restored archive may lack the results of unacknowledged jobs.
                 if doc['status'] == 'cached' and is_extracted(archive, doc['sha256'], doc['version']):
                     continue
-                jobs = [conn.execute(f'SELECT * FROM {self._job} WHERE id=?', (key,)).fetchone() for key in keys]
-                if any(row is None or row['version'] != doc['version'] for row in jobs):
-                    raise ValueError('Missing or incompatible batch job')
+                jobs = self._ordered_jobs(conn, keys, doc['version'])
                 if any(row['status'] != 'ready' for row in jobs):
                     if doc['status'] == 'cached':
                         raise ValueError('Incomplete batch results for missing cache entry')
@@ -567,9 +652,8 @@ class BatchQueue:
     def _verify_cached(self, conn, doc, keys, archive):
         # The archive cache intentionally outlives a provider change. A competing
         # answer must survive, but cannot satisfy this publication handoff.
-        jobs = [conn.execute(f'SELECT * FROM {self._job} WHERE id=?', (key,)).fetchone() for key in keys]
-        if any(job is None or job['status'] != 'ready' or job['version'] != doc['version']
-               or _job_key(job['version'], json.loads(job['body'])) != job['id'] for job in jobs):
+        jobs = self._ordered_jobs(conn, keys, doc['version'])
+        if any(job['status'] != 'ready' for job in jobs):
             raise ValueError('Missing or incompatible batch job')
         cached = get_extraction(archive, doc['sha256'], doc['version'])
         if cached is None or _json(json.loads(cached)) != _json(self._merge(jobs)):
@@ -608,11 +692,10 @@ class BatchQueue:
 
 
 class BatchExtractionClient:
-    def __init__(self, *, provider='anthropic', **kwargs):
+    def __init__(self, *, provider=None, **kwargs):
         from toronto_bids.openai_client import OpenAIExtractionClient
         client = {'openai': OpenAIExtractionClient, 'anthropic': ClaudeExtractionClient}
-        if provider not in client:
-            raise ValueError(f'Unsupported batch provider: {provider}')
+        provider = _batch_provider(provider)
         self.client = client[provider](**kwargs)
         if len(self.client.models) != 1:
             raise ValueError('Batch extraction requires exactly one configured model')

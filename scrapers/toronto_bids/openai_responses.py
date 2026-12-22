@@ -62,22 +62,52 @@ def charge(response, *, batch):
         raise ValueError("Missing OpenAI usage")
     inputs, outputs = usage.get("input_tokens"), usage.get("output_tokens")
     details = usage.get("input_tokens_details")
-    reasoning = (usage.get("output_tokens_details") or {}).get("reasoning_tokens", 0)
+    output_details = usage.get("output_tokens_details", {})
+    if not isinstance(output_details, dict):
+        raise ValueError("Malformed OpenAI output token details")
+    reasoning = output_details.get("reasoning_tokens", 0)
+    if not isinstance(details, dict):
+        raise ValueError("Missing OpenAI input token details")
+    split = details.get("cache_write_tokens_details")
+    if split is not None and (not isinstance(split, dict) or any(
+            type(split.get(k)) is not int or split[k] != 0 for k in ("ttl_30m_tokens", "ttl_12h_tokens"))):
+        raise ValueError("Unexpected OpenAI cache writes")
     if (type(inputs) is not int or not 0 < inputs <= 922_000
             or type(outputs) is not int or not 0 <= outputs <= MAX_OUTPUT
             or type(reasoning) is not int or not 0 <= reasoning <= outputs
-            or usage.get("total_tokens") != inputs + outputs
-            or not isinstance(details, dict)
-            or details.get("cached_tokens") != 0 or details.get("cache_write_tokens", 0) != 0):
+            or type(usage.get("total_tokens")) is not int or usage["total_tokens"] != inputs + outputs
+            or any(type(details.get(k)) is not int or details[k] != 0
+                   for k in ("cached_tokens", "cache_write_tokens"))):
         raise ValueError("Inconsistent OpenAI usage or unexpected cache activity")
     return _cost(inputs, outputs, batch=batch)
 
 
-def parse_response(response):
+def _matches(value, schema):
+    """Only the strict extraction schema subset (closed objects with all fields required)."""
+    if "anyOf" in schema:
+        return any(_matches(value, variant) for variant in schema["anyOf"])
+    types = schema["type"]
+    if isinstance(types, str):
+        types = [types]
+    kind = {str: "string", int: "integer", bool: "boolean", type(None): "null",
+            list: "array", dict: "object"}.get(type(value))
+    if kind not in types or ("enum" in schema and value not in schema["enum"]):
+        return False
+    if kind == "object":
+        fields = schema["properties"]
+        return (value.keys() == fields.keys()
+                and all(_matches(value[key], rule) for key, rule in fields.items()))
+    if kind == "array":
+        return all(_matches(item, schema["items"]) for item in value)
+    return True
+
+
+def parse_response(response, *, schema):
     from toronto_bids.extract import validate_extraction
 
     if (response.get("status") != "completed" or response.get("error")
-            or response.get("incomplete_details") or not response.get("id")):
+            or response.get("incomplete_details") or not isinstance(response.get("id"), str)
+            or not response["id"].strip()):
         raise ValueError("Incomplete OpenAI response")
     output = response.get("output")
     if not isinstance(output, list) or any(not isinstance(o, dict) for o in output):
@@ -90,7 +120,10 @@ def parse_response(response):
     if (not isinstance(blocks, list) or len(blocks) != 1 or not isinstance(blocks[0], dict)
             or blocks[0].get("type") != "output_text" or not isinstance(blocks[0].get("text"), str)):
         raise ValueError("Refused or malformed OpenAI extraction")
-    return validate_extraction(json.loads(blocks[0]["text"]))
+    value = json.loads(blocks[0]["text"])
+    if not _matches(value, schema):
+        raise ValueError("OpenAI response does not satisfy the submitted extraction schema")
+    return validate_extraction(value)
 
 
 # Persist file and batch receipts separately. Only ever use generated URL paths.

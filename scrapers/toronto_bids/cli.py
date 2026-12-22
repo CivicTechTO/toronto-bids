@@ -140,7 +140,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch = sub.add_parser("extraction-batches", help="Manage the selected provider's extraction batches")
     p_batch.add_argument(
         "action",
-        choices=["status", "submit", "collect", "refresh", "acknowledge", "attach", "retry", "list-remote"],
+        choices=["status", "submit", "collect", "refresh", "acknowledge", "attach", "recover-upload", "retry", "list-remote"],
     )
     p_batch.add_argument("ids", nargs="*", help="attach: LOCAL_ID REMOTE_ID; retry: JOB_ID")
     p_batch.add_argument("--manifest", help="Publication handoff file for refresh/acknowledge")
@@ -844,6 +844,11 @@ def _cmd_extraction_batches(args) -> int:
                 raise ValueError("attach requires LOCAL_ID REMOTE_ID")
             queue.attach(*args.ids)
             print("Receipt attached; run extraction-batches collect")
+        elif args.action == "recover-upload":
+            if len(args.ids) != 1:
+                raise ValueError("recover-upload requires LOCAL_ID")
+            queue.recover_upload(args.ids[0])
+            print("Unsubmitted upload released. Retry individual jobs explicitly.")
         elif args.action == "retry":
             if len(args.ids) != 1:
                 raise ValueError("retry requires JOB_ID")
