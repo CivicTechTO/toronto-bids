@@ -24,6 +24,8 @@ RELEASE = "11a81053b354153d19c84fffff9a82f7c7038917192314f164ac9c5d80b0db41"
 DEC_22_RELEASE = "4bdd90cb69efa39468f1490a69cd0b33e36fc656bef09e95b6199f2301096e53"
 DEC_22_REPORT = "4a4be7c820050ff91bf812d58d2c1b4a54dd6b59b7661a605b13ef54acabf3bc"
 SUPPLEMENT = "823ba40660cf5b67d931df874139d5c32fe981781c73a052e733bd764633d6f0"
+HOUSING = "65995fdbe11392dc5ece84f43f3de78913e6ceaf4a3aee78beb103927cc9a7ac"
+HOUSING_REPORT = "243e3c30ab10498e375f8dc0f3b4d7cc1c0d511457d4db1b997b7a62b043de77"
 REPORT = "89dd15c8e586b82b59f9411be0f224295f09b811378839a12fe4a885918c10a3"
 REGISTER = "d4794baf2464d319035cf77d81cf1e9dbda6de10627c464df19c836ef3f73568"
 
@@ -48,6 +50,22 @@ def supplement():
     path = BASE / "runtime-count-reviews-2026-12-22.json"
     check_file(path, SUPPLEMENT)
     return load_count_reviews([path])
+
+
+def housing_reviews():
+    path = BASE / "housing-count-reviews-2026-12-22.json"
+    check_file(path, HOUSING)
+    return load_count_reviews([path])
+
+
+def add_housing_pages(proofs, reviews):
+    """Check the quoted rows and companion reports against the physical pages too."""
+    for review in reviews.values():
+        for source in (review, review.get("supporting_report")):
+            if source:
+                proof = proofs.setdefault(source["document_sha256"], {"passages": [], "images": {}})
+                for page, quote in zip(source["evidence_pages"], source["evidence"], strict=True):
+                    proof["passages"].append((page, " ".join(quote.split())))
 
 
 def original(conn, url):
@@ -193,6 +211,13 @@ def physical(path, sha, proof):
     return len(layout)
 
 
+def checked_report(conn, decisions, expected):
+    report = count_discrepancy_report(conn, reviews=decisions)
+    encoded = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode()
+    require(digest(encoded) == expected, f"Different count report, expected {expected}")
+    return report
+
+
 def inventory(book, decisions):
     """Map both audits and the hold register to the original PDFs, including companion reports."""
     files = defaultdict(set)
@@ -213,31 +238,37 @@ def main():
     parser.add_argument("database", type=Path, help="Public bids.sqlite for the selected date")
     parser.add_argument("--through", choices=["2026-12-18", "2026-12-22"], default="2026-12-18",
                         help="Release and review cutoff. Defaults to the original December 18 audit.")
+    parser.add_argument("--housing", action="store_true", help="Apply the additional December 22 Housing reviews")
     parser.add_argument("--pdf-dir", type=Path, help="Check original <sha256>.pdf files with Poppler")
     parser.add_argument("--csv", type=Path, help="Write a new CSV for review, one row per unresolved key")
     parser.add_argument("--sources", type=Path, help="Write an inventory of original PDF digests and URLs")
     args = parser.parse_args()
 
+    if args.housing and args.through != "2026-12-22":
+        parser.error("--housing requires --through 2026-12-22")
     latest = args.through == "2026-12-22"
     check_file(args.database, DEC_22_RELEASE if latest else RELEASE)
     book = register()
     decisions = load_count_reviews([BASE / f"runtime-count-reviews-2026-12-{d}.json" for d in (17, 18)])
     with closing(sqlite3.connect(args.database.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)) as conn:
-        report = count_discrepancy_report(conn, reviews=decisions)
-        require(digest((json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode()) == REPORT,
-                "Different count report")
+        report = checked_report(conn, decisions, REPORT)
         rows, proofs = verify(conn, book, report)
         require(len(rows) == len({r["review_key"] for r in rows}) == 1080, "Incomplete hold register")
         if latest:
-            extra = supplement()
-            require(not decisions.keys() & extra.keys(), "A December 22 review replaces an earlier decision")
-            decisions.update(extra)
-            updated = count_discrepancy_report(conn, reviews=decisions)
-            require(digest((json.dumps(updated, indent=2, ensure_ascii=False) + "\n").encode()) == DEC_22_REPORT,
-                    "Different December 22 count report")
+            supplements = [(supplement(), DEC_22_REPORT)]
+            if args.housing:
+                housing = housing_reviews()
+                supplements.append((housing, HOUSING_REPORT))
+            for extra, expected in supplements:
+                require(decisions.keys().isdisjoint(extra), "A supplement replaces an earlier decision")
+                decisions.update(extra)
+                updated = checked_report(conn, decisions, expected)
             rows = remaining(rows, report, updated)
             report = updated
     require(len(proofs) == 466, "Incomplete original document inventory")
+    if args.housing:
+        add_housing_pages(proofs, housing)
+        require(len(proofs) == 467, "Incomplete Housing document inventory")
 
     if args.pdf_dir:
         def check(sha):
@@ -245,7 +276,7 @@ def main():
 
         with ThreadPoolExecutor(max_workers=3) as pool:
             n = sum(pool.map(check, proofs))
-        require(n == 13176, "Different physical page count")
+        require(n == (13182 if args.housing else 13176), "Different physical page count")
         print(f"Verified text and raster citations across {n} pages in {len(proofs)} original PDFs.")
     if args.sources:
         files = inventory(book, decisions)
