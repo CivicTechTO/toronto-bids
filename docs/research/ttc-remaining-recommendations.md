@@ -2,6 +2,8 @@
 
 In the [285-case review](issue-382-ttc.md#the-12-recommendations-wholly-withheld), 12 calls still have no confirmed award, amendment or cancellation. All 12 staff PDFs matched their December 18 SHA-256 values. The public copy has 75 bid observations across these calls. The [data-entry schedule](ttc-changes.md#data-entry-recruiting-services) separates four combined rows by lot, bringing the reviewed count to **79 observations**, including four explicit non-responses. Both replay orders preserve the original bidder IDs. The figures below describe the reports and leave the award amounts and dates unset.
 
+The [December 22 cross-check](ttc-december-cross-checks.md) identifies the separate 2007 cable cancellation and explains why later records still leave all 12 recommendations open.
+
 ## Notices of delegated awards
 
 Ten reports identify delegated decisions. A motion to receive a notice confirms receipt. To release these cases, look for the signed authorization or a separate record identifying the same supplier and contract, such as a change order, contract history or performance certificate.
