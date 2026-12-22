@@ -88,3 +88,49 @@ def test_file_or_manifest_change_fails_before_success(records, tmp_path, monkeyp
         path.write_bytes(data)
     with pytest.raises((ValueError, FileNotFoundError)):
         bt.verify_snapshot(path)
+
+
+def baseline(root, rows, monkeypatch, slug="trca"):
+    path = snapshot(root, [dict(r, buyer_slug=slug) for r in rows], monkeypatch)
+    _, count, digest = path.stem.rsplit("-", 2)
+    return path.rename(path.with_name(f"{slug}-20010101T000000Z-{count}-{digest}.sha256"))
+
+
+def test_compare_snapshots_keeps_distinct_listings_with_a_shared_reference(records, monkeypatch, tmp_path, capsys):
+    old = baseline(tmp_path, records, monkeypatch)
+    changed = dict(records[0], Status="Awarded", DateClosing="2027-01-26")
+    new = dict(records[1], Id="00000000-0000-4000-8000-000000000003")
+    current = snapshot(tmp_path, [new, changed], monkeypatch)
+    database = tmp_path / "later.sqlite"
+    with db.connect(database) as conn:
+        db.init_db(conn)
+        bt.store_listings(conn, [new, changed], bt.seed_buyers(conn))
+    args = ["verify-bids-tenders", str(current), "--compare", str(old), "--database", str(database)]
+    assert cli.main(args) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["listings"] == report["baseline"]["listings"] == 2
+    assert report["references"] == report["baseline"]["references"] == 1
+    assert report["baseline"]["sha256"] == hashlib.sha256(old.read_bytes()).hexdigest()
+    assert report["added"] == [bt.parse_listing(new, 0).portal_url]
+    assert report["removed"] == [bt.parse_listing(records[1], 0).portal_url]
+    assert report["changed"] == {bt.parse_listing(changed, 0).portal_url: {
+        "status": {"before": "Closed", "after": "Awarded"},
+        "closing_date": {"before": None, "after": "2027-01-26"},
+    }}
+    (tmp_path / old.read_text().splitlines()[0].split()[1]).write_bytes(b"tampered")
+    assert cli.main(args) == 1
+    captured = capsys.readouterr()
+    assert not captured.out and "digest" in captured.err
+
+
+def test_compare_snapshots_requires_same_buyer_and_an_earlier_capture(records, monkeypatch, tmp_path):
+    zoo = baseline(tmp_path, records, monkeypatch, "toronto-zoo")
+    early = baseline(tmp_path, records, monkeypatch)
+    late = snapshot(tmp_path, list(reversed(records)), monkeypatch)
+    with pytest.raises(ValueError, match="buyer"):
+        bt.verify_snapshot(late, compare=zoo)
+    for path in (late, early):
+        with pytest.raises(ValueError, match="earlier"):
+            bt.verify_snapshot(early, compare=path)
+    report = bt.verify_snapshot(late, compare=early)
+    assert not any(report[key] for key in ("added", "removed", "changed"))

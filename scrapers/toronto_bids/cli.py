@@ -84,6 +84,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_verify = sub.add_parser("verify-bids-tenders", help="Verify a completed public listing snapshot offline")
     p_verify.add_argument("manifest", type=Path)
+    p_verify.add_argument("--compare", type=Path, metavar="EARLIER", help="Compare with an earlier verified capture")
     p_verify.add_argument("--database", type=Path, help="Also compare with a saved SQLite release read-only")
 
     sub.add_parser("backfill-portal-metadata", help="Fill missing buyer labels and result notices from held portal responses")
@@ -533,7 +534,7 @@ def _cmd_verify_snapshot(args) -> int:
     from toronto_bids.sources.bids_tenders import verify_snapshot
 
     try:
-        print(json.dumps(verify_snapshot(args.manifest, args.database), indent=2))
+        print(json.dumps(verify_snapshot(args.manifest, args.database, compare=args.compare), indent=2))
         return 0
     except (OSError, ValueError, TypeError, OverflowError, sqlite3.Error) as exc:
         print(f"Snapshot verification failed: {exc}", file=sys.stderr)
