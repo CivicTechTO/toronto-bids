@@ -497,3 +497,13 @@ def test_library_calls_bind_to_the_application_link_and_preserve_both_deadlines(
             "SELECT closing_date FROM portal_listing WHERE portal_url LIKE '%/106169'"
         ).fetchone()[0] == "2026-06-08T04:00:00+00:00"
     assert not library["bids"] and not library["awards"]
+
+
+def test_civic_innovation_register_preserves_two_distinct_source_files():
+    from toronto_bids.sources.bonfire_publishers import FILES
+
+    versions = [record for record in FILES if record["opportunity"].endswith("/106169")]
+    assert len(versions) == 2
+    assert {record["closing_date"] for record in versions} == {"2026-06-08T04:00:00+00:00"}
+    assert len({record["sha256"] for record in versions}) == 2
+    assert {record["reference"] for record in versions} == {"IIR-ACD-2026"}
