@@ -547,6 +547,32 @@ def test_same_supplier_and_count_cannot_exchange_calls_within_one_report(conn):
     assert [row["review_key"] for row in report["findings"] if not row["resolved"]] == [keys[3]]
 
 
+@pytest.mark.parametrize(("count", "price"), [(6, "$100"), (16, "$10"), (7, "$10")])
+def test_same_bidder_on_one_call_cannot_clear_a_different_site(conn, count, price):
+    # The reference, vendor and amount or count repeat across two site rows.
+    rows = ["RFQ 42   Supplier Ltd.   6  4  $10   York",
+            f"RFQ 42   Supplier Ltd.   {count}  6  {price}   Weston"]
+    header = "RFX      Vendor          Bids Submitted   Envelopes Opened   Price   Site"
+    text = "\n".join([header, *rows])
+    first = dict(extraction()["contracts"][0], reference="RFQ 42", declared_submissions=6)
+    second = dict(first, declared_submissions=count, bids=[dict(first["bids"][0], amount_raw=price)])
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash',?)", (text,))
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps({"contracts": [first, second]}))
+    keys = [f["review_key"] for f in count_discrepancy_report(conn)["findings"]]
+
+    def review(i):
+        return dict(disposition="published_subset", reason="Only the selected firm is named for this site.",
+                    named_bidder="Supplier Ltd.", evidence=[rows[i]], evidence_pages=[1],
+                    vendor_column=dict(page=1, first_line=i + 2, last_line=i + 2, start=9, stop=22),
+                    text_sha256=digest(text.encode()))
+
+    reviews = {k: review(i) for i, k in enumerate(keys)}
+    assert count_discrepancy_report(conn, reviews=reviews)["unresolved"] == 0
+    swapped = count_discrepancy_report(conn, reviews={keys[0]: review(1), keys[1]: review(0)})
+    assert not swapped["malformed"]
+    assert swapped["unresolved"] == 2
+
+
 def test_reference_can_wrap_inside_one_quote_but_must_identify_the_vendor_row():
     text = "RFP 42-  Firm Ltd.\nPP       \nRFP 73   Firm Ltd."
     contract = {"reference": "RFP 42-PP", "bids": [{"supplier_name": "Firm Ltd."}]}

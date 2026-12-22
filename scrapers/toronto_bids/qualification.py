@@ -615,7 +615,18 @@ def _quotes_reference(reference, quote):
     return bool(wanted)
 
 
-def _wrapped_vendor(review, text, reference):
+def _row_count(header, cells, declared):
+    if declared is None:
+        return True
+    # In Housing tables the number of envelopes opened follows the number
+    # submitted. Matching only the second cell can credit the wrong site.
+    if {"submitted", "envelopes", "opened"} <= set(header.casefold().split()):
+        return any(first == str(declared) and second.isdecimal() and int(second) <= declared
+                   for first, second in zip(cells, cells[1:]))
+    return str(declared) in cells
+
+
+def _wrapped_vendor(review, text, reference, contract):
     """Read the named supplier from a quoted row of a fixed-width PDF transcript."""
     column = review["vendor_column"]
     if not isinstance(column, dict) or not review.get("text_sha256") or not review.get("evidence_pages"):
@@ -631,10 +642,17 @@ def _wrapped_vendor(review, text, reference):
     if not 1 <= first <= last <= len(lines):
         return False
     row = lines[first - 1:last]
-    return ((not reference or _quotes_reference(reference, " ".join(row)))
+    # A vendor can win several sites under the same number. Keep this row's
+    # count and any quoted price together, including when the name wraps.
+    quote = _text(" ".join(row))
+    count = contract.get("declared_submissions")
+    price = contract["bids"][0].get("amount_raw")
+    return (_row_count(" ".join(lines[:first - 1]), quote.split(), count)
+            and (price is None or f" {_text(price)} " in f" {quote} ")
+            and (not reference or _quotes_reference(reference, quote))
             and _text(" ".join(line[start:stop] for line in row)) == review.get("named_bidder")
-            and any(p == page and _text(quote) == _text(" ".join(row))
-                    for p, quote in zip(review["evidence_pages"], review["evidence"])))
+            and any(p == page and _text(q) == quote
+                    for p, q in zip(review["evidence_pages"], review["evidence"])))
 
 
 def _minutes_evidence(review, text, url, parent):
@@ -769,7 +787,7 @@ def count_review_resolved(review, text, *, contract=None, multiple_contracts=Fal
                 or [b["supplier_name"] for b in contract.get("bids", [])] != names):
             return False
         if "vendor_column" in review:
-            return _wrapped_vendor(review, text, reference)
+            return _wrapped_vendor(review, text, reference, contract)
         return all(any(_page_contains(q, name) for q in quotes) for name in names)
     return True
 
