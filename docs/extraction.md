@@ -26,6 +26,8 @@ Synchronous OpenAI Flex remains the default. To queue future nightly work with t
 
 OpenAI sends one JSONL input file to `/v1/files` and submits a 24-hour job for `/v1/responses`. Each request uses the production prompt and ordered JSON schema. The qualification experiment on the separate branch does not change these. `TB_OPENAI_SERVICE_TIER` selects a tier for synchronous calls. Batch uses its own [half-price schedule](https://developers.openai.com/api/docs/pricing/). The Flex and Batch discounts do not combine. Explicit caching with no breakpoints disables reads and writes in the batch. The collector requests a two-day expiry for each uploaded and generated file. Preserve the local receipts and [review provider retention](https://developers.openai.com/api/docs/guides/your-data/) before submitting documents.
 
+The OpenAI collector checks that the returned reasoning effort matches the saved request before caching an answer. Duplicate fields in a receipt, result row or extraction make the result ambiguous. A document needs all its chunks to pass. An unreadable result file leaves its reservations outstanding. If usage is known for a malformed answer, the collector records the charge and withholds the answer. Unicode separators inside JSON strings stay inside that record.
+
 Anthropic Message Batches remain available with `TB_LLM_PROVIDER=anthropic` and `TB_CLAUDE_MODE=batch`. OpenRouter has no batch mode. Each direct provider has independent job, submission and document tables inside the existing private `llm-usage.sqlite`. Both charge the same spending ledger. A switch leaves older work in its own queue. Use the corresponding provider setting for every command, including recovery and publication acknowledgement.
 
 ### Operating the queue
