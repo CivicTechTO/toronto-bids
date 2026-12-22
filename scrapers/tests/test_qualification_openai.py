@@ -11,7 +11,7 @@ from toronto_bids.qualification import digest, identity, qualification_report
 from toronto_bids.qualification_candidate import (
     CANDIDATE_SCHEMA, prepare_candidate_campaign, summarize_candidate_campaign,
 )
-from toronto_bids.qualification_trials import collect_batch, run_sync, submit_batch
+from toronto_bids.qualification_trials import CampaignBudget, collect_batch, run_sync, submit_batch
 
 
 @pytest.fixture
@@ -47,7 +47,10 @@ def _prepare(tmp_path, *, counts=False):
     })))
     manifest = prepare_candidate_campaign(cohort, tmp_path, provider='openai', campaign_id='offline')
     paths = [tmp_path / p for p in manifest['run_paths']]
-    return paths, UsageBudget(tmp_path / 'ledger.sqlite', '6')
+    path = tmp_path / 'ledger.sqlite'
+    assert not path.exists()
+    UsageBudget(path, '6')._connect().close()
+    return paths, CampaignBudget(path, '6', 'offline', '6')
 
 
 def ledger(budget):
@@ -68,7 +71,7 @@ def response(key='1'):
 
 def test_prepare_and_score_independent_openai_repeats(campaign, tmp_path):
     paths, budget = campaign
-    assert len(paths) == 4 and not budget.path.exists()
+    assert len(paths) == 4 and not ledger(budget)
     data = [json.loads(p.read_text()) for p in paths]
     assert [t['mode'] for t in data] == ['sync', 'sync', 'batch', 'batch']
     requests = [t['attempts']['a']['provenance'] for t in data]
@@ -156,15 +159,14 @@ def test_changed_openai_body_refused_even_with_replaced_digest(campaign, field):
     with httpx.Client(transport=httpx.MockTransport(lambda r: pytest.fail('dispatched'))) as http:
         with pytest.raises(ValueError, match='changed'):
             run_sync(paths[0], budget=budget, api_key='example', http=http)
-    assert not budget.path.exists()
+    assert not ledger(budget)
 
 
 def test_campaign_limit_includes_uncertain_reservations_and_survives_restart(campaign, tmp_path):
-    from toronto_bids.qualification_trials import CampaignBudget
     from toronto_bids.llm_budget import BudgetExceeded
 
     paths, shared = campaign
-    shared.reserve("historic-model", 2_000_000)
+    UsageBudget(shared.path, '6').reserve("historic-model", 2_000_000)
     budget = CampaignBudget(shared.path, "6", "offline", "0.21")
     with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(503))) as http:
         with pytest.raises(httpx.HTTPStatusError):
@@ -367,6 +369,7 @@ def test_cli_prepares_offline_and_requires_a_campaign_cap_for_dispatch(tmp_path,
     demo = json.loads((tmp_path / 'demo' / 'demo-sync-1.json').read_text())
     assert demo['provider'] == 'openai'
     assert demo['attempts'] == json.loads(paths[0].read_text())['attempts']
+    budget.path = tmp_path / 'empty.sqlite'
     budget.path.touch()
     with pytest.raises(SystemExit):
         main(['sync', trials[0], '--ledger', str(budget.path), '--limit', '1'])
@@ -418,7 +421,7 @@ def test_frozen_trial_membership_is_checked_before_charging(campaign, mutation):
     with httpx.Client(transport=httpx.MockTransport(lambda r: pytest.fail('call'))) as http:
         with pytest.raises(ValueError, match='changed'):
             run_sync(paths[0], http=http, api_key='test', budget=budget)
-    assert not budget.path.exists()
+    assert not ledger(budget)
 
 
 def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_metadata(campaign, tmp_path, capsys):
@@ -610,6 +613,7 @@ def test_cli_rejects_an_unrelated_ledger_before_writes(campaign, monkeypatch, ki
     from toronto_bids.qualification_trials import main
 
     paths, budget = campaign
+    budget.path = budget.path.with_name('unrelated.sqlite')
     with sqlite3.connect(budget.path) as db:
         if kind == 'procurement':
             db.execute('create table agency_bid(id integer primary key)')
@@ -626,10 +630,9 @@ def test_cli_rejects_an_unrelated_ledger_before_writes(campaign, monkeypatch, ki
 
 
 def test_stale_id_cannot_refund_an_unrelated_sync_hold(campaign):
-    from toronto_bids.qualification_trials import CampaignBudget
 
     paths, shared = campaign
-    shared.reserve("historic-model", 100)
+    UsageBudget(shared.path, '6').reserve("historic-model", 100)
     budget = CampaignBudget(shared.path, "6", "offline", "0.21")
     with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(503))) as http:
         opts = dict(budget=budget, api_key='test', http=http)
@@ -647,10 +650,9 @@ def test_stale_id_cannot_refund_an_unrelated_sync_hold(campaign):
 
 @pytest.mark.parametrize('change', ['duplicate', 'swapped', 'other_run', 'foreign_campaign', 'retry', 'missing'])
 def test_reservations_are_specific_to_the_trial_and_document(campaign, change):
-    from toronto_bids.qualification_trials import CampaignBudget
 
     paths, shared = campaign
-    shared.reserve('historic-model', 50)
+    UsageBudget(shared.path, '6').reserve('historic-model', 50)
     budget = CampaignBudget(shared.path, '6', 'offline', '1')
     original = paths[2].read_bytes()
     calls, client = batch_server(paths[2])
@@ -686,11 +688,10 @@ def test_reservations_are_specific_to_the_trial_and_document(campaign, change):
 
 
 def test_batch_budget_refusal_releases_only_this_attempt_then_settles_once(campaign):
-    from toronto_bids.qualification_trials import CampaignBudget
     from toronto_bids.llm_budget import BudgetExceeded
 
     paths, shared = campaign
-    shared.reserve('historic-model', 500)
+    UsageBudget(shared.path, '6').reserve('historic-model', 500)
     budget = CampaignBudget(shared.path, '6', 'offline', '0.11')
     calls, client = batch_server(paths[2])
     with client:
@@ -767,3 +768,21 @@ def test_usage_omits_unknown_reasoning_counts_and_excludes_pending_trials(campai
     assert modes['sync']['reasoning_tokens'] is None and modes['sync']['reasoning_reports'] == 0
     assert modes['batch']['responses'] == modes['batch']['total_tokens'] == 0
     assert modes['batch']['reasoning_tokens'] is None
+
+
+@pytest.mark.parametrize('action', ['sync', 'submit', 'collect'])
+def test_openai_requires_a_campaign_budget_before_network_or_local_changes(campaign, action, tmp_path):
+    paths, managed = campaign
+    path = paths[0 if action == 'sync' else 2]
+    calls, client = batch_server(path)
+    with client:
+        if action == 'collect':
+            submit_batch(path, budget=managed, api_key='test', http=client)
+            calls.clear()
+        saved = path.read_bytes()
+        budget = UsageBudget(tmp_path / 'new-ledger.sqlite', '6')
+        dispatch = dict(sync=run_sync, submit=submit_batch, collect=collect_batch)[action]
+        with pytest.raises(ValueError, match='campaign'):
+            dispatch(path, budget=budget, api_key='test', http=client)
+        assert not calls and not budget.path.exists()
+        assert path.read_bytes() == saved

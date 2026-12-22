@@ -257,6 +257,14 @@ def _load(path, mode):
     return trial
 
 
+def _for_dispatch(path, mode, budget):
+    trial = _load(path, mode)
+    if trial.get('provider') == 'openai' and (
+            not isinstance(budget, CampaignBudget) or trial['campaign'] != budget.campaign):
+        raise ValueError('OpenAI trials require the matching campaign budget')
+    return trial
+
+
 def _check_prepared(attempt):
     if (attempt.get('dispatch') != 'prepared' or attempt.get('state') != 'pending'
             or any(k in attempt for k in ('reservation', 'raw_response', 'extraction', 'charged_microdollars'))):
@@ -304,7 +312,7 @@ def _response(attempt, message, budget):
 
 @_locked
 def run_sync(path, *, budget, api_key=None, http=httpx, timeout=120, limit=None):
-    trial = _load(path, 'sync')
+    trial = _for_dispatch(path, 'sync', budget)
     openai = trial.get('provider') == 'openai'
     headers = openai_responses.api_headers(api_key) if openai else api_headers(api_key)
     url = openai_responses.BASE + '/responses' if openai else API
@@ -352,7 +360,7 @@ def _release_unsent(path, trial, budget, reserved, reason):
 
 @_locked
 def submit_batch(path, *, budget, api_key=None, http=httpx):
-    trial = _load(path, 'batch')
+    trial = _for_dispatch(path, 'batch', budget)
     openai = trial.get('provider') == 'openai'
     headers = openai_responses.api_headers(api_key) if openai else api_headers(api_key)
     if trial.get('submission'):
@@ -465,7 +473,7 @@ def _collect_openai(path, trial, budget, api_key, http):
 
 @_locked
 def collect_batch(path, *, budget, api_key=None, http=httpx):
-    trial = _load(path, 'batch')
+    trial = _for_dispatch(path, 'batch', budget)
     submission = trial['submission']
     if submission['state'] == 'ended':
         return trial
