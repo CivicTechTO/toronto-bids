@@ -12,7 +12,7 @@ Toronto Pan Am Sports Centre Inc. (TPASC) reported **two external auditor RFQs a
 
 TPASC distinguishes the Board’s multi-year procurement decisions from annual shareholder appointments. For example, [City Council’s July 2024 resolution](https://secure.toronto.ca/council/agenda-item.do?item=2024.EX16.26) reappointed the auditors until the next annual meeting or succession. [Council acted again in July 2025](https://secure.toronto.ca/council/agenda-item.do?item=2025.EX25.27). The [July 2026 reappointment](https://secure.toronto.ca/council/agenda-item.do?item=2026.EX33.22) leaves fees to the directors. These resolutions supply no date for the 2024 Board decision. The March dates in section 6 of the two overviews concern approval of financial statements.
 
-The [reviewed import](../../scrapers/toronto_bids/sources/tpasc_review.py) uses the first report page identifying each RFQ as its reference. The reports give no printed solicitation numbers, posting or closing dates, named submissions or fees. The award lines use the lot field to distinguish the three terms. All amounts remain empty. The import checks five PDF digests, existing document records and conflicting agency facts before writing. Replaying the same evidence preserves the rows and their supplier links.
+The [reviewed import](../../scrapers/toronto_bids/sources/tpasc_review.py) uses the first report page identifying each RFQ as its reference. The reports give no printed solicitation numbers, posting or closing dates, named submissions or fees. The award lines use the lot field to distinguish the three terms. All amounts remain empty. The import checks the City PDF digests, existing document records and conflicting agency facts before writing. Replaying the same evidence preserves the rows and their supplier links.
 
 ## A 2023 parking award and the proposed replacement
 
@@ -27,9 +27,25 @@ The committee instructed management to proceed with early termination and a new 
 
 For [#378](https://github.com/CivicTechTO/toronto-bids/issues/378), seek the executed 2023 agreement and its procurement identifier, any termination record and the replacement decision separately. Avoid inferring the award date from the effective date.
 
+## Food and beverage agreement
+
+The [2014 annual report, printed p. 16](https://tpasc.ca/sites/default/files/resources/tpasc_f14_annual_report_final.pdf#page=17) says TPASC signed an agreement with Aramark as its food and beverage agency of record. Record one agreement with the printed name and that page as the reference. The report identifies the first operating year. It gives no precise signing date, price, term, bid list or procurement number.
+
+The [City licence register](https://open.toronto.ca/dataset/municipal-licensing-and-standards-business-licences-and-permits/) lists ARAMARK CANADA LTD at 875 Morningside Ave under B71-4428327. October 29, 2014 and May 3, 2017 are licence dates. They do not establish the agreement dates or signatory. TPASC also identifies Team Aquatics as a tenant. The [retail fixtures RFP](https://www.merx.com/public/supplier/interception/view-notice/879553951) still lacks an identified contractor.
+
 ## Replay on a working copy
 
-The five [source PDFs](../../scrapers/toronto_bids/sources/tpasc_review.py) are listed in `REPORTS` by URL and SHA-256. Store each verified PDF at `$TB_DATA_DIR/agencies/tpasc/<sha256>.pdf`. From `scrapers/`, run `uv run --locked tb import-reviewed tpasc`. On a December 22 release copy the first run added three procurements and four award terms. A copy with the two auditor RFQs already loaded gained just the parking procurement and its award. Neither replay wrote any rows. All 47 MERX listings remained unchanged.
+The five [City PDFs](../../scrapers/toronto_bids/sources/tpasc_review.py) are listed in `REPORTS` by URL and SHA-256. Store each verified PDF at `$TB_DATA_DIR/agencies/tpasc/<sha256>.pdf`. From `scrapers/`, run `uv run --locked tb import-reviewed tpasc`. On a December 22 release copy the first run added three procurements and four award terms. A copy with the two auditor RFQs already loaded gained just the parking procurement and its award. Neither repeat wrote any rows. All 47 MERX listings remained unchanged.
+
+For the food and beverage agreement add the annual report to the same folder. The five City PDFs can still be reviewed independently. After the first import of the annual report, every replay checks that file too.
+
+```sh
+curl --fail --location --output "$TB_DATA_DIR/agencies/tpasc/9a98e85e2c11bdd51e8e64402e1491ac7b531c38a7de79ea81a8d110669f8322.pdf" \
+  'https://tpasc.ca/sites/default/files/resources/tpasc_f14_annual_report_final.pdf'
+uv run --locked tb import-reviewed tpasc
+```
+
+On a December 22 release copy, importing all six PDFs together and adding the annual report to a copy with the earlier review produced identical exports for TPASC procurement counts. Both had four procurements, five unpriced award or agreement entries, zero bids and the original 47 MERX listings. Both repeat runs added zero rows.
 
 ## MERX results still needed
 
@@ -41,5 +57,9 @@ On December 17, 2026, we matched all 47 listing URLs, MERX IDs, printed referenc
 | [LED retrofit, 0000263056](https://www.merx.com/torontopanamsportscentre/solicitations/LED-Sport-Lighting-Retrofit-Project/0000263056) | [Musco](https://www.musco.com/project/toronto-pan-am-sports-centre/) reports that TPASC selected its lighting in a 2024 public tender. The pool and field house scope matches. [TPASC, p. 12](https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-257056.pdf#page=12) confirms the September 7 unveiling in the competition pool. | Musco gives no reference or legal prime contractor. TPASC’s [capital request, item 1](https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-247106.pdf#page=1) gives a $1,675,000 budget. The contract price remains unknown. |
 | [Clinic qualifications, 0000257068](https://www.merx.com/torontopanamsportscentre/solicitations/SPORTS-INJURY-CLINIC-BUSINESS-OPPORTUNITY-REQUEST-FOR-QUALIFICATIONS/0000257068) | [TPASC, p. 11](https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-257056.pdf#page=11) confirms Athlete’s Care opened in December 2024. The [operating budget, p. 1](https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-247105.pdf#page=1) treats the clinic as revenue. | The RFQ describes a multiphase process. Ask for qualification results and any later operating agreement separately. |
 | [Competition pool deck, 0000242120](https://www.merx.com/torontopanamsportscentre/solicitations/Swimming-Pool-Deck-Regrouting/0000242120) | The [2024 dive pool RFP](https://www.merx.com/torontopanamsportscentre/solicitations/Dive-Pool-Tile-Grout-Projects-RFP/0000264497) confirms the adjoining competition pool deck was regrouted in 2023. | It gives no contractor, bids or price. Preserve the two projects separately. |
+
+The [2014 report, printed p. 15](https://tpasc.ca/sites/default/files/resources/tpasc_f14_annual_report_final.pdf#page=16) assigns cleaning, security, grounds and snow, waste, pest control and mechanical maintenance to Building Operations. This identifies a department for seven of the [14 legacy notices](merx-publication-gaps.md#toronto-pan-am-sports-centre-14), including both grounds cycles. The [expense statement, printed p. 10](https://tpasc.ca/sites/default/files/resources/tpasc_f14_annual_report_final.pdf#page=11) combines contracted services. It cannot establish a price per call.
+
+The [2023 annual report, p. 3](https://tpasc.ca/sites/default/files/resources/web_2023_tpasc_annual_report.pdf#page=3) records completion of Fitness Centre and Field House work in December. The [flooring](https://www.merx.com/torontopanamsportscentre/solicitations/2023-Fitness-Center-Re-Flooring-RFP/0000248954), [curtains](https://www.merx.com/torontopanamsportscentre/solicitations/Field-House-Curtains-Replacement-Project/0000250706), [cardio](https://www.merx.com/torontopanamsportscentre/solicitations/Fitness-Centre-Cardio-Equipment-Order/0000256350) and [strength](https://www.merx.com/torontopanamsportscentre/solicitations/Fitness-Centre-Strength-Equipment-Order/0000256298) calls still need individual decisions. Keep the two equipment references separate.
 
 For a publisher export, pair each MERX ID and URL with the printed solicitation number, title and dates. Preserve leading zeros and literal references such as `09/20/20234` on the 2023 cardio equipment notice. Request any cancellation or reissue, the public submission register and prices by lot, and the decision record with legal recipient, award date, approved amount and term. For the two audit RFQs, request the original references, evaluated quotes and the 2024 Board decision separately. Exclude personal contacts, signatures and account data.
