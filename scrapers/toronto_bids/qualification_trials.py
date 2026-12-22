@@ -447,6 +447,47 @@ def submit_batch(path, *, budget, api_key=None, http=httpx):
     return submission
 
 
+def verified_batch_rows(status, files, expected):
+    """Require every result to agree with the terminal counts and the file it came from."""
+    output, errors = status.get('output_file_id'), status.get('error_file_id')
+    names = [openai_responses.file_id(value) for value in (output, errors) if value is not None]
+    if (len(set(names)) != len(names) or set(files) != set(names) or status['input_file_id'] in names
+            or status['status'] not in ('completed', 'expired', 'cancelled')):
+        raise ValueError('Unverified OpenAI batch result files')
+    rows = openai_responses.results(files, expected)
+    success, seen = set(), set()
+    for key, line in rows.items():
+        response, error = line.get('response'), line.get('error')
+        if response is not None and error is None and isinstance(response, dict):
+            code = response.get('status_code')
+            if type(code) is int and 400 <= code <= 599:
+                continue
+            body = response.get('body')
+            if type(code) is not int or code != 200 or not isinstance(body, dict):
+                raise ValueError('Invalid OpenAI batch response')
+            rid = body.get('id')
+            if not isinstance(rid, str) or not rid or rid in seen:
+                raise ValueError('Duplicate or missing OpenAI response identity')
+            success.add(key)
+            seen.add(rid)
+        elif response is None and isinstance(error, dict) and error.get('code'):
+            if error['code'] == 'batch_expired' and status['status'] != 'expired':
+                raise ValueError('Expiry conflicts with terminal OpenAI batch status')
+        else:
+            raise ValueError('Conflicting OpenAI batch result and error')
+    counts = status.get('request_counts')
+    measured = dict(total=len(expected), completed=len(success), failed=len(expected) - len(success))
+    if not isinstance(counts, dict) or any(type(counts.get(k)) is not int or counts[k] != v
+                                           for k, v in measured.items()):
+        raise ValueError('Terminal batch counts differ from the trial')
+    # A file containing error lines must never be accepted as the successful output.
+    if bool(output) != bool(success) or bool(errors) != bool(measured['failed']):
+        raise ValueError('OpenAI batch file roles conflict with counts')
+    if output and errors:
+        openai_responses.results({output: files[output]}, success)
+    return rows
+
+
 def _collect_openai(path, trial, budget, api_key, http):
     submission = trial['submission']
     headers = openai_responses.api_headers(api_key)
@@ -466,11 +507,22 @@ def _collect_openai(path, trial, budget, api_key, http):
             raise ValueError('OpenAI batch document identity changed')
         manifest[key] = a
     files = submission.setdefault('files', {})
-    for key, content in openai_responses.result_files(http, headers, data):
-        if files.setdefault(key, content) != content:
-            raise ValueError('OpenAI batch file changed')
+    try:
+        for key, content in openai_responses.result_files(http, headers, data):
+            if files.setdefault(key, content) != content:
+                raise ValueError('OpenAI batch file changed')
+            _write(path, trial)
+        rejected = not files and openai_responses.input_rejected(data)
+        if not rejected:
+            rows = verified_batch_rows(data, files, manifest)
+    except ValueError:
+        submission['state'] = 'unverified'
+        for a in manifest.values():
+            if a['dispatch'] == 'uncertain':
+                a.update(state='failed', reason='Unverified terminal batch results; billing remains reserved')
         _write(path, trial)
-    if not files and openai_responses.input_rejected(data):
+        raise
+    if rejected:
         for a in manifest.values():
             if a['dispatch'] != 'rejected':
                 budget.settle(a['reservation'], 0, 'rejected')
@@ -480,7 +532,6 @@ def _collect_openai(path, trial, budget, api_key, http):
         submission['state'] = 'ended'
         _write(path, trial)
         return trial
-    rows = openai_responses.results(files, manifest)
     for key, line in rows.items():
         a = manifest[key]
         if a['dispatch'] == 'received':

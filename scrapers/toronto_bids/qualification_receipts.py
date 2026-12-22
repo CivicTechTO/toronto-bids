@@ -8,6 +8,7 @@ import shutil
 from tempfile import TemporaryDirectory
 
 from toronto_bids import openai_responses
+from toronto_bids.qualification_trials import verified_batch_rows
 from toronto_bids.qualification import digest, identity, load_cohort, load_count_reviews, qualification_report
 from toronto_bids.qualification_candidate import (
     CANDIDATE_SCHEMA, prepare_candidate_campaign, summarize_candidate_campaign,
@@ -42,17 +43,12 @@ def _recorded_batch(trial, seen):
     if (status.get('error_file_id') or set(files) != {openai_responses.file_id(status.get('output_file_id'))}
             or source in files):
         raise ValueError('Unexpected result files for a successful batch')
-    counts = status.get('request_counts')
-    total = len(trial['attempts'])
-    if not isinstance(counts, dict) or any(type(counts.get(k)) is not int or counts[k] != value
-                                           for k, value in (('total', total), ('completed', total), ('failed', 0))):
-        raise ValueError('Terminal batch counts differ from the trial')
     identifiers = {sub['id'], sub['remote_id'], source, status['output_file_id']}
     if len(identifiers) != 4 or not seen.isdisjoint(identifiers):
         raise ValueError('Reused OpenAI submission, batch or file identity')
     seen.update(identifiers)
     expected = {identity([sub['id'], doc]): a for doc, a in trial['attempts'].items()}
-    rows = openai_responses.results(files, expected)
+    rows = verified_batch_rows(status, files, expected)
     for key, a in expected.items():
         line = rows[key]
         result = line.get('response')

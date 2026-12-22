@@ -272,20 +272,36 @@ def batch_server(path, *, issue=None):
                     del result['in_progress_at']
             if issue == 'source':
                 result['input_file_id'] = 'file-wrong'
-            if issue in ('expired', 'unknown'):
-                result.update(status='expired', error_file_id='file-errors')
+            if issue in ('expired', 'unknown', 'bad_expiry', 'swapped_files'):
+                result.update(status='expired', error_file_id='file-errors',
+                              request_counts=dict(total=2, completed=1, failed=1))
+                if issue == 'bad_expiry':
+                    result['status'] = 'completed'
+                if issue == 'swapped_files':
+                    result.update(output_file_id='file-errors', error_file_id='file-output')
+            if issue == 'counts':
+                result['request_counts'].update(completed=0, failed=2)
+            if issue == 'cancelled':
+                result.update(status='cancelled', output_file_id=None,
+                              request_counts=dict(total=2, completed=0, failed=0))
+            if issue == 'ambiguous_count':
+                result['request_counts']['failed'] = False
             if issue == 'duplicate_receipt':
                 return httpx.Response(200, text='{"output_file_id":"file-other",' + json.dumps(result)[1:])
             return httpx.Response(200, json=result)
         if request.url.path == '/v1/files/file-errors/content':
             return httpx.Response(200, text=json.dumps({'custom_id': sent[0]['custom_id'], 'response': None,
-                'error': {'code': 'batch_expired' if issue == 'expired' else 'server_error'}}))
+                'error': {'code': 'server_error' if issue == 'unknown' else 'batch_expired'}}))
         assert request.url.path == '/v1/files/file-output' + suffix + '/content'
         records = [{'custom_id': r['custom_id'], 'error': None, 'id': 'batch_req_' + str(i),
                     'response': {'status_code': 200, 'request_id': 'req_' + str(i),
                                  'body': response(path.stem + str(i))}} for i, r in enumerate(sent)]
-        if issue in ('missing', 'expired', 'unknown'):
+        if issue in ('missing', 'expired', 'unknown', 'bad_expiry', 'swapped_files'):
             records.pop(0)
+        if issue == 'both':
+            records[1]['error'] = {'code': 'batch_expired'}
+        if issue == 'duplicate_body':
+            records[1]['response']['body'] = records[0]['response']['body']
         elif issue == 'duplicate':
             records[0] = records[1]
         elif issue == 'foreign':
@@ -812,3 +828,23 @@ def test_cannot_charge_or_release_another_repeats_batch(campaign, change):
             collect_batch(paths[3], budget=budget, api_key='test', http=client)
         assert calls == ['/v1/files', '/v1/batches']
         assert [row[1:] for row in ledger(budget)] == [('reserved', 104488)] * 4
+
+
+@pytest.mark.parametrize('issue', ['counts', 'bad_expiry', 'ambiguous_count', 'missing', 'both',
+                                   'swapped_files', 'cancelled', 'duplicate_body'])
+def test_terminal_receipts_have_to_reconcile_before_any_settlement(campaign, issue):
+    paths, budget = campaign
+    path = paths[2]
+    _, client = batch_server(path, issue=issue)
+    with client:
+        options = dict(budget=budget, http=client, api_key='test')
+        submit_batch(path, **options)
+        with pytest.raises(ValueError):
+            collect_batch(path, **options)
+        with pytest.raises(ValueError, match='already'):
+            submit_batch(path, **options)
+    assert [row[1:] for row in ledger(budget)] == [('reserved', 104488)] * 2
+    trial = json.loads(path.read_text())
+    assert trial['submission']['state'] == 'unverified'
+    assert all(a['state'] == 'failed' and 'reserved' in a['reason'] and 'charged_microdollars' not in a
+               for a in trial['attempts'].values())
