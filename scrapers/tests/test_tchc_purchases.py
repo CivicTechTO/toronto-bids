@@ -340,12 +340,21 @@ def test_lobby_replay_survives_either_minutes_report_waiting_for_replacement(con
     assert _rows(conn, "SELECT portal_url FROM agency_solicitation") == [(link["portal_url"],)]
     _report(conn, "lobby_fees" if first == "lobby_revisions" else "lobby_revisions")
     backfill_from_extraction(conn, "tchc")
-    before = _rows(conn, "SELECT * FROM agency_award ORDER BY id")
+    # Only the pending report's rows should keep their old observation time.
+    conn.execute("UPDATE agency_award SET first_seen='2024-01-01 00:00:00', last_seen='2024-01-02 00:00:00'")
+    sql = "SELECT * FROM agency_award ORDER BY id"
+    before = list(conn.execute(sql))
     assert len(before) == 18
+    assert sum(row["staff_report_url"] == url for row in before) == quantity
     for digest in ("pending", review.EVIDENCE["purchase"][first]["report"][1]):
         conn.execute("UPDATE background_pdf SET sha256=? WHERE url=?", (digest, url))
         backfill_from_extraction(conn, "tchc")
-        assert _rows(conn, "SELECT * FROM agency_award ORDER BY id") == before
+        for prior, row in zip(before, conn.execute(sql), strict=True):
+            expected = dict(prior)
+            if digest != "pending" or prior["staff_report_url"] != url:
+                assert row["last_seen"] > prior["last_seen"]
+                expected["last_seen"] = row["last_seen"]
+            assert dict(row) == expected
 
 
 @pytest.mark.parametrize("field", ["lot", "amount", "minutes", "register", "notice", "aggregate"])
