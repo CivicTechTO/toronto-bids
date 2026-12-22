@@ -182,12 +182,24 @@ class _Qualification:
     article: tuple[str, str, str]
     papers: tuple[tuple[str, str], ...] = ()
     status: str = "not_stated"
+    project: tuple[str, str, str] | None = None
 
 
 # These submissions belong directly to the original notices. The monthly
 # ledger's later design contract and the Quayside infrastructure work are separate.
 _QUAYSIDE = "https://waterfrontoronto.bonfirehub.ca/opportunities/39388"
 _QUALIFICATIONS = {
+    "https://waterfrontoronto.bonfirehub.ca/opportunities/107633": _Qualification(
+        "RFQ #2026-10", "RFQ #2026-10: Ookwemin Minising Block A Development Opportunity",
+        "2026-08-14T18:00:00+00:00",
+        ("Hazelview Developments Inc.", "The Rose Corporation", "Tricon Lifestyle Rentals Investment LP",
+         "Windmill Developments", "WoodGreen & EllisDon Community Builders Block A Consortium"),
+        "RFQ submissions (five shortlisted proponents)",
+        ("block-a-rfq.html", "https://www.waterfrontoronto.ca/node/6574",
+         "2fa751ac61ba12a9a7a3af6c589bd0e38055738d29af07c004e8c9d462060fc7"),
+        project=("block-a-project.html", "https://www.waterfrontoronto.ca/our-projects/ookwemin-minising",
+                 "2ff1863bf6fee0182cde501952245583f02c6cf90c6531a1162f2e0b6d36a2bb"),
+    ),
     _QUAYSIDE: _Qualification(
         "RFQ #2020-14", "RFQ #2020-14: Quayside Development Opportunity", "2021-05-28T18:00:00+00:00",
         ("Hines Canada Management II ULC", "KMT Quayside Developments Inc.",
@@ -291,6 +303,7 @@ def _verify_article(path, url, digest, kind="art"):
     body = "\n".join(waterfront._clean(block.text_content()) for block in blocks)
     if page.xpath('//link[@rel="canonical"]/@href') != [url] or waterfront._sha(body) != digest:
         raise ValueError(f"Waterfront {kind} evidence changed at {url}")
+    return page
 
 
 def _selected_art(conn, buyer, folder):
@@ -338,10 +351,18 @@ def _qualification_submissions(conn, buyer, folder):
         filename, url, digest = record.article
         path = folder / filename
         if not _optional_evidence(conn, buyer, path, portal, url, "RFQ"):
-            if any((folder / name).exists() for name, _ in record.papers):
+            if (any((folder / name).exists() for name, _ in record.papers)
+                    or (record.project and (folder / record.project[0]).exists())):
                 raise ValueError(f"Missing Waterfront RFQ results at {path}")
             continue
         _verify_article(path, url, digest, "RFQ")
+        if record.project:
+            name, project, sha = record.project
+            page = _verify_article(folder / name, project, sha, "RFQ")
+            # The issuer's article fingerprint covers the words but excludes link targets.
+            anchors = page.xpath('//main//article//div[@class="formatted-text"]//a[@href=$target]', target=url)
+            if len(anchors) != 1 or "Shortlisted Proponents" not in anchors[0].text_content():
+                raise ValueError(f"Waterfront RFQ shortlist link changed for {record.ref}")
         for name, sha in record.papers:
             if not (folder / name).is_file():
                 raise ValueError(f"Missing Waterfront RFQ evidence at {folder / name}")

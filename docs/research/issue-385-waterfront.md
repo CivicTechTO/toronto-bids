@@ -1,6 +1,6 @@
 # Waterfront Toronto competition submissions
 
-The [#385](https://github.com/CivicTechTO/toronto-bids/issues/385) review found **48 unpriced submission records**. Nine link directly to two qualification notices. Another 39 link to 12 entries in the [monthly awards ledger](https://www.waterfrontoronto.ca/opportunities/procurement/awarded-contracts). These comprise 15 final designs, five initial public art proposals, seven public art qualification records, six selected pilot technologies, two shortlisted photography proposals and four selected art applications or proposals. The import preserves the ledger and the Bonfire notices. The `result_stage` field distinguishes the stages.
+The [#385](https://github.com/CivicTechTO/toronto-bids/issues/385) review and [December 22 follow-up](#ookwemin-minising-block-a) found **53 unpriced submission records**. Fourteen link directly to three qualification notices. Another 39 link to 12 entries in the [monthly awards ledger](https://www.waterfrontoronto.ca/opportunities/procurement/awarded-contracts). These comprise 15 final designs, five initial public art proposals, seven public art qualification records, six selected pilot technologies, two shortlisted photography proposals and four selected art applications or proposals. The import preserves the ledger and the Bonfire notices. The `result_stage` field distinguishes the stages.
 
 The [read-only City consulting comparison](waterfront-consulting.md) separates 190 expenditure entries from the monthly award ledger. It produces no additional bid or award records.
 
@@ -73,7 +73,19 @@ Earlier reviews left these projects out because the competing teams were unnamed
 
 ## Qualifications linked directly to archived notices
 
-Each of the nine records below uses the archived notice URL as its key, as for other direct portal results. The matching buyer, printed reference, title, deadline and URL must agree. The importer rejects multiple notices under one reviewed reference. It leaves the existing notices and the monthly awards unchanged.
+Each of the 14 records below uses the archived notice URL as its key, as for other direct portal results. The matching buyer, printed reference, title, deadline and URL must agree. The importer rejects multiple notices under one reviewed reference. It leaves the existing notices and the monthly awards unchanged.
+
+### Ookwemin Minising Block A
+
+The [project page](https://www.waterfrontoronto.ca/our-projects/ookwemin-minising) points to the [shortlist](https://www.waterfrontoronto.ca/node/6574) for [RFQ #2026-10](https://waterfrontoronto.bonfirehub.ca/opportunities/107633). The importer checks that link as well as the text of both articles. The archived call closed on August 14, 2026 at 2 p.m. Toronto time.
+
+* Hazelview Developments Inc.
+* The Rose Corporation
+* Tricon Lifestyle Rentals Investment LP
+* Windmill Developments
+* WoodGreen & EllisDon Community Builders Block A Consortium
+
+Each entry identifies one shortlisted team. The announcement gives no total received, compliance status, price or final award. The [December 3 Board agenda](https://www.waterfrontoronto.ca/board-meeting-agenda-december-3-2026) lists the developer selection in closed session.
 
 ### Quayside Development Opportunity
 
@@ -143,7 +155,7 @@ curl --fail --location --output "$dir/floating-2026.html" 'https://www.waterfron
 curl --fail --location --output "$dir/floating-2026-interview.html" 'https://www.waterfrontoronto.ca/news/inside-global-convenience-conversation-artists'
 ```
 
-To include the Quayside qualification round, stage the three files below. Keating needs its own shortlist. These groups are optional until staged or imported. The check uses existing notices and makes no portal requests.
+To include the Quayside qualification round, stage the three files below. Keating needs its own shortlist. Block A needs both the project page and the shortlist. These groups are optional until staged or imported. The check uses existing notices and makes no portal requests.
 
 ```sh
 curl --fail --location --output "$dir/quayside-rfq.pdf" 'https://www.waterfrontoronto.ca/sites/default/files/2022-04/Quayside%20Request%20for%20Qualifications%20%2B%20Addenda%201-8%20%282021%29.pdf'
@@ -151,6 +163,9 @@ curl --fail --location --output "$dir/quayside.html" 'https://www.waterfrontoron
 curl --fail --location --output "$dir/quayside.pdf" 'https://www.waterfrontoronto.ca/sites/default/files/2022-04/Backgrounder%20-%20Quayside%20Development%20Opportunity%20%28February%2015%2C%202022%29.pdf'
 
 curl --fail --location --output "$dir/keating-rfq.html" 'https://www.waterfrontoronto.ca/news/shortlisted-proponents-keating-channel-pedestrian-bridge'
+
+curl --fail --location --output "$dir/block-a-project.html" 'https://www.waterfrontoronto.ca/our-projects/ookwemin-minising'
+curl --fail --location --output "$dir/block-a-rfq.html" 'https://www.waterfrontoronto.ca/node/6574'
 ```
 
 Run the same import for any of these archives.
@@ -164,5 +179,7 @@ The [importer](../../scrapers/toronto_bids/sources/waterfront_review.py) checks 
 On an in-memory copy of the December 17, 2026 release, the earlier import added 35 records. Upgrading the original 15 design records added 20. Upgrading a copy with the 27 design and public art records added eight. Replaying all 113 cached ledger months twice preserved all 516 awards and the 35 bid IDs on both the fresh and upgraded copies. Repeat imports added zero rows.
 
 On a copy of the December 18, 2026 release, the ledger-linked review added 39 records. With both qualification notices included, three successive runs added 48, zero and zero records to a fresh copy. Each replay of the 113 months preserved all 516 awards, 81 notices and the bid identifiers.
+
+With the December 22 release and all earlier submissions in place, adding the Block A pages inserted five rows. A second run inserted zero. The export contained 53 submissions. All 48 earlier records, 81 notices, 508 calls and 516 award records stayed unchanged.
 
 After import, the monthly capture checks that each linked competition still has the same reference, title, recipients, amounts and month. The four Port Lands awards can appear in any order. A duplicate, changed or missing entry stops that month's replacement. A malformed extraction also leaves the prior awards in place. The affected month is reported for review and the other months continue independently.

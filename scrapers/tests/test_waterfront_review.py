@@ -646,8 +646,19 @@ def qualifications(conn, archive, monkeypatch):
             data = f"%PDF-1.5 {key}".encode()
             (folder / key).write_bytes(data)
             papers.append((key, hashlib.sha256(data).hexdigest()))
+        project = None
+        if record.project:
+            name, link, _ = record.project
+            banner = "Shortlisted Proponents for the first housing block"
+            (folder / name).write_text(
+                f'<html><head><link rel="canonical" href="{link}"></head>'
+                f'<body><main><article><div class="formatted-text"><a href="{url}">{banner}</a></div>'
+                '</article></main></body></html>'
+            )
+            project = (name, link, waterfront._sha(banner))
         monkeypatch.setitem(review._QUALIFICATIONS, portal,
-                            replace(record, article=(filename, url, waterfront._sha(text)), papers=tuple(papers)))
+                            replace(record, article=(filename, url, waterfront._sha(text)), papers=tuple(papers),
+                                    project=project))
         db.upsert_row(conn, PortalListing(
             buyer, portal, native_ref=record.ref, title=record.title, closing_date=record.close,
             status="Closed", source="bonfire",
@@ -659,7 +670,7 @@ def test_waterfront_qualification_bids_belong_to_the_notices_not_monthly_awards(
     buyer, root = qualifications
     notices = list(conn.execute("SELECT * FROM portal_listing ORDER BY id"))
     awards = list(conn.execute("SELECT * FROM agency_award ORDER BY id"))
-    assert review.import_history(conn, root) == {"agency_bid": 24}
+    assert review.import_history(conn, root) == {"agency_bid": 29}
     build_supplier_dimension(conn)
     before = list(conn.execute("SELECT * FROM agency_bid ORDER BY id"))
     assert waterfront.replay_cached_awards(conn, data_dir=root)["awards"] == 3
@@ -716,9 +727,39 @@ def test_waterfront_qualification_sources_can_be_added_independently(conn, quali
     _, root = qualifications
     path = root / "waterfront/design/keating-rfq.html"
     saved = path.rename(root / "later.html")
-    assert review.import_history(conn, root) == {"agency_bid": 19}
+    assert review.import_history(conn, root) == {"agency_bid": 24}
     saved.rename(path)
     assert review.import_history(conn, root) == {"agency_bid": 5}
     path.rename(saved)
     with pytest.raises(ValueError, match="RFQ"):
         review.import_history(conn, root)
+
+
+def test_ookwemin_minising_shortlist_checks_its_project_link_and_preserves_the_monthly_ledger(
+    conn, qualifications,
+):
+    buyer, root = qualifications
+    original = list(conn.execute("SELECT * FROM agency_award ORDER BY id"))
+    rfq = "https://waterfrontoronto.bonfirehub.ca/opportunities/107633"
+    for _ in range(2):
+        review.import_history(conn, root)
+        result = conn.execute("""SELECT bidder_name_raw, status, bid_price, report_url, result_stage FROM agency_bid
+                                 WHERE buyer_id=? AND native_ref=? ORDER BY bidder_name_raw""", (buyer, rfq)).fetchall()
+        assert [r[0] for r in result] == [
+            "Hazelview Developments Inc.", "The Rose Corporation", "Tricon Lifestyle Rentals Investment LP",
+            "Windmill Developments", "WoodGreen & EllisDon Community Builders Block A Consortium",
+        ]
+        assert all(tuple(r)[1:] == ("not_stated", None, "https://www.waterfrontoronto.ca/node/6574",
+                                    "RFQ submissions (five shortlisted proponents)") for r in result)
+        assert original == list(conn.execute("SELECT * FROM agency_award ORDER BY id"))
+    path = root / "waterfront/design/block-a-project.html"
+    saved = path.read_text()
+    # Link text and the rest of the project page are unchanged.
+    path.write_text(saved.replace("/node/6574", "/node/6573"))
+    with pytest.raises(ValueError, match="RFQ"):
+        review.import_history(conn, root)
+    path.write_text(saved)
+    path.rename(root / "missing-project.html")
+    with pytest.raises(ValueError, match="RFQ"):
+        review.import_history(conn, root)
+    assert len(conn.execute("SELECT id FROM agency_bid WHERE native_ref=?", (rfq,)).fetchall()) == 5
