@@ -10,6 +10,7 @@ from toronto_bids.linking.agency_reference import comparison_reference
 
 _PORTALS = {
     "ep_board": "bonfire",
+    "tchc_board": "bonfire",
     "tpa_board": "merx",
     "tpl_board": "bonfire",
     "tpsb_board": "merx",
@@ -49,6 +50,8 @@ def reviewed_links(source):
         # posting date. Keep the notice pinned to the issue date in either case.
         if link.setdefault("alternate_posted_date", None) and not link["posted_date"]:
             raise ValueError(f"Missing primary posting date for {link['native_ref']}")
+        if source == "tchc_board" and not link.get("portal_buyer_label"):
+            raise ValueError(f"Missing housing buyer for {link['native_ref']}")
         if link.get("missing_board_date") and "revised_board_date" in link:
             raise ValueError(f"Ambiguous closing date for {link['native_ref']}")
         # A report may explicitly identify a revised deadline after an addendum.

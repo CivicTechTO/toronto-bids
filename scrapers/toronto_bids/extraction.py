@@ -429,12 +429,14 @@ def _report_check(conn, corpus, rows, buyer_id):
     """Distinguish a missing primary source from pending evidence retained by the sweep."""
     cached = {row["url"]: row["sha256"] for row in rows}
 
-    def available(url, digest, *, award=None, bids=False, combined_with=None):
+    def available(url, digest, *, award=None, bids=False, combined_with=None, cached_only=False):
         if url in cached:
             if cached[url] != digest:
-                label = {"zoo": "Zoo source", "ep": "Exhibition Place report"}[corpus]
+                label = {"tchc": "TCHC report", "zoo": "Zoo source", "ep": "Exhibition Place report"}[corpus]
                 raise RuntimeError(f"Reviewed {label} changed at {url}")
             return True
+        if cached_only:
+            return False
         # A replacement without a current extraction protects just the existing
         # facts from this document. A genuinely missing report, or one with no
         # retained evidence of this role, still needs the fallback.
@@ -475,11 +477,12 @@ def _check_plain_rebuild(conn, source):
 
 def _agency_review(corpus, conn, rows, buyer_id):
     """Pair each document review with its post-rebuild solicitation corrections."""
-    from toronto_bids.sources import ep_review, tpa_review, tpl_review, tpsb_review, zoo_review
+    from toronto_bids.sources import ep_review, tchc_review, tpa_review, tpl_review, tpsb_review, zoo_review
 
-    available = _report_check(conn, corpus, rows, buyer_id) if corpus in ("zoo", "ep") else None
+    available = _report_check(conn, corpus, rows, buyer_id) if corpus in ("tchc", "zoo", "ep") else None
     reviews = {
         "zoo": (partial(zoo_review.review_contracts, available=available, conn=conn), zoo_review.cleanup_solicitations),
+        "tchc": (partial(tchc_review.review_contracts, available=available), tchc_review.cleanup_solicitations),
         "tpl": (partial(tpl_review.review_contracts, rows=rows, conn=conn),
                 partial(tpl_review.cleanup_solicitations, rows=rows)),
         "tpsb": (partial(tpsb_review.review_contracts, conn=conn), tpsb_review.clean_solicitations),

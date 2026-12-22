@@ -1,0 +1,149 @@
+"""Named TSHC procurement decisions embedded in public Board packages (#377)."""
+
+import hashlib
+
+import pytest
+
+from toronto_bids.buyers import seed_buyers
+from toronto_bids.models import AgencyAward, PortalListing
+from toronto_bids.sources import tshc_review as review
+from toronto_bids.store import db
+
+
+@pytest.fixture
+def staged(conn, tmp_path, monkeypatch):
+    buyer = seed_buyers(conn)["toronto-community-housing"]
+    folder = tmp_path / "agencies/tshc"
+    folder.mkdir(parents=True)
+    documents = {}
+    for key, (url, _) in review.PACKAGES.items():
+        data = b"%PDF-" + key.encode()
+        digest = hashlib.sha256(data).hexdigest()
+        documents[key] = (url, digest)
+        (folder / (digest + ".pdf")).write_bytes(data)
+    monkeypatch.setattr(review, "PACKAGES", documents)
+    return buyer
+
+
+def test_separate_approved_changes_from_commitments(conn, tmp_path, staged):
+    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 2, "agency_award": 4}
+    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 0, "agency_award": 0}
+    assert not conn.execute("SELECT 1 FROM agency_bid").fetchone()
+    assert not conn.execute("SELECT 1 FROM portal_listing").fetchone()
+    assert conn.execute("SELECT count(*) FROM background_pdf WHERE kind='tshc_board'").fetchone()[0] == 6
+    facts = conn.execute("""
+        SELECT a.native_ref, a.supplier_name_raw, a.source, a.award_amount_numeric, a.award_date,
+               s.portal_url, a.report_url
+        FROM agency_award a JOIN agency_solicitation s USING(buyer_id, native_ref)
+        WHERE s.buyer_id=? ORDER BY 1,3
+    """, (staged,)).fetchall()
+    assert [tuple(row[:5]) for row in facts] == [
+        ("RFP 23063", "Medavie Blue Cross", "tshc_board", None, None),
+        ("RFP 23063", "Medavie Blue Cross", "tshc_board_change_order", 1580000, "2026-07-08"),
+        ("RFP 25-008", "Hearty Catering Inc.", "tshc_board", 90000, "2025-10-31"),
+        ("RFP 25-008", "Hearty Catering Inc.", "tshc_board_change_order", 39591.64, "2026-02-23"),
+    ]
+    assert facts[0]["portal_url"].endswith("/66307")
+    assert facts[2]["portal_url"].endswith("/98427")
+    assert [row["report_url"].split("#")[-1] for row in facts] == ["page=22", "page=7", "page=8", "page=16"]
+
+
+@pytest.mark.parametrize("conflict", ["corrupt", "existing", "wrong_buyer", "wrong_reference", "archive"])
+def test_refuse_unverified_or_conflicting_evidence(conn, staged, tmp_path, conflict):
+    url, digest = list(review.PACKAGES.values())[-1]
+    if conflict == "corrupt":
+        (tmp_path / "agencies/tshc" / (digest + ".pdf")).write_bytes(b"changed")
+    elif conflict == "existing":
+        db.upsert_row(conn, AgencyAward(staged, "RFP 25-008", "Other", source="other"), overwrite=False)
+    elif conflict == "archive":
+        conn.execute("INSERT INTO background_pdf (kind,url,sha256) VALUES ('tshc_board',?,'other')", (url,))
+    else:
+        db.upsert_row(conn, PortalListing(
+            staged, "https://torontohousing.bonfirehub.ca/opportunities/98427",
+            "Other" if conflict == "wrong_reference" else "RFP 25-008", source="bonfire",
+            buyer_label="Toronto Community Housing" if conflict == "wrong_buyer" else "Toronto Seniors Housing",
+        ), overwrite=False)
+    with pytest.raises(ValueError):
+        review.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()
+    assert not conn.execute("SELECT 1 FROM agency_award WHERE source LIKE 'tshc%'").fetchone()
+    assert not conn.execute("SELECT 1 FROM background_pdf WHERE sha256!='other'").fetchone()
+
+
+@pytest.fixture
+def projects(conn, staged, tmp_path, monkeypatch):
+    for key, (url, _) in review.PROJECT_PACKAGES.items():
+        data = b"%PDF-" + key.encode()
+        digest = hashlib.sha256(data).hexdigest()
+        monkeypatch.setitem(review.PROJECT_PACKAGES, key, (url, digest))
+        (tmp_path / "agencies/tshc" / (digest + ".pdf")).write_bytes(data)
+    for ref, (url, title, close, *_) in review.PROJECTS.items():
+        db.upsert_row(conn, PortalListing(
+            staged, url, ref, title, "Awarded", closing_date=close, source="bonfire",
+            buyer_label="Toronto Seniors Housing", result_notice="public_award",
+        ), overwrite=False)
+    return staged
+
+
+def test_reports_and_exact_seniors_notices_identify_two_different_2023_projects(conn, tmp_path, projects):
+    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 4, "agency_award": 6}
+    assert conn.execute("SELECT count(*) FROM background_pdf WHERE kind='tshc_board'").fetchone()[0] == 9
+    facts = list(conn.execute("""
+        SELECT a.native_ref, a.supplier_name_raw, a.award_amount, a.award_date, s.portal_url, a.report_url,
+               a.staff_report_url
+        FROM agency_award a JOIN agency_solicitation s USING(buyer_id, native_ref, source)
+        WHERE a.native_ref LIKE 'RFP 23-%' ORDER BY 1
+    """))
+    assert [tuple(r[:4]) for r in facts] == [
+        ("RFP 23-001", "Barnes Management Group", None, None),
+        ("RFP 23-005", "Forum Research Inc.", None, None),
+    ]
+    assert facts[0][4].endswith("/61573") and facts[0][5].endswith("#page=20") and facts[0][6] is None
+    assert facts[1][4].endswith("/69181") and facts[1][5].endswith("#page=29")
+    assert facts[1][6] == review.PROJECT_PACKAGES["survey_request"][0]
+    assert not list(conn.execute("SELECT * FROM agency_bid"))
+    before = conn.total_changes
+    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 0, "agency_award": 0}
+    assert conn.total_changes == before
+
+
+@pytest.mark.parametrize("missing", ["notice", "document", "department"])
+def test_partial_initial_archive_defers_only_the_missing_project(conn, tmp_path, projects, missing):
+    if missing == "notice":
+        conn.execute("DELETE FROM portal_listing WHERE native_ref='RFP 23-005'")
+    elif missing == "department":
+        conn.execute("UPDATE portal_listing SET buyer_label=NULL WHERE native_ref='RFP 23-005'")
+    else:
+        digest = review.PROJECT_PACKAGES["survey_request"][1]
+        (tmp_path / "agencies/tshc" / (digest + ".pdf")).unlink()
+    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 3, "agency_award": 5}
+    assert [r[0] for r in conn.execute("SELECT native_ref FROM agency_award WHERE native_ref LIKE 'RFP 23-%'")] == [
+        "RFP 23-001"
+    ]
+
+
+@pytest.mark.parametrize("problem", ["label", "title", "repost", "document", "missing", "listing_removed", "alias"])
+def test_no_reuse_of_project_without_all_sources(conn, tmp_path, projects, problem):
+    if problem in ("missing", "listing_removed"):
+        review.import_history(conn, tmp_path)
+    if problem == "label":
+        conn.execute("UPDATE portal_listing SET buyer_label='TCHC/TSHC' WHERE native_ref='RFP 23-005'")
+    elif problem == "title":
+        conn.execute("UPDATE portal_listing SET title='2025 survey' WHERE native_ref='RFP 23-005'")
+    elif problem == "repost":
+        db.upsert_row(conn, PortalListing(projects, "other", "RFP #23-005", source="bonfire"), overwrite=False)
+    elif problem == "listing_removed":
+        conn.execute("DELETE FROM portal_listing WHERE native_ref='RFP 23-005'")
+    elif problem == "alias":
+        db.upsert_row(conn, AgencyAward(projects, "RFP #23-001", "Other", source="other"), overwrite=False)
+    else:
+        digest = review.PROJECT_PACKAGES["survey_request"][1]
+        p = tmp_path / "agencies/tshc" / (digest + ".pdf")
+        if problem == "missing":
+            p.unlink()
+        else:
+            p.write_bytes(b"changed")
+    before = conn.total_changes
+    with pytest.raises((ValueError, FileNotFoundError)):
+        review.import_history(conn, tmp_path)
+    assert conn.total_changes == before

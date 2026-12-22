@@ -88,6 +88,10 @@ def comparison_reference(buyer_slug, raw):
         )
         if number:
             return f"{number[1].upper()}{number[2]}-{number[3]}"
+    if buyer_slug == "toronto-community-housing" and raw:
+        # Housing's annual reports and Board agendas vary in how they introduce
+        # the number. Keep the call type, phase and PP suffix in the comparison.
+        raw = re.sub(r"\b(RF[A-Z]{1,3})\s*(?:#|No\.?\s*)\s*(?=\d)", r"\1 ", raw, flags=re.I)
     return normalize_agency_reference(buyer_slug, raw)
 
 

@@ -1,0 +1,88 @@
+# City consulting expenditure workbooks, keyed by the buyer in column E.
+# Year, physical row, contract or order cell G, consultant H, reviewed scope I,
+# workbook key. The contract dates and payments in F and J are not award facts.
+
+tchc = [
+    [2019, 112, "63284", "NAVEX Global", "Fraud hotline and web reporting tool management", "2017-2021"],
+    [2019, 118, "185401", "KPMG LLP", "Internal audit function and delivery options", "2017-2021"],
+    [2020, 126, "33050", "Cothrom Advisors Inc.", "Fairness Commissioner consultation review", "2017-2021"],
+    [2020, 127, "235677", "Dimensional Strategies Inc", "Eight-week COVID-19 dashboard development", "2017-2021"],
+    [2020, 129, "49957", "NIIT Learning Solutions", "LMS consulting", "2017-2021"],
+    [2021, 186, "104050", "It's Not Rocket Science Solutions", "Vendor evaluation and assessment", "2017-2021"],
+    [2022, 469, "212557", "ARCADIS CANADA INC.", "Contamination opinion for 110 Mornelle Court", "2022-2023"],
+    [2022, 473, "246463", "KPMG LLP", "Capital asset inventory policy and procedures review", "2022-2023"],
+    [2022, 493, "241041", "SVN Architects & Planners Inc.", "Planning justification, consultation report and official plan amendment application", "2022-2023"],
+    [2023, 185, "256369", "Hill and Knowlton Canada", "Crisis communications plan and emergency response guide", "2022-2023"],
+    [2023, 192, "267918", "Diversio Inc", "Inclusion, diversity, equity and anti-racism assessment for TCHC leadership", "2022-2023"],
+    [2023, 193, "265642", "Ernst & Young LLP", "Financial strategy, phase one of the financial sustainability strategy and asset management plan", "2022-2023"],
+    [2023, 501, "802369", "WSP Canada Inc.", "District energy system consulting for Regent Park Revitalization phases 4 and 5", "2022-2023"],
+    [2024, 479, "272380", "PINCHIN LTD", "PSAS 3280 asset retirement obligations audit and costing report", "2024"],
+    [2024, 480, "295743", "SAFETECH ENVIRONMENTAL LIMITED", "Asset retirement obligations assessment for 17 TCHC buildings", "2024"],
+    [2024, 489, "290703", "Hub International Ontario Ltd.", "Development of the RFP for a Human Resources Information System", "2024"],
+    [2024, 493, "295629", "Forum Research Inc.", "Workplace Diversity Census and Inclusion Survey (EDI Survey) for TCHC", "2024"],
+    [2024, 499, "298203", "Premise Design Communications Inc.", "Strategic plan graphic design", "2024"],
+    [2025, 198, "804395", "URBAN STRATEGIES INC", "Built form reassessment for Alex Park sub-phases 2B–2D", "2025"],
+    [2025, 199, "805616", "O'Keefe & Associates", "Class D cost estimate for Swansea Mews", "2025"],
+    [2025, 200, "804532", "AKSAN PILLER CORPORATION LTD.", "Accessible common area design at 9 Haldon Avenue", "2025"],
+    [2025, 205, "804006", "Urban Strategies", "East District infill assessment", "2025"],
+    [2025, 209, "803026", "Buy Social Canada CCC LTD.", "Monitoring and evaluation framework for the Regent Park Community Benefits Agreement", "2025"],
+    [2025, 210, "805383", "Urban Strategies", "Dan Harrison massing review", "2025"],
+    [2025, 212, "803739", "The Planning Partnership", "Review of Flemingdon development options and planning context", "2025"],
+    [2025, 216, "804672", "Holding Jones Vanderveen Inc.", "Accessible ground floor common area design at 59 Edgewood Avenue", "2025"],
+    [2025, 217, "805152", "Hanscomb Limited", "Leslie Finch windows, doors, roofing and mansard retrofit design", "2025"],
+    [2025, 218, "804302", "A.W. HOOKER ASSOCIATES LTD.", "Common area accessibility upgrades at 495 Wilson Avenue (2019-BCQ1526)", "2025"],
+    [2025, 219, "803550", "The Planning Partnership", "Review of O’Connor development options and planning context", "2025"],
+    [2025, 220, "803734", "The Planning Partnership", "Infill potential study for Adanac Drive", "2025"],
+    [2025, 463, "304754", "Ernst & Young LLP", "RFP 23234 – Extension to implement Procurement Transformation Plan recommendations", "2025"],
+    [2025, 475, "293391", "GEI Consultants Canada Ltd.", "State of Good Repair capital project delivery review", "2025"],
+    [2025, 477, "316690", "Deloitte LLP", "RFQ 250135 – Finance function realignment and optimization consulting", "2025"],
+    [2025, 478, "298731", "FVB Energy Inc", "Two-year district energy support for management of Regent Park Energy Inc. at 252 Sackville Street", "2025"],
+]
+
+tshc = [
+    [2023, 157, "269643", "Infotech Research Group", "HR research and advisory services", "2022-2023"],
+    [2024, 465, "293205", "Marberg Limited", "Instructional design, health and safety, and IDEA specialists", "2024"],
+    [2024, 467, "287914", "MNP LLP", "Enterprise risk management framework, assessment and plan", "2024"],
+    [2024, 477, "277722", "THE PRINTING HOUSE", "Window envelopes and shipping", "2024"],
+    [2024, 478, "274687", "4 IMPRINT", "Billboard magnet", "2024"],
+    [2025, 446, "308581", "MNP LLP", "RFS 24-002 – Business Continuity Plan contract extension", "2025"],
+    [2025, 453, "319186", "Stratyx Corporation dba Flex Surveys", "Custom 360 leadership survey", "2025"],
+    [2025, 455, "315344", "TS ENVIRONMENTAL SERVICES", "Air quality testing", "2025"],
+]
+
+[workbooks]
+2017-2021 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/8e5bde15-436d-45d7-b9a9-ad28992b12f2/download/2017-2021-consulting-database-xlsx.xlsx",
+    "c0c410da83ae328be78759a3293d29712d53da40d3c5c6d5d6d097c588f4c067",
+]
+2022-2023 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/e5aedced-8db9-429c-9cb4-c01cf1393160/download/2022-2023-consulting-database-xlsx.xlsx",
+    "de62ea9ec9e1fc8ab0c3f6818a1a4743c10f276a611ce425c321bd9747a4b5b1",
+]
+2024 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/8f0725a9-8010-464a-925e-0208b5151a8d/download/2024-consulting-database-xlsx.xlsx",
+    "ab5c801466f8bbd8d7946fd12a5d75259eb67112a347ca55a76b66dd2d4d6207",
+]
+2025 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/52eea9e1-444c-490a-b5a6-28007d47373c/download/2025-consulting-database-xlsx.xlsx",
+    "e0ae983f53343c96ea5b4178ff41ef7c272ace11ecc05e2f790f0cdfa40d80ea",
+]
+
+# Board corroboration of engagements reported by Toronto Seniors Housing.
+# The second package verifies MNP’s role. The register identifies the extension.
+[packages]
+287914 = [
+    "https://www.torontoseniorshousing.ca/wp-content/uploads/2024/10/TSHC-Public-Board-of-Directors-Meeting-Package-October-24-2024.pdf",
+    "ef19c50b49b99d0fdeb2e84c3c25ffb0456b164790ce35ebb325c9b1468fbcf6", 26,
+]
+308581 = [
+    "https://www.torontoseniorshousing.ca/wp-content/uploads/2025/12/TSHC-Public-Board-Material-Package-December-11-2025-v2-1.pdf",
+    "ed1fd23e6a0c0071e11d0b3ffd4eb82266057f009cbc460a8b39631250abf289", 96,
+]
+
+# Only the extension names the matching TCHC call and project in the register.
+[notices]
+304754 = [
+    "https://torontohousing.bonfirehub.ca/opportunities/72278", "RFP 23234",
+    "RFP 23234 - Consulting Services for Procurement Transformation", "2023-12-15T19:00:00+00:00",
+]

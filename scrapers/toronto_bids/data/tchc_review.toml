@@ -1,0 +1,1221 @@
+# See docs/research/issue-377-housing.md for the decisions.
+
+[fire_bids]
+file = "2023-11/item_8a_-_multiple_vendor_award_-_rfp_21125_rfq_21247_fire_services_211026_a.pdf"
+sha256 = "5b2e3d2867e7e27f14c3fa1766a26a910c3f3d91bb034130be08149ec7c9b208"
+reference = "RFP 21125 and RFQ 21247"
+primary = "RFP 21125"
+bidders = ["Oak Ridge Building Solutions Inc.", "T.B.R. Mechanical/Electrical Inc.", "Greater Toronto Fire Protection", "Eurotech Safety Inc."]
+# BIFAC:2021-107, p. 4. Prices follow the four columns above. Page 5 repeats them for backups.
+groups = [
+    ["Group 1, OU (G,H,I)", "$6,668,005.60", "$10,519,939.40", "$9,382,309.09", "$7,174,662.01"],
+    ["Group 2, OU (J,K,L,M)", "$11,704,531.12", "$16,145,214.11", "$14,884,442.07", "$11,756,574.54"],
+    ["Group 3, OU (C,D,E,F)", "$9,181,413.53", "$13,443,758.93", "$12,047,144.60", "$9,677,598.72"],
+    ["Group 4, Seniors East OU (A,N)", "$2,885,297.47", "$4,540,231.05", "$3,737,245.17", "$3,137,217.73"],
+    ["Group 5, Seniors West OU (B)", "$2,774,615.61", "$4,111,001.53", "$3,635,623.31", "$2,952,254.27"],
+]
+
+[fire_recommendation]
+file = "2023-11/item_4a_-_vac_21410_ca_multiple_vendors_pms-demand_repairs-fire_alarm_rfp_211251_a.pdf"
+sha256 = "effacb6de39fb4728a32756d2da7b17e913ffe579868705426ba34a03febe8ac"
+reference = "VAC 21410/RFP 21125"
+primary = "RFP 21125"
+
+[appliance_bids]
+file = "2023-10/item_4_-_2023-125_-_vendor_award_supply_delivery_and_installation_of_new_appliances.pdf"
+sha256 = "cbabe07271af983650d6efe3b5f31d85d79c53408e05cd61987fcc41d0a78da8"
+reference = "RFP 22278 / RFQ 23145"
+primary = "RFP 22278"
+bidders = ["HD Supply Canada Inc.", "Canadian Appliance Recycling Enterprise (\"CARE\")"]
+
+[appliance_award]
+file = "2023-11/item_9b_-_2023-54_-_vendor_award_supply_delivery_and_installation_of_appliances_r_-_updated.pdf"
+sha256 = "d5bf44509028160b3856ab82edec0490f7d2916338241ba7cbdd29ac5559f961"
+reference = "RFP 22278 / RFQ 23145"
+primary = "RFP 22278"
+decision = 2023-10-27
+page = 10
+suppliers = ["Canadian Appliance Recycling Enterprise", "HD Supply Canada Inc."]
+
+[previous_roster]
+file = "2023-11/item_2o_-_change_order_fire_alarm_suppression_systems_-_final_a.pdf"
+sha256 = "d36ef8b7b28a9d00ba68c1f1524e1ae7ff20f0eda295bfe1dc2ef0ae94be6f2c"
+reference = "RFP 18349"
+decision = 2021-12-09
+page = 16
+suppliers = ["Eurotech Safety Inc.", "Greater Toronto Fire Protection", "TBR Mechanical/Electrical Inc."]
+
+# BIFAC:2021-108, p. 3 identifies the two earlier awards. Table 1 on
+# pp. 4–5 supplies the VAC, approval day and amount of each separate
+# purchase. TCHC:2021-82, p. 5 confirms the same four original amounts.
+[fire_history]
+file = "2023-11/item_8b_-_multiple_vendor_change_order_-_rfp_18349_rfq_19390_-_final_a.pdf"
+sha256 = "ca754eb545a20cb377d95db3f4bf5ba5520e3161d4d32107e4292cf1f6cc1ff9"
+original = [
+    ["RFP 18349", "2018-12-06", ["EPI Fire Protection Inc.", "Eurotech Safety Inc.", "Greater Toronto Fire Protection"]],
+    ["RFP 19390", "", ["TBR Mechanical/Electrical Inc."]],
+]
+purchases = [
+    ["VAC 19193", 4, "2019-06-05", "Tyco", "$563,086.86", "Direct award for fire alarm and suppression system repairs after a contract termination"],
+    ["VAC 19547", 5, "2019-10-04", "Eurotech Safety Inc.", "$55,543.80", "Direct award for fire alarm and suppression system repairs after a contract termination"],
+    ["VAC 20400", 5, "2020-09-18", "Eurotech Safety Inc.", "$42,886.00", "Change order for fire alarm and suppression services at six additional OUW sites"],
+    ["VAC 20399", 5, "2020-09-18", "Eurotech Safety Inc.", "$190,950.60", "Change order for fire alarm and suppression services at 20 additional OUW sites"],
+]
+
+[fire_history.register]
+reference = "RFP 19390"
+year = "2020"
+page = 3
+slot = 2
+lots = [
+    ["Operating Unit F (VAC 19705)", "T.B.R. Mechanical/Electrical Inc.", "$1,989,277"],
+    ["Operating Unit L (VAC 19706)", "T.B.R. Mechanical/Electrical Inc.", "$2,256,937"],
+    ["Operating Unit M (VAC 19707)", "T.B.R. Mechanical/Electrical Inc.", "$1,851,641"],
+]
+
+[fire_history.title_repair]
+reference = "RFP 18349"
+date = "2018-12-06"
+supplier = "EPI Fire Protection Inc."
+title = "Preventive maintenance services and demand repairs for fire alarm/suppression systems"
+previous = [
+    "Change Order: Additional Funding for Preventive Maintenance Services (all OUs Except OUF, OUL, and OUM) and Demand Repairs (all OUs Including OUF, OUL, and OUM) for Fire Alarm/Suppression Systems",
+]
+
+[eurotech]
+file = "2023-11/item_3a_-_co_eurotech_pm_services_and_demand_repairs_for_fire_alarm_suppression_systems_rfp_21125_final.pdf"
+sha256 = "acf9ca61e9809a7906b3ec983c8f76826f48077e68fa75b5c36d58dd378f91a6"
+reference = "VAC 22167"
+decision = 2022-04-25
+page = 3
+suppliers = ["Eurotech Safety Inc."]
+amount = "$3,239,161.94"
+direct_award = 2022-03-30
+direct_amount = "$323,408.00"
+
+[eurotech.title_repair]
+reference = "VAC 22167"
+date = "2022-03-30"
+supplier = "Eurotech Safety Inc."
+title = "Preventative maintenance and demand repairs for fire alarm/suppression systems, Central Region and Seniors West"
+previous = [
+    "Change order for preventative maintenance services and demand repairs for fire alarm/suppression systems at TCHC direct managed buildings in the Central Region and Seniors West Region (direct award extension May 01, 2022 to December 31, 2022)",
+    "Change Order: Preventive Maintenance and Demand Repairs for Fire Alarm/Suppression Systems (Central Region and Seniors West), January 1, 2023 to December 31, 2023",
+]
+
+[greater_toronto]
+file = "2023-11/item_3b_-_co_gtfp_pm_services_and_demand_repairs_for_fire_alarm_suppression_systems_rfp_21125_final.pdf"
+sha256 = "20a9ea84e9c89ff9e1c792decbc7e6547246f1217e959d7be1f6dcafc4c64d4b"
+reference = "VAC 22168"
+decision = 2022-04-25
+page = 4
+suppliers = ["Greater Toronto Fire Protection"]
+amount = "$821,141.69"
+direct_award = 2022-03-30
+
+[greater_toronto.title_repair]
+reference = "VAC 22168"
+date = "2022-03-30"
+supplier = "Greater Toronto Fire Protection"
+title = "Preventative maintenance and demand repairs for fire alarm/suppression systems, Seniors East"
+previous = [
+    "Change order: preventative maintenance services and demand repairs for fire alarm/suppression systems at Seniors East Region OUN and OUP direct managed buildings (direct award extension May 01, 2022 to December 31, 2022)",
+    "Change Order: Preventive Maintenance and Demand Repairs for Fire Alarm/Suppression Systems (Central Region and Seniors West), January 1, 2023 to December 31, 2023",
+]
+
+[oak_ridge]
+file = "2023-11/item_3c_-_co_oak_ridge_pm_services_and_demand_repairs_for_fire_alarm_suppression_systems_rfp_21125_final.pdf"
+sha256 = "38db83cdcf28cfee7f29b22bae1eeef89f727af8bfde7b1858a32dbbd570fbc7"
+reference = "VAC 22169"
+decision = 2022-04-25
+page = 5
+suppliers = ["Oak Ridge Building Solutions Inc."]
+amount = "$4,367,287.55"
+direct_award = 2022-03-30
+direct_amount = "$349,046.00"
+
+[eurotech_extension]
+file = "2023-11/item_6e_-_co_pm_and_dm_for_fire_alarm_suppression_systems_central_and_seniors_west_rfp_21125_final1_a.pdf"
+sha256 = "dc27d87e9eb5fa92fde6ca5685d3972bfeed46fa6b8ddbeabc262130db4a7457"
+reference = "VAC 22168"
+primary = "VAC 22167"
+decision = 2022-12-08
+page = 9
+suppliers = ["Eurotech Safety Inc."]
+amount = "$3,950,000.00"
+
+[oak_extension]
+file = "2023-11/item_6f_-_co_pm_and_dr_for_fire_alarm_suppression_systems_east_and_west_rfp_21125_final1_a.pdf"
+sha256 = "47b21da992266ed81aa327cdd7ee3e037f223f6c66c2454c5bb04b38fd9e20b5"
+reference = "VAC 22169"
+decision = 2022-12-08
+page = 10
+suppliers = ["Oak Ridge Building Solutions Inc."]
+amount = "$6,040,000.00"
+
+[eurotech_increase]
+file = "2023-11/item_9f_-_2023-58_-_change_order_preventive_maintenance_and_demand_repairs_for_fire_alarm_suppression_systems_r_-_updated.pdf"
+sha256 = "dca4cd23d5652cf4608da0b257e1dff9150ba75bd243d035fae57122d7c28852"
+reference = "VAC 22167"
+decision = 2023-10-27
+page = 13
+suppliers = ["Eurotech Safety Inc."]
+amount = "$1,200,000.00"
+
+[increase_recommendation]
+file = "2023-09/item_7f_-_2023-96_-_change_order_preventive_maintenance_and_demand_repairs_for_fire_alarm_suppression_systems_r.pdf"
+sha256 = "e558a05619269677e348631ce5c5b954f4c49a17fbb73e826ea1de4fcf5f0636"
+reference = "VAC 22167"
+
+# Observed names and amounts guard individual corrections. A repeat points
+# to the preferred report for the same purchase. PAC positions are one-based.
+[swansea]
+file = "2023-11/item_6f-_direct_awards_issued_in_response_to_swansea_mews1_a.pdf"
+sha256 = "348a28d044376841e8cdaff785d034b9834ab0605519fdac7281e7a74efbdadc"
+observed = [
+  ["APlus General Contractors Corporation", "$1,320,661.00"],
+  ["Alltra Building Restoration Inc.", "$1,284,013.25"],
+  ["PSP General Contractors Inc.", "$1,305,091.00"],
+  ["Uniqueco Building Restoration", "$1,298,996.60"],
+  ["Trinity Services Inc.", "$1,749,399.73"],
+  ["Safetech Environmental Limited & SDS", "$57,860.62"],
+  ["CS&P Architects Inc. (including sub-consultants)", "$100,820.50"],
+  ["Read Jones Christoffersen (RJC)", "$20,225.00"],
+]
+retire = "#8"
+
+[swansea_recap]
+file = "2023-11/item_7f-_direct_awards_issued_in_response_to_swansea_mews_a.pdf"
+sha256 = "29da40d792e7fc55574d7bd13852dc5f052bf8578d91e58a356a542368d35a4c"
+repeat = "swansea"
+retire = ""
+
+[microsoft_2022]
+file = "2023-11/item_7a_-_direct_award_microsoft_enterprise_agreement_31_aug_2022_12061_a.pdf"
+sha256 = "2b1170b90568b0e84332a360f30cbc5fcab6bbc64a15cdc3247c635a21abf155"
+reference = "BIFAC:2022-133"
+observed = [["Microsoft Canada Inc.", "$4,080,588.84"]]
+primary = "VAC 22525"
+decision = 2022-09-29
+page = 12
+amount = "$4,084, 588.84"
+retire = "BIFAC:2022-133"
+
+[microsoft_2025]
+file = "2025-07/item_13d-_2025-61_-_direct_award_-_microsoft_enterprise_agreement_revised.pdf"
+sha256 = "4fec536d67ff3e2480990c58a864cede73b5cda08c2ef1eb839a2e33675c5736"
+reference = "BIFAC:2025-61"
+observed = [["Microsoft Canada Inc.", "$9,203,852.89"]]
+decision = 2025-07-07
+page = 19
+
+[microsoft_2025.previous]
+reference = "VAC 19488"
+title = "Microsoft Enterprise Agreement licensing, October 2019 to September 2022"
+amount = "$1,314,372.24"
+
+[microsoft_pac]
+file = "2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf"
+sha256 = "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2"
+repeat = "microsoft_2025"
+position = 7
+count = 26
+reported = 2025-07-03
+retire = "#7"
+
+[invoice_committee]
+file = "2026-11/item_7a_-_2026-109_-_direct_award_microsoft_licensing_services.pdf"
+sha256 = "2ef14f94d961a3406ddc62cf9287bbf7026ab573b612f096f36bbf6c7b066742"
+reference = "BIFAC:2026-109"
+observed = [["Microsoft Canada Inc.", "$400,067.76"]]
+retire = "BIFAC:2026-109"
+
+[invoice_board]
+file = "2026-12/item_10c_-_2026-66_-_direct_award_microsoft_licensing_services.pdf"
+sha256 = "fbda7cba6af7b8a54a0edb5acc600787153bc947cfd4cfa688199329b1cf0351"
+reference = "TCHC:2026-66"
+observed = [["Microsoft Canada Inc.", "$400,067.76"]]
+retire = "TCHC:2026-66"
+
+[appliance_changes]
+file = "2023-11/item_8b_-_change_order_six_month_contract_extension_for_appliance_supply_and_delivery_final_w_attachment_a.pdf"
+sha256 = "1b096463bde8d62ad1c7e8d3e7b05346a75bf13a573927b93996f6bfee6a17e8"
+observed = [
+  ["Appliance Canada (Division of Leon’s Furniture Ltd.)", "$800,000.00"],
+  ["The Brick Warehouse LP, doing business as Midnorthern Appliances", "$800,000.00"],
+]
+decision = 2021-05-18
+page = 12
+
+[care]
+file = "2023-11/item-202f-20-20contractor-20award-20supply-20delivery-20and-20installation-20of-20new-20appliances-20final_a.pdf"
+sha256 = "0ab0586c8d4b8e786a275f02c13ded84a514eec3064d9cdfd8c7856f731ed362"
+reference = "RFP 20314"
+observed = [["Canadian Appliance Recycling Enterprise", "$12,000,000 ($2,400,000 per annum)"]]
+decision = 2021-06-15
+page = 7
+
+[care_committee]
+file = "2023-11/item_8c_-_contractor_award_supply_delivery_and_installation_of_new_appliances_final_w_attachment_a.pdf"
+sha256 = "e64c1761f63250bd109ae1f3f5f15ff00b8bb843a4378a90dce03b158b1fc438"
+reference = "RFP 20314"
+repeat = "care"
+
+[midnorthern_2021]
+file = "2023-11/item_2d_-_eight_month_contract_extension_for_appliance_supply_and_delivery_-_final_a.pdf"
+sha256 = "9fd3efd6766f3b5dfda9ac09a59ca47b038254945d17c74c0eaaf87a242e6d7c"
+reference = "RFP 20314"
+observed = [["The Brick Warehouse LP, doing business as Midnorthern Appliances", "$2,000,000"]]
+primary = "VAC 21434"
+decision = 2021-12-09
+page = 7
+retire = "RFP 20314"
+
+[midnorthern_committee_2021]
+file = "2023-11/item_7_-_change_order-8month_contract_extensin-appliance_supply-delivery_w_attachment_a.pdf"
+sha256 = "84ac4c8b0458396bd2c2279c2553acebd8410d3393ac4781f13ba99298c07ee5"
+repeat = "midnorthern_2021"
+observed = [["The Brick Warehouse LP, doing business as Midnorthern Appliances", "up to $2,000,000"]]
+retire = ""
+
+[midnorthern_2022]
+file = "2023-11/item_13_-_change_order_contract_extension_for_the_appliance_program_final1_a.pdf"
+sha256 = "effae39204ed3f8f88714c0c415000a131b8eef0e95003492a89470992f4a4ee"
+reference = "VAC 20492"
+observed = [["The Brick Warehouse LP, doing business as Midnorthern Appliances", "$577,000.00"]]
+primary = "VAC 22633"
+decision = 2022-12-08
+page = 22
+retire = "VAC 20492"
+
+[midnorthern_2023]
+file = "2023-06/item_7a_-_2023-39_-_change_order_contract_extension_for_the_appliance_supply_program_r.pdf"
+sha256 = "8fbc2638b75b3ee70a4f45dff3ce4f945b6b183b14dfdaaa2b52543d00d9a2d7"
+reference = "TCHC:2023-39"
+observed = [["The Brick Warehouse LP, doing business as Midnorthern Appliances", "$501,019"]]
+decision = 2023-06-27
+page = 6
+
+[midnorthern_2023.previous]
+reference = "VAC 20492B"
+title = "Direct award for appliance supply and installation, December 2020 to May 2021"
+amount = "$950,000"
+decision = 2020-11-16
+minutes = "https://torontohousing.ca/events/building-investment-finance-and-audit-committee-bifac-public-session-november-16-2020"
+
+[midnorthern_committee_2023]
+file = "2023-06/item_7_-_2023-67_-_change_order_contract_extension_for_the_appliance_supply_program_r.pdf"
+sha256 = "86b1fcedfd4dae1e3cdc773060f93750a1ffccf660892c9163603b3283c2ccbb"
+reference = "BIFAC:2023-67"
+repeat = "midnorthern_2023"
+retire = "BIFAC:2023-67"
+
+[laundry]
+file = "2023-11/item-202e-20-20change-20order-20commercial-20laundry-20sparkle-20solutions-20corp-20final_a.pdf"
+sha256 = "0f59305dd92ae049939d283868f9e98c39f996c7d780f0df88e80dc3a4d9978d"
+observed = [["Sparkle Solutions Corporation", "$1,870,029.00"]]
+primary = "TCHC:2021-30"
+decision = 2021-06-15
+page = 7
+retire = ""
+
+# September 14 was a committee recommendation. Board motion 2K followed.
+[[laundry.earlier]]
+reference = "TCHC:2020-65"
+title = "Six-month commercial laundry extension to April 24, 2021"
+decision = 2020-09-25
+amount = "$1,098,590.85"
+lot = "Six-month extension, VAC 20335"
+minutes = "https://torontohousing.ca/events/board-directors-meeting-september-25-2020"
+sha256 = "a9604c772c89850ae16dcc5d5a2c8bce0e8716f839aac2b01fc3a75c63250f6a"
+
+[[laundry.earlier]]
+reference = "TCHC:2021-30"
+title = "Commercial laundry services at TCHC buildings and townhouses"
+decision = 2021-04-24
+amount = "$356,196"
+lot = "Two-month extension to June 24, 2021, approved by the Acting CEO"
+page = 2
+
+[laundry_committee]
+file = "2023-11/item_8a_-_change_order_commercial_laundry_sparkle_solutions_corp_final_w_attachment_a.pdf"
+sha256 = "cb990300dd1076a9a0dba98cd11997630b0699af7718ffd8d6883f17c820c00e"
+reference = "BIFAC:2021-46"
+repeat = "laundry"
+retire = "BIFAC:2021-46"
+
+[shuter]
+file = "2023-11/item_2g-_change_order_additional_scope_to_renovate_townhouse_units_at_275_285_and_295_shuter_-board_report_-_final_a.pdf"
+sha256 = "0af3d5137a31bf620dedf7c4ffd72e263ae6f85161c9a59525cb54f68a73dc92"
+observed = [["Martinway Contracting Ltd.", "$1,031,270.54"]]
+primary = "TCHC:2021-56"
+decision = 2021-10-07
+page = 10
+retire = ""
+
+[shuter_committee]
+file = "2023-11/item_6c_-_change_order_additional_scope_to_renovate_townhouse_units_at_275_285_295_shuter_a.pdf"
+sha256 = "ebed64a089a9172188cf2a9e5f889aaa3dd68410f13a536f41d1f24f56630905"
+repeat = "shuter"
+retire = ""
+
+# Each selected row records the one-based contract position, PDF page, raw
+# reference, solicitation type, meeting date, submitted count, cached award
+# amount (empty for null) and selected vendor names. See the report headings
+# for evidence of bid participation. No award value becomes a bid price.
+# For calls with multiple allocations, allocation_titles pins the original
+# title at each position. These rows identify participants once per call.
+[onx]
+file = "2024-10/item_14_-_2024-98_-_q3_2024_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf"
+sha256 = "66410f2c49a90f93947371fd9cf7847a15997bfaffd3fceaf1c75bbe85727344"
+reference = "Change Order (38%)"
+observed = [["OnX Enterprise Solutions Ltd.", "$85,948.52"]]
+position = 25
+count = 26
+reported = 2024-09-19
+retire = "CHANGE ORDER (38%)"
+selected = [
+    [2, 4, "RFP 24034 PP", "RFP", "2024-07-04", 5, "$1,278,000.00", ["Zerem Electrical Services Ltd."]],
+    [6, 4, "RFP 24017-PP", "RFP", "2024-07-23", 27, "$782,700.00", ["Nortex Roofing Ltd."]],
+    [8, 4, "RFP 24017-PP", "RFP", "2024-07-23", 25, "$644,798.40", ["Nortex Roofing Ltd."]],
+    [10, 4, "RFQ-24057-PP", "RFQ", "2024-07-23", 7, "$1,692,886.89 (combined total for all selected vendors)", ["Capital Fire & Security Inc.", "Paladin Technologies Inc.", "ABC Security Access Systems"]],
+    [11, 4, "RFP 24017-PP", "RFP", "2024-07-23", 26, "$704,780.00", ["Eileen Roofing Inc."]],
+    [12, 4, "RFP 24017-PP", "RFP", "2024-07-23", 25, "$692,378.00", ["Trinity Roofing Ltd."]],
+    [13, 4, "RFP 24025-PP", "RFP", "2024-07-23", 27, "$910,100.00", ["Adco Building Restoration Ltd."]],
+    [16, 5, "RFP 24067", "RFP", "2024-07-31", 10, "$557,346.00", ["MangoApps Inc."]],
+    [17, 5, "RFQ 24059", "RFQ", "2024-07-31", 1, "$1,310,570.85", ["Onx Enterprise Solutions Ltd."]],
+    [18, 5, "RFP 24007", "RFP", "2024-07-31", 5, "$4,935,000.00 (combined total for all selected vendors)", ["Solid General Contracting Inc.", "Watershed Technologies Inc.", "Vertex Environmental Inc.", "Water Matrix Inc."]],
+    [20, 5, "RFQ 24103", "RFQ", "2024-09-03", 3, "$1,344,527.39", ["Onx Enterprise Solutions Ltd."]],
+    [21, 5, "RFQ 24019", "RFQ", "2024-09-03", 2, "$1,088,025.00", ["Firenza Plumbing and Heating Ltd."]],
+    [22, 5, "RFQ-24063-PP", "RFQ", "2024-09-03", 7, "$1,169,057.20", ["Capital Fire & Security Inc."]],
+    [23, 5, "RFQ-24069-PP", "RFQ", "2024-09-03", 7, "$932,505.85 (combined total for all selected vendors)", ["Capital Fire & Security Inc.", "Paladin Technologies Inc.:"]],
+    [24, 6, "RFQ-24072-PP", "RFQ", "2024-09-03", 7, "$2,000,009.81 (combined total for all selected vendors)", ["Paladin Technologies Inc.", "ABC Security Access Systems"]],
+    [26, 6, "RFP 23262 - PP", "RFP", "2024-09-19", 4, "$2,952,575.00", ["Firenza Plumbing and Heating Ltd."]],
+]
+
+[onx.allocation_titles]
+6 = "Roof Replacement and Repairs - 12 Thorncliffe Park Drive"
+8 = "Roof Replacement and Repairs - 801 Mount Pleasant Road"
+11 = "Roof Replacement and Repairs - 120 Townhaven Place"
+12 = "Roof Replacement and Repairs - 1315 Neilson Road"
+
+[onx_recap]
+file = "2025-03/Public%20Item%2012%20-%20BIFAC2025-20%20-%20Q4%202024%20PAC%20Awards%20and%20Revenue%20Contracts%20w%20attachment.pdf"
+sha256 = "9942e95cc5a1e9c0f528ff069fd645b1c46244f3208821c512acf153e86ab52e"
+repeat = "onx"
+position = 6
+count = 18
+reported = 2024-09-19
+retire = "#6"
+selected = [
+    [1, 4, "RFQ 24103", "RFQ", "2024-09-03", 3, "$1,344,527.39", ["Onx Enterprise Solutions Ltd."]],
+    [2, 4, "RFQ 24019", "RFQ", "2024-09-03", 2, "$1,088,025.00", ["Firenza Plumbing and Heating Ltd."]],
+    [3, 4, "RFQ-24063-PP", "RFQ", "2024-09-03", 7, "$1,169,057.20", ["Capital Fire & Security Inc."]],
+    [4, 4, "RFQ-24069-PP", "RFQ", "2024-09-03", 7, "", ["Capital Fire & Security Inc.", "Paladin Technologies Inc."]],
+    [5, 4, "RFQ-24072-PP", "RFQ", "2024-09-03", 7, "", ["Paladin Technologies Inc.", "ABC Security Access Systems"]],
+    [7, 4, "RFP 23262 - PP", "RFP", "2024-09-19", 4, "$2,952,575.00", ["Firenza Plumbing and Heating Ltd."]],
+    [10, 4, "RFP 24017-PP", "RFP", "2024-10-15", 22, "$1,463,926.00", ["Trinity Roofing Ltd."]],
+    [13, 5, "RFP 24091-PP", "RFP", "2024-10-15", 18, "$1,567,700.00", ["Zerem Electrical Services Limited"]],
+    [15, 5, "RFP 24058", "RFP", "2024-11-21", 2, "$1,036,700.00", ["Oak Ridge Building Solutions Inc."]],
+    [17, 5, "RFP 24108", "RFP", "2024-12-19", 4, "$1,665,160.24", ["Active Office Solutions Inc o/a Active Office Movers Inc"]],
+    [18, 5, "RFP 24085", "RFP", "2024-12-19", 12, "$812,150.70", ["IntelAgree LLC"]],
+]
+
+[onx_recap.allocation_titles]
+10 = "Roof replacement and repairs"
+
+[niche]
+file = "2026-01/item_10_-_2026-06_-_q4_2025_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf"
+sha256 = "f48409121c33ea8d5acac88c71ecfc590e528b49ac0cac952cbe96ac1b27bc9a"
+position = 16
+count = 34
+reported = 2025-11-06
+reference = "Direct Award"
+observed = [['Ontario Police Technology Information Cooperative ("OPTIC") and the Ministry of Community Safety and Correctional Services ("MCSCS")', "$1,206,725.00"]]
+suppliers = ['Ontario Police Technology Information Cooperative ("OPTIC")', 'Ministry of Community Safety and Correctional Services ("MCSCS")']
+selected = [
+    [4, 5, "RFP 25056", "RFP", "2025-10-03", 4, "$892,000.00", ["Richmond Mechanical Ltd."]],
+    [8, 5, "RFQ 25168-PP", "RFQ", "2025-10-09", 3, "$2,340,000.00", ["Joe Pace & Sons Contracting Inc."]],
+    [11, 5, "RFP 25074-PP", "RFP", "2025-10-23", 10, "$616,500.00", ["Trinity Services Ltd."]],
+    [12, 5, "RFP 25090", "RFP", "2025-10-23", 1, "$4,493,381.07", ["Hydrastone Industrial Coatings Inc."]],
+    [13, 5, "RFP 25170", "RFP", "2025-10-23", 5, "$902,053.00", ["Superior Boiler Works and Welding Limited"]],
+    [15, 5, "RFQ 25169-PP", "RFQ", "2025-10-23", 5, "$2,321,028.00", ["Joe Pace & Sons Contracting Inc."]],
+    [20, 6, "RFQ 25192-PP", "RFQ", "2025-11-06", 4, "$1,193,900.00", ["Joe Pace & Sons Contracting Inc."]],
+    [22, 6, "RFQ 25234-PP", "RFQ", "2025-11-06", 5, "$794,675.00", ["DanMichael Construction Ltd."]],
+    [24, 6, "RFP 25230-PP", "RFP", "2025-12-05", 7, "$2,148,000.00", ["York1 Demolition LP."]],
+    [25, 6, "RFQ 25236-PP", "RFQ", "2025-12-05", 11, "$1,726,800.00", ["Adco Building Restoration Ltd."]],
+    [26, 6, "RFP 25210-PP", "RFP", "2025-12-05", 5, "$1,021,196.00", ["Ambient Mechanical Ltd."]],
+    [27, 6, "RFP 25237-PP", "RFP", "2025-12-05", 6, "$1,080,535.00", ["Martinway Contracting Ltd."]],
+    [28, 6, "RFQ 25240-PP", "RFQ", "2025-12-05", 11, "$1,838,450.00", ["Adco Building Restoration Ltd."]],
+    [29, 6, "RFQ 25240-PP", "RFQ", "2025-12-05", 11, "$1,989,250.00", ["Adco Building Restoration Ltd."]],
+    [30, 6, "RFP 25239-PP", "RFP", "2025-12-05", 7, "$1,290,835.00", ["Superior Boiler Works and Welding Limited"]],
+    [32, 6, "RFP 25232-PP", "RFP", "2025-12-18", 2, "$930,850.00", ["Joe Pace & Sons Contracting Inc."]],
+    [33, 7, "RFP 25233", "RFP", "2025-12-18", 8, "$795,525.00", ["Aplus General Contractors Corp."]],
+]
+
+[niche.allocation_titles]
+28 = "Balcony repairs - 4205 Lawrence Avenue East"
+29 = "Balcony repairs - 4175 Lawrence Avenue East"
+
+[niche_implementation]
+file = "2023-11/item_5_-_direct_award_implementation-maintenance-optic_niche_recman_system_w_attachment_a.pdf"
+sha256 = "010ecabdd98cfd65806e55d948a85eb80ea380b207be3b4b786ebb4c0e420b49"
+reference = "BIFAC:2021-54"
+observed = [["FSET Information Technology Inc", "$3,801,949.10"]]
+decision = 2021-06-23
+page = 5
+
+[niche_implementation.previous]
+reference = "BIFAC:C2019-05"
+title = "Community Safety Unit five-year OPTIC Niche RMS and CAD membership"
+supplier = "Ontario Police Technology Information Cooperative"
+amount = "$1,119,657.40"
+decision = 2019-02-12
+
+[rogers_airtime]
+file = "2023-11/item_8_-_change_order_rogers_mobility-revised_award_amount_2022-03-21_a.pdf"
+sha256 = "21634841142c0c24bd8082ebb44b4823db03c19c01d13ea56d924310e6385b0d"
+observed = [["Rogers Communications Canada Ltd", "$1,407,022.65"]]
+primary = "VAC 22153"
+decision = 2022-04-08
+page = 10
+supplier = "Rogers Communications Canada Ltd."
+amount = "$1,279,111.50"
+retire = ""
+
+[rogers_devices]
+file = "2023-11/item_10_-_change_order_mobile_devices_voice_and_data_services_final1_a.pdf"
+sha256 = "163890f668a1b8c55d18480b43ac74c7c1f44b32f07a5231c6e8b32dc4f52770"
+reference = "VAC 19662"
+observed = [["Rogers Communications Canada Inc.", "$340,000.00"]]
+primary = "VAC 22635"
+decision = 2022-12-08
+page = 19
+retire = "VAC 19662"
+
+[rogers_history]
+file = "2024-10/Item%208%20-%202024-08%20-%20Change%20Order%20Rogers%20for%20Mobile%20Devices%20Voice%20and%20Data%20Services%20w%20atth%20%28R%29_a.pdf"
+sha256 = "7f057850b6556a5241db2bf7cc5174689c4c7f127f2b71d5c514335a5d27e9fd"
+
+[[rogers_history.entries]]
+reference = "BIFAC:2024-08"
+observed = [["Rogers Communications Canada Ltd.", "$620,000.00"]]
+decision = 2024-02-09
+page = 8
+
+[[rogers_history.entries]]
+reference = "BIFAC:2019-106"
+observed = [["Rogers Communications Canada Inc.", "$1,781,300.00"]]
+primary = "VAC 19662"
+decision = 2019-12-20
+minutes = "https://torontohousing.ca/events/building-investment-finance-and-audit-committee-bifac-meeting-december-20-2019"
+retire = "BIFAC:2019-106"
+
+[[rogers_history.entries]]
+reference = "BIFAC:2022-49"
+repeat = "rogers_airtime"
+retire = "BIFAC:2022-49"
+
+[[rogers_history.entries]]
+reference = "TCHC:2022-83"
+repeat = "rogers_devices"
+retire = "TCHC:2022-83"
+
+[pac_2020_q4]
+file = "2023-04/item-202e-20-20q4-20pac-20awards-20and-20revenue-20contracts-20-20w-20attachment.pdf"
+sha256 = "34fa94816caf85dd0dbdc8d604302eb1ab70ba4a381ac8a97cf85efe801e03bf"
+count = 20
+selected = [
+    [1, 3, "20224-PP", "RFQ", "2020-10-14", 3, "$575,000.00", ["Joe Pace & Sons Contracting Inc."]],
+    [2, 3, "20227-PP", "RFQ", "2020-10-14", 9, "$512,750.00", ["Amlin Contracting Ltd."]],
+    [3, 3, "20173-PP", "RFP", "2020-10-14", 9, "$752,400.00", ["Joe Pace & Sons Contracting Inc."]],
+    [4, 3, "20142", "RFP", "2020-10-14", 4, "$739,971.60", ["Humber College"]],
+    [5, 3, "20123-PP", "RFP", "2020-10-28", 19, "$611,985.00", ["Richview Renovation and Restoration Ltd."]],
+    [7, 4, "20131", "RFP", "2020-10-28", 1, "$1,960,449.56", ["Hydrastone Industrial Coatings Inc."]],
+    [8, 4, "20123-PP", "RFP", "2020-10-28", 19, "$367,381.00", ["Joe Pace & Sons Contracting Inc."]],
+    [9, 4, "20184-PP", "RFP", "2020-11-12", 11, "$996,700.00", ["Bomben Plumbing & Heating Ltd."]],
+    [10, 4, "20215", "RFP", "2020-11-12", 2, "$1,046,083.50", ["Butt’s Pumps & Motors Ltd."]],
+    [11, 4, "20240", "RFQ", "2020-11-12", 4, "$638,000.00", ["Greater Toronto Fire Protection Ltd."]],
+    [12, 5, "20240", "RFQ", "2020-11-12", 4, "$664,485.00", ["Zerem Electrical Services Ltd."]],
+    [13, 5, "20240", "RFQ", "2020-11-12", 4, "$666,252.00", ["Zerem Electrical Services Ltd."]],
+    [14, 5, "20240", "RFQ", "2020-11-12", 4, "$840,673.50", ["Zerem Electrical Services Ltd."]],
+    [15, 5, "20123-PP", "RFQ", "2020-11-12", 19, "$626,723.00", ["Richview Renovation and Restoration Ltd."]],
+    [16, 6, "20123-PP", "RFQ", "2020-11-12", 19, "$537,033.00", ["Richview Renovation and Restoration Ltd."]],
+    [17, 6, "20229-PP", "RFP", "2020-12-10", 5, "$642,191.80", ["Smith and Long Limited"]],
+    [19, 6, "20123-PP", "RFP", "2020-12-10", 19, "$587,383.54", ["Cypruss Contracting Inc."]],
+    [20, 7, "20123-PP", "RFP", "2020-12-10", 19, "$573,467.46", ["Martinway Contracting Ltd."]],
+]
+
+[pac_2020_q4.register]
+reference = "20229-PP"
+year = "2020"
+page = 4
+slot = 17
+title = "Supply and Installation of In-Suite Electrical Sub-Metering Systems – Groups 1 and 2"
+lots = [
+    ["Group 2", "Smith And Long Limited", "$349,332"],
+]
+
+# For committee changes, reported holds the cached reference, approval
+# day, supplier and price. The annual register supplies year, page, VAC
+# and rounded amount. Distinct orders can appear on the same PAC page.
+[[pac_2020_q4.changes]]
+slot = 6
+page = 3
+reported = ["", "2020-10-28", "Summit Building Solutions Inc.", "$156,230.00"]
+title = "Change Order: Additional Galvanized Pipe and Valve Replacement (1420 Victoria Park Avenue)"
+register = ["2021", 1, "CO-VAC-20470", "$156,230"]
+scope = "Additional galvanized pipe and valve replacement at 1420 Victoria Park Avenue"
+
+[[pac_2020_q4.changes]]
+slot = 18
+page = 6
+reported = ["", "2020-12-10", "The Atmospheric Fund", "$18,210.00"]
+title = "Change Order: Replacement of Radiators (101 & 121 Kendleton Drive)"
+register = ["2020", 2, "CO-VAC-20529", "$18,210"]
+scope = "Radiator replacement at 101 and 121 Kendleton Drive"
+
+[pac_2020_q4.winning]
+1 = [3, "931 Yonge Street"]
+2 = [7, "80 Blake Street"]
+3 = [5, "75 Tandridge Crescent"]
+4 = [2, ""]
+5 = [12, "155 Sherbourne Street"]
+7 = [1, ""]
+8 = [12, "30 Driftwood Court"]
+9 = [7, "140 The Esplanade"]
+10 = [1, ""]
+11 = [3, "Group 1"]
+12 = [3, "Group 2"]
+13 = [3, "Group 3"]
+14 = [3, "Group 4"]
+15 = [12, "460 Jarvis Street"]
+16 = [12, "200 Wellesley Street"]
+17 = [2, "Group 1"]
+19 = [12, "1275 Danforth Avenue"]
+20 = [12, "20 Vanauley Street"]
+
+[pac_2020_q4.allocation_titles]
+1 = "Accessibility Ramp & Waterproofing"
+2 = "Parking Garage Repairs"
+3 = "Accessibility Common Area Upgrades"
+4 = "Integrated Service Delivery Training"
+5 = "Construction Services for Interior Improvements Including a New Tenant Service Hub (155 Sherbourne Street)"
+7 = "Pressure Vessels Inspections and Relining of Storage Tanks"
+8 = "Construction Services for Interior Improvements Including a New Tenant Service Hub (30 Driftwood Court)"
+9 = "Heating & Chiller Plant Retrofit"
+10 = "Sump Pump and Cold Water Booster Pumps Preventative Maintenance"
+11 = "Replacement of Fire Pump Packaged Assembly – Group 1"
+12 = "Replacement of Fire Pump Packaged Assembly – Group 2"
+13 = "Replacement of Fire Pump Packaged Assembly – Group 3"
+14 = "Replacement of Fire Pump Packaged Assembly – Group 4"
+15 = "Construction Services for Interior Improvements Including a New Tenant Service Hub (460 Jarvis Street)"
+16 = "Construction Services for Interior Improvements Including a New Tenant Service Hub (200 Wellesley Street)"
+17 = "Supply and Installation of In-Suite Electrical Sub-Metering Systems – Group 1"
+19 = "Construction Services for Interior Improvements Including a New Tenant Service Hub (1275 Danforth Avenue)"
+20 = "Construction Services for Interior Improvements Including a New Tenant Service Hub (20 Vanauley Street)"
+
+[pac_2021_q1]
+file = "2023-11/item_2f_-_pac_awards_q1_2021_w_attachment_a.pdf"
+sha256 = "a641a686ce0d9fc69f6f8fa39575705c73eb362e9ab5862e4fd070737c6b6d1e"
+count = 19
+cached_bids = "compliant"
+selected = [
+    [1, 3, "RFP 20256", "RFP", "2021-01-07", 2, "$502,692.00", ["PMC Water Systems Services Inc."]],
+    [2, 3, "RFQ 20289-PP", "RFQ", "2021-01-07", 7, "$587,909.55", ["Rooftops & Sheetmetal Corporation"]],
+    [3, 3, "RFQ 20284", "RFQ", "2021-01-07", 14, "$987,500.00", ["Workshop Architecture Inc."]],
+    [4, 3, "RFQ 20284", "RFQ", "2021-01-07", 12, "$646,250.00", ["Enform Architects Inc."]],
+    [5, 3, "RFQ 20277", "RFQ", "2021-01-07", 6, "$1,356,400.00", ["Nepo Appliance USA Inc."]],
+    [6, 3, "RFQ 21005", "RFQ", "2021-01-21", 6, "$537,123.00", ["Nortex Roofing Ltd."]],
+    [8, 4, "RFP 20236-PP", "RFP", "2021-02-23", 7, "$1,449,543.64", ["1108575 Ontario Ltd. o/a Kon-Strutt Construction"]],
+    [9, 4, "RFP 20269-PP", "RFP", "2021-02-23", 7, "$797,800.00", ["Zerem Electrical Services Ltd."]],
+    [10, 4, "RFQ 20313", "RFQ", "2021-03-04", 9, "$2,478,245.00", ["Riviera Restoration Services Ltd."]],
+    [11, 4, "RFQ 20289-PP", "RFQ", "2021-03-04", 7, "$611,339.71", ["Trinity Roofing Ltd."]],
+    [12, 4, "RFP 20123-PP", "RFP", "2021-03-04", 19, "$560,863.58", ["Joe Pace & Sons Contracting Inc."]],
+    [13, 4, "RFP 20123-PP", "RFP", "2021-03-04", 19, "$696,638.15", ["Stracor Inc."]],
+    [14, 5, "RFQ 21018", "RFQ", "2021-03-22", 3, "$951,450.90", ["Axanto Group Inc."]],
+    [16, 5, "RFP 20170", "RFP", "2021-03-22", 6, ["", "", ""], ["Thompson Roach and Huges Consulting Inc. (The TRH Group)", "Safety Design Strategies Inc. (SDS)", "Audeng International Ltd."]],
+    [18, 6, "RFP 20242", "RFP", "2021-03-22", 6, "$635,000.00", ["The Planning Partnership Ltd."]],
+    [19, 6, "RFQ 21013-PP", "RFQ", "2021-03-22", 7, "$1,903,141.00", ["Amlin Contracting Ltd."]],
+]
+
+[[pac_2021_q1.changes]]
+slot = 15
+page = 5
+reported = ["", "2021-03-22", "KPMG LLP", "$196,130.00"]
+title = "Change Order - Quality Assurance Management Services (5 months)"
+register = ["2021", 1, "CO-VAC-21064", "$196,130"]
+scope = "Five months of quality assurance management for HoMES (RFP 18042)"
+
+[pac_2021_q1.winning]
+1 = [2, ""]
+2 = [7, "Driftwood Court and Grandravine Drive"]
+3 = [14, "90 Mornelle Court"]
+4 = [12, "828 Kingston Road"]
+5 = [4, ""]
+6 = [6, ""]
+8 = [4, ""]
+9 = [4, ""]
+10 = [9, ""]
+11 = [7, "182, 192 and 202 Sentinel Road"]
+12 = [12, "4400 Jane Street"]
+13 = [12, "30 Falstaff Avenue"]
+14 = [2, ""]
+18 = [3, ""]
+19 = [7, ""]
+
+[pac_2021_q1.allocation_titles]
+1 = "Water Treatment for Closed Loop, Glycol & Water Systems"
+2 = "Roof Replacement"
+3 = "Retrofit Design Services - 90 Mornelle Court"
+4 = "Retrofit Design Services - 828 Kingston Road"
+5 = "Supply of 5,000 Portable A/C Units"
+6 = "Roof Replacement & Repairs"
+8 = "Fencing, Gates and Security Upgrades"
+9 = "Generator Replacement"
+10 = "Parking Garage Repairs"
+11 = "Roof Replacements"
+12 = "Construction Services for Interior Improvements including a New Tenant Service Hub - 4400 Jane Street"
+13 = "Construction Services for Interior Improvements including a New Tenant Service Hub - 30 Falstaff Avenue"
+14 = "Zscaler Secure Internet Gateway & Avast CloudCare Endpoint Protection"
+16 = "Provision of Health & Safety Construction Site Inspections"
+18 = "Open Space Landscape Revitalization Design Services"
+19 = "Parking Garage Restoration and Landscape Revitalization"
+
+[pac_2021_q2]
+file = "2023-11/item-202i-20-20q2-202021-20pac-20awards-20and-20revenue-20contracts-20w-20attachment_a.pdf"
+sha256 = "d4228c460d388b322398d3a81cf05cf85b9934bf095fb9d8114e65b2b119752c"
+count = 29
+selected = [
+    [2, 3, "RFP 20272-PP", "RFP", "2021-04-09", 12, "$744,615.00", ["Brook Restoration Ltd."]],
+    [3, 3, "RFP 20312-PP", "RFP", "2021-04-09", 7, "$835,000.00", ["Aplus General Contractors Corporation"]],
+    [4, 3, "RFQ 21028-PP", "RFQ", "2021-04-09", 7, "$601,001.00", ["Nortex Roofing Ltd."]],
+    [5, 3, "RFQ 21031-PP", "RFQ", "2021-04-09", 6, "$559,666.00", ["Rooftops & Sheetmetal Corporation"]],
+    [6, 3, "RFQ 21009-PP", "RFQ", "2021-04-09", 7, "$2,076,425.00", ["Cypruss Contracting Inc."]],
+    [8, 4, "RFQ 21022-PP", "RFQ", "2021-04-29", 7, "$525,237.19", ["Ambient Mechanical Ltd."]],
+    [9, 4, "RFQ 21031-PP", "RFQ", "2021-04-29", 6, "$611,942.00", ["Trinity Roofing Ltd."]],
+    [10, 4, "RFP 20316-PP", "RFP", "2021-04-29", 14, "$579,000.00", ["Joe Pace & Sons Contracting Inc."]],
+    [12, 4, "RFQ 21058-PP", "RFQ", "2021-05-13", 7, "$596,502.60", ["Eileen Roofing Inc."]],
+    [13, 5, "RFQ 21046", "RFQ", "2021-05-13", 6, "$534,450.00", ["965046 Ontario Inc. o/a Quality Allied Elevator"]],
+    [14, 5, "RFQ 21046", "RFQ", "2021-05-13", 6, "$531,159.00", ["TK Elevator (Canada) Limited"]],
+    [15, 5, "RFQ 21046", "RFQ", "2021-05-13", 6, "$731,246.00", ["TK Elevator (Canada) Limited"]],
+    [16, 5, "RFP 20318", "RFP", "2021-05-27", 8, "$1,107,262.54", ["EllisDon Energy & Digital Services Inc."]],
+    [17, 5, "RFP 21027-PP", "RFP", "2021-05-27", 7, "$1,284,532.00", ["Active Mechanical (1246175 Ontario Ltd.)"]],
+    [18, 5, "RFP 21056", "RFP", "2021-05-27", 2, "$699,000.00", ["Adastra Corporation"]],
+    [19, 5, "RFP 20027", "RFP", "2021-06-10", 6, "$881,761.61", ["The Uniform Group"]],
+    [21, 6, "RFQ 21087", "RFQ", "2021-06-10", 4, "$1,411,643.00", ["TK Elevator (Canada) Limited"]],
+    [22, 6, "RFQ 21087", "RFQ", "2021-06-10", 4, "$713,483.00", ["TK Elevator (Canada) Limited"]],
+    [23, 6, "RFP 21060-PP", "RFP", "2021-06-24", 9, "$1,258,868.00", ["Bird Mechanical Ltd."]],
+    [24, 6, "RFQ 21095-PP", "RFQ", "2021-06-24", 5, "$576,462.30", ["Joe Pace & Sons Contracting Inc."]],
+    [25, 6, "RFQ 21049-PP", "RFQ", "2021-06-24", 5, "$693,298.00", ["LCD Mechanical Inc."]],
+    [26, 6, "RFP 20279", "RFP", "2021-06-24", 15, "$792,500.00", ["LGA Architectural Partners"]],
+    [27, 7, "RFQ 20266-PP", "RFQ", "2021-06-24", 8, "$1,199,575.00", ["Trinity Services Ltd."]],
+    [28, 7, "RFQ 21105-PP", "RFQ", "2021-06-24", 9, "$591,446.00", ["Martinway Contracting Ltd."]],
+    [29, 7, "RFQ 21105-PP", "RFQ", "2021-06-24", 8, "$606,289.00", ["Martinway Contracting Ltd."]],
+]
+
+[[pac_2021_q2.changes]]
+slot = 1
+page = 3
+reported = ["Change Order", "2021-04-09", "Paul Johnston Architect", "$145,532.50"]
+title = "Additional Architectural, Mechanical and Structural Design Services"
+register = ["2021", 1, "CO-VAC-21054", "$145,533"]
+scope = "Additional architectural, mechanical and structural design services at 91 Augusta Avenue"
+
+[[pac_2021_q2.changes]]
+slot = 20
+page = 6
+reported = ["Change Order", "2021-06-10", "CS&P Architects Inc.", "$991,409.70"]
+title = "Building and Site Renewal Design Services"
+register = ["2021", 1, "CO-VAC-21182", "$991,410"]
+scope = "Building and site renewal design services at 1–153 and 2–154 Swansea Mews"
+
+[pac_2021_q2.winning]
+2 = [7, ""]
+3 = [4, ""]
+4 = [7, ""]
+5 = [6, "121 Humber Boulevard"]
+6 = [7, "10 Humberline Drive, 61 Pelham Park Gardens, 245 Dunn Avenue and 4020 Dundas Street West"]
+8 = [7, ""]
+9 = [6, "50, 60 and 70 John Garland Boulevard"]
+10 = [2, ""]
+12 = [7, ""]
+13 = [5, "12 Thorncliffe Park Drive"]
+14 = [5, "30 Gordonridge Place"]
+15 = [5, "100 High Park Avenue"]
+16 = [3, ""]
+17 = [3, ""]
+18 = [2, ""]
+19 = [2, ""]
+21 = [3, "29 TCHC buildings"]
+22 = [3, "9 TCHC buildings"]
+23 = [3, ""]
+24 = [5, ""]
+25 = [5, ""]
+26 = [7, ""]
+27 = [8, ""]
+28 = [9, "47 Lower Jarvis Street"]
+29 = [8, "90 Parma Court"]
+
+[pac_2021_q2.allocation_titles]
+2 = "Building Envelope"
+3 = "Interior and Exterior Accessibility Common Area Upgrades"
+4 = "Phase 1 Roof Replacement"
+5 = "Roof Replacement"
+6 = "Construction Services for New Tenant Service Hubs"
+8 = "Make Up Air Unit Replacement & Exhaust Fan Inspections"
+9 = "Roof Replacement"
+10 = "Common Area Accessibility Upgrades"
+12 = "Roof Replacement"
+13 = "Elevator Maintenance & Modernization"
+14 = "Elevator Maintenance & Modernization"
+15 = "Elevator Maintenance & Modernization"
+16 = "CCTV Upgrades"
+17 = "Mechanical Retrofit"
+18 = "Change Data Capture Framework for HoMES Consulting Services"
+19 = "Supply of Community Safety Unit Uniforms"
+21 = "Elevator Maintenance and Parts Replacement"
+22 = "Elevator Maintenance and Parts Replacement"
+23 = "Mechanical Retrofit"
+24 = "Landscape Revitalization & Drainage Improvements"
+25 = "Radiator Valve & Building Automation System Replacement"
+26 = "Façade & Site Redesign"
+27 = "Parking Garage Repairs"
+28 = "Construction Services for a New Tenant Service Hub"
+29 = "Construction Services for a New Tenant Service Hub"
+
+# Public Procurement Awards 2021, p. 4. Count of lifts, site, registered
+# supplier, executed amount and a matching one-based Q2 PAC slot, if any.
+# TK Elevator Canada's former name is explicit in Q1 2022, p. 3.
+[pac_2021_q2.elevators]
+year = "2021"
+page = 4
+sites = [
+    [1, "72 Clinton Street", "Thyssen Krupp Elevator", "$101,161", 0],
+    [2, "3479 St Clair Avenue East", "Thyssen Krupp Elevator", "$321,713", 0],
+    [2, "750 Wilson Heights Boulevard", "Thyssen Krupp Elevator", "$341,057", 0],
+    [2, "140 The Esplanade, two elevators", "Thyssen Krupp Elevator", "$349,372", 0],
+    [2, "65 Greenbrae Circuit", "Thyssen Krupp Elevator", "$344,358", 0],
+    [2, "10 Boultbee Avenue", "Thyssen Krupp Elevator", "$345,139", 0],
+    [2, "910 Queens Plate", "Thyssen Krupp Elevator", "$356,996", 0],
+    [2, "35 Park Home Avenue", "Thyssen Krupp Elevator", "$350,666", 0],
+    [2, "33 Coatsworth Crescent", "Thyssen Krupp Elevator", "$333,183", 0],
+    [2, "2067 Islington Avenue", "Quality Allied Elevator", "$333,850", 0],
+    [2, "2063 Islington Avenue", "Quality Allied Elevator", "$333,850", 0],
+    [2, "384 Mount Pleasant Road", "Quality Allied Elevator", "$347,350", 0],
+    [2, "225 Morningside Avenue", "Quality Allied Elevator", "$349,850", 0],
+    [1, "140 The Esplanade, one accessible elevator", "Quality Allied Elevator", "$98,000", 0],
+    [2, "120 Townhaven Place", "Quality Allied Elevator", "$338,850", 0],
+    [2, "80 Danforth Avenue", "Quality Allied Elevator", "$327,800", 0],
+    [2, "2 Brahms Avenue", "Quality Allied Elevator", "$352,850", 0],
+    [4, "100 High Park Avenue", "Thyssen Krupp Elevator", "$711,246", 15],
+    [3, "30 Gordonridge Place", "Thyssen Krupp Elevator", "$511,159", 14],
+    [3, "12 Thorncliffe Park Drive", "Quality Allied Elevator", "$514,450", 13],
+]
+
+[pac_2021_q3]
+file = "2023-11/item_2f_-_q3_2021_pac_awards_and_revenue_contracts_w_attachment_a.pdf"
+sha256 = "1f5e7be4e43477017c17dc5b49135d6d938d0b4231d3609b57629d91760fa49d"
+count = 19
+cached_bids = "not_stated"
+selected = [
+    [1, 3, "21107-PP", "RFQ", "2021-07-08", 2, "$560,800.00", ["Martinway Contracting Ltd."]],
+    [2, 3, "21086", "RFP", "2021-07-16", 5, "$932,500.00", ["Enform Architects Inc."]],
+    [3, 3, "21023", "RFP", "2021-07-16", 7, "$789,900.00", ["1246175 Ontario Limited o/a Active Mechanical"]],
+    [4, 3, "21135-PP", "RFQ", "2021-07-16", 7, "$654,577.40", ["Trinity Roofing Ltd."]],
+    [5, 3, "21147", "RFQ", "2021-07-27", 3, "$543,046.39", ["Computacenter TeraMach Inc."]],
+    [9, 4, "21202", "RFQ", "2021-08-19", 4, "$867,834.18", ["OnX Enterprise Solutions Limited"]],
+    [10, 4, "21139 PP", "RFP", "2021-08-19", 6, ["$722,925.00", "$576,260.00"], ["Eurotech Safety Inc.", "Greater Toronto Fire Protection Ltd."]],
+    [11, 4, "21085", "RFP", "2021-09-02", 4, "$2,112,069.96", ["Softchoice Canada Inc."]],
+    [13, 4, "21106 PP", "RFP", "2021-09-02", 12, "$591,710.00", ["Bomben Plumbing & Heating Ltd."]],
+    [15, 5, "21116-PP", "RFP", "2021-09-30", 4, ["$1,850,377.00", "$525,482.50"], ["Firenza Plumbing & Heating Ltd.", "Firenza Plumbing & Heating Ltd."]],
+    [16, 5, "21175‐PP", "RFQ", "2021-09-30", 8, ["$638,604.80", "$593,470.00"], ["Green Leaf Contracting Inc.", "Cypruss Contracting Inc."]],
+    [17, 5, "21186-PP", "RFQ", "2021-09-30", 6, "$2,498,825.00", ["Roma Building Restoration Ltd."]],
+    [19, 5, "21195", "RFQ", "2021-09-30", 7, "$727,157.80", ["V.S.I. Inc. o/a Vista Security & Investigations"]],
+]
+
+[pac_2021_q3.register]
+reference = "21139 PP"
+year = "2021"
+page = 3
+slot = 10
+title = "Garage Dry Sprinkler System Replacement at Various TCHC Locations"
+lots = [
+    ["245 Dunn Avenue", "Greater Toronto Fire Protection", "$499,106"],
+    ["15 Tobermory Drive", "The Sprinkler People", "$268,800"],
+    ["40 Falstaff Avenue", "Oak Ridge Building Solutions Inc.", "$246,050"],
+    ["20 and 30 Falstaff Avenue", "Greater Toronto Fire Protection", "$446,550"],
+    ["2821 Birchmount Road", "Canadian Fire Protection Inc.", "$209,000"],
+]
+
+[pac_2021_q3.winning]
+1 = [2, ""]
+2 = [3, ""]
+3 = [3, ""]
+4 = [6, ""]
+5 = [3, ""]
+9 = [4, ""]
+10 = [5, ["30 and 40 Teesdale Place", "100 High Park Avenue"]]
+11 = [2, ""]
+13 = [4, ""]
+15 = [4, ["Edgeley Village Driftwood", "200–374 Bay Mills Boulevard"]]
+16 = [8, ["5005 Dundas Street West and 57 Mabelle Avenue", "720 Trethewey Drive"]]
+17 = [6, ""]
+19 = [7, ""]
+
+[pac_2021_q3.allocation_titles]
+1 = "Landscape and Interior Renovations - 220 Oak Street"
+2 = "Building Retrofit Design Services - 248 Simcoe Street and 127 St Patrick Street"
+3 = "Building Plumbing Retrofit - 3171 Eglinton Ave. E"
+4 = "Roof Replacement - 206 – 216 Duncanwoods Dr."
+5 = "License Agreement Subscription"
+9 = "Cisco SMARTnet Support Renewal"
+10 = "Garage Dry Sprinkler Replacement - 30 & 40 Teesdale Place and 100 High Park Ave."
+11 = "End-User Workstation Hardware and Services"
+13 = "Chiller Plant Retrofit - 25-49 Henry Lane Terrace"
+15 = "Site Services Retrofit - Edgeley Village Driftwood and 200‐374 Bay Mills Boulevard"
+16 = "Tenant Service Hub Construction - 5005 Dundas Street W. and 57 Mabelle Ave.; 720 Trethewey Dr."
+17 = "Underground Parking Garage Repairs - 4400 Jane Street"
+19 = "Security Hardware"
+
+# The previous decision check sets Enform’s conflicting dates to unknown in both returns.
+[pac_2021_q4]
+file = "2023-11/item_2d_-_q4_2021_pac_awards_and_revenue_contracts_w_attachment1_a.pdf"
+sha256 = "580e3f2920333d4ee446d95b954fe334c91ea7c7fdf463f9ad69f3c51b0919de"
+count = 19
+selected = [
+    [2, 3, "RFP 21141 PP", "RFP", "2021-10-28", 6, "$1,149,425.00", ["Trinity Services Ltd."]],
+    [3, 3, "RFQ 21241 PP", "RFQ", "2021-10-28", 6, "$636,450.00", ["Tritan Inc."]],
+    [4, 3, "RFP 21145 PP", "RFP", "2021-10-28", 6, "$915,440.00", ["Joe Pace & Sons Contracting Inc."]],
+    [5, 3, "RFP 21151 PP", "RFP", "2021-11-12", 8, "$885,266.24", ["Joe Pace & Sons Contracting Inc."]],
+    [7, 3, "RFP 21116 PP", "RFP", "2021-11-29", 4, "$1,693,157.21", ["Bevcon Construction & Paving Ltd."]],
+    [8, 3, "RFP 21160 PP", "RFP", "2021-11-29", 7, "$637,446.00", ["S. McPherson Lawn & Snow Service Inc."]],
+    [9, 3, "RFP 21174", "RFP", "2021-11-29", 7, "$1,132,500.01", ["LGA Architectural Partners"]],
+    [11, 3, "RFQ 21240", "RFQ", "2021-12-08", 8, "$1,056,110.00", ["Adco Building Restoration Ltd."]],
+    [12, 4, "RFQ 21273 PP", "RFQ", "2021-12-08", 5, "$857,400.00", ["Cypruss Contracting Inc."]],
+    [13, 4, "RFP 21146 PP", "RFP", "2021-12-08", 4, "$814,136.00", ["Smith and Long Limited"]],
+    [14, 4, "RFQ 21255", "RFQ", "2021-12-08", 1, "$684,289.89", ["OnX Enterprise Solutions Ltd."]],
+    [15, 4, "RFQ 21280", "RFQ", "2021-12-08", 4, "$1,099,873.60", ["NEPO Appliance USA Inc."]],
+    [16, 4, "RFQ 21250", "RFQ", "", 5, "$769,500.00", ["Enform Architects Inc."]],
+    [17, 4, "RFP 21213 PP", "RFP", "2021-12-23", 6, "$949,837.00", ["Martinway Contracting Ltd."]],
+    [18, 4, "RFP 21238", "RFP", "2021-12-23", 3, "$1,187,129.00", ["Ambient Mechanical Ltd."]],
+    [19, 4, "RFP 21291", "RFP", "2021-12-23", 6, ["$982,737.35", ""], ["Safe Guard 24/7 Inc.", "Terminix Canada Ltd."]],
+]
+
+[[pac_2021_q4.changes]]
+slot = 6
+page = 3
+reported = ["Change order", "2021-11-12", "Oshawa PUC Energy Services Inc.", "$1,069,998.00"]
+title = "Required Upgrades and Unforeseen Site Conditions - 275, 285 and 295 Shuter St."
+register = ["2022", 3, "CO-VAC-21462", "$1,069,998"]
+scope = "Moss Park CHP energy retrofit upgrades and unforeseen site conditions at 275, 285 and 295 Shuter Street"
+
+[[pac_2021_q4.changes]]
+slot = 10
+page = 3
+reported = ["Change order", "2021-11-29", "Yardi Canada Ltd.", "$676,895.97"]
+title = "Yardi Professional Services"
+register = ["2022", 3, "CO-VAC-21493", "$676,896"]
+scope = "Yardi professional services for HoMES (RFP 17290)"
+
+[pac_2021_q4.winning]
+2 = [2, ""]
+3 = [6, ""]
+4 = [4, ""]
+5 = [2, ""]
+7 = [4, "607–617 and 635 The East Mall"]
+8 = [4, ""]
+9 = [2, ""]
+11 = [7, ""]
+12 = [5, ""]
+13 = [2, "Group 1"]
+14 = [1, ""]
+15 = [1, ""]
+16 = [5, "2999 Jane Street"]
+17 = [1, ""]
+18 = [1, ""]
+
+[pac_2021_q4.allocation_titles]
+2 = "Interior and Exterior Retrofit - 410 McCowan Road"
+3 = "Balcony Repairs - 3101 Weston Rd."
+4 = "Common Area Accessibility Upgrades - 3174 Bathurst St."
+5 = "Common Area Accessibility Upgrades - 400 McCowan Road"
+7 = "Site Services Retrofit - 607-617, 635 The East Mall"
+8 = "Landscape Repairs - 50-66, 90, 92, 94-126 Empringham Drive"
+9 = "Building Retrofit - 3181 Eglinton Avenue East"
+11 = "Balcony Construction Structural Repairs - 2765 Islington Ave."
+12 = "Construction of New Tenant Service Hub Space - 341 Bloor St. W."
+13 = "In-Suite Electrical Sub-metering System - Various TCHC locations (Group 1)"
+14 = "Platform Hardware Maintenance Renewal"
+15 = "Portable Air Conditioner Units"
+16 = "Comprehensive Retrofit Design Services - 2999 Jane Street"
+17 = "Ground Floor Renovations - 3947 Lawrence Ave. E"
+18 = "Networking and Server Integration of Digital Thermostats and Sensors - 9 TCHC Buildings"
+19 = "Integrated Pest Management Services - OUX and OUY"
+
+[pac_2022_q1]
+file = "2023-11/item_13_-_q1_2022_pac_awards_and_revenue_contracts_w_attachment_0_a.pdf"
+sha256 = "2e16bcdd0ee9e965be9174c48ffce868af321625b6a7ca0e08ae67e98c7aaccb"
+count = 29
+cached_bids = "not_stated"
+selected = [
+    [1, 3, "RFP 21230-PP", "RFP", "2022-01-17", 4, "$1,079,700.00", ["Zerem Electrical Services Ltd."]],
+    [2, 3, "RFP 21210-PP", "RFP", "2022-02-03", 6, "$845,300.00", ["Joe Pace & Sons Contracting Inc."]],
+    [3, 3, "RFP 21169-PP", "RFP", "2022-02-03", 4, "$519,600.00", ["Joe Pace & Sons Contracting Inc."]],
+    [4, 3, "RFP 21233-PP", "RFP", "2022-02-03", 5, "$846,620.00", ["Joe Pace & Sons Contracting Inc."]],
+    [5, 3, "RFQ 21300-PP", "RFQ", "2022-02-03", 6, "$569,619.00", ["Greenline Renovations Plus Ltd."]],
+    [6, 3, "RFQ 21216-PP", "RFQ", "2022-02-03", 4, "$812,900.00", ["Cypruss Contracting Inc."]],
+    [8, 3, "RFQ-21319-PP", "RFQ", "2022-02-03", 4, "$583,800.00", ["Bomben Plumbing & Heating Ltd."]],
+    [7, 3, "RFQ 21250", "RFQ", "2022-02-03", 4, "$589,000.00", ["Baird Sampson Neuert Architects Inc."]],
+    [13, 3, "RFP 21277-PP", "RFP", "2022-02-23", 2, "$1,299,400.00", ["Joe Pace & Sons Contracting Inc."]],
+    [14, 3, "RFQ 21250", "RFQ", "", 5, "$769,500.00", ["Enform Architects Inc."]],
+    [15, 4, "Vendor Award", "unknown", "2022-03-09", 8, ["", "", ""], ["eurOptimum Display Inc.", "ICON Digital Productions", "1032191 Ontario Limited o/a Spectra Advertising"]],
+    [16, 4, "RFQ 21310-PP", "RFQ", "2022-03-17", 4, "$569,000.00", ["Cypruss Contracting Inc."]],
+    [24, 4, "RFP 21316-PP", "RFP", "2022-03-30", 8, "$1,875,022.70", ["Eileen Roofing Inc."]],
+    [25, 4, "RFP 21293", "RFP", "2022-03-30", 5, "$770,000.00", ["Van Elslander + Associates Architects Inc."]],
+    [26, 4, "RFQ 22005-PP", "RFQ", "2022-03-30", 8, "$565,963.36", ["Green Leaf Contracting Inc."]],
+    [27, 5, "RFQ 22025-PP", "RFQ", "2022-03-30", 6, "$683,805.00", ["Trinity Roofing Ltd."]],
+    [28, 5, "RFQ 22025-PP", "RFQ", "2022-03-30", 7, "$613,856.00", ["Trinity Roofing Ltd."]],
+    [29, 5, "RFQ 22025-PP", "RFQ", "2022-03-30", 7, "$562,224.25", ["Trinity Roofing Ltd."]],
+]
+
+[pac_2022_q1.winning]
+1 = [1, ""]
+2 = [2, ""]
+3 = [2, ""]
+4 = [1, ""]
+5 = [5, ""]
+6 = [4, ""]
+7 = [4, "91 Augusta Avenue"]
+8 = [3, ""]
+13 = [1, ""]
+14 = [5, "2999 Jane Street"]
+16 = [4, ""]
+24 = [5, ""]
+25 = [3, ""]
+26 = [8, ""]
+27 = [6, "Symington Place"]
+28 = [7, "Yorkwoods Village"]
+29 = [7, "Weston Bellevue, 5 Bellevue Crescent"]
+
+[pac_2022_q1.allocation_titles]
+1 = "Generator Replacement"
+2 = "Interior Renovations of Agency Spaces and Tenant Service Hub"
+3 = "Accessibility Common Area Upgrades"
+4 = "Common Area Accessibility Upgrades"
+5 = "Construction of New Tenant Service Hub Space"
+6 = "Gym Restoration"
+7 = "Comprehensive Retrofit Design Services (91 Augusta Ave)"
+8 = "Boiler Purchase, Delivery and Commissioning"
+13 = "Swimming Pool Replacement"
+14 = "Comprehensive Retrofit Design Services (2999 Jane Street)"
+15 = "Tenant Service Hub Spaces Signage and Branding"
+16 = "2nd Floor Renovation"
+24 = "Roof Replacement at 7 and 11 Arleta Avenue"
+25 = "Townhouse Renewal at Morningside Coronation"
+26 = "Construction of New Jane Finch Community & Family Centre at 4400 Jane Street"
+27 = "Roof Replacement at Symington Place"
+28 = "Roof Replacement at Yorkwoods Village"
+29 = "Roof Replacement at Weston Bellevue"
+
+[pac_2022_q2]
+file = "2023-11/item_9_-_q2_2022_pac_awards-revenue_contracts_w_attachment1_a.pdf"
+sha256 = "bb9ae82c2211f6c510b842a10c52117b939133ec7a442d1daf35bae072eef014"
+count = 26
+# Four elevator rows on p. 4 and two pool rows on p. 5 have separate
+# selected amounts. Each set is one contract in the original extraction.
+itemized_awards = [3, 9]
+selected = [
+    [1, 4, "RFQ 22002-PP", "RFQ", "2022-04-13", 3, "$635,680.00", ["Roma Building Restoration Ltd."]],
+    [2, 4, "RFQ 22032-PP", "RFQ", "2022-04-13", 4, "$548,695.00", ["Nortex Roofing Ltd."]],
+    [3, 4, "RFQ 22020", "RFQ", "2022-04-20", 6, ["$819,172.00", "$787,622.00", "$836,522.00", "$776,622.00"], ["965046 Ontario Inc. o/a Quality Allied Elevator", "965046 Ontario Inc. o/a Quality Allied Elevator", "965046 Ontario Inc. o/a Quality Allied Elevator", "965046 Ontario Inc. o/a Quality Allied Elevator"]],
+    [6, 4, "RFP 22016-PP", "RFP", "2022-04-28", 8, "$2,290,000.00", ["Joe Pace & Sons Contracting Inc."]],
+    [7, 4, "RFQ 22032-PP", "RFQ", "2022-05-12", 6, "$600,200.00", ["Eileen Roofing Inc."]],
+    [8, 4, "RFQ 22072-PP", "RFQ", "2022-05-12", 3, "$617,800.00", ["Martinway Contracting Ltd"]],
+    [9, 5, "RFP 22018", "RFP", "2022-05-30", 2, ["$1,654,315.90", "$913,375.90"], ["PPL Aquatic Fitness & Spa Group Inc.", "Pro Line Pool & Spa Services (2661528 Ontario Inc.)"]],
+    [10, 5, "RFQ 22053", "RFQ", "2022-05-30", 5, "$713,982.95", ["Greenline Renovation Plus Limited"]],
+    [11, 5, "RFQ 22096", "RFQ", "2022-05-30", 6, "$684,329.10", ["OnX Enterprise Solutions Ltd."]],
+    [12, 5, "RFQ 22094-PP", "RFQ", "2022-05-30", 8, "$1,606,550.00", ["Riviera Restoration Services Ltd."]],
+    [13, 5, "RFQ-22088-PP", "RFQ", "2022-05-30", 6, "$589,712.00", ["Adco Building Restoration Ltd."]],
+    [14, 5, "RFQ-22099-PP", "RFQ", "2022-05-30", 3, "$520,885.00", ["Martinway Contracting Ltd."]],
+    [15, 5, "RFP 21282", "RFP", "2022-06-09", 3, "$796,049.76", ["Timax Inc."]],
+    [16, 5, "RFQ-22108-PP", "RFQ", "2022-06-09", 5, "$677,500.00", ["Vanguard Mechanical Inc."]],
+    [17, 5, "RFP 22079", "RFP", "2022-06-09", 6, "$932,789.03", ["Ambient Mechanical Ltd."]],
+    [18, 5, "RFP 22050-PP", "RFP", "2022-06-09", 7, "$1,088,800.00", ["Martinway Contracting Limited"]],
+    [19, 5, "RFP 21317", "RFP", "2022-06-09", 6, "$675,000.00", ["Plant Architect Inc."]],
+    [20, 6, "RFP 21317", "RFP", "2022-06-09", 6, "$1,220,000.00", ["Plant Architect Inc."]],
+    [21, 6, "RFP 21127", "RFP", "2022-06-16", 4, "$922,501.60", ["CW Manufacturing Ltd dba Custom Power Generation"]],
+    [22, 6, "RFP 21127", "RFP", "2022-06-16", 4, "$585,275.20", ["GenWorx Power Systems Inc."]],
+    [23, 6, "RFP 21127", "RFP", "2022-06-16", 4, "$551,187.00", ["GenWorx Power Systems Inc."]],
+    [25, 6, "RFQ 22128", "RFQ", "2022-06-23", 13, "$2,019,036.25", ["Underwriters Security Controls Incorporated o/a Pure Energy Central Systems"]],
+    [26, 6, "RFQ-22131-PP", "RFQ", "2022-06-23", 6, "$1,197,010.00", ["Riviera Restoration Services Ltd."]],
+]
+
+[pac_2022_q2.allocation_titles]
+2 = "Roof Replacement (30 & 40 Teesdale Place)"
+3 = "Elevator Maintenance and Modernization (20 Falstaff Avenue, 10 Gordonridge Place, 40 Teesdale Place, 31 Gilder Drive)"
+7 = "Roof Replacement at William Clarkin Mews"
+9 = "Swimming Pool Lifeguards and Chemical Supply"
+19 = "Townhouse Retrofit at 1087 Davenport Rd and 10-50 Lambertlodge Ave. (Group 1)"
+20 = "Townhouse Retrofit at 206-218 Duncanwoods and 271-311 Grandravine Drive (Group 2)"
+21 = "Preventative Maintenance Services and Demand Repairs for Life Safety Generators – Group 2"
+22 = "Preventative Maintenance Services and Demand Repairs for Life Safety Generators – Group 1"
+23 = "Preventative Maintenance Services and Demand Repairs for Life Safety Generators – Group 3"
+
+[pac_2023_q1]
+file = "2023-06/item_11_-_2023-62_-_q1_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf"
+sha256 = "2c3030d421fed13eb18d0a1c75db56f75cf5781aeb5f94b59646a02e47c9fecf"
+count = 13
+selected = [
+    [1, 4, "RFQ 22291-PP", "RFQ", "2023-01-23", 7, "$637,089.54", ["Solid General Contractors Inc."]],
+    [2, 4, "RFQ 22291-PP", "RFQ", "2023-01-23", 6, "$648,144.38", ["Solid General Contractors Inc."]],
+    [3, 4, "RFQ 22328-PP", "RFQ", "2023-01-23", 5, "$822,600.00", ["Aplus General Contractors Corp."]],
+    [4, 4, "RFP 22297", "RFP", "2023-02-07", 9, "$1,056,311.44", ["Greenline Renovations Plus Ltd."]],
+    [5, 4, "RFP 22308-PP", "RFP", "2023-02-07", 7, "$669,887.00", ["Joe Pace & Sons Contracting Inc."]],
+    [6, 4, "RFP 22315-PP", "RFP", "2023-03-03", 4, "$1,181,704.88", ["Martinway Contracting Ltd."]],
+    [7, 4, "RFQ 22354-PP", "RFQ", "2023-03-03", 5, "$1,293,337.55", ["Heritage Restoration Inc."]],
+    [9, 4, "RFP 22343", "RFP", "2023-03-16", 5, "$1,198,653.94", ["Ainsworth Inc."]],
+    [10, 4, "RFP 22263-PP", "RFP", "2023-03-16", 4, "$913,994.00", ["Alpeza General Contracting Inc."]],
+    [11, 5, "RFP 22343", "RFP", "2023-03-30", 5, "$1,198,653.94", ["Ainsworth Inc."]],
+    [12, 5, "RFP 22357", "RFP", "2023-03-30", 7, "$969,999.00", ["Firenza Plumbing & Heating Ltd."]],
+    [13, 5, "RFQ 22359-PP", "RFQ", "2023-03-30", 4, "$1,048,888.00", ["Richview Renovation & Restoration Ltd."]],
+]
+
+[pac_2023_q1.allocation_titles]
+1 = "Hallway upgrades - 3101 Weston Road"
+2 = "Hallway upgrades - 4205 Lawrence Avenue East"
+9 = "TCHC corporate and commercial HVAC equipment preventative maintenance and demand repairs"
+11 = "TCHC corporate and commercial HVAC equipment preventative maintenance and demand repairs"
+
+[pac_2023_q2]
+file = "2023-09/item_10_-_2023-104_-_q2_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf"
+sha256 = "bac97dcab02cce45559a5d9433dd1ee7353313f3ead72b7e49c025ec78dee7f3"
+count = 27
+selected = [
+    [1, 4, "RFP 22339", "RFP", "2023-04-18", 8, "$1,034,523.10", ["Capital Fire & Security Inc."]],
+    [2, 4, "RFP 22167-PP", "RFP", "2023-04-18", 5, "$2,145,475.00", ["Trinity Services Ltd."]],
+    [6, 4, "RFP 23003", "RFP", "2023-04-27", 3, "$1,440,825.00", ["Firenza Plumbing & Heating Ltd."]],
+    [7, 4, "RFP 22331-PP", "RFP", "2023-04-27", 8, "$780,065.00", ["Nortex Roofing Ltd."]],
+    [8, 5, "RFP 22331-PP", "RFP", "2023-04-27", 8, "$785,336.92", ["Proteck Roofing & Sheet Metal Inc."]],
+    [9, 5, "RFP 22331-PP", "RFP", "2023-04-27", 8, "$953,362.34", ["Proteck Roofing & Sheet Metal Inc."]],
+    [10, 5, "RFQ 23037-PP", "RFQ", "2023-04-27", 5, "$836,746.61", ["Ambient Mechanical Ltd."]],
+    [11, 5, "RFQ 23039-PP", "RFQ", "2023-04-27", 4, "$825,550.00", ["Aplus General Contractors Corp."]],
+    [12, 5, "RFQ 23046", "RFQ", "2023-05-15", 3, "$898,302.00", ["CDW Canada Corporation"]],
+    [13, 5, "RFQ 23026-PP", "RFQ", "2023-05-15", 7, "$1,445,641.00", ["Riviera Restoration Services Inc."]],
+    [14, 5, "RFQ 23058-PP", "RFQ", "2023-05-15", 4, "$1,445,376.00", ["Roma Building Restoration Ltd."]],
+    [15, 5, "RFQ 23053-PP", "RFQ", "2023-05-15", 7, "$694,458.05", ["Trinity Roofing Ltd."]],
+    [16, 5, "RFP 23035", "RFP", "2023-05-15", 2, "$559,000.00", ["Moose Power Inc."]],
+    [18, 5, "RFQ 23070-PP", "RFQ", "2023-05-15", 6, "$574,988.00", ["Rooftops and Sheetmetal Corp."]],
+    [20, 6, "RFQ 23082-PP", "RFQ", "2023-05-25", 6, "$667,148.50", ["Trinity Roofing Ltd."]],
+    [22, 6, "RFQ 23101-PP", "RFQ", "2023-06-12", 5, "$525,000.00", ["Roma Building Restoration Ltd."]],
+    [23, 6, "RFQ 23017-PP", "RFQ", "2023-06-12", 3, "$825,550.00", ["Aplus General Contractors Corp."]],
+    [24, 6, "RFP 22311", "RFP", "2023-06-22", 9, "$1,170,000.00", ["Workshop Architecture Inc."]],
+    [25, 6, "RFP 23074-PP", "RFP", "2023-06-22", 5, "$885,704.60", ["Trinity Roofing Ltd."]],
+    [27, 6, "RFQ 23111-PP", "RFQ", "2023-06-22", 5, "$2,125,050.00", ["Restorex Contracting Ltd."]],
+]
+
+[pac_2023_q2.allocation_titles]
+7 = "Roof replacement (35 Park Home Avenue)"
+8 = "Roof replacement (20 Boultbee; 30 & 40 Blake Street)"
+9 = "Roof replacement (155 Sherbourne Street)"
+
+[pac_2025_q2]
+file = "2025-09/item_12_-_2025-72_-_q2_2025_pac_awards_and_revenue_contracts.pdf"
+sha256 = "b02a6a25e4e47bce472b9f0fe7cc95329f0abd500a68d655b1cebe852ad0daf8"
+count = 19
+selected = [
+    [2, 4, "RFP 24158 PP", "RFP", "2025-04-10", 9, "", ["New Dawn Energy Solutions Incorporated", "QPA Solar Incorporated"]],
+    [3, 4, "RFP 24037", "RFP", "2025-04-10", 4, "$2,296,842.40", ["Tecogen Inc."]],
+    [4, 4, "RFP 24005", "RFP", "2025-04-24", 21, "$746,500.00", ["Enform Architects Inc."]],
+    [5, 4, "RFQ 24186", "RFQ", "2025-04-24", 6, "$674,700.00", ["Elcan Industries Inc. o/a Elcan Elevator Ltd."]],
+    [7, 4, "RFQ 25027 PP", "RFQ", "2025-05-08", 7, "", ["LCD Mechanical Inc.", "Vanguard Mechanical Inc.", "Bomben Plumbing and Heating Ltd."]],
+    [14, 5, "RFP 24196", "RFP", "2025-06-06", 3, "$1,054,106.42", ["Black and McDonald Limited"]],
+    [15, 5, "RFP 25009 PP", "RFP", "2025-06-06", 9, "$803,850.00", ["Aplus General Contractors Corp."]],
+    [16, 6, "RFP 24173", "RFP", "2025-06-06", 9, "$1,206,742.00", ["Bousfields Inc."]],
+    [18, 6, "RFQ 25084 PP", "RFQ", "2025-06-19", 7, "$543,563.00", ["Proteck Roofing & Sheet Metal Inc."]],
+    [19, 6, "RFQ 25077 PP", "RFQ", "2025-06-19", 4, "$563,333.33", ["Restorex Contracting Ltd."]],
+]
+
+[pac_2026_q1]
+file = "2026-05/item_9c_-_2026-44_-_q1_2026_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf"
+sha256 = "811c78e930860c845ccaaa84d8b68c5c7f95f090616bfc78c2031bfbda9f5db7"
+count = 17
+selected = [
+    [2, 4, "RFP 25241", "RFP", "2026-01-09", 21, "$1,882,100.00", ["Adco Building Restoration Ltd."]],
+    [3, 4, "RFQ 25263-PP", "RFQ", "2026-01-09", 4, "$730,950.00", ["Gablie Construction and Fabrication Inc."]],
+    [5, 4, "RFP 25093", "RFP", "2026-02-05", 8, "", ["CrossSafety Group", "Safety Design Strategies Inc."]],
+    [7, 4, "RFQ 25248-PP", "RFQ", "2026-02-20", 3, "$577,750.00", ["Aplus General Contractors Corporation"]],
+    [8, 4, "RFP 25194-PP", "RFP", "2026-02-20", 13, "$2,762,458.00", ["Trigrand Inc."]],
+    [11, 4, "RFP 25289-PP", "RFP", "2026-02-20", 9, "$1,709,343.50", ["Riviera Restoration Services Ltd."]],
+    [12, 4, "RFQ 25277", "RFQ", "2026-02-26", 5, "$1,986,165.00", ["TK Elevator (Canada) Limited"]],
+    [13, 4, "RFP 25279-PP", "RFP", "2026-03-06", 8, "$1,088,162.00", ["Joe Pace & Sonc Contracting Inc."]],
+    [15, 4, "RFP 25250", "RFP", "2026-03-06", 7, "", ["Triumph Solar Ltd.", "QPA Solar Inc.", "12256894 Canada Inc. o/a Absolute Laster & Manufacturing"]],
+    [16, 5, "RFP 25222", "RFP", "2026-03-06", 2, "$953,483.96", ["Alpeza General Contracting Inc."]],
+    [17, 5, "RFP 25213", "RFP", "2026-03-20", 8, "$1,831,530.00", ["Entrust the Care Inc."]],
+]
+
+# The September 2024 committee motion recommended the change to the Board.
+# Table 1 of the July 2025 report confirms it, without a final decision day.
+[bell_change]
+file = "2024-09/item_9_-_bifac-2024-75_change_order_bell_canada_asupdated_2024-09-13.pdf"
+sha256 = "387cafbe35ae6d196f2552b013cee0e9154f2034cad38e4f4f8adc11bd53bc2f"
+expected_title = "Change Order: Integrated Telecommunications and Related Services (Business Internet Services, IPVPN, Centrex, Structured Cabling)"
+kind = "sole_source"
+observed = [["Bell Canada", "$1,600,000"]]
+reference = "BIFAC:2024-75"
+reported = 2024-09-23
+forwarded = ["https://torontohousing.ca/sites/default/files/2024-10/item_4_-_public_bifac_meeting_minutes_of_september_23_2024_r.pdf", "1546e7a965d75074fc0141f87b815aeb347697cc0ca0d752e2b2327e7da55ad1", 7]
+confirmation = ["bell_2025", 3]
+
+[bell_2025]
+file = "2025-06/item_13b_-_2025-59_-_direct_award_-_bell_canada_-_integrated_telecommunication_infrastructure.pdf"
+sha256 = "58ced23c053faff34481c43348b5f6f8639128f39f47e52401a5a993d628cd02"
+expected_title = "Integrated Telecommunication Infrastructure and related services"
+kind = "sole_source"
+observed = [["Bell Canada", "$7,364,199.60"]]
+reference = "BIFAC: 2025-59"
+reported = 2025-07-07
+decision = 2025-07-07
+page = 4
+minutes_sha256 = "a99783b636aad35b4797e1bbace95e78b1cecdb7d72a1a66524e7fafed20ad44"
+
+# Table 1, pp. 2–3. Public minutes confirm the award dates and chronology.
+[[bell_2025.earlier]]
+reference = "TCHC:C2011-89"
+title = "Integrated telecommunications infrastructure and related services"
+amount = "$3,104,000.00"
+decision = 2011-10-21
+lot = "Original term to September 30, 2015"
+minutes = "https://torontohousing.ca/events/board-directors-meeting-september-25-2020"
+sha256 = "a9604c772c89850ae16dcc5d5a2c8bce0e8716f839aac2b01fc3a75c63250f6a"
+
+[[bell_2025.earlier]]
+reference = "TCHC:C2011-89"
+title = "Integrated telecommunications infrastructure and related services"
+amount = "$6,500,000.00"
+decision = 2015-10-29
+lot = "Five-year extension to September 30, 2020"
+minutes = "https://torontohousing.ca/events/board-directors-meeting-october-29-2015"
+sha256 = "4e853a16c2125bbe11cb0da0c28c8f09a5f588a04c870ad67d19500c81b0dd8f"
+
+[[bell_2025.earlier]]
+reference = "TCHC:2020-70"
+title = "Five-year extension for integrated telecommunications infrastructure and related services"
+amount = "$6,100,000.00"
+decision = 2020-09-25
+lot = "Five-year extension to September 30, 2025, VAC 20304"
+minutes = "https://torontohousing.ca/events/board-directors-meeting-september-25-2020"
+sha256 = "a9604c772c89850ae16dcc5d5a2c8bce0e8716f839aac2b01fc3a75c63250f6a"
+
+# BIFAC:2025-50 p. 4 quotes the four-year offer separately from the voted limit.
+[dayforce]
+file = "2025-06/item_9_-_2025-50_-_vendor_award_-_dayforce_canada_limited_-_human_capital_management_and.pdf"
+sha256 = "610ea5f404a353f5556ba61d39b898a315b5403b632177b0c25b59c24608c284"
+expected_title = "Human Capital Management (HCM) and implementation services"
+kind = "RFP"
+observed = [["Dayforce Canada Limited", "$9,703,583.30"]]
+reported = 2025-07-07
+decision = 2025-07-07
+page = 9
+minutes_sha256 = "a99783b636aad35b4797e1bbace95e78b1cecdb7d72a1a66524e7fafed20ad44"
+offer = ["$3,334,616.00", "Best and final offer", "Initial four-year term (2026–2029)", 4]
