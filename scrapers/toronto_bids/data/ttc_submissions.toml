@@ -4160,12 +4160,18 @@ related = [
   ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/July-29/Decisions/PA_Purchase_of_108_Buses.pdf?rev=9b63bc2e21b3448d8d9974c6960cc3a1&hash=F66A182BC7171FFD5716F6D947D91CF4", "2ef019a321e467901d053e92af82b906d8a258205fbf121aaac8c9e62579e512", "ttc_archive_decision"],
   ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/May-31/Reports/19_PAA_Purchase_97_Forty_Foot_Low_Floor_Clean_Diesel_City_Bu.pdf?rev=d00c8ed4b62944ba94be6ebf20967211&hash=3FD5DB904BC8A23995742E64B7F381CB", "037891c88d716b7fdbde84c6ce9d435f5eaf20dc575b19a0a39635c624c240d1", "ttc_archive_report"],
   ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/May-31/Decisions/PAA_Purchase_97_Forty_Foot_-Low_Floor_Buses.pdf?rev=f9bec7d068ee4fc484fb8c1e1ab21036&hash=C5D2ABC96C95962C34AA347154D4938C", "ca051f1353c4ce1491218d6eb41df8422efbf9cae79a29419cfe52b0bf929535", "ttc_archive_decision"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/12_PAA_-_Purchase_285.pdf?rev=6b577351aaf142818c24023522d1d0e0&hash=F7790DA53AE81517258E17E0071EA571", "7aab07cf3ffe9694bea275f4d1f20d0d212ece79e598fe01ef3e8e01fedf8651", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Decisions/PAA_Purchase_285_Buses.pdf?rev=bbec249577ea4f6288505ccc0ade1014&hash=B7C3FF240C547C89586EFA5FB9F549BB", "b2a59cbb9ffdbfff776767868b65c0febcb43d83784d3022e893fb490031dab6", "ttc_archive_decision"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/September-5/9_PA_Purchase_440_Low_Floor_Clean_Diesel_Buses.pdf?rev=5c0f757b610c493399d1aa0eeedbfe86&hash=2DDEF8F2B6764280399B5F7C14D11234", "b3f192ade7100b74c361902dafe9fe28ed2a77214ff80c2afed3227f161a564e", "ttc_board"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/June-12/11_Draft_Consolidated_Financial_Statements_of_TTC_for_Year_E.pdf?rev=104e52e027ae49b5bbee96415f2876e5&hash=50F1F141AD716FC9F09DC3688B2A4595", "2f111de57666abb87b0406353f5dcb0589273f5fc830e85277d6433b0fc6798c", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/May-8/1_Chief_Executive_Officers_Report_May_Update.pdf?rev=e9043bf1ef5b442cb01fc7b4efa6203b&hash=7FFA33F63F32DB307664439FCDC45A1A", "0401b82a2ca0431a78c6f6be1298a770f4c756dcf5bf6e017d901e549ea7a854", "ttc_archive_report"],
 ]
 fleet = [
   ["2015-02-25", 50, "$30,010,975.00", ["$29,670,975.00", "$340,000.00"]],
   ["2015-07-29", 108, "$67,215,995.56", ["$63,447,995.56", "$3,768,000.00"]],
   ["2016-05-31", 97, "$65,203,067.68", ["$58,010,227.68", "$6,643,830.00", "$286,000.00", "$263,010.00"]],
 ]
+conditional = ["2016-11-30", 285, "$185,602,800.97", ["$170,505,800.97", "$12,241,000.00", "$2,676,000.00"]]
 fleet_evidence = [
   [
     [1, "The award of a contract to Nova Bus, a Division of Volvo Group Canada Inc. (Nova) in the amount of $32,638,072.50 in Canadian funds including all applicable taxes for the purchase of 55 Forty Foot Low Floor Clean Diesel Buses"],
@@ -4200,8 +4206,32 @@ fleet_evidence = [
     [1, "At its meeting of May 31, 2016, the Board approved the recommendation in the staff report, as follows: “It is recommended that the Board: Authorize the amendment to Contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $65,203,067.68, as follows: 1. $58,010,227.68 inclusive of all applicable taxes for the purchase of 97 additional 40 foot buses for delivery in 2017, which includes options, alternatives, and changes already incorporated into the previous bus deliveries. 2. $6,643,830.00 inclusive of all applicable taxes as an upset limit change allowance"],
     [1, "3. $286,000.00 inclusive of all applicable taxes as an upset limit change allowance to purchase the remaining contract spares and manuals pertaining to the 105 buses delivered in 2015. 4. 263,010.00 inclusive"],
   ],
+  [
+    [1, "Date: November 30, 2016"],
+    [1, "To date a total of 310 forty-foot diesel buses have been approved by the Board for purchase and 97 are scheduled for delivery in 2017."],
+    [1, "Authorize the amendment to Contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $185,602,800.97, as follows: 1. $170,505,800.97 inclusive of all applicable taxes for the purchase of 285 additional 40 foot buses for delivery in 2017 and 2018"],
+    [1, "2. $12,241,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [2, "3. $2,676,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [2, "4. The procurement authorization amendment for the purchase of 285 forty foot low floor clean diesel city buses is subject to City Council approval"],
+  ],
+  [
+    [1, "The Board approved the recommendations in the staff report"],
+    [1, "Authorize the amendment to Contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $185,602,800.97, as follows: 1. $170,505,800.97 inclusive of all applicable taxes for the purchase of 285 additional 40 foot buses for delivery in 2017 and 2018"],
+    [1, "2. $12,241,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [1, "3. $2,676,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [1, "4. The procurement authorization amendment for the purchase of 285 forty foot low floor clean diesel city buses is subject to City Council approval"],
+  ],
+  [
+    [3, "At its November 30, 2016 meeting, the Board approved the purchase of 285 buses and all are eligible for PTIF funding: https://www.ttc.ca/About_the_TTC/Commission_reports_and_information/Commission_ meetings/2016/November_30/Reports/12_PAA_-_Purchase_285.pdf"],
+  ],
+  [
+    [44, "the Board authorized the purchase of an additional 97 40‐foot low floor clean diesel buses and 285 40‐foot low floor clean diesel buses in November 2016 for delivery in 2017 and 2018."],
+  ],
+  [
+    [58, "Bus Maintenance received 342 to correct high level of no heat new Nova buses in 2017 and 40 conditions. new Nova buses in Q1-2018"],
+  ],
 ]
-review = "59ad5442868646129f191e23d647258e726d62cf7f97924c71bca969321eb09b"
+review = "74c217cd40477a6ecd6d7f605e2e39679bc8d71ea2b6f1a084cb2db9d4d7c583"
 
 [[reports.calls]]
 # Staff pp. 3–5. New Flyer failed a mandatory requirement. Exclude the separate allowance.
