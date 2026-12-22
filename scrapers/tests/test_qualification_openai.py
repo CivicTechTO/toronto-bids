@@ -16,9 +16,13 @@ from toronto_bids.qualification_trials import collect_batch, run_sync, submit_ba
 
 @pytest.fixture
 def campaign(tmp_path):
+    return _prepare(tmp_path)
+
+
+def _prepare(tmp_path, *, counts=False):
     documents = []
     for name, partition in [('a', 'regression'), ('b', 'held_out_new_corpora')]:
-        text = 'Public negative control ' + name
+        text = ('One reply in ' if counts else 'Public negative control ') + name
         (tmp_path / (name + '.txt')).write_text(text)
         documents.append(dict(
             id=name, corpus='ep', evaluation_partition=partition, difficult=True,
@@ -26,6 +30,10 @@ def campaign(tmp_path):
             document_sha256=digest(name.encode()), review_status='reviewed',
             contracts=[], relations=[], review_notes='Negative control.',
         ))
+        if counts:
+            documents[-1].update(contracts=[None], source_counts=[
+                dict(reference=None, submissions=1, evidence=['One reply']),
+            ])
     # Supplemental evidence belongs to the label review, outside the model input.
     (tmp_path / 'minutes.txt').write_text('Committee vote')
     (tmp_path / 'minutes.pdf').write_bytes(b'held minutes')
@@ -454,6 +462,13 @@ def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_me
     assert summary['comparisons']['ep'] == report['corpora']['ep']['comparisons']
     assert summary['thresholds'] == report['thresholds']
     assert summary['usage'] == report['usage']
+    assert summary['tokens_by_mode'] == {
+        'sync': dict(responses=4, input_tokens=204, output_tokens=40, reasoning_tokens=8, total_tokens=244,
+                     cached_tokens=0, cache_write_tokens=0, reasoning_reports=4),
+        'batch': dict(responses=4, input_tokens=204, output_tokens=40, reasoning_tokens=28, total_tokens=244,
+                      cached_tokens=0, cache_write_tokens=0, reasoning_reports=4),
+    }
+    assert 'private-' not in json.dumps(summary)
     assert all(d['profiles'][0]['sync_batch_exact_agreement'] for d in summary['comparisons']['ep'])
     assert all(d['distinct_relationship_outputs'] == 1 for d in summary['comparisons']['ep'])
     assert json.dumps(public) == before
@@ -463,7 +478,7 @@ def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_me
     assert main([str(tmp_path / 'cohort.json'), str(receipts), '--reviews', str(reviews)]) == 0
     annotated = json.loads(capsys.readouterr().out)
     assert annotated.pop('count_review_summary') == dict(
-        warnings=0, distinct_keys=0, resolved=0, unresolved=0, declaration_errors=0, unused_review_keys=['unused'],
+        warnings=0, distinct_keys=0, resolved=0, unresolved=0, declaration_errors=0, unchecked=0, unused_review_keys=['unused'],
     )
     assert annotated == json.loads(json.dumps(summary))
     # A one-token change rounds to the same charge. A digest of just the
@@ -693,3 +708,62 @@ def test_batch_budget_refusal_releases_only_this_attempt_then_settles_once(campa
         paths[3].write_bytes(saved)
         collect_batch(paths[3], **opts)
     assert ledger(budget)[2:] == [('gpt-6-luna', 'reported', 6)] * 2
+
+
+def test_report_contracts_and_unchecked_counts_when_there_are_no_scored_relations(tmp_path):
+    # Two blank references cannot identify which contract the published count covers.
+    paths, budget = _prepare(tmp_path, counts=True)
+    blank = dict(reference=None, solicitation_type='unknown', title='Control', buyer=None, posted_date=None,
+                 closed_date=None, documents_taken=None, declared_submissions=None, declared_compliant=None,
+                 stage='single_stage', prequalified=[], invited_to_tender=[], bids=[], awards=[],
+                 funding_source=None, decision_date=None, decision_body=None)
+    responses = iter([[blank, blank], [], [dict(blank, declared_submissions=1)]])
+
+    def serve(request):
+        contracts = next(responses)
+        raw = response(str(len(contracts)))
+        raw['output'][1]['content'][0]['text'] = json.dumps({'contracts': contracts})
+        return httpx.Response(200, json=raw)
+
+    with httpx.Client(transport=httpx.MockTransport(serve)) as http:
+        run_sync(paths[0], budget=budget, api_key='example', http=http)
+        run_sync(paths[1], budget=budget, api_key='example', limit=1, http=http)
+    summary = summarize_candidate_campaign(tmp_path, count_reviews={})
+    checks = summary['source_count_checks']
+    assert checks == [
+        dict(run='offline-sync-1', document=name, reference=None, expected=1, state='contract_missing_or_ambiguous')
+        for name in ('a', 'b')
+    ] + [dict(run='offline-sync-2', document='a', reference=None, expected=1, actual=0,
+              model_declaration=1, state='checked')]
+    assert summary['count_review_summary']['warnings'] == 1
+    assert summary['count_review_summary']['declaration_errors'] == 0
+    assert summary['count_review_summary']['unchecked'] == 2
+    for name in ('prompt_only', 'evidence_validated'):
+        view = summary[name]
+        assert view['total']['exact_relations']['expected'] == view['total']['exact_relations']['observed'] == 0
+        assert view['total']['exact_documents'] == 1
+        # Removing both unnumbered, empty stubs changes the first contract
+        # from duplicated to absent. The source count still describes the raw reply.
+        extra = name == 'prompt_only'
+        assert view['contract_differences'] == [
+            dict(run='offline-sync-1', document='a', contract_extras=[None] if extra else [],
+                 contract_omissions=[] if extra else [None]),
+            dict(run='offline-sync-1', document='b', contract_extras=[], contract_omissions=[None]),
+        ]
+
+
+def test_usage_omits_unknown_reasoning_counts_and_excludes_pending_trials(campaign, tmp_path):
+    paths, budget = campaign
+
+    def sync(request):
+        raw = response()
+        del raw['usage']['output_tokens_details']
+        return httpx.Response(200, json=raw)
+
+    with httpx.Client(transport=httpx.MockTransport(sync)) as http:
+        run_sync(paths[0], budget=budget, api_key='test', http=http, limit=1)
+    modes = summarize_candidate_campaign(tmp_path)['tokens_by_mode']
+    assert modes['sync']['responses'] == 1 and modes['sync']['output_tokens'] == 10
+    assert modes['sync']['reasoning_tokens'] is None and modes['sync']['reasoning_reports'] == 0
+    assert modes['batch']['responses'] == modes['batch']['total_tokens'] == 0
+    assert modes['batch']['reasoning_tokens'] is None

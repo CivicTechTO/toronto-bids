@@ -494,6 +494,23 @@ def _review_counts(row, doc, attempt, root, reviews):
     row['count_discrepancies'] = checked['count_discrepancies']
 
 
+def _token_usage(rows):
+    """Count tokens on verified responses only. Reasoning is part of output."""
+    usage = [row['usage'] for row in rows if row['state'] == 'success']
+    details = [u.get('output_tokens_details', {}) for u in usage]
+    reasoning = [d['reasoning_tokens'] for d in details if 'reasoning_tokens' in d]
+    return {
+        'responses': len(usage),
+        'input_tokens': sum(u['input_tokens'] for u in usage),
+        'output_tokens': sum(u['output_tokens'] for u in usage),
+        'total_tokens': sum(u['total_tokens'] for u in usage),
+        'cached_tokens': sum(u['input_tokens_details']['cached_tokens'] for u in usage),
+        'cache_write_tokens': sum(u['input_tokens_details']['cache_write_tokens'] for u in usage),
+        'reasoning_reports': len(reasoning),
+        'reasoning_tokens': sum(reasoning) if reasoning and len(reasoning) == len(usage) else None,
+    }
+
+
 def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, count_reviews=None):
     """Reproduce offline prompt-only vs evidence-backed validation measurements."""
     root = Path(root)
@@ -624,6 +641,11 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
         # Preserve the published format of earlier campaigns.
         paired = manifest.get('provider') == 'openai'
         if paired:
+            # A control with zero relationships can still yield an extra empty contract.
+            view['contract_differences'] = [
+                {key: row[key] for key in ('run', 'document', 'contract_extras', 'contract_omissions')}
+                for row in rows if row.get('contracts_match') is False
+            ]
             view['by_run'] = {run: aggregate([r for r in rows if r['run'] == run]) for run in by_run}
         if price_rule == BID_ROW or paired:
             summarize_corpus = with_modes if paired else aggregate
@@ -654,8 +676,17 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
     if manifest.get('provider') == 'openai':
         # Only comparison profiles and aggregate usage belong in public output.
         # A full run includes request text and private response identifiers.
+        # A missing or repeated reference prevents a source count check. It
+        # neither verifies the count nor establishes a numeric discrepancy.
+        summary['source_count_checks'] = [
+            dict(run=row['run'], document=row['document'], **check)
+            for row in raw_rows for check in row.get('source_count_checks', [])
+        ]
         summary['thresholds'] = report['thresholds']
         summary['usage'] = report['usage']
+        summary['tokens_by_mode'] = {
+            mode: _token_usage(r for r in raw_rows if r['mode'] == mode) for mode in manifest['modes']
+        }
         summary['comparisons'] = {name: data['comparisons'] for name, data in report['corpora'].items()}
     if price_rule == BID_ROW:
         summary['price_rule'] = price_rule
@@ -680,6 +711,10 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
             'declaration_errors': sum(len(r['count_declaration_errors']) for r in summary['count_reviews']),
             'unused_review_keys': sorted(count_reviews.keys() - keys),
         }
+        if 'source_count_checks' in summary:
+            summary['count_review_summary']['unchecked'] = sum(
+                check['state'] != 'checked' for check in summary['source_count_checks']
+            )
     return summary
 
 
