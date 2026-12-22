@@ -795,6 +795,65 @@ def _resolve_shared_counts(contracts, checked):
             checked[i]["resolved"] = True
 
 
+def _table_cited(contract, quotes):
+    """Require the named rows together with their own table reference."""
+    ref = contract["reference"]
+    if not any(_quotes_reference(ref, q) for q in quotes):
+        return False
+    # A numbered list in the introduction can use "RFT No. 101, 102"
+    # where the actual tables use "RFT # 101" and "RFT # 102".
+    table_ref = re.sub(r"\bNo\.\s*(?=\d)", "", ref, flags=re.I)
+    return any(_quotes_reference(table_ref, q)
+               and all(_page_contains(q, b["supplier_name"]) for b in contract["bids"]) for q in quotes)
+
+
+def _resolve_combined_submissions(contracts, checked):
+    """Count a firm once across separately numbered tables in one report."""
+    required = {"flag", "contract_index", "url", "document_sha256", "prompt_version", "response_sha256",
+                "text_sha256", "evidence_pages", "count_quote", "table_indices"}
+    for declared in {contracts[i]["declared_submissions"] for i in checked}:
+        indices = [i for i, c in enumerate(contracts) if c.get("declared_submissions") == declared]
+        if len(indices) < 2:
+            continue
+        reviews = [checked[i]["review"] for i in indices if i in checked]
+        if any(not required.issubset(r) or identity(r["table_indices"]) != identity(indices)
+               or "vendor_column" in r or "url_aliases" in r for r in reviews):
+            continue
+        quote = reviews[0]["count_quote"]
+        clause = (rf"\w+ \({declared}\) (?:submissions|bids) were received"
+                  rf"|submissions were received from the \w+ \({declared}\) underlined proponents")
+        if (not isinstance(quote, str) or not re.fullmatch(clause, quote, re.I)
+                or any(r["count_quote"] != quote or quote not in r["evidence"] for r in reviews)):
+            continue
+        tables = [contracts[i] for i in indices]
+        references = {c.get("reference") for c in tables}
+        if (len(references) != len(indices) or not all(references)
+                or any(c.get("stage") != "single_stage" or not c.get("bids") for c in tables)):
+            continue
+        names = set()
+        for i in indices:
+            contract = contracts[i]
+            rows = [b.get("supplier_name") for b in contract["bids"]]
+            if not all(isinstance(s, str) and s.strip() for s in rows):
+                break
+            local = {_text(s) for s in rows}
+            if len(local) != len(rows) or len(rows) > declared:
+                break
+            # Complete tables produce no warning key. Their evidence must
+            # accompany each short table, and no short table may be skipped.
+            if len(rows) < declared and i not in checked:
+                break
+            witnesses = [checked[i]["review"]] if i in checked else reviews
+            if not all(_table_cited(contract, r["evidence"]) for r in witnesses):
+                break
+            names.update(local)
+        else:
+            if len(names) == declared:
+                for i in indices:
+                    if i in checked:
+                        checked[i]["resolved"] = True
+
+
 def load_count_reviews(paths):
     """Combine dated evidence without silently replacing a decision or one of its fields."""
     def unique(items):
@@ -840,7 +899,7 @@ def count_discrepancy_report(conn, *, reviews=None):
             if not flags:
                 continue
             response_sha256 = identity(result)
-            shared = {}
+            groups = {"shared_declaration": {}, "combined_submissions": {}}
             for index, flag in flags:
                 binding = {"document_sha256": sha256, "prompt_version": EXTRACTOR_VERSION,
                            "response_sha256": response_sha256, "flag": flag}
@@ -857,7 +916,8 @@ def count_discrepancy_report(conn, *, reviews=None):
                                           (supporting["url"],)).fetchone()
                 # A whole-call declaration is never resolved by one partial review.
                 # First verify each published subset, then require the complete group.
-                grouped = isinstance(review, dict) and review.get("disposition") == "shared_declaration"
+                disposition = review.get("disposition") if isinstance(review, dict) else None
+                grouped = isinstance(disposition, str) and disposition in groups
                 resolved = count_review_resolved(
                     dict(review, disposition="published_subset") if grouped else review,
                     text, contract=result["contracts"][index], contract_index=index, url=url,
@@ -867,9 +927,10 @@ def count_discrepancy_report(conn, *, reviews=None):
                 finding = {"url": url, "document_sha256": sha256, "prompt_version": EXTRACTOR_VERSION,
                            **flag, "review_key": key, "review": review, "resolved": resolved and not grouped}
                 if grouped and resolved:
-                    shared[index] = finding
+                    groups[disposition][index] = finding
                 findings.append(finding)
-            _resolve_shared_counts(result["contracts"], shared)
+            _resolve_shared_counts(result["contracts"], groups["shared_declaration"])
+            _resolve_combined_submissions(result["contracts"], groups["combined_submissions"])
         except (ValueError, TypeError, KeyError) as exc:
             malformed.append({"url": url, "reason": str(exc)})
     return {"reviewed_cache_documents": len(rows), "findings": findings, "malformed": malformed,

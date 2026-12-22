@@ -156,3 +156,59 @@ def test_joint_inventory_includes_legacy_and_companion_sources_once_by_original_
     assert any(len(links) == 2 and any("16696" in u for u in links) for links in files.values())
     assert any("backgroundfile-52208.pdf" in u for links in files.values() for u in links)
     assert all(links == sorted(set(links)) for links in files.values())
+
+
+def test_supplemental_review_keeps_a_key_until_all_identical_url_warnings_resolve(conn, records):
+    rows, _ = audit.verify(conn, *records)
+    report = count_discrepancy_report(conn)
+    first, second = report["findings"]
+    assert audit.remaining(rows, records[1], report) == rows
+    first["resolved"] = True
+    report["unresolved"] = 1
+    assert audit.remaining(rows, records[1], report) == rows
+    second["resolved"] = True
+    report["unresolved"] = 0
+    assert audit.remaining(rows, records[1], report) == []
+
+
+@pytest.mark.parametrize("problem", ["extra", "missing", "malformed", "unused", "duplicate", "url", "total"])
+def test_supplemental_review_cannot_hide_lost_or_new_flags(conn, records, problem):
+    rows, _ = audit.verify(conn, *records)
+    report = count_discrepancy_report(conn)
+    first = report["findings"][0]
+    if problem == "extra":
+        report["findings"].append(dict(first, review_key="d"*64))
+        report["unresolved"] += 1
+    if problem == "missing":
+        report["findings"].pop()
+        report["unresolved"] -= 1
+    if problem == "malformed":
+        report["malformed"].append({"url": URL})
+    if problem == "unused":
+        report["unused_review_keys"].append("d"*64)
+    if problem == "duplicate":
+        report["findings"][1] = first
+    if problem == "url":
+        first["url"] = "https://example.com/another.pdf"
+    if problem == "total":
+        report["unresolved"] = 0
+    with pytest.raises(ValueError):
+        audit.remaining(rows, records[1], report)
+
+
+def test_december_supplement_covers_only_bound_holds_without_replacing_earlier_decisions():
+    earlier = audit.load_count_reviews([SCRIPT.with_name(f"runtime-count-reviews-2026-12-{d}.json")
+                                        for d in (17, 18)])
+    inventory = audit.register()
+    holds = {row["review_key"]: (url, row["contract_index"])
+             for url, document in inventory.items() for row in document.get("holds", [])}
+    reviewed = audit.supplement()
+    assert len(reviewed) == 52
+    assert reviewed.keys().isdisjoint(earlier)
+    for key, item in reviewed.items():
+        assert holds[key] == (item["url"], item["contract_index"])
+        assert item["disposition"] in {"published_subset", "combined_submissions"}
+        assert len(item["evidence"]) == len(item["evidence_pages"]) > 0
+        assert item["document_sha256"] and item["text_sha256"] and item["response_sha256"]
+        assert item["scope"] and item["reason"]
+    assert audit.inventory(inventory, earlier | reviewed) == audit.inventory(inventory, earlier)

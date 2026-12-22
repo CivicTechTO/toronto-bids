@@ -907,3 +907,106 @@ def test_december_18_supplement_binds_only_seven_new_library_count_subsets():
         assert all(any(name in quote for quote in review["evidence"]) for name in names)
         assert len(review["text_sha256"]) == 64
         assert len(review["evidence"]) == len(review["evidence_pages"]) and min(review["evidence_pages"]) > 0
+
+
+@pytest.mark.parametrize("conflict", [
+    None, "missing", "wrong_index", "wrong_count", "wrong_source", "unrelated_name", "ambiguous_reference",
+    "partial_group", "duplicate_bidder", "wrong_stage", "missing_transcript", "order",
+    "complete_sibling", "uncited_sibling", "other_sibling", "bad_sibling", "missing_sibling",
+    "numbered", "different_number", "wrong_type", "no_intro",
+    "underlined", "downloaders", "different_count",
+])
+def test_one_submission_total_across_different_tables_counts_each_bidder_once(conn, conflict):
+    total = "Three (3) submissions were received"
+    if conflict == "underlined":
+        total = "submissions were received from the three (3) underlined proponents"
+    if conflict == "downloaders":
+        total = "Three (3) firms downloaded the documents"
+    if conflict == "different_count":
+        total = "Four (4) submissions were received"
+    tables = ["RFT # 101 Alpha $40 Beta $60", "RFT # 102 Beta $20 Gamma $30"]
+    if conflict == "unrelated_name":
+        tables[1] = "RFT # 102 Gamma $30"
+    if conflict == "duplicate_bidder":
+        tables[0] += " Alpha $50"
+    if conflict and conflict.endswith("sibling"):
+        tables.append("RFT # 103 Alpha $10 Beta $20 Gamma $30")
+    introduction = ""
+    if conflict in ("numbered", "different_number", "wrong_type", "no_intro"):
+        introduction = "RFT No. 101, 102. "
+        if conflict == "different_number":
+            tables[1] = tables[1].replace("102", "102A")
+        if conflict == "wrong_type":
+            tables[1] = tables[1].replace("RFT", "RFP")
+    text = introduction + total + " for both categories.\f" + "\n".join(tables)
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://report','hash',?)", (text,))
+    contracts = []
+    for index, names in enumerate((["Alpha", "Beta"], ["Beta", "Gamma"])):
+        part = extraction()["contracts"][0]
+        part.update(reference=f"RFT # {101 + index}", declared_submissions=3,
+                    bids=[dict(part["bids"][0], supplier_name=name) for name in names])
+        contracts.append(part)
+    if introduction:
+        for contract in contracts:
+            contract["reference"] = contract["reference"].replace("#", "No.")
+    if conflict == "ambiguous_reference":
+        contracts[1]["reference"] = contracts[0]["reference"]
+    if conflict == "duplicate_bidder":
+        contracts[0]["bids"] = contracts[0]["bids"][:1] * 2
+    if conflict == "wrong_stage":
+        contracts[1]["stage"] = "prequalification_then_tender"
+    if len(tables) == 3:
+        names = ["Alpha", "Beta", "Gamma" if conflict != "other_sibling" else "Delta"]
+        if conflict == "bad_sibling":
+            names[2] = "Beta"
+        contracts.append(dict(contracts[0], reference="RFT # 103",
+                              bids=[dict(part["bids"][0], supplier_name=name) for name in names]))
+    result = {"contracts": contracts}
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps(result))
+    flags = count_discrepancy_report(conn)["findings"]
+    assert len(flags) == 2
+    reviews = {}
+    for index, row in enumerate(flags):
+        reviews[row["review_key"]] = dict(
+            disposition="combined_submissions", reason="Firms could bid in both categories.",
+            table_indices=[0, 1], contract_index=index, count_quote=total,
+            evidence=[total, tables[index]], evidence_pages=[1, 2],
+            named_bidders=[bid["supplier_name"] for bid in contracts[index]["bids"]],
+            text_sha256=digest(text.encode()), response_sha256=identity(result),
+            flag={k: row[k] for k in ("reference", "declared", "actual", "delta")},
+            **{k: row[k] for k in ("document_sha256", "prompt_version", "url")},
+        )
+    if len(tables) == 3:
+        for review in reviews.values():
+            if conflict != "missing_sibling":
+                review["table_indices"].append(2)
+            if conflict != "uncited_sibling":
+                review["evidence"].append(tables[2])
+                review["evidence_pages"].append(2)
+    if introduction and conflict != "no_intro":
+        for review in reviews.values():
+            review["evidence"].append(introduction.strip())
+            review["evidence_pages"].append(1)
+    second = reviews[flags[1]["review_key"]]
+    if conflict == "missing":
+        reviews.pop(flags[1]["review_key"])
+    if conflict == "wrong_index":
+        second["contract_index"] = 0
+    if conflict == "wrong_count":
+        second["count_quote"] = "Four (4) bids were received"
+    if conflict == "wrong_source":
+        second["url"] = "https://other"
+    if conflict in ("unrelated_name", "ambiguous_reference"):
+        second["evidence"].append(tables[0])
+        second["evidence_pages"].append(2)
+    if conflict == "partial_group":
+        second["table_indices"] = [1]
+    if conflict == "missing_transcript":
+        second.pop("text_sha256")
+    if conflict == "order":
+        second["named_bidders"].reverse()
+    report = count_discrepancy_report(conn, reviews=reviews)
+    assert not report["malformed"]
+    valid = conflict in (None, "complete_sibling", "numbered", "underlined")
+    assert [f["resolved"] for f in report["findings"]] == [valid] * 2
+    assert report["unresolved"] == (0 if valid else 2)

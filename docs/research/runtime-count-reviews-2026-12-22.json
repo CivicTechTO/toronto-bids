@@ -1,0 +1,1937 @@
+{
+  "4db657316eb91746a1b3d18ffc5a1cd252c1a94620d67107e4c49fe2ed5b9abf": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "Servocraft is the only named bidder among the two that tendered. The earlier qualification stage has no list here.",
+    "contract_index": 1,
+    "named_bidder": "Servocraft Limited",
+    "document_sha256": "da24fe3da01b31cb5444805981de4463ebfcfd223a5571f308eacc104f412da7",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "9e491b7fdeda9f082909c7f402128a8b5f4b0498ddd88684f4e64f635c17efe4",
+    "flag": {
+      "reference": "Tender No. 220-2011",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-43083.pdf",
+    "text_sha256": "d7234395fba09c935af320dc163e134e9f49aba98c623e7ea0d00e56eddf2018",
+    "evidence_pages": [
+      7,
+      7,
+      7
+    ],
+    "evidence": [
+      "Call No: Tender No. 220-2011",
+      "Recommended Bidder: Servocraft Limited",
+      "Number of Bids: Two (2) bid submissions from Pre-Qualified Bidders."
+    ]
+  },
+  "a2ee165cd85ee9f06fa3b960c06d703b77b98d84301807a5b46ecae3eedb49f7": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "Comer is the only firm identified among ten tenders for 11FS-36WP. Eligibility covers a different group.",
+    "contract_index": 0,
+    "named_bidder": "Comer Group Limited",
+    "document_sha256": "4c392f2c39166f41ee032dadaaf56523ada29fa5fa8291212e6b27df6540bfe8",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "fd8d246be8a1bdd08cde781e5139c155186ba3fdc70402e7d9d021e891da3284",
+    "flag": {
+      "reference": "Tender Call No. 271-2011, Contract No. 11FS-36WP",
+      "declared": 10,
+      "actual": 1,
+      "delta": -9
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-45151.pdf",
+    "text_sha256": "6e2523bbb5e922e9454254418cdb4641c594ab8cd5309125eaae14ff7ec9ec86",
+    "evidence_pages": [
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "Call No: Tender Call No. 271-2011, Contract No. 11FS-36WP",
+      "Recommended Bidder: Comer Group Limited",
+      "Number of Bids: Ten (10) bids were received."
+    ]
+  },
+  "e7cbf0ba59a3c9eea4fb50793ac50d87a2a98248264114fd95dbdd2962dd7432": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "The report identifies Martinway among four submissions from prequalified bidders. It does not identify the other three.",
+    "contract_index": 2,
+    "named_bidder": "Martinway Contracting Ltd.",
+    "document_sha256": "91541a1cb1e067790b615d1bf7f8ec0d43469731cf243267a79e7ed8300378dd",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "e28757d2c6e3fd55b5514499aef447a801914b7a261ed55ef4d5cabf0e4ee354",
+    "flag": {
+      "reference": "Tender No. 240-2011",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-45288.pdf",
+    "text_sha256": "61e6297bb01e54b2c7bf7491dd48e9de8a5095528aef34109ef170e0bfc8eb90",
+    "evidence_pages": [
+      7,
+      7,
+      7
+    ],
+    "evidence": [
+      "Call No: Tender No. 240-2011",
+      "Recommended Bidder: Martinway Contracting Ltd.",
+      "Number of Bids: Four (4) bid submissions from Pre-qualified bidders."
+    ]
+  },
+  "4c722d5383144dc570cc08994a4b20eae288cfb9ae3c3d27642e5e17703d2f1f": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "Duron is named for the roofing work. Two formal and two informal bids make four submissions.",
+    "contract_index": 2,
+    "named_bidder": "Duron Ontario Ltd.",
+    "document_sha256": "944cc6d52f8637a89b4cee6e4de979fb99c61f947905929f53dcd64f381baed6",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b7878f5bff0c3033e7c720aaf4fdc2459d9d6ac7ff3a00691c75045e86762d37",
+    "flag": {
+      "reference": "Tender Call No. 277-2011",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-45898.pdf",
+    "text_sha256": "20494d9d3caa233ecf2cfb8ac1b3e3f70aaf29315907434b8d912da0525ee85a",
+    "evidence_pages": [
+      8,
+      8,
+      8
+    ],
+    "evidence": [
+      "Call No: Tender Call No. 277-2011",
+      "Recommended Bidder: Duron Ontario Ltd.",
+      "Number of Bids: Two (2) Formal Bids, Two (2) Informal Bids; Four (4) Bids Total"
+    ]
+  },
+  "9f55a9e195bdd9603c595347638dc49672fab7a41b2c199a145567e81436bb25": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "Eight of fifteen eligible firms submitted for 12FS-11WP. Only Drainstar is named on this tender.",
+    "contract_index": 0,
+    "named_bidder": "Drainstar Contracting Ltd",
+    "document_sha256": "00781c60dddf64ce3c25ee56efd12792c22b720b4b2fbd964439bed121d21e04",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "8b37ab9a3a0cbbc1b22a49fc652e2f2a20c8347ccbda8b9ec1c5c2ebf74e2c9b",
+    "flag": {
+      "reference": "Tender Call No. 110-2012, Contract No. 12FS-11WP",
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-48886.pdf",
+    "text_sha256": "3ee7c431216db82d9d05e39791eb0f7b9355de9ad30a791e34aaf0fcfcd1e653",
+    "evidence_pages": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "evidence": [
+      "Call No: Tender Call No. 110-2012, Contract No. 12FS-11WP",
+      "Recommended Bidder: Drainstar Contracting Ltd",
+      "Number of Bids: Eight (8) bids were received.",
+      "Only eight (8) firms out of the fifteen (15) submitted their bids."
+    ]
+  },
+  "cd4be15f5b49c72ab2e879b8b51f6017935e2dbc50dfdfdeca52d12b78719602": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "Eight of fifteen eligible firms submitted for 12FS-15WP. Only Comer is named on this tender.",
+    "contract_index": 1,
+    "named_bidder": "Comer Group Limited",
+    "document_sha256": "00781c60dddf64ce3c25ee56efd12792c22b720b4b2fbd964439bed121d21e04",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "8b37ab9a3a0cbbc1b22a49fc652e2f2a20c8347ccbda8b9ec1c5c2ebf74e2c9b",
+    "flag": {
+      "reference": "Tender Call No. 120-2012, Contract No. 12FS-15WP",
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-48886.pdf",
+    "text_sha256": "3ee7c431216db82d9d05e39791eb0f7b9355de9ad30a791e34aaf0fcfcd1e653",
+    "evidence_pages": [
+      7,
+      7,
+      7,
+      7
+    ],
+    "evidence": [
+      "Call No: Tender Call No. 120-2012, Contract No. 12FS-15WP",
+      "Recommended Bidder: Comer Group Limited",
+      "Number of Bids: Eight (8) bids were received.",
+      "Only eight (8) firms out of the fifteen (15) submitted their bids."
+    ]
+  },
+  "6913ede6f0e904508456cacf01c8964bb51f0586ad73766afbd45fbd49bb4cf4": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "Three formal bids and one informal bid make four. The report identifies PCL and notes a correction and scope reduction.",
+    "contract_index": 7,
+    "named_bidder": "PCL Constructors Canada Inc.",
+    "document_sha256": "00781c60dddf64ce3c25ee56efd12792c22b720b4b2fbd964439bed121d21e04",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "8b37ab9a3a0cbbc1b22a49fc652e2f2a20c8347ccbda8b9ec1c5c2ebf74e2c9b",
+    "flag": {
+      "reference": "Tender Call No. 100-2012",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-48886.pdf",
+    "text_sha256": "3ee7c431216db82d9d05e39791eb0f7b9355de9ad30a791e34aaf0fcfcd1e653",
+    "evidence_pages": [
+      21,
+      21,
+      21
+    ],
+    "evidence": [
+      "Call No: Tender Call No. 100-2012",
+      "Recommended Bidder: PCL Constructors Canada Inc.",
+      "Number of Bids: Three (3) Formal Bids, One (1) Informal Bid; Four (4) Bids Total"
+    ]
+  },
+  "af6b4b73b93f8cbebc13d02047326458c672d657141ac6e419f7c3b75de57dc2": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "One formal bid and one informal bid make two. The report identifies Pegah only.",
+    "contract_index": 0,
+    "named_bidder": "Pegah Construction Ltd.",
+    "document_sha256": "08f9ee7a83691636c37ab1d776af998bace2190104a2aa58a51521d484c88d2e",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b0ee39df8ebd31f2d906686e9ca3496f95ea13099058ec8f541b05b004080b90",
+    "flag": {
+      "reference": "Tender Call No. 101-2012",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-50033.pdf",
+    "text_sha256": "c869b7217efb389b032f017005e1864ecd194a9d934795cc80fb87044f945a22",
+    "evidence_pages": [
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "Call No: Tender Call No. 101-2012",
+      "Recommended Bidder: Pegah Construction Ltd.",
+      "Number of Bids: One (1) Formal Bid; One (1) Informal Bid; Two (2) Bids Total"
+    ]
+  },
+  "964375e3a237096cbd067a2f5acdcd4bdba647549de3428e616e5615fd9b7603": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "Seven of fifteen eligible firms tendered for 12FS-14WP. Only Trisan is identified. A correction affects the amount.",
+    "contract_index": 2,
+    "named_bidder": "614128 Ontario Ltd. o/a Trisan Construction",
+    "document_sha256": "08f9ee7a83691636c37ab1d776af998bace2190104a2aa58a51521d484c88d2e",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b0ee39df8ebd31f2d906686e9ca3496f95ea13099058ec8f541b05b004080b90",
+    "flag": {
+      "reference": "Tender Call No. 141-2012, Contract No. 12FS-14WP",
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-50033.pdf",
+    "text_sha256": "c869b7217efb389b032f017005e1864ecd194a9d934795cc80fb87044f945a22",
+    "evidence_pages": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "evidence": [
+      "Call No: Tender Call No. 141-2012, Contract No. 12FS-14WP",
+      "Recommended Bidder: 614128 Ontario Ltd. o/a Trisan Construction",
+      "Number of Bids: Seven (7) bids were received.",
+      "Only seven (7) firms out of the fifteen (15) submitted bids."
+    ]
+  },
+  "fe55eaf3c17a45ca0cb066dbfb354ce9e92874957c543e4a6cd8c226b700dc39": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "The report names Drainstar among seven bids on 12FS-25WP. Fifteen firms were eligible.",
+    "contract_index": 2,
+    "named_bidder": "Drainstar Contracting Ltd.",
+    "document_sha256": "0c13cab07a7867d88271172d33c19520c206300ef7186e02735a3980302c8531",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "59cb12bba4292a93a4af66ec91a12066bc990b8435758e99d37b66daecbb715b",
+    "flag": {
+      "reference": "Tender Call No. 217-2012, Contract No. 12FS-25WP",
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-51984.pdf",
+    "text_sha256": "7e6b0c13efc17608b0a1a7a1d5a71a72fcb310677a1358f7fdbc56fc238bf920",
+    "evidence_pages": [
+      8,
+      8,
+      8
+    ],
+    "evidence": [
+      "Call No: Tender Call No. 217-2012, Contract No. 12FS-25WP",
+      "Recommended Bidder: Drainstar Contracting Ltd.",
+      "Number of Bids: Seven (7) bids were received."
+    ]
+  },
+  "ce43f3f9ca0cba8d60727eac2d2e770bceea534bfc6cb0933e8eaef8ed23c42f": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "Comer is named on 12FS-26WP. Seven compliant and two noncompliant tenders make nine out of fifteen eligible firms.",
+    "contract_index": 3,
+    "named_bidder": "Comer Group Limited",
+    "document_sha256": "0c13cab07a7867d88271172d33c19520c206300ef7186e02735a3980302c8531",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "59cb12bba4292a93a4af66ec91a12066bc990b8435758e99d37b66daecbb715b",
+    "flag": {
+      "reference": "Tender Call No. 218-2012, Contract No. 12FS-26WP",
+      "declared": 9,
+      "actual": 1,
+      "delta": -8
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-51984.pdf",
+    "text_sha256": "7e6b0c13efc17608b0a1a7a1d5a71a72fcb310677a1358f7fdbc56fc238bf920",
+    "evidence_pages": [
+      10,
+      10,
+      10
+    ],
+    "evidence": [
+      "Call No: Tender Call No. 218-2012, Contract No. 12FS-26WP",
+      "Recommended Bidder: Comer Group Limited",
+      "Number of Bids: Seven (7) compliant bids, two (2) non-compliant bids (not considered), total of nine (9) bids received."
+    ]
+  },
+  "4444078955c42a956152bb7c93c40bc6e77039d90415e11e238acc373de6f1dc": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "The fairness letter names only e-Builder among six submissions. Five advanced to 2B and three to 2C. The companion report names all six under Ariba 2809578227. Count the competition once.",
+    "contract_index": 0,
+    "named_bidder": "e-Builder Inc.",
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2022/ba/bgrd/backgroundfile-222247.pdf",
+      "document_sha256": "0ac8c09b8cd5984c8e0e43c290f8896b8205e8261b0584c5d402918d1e1e8670",
+      "text_sha256": "88e8cd1438696dcf5ee422db8347b71b764bfe91351eeec4b10b016929b9b182",
+      "evidence_pages": [
+        2
+      ],
+      "evidence": [
+        "Number of Bids: 6 Table 2: Summary of Bids Received for Ariba Doc No. 2809578227 Supplier Name: Aurigo Software Technologies Inc. Bentley Canada Inc.* Computer Methods International Corp.** Deloitte Inc. e-Builder Inc. Project Objects Italia Srl**"
+      ]
+    },
+    "document_sha256": "5e3b3401d59d72d428ac5ca1c1ed0b35d17cf01e9f7a1290e18dd06fb88d42b6",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "ac437b11dd88dde71f24eadd82f28cd85944ad1c4019af660ce70058a4150816",
+    "flag": {
+      "reference": "RFP No. 3405-20-0148",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2022/ba/bgrd/backgroundfile-222248.pdf",
+    "text_sha256": "f6d51f941e24491ac87ed5613d5aecaf458a4e4e54e1151ca0f0b1d76b8efdba",
+    "evidence_pages": [
+      1,
+      4,
+      4,
+      4,
+      6
+    ],
+    "evidence": [
+      "RFP No. 3405-20-0148 Ariba Doc: 2809578227",
+      "Six (6) proposals were received",
+      "Only five (5) proposals proceeded into Stage 2B",
+      "only three (3) proposals proceeded into Stage 2C",
+      "the highest scoring Supplier of the evaluation process was e-Builder Inc."
+    ]
+  },
+  "8e0ac71d54178f50d18a23ec4c523785dae9e689175673ab01c6f33544bedbcf": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Prices, compliance, award and prior stages remain unverified.",
+    "reason": "Appendix 2 limits participation to prequalified firms. Four is the bid count for 12NY-14WP. Only Pachino is named. The qualification pool size remains unknown.",
+    "contract_index": 1,
+    "named_bidder": "Pachino Construction Company Limited",
+    "document_sha256": "0c13cab07a7867d88271172d33c19520c206300ef7186e02735a3980302c8531",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "59cb12bba4292a93a4af66ec91a12066bc990b8435758e99d37b66daecbb715b",
+    "flag": {
+      "reference": "Tender Call 227-2012, Contract No. 12NY-14WP",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-51984.pdf",
+    "text_sha256": "7e6b0c13efc17608b0a1a7a1d5a71a72fcb310677a1358f7fdbc56fc238bf920",
+    "evidence_pages": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "evidence": [
+      "Call No: Tender Call 227-2012, Contract No. 12NY-14WP",
+      "Recommended Bidder: Pachino Construction Company Limited",
+      "Number of Bids: Four (4)",
+      "Pre-Qualified Bidders Only"
+    ]
+  },
+  "a4ddd60607510e87cb875bd0a87d4b5c8530e34412837d3a54d2d11dc228077d": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Amounts, stage, dates, evaluation and award remain unverified.",
+    "reason": "Both address groups repeat five submitted and two opened under RFP 23115. Only SQM is named. Count the five once.",
+    "contract_index": 4,
+    "named_bidder": "SQM Janitorial Cleaning & Painting Ltd.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 36,
+      "last_line": 38,
+      "start": 109,
+      "stop": 132
+    },
+    "document_sha256": "278d2aff45f17abd2c231b8ff9b9983a2f93bddf4ca03ae699c5d3f27534671f",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "47160ed933f2a0ffc0ea8d01a30e79efb82b35d86653899b8b8df2533e436f07",
+    "flag": {
+      "reference": "RFP 23115",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2024-03/item_10_-_2024-34_-_q4_2023_procurement_award_committee_awards_and_revenue_contracts_w_atth.pdf",
+    "text_sha256": "c4d59cca0ac26d9a77111afce74b0a2d527c5eac04c7b9ccd0c51af968bc0951",
+    "evidence_pages": [
+      1,
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "Corporate and commercial SQM Janitorial Cleaning two optional 1- 7-Dec-2023 RFP 23115 5 2 $510,798.24 •415-417 Gerrard Street East FM janitorial services & Painting Ltd. year",
+      "Corporate and commercial SQM Janitorial Cleaning two optional 1- 7-Dec-2023 RFP 23115 5 2 $740,477.52 FM janitorial services & Painting Ltd. year"
+    ]
+  },
+  "91dd9c256f7dd9d205aac30cdad03641db4bf52d96098a16339f41dbb4adff23": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Amounts, stage, dates, evaluation and award remain unverified.",
+    "reason": "The deferred and later entries both show seven submitted, six opened and one named vendor, Vanguard. Count once. The April 16 row and April 26 footnote disagree on the decision date.",
+    "contract_index": 5,
+    "named_bidder": "Vanguard Mechanical Inc.",
+    "document_sha256": "52115d9eb9d0b2b457db5830313605f8f819231d99b4fd74b044017a7cd6dac4",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b3b3273bb34a9c2787293ced6279474608ce05c1c74af777a3f81526b3d75719",
+    "flag": {
+      "reference": "RFP 26008-PP",
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2026-09/Item%209D%20-%202026-91%20-%20Q2%202026%20Procurement%20Award%20Committee%20Awards%20and%20Revenue%20Contracts%20w%20attach%20%28revised%29.pdf",
+    "text_sha256": "96c69b5e0e8cda20bafc6bb345f209f87d82485e701113e9bb7ea9954774d9e3",
+    "evidence_pages": [
+      2,
+      4,
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "2-Apr-26 RFP 26008-PP 1 7 6 $1,849,990.00 Domestic hot water and Vanguard Mechanical Inc. 6 months 275 Shuter Street Facilities space heating plant retrofit Management",
+      "16-Apr-2026 RFP 26008-PP 7 6 $1,849,990.00 Domestic hot water and Vanguard Mechanical Inc. 6 months 275 Shuter Street Facilities space heating plant retrofit Management",
+      "1 Included in error. This item was deferred at the April 2, 2026 PAC meeting and was subsequently approved at the April 26, 2026 PAC meeting."
+    ]
+  },
+  "5c46dba59209202a5bb2b57f387658839b26b7d83a65a272e7bc55af3256f063": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Amounts, stage, dates, evaluation and award remain unverified.",
+    "reason": "The June and July entries agree on nine submitted and name only Gas Powered Solutions. The opening counts and amounts differ. The empty July response remains open.",
+    "contract_index": 15,
+    "named_bidder": "Gas Powered Solutions Inc.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 45,
+      "last_line": 47,
+      "start": 113,
+      "stop": 134
+    },
+    "supporting_report": {
+      "url": "https://torontohousing.ca/sites/default/files/2024-10/item_14_-_2024-98_-_q3_2024_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf",
+      "document_sha256": "66410f2c49a90f93947371fd9cf7847a15997bfaffd3fceaf1c75bbe85727344",
+      "text_sha256": "d770bca6d084404345ae98324a0749a398c3ac9f99323274bc41a3f0f99a0d63",
+      "evidence_pages": [
+        4,
+        4
+      ],
+      "evidence": [
+        "Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+        "23-Jul-24 RFP 24032 PP 9 5 $1,019,317.87 Generator Replacement Gas Powered Solutions Inc. 15 months 801 Mount Pleasant Road FM"
+      ]
+    },
+    "document_sha256": "c6c8a83d6a61ac21790c25406197550c286f061fe76adb30e1dd5552484134d9",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "34cea397e11c50e59f5c81a045d0df4d53ce8ac9d380d2eef4f08827699bca82",
+    "flag": {
+      "reference": "RFP 24032 PP",
+      "declared": 9,
+      "actual": 1,
+      "delta": -8
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2024-09/item_15_-_bifac-2024-84_q2_2024_procurement_award_committee_awards_and_revenue_contracts_w_attachments.pdf",
+    "text_sha256": "65e0365075a2030ce2fbc034e8708605ca66bb192d1ade418dc5d12761d4e1e8",
+    "evidence_pages": [
+      2,
+      5,
+      5
+    ],
+    "evidence": [
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "Gas Powered Solutions 12-Jun-2024 RFP 24032 PP 9 4 $1,019,371.87 Generator replacement 15 months 801 Mount Pleasant Road FM Inc."
+    ]
+  },
+  "286f4075d110ec5715d07a1354a679df77161d7969c677045a346047d72e5c99": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Amounts, stage, dates, evaluation and award remain unverified.",
+    "reason": "Seven firms tendered for the chillers. Only LCD is named. The mandatory meeting drew sixteen firms and the Library examined the three lowest bids.",
+    "contract_index": 0,
+    "named_bidder": "LCD Mechanical Inc.",
+    "document_sha256": "3956f06478efe0078df7872cfc4a59d6f2a239bd810b92533e9f24fd4d8accb6",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "708cc98bb25a8993c0809bc2210cf44f4e77d2aef348791b01423262839e9f1c",
+    "flag": {
+      "reference": null,
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15-nycl-award-of-tender-chiller-replacements-combined.pdf",
+    "text_sha256": "2d42744980fa76a0a00b002f11eff36048674befa350165961c1612a842c8efa",
+    "evidence_pages": [
+      1,
+      2,
+      3,
+      3
+    ],
+    "evidence": [
+      "1. awards the contract to the lowest bidder, LCD Mechanical Inc. for the replacement of the two 200 Ton Water Chillers, at a cost of $650,430 which includes a contingency",
+      "3. The tender process was conducted in accordance with the Board’s Procurement Policy, including a public call for pre-qualification of Mechanical Contractors, a tender process in accordance with instructions to the bidders and a public opening of bids.",
+      "bidders. All bidders had to attend a mandatory information meeting on October 4, 2018. A total of 16 (sixteen) mechanical contractors attended the mandatory site meeting at North York Central library. The bid documents comprised the following documents:",
+      "On October 18, 2018, TPL received tenders from seven (7) Mechanical Contractors. The Mechanical Engineers and Library staff analyzed the three lowest bids (three in case the lowest bid did not meet all requirements) to ensure that all requirements were met:"
+    ]
+  },
+  "1a4dce2c085b9c3e9c9f28092f3d6ec41de9d3f8bbca50f9b9d2c86e4c5a1e5c": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Amounts, stage, dates, evaluation and award remain unverified.",
+    "reason": "Eight proposals arrived and six qualified. The report identifies five continuing firms and Ocean Mechanical, which withdrew its bid. It leaves the other two unnamed.",
+    "contract_index": 0,
+    "named_bidders": [
+      "Bomben Plumbing & Heating Ltd.",
+      "Capital PH Ltd.",
+      "Carmar Mechanical Inc.",
+      "Firenza Plumbing & Heating Ltd.",
+      "Midsteel Mechanical Ltd.",
+      "Ocean Mechanical Inc."
+    ],
+    "document_sha256": "3f93db9a6feee662c60a4ff1f1e06b778b4b3ff42d1f293cb948d05c27df552f",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "c0986da5693d86ad49b857ff99d0743f006439e113b83918954aefe78b50ddbb",
+    "flag": {
+      "reference": "VAC 22459/RFP 22037",
+      "declared": 8,
+      "actual": 6,
+      "delta": -2
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-11/item_6b_-_va_demand_maintenance_services_-_plumbing_rfp_22037_-_revised_-_final1_a.pdf",
+    "text_sha256": "f76ded037876ac676198d8f26a2b1acbd5abb78a6e2ba91a1508db5e03028a95",
+    "evidence_pages": [
+      1,
+      4,
+      4,
+      2,
+      2,
+      3
+    ],
+    "evidence": [
+      "Vendor Award: Demand Maintenance Services – Plumbing (VAC 22459/RFP 22037) Item 6B",
+      "PROCUREMENT PROCESS: An RFP was issued on March 1, 2022 and closed on April 12, 2022. Eight submissions were received with six vendors successfully meeting the requirements of the RFP. The submissions were evaluated through a five stage process to determine qualified vendors based on rated criteria and pricing.",
+      "Work will not commence until this award has been approved and a contract has been executed. The recommendation is to award the work to the above proponents as per their qualified submissions.",
+      "2. approve the award of work to the following vendors: • Bomben Plumbing & Heating Ltd. • Capital PH Ltd. • Carmar Mechanical Inc. • Firenza Plumbing & Heating Ltd. • Midsteel Mechanical Ltd.; and",
+      "On November 10, 2022, the Building Investment, Finance and Audit Committee (“BIFAC”) recommended a contract award to Ocean Mechanical Inc. (“Ocean Mechanical”) as part of the program roster for demand maintenance plumbing services. On November 29, 2022 Ocean Mechanical informed TCHC that they would not be able to fulfill the contract. Ocean Mechanical is not able to staff up to",
+      "meet the requirements of the contract due to an on-going labour shortage and has withdrawn their bid. Ocean Mechanical is currently a vendor of record with TCHC and has performed other work for TCHC with"
+    ]
+  },
+  "28b60dc1162254d623b6be9d0c1a308eef931f365b25db6ca4cc005e509aa38c": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "One tender offered land or barge delivery. Four firms chose land and one chose barge. The combined five include both options.",
+    "contract_index": 0,
+    "table_indices": [
+      0,
+      1
+    ],
+    "count_quote": "five (5) bids were received",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Dufferin Aggregates",
+      "Gott Natural Stone '99 Inc.",
+      "Dean Construction Company Ltd."
+    ],
+    "document_sha256": "b38c44c2e7514ae63cfb1e1b67947dde7c1fd8096e24823192a47dedbc638583",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "abf63ba05e5e790cc8050162105f4ce49815ad2ad7cca3d90cf2ac104527a46b",
+    "flag": {
+      "reference": "10038955",
+      "declared": 5,
+      "actual": 4,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14225",
+    "text_sha256": "389f500f191a5404d138948c54072937906c6d08dc7a82d52cc9be9def20c169",
+    "evidence_pages": [
+      3,
+      3,
+      3
+    ],
+    "evidence": [
+      "five (5) bids were received",
+      "two (2) delivery options (Option 1: Contract No. 10038954 - Delivery by Barge and Option 2: Contract No. 10038955 - Delivery by Land)",
+      "Proponent Fee (Plus HST) Remarks Option 2: By Land Glenn Windrem Trucking $ 2,020,837 Contract No. 10038955 Option 2: By Land Dufferin Aggregates $ 2,038,645 Contract No. 10038955 Option 2: By Land Gott Natural Stone '99 Inc. $ 2,094,295 Contract No. 10038955 Option 1: By Barge H.R. Doornekamp Construction Ltd. $ 2,608,501 Contract No. 10038954 Option 2: By Land Dean Construction Company Ltd. $ 4,900,539 Contract No. 10038955"
+    ]
+  },
+  "72daa8d1aa3eaf68ba411ae267a6df5d4c328ac77ae1a21cf8f68839682c5463": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "One tender offered land or barge delivery. Four firms chose land and one chose barge. The combined five include both options.",
+    "contract_index": 1,
+    "table_indices": [
+      0,
+      1
+    ],
+    "count_quote": "five (5) bids were received",
+    "named_bidder": "H.R. Doornekamp Construction Ltd.",
+    "document_sha256": "b38c44c2e7514ae63cfb1e1b67947dde7c1fd8096e24823192a47dedbc638583",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "abf63ba05e5e790cc8050162105f4ce49815ad2ad7cca3d90cf2ac104527a46b",
+    "flag": {
+      "reference": "10038954",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14225",
+    "text_sha256": "389f500f191a5404d138948c54072937906c6d08dc7a82d52cc9be9def20c169",
+    "evidence_pages": [
+      3,
+      3,
+      3
+    ],
+    "evidence": [
+      "five (5) bids were received",
+      "two (2) delivery options (Option 1: Contract No. 10038954 - Delivery by Barge and Option 2: Contract No. 10038955 - Delivery by Land)",
+      "Proponent Fee (Plus HST) Remarks Option 2: By Land Glenn Windrem Trucking $ 2,020,837 Contract No. 10038955 Option 2: By Land Dufferin Aggregates $ 2,038,645 Contract No. 10038955 Option 2: By Land Gott Natural Stone '99 Inc. $ 2,094,295 Contract No. 10038955 Option 1: By Barge H.R. Doornekamp Construction Ltd. $ 2,608,501 Contract No. 10038954 Option 2: By Land Dean Construction Company Ltd. $ 4,900,539 Contract No. 10038955"
+    ]
+  },
+  "397498d34eff8178f373176a68a08d03ba03e89769295ebaa3d5f8c9b0800c75": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "One tender offered land or barge delivery. Four firms chose land and one chose barge. The combined five include both options.",
+    "contract_index": 0,
+    "table_indices": [
+      0,
+      1
+    ],
+    "count_quote": "five (5) bids were received",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Dufferin Aggregates",
+      "Gott Natural Stone '99 Inc.",
+      "Dean Construction Company Ltd."
+    ],
+    "document_sha256": "c5edac3d635636fc7302dda27c7afdbf884ada63d6bd5db31202808a130f2191",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3c9da90daa353887a129d0ff56280235374fc000b1a2e0dbf6d963b0336c91a2",
+    "flag": {
+      "reference": "10038955",
+      "declared": 5,
+      "actual": 4,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=14383",
+    "text_sha256": "3a4f9bfef1c8017346404a20280ad15f5236849fbeca391204ee1c9f1d43d8ae",
+    "evidence_pages": [
+      12,
+      12,
+      12
+    ],
+    "evidence": [
+      "five (5) bids were received",
+      "two (2) delivery options (Option 1: Contract No. 10038954 - Delivery by Barge and Option 2: Contract No. 10038955 - Delivery by Land)",
+      "Proponent Fee (Plus HST) Remarks Option 2: By Land Glenn Windrem Trucking $ 2,020,837 Contract No. 10038955 Option 2: By Land Dufferin Aggregates $ 2,038,645 Contract No. 10038955 Option 2: By Land Gott Natural Stone '99 Inc. $ 2,094,295 Contract No. 10038955 Option 1: By Barge H.R. Doornekamp Construction Ltd. $ 2,608,501 Contract No. 10038954 Option 2: By Land Dean Construction Company Ltd. $ 4,900,539 Contract No. 10038955"
+    ]
+  },
+  "05dcaeff40d98015dcfc66fb4da5efbb24e0649628bbaf3d2ee2c3efc15e1927": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "One tender offered land or barge delivery. Four firms chose land and one chose barge. The combined five include both options.",
+    "contract_index": 1,
+    "table_indices": [
+      0,
+      1
+    ],
+    "count_quote": "five (5) bids were received",
+    "named_bidder": "H.R. Doornekamp Construction Ltd.",
+    "document_sha256": "c5edac3d635636fc7302dda27c7afdbf884ada63d6bd5db31202808a130f2191",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "3c9da90daa353887a129d0ff56280235374fc000b1a2e0dbf6d963b0336c91a2",
+    "flag": {
+      "reference": "10038954",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=14383",
+    "text_sha256": "3a4f9bfef1c8017346404a20280ad15f5236849fbeca391204ee1c9f1d43d8ae",
+    "evidence_pages": [
+      12,
+      12,
+      12
+    ],
+    "evidence": [
+      "five (5) bids were received",
+      "two (2) delivery options (Option 1: Contract No. 10038954 - Delivery by Barge and Option 2: Contract No. 10038955 - Delivery by Land)",
+      "Proponent Fee (Plus HST) Remarks Option 2: By Land Glenn Windrem Trucking $ 2,020,837 Contract No. 10038955 Option 2: By Land Dufferin Aggregates $ 2,038,645 Contract No. 10038955 Option 2: By Land Gott Natural Stone '99 Inc. $ 2,094,295 Contract No. 10038955 Option 1: By Barge H.R. Doornekamp Construction Ltd. $ 2,608,501 Contract No. 10038954 Option 2: By Land Dean Construction Company Ltd. $ 4,900,539 Contract No. 10038955"
+    ]
+  },
+  "0049d4533a7b1b83cd3916e962c1796168e4049b423577c41e1c7060e730215e": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "One tender offered land or barge delivery. Four firms chose land and one chose barge. The combined five include both options.",
+    "contract_index": 0,
+    "table_indices": [
+      0,
+      1
+    ],
+    "count_quote": "five (5) bids were received",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Dufferin Aggregates",
+      "Gott Natural Stone '99 Inc.",
+      "Dean Construction Company Ltd."
+    ],
+    "document_sha256": "fa964803ed7d3f232536ebc83a57b14a8ae1adcdb8861164954e514c2b501be5",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b44cacea1a25b96326beb2aea7eac71949e72310e53152c580e2899915efddca",
+    "flag": {
+      "reference": "10038955",
+      "declared": 5,
+      "actual": 4,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14408",
+    "text_sha256": "862f5daa70041be07f9f4e80027dfa4fd3fc881ba217816e997f89d0ca26ba66",
+    "evidence_pages": [
+      3,
+      3,
+      4
+    ],
+    "evidence": [
+      "five (5) bids were received",
+      "two (2) delivery options (Option 1: Contract No. 10038954 - Delivery by Barge and Option 2: Contract No. 10038955 - Delivery by Land)",
+      "Proponent Fee (Plus HST) Remarks Option 2: By Land Glenn Windrem Trucking $ 2,020,837 Contract No. 10038955 Option 2: By Land Dufferin Aggregates $ 2,038,645 Contract No. 10038955 Option 2: By Land Gott Natural Stone '99 Inc. $ 2,094,295 Contract No. 10038955 Option 1: By Barge H.R. Doornekamp Construction Ltd. $ 2,608,501 Contract No. 10038954 Option 2: By Land Dean Construction Company Ltd. $ 4,900,539 Contract No. 10038955"
+    ]
+  },
+  "de3569b3797c3c5efdd1d654b90a0b83c89e10f69804543450803527c1789c03": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "One tender offered land or barge delivery. Four firms chose land and one chose barge. The combined five include both options.",
+    "contract_index": 1,
+    "table_indices": [
+      0,
+      1
+    ],
+    "count_quote": "five (5) bids were received",
+    "named_bidder": "H.R. Doornekamp Construction Ltd.",
+    "document_sha256": "fa964803ed7d3f232536ebc83a57b14a8ae1adcdb8861164954e514c2b501be5",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b44cacea1a25b96326beb2aea7eac71949e72310e53152c580e2899915efddca",
+    "flag": {
+      "reference": "10038954",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14408",
+    "text_sha256": "862f5daa70041be07f9f4e80027dfa4fd3fc881ba217816e997f89d0ca26ba66",
+    "evidence_pages": [
+      3,
+      3,
+      4
+    ],
+    "evidence": [
+      "five (5) bids were received",
+      "two (2) delivery options (Option 1: Contract No. 10038954 - Delivery by Barge and Option 2: Contract No. 10038955 - Delivery by Land)",
+      "Proponent Fee (Plus HST) Remarks Option 2: By Land Glenn Windrem Trucking $ 2,020,837 Contract No. 10038955 Option 2: By Land Dufferin Aggregates $ 2,038,645 Contract No. 10038955 Option 2: By Land Gott Natural Stone '99 Inc. $ 2,094,295 Contract No. 10038955 Option 1: By Barge H.R. Doornekamp Construction Ltd. $ 2,608,501 Contract No. 10038954 Option 2: By Land Dean Construction Company Ltd. $ 4,900,539 Contract No. 10038955"
+    ]
+  },
+  "e8ae4c454ebcbd75864da2798c75dd66295b61c09d6cbbadcfca3dd93087e007": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "The six submitting firms could choose one or more categories. A, B and C list five prices each. D lists four.",
+    "contract_index": 0,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "count_quote": "six (6) submissions were received",
+    "named_bidders": [
+      "Rock To Shore",
+      "Stonescape Ontario Inc.",
+      "Glenn Windrem Trucking",
+      "MRC Building Stone Co. Ltd.",
+      "Drain Bros. Excavating Ltd"
+    ],
+    "document_sha256": "b253960249506f213656adcaa3d0b7514ef6827da4fc8252a9821e6cdd342b73",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "c892cea3e250148f52beb7394e558d9c84b8fcc7793eb84cb2192c58051b294d",
+    "flag": {
+      "reference": "Contract No.10043380-A",
+      "declared": 6,
+      "actual": 5,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19474",
+    "text_sha256": "e221894c6e17ce1ac7a4ed7dea5d06dfa864a073a024ab5de44b9708a64139ed",
+    "evidence_pages": [
+      3,
+      3,
+      1,
+      3
+    ],
+    "evidence": [
+      "six (6) submissions were received",
+      "Bidders were permitted to submit bids on a single or multiple aggregate category(ies).",
+      "Contract No.10043380-A",
+      "Contract 10043380-A: 2 – 4 Tonne Non-Stackable Armourstone Quantity: 8,925 tonnes Bidder Total Tender Amount (Excl HST) Rock To Shore $670,892 Stonescape Ontario Inc. $689,367 Glenn Windrem Trucking $725,603 Drain Bros. Excavating Ltd $749,700 MRC Building Stone Co. Ltd. $745,684"
+    ]
+  },
+  "0a78773dc96d88cbdd2ab7c69defd3ce35a5f1e96260e4ccdf92b15cdb7d30e6": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "The six submitting firms could choose one or more categories. A, B and C list five prices each. D lists four.",
+    "contract_index": 1,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "count_quote": "six (6) submissions were received",
+    "named_bidders": [
+      "Rock To Shore",
+      "Stonescape Ontario Inc.",
+      "Glenn Windrem Trucking",
+      "MRC Building Stone Co. Ltd.",
+      "Drain Bros. Excavating Ltd"
+    ],
+    "document_sha256": "b253960249506f213656adcaa3d0b7514ef6827da4fc8252a9821e6cdd342b73",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "c892cea3e250148f52beb7394e558d9c84b8fcc7793eb84cb2192c58051b294d",
+    "flag": {
+      "reference": "Contract No.10043380-B",
+      "declared": 6,
+      "actual": 5,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19474",
+    "text_sha256": "e221894c6e17ce1ac7a4ed7dea5d06dfa864a073a024ab5de44b9708a64139ed",
+    "evidence_pages": [
+      3,
+      3,
+      1,
+      3
+    ],
+    "evidence": [
+      "six (6) submissions were received",
+      "Bidders were permitted to submit bids on a single or multiple aggregate category(ies).",
+      "Contract No.10043380-B",
+      "Contract 10043380-B: 3 – 5 Tonne Non-Stackable Armourstone Quantity: 5,200 tonnes Bidder Total Tender Amount (Excl HST) Rock To Shore $390,884 Stonescape Ontario Inc. $401,648 Glenn Windrem Trucking $425,776 Drain Bros. Excavating Ltd $436,800 MRC Building Stone Co. Ltd. $434,460"
+    ]
+  },
+  "ad42b0e5319b32f80787fbe4f106faf8a6bfd92f44847d818412824c782f8130": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "The six submitting firms could choose one or more categories. A, B and C list five prices each. D lists four.",
+    "contract_index": 2,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "count_quote": "six (6) submissions were received",
+    "named_bidders": [
+      "Rock To Shore",
+      "Stonescape Ontario Inc.",
+      "Glenn Windrem Trucking",
+      "Drain Bros. Excavating Ltd",
+      "MRC Building Stone Co. Ltd."
+    ],
+    "document_sha256": "b253960249506f213656adcaa3d0b7514ef6827da4fc8252a9821e6cdd342b73",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "c892cea3e250148f52beb7394e558d9c84b8fcc7793eb84cb2192c58051b294d",
+    "flag": {
+      "reference": "Contract No.10043380-C",
+      "declared": 6,
+      "actual": 5,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19474",
+    "text_sha256": "e221894c6e17ce1ac7a4ed7dea5d06dfa864a073a024ab5de44b9708a64139ed",
+    "evidence_pages": [
+      3,
+      3,
+      1,
+      4
+    ],
+    "evidence": [
+      "six (6) submissions were received",
+      "Bidders were permitted to submit bids on a single or multiple aggregate category(ies).",
+      "Contract No.10043380-C",
+      "Contract 10043380-C: 3 – 5 Tonne Stackable Armourstone Quantity: 4,800 tonnes Bidder Total Tender Amount (Excl HST) Rock To Shore $437,616 Stonescape Ontario Inc. $413,952 Glenn Windrem Trucking $429,120 Drain Bros. Excavating Ltd $475,200 MRC Building Stone Co. Ltd. $431,520"
+    ]
+  },
+  "bb428e2895a79fc45a2160b679f771d75da06362c13b6a01ee437a238f413960": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "The six submitting firms could choose one or more categories. A, B and C list five prices each. D lists four.",
+    "contract_index": 3,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "count_quote": "six (6) submissions were received",
+    "named_bidders": [
+      "Rock To Shore",
+      "Glenn Windrem Trucking",
+      "Drain Bros. Excavating Ltd",
+      "Miller Aggregates"
+    ],
+    "document_sha256": "b253960249506f213656adcaa3d0b7514ef6827da4fc8252a9821e6cdd342b73",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "c892cea3e250148f52beb7394e558d9c84b8fcc7793eb84cb2192c58051b294d",
+    "flag": {
+      "reference": "Contract No.10043380-D",
+      "declared": 6,
+      "actual": 4,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19474",
+    "text_sha256": "e221894c6e17ce1ac7a4ed7dea5d06dfa864a073a024ab5de44b9708a64139ed",
+    "evidence_pages": [
+      3,
+      3,
+      1,
+      4
+    ],
+    "evidence": [
+      "six (6) submissions were received",
+      "Bidders were permitted to submit bids on a single or multiple aggregate category(ies).",
+      "Contract No.10043380-D",
+      "Contract 10043380-D: 300-600mm Rip-rap Quantity: 4,800 tonnes Bidder Total Tender Amount (Excl HST) Rock To Shore $322,416 Glenn Windrem Trucking $191,856 Drain Bros. Excavating Ltd $283,200 Miller Aggregates $240,000"
+    ]
+  },
+  "b86006b7f8f242ff2cfb57e4114c53e1fac0129fb24b93f19a2f52a4c5c502ce": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 0,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Doornekamp Construction",
+      "Dufferin Aggregates"
+    ],
+    "document_sha256": "d862181b19bb258051ebd42643f824c0b08d8dffcc983abe19b0d56dc75c9a46",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "bb803b2ab8a3efcd30d6f77a7c23e3171841b6fa3909f3d53f1afd29606ea362",
+    "flag": {
+      "reference": "RFT No. 10038870",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=13795",
+    "text_sha256": "2f8ef2f84a523ba3bed2ce94a673247208a1ed5594e29b63aeca70d04da71094",
+    "evidence_pages": [
+      4,
+      1,
+      4
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "1. RFT # 10038870 – Supply and Delivery of 800 Tonnes of 0.5 – 1 Tonne Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Glenn Windrem Trucking $50,800 Doornekamp Construction $61,600 Dufferin Aggregates $139,400"
+    ]
+  },
+  "fb4f1b4bb0aea5e84a0afdf8c6246cb69cb62c674f1f6ad0caeae7da3114eac4": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 1,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Dufferin Aggregates",
+      "Doornekamp Construction"
+    ],
+    "document_sha256": "d862181b19bb258051ebd42643f824c0b08d8dffcc983abe19b0d56dc75c9a46",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "bb803b2ab8a3efcd30d6f77a7c23e3171841b6fa3909f3d53f1afd29606ea362",
+    "flag": {
+      "reference": "RFT No. 10038871",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=13795",
+    "text_sha256": "2f8ef2f84a523ba3bed2ce94a673247208a1ed5594e29b63aeca70d04da71094",
+    "evidence_pages": [
+      4,
+      1,
+      4
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "2. RFT # 10038871 – Supply and Delivery of 4,400 Tonnes of 225 – 450mm rip rap to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Glenn Windrem Trucking $191,400 Dufferin Aggregates $262,372 Doornekamp Construction $290,400"
+    ]
+  },
+  "270b905433ab49b4bf6acc0dd36c91f878277a1e69eee020a0092b6844d27f89": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 2,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Gott Natural Stone '99 Inc.",
+      "Glenn Windrem Trucking",
+      "CDR Young's Aggregates"
+    ],
+    "document_sha256": "d862181b19bb258051ebd42643f824c0b08d8dffcc983abe19b0d56dc75c9a46",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "bb803b2ab8a3efcd30d6f77a7c23e3171841b6fa3909f3d53f1afd29606ea362",
+    "flag": {
+      "reference": "RFT No. 10038872",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=13795",
+    "text_sha256": "2f8ef2f84a523ba3bed2ce94a673247208a1ed5594e29b63aeca70d04da71094",
+    "evidence_pages": [
+      4,
+      1,
+      5
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "3. RFT # 10038872 – Supply and Delivery of 2,300 Tonnes of 2 – 4 Tonne Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Gott Natural Stone '99 Inc. $208,564 Glenn Windrem Trucking $225,400 CDR Young's Aggregates $246,100"
+    ]
+  },
+  "6e8d85ee7c7e9778a53d7fdb2f0a83193c1e93b6b06b372009d8587bec3f4691": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 3,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Gott Natural Stone '99 Inc.",
+      "Glenn Windrem Trucking",
+      "CDR Young's Aggregates",
+      "Dufferin Aggregates"
+    ],
+    "document_sha256": "d862181b19bb258051ebd42643f824c0b08d8dffcc983abe19b0d56dc75c9a46",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "bb803b2ab8a3efcd30d6f77a7c23e3171841b6fa3909f3d53f1afd29606ea362",
+    "flag": {
+      "reference": "RFT No. 10038873",
+      "declared": 5,
+      "actual": 4,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=13795",
+    "text_sha256": "2f8ef2f84a523ba3bed2ce94a673247208a1ed5594e29b63aeca70d04da71094",
+    "evidence_pages": [
+      4,
+      1,
+      5
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "4. RFT # 10038873 – Supply and Delivery of 1,200 Tonnes of 2 – 4 Tonne Non- Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Gott Natural Stone '99 Inc. $108,816 Glenn Windrem Trucking $112,800 CDR Young's Aggregates $128,400 Dufferin Aggregates $132,900"
+    ]
+  },
+  "1a98b4ad2fdb8b0915658cf92821c96db5de292fa814428600f185868349813b": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 4,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Gott Natural Stone '99 Inc.",
+      "CDR Young's Aggregates"
+    ],
+    "document_sha256": "d862181b19bb258051ebd42643f824c0b08d8dffcc983abe19b0d56dc75c9a46",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "bb803b2ab8a3efcd30d6f77a7c23e3171841b6fa3909f3d53f1afd29606ea362",
+    "flag": {
+      "reference": "RFT No. 10038874",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=13795",
+    "text_sha256": "2f8ef2f84a523ba3bed2ce94a673247208a1ed5594e29b63aeca70d04da71094",
+    "evidence_pages": [
+      4,
+      1,
+      6
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "5. RFT # 10038874 – Supply and Delivery of 2,700 Tonnes of 3 – 5 Tonne Non- Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Glenn Windrem Trucking $228,420 Gott Natural Stone '99 Inc. $244,836 CDR Young's Aggregates $288,900"
+    ]
+  },
+  "18aa7f315bd826004f9180a56e3e5ceffd6a5c4b905f125a0f0fc5ef7708425c": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 5,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Gott Natural Stone '99 Inc.",
+      "Glenn Windrem Trucking",
+      "CDR Young's Aggregates"
+    ],
+    "document_sha256": "d862181b19bb258051ebd42643f824c0b08d8dffcc983abe19b0d56dc75c9a46",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "bb803b2ab8a3efcd30d6f77a7c23e3171841b6fa3909f3d53f1afd29606ea362",
+    "flag": {
+      "reference": "RFT No. 10038875",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=13795",
+    "text_sha256": "2f8ef2f84a523ba3bed2ce94a673247208a1ed5594e29b63aeca70d04da71094",
+    "evidence_pages": [
+      4,
+      1,
+      6
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "6. RFT # 10038875 – Supply and Delivery of 1,400 Tonnes of 4 – 6 Tonne Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Gott Natural Stone '99 Inc. $126,952 Glenn Windrem Trucking $135,800 CDR Young's Aggregates $149,800"
+    ]
+  },
+  "718b6b499f5a91b049a530ae74e63902472d26b6db396e4bf8be24d7c409f9f8": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 6,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Gott Natural Stone '99 Inc.",
+      "CDR Young's Aggregates"
+    ],
+    "document_sha256": "d862181b19bb258051ebd42643f824c0b08d8dffcc983abe19b0d56dc75c9a46",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "bb803b2ab8a3efcd30d6f77a7c23e3171841b6fa3909f3d53f1afd29606ea362",
+    "flag": {
+      "reference": "RFT No. 10038876",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=13795",
+    "text_sha256": "2f8ef2f84a523ba3bed2ce94a673247208a1ed5594e29b63aeca70d04da71094",
+    "evidence_pages": [
+      4,
+      1,
+      7
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "7. RFT # 10038876 – Supply and Delivery of 7,000 Tonnes of 4 – 6 Tonne Non- Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Glenn Windrem Trucking $592,200 Gott Natural Stone '99 Inc. $634,760 CDR Young's Aggregates $749,000"
+    ]
+  },
+  "c06fd1ac84cc80596d9ad4349fd9121b87405b3e81c5250b2042827f5eb36d07": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 7,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Gott Natural Stone '99 Inc.",
+      "CDR Young's Aggregates"
+    ],
+    "document_sha256": "d862181b19bb258051ebd42643f824c0b08d8dffcc983abe19b0d56dc75c9a46",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "bb803b2ab8a3efcd30d6f77a7c23e3171841b6fa3909f3d53f1afd29606ea362",
+    "flag": {
+      "reference": "RFT No. 10038877",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=13795",
+    "text_sha256": "2f8ef2f84a523ba3bed2ce94a673247208a1ed5594e29b63aeca70d04da71094",
+    "evidence_pages": [
+      4,
+      1,
+      7
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "8. RFT # 10038877 – Supply and Delivery of 10,800 Tonnes of 5 – 7 Tonne Non- Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Glenn Windrem Trucking $913,680 Gott Natural Stone '99 Inc. $979,344 CDR Young's Aggregates $1,155,600"
+    ]
+  },
+  "44a5308c3d360785b5ec44c9f42bf76bdb5e6b309d789d74cb960940869f61bf": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 0,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Doornekamp Construction",
+      "Dufferin Aggregates"
+    ],
+    "document_sha256": "aef9657a85e4aa72ad05233096566295dc18ed6fc78150299fd2f3cff255db26",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6e40a2cc308a47049e075eae4ef27503adab0bf21713d11cd9b8cfe73c0f1492",
+    "flag": {
+      "reference": "RFT No. 10038870",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=13962",
+    "text_sha256": "dcce19a4ea58820f1654681ecf3b82170704f808333f72d84fd3edd912876068",
+    "evidence_pages": [
+      15,
+      12,
+      15
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "1. RFT # 10038870 – Supply and Delivery of 800 Tonnes of 0.5 – 1 Tonne Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Glenn Windrem Trucking $50,800 Doornekamp Construction $61,600 Dufferin Aggregates $139,400"
+    ]
+  },
+  "a4f0953ac71574f39dbd29b372b17e803fb975f94cdfb54cd09a1e3963cfcdbc": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 1,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Dufferin Aggregates",
+      "Doornekamp Construction"
+    ],
+    "document_sha256": "aef9657a85e4aa72ad05233096566295dc18ed6fc78150299fd2f3cff255db26",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6e40a2cc308a47049e075eae4ef27503adab0bf21713d11cd9b8cfe73c0f1492",
+    "flag": {
+      "reference": "RFT No. 10038871",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=13962",
+    "text_sha256": "dcce19a4ea58820f1654681ecf3b82170704f808333f72d84fd3edd912876068",
+    "evidence_pages": [
+      15,
+      12,
+      15
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "2. RFT # 10038871 – Supply and Delivery of 4,400 Tonnes of 225 – 450mm rip rap to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Glenn Windrem Trucking $191,400 Dufferin Aggregates $262,372 Doornekamp Construction $290,400"
+    ]
+  },
+  "14678c09694cf7936a2b6a9ff8e43abde99fc7dc27b8c9795ef14d1cfa1b6911": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 2,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Gott Natural Stone '99 Inc.",
+      "Glenn Windrem Trucking",
+      "CDR Young's Aggregates"
+    ],
+    "document_sha256": "aef9657a85e4aa72ad05233096566295dc18ed6fc78150299fd2f3cff255db26",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6e40a2cc308a47049e075eae4ef27503adab0bf21713d11cd9b8cfe73c0f1492",
+    "flag": {
+      "reference": "RFT No. 10038872",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=13962",
+    "text_sha256": "dcce19a4ea58820f1654681ecf3b82170704f808333f72d84fd3edd912876068",
+    "evidence_pages": [
+      15,
+      12,
+      16
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "3. RFT # 10038872 – Supply and Delivery of 2,300 Tonnes of 2 – 4 Tonne Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Gott Natural Stone '99 Inc. $208,564 Glenn Windrem Trucking $225,400 CDR Young's Aggregates $246,100"
+    ]
+  },
+  "511d9512a7f8a7d154fe3151ad7a372488a34e3707e42e3a525b0da8f11c7315": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 3,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Gott Natural Stone '99 Inc.",
+      "Glenn Windrem Trucking",
+      "CDR Young's Aggregates",
+      "Dufferin Aggregates"
+    ],
+    "document_sha256": "aef9657a85e4aa72ad05233096566295dc18ed6fc78150299fd2f3cff255db26",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6e40a2cc308a47049e075eae4ef27503adab0bf21713d11cd9b8cfe73c0f1492",
+    "flag": {
+      "reference": "RFT No. 10038873",
+      "declared": 5,
+      "actual": 4,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=13962",
+    "text_sha256": "dcce19a4ea58820f1654681ecf3b82170704f808333f72d84fd3edd912876068",
+    "evidence_pages": [
+      15,
+      12,
+      16
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "4. RFT # 10038873 – Supply and Delivery of 1,200 Tonnes of 2 – 4 Tonne Non- Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Gott Natural Stone '99 Inc. $108,816 Glenn Windrem Trucking $112,800 CDR Young's Aggregates $128,400 Dufferin Aggregates $132,900"
+    ]
+  },
+  "12cc0dacb3d685de07df7e9fcbe24fa380cfc722905d2faccd25ffb21adaa0d4": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 4,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Gott Natural Stone '99 Inc.",
+      "CDR Young's Aggregates"
+    ],
+    "document_sha256": "aef9657a85e4aa72ad05233096566295dc18ed6fc78150299fd2f3cff255db26",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6e40a2cc308a47049e075eae4ef27503adab0bf21713d11cd9b8cfe73c0f1492",
+    "flag": {
+      "reference": "RFT No. 10038874",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=13962",
+    "text_sha256": "dcce19a4ea58820f1654681ecf3b82170704f808333f72d84fd3edd912876068",
+    "evidence_pages": [
+      15,
+      12,
+      17
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "5. RFT # 10038874 – Supply and Delivery of 2,700 Tonnes of 3 – 5 Tonne Non- Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Glenn Windrem Trucking $228,420 Gott Natural Stone '99 Inc. $244,836 CDR Young's Aggregates $288,900"
+    ]
+  },
+  "767d5650350982bfd119ee4c4d9ea7193634c8b6710236a24fd053819f67e931": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 5,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Gott Natural Stone '99 Inc.",
+      "Glenn Windrem Trucking",
+      "CDR Young's Aggregates"
+    ],
+    "document_sha256": "aef9657a85e4aa72ad05233096566295dc18ed6fc78150299fd2f3cff255db26",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6e40a2cc308a47049e075eae4ef27503adab0bf21713d11cd9b8cfe73c0f1492",
+    "flag": {
+      "reference": "RFT No. 10038875",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=13962",
+    "text_sha256": "dcce19a4ea58820f1654681ecf3b82170704f808333f72d84fd3edd912876068",
+    "evidence_pages": [
+      15,
+      12,
+      17
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "6. RFT # 10038875 – Supply and Delivery of 1,400 Tonnes of 4 – 6 Tonne Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Gott Natural Stone '99 Inc. $126,952 Glenn Windrem Trucking $135,800 CDR Young's Aggregates $149,800"
+    ]
+  },
+  "189d2fe642e27fdd6767962aa4f51010c79d4fa76385eed2195bfb163dbde7a7": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 6,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Gott Natural Stone '99 Inc.",
+      "CDR Young's Aggregates"
+    ],
+    "document_sha256": "aef9657a85e4aa72ad05233096566295dc18ed6fc78150299fd2f3cff255db26",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6e40a2cc308a47049e075eae4ef27503adab0bf21713d11cd9b8cfe73c0f1492",
+    "flag": {
+      "reference": "RFT No. 10038876",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=13962",
+    "text_sha256": "dcce19a4ea58820f1654681ecf3b82170704f808333f72d84fd3edd912876068",
+    "evidence_pages": [
+      15,
+      12,
+      18
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "7. RFT # 10038876 – Supply and Delivery of 7,000 Tonnes of 4 – 6 Tonne Non- Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Glenn Windrem Trucking $592,200 Gott Natural Stone '99 Inc. $634,760 CDR Young's Aggregates $749,000"
+    ]
+  },
+  "78582b2a7f016a568db24c09eb8f9d8ed6737b709ada337eba56bea4ad0a13fb": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Eight firms downloaded the documents. Five submitted across the eight RFT tables. The last two tables have different references even though a recommendation repeats 10038876.",
+    "contract_index": 7,
+    "table_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "count_quote": "submissions were received from the five (5) underlined proponents",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Gott Natural Stone '99 Inc.",
+      "CDR Young's Aggregates"
+    ],
+    "document_sha256": "aef9657a85e4aa72ad05233096566295dc18ed6fc78150299fd2f3cff255db26",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6e40a2cc308a47049e075eae4ef27503adab0bf21713d11cd9b8cfe73c0f1492",
+    "flag": {
+      "reference": "RFT No. 10038877",
+      "declared": 5,
+      "actual": 3,
+      "delta": -2
+    },
+    "url": "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=13962",
+    "text_sha256": "dcce19a4ea58820f1654681ecf3b82170704f808333f72d84fd3edd912876068",
+    "evidence_pages": [
+      15,
+      12,
+      18
+    ],
+    "evidence": [
+      "submissions were received from the five (5) underlined proponents",
+      "RFT No. 10038870, 10038871, 10038872, 10038873, 10038874, 10038875, 10038876, 10038877",
+      "8. RFT # 10038877 – Supply and Delivery of 10,800 Tonnes of 5 – 7 Tonne Non- Stackable Armourstone to Bluffer’s SW Headland (Phase 3). Proponent Fee (Plus HST) Glenn Windrem Trucking $913,680 Gott Natural Stone '99 Inc. $979,344 CDR Young's Aggregates $1,155,600"
+    ]
+  },
+  "de2147214e9f98ffeeb35f1271da7b50d900f20107948b425a8945ca77363ee9": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Three firms submitted across these RFTs. The first two tables each list two firms and the third lists all three. The firm that sent regrets is separate.",
+    "contract_index": 0,
+    "table_indices": [
+      0,
+      1,
+      2
+    ],
+    "count_quote": "Three (3) submissions were received",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Gott Natural Stone '99 Inc."
+    ],
+    "document_sha256": "d0b652294576608966ee43f2e569114bb9d580aa46f81e4863d89a5962a6a7ca",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "848b53c59a6887ecd1c9f4d11743b575ac6761879171032e81dceba6c95e423c",
+    "flag": {
+      "reference": "RFT# 10037233",
+      "declared": 3,
+      "actual": 2,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8343",
+    "text_sha256": "e07bdd219ebf820cf34345dce7d027ca8a9b5ec7c9ee90f32d1ad38da2c71d3e",
+    "evidence_pages": [
+      3,
+      3,
+      4
+    ],
+    "evidence": [
+      "Three (3) submissions were received",
+      "RFT # 10037233 – Supply and Delivery of 3,600 Tonnes of 0.3 – 0.5 Tonne Piece Armourstone to Ashbridges Bay Landform Project Bidder Fee (Plus HST) Glenn Windrem Trucking $268,200 Gott Natural Stone '99 Inc. $267,840",
+      "RFT # 10037235 – Supply and Delivery of 7,600 Tonnes of 3 – 5 Tonne Piece Stackable Armourstone to Ashbridges Bay Landform Project Bidder Fee (Plus HST) CDR Young's Aggregates Inc. $682,860 Glenn Windrem Trucking $718,200 Gott Natural Stone '99 Inc. $712,956"
+    ]
+  },
+  "a73bcd4193fcb8723eac123109be08905862bf4dbccd7ea1d04e12f48516b7bd": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Three firms submitted across these RFTs. The first two tables each list two firms and the third lists all three. The firm that sent regrets is separate.",
+    "contract_index": 1,
+    "table_indices": [
+      0,
+      1,
+      2
+    ],
+    "count_quote": "Three (3) submissions were received",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Gott Natural Stone '99 Inc."
+    ],
+    "document_sha256": "d0b652294576608966ee43f2e569114bb9d580aa46f81e4863d89a5962a6a7ca",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "848b53c59a6887ecd1c9f4d11743b575ac6761879171032e81dceba6c95e423c",
+    "flag": {
+      "reference": "RFT# 10037234",
+      "declared": 3,
+      "actual": 2,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8343",
+    "text_sha256": "e07bdd219ebf820cf34345dce7d027ca8a9b5ec7c9ee90f32d1ad38da2c71d3e",
+    "evidence_pages": [
+      3,
+      4,
+      4
+    ],
+    "evidence": [
+      "Three (3) submissions were received",
+      "RFT # 10037234 – Supply and Delivery of 19,900 Tonnes of 2 – 4 Tonne Piece Non- Stackable Armourstone to Ashbridges Bay Landform Project Bidder Fee (Plus HST) Glenn Windrem Trucking $1,542,250 Gott Natural Stone '99 Inc. $1,756,175",
+      "RFT # 10037235 – Supply and Delivery of 7,600 Tonnes of 3 – 5 Tonne Piece Stackable Armourstone to Ashbridges Bay Landform Project Bidder Fee (Plus HST) CDR Young's Aggregates Inc. $682,860 Glenn Windrem Trucking $718,200 Gott Natural Stone '99 Inc. $712,956"
+    ]
+  },
+  "bfdc0ac23bd470995948eba3537149ee58d1d756115f1de513b4a50bb7a20c96": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Three firms submitted across these RFTs. The first two tables each list two firms and the third lists all three. The firm that sent regrets is separate.",
+    "contract_index": 1,
+    "table_indices": [
+      1,
+      2,
+      3
+    ],
+    "count_quote": "Three (3) submissions were received",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Gott Natural Stone '99 Inc."
+    ],
+    "document_sha256": "892dfa74913bfb9ec1d92b8bd4b56d6f7eacc92f14e3ea16f3803f41c14e131a",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "8bf883599eaafc150b460166bacc331f51ffd6b41c3a892fe46f4e12912ac594",
+    "flag": {
+      "reference": "RFT No. 10037233",
+      "declared": 3,
+      "actual": 2,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8555",
+    "text_sha256": "94f99a5f144cf012481ddb5c3a2ed6da12d6ecd63951753ec0fa145f8fba0d9c",
+    "evidence_pages": [
+      17,
+      15,
+      17,
+      18
+    ],
+    "evidence": [
+      "Three (3) submissions were received",
+      "(RFT) No.10037233, 10037234, 10037235",
+      "RFT # 10037233 – Supply and Delivery of 3,600 Tonnes of 0.3 – 0.5 Tonne Piece Armourstone to Ashbridges Bay Landform Project Bidder Fee (Plus HST) Glenn Windrem Trucking $268,200 Gott Natural Stone '99 Inc. $267,840",
+      "RFT # 10037235 – Supply and Delivery of 7,600 Tonnes of 3 – 5 Tonne Piece Stackable Armourstone to Ashbridges Bay Landform Project Bidder Fee (Plus HST) CDR Young's Aggregates Inc. $682,860 Glenn Windrem Trucking $718,200 Gott Natural Stone '99 Inc. $712,956"
+    ]
+  },
+  "084c6193527f89c3c00a8bc676260c6c8674c6f378e1196987002145e00b9905": {
+    "disposition": "combined_submissions",
+    "scope": "Submission count only. This does not validate individual declarations, prices, terms or decisions.",
+    "reason": "Three firms submitted across these RFTs. The first two tables each list two firms and the third lists all three. The firm that sent regrets is separate.",
+    "contract_index": 2,
+    "table_indices": [
+      1,
+      2,
+      3
+    ],
+    "count_quote": "Three (3) submissions were received",
+    "named_bidders": [
+      "Glenn Windrem Trucking",
+      "Gott Natural Stone '99 Inc."
+    ],
+    "document_sha256": "892dfa74913bfb9ec1d92b8bd4b56d6f7eacc92f14e3ea16f3803f41c14e131a",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "8bf883599eaafc150b460166bacc331f51ffd6b41c3a892fe46f4e12912ac594",
+    "flag": {
+      "reference": "RFT No. 10037234",
+      "declared": 3,
+      "actual": 2,
+      "delta": -1
+    },
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8555",
+    "text_sha256": "94f99a5f144cf012481ddb5c3a2ed6da12d6ecd63951753ec0fa145f8fba0d9c",
+    "evidence_pages": [
+      17,
+      15,
+      18,
+      18
+    ],
+    "evidence": [
+      "Three (3) submissions were received",
+      "(RFT) No.10037233, 10037234, 10037235",
+      "RFT # 10037234 – Supply and Delivery of 19,900 Tonnes of 2 – 4 Tonne Piece Non- Stackable Armourstone to Ashbridges Bay Landform Project Bidder Fee (Plus HST) Glenn Windrem Trucking $1,542,250 Gott Natural Stone '99 Inc. $1,756,175",
+      "RFT # 10037235 – Supply and Delivery of 7,600 Tonnes of 3 – 5 Tonne Piece Stackable Armourstone to Ashbridges Bay Landform Project Bidder Fee (Plus HST) CDR Young's Aggregates Inc. $682,860 Glenn Windrem Trucking $718,200 Gott Natural Stone '99 Inc. $712,956"
+    ]
+  },
+  "662cd0ba7633b8224b38d89b8ae3ca093f3949ca4c8efbb2801271d596cc421e": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Amounts, stage, dates, evaluation and award remain unverified.",
+    "reason": "Five responses comprise four anonymous no-bids and one quotation. Only Canadian Salt Company supplied a price. The declines remain distinct from quotations.",
+    "contract_index": 0,
+    "named_bidder": "Canadian Salt Company",
+    "document_sha256": "4d7cb022284d76ce227dd19bd03fbd7bdaded9c31dd5880d1c9c49d5c249e6eb",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "f690519058a8ca83d74f868dc759e06e981049b5c592c36d5b3f18816c85d735",
+    "flag": {
+      "reference": null,
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "url": "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2005/September-21/Other/Supply_Of_Rock_Salt_.pdf?rev=430a15f18b4e4b5a9c935ac5a77225c4&hash=4CC65D08291B5AD4CCFA60DFA3112157",
+    "text_sha256": "d93a97b4301c6edccdebac12686497a82c29fdcc2fc9a08225f4be4ceb6e9e76",
+    "evidence_pages": [
+      1
+    ],
+    "evidence": [
+      "City staff has advised that they received five responses to their RFQ of which four responses indicated “No Bid”. The only quotation received, which was submitted by the Canadian Salt Company is summarized in Appendix ‘A’."
+    ]
+  },
+  "ede192a3fc451bad00eab71366888d8dd9c1fe0aac683f4484a18cfc03d05edd": {
+    "disposition": "published_subset",
+    "scope": "Submission count only. Amounts, stage, dates, evaluation and award remain unverified.",
+    "reason": "Both shortlisted developers submitted proposals for the 2007 hotel RFP. The report names HK Hotels LLC as the successful proponent and leaves the other developer unnamed. This does not count the earlier expressions of interest.",
+    "contract_index": 0,
+    "named_bidder": "HK Hotels LLC",
+    "document_sha256": "4ff65ee0e89e9d9855eb161c40cd9e8dcee8efec0b5e6fd9296ab8b8045d7897",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6e25bda9e462b33c9e910b5a218cce6719be91b7bb3974901bdf6a1c6e01f43e",
+    "flag": {
+      "reference": "RFP",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "url": "https://www.toronto.ca/legdocs/mmis/2020/ep/bgrd/backgroundfile-156477.pdf",
+    "text_sha256": "0ba87fc6c7e415f03e1760dd609396409d75c28d3952bec474b16c16d140c81c",
+    "evidence_pages": [
+      1
+    ],
+    "evidence": [
+      "An RFP was released through the City of Toronto Purchasing on April 17, 2007. Both of the two hotel developers short-listed through a previous REOI process submitted a proposal and the Board approved HK Hotels LLC (“HKH”) as the successful proponent."
+    ]
+  },
+  "31486620cb5f0766781a3cf5847c95d21baac3802d164664e8f30a08bde1b2c1": {
+    "disposition": "published_subset",
+    "scope": "Initial responses only. Prices, later stages, evaluations and awards remain unverified.",
+    "reason": "The three responses comprise one decline, one noncompliant submission and one qualifying proposal. Only Softchoice is identified. Downloaders who did not respond are separate.",
+    "contract_index": 0,
+    "named_bidder": "Softchoice Canada Inc.",
+    "url": "https://tpsb.ca/wp-content/uploads/2026/10/Public-Minutes-July-23-2026_.pdf#page=146",
+    "text_sha256": "3af95e5851a263935647878e466e4231dc068ab9932f9e0c826e2f6f16a36108",
+    "minutes_pdf_sha256": "146c1df53356b55ac122e8240fffe919cf5816688b04600e77e1a67d1a55b951",
+    "evidence": [
+      "Contract Award to Softchoice Canada Inc.",
+      "R.F.P. #100000338-26",
+      "only three (3) responses were received",
+      "One of the R.F.P. proponents submitted a no-bid response",
+      "One proposal was deemed non-compliant",
+      "Softchoice’s proposal achieved the minimum scoring threshold of 75% and received the highest overall score."
+    ],
+    "evidence_pages": [
+      1,
+      3,
+      4,
+      4,
+      4,
+      4
+    ],
+    "minutes_pdf_pages": [
+      146,
+      148,
+      149,
+      149,
+      149,
+      149
+    ],
+    "document_sha256": "3af95e5851a263935647878e466e4231dc068ab9932f9e0c826e2f6f16a36108",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "d5af5024f20429390a5eed98a330a6b431d2003060503dcd32f6ccb741340b82",
+    "flag": {
+      "reference": "R.F.P. #100000338-26",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    }
+  },
+  "42bd3eb97d3b2ea767f089cc4da362b02cbe21aef4f012965272608d478b0d61": {
+    "disposition": "published_subset",
+    "scope": "Initial responses only. Prices, later stages, evaluations and awards remain unverified.",
+    "reason": "The fairness report confirms five written proposals at closing. Axon is the only named proponent. Three advanced. The suspension concerns best and final offers and does not alter the original receipt count.",
+    "contract_index": 0,
+    "named_bidder": "Axon Canada",
+    "url": "https://tpsb.ca/wp-content/uploads/download-manager-files/d3public_minutes_aug18.pdf#page=160",
+    "text_sha256": "b1cf4444a411b9dd0634ecd7244f47d7f0ede740400e3cad484cae8601ddbcf2",
+    "minutes_pdf_sha256": "e770f4452e8e899b2318457c5e5969dc13b246676e077fe905e8250ba44c4175",
+    "evidence": [
+      "approve a contract with Axon Canada for a B.W.C. solution",
+      "RFP NUMBER: RFP1322546-19",
+      "Five responses to the R.F.P. were received and evaluated. The written proposals detailed the capabilities of their technology. The three highest scoring proponents were shortlisted to move to the next stage of the procurement.",
+      "Based on the R.F.P., two of the three proponents did not meet a mandatory requirement during the evaluation. Axon met all of the requirements and was the therefore selected as the successful proponent, and is being recommended for approval by the Board.",
+      "Five (5) proposals were received by TPS through the TPS Bonfire portal submission receipt process by 1:00:00 pm on June 24, 2019, as instructed in the RFP documents and amendments. No late submissions were received,",
+      "a suspension of the evaluation process and BAFO process stage"
+    ],
+    "evidence_pages": [
+      1,
+      15,
+      8,
+      9,
+      24,
+      28
+    ],
+    "minutes_pdf_pages": [
+      160,
+      174,
+      167,
+      168,
+      183,
+      187
+    ],
+    "document_sha256": "b1cf4444a411b9dd0634ecd7244f47d7f0ede740400e3cad484cae8601ddbcf2",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "016dd0fc6868e6d415bddd177ac86709cbc906f67cc0f4e9675025fe328cc1b7",
+    "flag": {
+      "reference": "RFP1322546-19",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    }
+  }
+}
