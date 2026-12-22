@@ -2,6 +2,10 @@
 
 The [December 18 rehearsal and additional evidence](ttc-recovered-approvals.md) brought the local copy with the joint fuel import to **693 Board solicitations, 3,754 Board bid observations and 1,108 Board awards or amendments**. Including MERX gives 8,852 bid observations and 3,216 awards or amendments across TTC sources. The update added no portal listings. A subsequent [management expenditure review](ttc-expenditures.md) adds eight contract headings, 83 explicitly labeled order headings and 91 supplier awards outside the original 285 recommendations. The later [inline approvals, two single-source reports and streetcar competitions](ttc-authorizations.md) add 116 headings, 62 bid observations and 147 awards, including 44 [itemized supplier limits](ttc-authorizations.md#approvals-with-itemized-supplier-limits). The [Patten Building confirmation](#patten-building-m1-89) and [nine more completion certificates](ttc-completion-certificates.md) establish ten awards on existing calls. A [conditional award at Lawrence Station](ttc-completion-certificates.md#lawrence-station-y60-6) is now confirmed by the contractor’s performance and a contemporary account. The [Highway 407 Station history](ttc-completion-certificates.md#highway-407-station-a35-26) confirms one award to a Canadian partnership independently of the Spanish bid. [Five more delegated awards](ttc-completion-certificates.md#five-notices-with-site-specific-confirmation) have corroborating certificates that identify the contractor, site and work. The [contract histories and cancellation](ttc-changes.md) add a $2 million on-call contract and $18,771,550 in four increases. An independent [award schedule for early works at Finch West](#finch-west-early-works-a35-19) confirms A35-19. The [2006 and 2014 IT rosters](ttc-technology-rosters.md) add 59 named responses and 22 TTC contracts. The [direct purchases and City and provincial agreements](ttc-direct.md) add 30 headings, 28 bid observations and 56 awards or limits, including three [earlier workcar competitions](ttc-direct.md#earlier-workcar-competitions) and six [Bell Canada funding approvals](ttc-direct.md#bell-canada-funding-and-extensions). The [2016 benefit contracts](#joint-benefit-contracts-9105-16-7020) confirm two previously contingent awards. [A35-17](#tysse-completion-services-a35-17) adds three reduced-scope prices and one award. The [medical contract history](#medical-assessments) confirms three approvals on one call. The [2005 rock salt decision](#rock-salt-rfq-6619-05-3277) confirms a conditional TTC order. The [Lawrence West and Malvern votes](#lawrence-west-a45-14-and-malvern-h1-15) confirm two supplier selections on existing tenders. The [streetcar review](#streetcar-propulsion-and-refurbishment) separates the propulsion award from a cancelled rebuild. With the nine collections and joint fuel the copy has **935 TTC headings, 9,006 bid observations and 3,565 awards or amendments**. Of the headings, 83 identify purchase orders. The [Wilson Station confirmation](#wilson-station-a45-10) verifies a previously withheld outcome using an existing MERX award. Of the original 285 recommendations, 271 now have 456 newly confirmed supplier awards or amendments and one uses an existing MERX award. That gives **272 procurements with a confirmed award or amendment**, **one confirmed cancellation** and **12 wholly withheld**. The separate 2008 data-entry extension leaves both 2005 lots unresolved. The totals below record the December 17 baseline and distinguish the original 285 recommendations from the later additions.
 
+## Earlier rounds on legacy notices
+
+The [earlier stage review](ttc-early-stages.md) adds nine matched notices, two original contracts, two priced changes, one cancellation and 20 named preliminary responses. On the December 22 release copy the ten collections yield **91 historical TTC links** including 58 gated listings. The eight current TMMIS links bring the total to 99. The earlier counts below describe the review at each step. All 12 unconfirmed recommendations remain open.
+
 ## Bloor-Yonge Station Capacity Enhancement
 
 The December 22 copy contains 1,021 MERX listings posted by the TTC from 2012 to 2017. Of those, 54 already had links. Another 138 carried a project number in the title. Setting aside 12 previously reviewed notices left 126 to check, covering 122 distinct project numbers and 117 purchasing codes. The search covered 6,122 TTC documents with indexed text and 432 other records mentioning the TTC. The archive also contains 51 TTC documents without searchable text. Only S85-42 supplied enough evidence for a new link to a supplier. This search leaves the remaining outcomes open.
@@ -306,9 +310,9 @@ cp /path/to/bids.sqlite "$TB_DATA_DIR/bids.sqlite"
 The following staging example uses the original public links. To reuse local copies, set `TTC_ARCHIVE` to the directory containing the original `documents/` and `pages/` folders. Pass only the collections you want to stage. A changed or unavailable source requires a new review.
 
 ```sh
-uv run python - ttc-history ttc-minutes ttc-confirmations ttc-submissions ttc-schedules ttc-expenditures ttc-authorizations ttc-changes ttc-direct <<'PY'
+uv run python - ttc-history ttc-minutes ttc-confirmations ttc-submissions ttc-schedules ttc-expenditures ttc-authorizations ttc-changes ttc-direct ttc-stages <<'PY'
 import hashlib, os, pathlib, sqlite3, sys, time, urllib.request
-from toronto_bids.sources import ttc_authorizations, ttc_changes, ttc_confirmations, ttc_direct, ttc_expenditures, ttc_minutes, ttc_review, ttc_schedules, ttc_submissions
+from toronto_bids.sources import ttc_authorizations, ttc_changes, ttc_confirmations, ttc_direct, ttc_expenditures, ttc_minutes, ttc_review, ttc_schedules, ttc_stages, ttc_submissions
 
 base = pathlib.Path(os.environ["TB_DATA_DIR"]).resolve()
 root = base / "agencies/ttc_history"
@@ -343,6 +347,9 @@ def stage(url, name, digest=None, dated=None):
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(body)
 
+if "ttc-stages" in sys.argv:
+    for url, sha, kind in ttc_submissions.documents(ttc_stages.reports()):
+        stage(url, f"documents/{sha}.pdf", sha)
 if "ttc-direct" in sys.argv:
     for url, sha, kind in ttc_direct.documents(ttc_direct.reports()):
         stage(url, f"pages/{sha}.html" if kind == "inline" else f"documents/{sha}.pdf", sha)
@@ -399,4 +406,5 @@ uv run tb import-reviewed ttc-expenditures
 uv run tb import-reviewed ttc-authorizations
 uv run tb import-reviewed ttc-changes
 uv run tb import-reviewed ttc-direct
+uv run tb import-reviewed ttc-stages
 ```

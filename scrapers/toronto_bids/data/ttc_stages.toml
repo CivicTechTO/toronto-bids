@@ -1,0 +1,151 @@
+# Earlier stages from original Board records and the exact MERX notices.
+# The notice array holds its MERX ID, full archived title and closing day.
+# Only a separately verified close belongs on the Board record.
+
+[[reports]]
+reference = "P25PA17749"
+title = "Website design and hosting"
+posted = "2017-04-03"
+notice = ["879704676", "P25PA17749 - WEBSITE DESIGN & HOSTING", "2017-05-23"]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/June-12/3_Rebuild_and_Redesign_of_ttc_ca.pdf?rev=33f032e11da64f19bfb09b6f9d834a1c&hash=ACBB71440F6CB135F25FB79AF193C343", "6c5e714b1ba248dbb463ce1f6741c400eb92c2ec4883bae7940f1420f88180a9", "ttc_archive_report"]
+evidence = [
+    [[2, "An RFP for web design and hosting was issued on April 3, 2017"], [2, "The contract was awarded to FCV Interactive"]],
+]
+awards = [
+    ["FCV Interactive", "", "", ""],
+]
+review = "7edbe0ad5d3a3a49ef5bc7408303012524a1057d78b2ab62e592d468fc54ec85"
+
+[[reports]]
+reference = "P03PL14789"
+title = "Fitness for Duty collections and third party administration"
+posted = "2014-06-03"
+notice = ["879705061", "P03PL14789 - PROVISION OF LAB COLLECTION & THIRD PARTY ADMINISTRATOR SERVICES FOR FITNESS FOR DUTY P", "2014-07-31"]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/January-18/8_Provision_of_Lab_Collection_and_Third_Party_Administration.pdf?rev=f232da9aacf94755a95322e2b2e084eb&hash=50C9F50140B80FF7409EC2AD1C1DD6C4", "09975ea1d53bbd9d7aed46c0604310809c2edb5c766f08dbf06ffc3b291f8947", "ttc_board"]
+evidence = [
+    [[4, "June 3, 2014 a Request for Bids"], [4, "awarded to DriverCheck Inc. on September 15, 2014"], [4, "upset limit of $1,154,000."], [4, "February 3, 2017 the first amendment"], [4, "$557,874.00"], [4, "fourth amendment was issued on December 1, 2017"], [5, "fourth amendment also added $350,000.00"], [5, "$2,061.874.00"]],
+]
+awards = [
+    ["DriverCheck Inc.", "$1,154,000", "2014-09-15", "Original contract"],
+    ["DriverCheck Inc.", "$557,874.00", "2017-02-03", "Amendment 1"],
+    ["DriverCheck Inc.", "$350,000.00", "2017-12-01", "Amendment 4"],
+]
+shared = ["staff"]
+review = "86afab42fd1178d80e0fe84432d9b7c398967b7e96d2622aa043d647b140c169"
+
+[[reports]]
+reference = "P25PB16834"
+title = "SAP solution managed services, original request"
+posted = "2016-07-06"
+notice = ["879551814", "P25PB16834 - SAP Solution Managed Services", "2016-08-18"]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/March-22/9_Procurement_Authorization_Managed_Services_for_SAP-ERP_Imp.pdf?rev=69ac675688dc41a69305f7530f9a8cbc&hash=A94F0B4FD063956D218CF609BD5FA430", "4382b7504a2985e93d0b459dcad65beb5fa39e37466d181a4e98cc894361d376", "ttc_board"]
+evidence = [
+    [[7, "July 6, 2016. This proposal was cancelled"], [7, "did not receive any qualified proposals"], [7, "September 6, 2016, a new proposal"]],
+]
+cancelled = true
+shared = ["C25PH16893"]
+review = "093943943b61925eefc0541fd851307aef333ed529c97c3658aceb60634de814"
+
+[[reports]]
+reference = "R25PW15721"
+title = "Information request for computer aided dispatch and automated vehicle location"
+posted = "2015-01-07"
+notice = ["879551903", "R25PW15721 - COMPUTER AIDED DISPATCH AND AUTOMATED VEHICLE LOCATION (CAD/AVL) PROJECT", "2015-02-27"]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/May-27/Reports/TTC_BOARD_MEETING_TTC_RESULTS_OF_2015_FOLLOW_UP_OF_PREVIOUS_.pdf?rev=7cc317ee297245e2b6b2c4b9b6775fe1&hash=8E3CE8FEB1995188E2208449AF30D38C", "84bb22e0ee1bf7ef544d342be8a9fba6e19e088dc428724e01aa1ffe65167fe9", "ttc_archive_report"]
+evidence = [
+    [[21, "A RFI for CAD/AVL was posted January 7, 2015"]],
+]
+review = "f790c3782e2201fdec341fc6310e5f0f5570821e4b24fc89adac4ee23b7ad52d"
+
+[[reports]]
+reference = "R11PL16767"
+title = "Artist prequalification for Easier Access and Second Exit, group II"
+posted = "2016-05-06"
+notice = ["879704200", "R11PL16767 - EASIER ACCESS AND SECOND EXIT PROGRAMME INTEGRATED ARTWORKS II - ARTIST PREQUALIFICATIO", "2016-05-31"]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/July-12/10_Approval_of_Art_Concepts_combined.pdf?rev=72ae2d21da884d5fafd417c4c959a991&hash=444F13F1C3B2F92C8A1FCFB66312C753", "cd3a258c02ae7c9e13adc3a3668d803acffddc38f4b213cc18a594642b005c4d", "ttc_archive_report"]
+evidence = [
+    [[2, "A Pre-Qualification for Artists was released May 6, 2016"], [2, "75 respondents"]],
+]
+review = "4dad4686a65935388e027d0052f29dbc224d5ed9071ff5aca5047f5295ca630a"
+
+[[reports]]
+reference = "R25PX15740"
+title = "SAP system integrator services, Wave 1 prequalification"
+posted = "2015-02-20"
+notice = ["879550821", "REQUEST FOR PRE-QUALIFICATION -- SAP SYSTEM INTEGRATOR SERVICES WAVE 1", "2015-03-12"]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/March-23/Reports/PA-_System_Integrator_Services_for_SAP_ERP_Implementation_Pr.pdf?rev=e528e1ccec0742f4ad39857c599e79d5&hash=0095F0857023B92346D013027141B0E1", "7ea5ebd5cab03bc431007c83844b2b8fba6eb9431be68fc51188c6f3901e6dab", "ttc_archive_report"]
+evidence = [
+    [[24, "RFPQ No. R25PX15740 issued February 20, 2015"], [6, "8 responses to the RFPQ"], [6, "five (5) proponents were selected to be on the short-list"], [6, "Accenture • Deloitte Inc. • Ernst & Young LLP (EY) • GroupeX Solutions • IBM"]],
+]
+shared = ["P25PX15779", "P25PW12844", "P25PL14793"]
+bids = [
+    ["Accenture", "not_stated", "Prequalification shortlist"],
+    ["Deloitte Inc.", "not_stated", "Prequalification shortlist"],
+    ["Ernst & Young LLP (EY)", "not_stated", "Prequalification shortlist"],
+    ["GroupeX Solutions", "not_stated", "Prequalification shortlist"],
+    ["IBM", "not_stated", "Prequalification shortlist"],
+]
+review = "acca41cc67eea48d215cc899b945697762f27d563d3764d40c9a523ee5772b39"
+
+[[reports]]
+reference = "R11PM15715"
+title = "McNicoll Bus Garage design-build prequalification"
+posted = "2015-04-23"
+notice = ["879542599", "R11PM15715 - Request for Pre-Qualification for McNicoll Bus Garage Design Build", "2015-06-11"]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/December-20/Reports/8_Procurement_Authorization_McNicoll_Bus_Garage_Design_Build.pdf?rev=d01192e0d796420fbb7424ec39ee27db&hash=1572AE8775CA4C2699F003A8390D0D9F", "16c1889b05aa956da91ea05fcccb8f1632843617b1fd8b138a0d296777bdc885", "ttc_archive_report"]
+evidence = [
+    [[6, "April 23, 2015, a RFPQ was publicly advertised"], [7, "PCL Constructors Canada Inc. (PCL), 2. EllisDon Civil Limited (EllisDon) 3. Buttcon Eastern Joint Venture (BEJV) 4. Bondfield Construction Company Limited (Bondfield) 5. Graham Construction and Engineering LP (Graham)"], [7, "not eligible to receive the RFP"], [7, "only PCL, EllisDon and BEJV were pre-qualified"]],
+]
+shared = ["MN1-1"]
+bids = [
+    ["PCL Constructors Canada Inc. (PCL)", "not_stated", "Prequalification passed"],
+    ["EllisDon Civil Limited (EllisDon)", "not_stated", "Prequalification passed"],
+    ["Buttcon Eastern Joint Venture (BEJV)", "not_stated", "Prequalification passed"],
+    ["Bondfield Construction Company Limited (Bondfield)", "not_stated", "Prequalification – ineligible at invitation"],
+    ["Graham Construction and Engineering LP (Graham)", "not_stated", "Prequalification – ineligible at invitation"],
+]
+review = "0824d3c33cbb6a3986db8e105cfe24ea26a573bb599bcfed14b5e6487911d1ff"
+
+[[reports]]
+reference = "R11PN16771"
+title = "Duncan Shop and Wilson Bus Garage ventilation prequalification"
+posted = "2016-03-15"
+notice = ["879703598", "R11PN16771 - Duncan Shop & Wilson Bus Garage Ventilation Upgrade Projects", "2016-04-29"]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/15PADuncanShopVentilationUpgradeSupplyandInstall.pdf?rev=d3548336404d4c388a77d2f3ec61fae4&hash=0C3EFC9867EE5B136C53D38632875A6E", "c8ab28f4a7d3a6b154ec23fc23549d8e06e174f0fe49cd4359d6b871be38c2c8", "ttc_archive_report"]
+related = [
+    ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/March-20/13_Wilson_Bus_Garage_Upgrades.pdf?rev=89afc5d937fa42c7a1718ad677c76225&hash=D3E929DA86A6E402E7D4C29DCE8A4746", "35e14b791f761767081d0aa2ba6972ec4c394c5fd0e70e41df372e915fea200d", "ttc_board"],
+]
+evidence = [
+    [[5, "March 15, 2016"], [5, "submitted by April 29, 2016"], [5, "seven submitted a package"], [6, "Contract M1-115 and Contract C1-41"], [6, "Buttcon Limited Black & McDonald Limited GEO. A. Kelson Company Limited Servocraft Limited The State Group Inc."]],
+    [[5, "March 15, 2016"], [5, "submitted by April 29, 2016"], [6, "pre-qualified to bid: Buttcon Limited Black and McDonald Limited GEO. A. Kelson Company Limited Servocraft Limited The State Group Inc."], [6, "Contract No. C1-51"]],
+]
+shared = ["M1-115"]
+close = "2016-04-29"
+bids = [
+    ["Buttcon Limited", "not_stated", "Prequalification passed"],
+    ["Black & McDonald Limited", "not_stated", "Prequalification passed"],
+    ["GEO. A. Kelson Company Limited", "not_stated", "Prequalification passed"],
+    ["Servocraft Limited", "not_stated", "Prequalification passed"],
+    ["The State Group Inc.", "not_stated", "Prequalification passed"],
+]
+review = "8af01a7342a2b98d243cb980ef1a5758e50d4b817630eec009b65ffd16e7b5a2"
+
+[[reports]]
+reference = "R32PL16911"
+title = "Future bus procurement, request for information"
+posted = "2016-10-18"
+notice = ["879704880", "R32PL16911 -Request for Information - Future Bus Procurement of TTC Buses", "2016-10-28"]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/September-5/9_PA_Purchase_440_Low_Floor_Clean_Diesel_Buses.pdf?rev=5c0f757b610c493399d1aa0eeedbfe86&hash=2DDEF8F2B6764280399B5F7C14D11234", "b3f192ade7100b74c361902dafe9fe28ed2a77214ff80c2afed3227f161a564e", "ttc_board"]
+evidence = [
+    [[5, "October 18, 2016, an RFI was publicly advertised"], [5, "closing date of October 28, 2016"], [5, "*Alexander Dennis (Canada) Inc. Enviro 500 *BYD Canada Company Limited Battery Electric K9M, K11M *Karsan USA LLC 40 ft. New Flyer Industries Canada ULC XD35/XD40/XD60 Nova Bus, a Division of Volvo Group Canada Inc. Nova LFS 40 ft"], [5, "proposed buses did not meet"], [6, "they were considered compliant"]],
+]
+shared = ["P32PL17757"]
+close = "2016-10-28"
+bids = [
+    ["Alexander Dennis (Canada) Inc.", "non_compliant", "Request for information"],
+    ["BYD Canada Company Limited", "non_compliant", "Request for information"],
+    ["Karsan USA LLC", "non_compliant", "Request for information"],
+    ["New Flyer Industries Canada ULC", "compliant", "Request for information"],
+    ["Nova Bus, a Division of Volvo Group Canada Inc.", "compliant", "Request for information"],
+]
+review = "071c8b3b0f148b30b8e711d6edf291de8c9bed9d13e4bba5145d32965a5cbb2e"

@@ -1,0 +1,210 @@
+"""Recover earlier TTC calls documented in reports on later contracts."""
+
+from datetime import date
+from importlib import resources
+from pathlib import Path
+import re
+import tomllib
+
+from toronto_bids.linking.agency_portal import ttc_identifiers
+from toronto_bids.linking.supplier import supplier_key
+from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation
+from toronto_bids.sources import ttc_confirmations, ttc_submissions
+from toronto_bids.sources.reviewed import import_agency_rows, missing_rows
+
+BUYER = "toronto-transit-commission"
+SOURCE = "ttc_board"
+MERX = "https://www.merx.com/public/supplier/interception/view-notice/"
+
+
+def reports():
+    data = resources.files("toronto_bids.data").joinpath("ttc_stages.toml")
+    return tomllib.loads(data.read_text(encoding="utf-8"))["reports"]
+
+
+def _day(iso):
+    day = date.fromisoformat(iso)
+    return f"{day:%B} {day.day}, {day.year}"
+
+
+def _proof(conn, item):
+    ref = item["reference"]
+    if ttc_confirmations.fingerprint(item, []) != item["review"]:
+        raise ValueError(f"Changed TTC stage review for {ref}")
+    documents = [item["staff"], *item.get("related", [])]
+    return [
+        " ".join(ttc_submissions._passage(conn, doc, passage) for passage in passages)
+        for doc, passages in zip(documents, item["evidence"], strict=True)
+    ]
+
+
+def _notice_key(value):
+    return re.split(r"[?#]", (value or "").strip(), maxsplit=1)[0].rstrip("/")
+
+
+def _scope(title):
+    # Only for detecting alternatives. Positive matches require exact titles.
+    title = re.sub(r"^[A-Z]\d{2}[A-Z]{2}\d{5}\b", "", title or "", flags=re.I)
+    return " ".join(re.findall("[a-z0-9]+", title.lower()))
+
+
+def _check_conflicts(conn, buyer, review, groups):
+    refs = {row.native_ref for row in groups["agency_solicitation"]}
+    notices = {row.portal_url: row.native_ref for row in groups["agency_solicitation"] if row.portal_url}
+    papers = {}
+    for item in review:
+        staff = item["staff"][0]
+        papers[staff] = {item["reference"], *(staff if k == "staff" else k for k in item.get("shared", []))}
+    events = {
+        (row.award_date, row.award_amount_numeric, supplier_key(row.supplier_name_raw)): row.native_ref
+        for row in groups["agency_award"] if row.award_date and row.award_amount_numeric is not None
+    }
+    for table, columns in (("agency_solicitation", "portal_url"), ("agency_bid", "report_url"),
+                           ("agency_award", "report_url,staff_report_url")):
+        for key, *sources in conn.execute(
+            f"SELECT native_ref,{columns} FROM {table} WHERE buyer_id=?", (buyer,),
+        ):
+            if key in refs:
+                continue  # import_agency_rows compares every field.
+            if (ttc_identifiers(key) & refs or any(_notice_key(url) in notices for url in [key, *sources])
+                    or any(url in papers and key not in papers[url] for url in sources)):
+                raise ValueError(f"Conflicting TTC stage in {table} under {key}")
+    for key, day, amount, name in conn.execute("""
+        SELECT native_ref,award_date,award_amount_numeric,supplier_name_raw
+        FROM agency_award WHERE buyer_id=? AND award_date IS NOT NULL AND award_amount_numeric IS NOT NULL
+    """, (buyer,)):
+        original = events.get((day, amount, supplier_key(name)))
+        if original and original != key:
+            raise ValueError(f"Possible duplicate TTC approval for {original}")
+
+
+def _notice(conn, buyer, item, proof):
+    ref = item["reference"]
+    number, title, close = item["notice"]
+    url = MERX + number
+    printed = ttc_identifiers(title)
+    # The SAP fairness report prints the code while MERX supplies only the
+    # distinctive service, wave, stage and posting day.
+    confirmed = (f"RFPQ No. {ref} issued {_day(item['posted'])}" in proof and not printed
+                 if ref == "R25PX15740" else printed == {ref})
+    has_deadline = ref in {"R32PL16911", "R11PN16771"}
+    if (not confirmed or _day(item["posted"]) not in proof or ("close" in item) != has_deadline
+            or has_deadline and (item["close"] != close or _day(close) not in proof)
+            or not conn.execute("""
+                SELECT 1 FROM portal_listing WHERE buyer_id=? AND source='merx' AND portal_url=?
+                  AND title=? AND native_ref IS NULL AND posted_date=? AND closing_date=?
+                  AND status='Closed' AND buyer_label IS NULL
+            """, (buyer, url, title, item["posted"], close)).fetchone()):
+        raise ValueError(f"Unconfirmed TTC notice for {ref}")
+    for other, key, heading, day in conn.execute("""
+        SELECT portal_url,native_ref,title,posted_date FROM portal_listing WHERE buyer_id=? AND portal_url<>?
+    """, (buyer, url)):
+        if (ref in ttc_identifiers(key) | ttc_identifiers(heading) or _notice_key(other) == url
+                or _scope(heading) == _scope(title) and (not printed or day == item["posted"])):
+            raise ValueError(f"Competing TTC notice for {ref}")
+    return url
+
+
+def _earlier_awards(buyer, item, proof):
+    ref = item["reference"]
+    awards = item["awards"]
+    if ref == "P03PL14789":
+        # The closing balance has mixed separators. Use the original limit
+        # and the two funded additions, never the zero-dollar amendments.
+        (supplier, base, day, _), first, fourth = awards
+        required = [
+            f"awarded to {supplier} on {_day(day)}", f"upset limit of {base}.",
+            f"{_day(first[2])} the first amendment", first[1],
+            f"fourth amendment was issued on {_day(fourth[2])}", f"fourth amendment also added {fourth[1]}",
+            "$2,061.874.00",
+        ]
+        if (any(text not in proof for text in required) or first[0] != supplier or fourth[0] != supplier
+                or [r[3] for r in awards] != ["Original contract", "Amendment 1", "Amendment 4"]):
+            raise ValueError(f"Unverified TTC limits for {ref}")
+    else:
+        (supplier, amount, day, lot), = awards
+        if ref != "P25PA17749" or f"The contract was awarded to {supplier}" not in proof or amount or day or lot:
+            raise ValueError(f"Unverified TTC award for {ref}")
+    return [
+        AgencyAward(buyer, ref, name, amount or None, award_date=day or None, lot=lot or None,
+                    report_url=item["staff"][0], source=SOURCE)
+        for name, amount, day, lot in awards
+    ]
+
+
+def _responses(buyer, item, proof):
+    ref, names = item["reference"], item["bids"]
+    quoted, *other = proof
+    if ref == "R32PL16911":
+        outcomes = [("non_compliant", "Request for information")] * 3 + [("compliant", "Request for information")] * 2
+        if ("proposed buses did not meet" not in quoted or "they were considered compliant" not in quoted
+                or any(("*" + name in quoted) != (status == "non_compliant") for name, status, _ in names)):
+            raise ValueError(f"Unconfirmed TTC information request for {ref}")
+    elif ref == "R11PM15715":
+        outcomes = ([("not_stated", "Prequalification passed")] * 3
+                    + [("not_stated", "Prequalification – ineligible at invitation")] * 2)
+        if "only PCL, EllisDon and BEJV were pre-qualified" not in quoted or "not eligible" not in quoted:
+            raise ValueError(f"Unconfirmed TTC eligibility for {ref}")
+    elif ref == "R11PN16771":
+        outcomes = [("not_stated", "Prequalification passed")] * 5
+        # One joint prequalification. The two later tenders name Black & McDonald differently.
+        if (len(other) != 1 or "Contract M1-115 and Contract C1-41" not in quoted
+                or "Contract No. C1-51" not in other[0] or _day(item["posted"]) not in other[0]
+                or _day(item["close"]) not in other[0]
+                or any(name.replace("&", "and") not in other[0] for name, _, _ in names)):
+            raise ValueError(f"Unconfirmed joint TTC prequalification for {ref}")
+    elif ref == "R25PX15740" and "five (5) proponents were selected" in quoted:
+        outcomes = [("not_stated", "Prequalification shortlist")] * 5
+    else:
+        raise ValueError(f"Unexpected TTC stage for {ref}")
+    # Preserve the order in the source. The McNicoll and bus outcomes
+    # change after the third entry in their respective lists.
+    positions = [quoted.find(name) for name, _, _ in names]
+    if ([(status, stage) for _, status, stage in names] != outcomes or -1 in positions
+            or sorted(set(positions)) != positions):
+        raise ValueError(f"Unverified TTC participants for {ref}")
+    return [
+        AgencyBid(buyer, ref, name, report_url=item["staff"][0], source=SOURCE, status=status, result_stage=stage)
+        for name, status, stage in names
+    ]
+
+
+def verified_bids(conn, buyer, url, ref):
+    """A later tender can share this report, but never its prices or participation stage."""
+    for item in reports():
+        if item["staff"][0] == url and item["reference"] == ref and "bids" in item:
+            rows = _responses(buyer, item, _proof(conn, item))
+            return not missing_rows(conn, "agency_bid", rows, "buyer_id=? AND native_ref=?", (buyer, ref))
+    return False
+
+
+def import_history(conn, data_dir):
+    """Verify all stages and any earlier rows before writing a single fact."""
+    buyer, = conn.execute("SELECT id FROM buyer WHERE slug=?", (BUYER,)).fetchone() or (None,)
+    if not buyer:
+        raise ValueError("The TTC buyer is missing")
+    review = reports()
+    ttc_submissions._check_archive(conn, Path(data_dir) / "agencies/ttc_history", review)
+    groups = {"agency_solicitation": [], "agency_bid": [], "agency_award": []}
+    for item in review:
+        ref = item["reference"]
+        evidence = _proof(conn, item)
+        proof = evidence[0]
+        url = _notice(conn, buyer, item, proof)
+        if "bids" in item:
+            groups["agency_bid"].extend(_responses(buyer, item, evidence))
+        if item.get("cancelled"):
+            if item.get("awards") or "This proposal was cancelled" not in proof:
+                raise ValueError(f"Unconfirmed TTC cancellation for {ref}")
+            status = "cancelled"
+        elif "awards" in item:
+            groups["agency_award"].extend(_earlier_awards(buyer, item, proof))
+            status = "awarded"
+        else:
+            status = None
+        groups["agency_solicitation"].append(AgencySolicitation(
+            buyer, ref, item["title"], status, item["posted"], item.get("close"), portal_url=url, source=SOURCE,
+        ))
+    _check_conflicts(conn, buyer, review, groups)
+    counts = import_agency_rows(conn, buyer, [], groups, lambda key: key)
+    return {table: counts.get(table, 0) for table in groups}

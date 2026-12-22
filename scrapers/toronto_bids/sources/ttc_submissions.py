@@ -107,13 +107,23 @@ def _check_references(conn, buyer, review):
             raise ValueError(f"Unexpected TTC report type at {url}")
     # Use the report itself as the approval source only for documented actions.
     histories = {item["staff"][0] for item in review if "medical" in item or "capacity" in item or item.get("recess")}
-    for url, ref, outcome in conn.execute("""
-        SELECT report_url, native_ref, 0 FROM agency_bid WHERE buyer_id=?
-        UNION ALL SELECT staff_report_url, native_ref, 0 FROM agency_award WHERE buyer_id=?
-        UNION ALL SELECT report_url, native_ref, 1 FROM agency_award WHERE buyer_id=?
+    # Some reports also document a separately reviewed earlier qualification.
+    from toronto_bids.sources import ttc_stages
+
+    verified = set()
+    for url, ref, role in conn.execute("""
+        SELECT report_url, native_ref, 'bid' FROM agency_bid WHERE buyer_id=?
+        UNION ALL SELECT staff_report_url, native_ref, 'staff' FROM agency_award WHERE buyer_id=?
+        UNION ALL SELECT report_url, native_ref, 'decision' FROM agency_award WHERE buyer_id=?
     """, (buyer, buyer, buyer)):
-        if url in staff and ((url, ref) not in expected
-                             or outcome and url not in histories and (url, ref) not in replacements):
+        if url not in staff:
+            continue
+        if role == "bid" and (url, ref) not in expected:
+            if (url, ref) not in verified and not ttc_stages.verified_bids(conn, buyer, url, ref):
+                raise ValueError(f"Conflicting use of TTC report {url}")
+            verified.add((url, ref))
+        elif ((url, ref) not in expected
+              or role == "decision" and url not in histories and (url, ref) not in replacements):
             raise ValueError(f"Conflicting use of TTC report {url}")
 
 
