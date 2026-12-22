@@ -268,8 +268,18 @@ class ExtractionClient:
         provider: str | None = None,
     ):
         provider = provider or os.environ.get("TB_LLM_PROVIDER", "openai")
+        from toronto_bids.batch_extraction import BatchExtractionClient, batching_enabled
+
         self._openai = None
         self._claude = None
+        if batching_enabled():
+            client = BatchExtractionClient(provider=provider, api_key=api_key, models=models, retries=retries,
+                                           backoff=backoff, timeout=timeout or 120.0)
+            if provider == "openai":
+                self._openai = client
+            else:
+                self._claude = client
+            return
         if provider == "openai":
             from toronto_bids.openai_client import OpenAIExtractionClient
 
@@ -282,11 +292,9 @@ class ExtractionClient:
             )
             return
         if provider == "anthropic":
-            from toronto_bids.batch_extraction import BatchExtractionClient, batching_enabled
             from toronto_bids.claude import ClaudeExtractionClient
 
-            client_class = BatchExtractionClient if batching_enabled() else ClaudeExtractionClient
-            self._claude = client_class(
+            self._claude = ClaudeExtractionClient(
                 api_key=api_key,
                 models=models,
                 retries=retries,

@@ -283,7 +283,9 @@ def run_nightly(args=None) -> int:
             failures.append(("counts", str(exc)))
 
     if conn is not None:
-        if os.environ.get("TB_LLM_PROVIDER", "openai") == "anthropic":
+        from toronto_bids.batch_extraction import batching_enabled
+
+        if batching_enabled() or os.environ.get("TB_LLM_PROVIDER", "openai") == "anthropic":
             try:
                 from toronto_bids.batch_extraction import BatchQueue, note_pending
 

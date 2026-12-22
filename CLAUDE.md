@@ -41,7 +41,7 @@ Data flow: sources fetch and normalize (`sources/`) -> SQLite upsert (`store/db.
   - Agency boards: `tmmis.py` (shared TMMIS agenda scraper for `zoo_board`, `ep_board`, `tpa_board`, `ttc_tmmis_board`), `trca_board.py`, `tchc_board.py`, `tpl_board.py`, `tpsb_board.py`.
   - Agency portals & awards: `bids_tenders.py`, `bonfire.py`, `bonfire_details.py`, `merx.py` (+ `merx_browser.py`), `waterfront.py`.
 - `linking/`: `document_number.py`, `call_number.py`, `ariba.py`, `amount_labels.py`, `supplier.py`, `agency_reference.py`.
-- `extraction.py`, `extract.py`, `classify.py`, `openai_client.py`, `claude.py`, `llm_budget.py`, `batch_extraction.py`, `batch_refresh.py`: Shared LLM extraction, offline classifier gate (`data/document_classifier.json.gz`), monthly spend budget, and optional async Claude Message Batches.
+- `extraction.py`, `extract.py`, `classify.py`, `openai_client.py`, `openai_responses.py`, `claude.py`, `llm_budget.py`, `batch_extraction.py`, `batch_refresh.py`: Shared LLM extraction, offline classifier gate (`data/document_classifier.json.gz`), monthly spend budget, and optional async Claude Message Batches.
 - `store/schema.sql` & `store/db.py`: 21 SQLite tables, with 19 in `EXPORT_TABLES`. `extraction_cache` and `merx_notice` are internal-only. `init_db()` applies additive column upgrades and idempotently drops retired tables on older databases.
 - `export/`: `document.py` shapes `bids.json` deterministically; `bundle.py` stages and atomically swaps `bids.json`, `schema.json`, `bids-csv.zip`, `*.parquet`, frozen `bids.sqlite`, and `.export-complete.json`.
 
@@ -65,5 +65,5 @@ Data flow: sources fetch and normalize (`sources/`) -> SQLite upsert (`store/db.
 
 - [`docs/sources.md`](docs/sources.md): City feeds, Ariba attachments, supplier normalization.
 - [`docs/agencies.md`](docs/agencies.md): Agency boards, portals (bids&tenders, Bonfire, MERX), Waterfront awards.
-- [`docs/extraction.md`](docs/extraction.md): LLM extraction, classifier gate, Claude batches & budget.
+- [`docs/extraction.md`](docs/extraction.md): LLM extraction, classifier gate, provider queues and budget.
 - [`deploy/README.md`](deploy/README.md): Systemd timers, R2 mirror, GitHub Releases publishing.

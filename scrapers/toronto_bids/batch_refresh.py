@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import tempfile
 
+from toronto_bids.batch_extraction import configured_batching
 from toronto_bids.extract import EXTRACTOR_VERSION, validate_extraction
 from toronto_bids.extraction import CORPORA, backfill_from_extraction
 from toronto_bids.linking.supplier import build_supplier_dimension
@@ -13,7 +14,7 @@ from toronto_bids.store.db import get_extraction
 
 def refresh(queue, archive, *, export, manifest_path, log=print):
     result = queue.collect(archive)
-    if result["queue"]["jobs"].get("queued", 0):
+    if result["queue"]["jobs"].get("queued", 0) and configured_batching():
         try:
             result["submission"] = queue.submit()
             if result["submission"].get("budget_blocked"):
@@ -24,7 +25,7 @@ def refresh(queue, archive, *, export, manifest_path, log=print):
 
     # A matching background PDF alone cannot establish a successful handoff.
     documents = []
-    for doc in queue.ready_documents():
+    for doc in queue.ready_documents(archive=archive, errors=result['errors']):
         raw = get_extraction(archive, doc["sha256"], EXTRACTOR_VERSION)
         if raw is None:
             result["errors"].append(f"apply:{doc['id']}: no cached result in this archive")

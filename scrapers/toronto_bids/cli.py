@@ -134,10 +134,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_extract.add_argument("--limit", type=int, help="Max documents to extract (0 uses only the local corpus cache)")
     p_extract.add_argument("--model", help="Override LLM model")
     p_extract.add_argument("--backfill", action="store_true", help="Backfill store tables from cache")
-    p_extract.add_argument("--batch", action="store_true", help="Queue extraction via Claude Message Batches")
+    p_extract.add_argument("--batch", action="store_true", help="Queue extraction through the selected provider")
     p_extract.add_argument("sha256", nargs="?", help="Single background_pdf sha256 (requires --dry-run)")
 
-    p_batch = sub.add_parser("extraction-batches", help="Manage asynchronous Claude extraction batches")
+    p_batch = sub.add_parser("extraction-batches", help="Manage the selected provider's extraction batches")
     p_batch.add_argument(
         "action",
         choices=["status", "submit", "collect", "refresh", "acknowledge", "attach", "retry", "list-remote"],
@@ -229,18 +229,17 @@ def _cmd_manifest(args) -> int:
 
 
 def _cmd_nightly(args) -> int:
-    from toronto_bids.batch_extraction import nightly_batching
+    from toronto_bids.batch_extraction import configured_batching, nightly_batching
 
-    if os.environ.get("TB_LLM_PROVIDER", "openai") == "anthropic":
-        if os.environ.get("TB_CLAUDE_MODE", "batch") not in ("batch", "sync"):
-            report = {"ok": False, "failures": [("batch configuration", "TB_CLAUDE_MODE must be batch or sync")]}
-            text = notify.summarize(report)
-            print(text)
-            notify.post(text, log=lambda m: print(m, file=sys.stderr))
-            return 1
-        with nightly_batching():
-            return nightly.run_nightly(args)
-    with nightly_batching(enabled=False):
+    try:
+        enabled = configured_batching()
+    except ValueError as exc:
+        report = {"ok": False, "failures": [("batch configuration", str(exc))]}
+        text = notify.summarize(report)
+        print(text)
+        notify.post(text, log=lambda m: print(m, file=sys.stderr))
+        return 1
+    with nightly_batching(enabled=enabled):
         return nightly.run_nightly(args)
 
 
@@ -738,9 +737,11 @@ def _cmd_extract(args) -> int:
         from toronto_bids.batch_extraction import BatchQueue, nightly_batching
 
         try:
+            queue = BatchQueue()
             with nightly_batching(enabled=True):
                 rc = _cmd_extract(argparse.Namespace(**(vars(args) | {"batch": False})))
-                print(json.dumps(BatchQueue().submit()))
+                if rc == 2:
+                    print(json.dumps(queue.submit()))
                 return rc
         except (ValueError, TypeError, httpx.HTTPError, sqlite3.Error, OSError) as exc:
             print(f"Batch extraction: {exc}", file=sys.stderr)

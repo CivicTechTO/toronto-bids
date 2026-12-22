@@ -725,7 +725,7 @@ def test_nightly_openai_ignores_leftover_claude_batch_queue(nightly, monkeypatch
     from toronto_bids.batch_extraction import BatchQueue
 
     monkeypatch.setenv("TB_LLM_PROVIDER", "openai")
-    queue = BatchQueue(tmp_path / "llm-usage.sqlite", api_key="unused")
+    queue = BatchQueue(tmp_path / "llm-usage.sqlite", api_key="unused", provider="anthropic")
     conn = queue._connect()
     try:
         with conn:
@@ -887,3 +887,41 @@ def test_nightly_timer_covers_sunday_and_monday_firsts_and_toronto_date():
             capture_output=True, text=True, check=True,
         )
         assert "Sun " not in regular.stdout and "Mon " not in regular.stdout
+
+
+def test_nightly_openai_batch_mode_submits_only_openai_files(nightly, monkeypatch, capsys):
+    import httpx
+    import json
+    from toronto_bids.batch_extraction import ExtractionPending, batching_enabled
+    from toronto_bids.extract import ExtractionClient
+    from toronto_bids.sources import award_summary
+
+    monkeypatch.setenv("TB_LLM_PROVIDER", "openai")
+    monkeypatch.setenv("TB_OPENAI_MODE", "batch")
+    monkeypatch.setenv("TB_CLAUDE_MODE", "sync")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-openai")
+    calls = []
+
+    def post(url, **kwargs):
+        assert kwargs["headers"] == {"Authorization": "Bearer test-openai"}
+        calls.append(url)
+        if url == "https://api.openai.com/v1/files":
+            row = json.loads(kwargs["files"]["file"][1])
+            assert row["url"] == "/v1/responses" and row["body"]["model"] == "gpt-6-luna"
+            payload = {"id": "file-test", "purpose": "batch"}
+        else:
+            assert url == "https://api.openai.com/v1/batches"
+            payload = {"id": "batch_test", "endpoint": "/v1/responses", "input_file_id": "file-test"}
+        return httpx.Response(200, json=payload, request=httpx.Request("POST", url))
+
+    def store(*args, **kwargs):
+        assert batching_enabled()
+        with pytest.raises(ExtractionPending):
+            ExtractionClient().extract("Public source")
+        return 0
+
+    monkeypatch.setattr(httpx, "post", post)
+    monkeypatch.setattr(award_summary, "store_award_summary_bids", store)
+    assert nightly() == 0
+    assert len(calls) == 2 and not batching_enabled()
+    assert "Extraction pending" in capsys.readouterr().out

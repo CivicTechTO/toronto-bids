@@ -227,6 +227,7 @@ def test_cli_export_nightly_and_batch_refresh_share_identical_artifact_layout(tm
     conn2.commit()
     conn2.close()
 
+    monkeypatch.setenv("TB_LLM_PROVIDER", "anthropic")
     queue = batch.BatchQueue(batch_dir / "llm-usage.sqlite", api_key="test")
     body = ClaudeExtractionClient(api_key="test").request_body("form")
     with pytest.raises(batch.ExtractionPending):

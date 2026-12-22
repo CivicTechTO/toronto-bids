@@ -98,8 +98,8 @@ Add `OPENAI_API_KEY` to `~/.config/toronto-bids/tb.env` (mode `0600`) via a priv
 
 - Before each request, the client reserves a conservative maximum cost estimate (intentionally overestimating input tokens, so requests can stop slightly below the nominal monthly limit).
 - Successful responses reconcile the reservation against reported input, output (including reasoning/thinking), and cached input tokens. Refused, malformed, and truncated outputs still count toward spend.
-- HTTP 4xx errors release their reservations. Timeouts, 5xx errors, crashes, and missing usage metadata keep their reservations because billing is uncertain. Retries take a new reservation, and concurrent processes share the same SQLite ledger.
-- Unknown models are rejected until their pricing is added to the code (OpenAI `gpt-6-luna` checked 2026-12-17; Claude models checked 2026-10-23).
+- Definitive HTTP rejections release their reservations. Timeouts, 5xx errors, crashes, and missing usage metadata keep their reservations because billing is uncertain. Retries take a new reservation, and concurrent processes share the same SQLite ledger.
+- Unknown models are rejected until their pricing is added to the code (OpenAI `gpt-6-luna` Batch checked 2026-12-22; Claude models checked 2026-10-23).
 - Unresolved reservations carry across UTC calendar months; settlements are recorded in the month received. Keep the provider dashboard spending limit as the real spending cap.
 - Set `TB_LLM_MONTHLY_USD=0` to block new API calls while allowing cached work to run. Keep `llm-usage.sqlite` across deployments; deleting it resets local spend tracking.
 
@@ -134,9 +134,9 @@ systemctl --user enable --now tb-nightly.timer
 systemctl --user list-timers tb-nightly.timer
 ```
 
-### Hourly batch collector (optional, Claude batch mode only)
+### Hourly batch collector (optional)
 
-Only needed when `TB_LLM_PROVIDER=anthropic` and `TB_CLAUDE_MODE=batch`. With the default OpenAI Flex provider, extraction runs synchronously during `tb nightly` and this timer is not needed. When Claude batching is enabled, `tb nightly` queues uncached Claude extraction jobs as asynchronous batches, and an hourly collector imports finished results, derives rows, exports, and publishes without re-scraping sources. Both wrappers coordinate on `<TB_DATA_DIR>/.pipeline.lock` (the collector skips if nightly is active; nightly waits briefly for an active collector). Failed publications leave batch handoffs unacknowledged for retry.
+Set `TB_LLM_PROVIDER=openai` and `TB_OPENAI_MODE=batch` to queue uncached work for OpenAI Batch. The default `TB_OPENAI_MODE=sync` uses synchronous Flex and needs no collector. Anthropic installations can use `TB_LLM_PROVIDER=anthropic` and `TB_CLAUDE_MODE=batch`. Both wrappers coordinate on `<TB_DATA_DIR>/.pipeline.lock`. The collector skips an active nightly run. It applies completed results without scraping and acknowledges the handoff only after publication succeeds.
 
 Install and enable the collector:
 
@@ -148,7 +148,7 @@ journalctl --user -u tb-batch-collect -n 50 --no-pager
 systemctl --user enable --now tb-batch-collect.timer
 ```
 
-The collector runs hourly every day (including weekends) and publishes only when newly completed batch results apply. Set `TB_CLAUDE_MODE=sync` to run nightly extraction synchronously instead. For queue commands, retries, and lost-receipt recovery, see [docs/claude-batches.md](../docs/claude-batches.md).
+The collector works on the selected provider’s queue. Changing providers leaves earlier jobs in a separate queue. Switching back to sync leaves new jobs queued during refresh. See [batch extraction](../docs/extraction.md#batch-extraction) for recovery, billing and provider file expiry.
 
 ## Operating commands
 

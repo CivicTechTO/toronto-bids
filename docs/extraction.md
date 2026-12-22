@@ -1,4 +1,4 @@
-# Document Extraction & Claude Batching
+# Document extraction and batch processing
 
 PDFs (Award Summary Forms, committee reports, agency board reports) and Waterfront monthly award HTML blocks are parsed into structured bids and awards using a single shared LLM prompt (`extract.py`).
 
@@ -20,10 +20,19 @@ PDFs (Award Summary Forms, committee reports, agency board reports) and Waterfro
 - Direct Anthropic Claude (`TB_LLM_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`) and legacy OpenRouter (`TB_LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY`) remain opt-in with no automatic fallback between paid providers.
 - `llm_budget.py` enforces an atomic monthly USD spend cap (`TB_LLM_MONTHLY_USD`, default `$100` for OpenAI and `$20` for Claude, stored in `<DATA_DIR>/llm-usage.sqlite`), reserving worst-case microdollars before each call and settling actual usage afterward.
 
-## Asynchronous Claude Message Batches (`batch_extraction.py`, `batch_refresh.py`)
+## Batch extraction
 
-Only active when `TB_LLM_PROVIDER=anthropic` and `TB_CLAUDE_MODE=batch`: uncached extractions are queued into `<DATA_DIR>/llm-usage.sqlite` and submitted as Message Batches (50% cost reduction) rather than blocking the nightly run:
+Synchronous OpenAI Flex remains the default. To queue future nightly work with the [OpenAI Batch API](https://developers.openai.com/api/docs/guides/batch/), set `TB_LLM_PROVIDER=openai` and `TB_OPENAI_MODE=batch`. For a single corpus use `tb extract --batch --corpus award_summary --limit 1`. This queues uncached work and can submit previously queued requests for the selected provider. Exit code 2 means work is pending. Use `--limit 0` without `--batch` to replay the existing cache offline.
 
-- `tb nightly` collects completed batches at the start and submits newly queued work at the end.
-- `deploy/tb-batch-collect.sh` (hourly systemd timer) runs `tb extraction-batches refresh --manifest ...` to collect finished batches, backfill derived tables, rebuild suppliers, export, publish, and acknowledge completed IDs.
-- Manual management: `tb extraction-batches {status,submit,collect,refresh,acknowledge,attach,retry,list-remote}`.
+OpenAI sends one JSONL input file to `/v1/files` and submits a 24-hour job for `/v1/responses`. Each request uses the production prompt and ordered JSON schema. The qualification experiment on the separate branch does not change these. `TB_OPENAI_SERVICE_TIER` selects a tier for synchronous calls. Batch uses its own [half-price schedule](https://developers.openai.com/api/docs/pricing/). The Flex and Batch discounts do not combine. Explicit caching with no breakpoints disables reads and writes in the batch. The collector requests a two-day expiry for each uploaded and generated file. Preserve the local receipts and [review provider retention](https://developers.openai.com/api/docs/guides/your-data/) before submitting documents.
+
+Anthropic Message Batches remain available with `TB_LLM_PROVIDER=anthropic` and `TB_CLAUDE_MODE=batch`. OpenRouter has no batch mode. Each direct provider has independent job, submission and document tables inside the existing private `llm-usage.sqlite`. Both charge the same spending ledger. A switch leaves older work in its own queue. Use the corresponding provider setting for every command, including recovery and publication acknowledgement.
+
+### Operating the queue
+
+- `tb extraction-batches status` lists local jobs and submissions without a provider request. `submit --limit N` explicitly submits up to N queued requests, from 1 to 100. Resubmitting does not repeat a pending job.
+- `tb nightly` in batch mode collects completed jobs and submits queued work. The [optional collector](../deploy/README.md#hourly-batch-collector-optional) uses `refresh --manifest PATH` to collect, apply supported facts, rebuild suppliers and export a handoff. In sync mode refresh can still collect outstanding selected-provider jobs and leaves unsubmitted requests queued. Use `collect` for collection without submission or publication.
+- `acknowledge --manifest PATH` marks exactly the handoff documents applied after successful publication. Missing chunks, invalid results and a cache entry that differs from a completed batch cannot enter that handoff. An independent cached result remains intact.
+- If creation timed out, use `list-remote` and `attach LOCAL_ID REMOTE_ID` to recover an ended submission. OpenAI requires the recorded input file, the same endpoint and complete one-to-one membership across output and error files. Never resubmit an ambiguous attempt. `retry JOB_ID` explicitly requeues a known failed request and can incur another charge.
+
+The [Luna input limit](https://developers.openai.com/api/docs/models/gpt-6-luna.md) and 32,768 maximum output tokens give a conservative reservation of US$0.104488 per OpenAI Batch request at global long-context rates. The ledger charges reported usage for each response, including incomplete output. A confirmed expiry or an upload failure before batch creation releases that reservation. Missing usage and uncertain billing retain it. Monitor costs and outstanding reservations in the [deployment guide](../deploy/README.md#usage-and-budget-accounting).

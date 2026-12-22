@@ -44,8 +44,8 @@ Set `TB_DATA_DIR` to store `bids.sqlite` and downloads somewhere other than `scr
 - `tb import-reviewed COLLECTION` — Check local evidence and apply reviewed records. See the [City review guide](../docs/research/issue-164-bid-coverage.md#rehearse-on-a-release-copy) for six City collections, source files and an audit. The [Waterfront guide](../docs/research/issue-385-waterfront.md) covers `tb import-reviewed waterfront` and its source files. See [CreateTO and Pan Am](../docs/agencies.md#createto-and-toronto-pan-am-sports-centre) for four more collections.
 
 ### LLM extraction
-- `tb extract --corpus CORPUS [--limit N] [--backfill] [--batch]` — Extract bids/awards from PDFs using Claude (`ANTHROPIC_API_KEY`). Single-document preview: `tb extract --dry-run <sha256>`.
-- `tb extraction-batches {status,submit,collect,refresh,acknowledge,attach,retry,list-remote}` — Manage asynchronous Claude Message Batches.
+- `tb extract --corpus CORPUS [--limit N] [--backfill] [--batch]` — Extract bids and awards from PDFs with the configured provider. Preview one document with `tb extract --dry-run <sha256>`.
+- `tb extraction-batches {status,submit,collect,refresh,acknowledge,attach,retry,list-remote}` — Manage the selected [OpenAI or Claude queue](../docs/extraction.md#batch-extraction).
 
 ## Keyspaces & data caveats
 

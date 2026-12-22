@@ -1,0 +1,177 @@
+"""Direct, text-only OpenAI Responses requests. No SDK retries or provider fallback."""
+
+import copy
+from decimal import Decimal, ROUND_CEILING
+import json
+import os
+import re
+
+MODEL = "gpt-6-luna"
+MAX_OUTPUT = 32_768
+BASE = "https://api.openai.com/v1"
+ENDPOINT = "/v1/responses"
+
+
+def request_body(text, *, prefix, schema, model=MODEL, effort="high"):
+    if model != MODEL or effort not in ("none", "low", "medium", "high", "xhigh", "max"):
+        raise ValueError("Unreviewed OpenAI model or reasoning effort")
+    return {
+        "model": model, "reasoning": {"effort": effort},
+        "service_tier": "default", "max_output_tokens": MAX_OUTPUT,
+        "store": False, "truncation": "disabled",
+        # No explicit breakpoints. Disable both cache reads and writes.
+        "prompt_cache_options": {"mode": "explicit"},
+        "input": prefix + text,
+        "text": {"format": {"type": "json_schema", "name": "procurement_extraction",
+                            "strict": True, "schema": copy.deepcopy(schema)}},
+    }
+
+
+def api_headers(api_key=None):
+    key = (api_key or os.environ.get("OPENAI_API_KEY", "")).strip()
+    if not key or key.startswith("your-"):
+        raise ValueError("Set OPENAI_API_KEY for the direct OpenAI API")
+    return {"Authorization": f"Bearer {key}"}
+
+
+def allowance(*, batch):
+    # Global rates, 2026-12-22. Bound the *whole* input by the published model
+    # maximum, including schema, instructions and framing. No cache writes.
+    # https://developers.openai.com/api/docs/models/gpt-6-luna.md
+    return _cost(922_000, MAX_OUTPUT, batch=batch)
+
+
+def _cost(inputs, outputs, *, batch):
+    # USD per million tokens = microdollars per token. Round up once per row.
+    # https://developers.openai.com/api/docs/pricing/
+    rates = ("0.20", "0.75") if inputs > 272_000 else ("0.10", "0.50")
+    amount = Decimal(rates[0]) * inputs + Decimal(rates[1]) * outputs
+    if batch:
+        amount /= 2
+    return int(amount.to_integral_value(rounding=ROUND_CEILING))
+
+
+def charge(response, *, batch):
+    if response.get("model") != MODEL:
+        raise ValueError("Unknown OpenAI model")
+    tiers = ("default", "batch") if batch else ("default",)
+    if response.get("service_tier") not in tiers:
+        raise ValueError("Unverified OpenAI service tier")
+    usage = response.get("usage")
+    if not isinstance(usage, dict):
+        raise ValueError("Missing OpenAI usage")
+    inputs, outputs = usage.get("input_tokens"), usage.get("output_tokens")
+    details = usage.get("input_tokens_details")
+    reasoning = (usage.get("output_tokens_details") or {}).get("reasoning_tokens", 0)
+    if (type(inputs) is not int or not 0 < inputs <= 922_000
+            or type(outputs) is not int or not 0 <= outputs <= MAX_OUTPUT
+            or type(reasoning) is not int or not 0 <= reasoning <= outputs
+            or usage.get("total_tokens") != inputs + outputs
+            or not isinstance(details, dict)
+            or details.get("cached_tokens") != 0 or details.get("cache_write_tokens", 0) != 0):
+        raise ValueError("Inconsistent OpenAI usage or unexpected cache activity")
+    return _cost(inputs, outputs, batch=batch)
+
+
+def parse_response(response):
+    from toronto_bids.extract import validate_extraction
+
+    if (response.get("status") != "completed" or response.get("error")
+            or response.get("incomplete_details") or not response.get("id")):
+        raise ValueError("Incomplete OpenAI response")
+    output = response.get("output")
+    if not isinstance(output, list) or any(not isinstance(o, dict) for o in output):
+        raise ValueError("Malformed OpenAI output")
+    messages = [o for o in output if o.get("type") != "reasoning"]
+    if (len(messages) != 1 or messages[0].get("type") != "message"
+            or messages[0].get("role") != "assistant" or messages[0].get("status") != "completed"):
+        raise ValueError("Expected one completed OpenAI assistant message")
+    blocks = messages[0].get("content")
+    if (not isinstance(blocks, list) or len(blocks) != 1 or not isinstance(blocks[0], dict)
+            or blocks[0].get("type") != "output_text" or not isinstance(blocks[0].get("text"), str)):
+        raise ValueError("Refused or malformed OpenAI extraction")
+    return validate_extraction(json.loads(blocks[0]["text"]))
+
+
+# Persist file and batch receipts separately. Only ever use generated URL paths.
+def file_id(value):
+    if not isinstance(value, str) or not re.fullmatch(r"file-[A-Za-z0-9_-]+", value):
+        raise ValueError("Invalid OpenAI file identifier")
+    return value
+
+
+def batch_id(value):
+    if not isinstance(value, str) or not re.fullmatch(r"batch_[A-Za-z0-9_-]+", value):
+        raise ValueError("Invalid OpenAI batch identifier")
+    return value
+
+
+def upload(http, headers, requests):
+    lines = ({"custom_id": item["custom_id"], "method": "POST", "url": ENDPOINT,
+              "body": item["params"]} for item in requests)
+    content = "".join(json.dumps(line, ensure_ascii=False, separators=(",", ":")) + "\n"
+                      for line in lines).encode()
+    if not 1 <= len(requests) <= 50_000 or len(content) > 200_000_000:
+        raise ValueError("OpenAI batch exceeds file or request limits")
+    response = http.post(BASE + "/files", headers=headers, timeout=120,
+                         data={"purpose": "batch", "expires_after[anchor]": "created_at",
+                               "expires_after[seconds]": "172800"},
+                         files={"file": ("procurement.jsonl", content, "application/jsonl")})
+    response.raise_for_status()
+    data = response.json()
+    if data.get("purpose") != "batch" or data.get("bytes", len(content)) != len(content):
+        raise ValueError("OpenAI upload receipt mismatch")
+    file_id(data.get("id"))
+    return data
+
+
+def check_batch(data, input_file, remote_id=None):
+    key = batch_id(data.get("id"))
+    if (data.get("endpoint") != ENDPOINT or data.get("input_file_id") != file_id(input_file)
+            or (remote_id is not None and remote_id != key)):
+        raise ValueError("OpenAI batch receipt mismatch")
+    return key
+
+
+def create_batch(http, headers, input_file):
+    body = {"input_file_id": file_id(input_file), "endpoint": ENDPOINT, "completion_window": "24h",
+            "output_expires_after": {"anchor": "created_at", "seconds": 172800}}
+    response = http.post(BASE + "/batches", headers=headers, json=body, timeout=120)
+    response.raise_for_status()
+    data = response.json()
+    check_batch(data, input_file)
+    return data
+
+
+def retrieve_batch(http, headers, remote_id, input_file):
+    response = http.get(BASE + "/batches/" + batch_id(remote_id), headers=headers, timeout=120)
+    response.raise_for_status()
+    data = response.json()
+    check_batch(data, input_file, remote_id)
+    return data
+
+
+def result_files(http, headers, data):
+    files = [file_id(data[key]) for key in ("output_file_id", "error_file_id") if data.get(key)]
+    if len(files) != len(set(files)) or data["input_file_id"] in files:
+        raise ValueError("OpenAI batch returned conflicting file IDs")
+    for key in files:
+        response = http.get(BASE + "/files/" + key + "/content", headers=headers, timeout=120)
+        response.raise_for_status()
+        yield key, response.text
+
+
+def results(files, expected):
+    rows = {}
+    for content in files.values():
+        for line in content.splitlines():
+            if not line.strip():
+                continue
+            item = json.loads(line)
+            key = item.get("custom_id") if isinstance(item, dict) else None
+            if not isinstance(key, str) or key not in expected or key in rows:
+                raise ValueError("Duplicate or foreign OpenAI batch result")
+            rows[key] = item
+    if rows.keys() != set(expected):
+        raise ValueError("Missing OpenAI batch result")
+    return rows
