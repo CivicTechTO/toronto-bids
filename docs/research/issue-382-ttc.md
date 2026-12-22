@@ -4,7 +4,7 @@ The [December 18 rehearsal and additional evidence](ttc-recovered-approvals.md) 
 
 ## Earlier rounds on legacy notices
 
-The [earlier stage review](ttc-early-stages.md) adds nine matched notices, two original contracts, two priced changes, one cancellation and 20 named preliminary responses. On the December 22 release copy the ten collections yield **91 historical TTC links** including 58 gated listings. The eight current TMMIS links bring the total to 99. The earlier counts below describe the review at each step. All 12 unconfirmed recommendations remain open.
+The [earlier stage review](ttc-early-stages.md) links nine more legacy notices. They cover two original contracts with two priced changes, one cancellation, 20 named preliminary responses and two rounds without named applicants. It also records the seven individual station decisions and four authorities for a later testing contract. On the December 22 release copy the ten collections yield **91 historical TTC links** including 58 gated listings. The eight current TMMIS links bring the total to 99. The earlier counts below describe the review at each step. All 12 unconfirmed recommendations remain open.
 
 ## Bloor-Yonge Station Capacity Enhancement
 

@@ -169,6 +169,86 @@ def _responses(buyer, item, proof):
     ]
 
 
+def _station_contracts(conn, buyer, item, proof, groups):
+    """Each station received its own proposal request after the joint qualification."""
+    report, vote, minutes = item["staff"], *item["related"]
+    terms, decision, resolution = proof
+    day = item["approved"]
+    start, end = item["proposal_posted"], item["proposal_close"]
+    if ([report[2], vote[2], minutes[2]] != ["ttc_archive_report", "ttc_archive_decision", "ttc_archive_minutes"]
+            or len({report[1], vote[1], minutes[1]}) != 3
+            or f"each individual station was issued on {_day(start)}" not in terms
+            or f"closing date of {_day(end)}" not in terms
+            or "If approved, Contracts will be awarded to the artists" not in terms
+            or f"{_day(day)}, the Board approved the recommendations" not in decision
+            or "10. Approval of Art Concepts" not in resolution or "Daniel Borins. Approved 11." not in resolution
+            or len({entry[0] for entry in item["concepts"]}) != 7):
+        raise ValueError("Unconfirmed TTC station decisions")
+    for station, page, concept, artist, amount in item["concepts"]:
+        # Read all three accounts of the motion. The appendix identifies
+        # each proposal by its own physical page, even with variant spellings.
+        access = "Easier Access and Second Exit" if station == "Woodbine" else "Easier Access"
+        motion = f"{station} Station {access}: “{concept}” by {artist}"
+        ttc_submissions._passage(conn, report, (page, station + " Station"))
+        ttc_submissions._passage(conn, report, (2 if station in {"Wilson", "Woodbine"} else 1, motion))
+        ttc_submissions._passage(conn, vote, (1, motion))
+        ttc_submissions._passage(conn, minutes, (7 if station in {"St. Patrick", "Wilson", "Woodbine"} else 6, motion))
+        # Only the financial summary omits the second 'r' in Sherbourne.
+        printed = "Sherboune" if station == "Sherbourne" else station
+        ttc_submissions._passage(conn, report, (2, f"{amount} for {printed}"))
+        key = f"{report[0]}#page={page}"
+        groups["agency_solicitation"].append(AgencySolicitation(
+            buyer, key, f"{station} Station public art proposal", "awarded", start, end, source=SOURCE,
+        ))
+        groups["agency_award"].append(AgencyAward(
+            buyer, key, artist, amount, award_date=day, lot=f"Approved concept – {concept}",
+            report_url=vote[0], staff_report_url=report[0], source=SOURCE,
+        ))
+
+
+def _testing_contract(conn, buyer, item, proof, groups):
+    """Staff confirm the first two amounts. The vote adds two more and delegates the final option."""
+    report, decision = proof
+    staff, _, role = item["staff"]
+    (vote, _, vote_kind), = item["related"]
+    supplier = item["supplier"]
+    # The similarly titled 2021 notice has no confirmed link. A result
+    # there could overlap these unnumbered limits and needs a new review.
+    code, portal = item["possible_notice"]
+    for ref, report_url, name in conn.execute("""
+        SELECT native_ref,report_url,supplier_name_raw FROM agency_award
+        WHERE buyer_id=? AND native_ref<>?
+    """, (buyer, staff)):
+        if (code in ttc_identifiers(ref) or portal in {_notice_key(ref), _notice_key(report_url)}):
+            if supplier_key(name) == supplier_key(supplier):
+                raise ValueError(f"Possible duplicate TTC result for {code}")
+    start, first, increase, second = item["funded"]
+    if (role != "ttc_archive_document" or vote_kind != "ttc_archive_decision" or staff != item["reference"]
+            or f"Testing Services was awarded to {supplier}" not in report
+            or f"{start} for the period March 19, 2022" not in report
+            or "In February 2024, under staff authority, the first optional year term was exercised" not in report
+            or f"{first}, increasing the contract value to $6.21 million" not in report
+            or f"{_day(item['approved'])}, adopted" not in decision
+            or f"{supplier} by {increase}, from $6,210,000 to $7,909,000" not in decision
+            or "exercise a contract extension option from March 18, 2025 to March 18, 2026" not in decision
+            or f"{supplier} by {second}, from $7,909,000 to $11,059,300" not in decision
+            or "Delegate authority" not in decision):
+        raise ValueError("Unconfirmed TTC testing contract extension")
+    groups["agency_solicitation"].append(AgencySolicitation(
+        buyer, staff, item["title"], "awarded", source=SOURCE,
+    ))
+    for amount, label, voted in (
+        (start, "Original contract, 2022–24", False),
+        (first, "First extension, February 2024", False),
+        (increase, "Increase for service through March 2025", True),
+        (second, "Second extension, 2025–26", True),
+    ):
+        groups["agency_award"].append(AgencyAward(
+            buyer, staff, supplier, amount, lot=label, report_url=vote if voted else staff, source=SOURCE,
+            award_date=item["approved"] if voted else None, staff_report_url=staff if voted else None,
+        ))
+
+
 def verified_bids(conn, buyer, url, ref):
     """A later tender can share this report, but never its prices or participation stage."""
     for item in reports():
@@ -189,8 +269,13 @@ def import_history(conn, data_dir):
     for item in review:
         ref = item["reference"]
         evidence = _proof(conn, item)
+        if "funded" in item:
+            _testing_contract(conn, buyer, item, evidence, groups)
+            continue
         proof = evidence[0]
         url = _notice(conn, buyer, item, proof)
+        if "concepts" in item:
+            _station_contracts(conn, buyer, item, evidence, groups)
         if "bids" in item:
             groups["agency_bid"].extend(_responses(buyer, item, evidence))
         if item.get("cancelled"):

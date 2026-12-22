@@ -14,6 +14,23 @@ from toronto_bids.store import db
 MERX = "https://www.merx.com/public/supplier/interception/view-notice/"
 
 
+def _proposal_lines(item, role):
+    if "concepts" not in item:
+        return []
+    parts = []
+    for i, (station, page, art, name, amount) in enumerate(item["concepts"]):
+        access = "Easier Access and Second Exit" if station == "Woodbine" else "Easier Access"
+        motion = f"{station} Station {access}: “{art}” by {name}"
+        if role == "ttc_archive_minutes":
+            parts.append((6 if i < 4 else 7, motion))
+        elif role == "ttc_archive_decision":
+            parts.append((1, motion))
+        else:
+            parts.extend([(page, station + " Station"), (1 if i < 5 else 2, motion),
+                          (2, amount + " for " + station.replace("Sherbourne", "Sherboune"))])
+    return parts
+
+
 @pytest.fixture
 def archive(conn, tmp_path, monkeypatch):
     buyer = seed_buyers(conn)["toronto-transit-commission"]
@@ -32,6 +49,7 @@ def archive(conn, tmp_path, monkeypatch):
             body = ("%PDF-1.5 " + url).encode()
             digest = hashlib.sha256(body).hexdigest()
             (folder / (digest + ".pdf")).write_bytes(body)
+            evidence = [*evidence, *_proposal_lines(item, kind)]
             pages = [""] * max(page for page, _ in evidence)
             for page, excerpt in evidence:
                 pages[page - 1] += " " + excerpt
@@ -118,7 +136,8 @@ def test_four_preliminary_rounds_preserve_their_named_participants_without_price
     }
     assert sum(status == "non_compliant" for status, _ in buses.values()) == 3
     assert not any(row["native_ref"] in sets for row in ttc["awards"])
-    assert dict(conn.execute("SELECT native_ref,closing_date FROM agency_solicitation WHERE closing_date IS NOT NULL")) == {
+    assert dict(conn.execute("""SELECT native_ref,closing_date FROM agency_solicitation
+                                WHERE portal_url IS NOT NULL AND closing_date IS NOT NULL""")) == {
         "R32PL16911": "2016-10-28", "R11PN16771": "2016-04-29",
     }
     assert all(v == 0 for v in stages.import_history(conn, tmp_path).values())
@@ -275,6 +294,101 @@ def test_command_replays_the_named_early_stages_without_other_collections(conn, 
     cmd = ["import-reviewed", "ttc-stages"]
     assert cli.main(cmd) == 0
     counts = json.loads(capsys.readouterr().out)
-    assert counts == {"agency_solicitation": 9, "agency_bid": 20, "agency_award": 4}
+    assert counts == {"agency_solicitation": 17, "agency_bid": 20, "agency_award": 15}
     assert cli.main(cmd) == 0
     assert not any(json.loads(capsys.readouterr().out).values())
+
+
+def test_art_contracts_belong_to_the_station_proposals_only(conn, tmp_path, archive):
+    buyer, records = archive
+    parent = records["R11PL16767"]
+    report = parent["staff"][0]
+    stages.import_history(conn, tmp_path)
+    art = list(conn.execute("""
+        SELECT s.native_ref, s.portal_url, s.posted_date, s.closing_date, s.status,
+               a.award_date, a.supplier_name_raw, a.award_amount_numeric, a.report_url, a.staff_report_url, a.lot
+        FROM agency_solicitation s JOIN agency_award a USING(buyer_id,native_ref)
+        WHERE s.buyer_id=? AND a.staff_report_url=? ORDER BY s.native_ref
+    """, (buyer, report)))
+    assert len(art) == 7
+    assert [row["native_ref"] for row in art] == [report + "#page=" + str(i) for i in range(13, 44, 5)]
+    assert all(tuple(row[1:6]) == (None, "2016-10-27", "2017-02-09", "awarded", "2017-07-12") for row in art)
+    assert all(row["report_url"] == parent["related"][0][0] for row in art)
+    assert [row["award_amount_numeric"] for row in art] == [211310, 152550, 119780, 142380, 115260, 138990, 275720]
+    assert sum(row["award_amount_numeric"] for row in art) == 1155990
+    assert art[0]["supplier_name_raw"] == "Katherine Harvey" and art[0]["lot"] == "Approved concept – Florae"
+    assert art[-1]["supplier_name_raw"] == "Implosion Media Ltd., Jennifer Marmin and Daniel Borins"
+    assert not conn.execute("SELECT 1 FROM agency_award WHERE native_ref='R11PL16767'").fetchall()
+    assert not conn.execute("SELECT 1 FROM agency_bid WHERE native_ref LIKE ?", (report + "%",)).fetchall()
+    assert not any(stages.import_history(conn, tmp_path).values())
+
+
+@pytest.mark.parametrize("problem", ["motion", "minutes", "offset", "period", "vote", "names", "removed"])
+def test_station_selections_require_both_approvals_and_each_assigned_limit(conn, tmp_path, archive, problem):
+    _, records = archive
+    item = records["R11PL16767"]
+    if problem in {"motion", "minutes"}:
+        target = item["related"][int(problem == "minutes")][0]
+        conn.execute("UPDATE background_pdf SET text=replace(text,'Florae','Different') WHERE url=?", (target,))
+    elif problem == "offset":
+        item["concepts"][0][-1], item["concepts"][1][-1] = "$211,311", "$152,549"
+    elif problem == "period":
+        item["proposal_close"] = "2016-05-31"
+    elif problem == "vote":
+        item["approved"] = "2017-07-13"
+    elif problem == "names":
+        item["concepts"][0][3] = "Katharine Harvey"
+    else:
+        item["concepts"].pop()
+    item["review"] = ttc_confirmations.fingerprint(item, [])
+    with pytest.raises(ValueError):
+        stages.import_history(conn, tmp_path)
+    assert conn.execute("SELECT count(*) FROM agency_award").fetchone()[0] == 0
+
+
+def test_driver_check_extension_excludes_the_delegated_option_and_the_possible_notice(conn, tmp_path, archive):
+    buyer, _ = archive
+    db.upsert_row(conn, PortalListing(buyer, MERX + "0000210823", native_ref="P53BB21609",
+                                     title="Lab services", source="merx"), overwrite=False)
+    stages.import_history(conn, tmp_path)
+    earlier = conn.execute("SELECT native_ref FROM agency_solicitation WHERE native_ref='P03PL14789'").fetchone()
+    assert earlier
+    rows = list(conn.execute("""
+        SELECT * FROM agency_award WHERE supplier_name_raw='Driver Check Inc.' ORDER BY id
+    """))
+    assert len(rows) == 4
+    assert [(r["award_amount"], r["award_date"]) for r in rows] == [
+        ("$3.71 million", None), ("$2.5 million", None),
+        ("$1,699,000", "2024-06-20"), ("$3,150,300", "2024-06-20"),
+    ]
+    assert sum(r["award_amount_numeric"] for r in rows) == 11059300
+    staff = rows[0]["report_url"]
+    assert {r["native_ref"] for r in rows} == {staff}
+    assert all(r["staff_report_url"] == staff and r["report_url"] != staff for r in rows[2:])
+    heading, = conn.execute("SELECT * FROM agency_solicitation WHERE native_ref=?", (staff,))
+    assert heading["posted_date"] is heading["closing_date"] is heading["portal_url"] is None
+    assert not conn.execute("SELECT * FROM agency_bid WHERE native_ref=?", (staff,)).fetchall()
+
+
+@pytest.mark.parametrize("problem", ["round", "option", "date", "earlier_name", "wrong_document", "competing_amount"])
+def test_delegation_and_pricing_changes_are_not_confirmation(conn, tmp_path, archive, problem):
+    buyer, records = archive
+    item, = [item for item in records.values() if "funded" in item]
+    if problem == "round":
+        item["funded"][3] = "$3.150 million"
+    elif problem == "option":
+        item["funded"][3] = "$3,467,000"
+    elif problem == "date":
+        item["approved"] = "2025-03-18"
+    elif problem == "earlier_name":
+        item["supplier"] = "DriverCheck Inc."
+    elif problem == "wrong_document":
+        item["related"] = [item["staff"]]
+        item["evidence"][1] = item["evidence"][0]
+    else:
+        db.upsert_row(conn, AgencyAward(buyer, "P53BB21609", "Driver Check Inc.", "$3.71 million",
+                                       source="merx"), overwrite=False)
+    item["review"] = ttc_confirmations.fingerprint(item, [])
+    with pytest.raises(ValueError):
+        stages.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchall()
