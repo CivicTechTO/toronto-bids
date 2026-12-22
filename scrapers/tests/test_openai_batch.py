@@ -105,6 +105,9 @@ class API:
             receipt = self._receipt()
             if self.change == 'file':
                 receipt['input_file_id'] = 'file-wrong'
+            if self.change == 'duplicate_output':
+                return httpx.Response(200, request=request,
+                                      text='{"output_file_id":"file-untrusted",' + json.dumps(receipt)[1:])
             return httpx.Response(200, request=request, json=receipt)
         assert url.endswith('/files/file-output/content')
         lines = []
@@ -115,10 +118,17 @@ class API:
                             bids=[], awards=[], funding_source=None, decision_date=None, decision_body=None)
             text = json.dumps({'contracts': [contract]})
             raw = dict(id='resp_' + str(i), model='gpt-6-luna', status='completed', service_tier='default',
+                       reasoning=row['body']['reasoning'],
                        usage=dict(input_tokens=51, output_tokens=10, input_tokens_details=dict(cached_tokens=0, cache_write_tokens=0),
                                   total_tokens=61),
                        output=[dict(type='message', role='assistant', status='completed',
                                     content=[dict(type='output_text', text=text)])])
+            if not i and self.change == 'effort':
+                raw['reasoning'] = {'effort': 'low'}
+            if not i and self.change == 'missing_effort':
+                raw.pop('reasoning')
+            if not i and self.change == 'ambiguous_text':
+                raw['output'][0]['content'][0]['text'] = '{"contracts":[{}],' + text[1:]
             if not i and self.change == 'empty':
                 raw['output'][0]['content'][0]['text'] = '{"contracts":[{}]}'
             if not i and self.change == 'invalid_enum':
@@ -148,7 +158,12 @@ class API:
             lines[0]['custom_id'] = 'unrelated'
         if self.change == 'unknown':
             lines[0].update(response=None, error=dict(code='server_error'))
-        return httpx.Response(200, text='\n'.join(json.dumps(r) for r in reversed(lines)), request=request)
+        text = '\n'.join(json.dumps(r) for r in reversed(lines))
+        if self.change == 'ambiguous_id':
+            text = text.replace('{"custom_id":', '{"custom_id":"other","custom_id":', 1)
+        if self.change == 'unicode':
+            text = text.replace('"resp_0"', '"resp_0", "metadata": {"label":"one\u2028two\u2029three\u0085"}')
+        return httpx.Response(200, text=text, request=request)
 
 
 def charges(queue):
@@ -202,6 +217,9 @@ def test_restart_pending_and_ordered_import_use_only_openai(queued, conn, monkey
 
 @pytest.mark.parametrize('change,expected', [
     ('file', ['reserved', 'reserved']), ('duplicate', ['reserved', 'reserved']),
+    ('duplicate_output', ['reserved', 'reserved']),
+    ('ambiguous_id', ['reserved', 'reserved']), ('ambiguous_text', ['reported', 'reported']),
+    ('effort', ['reported', 'reported']), ('missing_effort', ['reported', 'reported']),
     ('foreign', ['reserved', 'reserved']), ('truncated', ['reported', 'reported']),
     ('usage', ['reserved', 'reported']), ('unknown', ['reserved', 'reported']),
     ('pending', ['reserved', 'reported']), ('bad_id', ['reported', 'reported']), ('accounting', ['reserved', 'reported']),
@@ -502,3 +520,13 @@ def test_result_hash_cannot_travel_with_a_different_job(queued, conn):
                        WHERE rowid=1""")
     assert queue.collect(conn)['errors']
     assert db.get_extraction(conn, 'my-pdf', EXTRACTOR_VERSION) is None
+
+
+def test_jsonl_records_allow_unicode_line_separators_in_strings(queued, conn):
+    queue, api = queued
+    queue.submit()
+    api.status, api.change = 'completed', 'unicode'
+    assert queue.collect(conn)['cached'] == 1
+    assert charges(queue) == [('reported', 6)] * 2
+    saved = json.loads(db.get_extraction(conn, 'my-pdf', EXTRACTOR_VERSION))
+    assert [c['reference'] for c in saved['contracts']] == ['0', '1']

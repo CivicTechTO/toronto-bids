@@ -414,7 +414,7 @@ class BatchQueue:
         _, lines = self._receipt(remote_id, manifest, store=store)
         return lines
 
-    def _record_openai(self, conn, item, line):
+    def _record_openai(self, conn, item, line, effort):
         from toronto_bids.extract import EXTRACTION_SCHEMA
 
         status = 'uncertain'
@@ -430,7 +430,7 @@ class BatchQueue:
             charge = openai_responses.charge(message, batch=True)
             self.budget.settle(item['reservation'], charge, 'reported', message['usage'], conn=conn)
             status = 'failed'
-            data = openai_responses.parse_response(message, schema=EXTRACTION_SCHEMA)
+            data = openai_responses.parse_response(message, schema=EXTRACTION_SCHEMA, effort=effort)
         except (ValueError, TypeError, AttributeError) as exc:
             conn.execute(f"UPDATE {self._job} SET status=?,error=? WHERE id=?", (status, str(exc), item['job']))
         else:
@@ -447,7 +447,8 @@ class BatchQueue:
         if row['status'] in ('ready', 'failed'):
             return
         if self.provider == 'openai':
-            return self._record_openai(conn, item, line)
+            effort = json.loads(row['body'])['reasoning']['effort']
+            return self._record_openai(conn, item, line, effort)
         result = line.get('result')
         if not isinstance(result, dict):
             conn.execute(f"UPDATE {self._job} SET status='failed',error='Malformed batch result; billing unknown' WHERE id=?", (item['job'],))
