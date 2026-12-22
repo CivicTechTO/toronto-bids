@@ -496,7 +496,7 @@ def _agency_review(corpus, conn, rows, solicitations, buyer_id):
         "tpsb": (partial(tpsb_review.review_contracts, conn=conn), tpsb_review.clean_solicitations),
         "tpa": (partial(tpa_review.review_contracts, conn=conn), tpa_review.clean_solicitations),
         "ep": (partial(ep_review.review_contracts, available=available), ep_review.cleanup_solicitations),
-        "ttc_tmmis": (partial(ttc_tmmis_review.review_contracts, conn=conn, available=available),
+        "ttc_tmmis": (partial(ttc_tmmis_review.review_contracts, conn=conn, buyer_id=buyer_id, available=available),
                       partial(ttc_tmmis_review.cleanup_solicitations, rows=rows)),
     }
     if corpus in reviews:

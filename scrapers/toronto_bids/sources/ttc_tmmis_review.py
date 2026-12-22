@@ -28,6 +28,12 @@ _HYDRO_OFFER = (
     "1143d87cb99f23de9d418c1e004843893aee2b9458398feb1fc9373064d568c9", "ttc_archive_report",
 )
 _HYDRO_REF = "THO2022-00035C"
+_SAP_REF = "P25SY23276"
+_SAP_DATES = ("2023-11-03", "2024-01-29")
+_SAP_APPENDIX = (
+    "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254394.pdf",
+    "5fcc43ba88be599718100eee1199991c245a3d553b3c671f90fd8e6f4828a88b",
+)
 _PRIOR_AWARDS = {
     "S85-45": ("2022-05-18", "$22,500,000.00"),
     "S40-14": ("2023-07-12", "$9,914,055.00"),
@@ -141,7 +147,25 @@ def _bloor_history(conn, contracts, available):
     })
 
 
-def review_contracts(row, contracts, *, conn, available):
+def _sap_reference(conn, buyer_id, contract):
+    # The fairness monitor names this procurement on the cover of Appendix A.
+    # The contract and its four submissions come from the staff report.
+    if not conn.execute(
+        "SELECT 1 FROM background_pdf WHERE url=? AND sha256=? AND kind='agency_board' AND http_status IS NULL",
+        _SAP_APPENDIX,
+    ).fetchone():
+        return
+    dates = contract.get("posted_date"), contract.get("closed_date")
+    prior = conn.execute(
+        "SELECT posted_date, closing_date, source FROM agency_solicitation WHERE buyer_id=? AND native_ref=?",
+        (buyer_id, _SAP_REF),
+    ).fetchone()
+    if dates != _SAP_DATES or (prior and tuple(prior) != (*_SAP_DATES, _SOURCE)):
+        raise RuntimeError(f"Conflicting TTC competition for {_SAP_REF}")
+    contract["reference"] = _SAP_REF
+
+
+def review_contracts(row, contracts, *, conn, available, buyer_id):
     if (row["url"], row["sha256"]) == _CLEANING:
         # Page 3 explicitly mentions Cheema's original bid and identifies TBM
         # as the next lowest bidder. Awards in the two periods have different prices.
@@ -166,7 +190,9 @@ def review_contracts(row, contracts, *, conn, available):
             _approval(contract, doc)
         _submissions(doc, first.get("bids", []))
 
-    if doc == 254422:
+    if doc == 254393:
+        _sap_reference(conn, buyer_id, first)
+    elif doc == 254422:
         if _primary(available, 252205):
             first["awards"] = []
         else:
@@ -281,6 +307,10 @@ def cleanup_solicitations(conn, buyer_id, *, rows):
     aliases = {253379: [1], 254430: [1], 256387: [1], 257222: [1], 258222: [5, 6], 287280: [4, 5]}
     for row in rows:
         doc = _BY_URL.get(row["url"])
+        if doc == 254393:
+            title = cached_contracts(row)[0].get("title")
+            for ref in (row["url"], _SAP_REF):
+                retire_empty_alias(conn, buyer_id, _SOURCE, ref, title, *_SAP_DATES)
         if doc == 260684:
             conn.execute(
                 """UPDATE agency_solicitation AS s SET status=NULL

@@ -4,6 +4,10 @@ The [historical review](issue-382-ttc.md) and the current Board reports overlap.
 
 Two full passes over the December 17 archive, both populated and starting from empty current Board tables, produced **60 solicitations, 40 bid observations and 61 awards or changes** under `ttc_tmmis_board`. Seventeen rows retain both the decision URL and supporting report URL. Eight competitions link to their MERX notice. The earlier 72 award rows included repeats, unnamed allocations and forecasts.
 
+The December 22 replay identifies **P25SY23276** for item 2025.TTC3.16. The [staff report, page 8](https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254393.pdf#page=8) describes the Bonfire and MERX posting. The [fairness monitor’s appendix, pages 1 and 4–7](https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254394.pdf#page=1) gives the RFP number and the same November 3, 2023 issue date and January 29, 2024 closing date. The times differ within the appendix, so the review uses dates only.
+
+Two runs of `backfill_from_extraction(conn, "ttc_tmmis")` on each December 22 copy moved one solicitation, four unpriced submissions and one award from the staff PDF key to the RFP number. The Deloitte amount, supplier links, source URLs and portal listings stayed unchanged. If the appendix is unavailable or its digest changes, the report remains the key.
+
 | Item | Staff PDF | Decision and treatment |
 | --- | --- | --- |
 | [2025.TTC1.7](https://secure.toronto.ca/council/agenda-item.do?item=2025.TTC1.7) | [252232](https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-252232.pdf) | Jan 27 ¶1, W45-8 Maystar General Contractors Inc. $25,690,748.88 including all taxes. The separate $8.5 million budget transfer carries no additional award value. |
