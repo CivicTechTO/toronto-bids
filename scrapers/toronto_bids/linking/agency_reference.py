@@ -77,6 +77,20 @@ def normalize_agency_reference(buyer_slug, raw):
     return text.upper()
 
 
+def comparison_reference(buyer_slug, raw):
+    """Recognize possible reposts or overlapping awards without re-keying the source."""
+    if buyer_slug == "exhibition-place" and raw:
+        # The service calls use EXP yyyy-nn or RFP #yyyy-nn. Construction
+        # tenders use EPnnn-yyyy. Keep the printed series distinct.
+        number = re.fullmatch(
+            r"(?:RF[A-Z]+\s+)?(EXP|EP|RF[A-Z]+)\s*#?\s*(\d{3,4})\s*[-–—]\s*(\d{2,4})",
+            raw.strip(), re.I,
+        )
+        if number:
+            return f"{number[1].upper()}{number[2]}-{number[3]}"
+    return normalize_agency_reference(buyer_slug, raw)
+
+
 def report_reference(council_reference, url):
     """Return an uppercase council item reference if present, else the report URL."""
     ref = " ".join((council_reference or "").split()).upper()

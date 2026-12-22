@@ -1,0 +1,438 @@
+# Reviewed Exhibition Place notices and Board reports.
+# Only RFQ 2024-08 lacks a closing date in the Board report. Its full title and call number agree.
+
+[[links]]
+native_ref = "EP101-2023"
+portal_url = "https://explace.bonfirehub.ca/opportunities/62685"
+portal_ref = "EP101-2023"
+portal_title = "Enercare Centre - Cooling Tower Replacement"
+title = "Enercare Centre - Cooling Tower Replacement"
+closing_date = "2023-03-07"
+portal_closing_date = "2023-03-07T17:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-235063.pdf"
+sha256 = "c5878cd823892e5d938b7d76f38abe104c07a8c1436002bb9302329c6ceb495b"
+
+[[links]]
+native_ref = "EP102-2023"
+portal_url = "https://explace.bonfirehub.ca/opportunities/63685"
+portal_ref = "RFT EP102-2023"
+portal_title = "Industry Building Roof Replacement and Mid-Arch Snow Shed Structure Upgrades"
+title = "Industry Building Roof Replacement and Mid-Arch Snow Shed Structure Upgrades"
+closing_date = "2023-03-22"
+portal_closing_date = "2023-03-22T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-236830.pdf"
+sha256 = "ab67c30d7b5d402942888f4f4197f1d89fadda3f527150d28b3467a156a17d41"
+
+[[links]]
+native_ref = "EP103-2023"
+portal_url = "https://explace.bonfirehub.ca/opportunities/63993"
+portal_ref = "RFT EP103-2023"
+portal_title = "Roof Replacement - Food Building"
+title = "Food Building Roof Replacement"
+closing_date = "2023-04-05"
+portal_closing_date = "2023-04-05T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-236829.pdf"
+sha256 = "a138b143ee35956e2fa0a0bb562347a52ee35d33a2dfc94097de08d348f6cd03"
+
+[[links]]
+native_ref = "EP105-2023"
+portal_url = "https://explace.bonfirehub.ca/opportunities/65743"
+portal_ref = "RFT #EP105-2023"
+portal_title = "Relocation of Dufferin Sub-Station"
+title = "Relocation of Dufferin Sub-Station"
+closing_date = "2023-05-16"
+portal_closing_date = "2023-05-16T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-236833.pdf"
+sha256 = "d1ae7f854a8ba6632f627c100b804bfd46b2700bebd830b204db8daca5879833"
+
+[[links]]
+native_ref = "EP104-2023"
+portal_url = "https://explace.bonfirehub.ca/opportunities/66042"
+portal_ref = "EP104-2023"
+portal_title = "Fan Motors Replacement at Enercare Centre - Phase II"
+title = "Replacement of electrical fan motors at Enercare Centre - Phase II"
+closing_date = "2023-05-16"
+portal_closing_date = "2023-05-16T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-238908.pdf"
+sha256 = "18af33f363bd2283252fe4761bedb799d48c4c0afcff13a0290e610530a9bbe4"
+
+[[links]]
+native_ref = "EP107-2023"
+portal_url = "https://explace.bonfirehub.ca/opportunities/67473"
+portal_ref = "RFT #EP107-2023"
+portal_title = "Elevators Modernization - Enercare Centre and Beanfield Centre"
+title = "Modernization of elevator #1 (west) at Enercare Centre and the main entrance elevator (north) at Beanfield Centre"
+closing_date = "2023-06-26"
+portal_closing_date = "2023-06-26T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-238907.pdf"
+sha256 = "8319be96197bfb625e5299d50151b05fa8bb6b4261334a11fe98ec85479b7662"
+
+[[links]]
+native_ref = "EP108-2023"
+portal_url = "https://explace.bonfirehub.ca/opportunities/68008"
+portal_ref = "RFT #EP108-2023"
+portal_title = "Generators Replacement at Mid-Arch and Horse Palace"
+title = "Generators Replacement at Mid-Arch and Horse Palace"
+closing_date = "2023-07-20"
+portal_closing_date = "2023-07-20T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-238904.pdf"
+sha256 = "176a73020cfc6c25964994d55a536b9695bcc41d036fa9a9cb964bc426b77903"
+
+[[links]]
+native_ref = "EP110-2023"
+portal_url = "https://explace.bonfirehub.ca/opportunities/70368"
+portal_ref = "EP110-2023"
+portal_title = "Replacement of Perimeter Fence"
+title = "Replacement of Perimeter Fence at Exhibition Place"
+closing_date = "2023-09-26"
+portal_closing_date = "2023-09-26T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-240943.pdf"
+sha256 = "94c0383b9a9a9c8404bf9a82779885e48bf120d6f8a645bdaaa3cc27a0698062"
+
+[[links]]
+native_ref = "EXP 2023-18"
+portal_url = "https://explace.bonfirehub.ca/opportunities/72263"
+portal_ref = "RFQ #EXP 2023-18"
+portal_title = "Snow Clearing Services"
+title = "Snow clearing services, including snow removal services and snow clearing equipment rental and services"
+closing_date = "2023-11-03"
+portal_closing_date = "2023-11-03T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-241069.pdf"
+sha256 = "64e0721cc9a72a3e2cd40d759c072bdfc6aa65a608a671f4ee1ad4cd4f755f78"
+
+[[links]]
+native_ref = "EP101-2024"
+portal_url = "https://explace.bonfirehub.ca/opportunities/74515"
+portal_ref = "RFT #EP101-2024"
+portal_title = "Relocation and Upgrade of IT Rooms"
+title = "Relocation and Upgrade of IT Rooms at the Enercare Centre"
+closing_date = "2024-01-25"
+portal_closing_date = "2024-01-25T17:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-245157.pdf"
+sha256 = "af5ed9fb3d1e90d7ff542363a8c37eccdc5b5c8f3e3c16fe1db745bcb7109564"
+
+[[links]]
+native_ref = "EP103-2024"
+portal_url = "https://explace.bonfirehub.ca/opportunities/76282"
+portal_ref = "EP103-2024"
+portal_title = "Centennial Square Installation of Indigenous Feature Wall"
+title = "Centennial Square Installation of Indigenous Feature Wall"
+closing_date = "2024-03-05"
+portal_closing_date = "2024-03-05T17:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-245199.pdf"
+sha256 = "5cb61bf1c7d4343b2ec6f45fbbf1440733e2ed132df60101f815b51c0179037f"
+
+[[links]]
+native_ref = "EP102-2024"
+portal_url = "https://explace.bonfirehub.ca/opportunities/76822"
+portal_ref = "EP102-2024"
+portal_title = "Rehabilitation of Concrete Floor at Hall C - Enercare Centre"
+title = "Rehabilitation of Concrete Floor - Hall 'C', Enercare Centre"
+closing_date = "2024-03-22"
+portal_closing_date = "2024-03-22T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-244900.pdf"
+sha256 = "c7f9f8c4873b72e28326cec05f36d9bd04a04a6d834ffa42d480ef9ed7e28a4e"
+
+[[links]]
+native_ref = "EP105-2024"
+portal_url = "https://explace.bonfirehub.ca/opportunities/77554"
+portal_ref = "EP105-2024"
+portal_title = "Lighting Retrofit at Food Building"
+title = "Lighting Retrofit at the Food Building"
+closing_date = "2024-04-02"
+portal_closing_date = "2024-04-02T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-244923.pdf"
+sha256 = "1e0caa7ed867c919162e1c97002666b661fa6585fd96d36e8f8da8074d807e77"
+
+[[links]]
+native_ref = "CONTRACT NO. 24-075-47521 (EPRFQ-2024-20138151)"
+portal_url = "https://explace.bonfirehub.ca/opportunities/77601"
+portal_ref = "EPRFQ 2024-20138151"
+portal_title = "BAS Johnson Controls System N2 Upgrade"
+title = "Supply and Install of BAS Johnson Controls Metasys BACnet System N2 Upgrade and VFD Integration at Enercare Centre"
+closing_date = "2024-04-02"
+portal_closing_date = "2024-04-02T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-244855.pdf"
+sha256 = "0e716c710cf0eff6a221f7b1e42d605ead188e39fef2b2c71a68cf33fa4c3de4"
+
+[[links]]
+native_ref = "EP104-2024"
+portal_url = "https://explace.bonfirehub.ca/opportunities/77729"
+portal_ref = "EP104-2024"
+portal_title = "Enercare Centre Replacement of Various Lower Roof Sections"
+title = "Replacement of Various Lower Roof Sections - Enercare Centre"
+closing_date = "2024-04-09"
+portal_closing_date = "2024-04-09T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-244929.pdf"
+sha256 = "3546127048cf6fba86d0013fc58700af5c1ab418fa3572a0ee46d658b85913a9"
+
+[[links]]
+native_ref = "EP106-2024"
+portal_url = "https://explace.bonfirehub.ca/opportunities/78991"
+portal_ref = "EP106-2024"
+portal_title = "Lighting Upgrades on Exhibition Place Grounds"
+title = "Lighting Upgrades on Exhibition Place Grounds"
+closing_date = "2024-05-10"
+portal_closing_date = "2024-05-10T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-245978.pdf"
+sha256 = "f3befc0d13502c390fba2ba1aba18930b148358e6b9f0a8950e1c9b713394e93"
+
+[[links]]
+native_ref = "EP107-2024"
+portal_url = "https://explace.bonfirehub.ca/opportunities/81368"
+portal_ref = "EP107-2024"
+portal_title = "Beanfield Centre - Ballroom Lighting Upgrade"
+title = "Beanfield Centre ballroom lighting upgrade"
+closing_date = "2024-07-12"
+portal_closing_date = "2024-07-12T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-249223.pdf"
+sha256 = "9af6c7d9790f51f5298b6f74054d1080cd17200e6e326e192075cb44002b5163"
+
+[[links]]
+native_ref = "EP108-2024"
+portal_url = "https://explace.bonfirehub.ca/opportunities/82175"
+portal_ref = "EP108-2024"
+portal_title = "High Voltage Feeders - A32T and A33T Replacement"
+title = "High Voltage Feeders A32T and A33T Replacement"
+closing_date = "2024-08-06"
+portal_closing_date = "2024-08-06T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-249224.pdf"
+sha256 = "510dde35ab91e8d5e490117f0115d4365c4ab0365857d4f626b2b6e1ca9b2cf2"
+
+[[links]]
+native_ref = "EP110-2024"
+portal_url = "https://explace.bonfirehub.ca/opportunities/84170"
+portal_ref = "EP110-2024"
+portal_title = "Renovations to Security Office - REPOST"
+title = "Renovations within the Security Control Room Office areas"
+closing_date = "2024-10-03"
+portal_closing_date = "2024-10-03T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-249268.pdf"
+sha256 = "954c64c66c8f710b544af179b67d12ee51e2d9699d51a267671f0b036c3a2764"
+
+[[links]]
+native_ref = "RFQ 2024-08"
+portal_url = "https://explace.bonfirehub.ca/opportunities/87356"
+portal_ref = "RFQ 2024-08"
+portal_title = "Asphalt and Concrete Repair Services"
+title = "Asphalt and Concrete Repair Services"
+closing_date = "2025-01-08"
+portal_closing_date = "2025-01-08T17:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-252590.pdf"
+sha256 = "d1e2b5b1a71e88429f9f9fc5901b1fa046177e86c968f7d821d02fc9c746ab51"
+missing_board_date = true
+
+[[links]]
+native_ref = "EP101-2025"
+portal_url = "https://explace.bonfirehub.ca/opportunities/88471"
+portal_ref = "EP101-2025"
+portal_title = "Emergency Generator Replacement at General Services Building"
+title = "Emergency Generator Replacement at General Services Building"
+closing_date = "2025-02-10"
+portal_closing_date = "2025-02-10T17:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-254502.pdf"
+sha256 = "3d32af5381b9bb44d440340ac81e7eda63f3ca74c4b091f9db61e5733cc92e37"
+
+[[links]]
+native_ref = "EP102-2025"
+portal_url = "https://explace.bonfirehub.ca/opportunities/90289"
+portal_ref = "EP102-2025"
+portal_title = "Horse Palace - Riding Ring Upgrade"
+title = "Horse Palace Riding Ring Upgrade"
+closing_date = "2025-03-20"
+portal_closing_date = "2025-03-20T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-254560.pdf"
+sha256 = "5ebb13649b58c1bb833db915e66c8dc528ccb5f99c662250dc7abf6e0476da94"
+
+[[links]]
+native_ref = "EP104-2025"
+portal_url = "https://explace.bonfirehub.ca/opportunities/90859"
+portal_ref = "EP104-2025"
+portal_title = "HVAC Upgrades at General Service Building"
+title = "HVAC Upgrades at the General Services Building"
+closing_date = "2025-03-31"
+portal_closing_date = "2025-03-31T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-254561.pdf"
+sha256 = "d4ba80d0a3aabdbca0d4395546886faf7f879c71a13a56cdc32fef0b5f9cd872"
+
+[[links]]
+native_ref = "EP103-2025"
+portal_url = "https://explace.bonfirehub.ca/opportunities/90856"
+portal_ref = "EP103-2025"
+portal_title = "FREIGHT ELEVATOR MODERNIZATION AND MACHINE ROOM STRUCTURAL REHABILITATION AT AUTOMOTIVE BUILDING"
+title = "Freight elevator modernization and machine room structural rehabilitation at the Automotive Building"
+closing_date = "2025-04-08"
+portal_closing_date = "2025-04-08T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-255891.pdf"
+sha256 = "9fe721c212a6dae2813e326efc912ab7f46391a2a526d37882d743e13e6845c9"
+
+[[links]]
+native_ref = "EP107-2025"
+portal_url = "https://explace.bonfirehub.ca/opportunities/91217"
+portal_ref = "EP107-2025"
+portal_title = "High Voltage Feeders Replacement"
+title = "High Voltage Feeders A34T and A35T West Replacement at Exhibition Place"
+closing_date = "2025-04-08"
+portal_closing_date = "2025-04-08T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-254543.pdf"
+sha256 = "901b31f0fa2d7f3a2305378aba29360191efc0427f9f5260428f3f107a0c4629"
+
+[[links]]
+native_ref = "EP106-2025"
+portal_url = "https://explace.bonfirehub.ca/opportunities/91423"
+portal_ref = "EP106-2025"
+portal_title = "Enercare Centre Roof Rehabilitation"
+title = "Enercare Centre Roof Rehabilitation"
+closing_date = "2025-04-16"
+portal_closing_date = "2025-04-16T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-254716.pdf"
+sha256 = "4a6c7c25b1d034fcd954021941a2ea2c83f6a277bd3408f90db0757dfb4270ae"
+
+[[links]]
+native_ref = "EP109-2025"
+portal_url = "https://explace.bonfirehub.ca/opportunities/93834"
+portal_ref = "EP109-2025"
+portal_title = "Coliseum Complex - Walkways, Driveways and Masonry Rehabilitation"
+title = "Coliseum Complex Walkways, Driveways, and Masonry Rehabilitation"
+closing_date = "2025-06-19"
+portal_closing_date = "2025-06-19T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-258286.pdf"
+sha256 = "c57ba7b7db7213c3a34a6a5e70971db0063b140bb04703c42a39664fe930206c"
+
+[[links]]
+native_ref = "EP110-2025"
+portal_url = "https://explace.bonfirehub.ca/opportunities/95318"
+portal_ref = "EP110-2025"
+portal_title = "Lighting Upgrades - Exhibition Place"
+title = "Lighting Upgrade at the Princes' Gates and Automotive Building"
+closing_date = "2025-07-24"
+portal_closing_date = "2025-07-24T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-258288.pdf"
+sha256 = "4b2bab83403e42791fefc3abafcee8a45f0e15852a1d9a073cd3ce851fa1cda7"
+
+[[links]]
+native_ref = "#EXP2025-08"
+portal_url = "https://explace.bonfirehub.ca/opportunities/96015"
+portal_ref = "EXP2025-08"
+portal_title = "Soft Drink Sponsor"
+title = "Exclusive soft drink sponsorship and supply agreement for Exhibition Place, including Enercare Centre and the Automotive Building"
+closing_date = "2025-08-18"
+portal_closing_date = "2025-08-18T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-258606.pdf"
+sha256 = "9d82c5b5f6a8ea7baaf227738d21c114de2ab5580c52ac5fdfb495ca2167ed9d"
+
+[[links]]
+native_ref = "EP105-2025"
+portal_url = "https://explace.bonfirehub.ca/opportunities/100241"
+portal_ref = "EP105-2025"
+portal_title = "Structural, IT Infrastructure and Electrical Upgrades - Administration Building"
+title = "Structural, IT infrastructure, and electrical upgrades at the Administration Building"
+closing_date = "2026-01-22"
+portal_closing_date = "2026-01-22T17:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ep/bgrd/backgroundfile-284176.pdf"
+sha256 = "1764d5c813723f61b2d2786dd84eee7fded702d572ba7d041b55b588553769a0"
+
+[[links]]
+native_ref = "EP101-2026"
+portal_url = "https://explace.bonfirehub.ca/opportunities/101155"
+portal_ref = "EP101-2026"
+portal_title = "Upgrade Salons 103,105,109 and 110 - Enercare Centre"
+title = "Upgrade Salons 103, 105, 109, and 110 at the Enercare Centre"
+closing_date = "2026-02-19"
+portal_closing_date = "2026-02-19T17:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ep/bgrd/backgroundfile-285780.pdf"
+sha256 = "3e1f735aeb54942b7c085381410568ee3fddd74c9982ef23f1b6a45db02c3cca"
+
+[[links]]
+native_ref = "EP102-2026"
+portal_url = "https://explace.bonfirehub.ca/opportunities/102473"
+portal_ref = "EP102-2026"
+portal_title = "High Voltage Feeders  A34T AND A35T Central Replacement"
+title = "Replacement of high voltage feeders (cables) A34T and A35T central at Exhibition Place"
+closing_date = "2026-02-26"
+portal_closing_date = "2026-02-26T17:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ep/bgrd/backgroundfile-285733.pdf"
+sha256 = "cb8358f100627133fd12de93ea9dbcd8ca15730622bdb85e78e52c25c1760d2c"
+
+[[links]]
+native_ref = "EP104-2026"
+portal_url = "https://explace.bonfirehub.ca/opportunities/103455"
+portal_ref = "EP104-2026"
+portal_title = "Roof Replacements - Horse Palace and Vehicle Maintenance Garage"
+title = "Horse Palace East Roof Replacement and Vehicle Maintenance Garage Roof Replacement"
+closing_date = "2026-03-24"
+portal_closing_date = "2026-03-24T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ep/bgrd/backgroundfile-285781.pdf"
+sha256 = "54322a2d4a842e0374c63d6d6e3310277eb353d8c4d9be4bc08e22632d903a8f"
+
+[[links]]
+native_ref = "EP108-2026"
+portal_url = "https://explace.bonfirehub.ca/opportunities/106552"
+portal_ref = "EP108-2026"
+portal_title = "Concrete Replacement at Coca-Cola Coliseum"
+title = "Concrete Replacement outside of the Coca-Cola Coliseum"
+closing_date = "2026-06-03"
+portal_closing_date = "2026-06-03T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ep/bgrd/backgroundfile-287823.pdf"
+sha256 = "d0fa413335db200c98fc42a7b5675e30f247c6b474c70ea74097252f557d7558"
+
+[[links]]
+native_ref = "EP107-2026"
+portal_url = "https://explace.bonfirehub.ca/opportunities/106440"
+portal_ref = "EP107-2026"
+portal_title = "Security System Upgrades"
+title = "Security system upgrades grounds-wide at Exhibition Place"
+closing_date = "2026-06-05"
+portal_closing_date = "2026-06-05T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ep/bgrd/backgroundfile-287887.pdf"
+sha256 = "b2f226740358079eaec1da7b2e800e3d52474fae8de4bb22553a6c65d9b11839"
+
+[[links]]
+native_ref = "EP109-2026"
+portal_url = "https://explace.bonfirehub.ca/opportunities/112115"
+portal_ref = "EP 109-2026"
+portal_title = "Lighting Upgrade - Princes' Gate"
+title = "Lighting Upgrades at Princes' Gates"
+closing_date = "2026-10-27"
+portal_closing_date = "2026-10-27T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2027/ep/bgrd/backgroundfile-291419.pdf"
+sha256 = "1afbe4d211dd256f49a15b14e6767ce3a0de1ffab566cdf86f767a32e14c15f7"
+
+# Each closing day below has one notice and one Board competition for that
+# service. The reports give no competition number. Keep their original keys.
+
+# 2023.EP4.14, p. 2. Eight submissions for professional security services.
+[[links]]
+native_ref = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-236842.pdf"
+portal_url = "https://explace.bonfirehub.ca/opportunities/65245"
+portal_ref = "RFP #2023-01"
+portal_title = "Security Services"
+title = "Security Services for Vehicle Marshalling and Events"
+closing_date = "2023-04-27"
+portal_closing_date = "2023-04-27T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-236842.pdf"
+sha256 = "35781903e7ba682cdccfc790bd04be36538b6ef29fe166b13b6a98e0e38d2757"
+
+# 2025.EP18.10, pp. 1 and 3. ShowTech is the successful proponent.
+[[links]]
+native_ref = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-258607.pdf"
+portal_url = "https://explace.bonfirehub.ca/opportunities/96351"
+portal_ref = "EXP 2025-09"
+portal_title = "Electrical, Mechanical and Exhibitor Services"
+title = "Agreement for the Provision of Electrical and Mechanical Show Services for Events and Exhibitor Administrative Services at Exhibition Place"
+closing_date = "2025-08-25"
+portal_closing_date = "2025-08-25T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ep/bgrd/backgroundfile-258607.pdf"
+sha256 = "53dc84e9f6f6e3446211550b84538f42e5dcd0cec0eeb98d5af38e0165fdc995"
+
+# 2026.EP25.3, p. 2. Five proposals for strategic planning facilitation.
+[[links]]
+native_ref = "https://www.toronto.ca/legdocs/mmis/2026/ep/bgrd/backgroundfile-290544.pdf"
+portal_url = "https://explace.bonfirehub.ca/opportunities/105236"
+portal_ref = "EXP2026-02"
+portal_title = "Facilitator Consultant for Strategic Plan Development"
+title = "Consultant to facilitate and lead the strategic planning process (2027-2031 Strategic Plan)"
+closing_date = "2026-04-30"
+portal_closing_date = "2026-04-30T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ep/bgrd/backgroundfile-290544.pdf"
+sha256 = "e2960449cd803f1e48cddbcb47a7705d5063410cfbf8d57d9189cfe927eda107"

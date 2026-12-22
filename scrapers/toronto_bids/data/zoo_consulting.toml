@@ -1,0 +1,134 @@
+# City of Toronto consulting expenditure registers. Each line gives the year,
+# physical worksheet row, printed contract or PO cell, consultant, scope,
+# primary evidence key and (for PDFs) physical page. Column J is expenditure.
+# The workbook audit preserves one order group when several numbers share a cell.
+orders = [
+    [2012, 22, "PO0037730 PO0036203 PO0035971 PO0038606", "CLR Design Inc.", "Tundra Trek closeout and North Zoo Site redevelopment advice", "2012-2016"],
+    [2012, 97, "PO0037612 PO0036090 PO0037553", "MMM Group", "Accessibility compliance recommendations, drawings and costing", "2012-2016"],
+    [2013, 85, "PO0045050", "Human Capital Investment Consulting", "Pay Equity Plan retroactive pay review", "2012-2016"],
+    [2014, 92, "PO0050463", "Lord Cultural Resources", "Preparation of the 2015 five-year strategic plan", "2012-2016"],
+    [2018, 134, "PO0072087", "Stephenson Engineering Ltd", "Bridge structural review for attachment of a banner", "134387", 11],
+    [2018, 311, "PO0071197, PO0072982, PO0074219", "IRC Building Sciences Group Inc.", "Member and Guest Services building roof rehabilitation consulting", "134388", 12],
+    [2019, 183, "PO0074700", "Verita HR Services", "Employee engagement survey for 2018", "157703", 22],
+    [2019, 184, "PO0077324", "Zoo Advisors LLC", "Five-year strategic plan for wildlife care and conservation", "157703", 22],
+    [2019, 185, "PO0077421", "Verita HR Services", "Employee engagement survey for 2019", "157703", 22],
+    [2019, 437, "PO0079301", "WSP Canada Group Ltd.", "Site services study and repair recommendations", "157704", 22],
+    [2020, 187, "PO0081828", "Environics Lipkin Incorporated", "CEO leadership coaching and Leadership Circle 360 profile", "168310", 28],
+    [2020, 188, "PO0084394", "WSP Canada Inc.", "Technology transformation and innovation master plan", "168310", 28],
+    [2020, 423, "PO0083529", "Grounded Engineering", "Geotechnical investigation for the Conservation Campus", "168311", 32],
+    [2020, 424, "PO0082556", "H.H. Angus & Associates Ltd.", "Gorilla holding doors technology assessment", "168311", 32],
+    [2020, 425, "PO0082487", "Moon-Matz Ltd.", "Polar bear life support system design to accommodate the walrus", "168311", 32],
+    [2020, 426, "PO0081924", "Read Jones Christoffersen Ltd.", "Valley Halla foundation repair and waterproofing design", "168311", 32],
+    [2020, 427, "PO0082828", "TSS Building Science Inc.", "Roof design and tendering for Giraffe House, Education and Canopy Classroom", "168311", 32],
+    [2022, 250, "PO0091541", "KRCMar Surveyors", "Conservation Campus design planning", "2022-2023"],
+    [2022, 253, "PO0086934", "Holman Exhibits Limited", "Outdoor orangutan exhibit graphics and interpretive installations", "2022-2023"],
+    [2023, 234, "PO0096412", "Green Pl Inc.", "Net Zero Transmission consultancy", "2022-2023"],
+    [2023, 235, "PO78770", "Digonex Technologies Inc", "Dynamic pricing consultancy", "2022-2023"],
+    [2023, 236, "PO0097208", "Plural Works Inc", "First-quarter division head facilitation", "2022-2023"],
+    [2023, 523, "PO0095013", "Safe Roads Engineering", "Perimeter fence design planning", "2022-2023"],
+    [2023, 524, "P00084209", "Kuntz Forestry Consulting", "Conservation Campus design planning", "2022-2023"],
+    [2023, 526, "PO0097041", "LEA Consulting Ltd", "Conservation Campus design planning", "2022-2023"],
+    [2023, 527, "PO0099314", "AEL Environment", "Conservation Campus design planning", "2022-2023"],
+    [2023, 536, "PO0094335", "VE Collective Inc", "Design for relocation of buried utilities away from erosion hazards", "2022-2023"],
+    [2024, 306, "PO107486", "Henry Kortekaas & Associates Inc", "Architectural design for landscaping", "2024"],
+    [2024, 311, "PO0076278", "Julius Horvath Architect Inc", "Washroom renovation design planning", "2024"],
+    [2024, 584, "PO111054", "LAURENT LOCQUET VETERINARY CONSULTANCY BV (LTD)", "Veterinary consultancy", "2024"],
+    [2024, 585, "PO106721", "SPECIES 360", "Great Apes and Big Cat Research Project", "2024"],
+    [2024, 586, "PO109342", "SPECIES 360", "ZIMS Biobank Project", "2024"],
+    [2024, 588, "PO0091070", "Plural Works Inc", "Empowered Decision Making", "2024"],
+    [2025, 276, "PO117284", "Coolearth Architecture Inc", "RFP-38 design of the orangutan indoor habitat", "2025"],
+    [2025, 282, "PO113599", "TSS Building Science Inc", "RFP-19 consulting engineering for gorilla habitat viewing window replacement", "2025"],
+    [2025, 283, "PO114337", "WSP Canada Inc.", "Hyena and jaguar boardwalk and outlook design and construction support", "2025"],
+    [2025, 590, "PO109827", "GEI Consultants Canada Ltd.", "Design for the Africa Restaurant basement staff room and office", "2025"],
+    [2025, 591, "PO112771", "Kuntz Forestry Consulting Inc", "Hyena roof arborist report, tree inventory and preservation plan", "2025"],
+    [2025, 593, "PO112330", "TSS Building Science Inc", "Basement leak investigation", "2025"],
+    [2025, 594, "PO113284", "Stephenson Engineering Ltd", "Bridge condition assessment", "2025"],
+    [2025, 595, "PO115301", "Pinpoint Engineering", "Stores mezzanine inspection and report", "2025"],
+    [2025, 608, "PO113017", "Mimeri Investments Ltd (Radiant)", "RFP #26 executive coaching", "2025"],
+    [2025, 614, "PO1140304", "Four Directions of Conservation Consulting Services", "Indigenous advisory services", "2025"],
+    [2025, 615, "PO111919", "GREGG BROWN LEARNING SOLUTIONS", "Speaking consultant", "2025"],
+    [2025, 620, "PO113091", "Donald Enright", "SWIP presentation", "2025"],
+]
+
+# Report URL and SHA-256. Workbooks are named for their coverage years.
+[files]
+2012-2016 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/09ded087-6958-4487-81b4-33e1e4ce1954/download/2012-2016-consulting-database-xlsx.xlsx",
+    "2028ebf259291590e18c7a60f701e43cf76106637df148e8ed86242367a7ad08",
+]
+2017-2021 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/8e5bde15-436d-45d7-b9a9-ad28992b12f2/download/2017-2021-consulting-database-xlsx.xlsx",
+    "c0c410da83ae328be78759a3293d29712d53da40d3c5c6d5d6d097c588f4c067",
+]
+2022-2023 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/e5aedced-8db9-429c-9cb4-c01cf1393160/download/2022-2023-consulting-database-xlsx.xlsx",
+    "de62ea9ec9e1fc8ab0c3f6818a1a4743c10f276a611ce425c321bd9747a4b5b1",
+]
+2024 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/8f0725a9-8010-464a-925e-0208b5151a8d/download/2024-consulting-database-xlsx.xlsx",
+    "ab5c801466f8bbd8d7946fd12a5d75259eb67112a347ca55a76b66dd2d4d6207",
+]
+2025 = [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/91cf5765-3d3f-4d55-9eea-acb1d4222928/resource/52eea9e1-444c-490a-b5a6-28007d47373c/download/2025-consulting-database-xlsx.xlsx",
+    "e0ae983f53343c96ea5b4178ff41ef7c272ace11ecc05e2f790f0cdfa40d80ea",
+]
+134387 = [
+    "https://www.toronto.ca/legdocs/mmis/2019/gl/bgrd/backgroundfile-134387.pdf",
+    "8420ecd5fb2e7c42314febdb0a50b8abfc5a199110f162194d1d4a40c0b68cac",
+]
+134388 = [
+    "https://www.toronto.ca/legdocs/mmis/2019/gl/bgrd/backgroundfile-134388.pdf",
+    "f97669f35cd2164a0b38917093aa2d299285a1b975bd79c983ddcfd2559048b8",
+]
+157703 = [
+    "https://www.toronto.ca/legdocs/mmis/2020/gl/bgrd/backgroundfile-157703.pdf",
+    "649ec46a0beeeeaa385f0fb071ec3a7c0f37177532e4cf715af03456f5101322",
+]
+157704 = [
+    "https://www.toronto.ca/legdocs/mmis/2020/gl/bgrd/backgroundfile-157704.pdf",
+    "2d5f63a82e9b0d0ec7d4b8ba46a6ac0672a63116aaefe3e537b8ef1186fe9c61",
+]
+168310 = [
+    "https://www.toronto.ca/legdocs/mmis/2021/gl/bgrd/backgroundfile-168310.pdf",
+    "56d07302995c0598e4281b4c865fcf86d0f9125b0af4f2f0bbbad01c83b47106",
+]
+168311 = [
+    "https://www.toronto.ca/legdocs/mmis/2021/gl/bgrd/backgroundfile-168311.pdf",
+    "db9d482d8f88f5b3ed8a6b0cea4f7f8acd76475e4828483a7e130ae763607041",
+]
+
+# Independent Zoo identification required for these two orders.
+[board]
+PO0077324 = [
+    "https://www.toronto.ca/legdocs/mmis/2020/zb/bgrd/backgroundfile-145416.pdf",
+    "c619ab9225ea0caed74f148632f09852faf7d3e5c3ed5ed5a5b292e4de1471c1",
+]
+PO0084394 = [
+    "https://www.toronto.ca/legdocs/mmis/2022/zb/bgrd/backgroundfile-221853.pdf",
+    "c503b62a6651b31a68ac3fecec4e077aae614629346b3ce61265032b7aa0f92d",
+]
+
+# Archived URL, printed reference, title, publication time and deadline.
+# Red panda is a distinct 2023 procurement using the same number as the 2025 order.
+[notices]
+PO117284 = [
+    "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/1a1fa5bd-a0fa-4439-b344-49b601da9ba8",
+    "RFP-38",
+    "RFP-38 - DESIGN AND CONSTRUCTION CONTRACT ADMINISTRATION FOR THE ORANGUTAN INDOOR HABITAT PROJECT",
+    "2025-09-19T19:25:00+00:00",
+    "2025-10-14T16:00:00+00:00",
+]
+PO113017 = [
+    "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/5dfec89e-d9b8-450d-b53c-04f793b454ef",
+    "RFP 26",
+    "RFP 26 - RECRUITMENT OF EXECUTIVE LEADERSHIP COACH ",
+    "2024-11-04T22:00:00+00:00",
+    "2024-11-29T17:00:00+00:00",
+]
+red-panda = [
+    "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/a473020d-b414-40af-b2ca-6da39c321764",
+    "RFP-38",
+    "RFP-38 - DESIGN CONSULTING AND CONSTRUCTION CONTRACT ADMINISTRATION FOR RED PANDA HABITAT PROJECT",
+    "2023-09-01T04:03:00+00:00",
+    "2023-09-19T16:00:00+00:00",
+]
