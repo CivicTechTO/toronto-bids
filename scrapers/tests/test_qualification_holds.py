@@ -196,6 +196,34 @@ def test_supplemental_review_cannot_hide_lost_or_new_flags(conn, records, proble
         audit.remaining(rows, records[1], report)
 
 
+def test_housing_supplement_covers_only_open_positions_and_checks_companion_pages():
+    earlier = audit.load_count_reviews([SCRIPT.with_name(f"runtime-count-reviews-2026-12-{d}.json")
+                                        for d in (17, 18, 22)])
+    inventory = audit.register()
+    holds = {row["review_key"]: (url, row["contract_index"])
+             for url, document in inventory.items() for row in document.get("holds", [])
+             if row["organization"] == "Toronto Community Housing"}
+    proofs = {}
+    reviewed = audit.housing_reviews()
+    audit.add_housing_pages(proofs, reviewed)
+    assert len(reviewed) == 40 and reviewed.keys().isdisjoint(earlier)
+    assert sum("vendor_column" in item for item in reviewed.values()) == 38
+    for key, review in reviewed.items():
+        assert holds[key] == (review["url"], review["contract_index"])
+        assert review["disposition"] == "published_subset" and review["flag"]["actual"] == 1
+        assert review["named_bidder"] and review["scope"] and review["reason"]
+        for source in (review, review.get("supporting_report")):
+            if source:
+                pages = proofs[source["document_sha256"]]["passages"]
+                quotes = zip(source["evidence_pages"], source["evidence"], strict=True)
+                assert all((page, " ".join(text.split())) in pages for page, text in quotes)
+    assert len(proofs) == 7 and sum(len(d["passages"]) for d in proofs.values()) == 136
+    before = audit.inventory(inventory, earlier)
+    after = audit.inventory(inventory, earlier | reviewed)
+    extra, = after.keys() - before.keys()
+    assert extra in proofs and "lga_change_order" in after[extra][0]
+
+
 def test_december_supplement_covers_only_bound_holds_without_replacing_earlier_decisions():
     earlier = audit.load_count_reviews([SCRIPT.with_name(f"runtime-count-reviews-2026-12-{d}.json")
                                         for d in (17, 18)])
