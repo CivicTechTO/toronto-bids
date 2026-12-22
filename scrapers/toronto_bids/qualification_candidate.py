@@ -147,15 +147,21 @@ submitted price.
 """
 
 
-def candidate_request(text, *, model=DEFAULT_MODEL, effort='high'):
+def candidate_request(text, *, model=None, effort='high', provider='anthropic'):
     """Build an isolated, separately versioned candidate request with bid price evidence."""
-    request = extraction_request(text, model=model, effort=effort)
+    from toronto_bids import openai_responses
+
     marker = 'DOCUMENT TEXT:\n\n'
     original = build_prompt('')
     assert original.endswith(marker)
-    request['messages'][0]['content'][0]['text'] = (
-        original.removesuffix(marker) + CANDIDATE_CLARIFICATIONS + marker
-    )
+    prefix = original.removesuffix(marker) + CANDIDATE_CLARIFICATIONS + marker
+    if provider == 'openai':
+        return openai_responses.request_body(text, prefix=prefix, schema=CANDIDATE_SCHEMA,
+                                            model=model or openai_responses.MODEL, effort=effort)
+    if provider != 'anthropic':
+        raise ValueError('Unknown trial provider')
+    request = extraction_request(text, model=model or DEFAULT_MODEL, effort=effort)
+    request['messages'][0]['content'][0]['text'] = prefix
     request['output_config']['format']['schema'] = copy.deepcopy(CANDIDATE_SCHEMA)
     return request
 
@@ -393,7 +399,7 @@ def validate_candidate_extraction(extraction, source_text, *, price_rule=BID_ROW
 
 
 def prepare_candidate_campaign(cohort_path, output_dir, *, campaign_id, prior_cohorts=(),
-                               model=DEFAULT_MODEL, effort='high'):
+                               model=None, effort='high', provider='anthropic'):
     """Offline preparation for a separately versioned evidence-backed candidate campaign."""
     cohort_path, output_dir = Path(cohort_path), Path(output_dir)
     cohort = load_cohort(cohort_path)
@@ -416,15 +422,19 @@ def prepare_candidate_campaign(cohort_path, output_dir, *, campaign_id, prior_co
     if held_out_text_hashes & prior_text_hashes:
         raise ValueError('Held-out new-corpora source duplicates a prior cohort input')
 
+    def build(text):
+        return candidate_request(text, model=model, effort=effort, provider=provider)
+
+    sample_request = build('')
     runs_dir = output_dir / 'runs'
     run_paths = prepare_trials(
         cohort_path,
         runs_dir,
         campaign_id=campaign_id,
-        request_factory=lambda text: candidate_request(text, model=model, effort=effort),
+        request_factory=build, provider=provider,
     )
-    sample_request = candidate_request('', model=model, effort=effort)
-    prefix = sample_request['messages'][0]['content'][0]['text']
+    prefix = (sample_request['input'] if provider == 'openai'
+              else sample_request['messages'][0]['content'][0]['text'])
     manifest = {
         'id': campaign_id,
         'cohort_sha256': digest(cohort_path.read_bytes()),
@@ -434,7 +444,8 @@ def prepare_candidate_campaign(cohort_path, output_dir, *, campaign_id, prior_co
         'prompt_version': 'eval-' + digest(prefix.encode())[:12],
         'clarifications_sha256': digest(CANDIDATE_CLARIFICATIONS.encode()),
         'schema_sha256': identity(CANDIDATE_SCHEMA),
-        'model': model,
+        'provider': provider,
+        'model': sample_request['model'],
         'effort': effort,
         'modes': ['sync', 'batch'],
         'repeats': 2,
@@ -547,7 +558,8 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
                 validated_rows.append(observation)
                 continue
             p = attempt['provenance']
-            if (p.get('mode') != mode or p.get('model') != manifest['model'] or p.get('effort') != manifest['effort']
+            if (p.get('provider', 'anthropic') != manifest.get('provider', 'anthropic')
+                    or p.get('mode') != mode or p.get('model') != manifest['model'] or p.get('effort') != manifest['effort']
                     or p.get('prompt_version') != manifest['prompt_version']
                     or p.get('schema_sha256') != manifest['schema_sha256']):
                 raise ValueError('Trial configuration differs from frozen candidate manifest')

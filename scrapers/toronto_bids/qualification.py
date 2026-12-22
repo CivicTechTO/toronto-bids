@@ -256,6 +256,23 @@ def load_cohort(path):
     return cohort
 
 
+def verify_openai_request(p, *, text=None):
+    """Bind a direct Responses body to a reviewed profile before dispatch and scoring."""
+    from toronto_bids import openai_responses
+    from toronto_bids.qualification_candidate import candidate_request
+
+    request = p["request"]
+    if text is None:
+        text = request.get("input", "").removeprefix(request_prompt_prefix(p))
+    expected = candidate_request(text, provider='openai', model=p["model"], effort=p["effort"])
+    if (p.get("provider") != "openai" or p["model"] != openai_responses.MODEL
+            or request_prompt_prefix(p) + text != request.get("input")
+            or digest(text.encode()) != p["text_sha256"]
+            or identity(request) != p["request_sha256"] or identity(expected) != p["request_sha256"]
+            or identity(expected["text"]["format"]["schema"]) != p["schema_sha256"]):
+        raise ValueError("Prepared OpenAI request changed; create a new trial")
+
+
 def _provenance(doc, attempt, extraction, text):
     """Unknown historical request identities remain unknown, never reconstructed as proof."""
     p = attempt.get("provenance", {})
@@ -270,7 +287,13 @@ def _provenance(doc, attempt, extraction, text):
         issues.append("unknown execution mode")
     if p.get("response_sha256") != identity(extraction):
         issues.append("response identity mismatch")
-    if p.get("request"):
+    openai = p.get("provider") == "openai"
+    if openai:
+        try:
+            verify_openai_request(p, text=text)
+        except (AttributeError, KeyError, TypeError, ValueError):
+            issues.append("OpenAI request identity mismatch")
+    elif p.get("request"):
         request = p["request"]
         if identity(request) != p.get("request_sha256"):
             issues.append("request identity mismatch")
@@ -298,8 +321,9 @@ def _provenance(doc, attempt, extraction, text):
         issues.append("measured charge missing or invalid")
     raw = attempt.get('raw_response')
     if not isinstance(raw, dict):
-        issues.append('raw Claude response not retained')
+        issues.append('raw OpenAI response not retained' if openai else 'raw Claude response not retained')
     else:
+        from toronto_bids import openai_responses
         from toronto_bids.claude import _charge, parse_response
 
         if raw.get('id') != p.get('response_id') or raw.get('model') != p.get('model'):
@@ -307,11 +331,17 @@ def _provenance(doc, attempt, extraction, text):
         if raw.get('usage') != attempt.get('usage'):
             issues.append('raw usage mismatch')
         try:
-            if parse_response(raw) != extraction:
+            parsed = (openai_responses.parse_response(raw, schema=p['request']['text']['format']['schema'])
+                      if openai else parse_response(raw))
+            if parsed != extraction:
                 issues.append('parsed extraction differs from raw response')
-            charge = _charge(p.get('model'), raw.get('usage'))
-            if p.get('mode') == 'batch':
-                charge = (charge + 1) // 2
+            batch = p.get('mode') == 'batch'
+            if openai:
+                charge = openai_responses.charge(raw, batch=batch)
+            else:
+                charge = _charge(p.get('model'), raw.get('usage'))
+                if batch:
+                    charge = (charge + 1) // 2
             if charge != attempt.get('charged_microdollars'):
                 issues.append('reported charge differs from reviewed usage rates')
         except (KeyError, TypeError, ValueError) as exc:

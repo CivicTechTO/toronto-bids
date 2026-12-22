@@ -14,13 +14,58 @@ import uuid
 
 import httpx
 
+from toronto_bids import openai_responses
 from toronto_bids.claude import _charge, api_headers, parse_response, request_allowance
 from toronto_bids.extract import EXTRACTOR_VERSION
-from toronto_bids.llm_budget import BudgetExceeded
-from toronto_bids.qualification import digest, identity, load_cohort, request_prompt_prefix
+from toronto_bids.llm_budget import BudgetExceeded, UsageBudget, microdollars
+from toronto_bids.qualification import digest, identity, load_cohort, request_prompt_prefix, verify_openai_request
 
 
 API = 'https://api.anthropic.com/v1/messages'
+
+
+class CampaignBudget(UsageBudget):
+    """Charge one trial campaign against both its own cap and the shared monthly cap."""
+
+    def __init__(self, path, monthly_usd, campaign, campaign_usd):
+        super().__init__(path, monthly_usd)
+        if not campaign:
+            raise ValueError('Missing campaign identity')
+        self.campaign = campaign
+        self.cap = microdollars(campaign_usd)
+
+    def reserve(self, model, allowance, *, conn=None):
+        if conn is None:
+            # The shared ledger calls back with BEGIN IMMEDIATE held.
+            return super().reserve(model, allowance)
+        conn.execute("""CREATE TABLE IF NOT EXISTS qualification_reservation (
+            request_id INTEGER PRIMARY KEY REFERENCES request(id), campaign TEXT NOT NULL
+        )""")
+        spent = conn.execute("""
+            SELECT coalesce(sum(charged_microdollars), 0) FROM request r
+            JOIN qualification_reservation q ON r.id=q.request_id WHERE q.campaign=?
+        """, (self.campaign,)).fetchone()[0]
+        if spent + allowance > self.cap:
+            raise BudgetExceeded('Qualification campaign budget would be exceeded')
+        key = super().reserve(model, allowance, conn=conn)
+        conn.execute('INSERT INTO qualification_reservation VALUES (?,?)', (key, self.campaign))
+        return key
+
+    def settle(self, request_id, charge, status, usage=None, *, conn=None):
+        if conn is None:
+            return super().settle(request_id, charge, status, usage)
+        if not conn.in_transaction:
+            conn.execute('BEGIN IMMEDIATE')
+        row = conn.execute("""
+            SELECT r.status, r.charged_microdollars, r.usage_json FROM request r
+            JOIN qualification_reservation q ON r.id=q.request_id WHERE r.id=? AND q.campaign=?
+        """, (request_id, self.campaign)).fetchone()
+        # A crash may separate ledger settlement from the durable trial write.
+        if row == (status, charge, json.dumps(usage) if usage is not None else None):
+            return
+        if not row or row[0] != 'reserved' or not 0 <= charge <= row[1]:
+            raise ValueError('Unknown or inconsistent campaign reservation')
+        super().settle(request_id, charge, status, usage, conn=conn)
 
 
 def _locked(fn):
@@ -39,19 +84,25 @@ def _write(path, value):
     temporary.replace(path)
 
 
-def prepare_trials(cohort_path, output_dir, *, request_factory, campaign_id):
+def prepare_trials(cohort_path, output_dir, *, request_factory, campaign_id, provider='anthropic'):
     """Offline preparation. Existing attempts cannot be overwritten or reused as repeats."""
+    if provider not in ('anthropic', 'openai'):
+        raise ValueError('Unknown trial provider')
+    if not campaign_id or Path(campaign_id).name != campaign_id:
+        raise ValueError('Invalid campaign id')
     cohort_path, output_dir = Path(cohort_path), Path(output_dir)
     cohort = load_cohort(cohort_path)
     output_dir.mkdir(parents=True, exist_ok=True)
-    with (output_dir / (campaign_id + '.cohort')).open('x') as stream:
-        stream.write(cohort_path.read_text())
+    with (output_dir / (campaign_id + '.cohort')).open('xb') as stream:
+        stream.write(cohort_path.read_bytes())
     paths = []
     for mode in ('sync', 'batch'):
         for repeat in (1, 2):
             trial = {'id': f'{campaign_id}-{mode}-{repeat}', 'campaign': campaign_id,
                      'mode': mode, 'repeat': repeat, 'attempts': {},
                      'cohort_sha256': digest(cohort_path.read_bytes())}
+            if provider == 'openai':
+                trial['provider'] = provider
             for doc in cohort['documents']:
                 if repeat == 2 and not doc.get('difficult'):
                     # Not selected for this repeat: coverage still records the
@@ -60,19 +111,28 @@ def prepare_trials(cohort_path, output_dir, *, request_factory, campaign_id):
                     continue
                 text = (cohort_path.parent / doc['text_path']).read_text()
                 request = request_factory(text)
+                if provider == 'openai':
+                    prefix = request['input'].removesuffix(text)
+                    effort = request['reasoning']['effort']
+                    schema = request['text']['format']['schema']
+                else:
+                    prefix = request['messages'][0]['content'][0]['text']
+                    effort = request['output_config']['effort']
+                    schema = request['output_config']['format']['schema']
                 trial['attempts'][doc['id']] = {
                     'state': 'pending', 'reason': 'prepared; no request sent', 'dispatch': 'prepared',
                     'provenance': {'document_sha256': doc['document_sha256'],
                                    'text_sha256': doc['text_sha256'], 'prompt_version': EXTRACTOR_VERSION,
-                                   'model': request['model'], 'effort': request['output_config']['effort'],
+                                   'model': request['model'], 'effort': effort,
                                    'mode': mode, 'request': request, 'request_sha256': identity(request),
-                                   'schema_sha256': identity(request['output_config']['format']['schema'])},
+                                   'schema_sha256': identity(schema)},
                 }
                 from toronto_bids.extract import build_prompt
 
-                prefix = request['messages'][0]['content'][0]['text']
+                p = trial['attempts'][doc['id']]['provenance']
+                if provider == 'openai':
+                    p['provider'] = provider
                 if prefix != build_prompt(''):
-                    p = trial['attempts'][doc['id']]['provenance']
                     p['experimental_prompt'] = {'base_version': EXTRACTOR_VERSION, 'prefix': prefix,
                                                 'sha256': digest(prefix.encode())}
                     p['prompt_version'] = 'eval-' + digest(prefix.encode())[:12]
@@ -86,12 +146,41 @@ def prepare_trials(cohort_path, output_dir, *, request_factory, campaign_id):
     return paths
 
 
+def _verify_selection(path, trial):
+    campaign, repeat = trial['campaign'], trial['repeat']
+    expected_id = f"{campaign}-{trial['mode']}-{repeat}"
+    if (not campaign or Path(campaign).name != campaign or type(repeat) is not int or repeat not in (1, 2)
+            or expected_id != trial['id'] or Path(path).stem != expected_id):
+        raise ValueError('Trial campaign or repeat changed')
+    raw = Path(path).with_name(campaign + '.cohort').read_bytes()
+    if digest(raw) != trial['cohort_sha256']:
+        raise ValueError('Trial cohort changed')
+    docs = [d for d in json.loads(raw)['documents'] if repeat == 1 or d.get('difficult')]
+    ids = [d['id'] for d in docs]
+    if trial['selected_documents'] != ids or list(trial['attempts']) != ids:
+        raise ValueError('Trial membership changed')
+    for doc in docs:
+        p = trial['attempts'][doc['id']]['provenance']
+        if any(p.get(key) != doc[key] for key in ('document_sha256', 'text_sha256')):
+            raise ValueError('Trial document identity changed')
+
+
 def _load(path, mode):
     trial = json.loads(Path(path).read_text())
     if trial.get('mode') != mode:
         raise ValueError(f'Trial is not {mode}')
+    provider = trial.get('provider', 'anthropic')
+    if provider not in ('openai', 'anthropic'):
+        raise ValueError('Unknown trial provider')
+    if provider == 'openai':
+        _verify_selection(path, trial)
     for a in trial['attempts'].values():
         p = a['provenance']
+        if p.get('mode') != mode or p.get('provider', 'anthropic') != provider:
+            raise ValueError('Prepared trial provider or mode changed')
+        if provider == 'openai':
+            verify_openai_request(p)
+            continue
         prefix = request_prompt_prefix(p)
         content = p['request']['messages'][0]['content']
         if (p['request_sha256'] != identity(p['request']) or content[0].get('text') != prefix
@@ -101,8 +190,13 @@ def _load(path, mode):
 
 
 def _reserve(attempt, budget):
+    if (attempt.get('dispatch') != 'prepared' or attempt.get('state') != 'pending'
+            or any(k in attempt for k in ('reservation', 'raw_response', 'extraction', 'charged_microdollars'))):
+        raise ValueError('Prior reservation or response present, refusing to dispatch')
     p = attempt['provenance']
-    allowance = request_allowance(p['request'], batch=p['mode'] == 'batch')
+    batch = p['mode'] == 'batch'
+    allowance = (openai_responses.allowance(batch=batch) if p.get('provider') == 'openai'
+                 else request_allowance(p['request'], batch=batch))
     attempt.update(reservation=budget.reserve(p['model'], allowance), allowance_microdollars=allowance,
                    dispatch='uncertain', reason='request reserved; outcome not yet known')
 
@@ -115,12 +209,17 @@ def _response(attempt, message, budget):
         if message.get('model') != p['model']:
             raise ValueError('Response model differs from reserved model')
         usage = message.get('usage')
-        charge = _charge(p['model'], usage)
-        if p['mode'] == 'batch':
-            charge = (charge + 1) // 2
+        openai = p.get('provider') == 'openai'
+        if openai:
+            charge = openai_responses.charge(message, batch=p['mode'] == 'batch')
+        else:
+            charge = _charge(p['model'], usage)
+            if p['mode'] == 'batch':
+                charge = (charge + 1) // 2
         budget.settle(attempt['reservation'], charge, 'reported', usage)
         attempt.update(usage=usage, charged_microdollars=charge)
-        result = parse_response(message)
+        result = (openai_responses.parse_response(message, schema=p['request']['text']['format']['schema'])
+                  if openai else parse_response(message))
     except (AttributeError, ValueError, TypeError, KeyError) as exc:
         attempt.update(state='failed', dispatch='received', reason=str(exc))
     else:
@@ -129,23 +228,29 @@ def _response(attempt, message, budget):
 
 
 @_locked
-def run_sync(path, *, budget, api_key=None, http=httpx, timeout=120):
-    headers = api_headers(api_key)
+def run_sync(path, *, budget, api_key=None, http=httpx, timeout=120, limit=None):
     trial = _load(path, 'sync')
+    openai = trial.get('provider') == 'openai'
+    headers = openai_responses.api_headers(api_key) if openai else api_headers(api_key)
+    url = openai_responses.BASE + '/responses' if openai else API
+    sent = 0
     for a in trial['attempts'].values():
         if a['dispatch'] != 'prepared':
             continue
+        if limit is not None and sent >= limit:
+            break
         _reserve(a, budget)
         _write(path, trial)
+        sent += 1
         try:
-            response = http.post(API, json=a['provenance']['request'], headers=headers, timeout=timeout)
+            response = http.post(url, json=a['provenance']['request'], headers=headers, timeout=timeout)
             response.raise_for_status()
             # Preserve the complete response before any local parsing failure.
             a['raw_response'] = response.json()
             _write(path, trial)
             _response(a, a['raw_response'], budget)
         except httpx.HTTPStatusError as exc:
-            if 400 <= exc.response.status_code < 500:
+            if exc.response.status_code in (400, 401, 402, 403, 404, 413, 422, 429):
                 budget.settle(a['reservation'], 0, 'rejected')
                 a.update(state='failed', dispatch='rejected', reason=f'HTTP {exc.response.status_code}',
                          charged_microdollars=0)
@@ -161,10 +266,20 @@ def run_sync(path, *, budget, api_key=None, http=httpx, timeout=120):
     return trial
 
 
+def _release_unsent(path, trial, budget, reason):
+    trial['submission']['state'] = 'not_submitted'
+    for a in trial['attempts'].values():
+        if a.get('reservation'):
+            budget.settle(a['reservation'], 0, 'rejected')
+        a.update(state='failed', dispatch='not_submitted', charged_microdollars=0, reason=reason)
+    _write(path, trial)
+
+
 @_locked
 def submit_batch(path, *, budget, api_key=None, http=httpx):
-    headers = api_headers(api_key)
     trial = _load(path, 'batch')
+    openai = trial.get('provider') == 'openai'
+    headers = openai_responses.api_headers(api_key) if openai else api_headers(api_key)
     if trial.get('submission'):
         raise ValueError('Batch already has a durable submission; collect or investigate, never resend')
     if any(a['dispatch'] != 'prepared' for a in trial['attempts'].values()):
@@ -181,24 +296,28 @@ def submit_batch(path, *, budget, api_key=None, http=httpx):
             requests.append({'custom_id': a['custom_id'], 'params': a['provenance']['request']})
             _write(path, trial)
     except BudgetExceeded:
-        submission['state'] = 'not_submitted'
-        # No POST has been attempted: these allowances are known to be unbilled.
-        for a in trial['attempts'].values():
-            if a.get('reservation'):
-                budget.settle(a['reservation'], 0, 'rejected')
-            a.update(state='failed', dispatch='not_submitted', charged_microdollars=0,
-                     reason='batch budget unavailable; no POST sent')
-        _write(path, trial)
+        _release_unsent(path, trial, budget, 'batch budget unavailable; no POST sent')
         raise
+    if openai:
+        try:
+            upload = openai_responses.upload(http, headers, requests)
+        except (httpx.HTTPError, ValueError, TypeError, AttributeError):
+            _release_unsent(path, trial, budget, 'file upload failed; no batch creation attempted')
+            raise
+        submission.update(input_file_id=upload['id'], upload=upload)
     submission['state'] = 'uncertain'
     _write(path, trial)
     try:
-        response = http.post(API + '/batches', json={'requests': requests}, headers=headers, timeout=120)
-        response.raise_for_status()
-        data = response.json()
-        from toronto_bids.batch_extraction import _remote_id
-
-        submission.update(remote_id=_remote_id(data.get('id')), state='submitted', receipt=data)
+        if openai:
+            data = openai_responses.create_batch(http, headers, submission['input_file_id'])
+            key = data['id']
+        else:
+            from toronto_bids.batch_extraction import _remote_id
+            response = http.post(API + '/batches', json={'requests': requests}, headers=headers, timeout=120)
+            response.raise_for_status()
+            data = response.json()
+            key = _remote_id(data.get('id'))
+        submission.update(remote_id=key, state='submitted', receipt=data)
     except httpx.HTTPStatusError as exc:
         if exc.response.status_code in (400, 401, 402, 403, 404, 413, 422, 429):
             for a in trial['attempts'].values():
@@ -215,6 +334,59 @@ def submit_batch(path, *, budget, api_key=None, http=httpx):
     return submission
 
 
+def _collect_openai(path, trial, budget, api_key, http):
+    submission = trial['submission']
+    headers = openai_responses.api_headers(api_key)
+    remote, source = submission['remote_id'], submission['input_file_id']
+    openai_responses.check_batch(submission['receipt'], source, remote)
+    data = openai_responses.retrieve_batch(http, headers, remote, source)
+    submission['last_status'] = data
+    _write(path, trial)
+    if data['status'] in ('validating', 'in_progress', 'finalizing', 'cancelling'):
+        return trial
+    if data['status'] not in ('completed', 'expired', 'failed', 'cancelled'):
+        raise ValueError('Unknown OpenAI batch status')
+    manifest = {}
+    for doc_id, a in trial['attempts'].items():
+        key = identity([submission['id'], doc_id])
+        if key != a['custom_id']:
+            raise ValueError('OpenAI batch document identity changed')
+        manifest[key] = a
+    files = submission.setdefault('files', {})
+    for key, content in openai_responses.result_files(http, headers, data):
+        if files.setdefault(key, content) != content:
+            raise ValueError('OpenAI batch file changed')
+        _write(path, trial)
+    if not files and openai_responses.input_rejected(data):
+        for a in manifest.values():
+            if a['dispatch'] != 'rejected':
+                budget.settle(a['reservation'], 0, 'rejected')
+                a.update(state='failed', dispatch='rejected', charged_microdollars=0,
+                         reason='OpenAI input file rejected before execution')
+                _write(path, trial)
+        submission['state'] = 'ended'
+        _write(path, trial)
+        return trial
+    rows = openai_responses.results(files, manifest)
+    for key, line in rows.items():
+        a = manifest[key]
+        if a['dispatch'] == 'received':
+            continue
+        result = line.get('response') or {}
+        error = line.get('error') or {}
+        if not error and result.get('status_code') == 200 and isinstance(result.get('body'), dict):
+            _response(a, result['body'], budget)
+        elif not result and error.get('code') == 'batch_expired':
+            budget.settle(a['reservation'], 0, 'rejected')
+            a.update(state='failed', dispatch='received', charged_microdollars=0, reason='batch_expired')
+        else:
+            a.update(state='failed', dispatch='received', reason='OpenAI batch error; billing remains reserved')
+        _write(path, trial)
+    submission['state'] = 'ended'
+    _write(path, trial)
+    return trial
+
+
 @_locked
 def collect_batch(path, *, budget, api_key=None, http=httpx):
     trial = _load(path, 'batch')
@@ -223,6 +395,8 @@ def collect_batch(path, *, budget, api_key=None, http=httpx):
         return trial
     if not submission.get('remote_id'):
         raise ValueError('Unknown submission receipt; do not resend this trial')
+    if trial.get('provider') == 'openai':
+        return _collect_openai(path, trial, budget, api_key, http)
     from toronto_bids.batch_extraction import _remote_id
 
     remote_id = _remote_id(submission['remote_id'])
@@ -268,7 +442,6 @@ def main(argv=None):
     import argparse
     import os
     from toronto_bids.claude import DEFAULT_MODEL, extraction_request
-    from toronto_bids.llm_budget import UsageBudget
 
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
@@ -276,23 +449,40 @@ def main(argv=None):
     prepare.add_argument('--cohort', required=True)
     prepare.add_argument('--out-dir', required=True)
     prepare.add_argument('--campaign', required=True)
-    prepare.add_argument('--model', default=DEFAULT_MODEL)
+    prepare.add_argument('--provider', choices=['openai', 'anthropic'], default='anthropic')
+    prepare.add_argument('--model')
     prepare.add_argument('--effort', default='high', choices=['low', 'medium', 'high', 'xhigh', 'max'])
     for action in ('sync', 'submit', 'collect'):
         p = sub.add_parser(action)
         p.add_argument('trial')
+        if action == 'sync':
+            p.add_argument('--limit', type=int, help='Send at most this many new synchronous requests')
+        p.add_argument('--campaign-usd', help='Cap reported charges plus outstanding campaign reservations')
         p.add_argument('--ledger', required=True, help='Existing shared operational spending ledger')
     args = parser.parse_args(argv)
     if args.action == 'prepare':
+        def build(text):
+            if args.provider == 'openai':
+                from toronto_bids.qualification_candidate import candidate_request
+                return candidate_request(text, provider='openai', model=args.model, effort=args.effort)
+            return extraction_request(text, model=args.model or DEFAULT_MODEL, effort=args.effort)
+
         paths = prepare_trials(args.cohort, args.out_dir, campaign_id=args.campaign,
-                               request_factory=lambda text: extraction_request(text, model=args.model, effort=args.effort))
+                               provider=args.provider, request_factory=build)
         print(json.dumps({'trials': [str(p) for p in paths]}))
         return 0
     if not Path(args.ledger).is_file():
         parser.error('--ledger must identify the existing operational spending ledger')
-    budget = UsageBudget(Path(args.ledger), os.environ.get('TB_LLM_MONTHLY_USD', '20'))
+    trial = _load(args.trial, 'sync' if args.action == 'sync' else 'batch')
+    if trial.get('provider') == 'openai' and not args.campaign_usd:
+        parser.error('OpenAI qualification requires --campaign-usd within the shared monthly budget')
+    monthly = os.environ.get('TB_LLM_MONTHLY_USD', '20')
+    budget = (CampaignBudget(Path(args.ledger), monthly, trial['campaign'], args.campaign_usd)
+              if args.campaign_usd else UsageBudget(Path(args.ledger), monthly))
     if args.action == 'sync':
-        result = run_sync(args.trial, budget=budget)
+        if args.limit is not None and args.limit < 1:
+            parser.error('--limit must be positive')
+        result = run_sync(args.trial, budget=budget, limit=args.limit)
     elif args.action == 'submit':
         result = submit_batch(args.trial, budget=budget)
         print(json.dumps(result))
