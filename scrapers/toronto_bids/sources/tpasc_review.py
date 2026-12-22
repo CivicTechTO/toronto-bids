@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from toronto_bids.models import AgencyAward, AgencySolicitation, BackgroundPdf
-from toronto_bids.sources.reviewed import import_agency_rows, verify_pdf
+from toronto_bids.models import AgencyAward, AgencySolicitation
+from toronto_bids.sources.reviewed import check_report_aliases, import_agency_rows, verified_reports
 
 _SOURCE = "tpasc_review"
 _CITY = "https://www.toronto.ca/legdocs/mmis/"
@@ -19,35 +19,6 @@ REPORTS = {
     _LATER: "c8cf8e3fa3521aeb0449abc0cf7cfe77b06185bfbc63a12397ffe80c82748984",
     _CONFIRMATION: "b9680215ff5104d68f674218b612fb9f6140faf1fc6290df51d3e41d950ba94d",
 }
-
-
-def _documents(conn, folder):
-    for url, digest in REPORTS.items():
-        path = folder / (digest + ".pdf")
-        verify_pdf(path, digest)
-        held = conn.execute(
-            "SELECT kind, sha256, http_status, document_number FROM background_pdf WHERE url=?", (url,)
-        ).fetchone()
-        if not held:
-            yield BackgroundPdf(url, kind=_SOURCE, sha256=digest, local_path=str(path))
-        elif tuple(held) != (_SOURCE, digest, None, None):
-            raise ValueError(f"Conflicting TPASC report at {url}")
-
-
-def _check_aliases(conn, buyer, refs):
-    """Another key for the option or the repeated overview would double count the engagement."""
-    for table, links in (
-        ("agency_solicitation", "portal_url"),
-        ("agency_award", "report_url, staff_report_url"),
-        ("agency_bid", "report_url"),
-    ):
-        for ref, source, *urls in conn.execute(
-            f"SELECT native_ref, source, {links} FROM {table} WHERE buyer_id=?", (buyer,)
-        ):
-            if ref in refs:
-                continue  # import_agency_rows checks all fields on the reviewed keys.
-            if source == _SOURCE or any(url and url.strip().partition("#")[0] in REPORTS for url in (ref, *urls)):
-                raise ValueError(f"Conflicting TPASC reference {ref} in {table}")
 
 
 def import_history(conn, data_dir):
@@ -77,9 +48,9 @@ def import_history(conn, data_dir):
         AgencyAward(buyer, parking, "LocoMobi World", report_url=parking, source=_SOURCE,
                     lot="Original term, November 1, 2023 to October 31, 2028"),
     ]
-    _check_aliases(conn, buyer, {first, later, parking})
+    check_report_aliases(conn, buyer, {first, later, parking}, REPORTS, _SOURCE)
     counts = import_agency_rows(
-        conn, buyer, _documents(conn, Path(data_dir) / "agencies/tpasc"),
+        conn, buyer, verified_reports(conn, Path(data_dir) / "agencies/tpasc", REPORTS, _SOURCE),
         {"agency_solicitation": calls, "agency_award": awards, "agency_bid": []}, str.strip,
     )
     return {**counts, "agency_bid": 0}
