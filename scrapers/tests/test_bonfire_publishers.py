@@ -91,6 +91,7 @@ def test_a_damaged_registration_cannot_pass_replay_and_an_earlier_insert_rolls_b
 def board_archive(tmp_path, monkeypatch):
     from toronto_bids.linking.agency_portal import reviewed_links
     from toronto_bids.sources import tchc_awards
+    from toronto_bids.sources.bonfire_publishers import SUPPORTING
 
     database = tmp_path / "bids.sqlite"
     monkeypatch.setattr(config, "DB_PATH", database)
@@ -130,6 +131,18 @@ def board_archive(tmp_path, monkeypatch):
                 item["portal_ref"], item["portal_title"], closing_date=item["closing_date"],
                 buyer_label="Toronto Community Housing", source="bonfire", status="Closed",
             ), overwrite=False)
+        staged = set()
+        for item in SUPPORTING["notices"]:
+            folder = item["folder"]
+            slug = {"tpl": "toronto-public-library", "tchc": "toronto-community-housing"}[folder]
+            db.upsert_row(conn, PortalListing(
+                buyers[slug], item["opportunity"], item["reference"], item["title"],
+                closing_date=item["closing_date"], buyer_label=item.get("buyer_label"), source="bonfire",
+            ), overwrite=False)
+            for key in item.get("reports", ()):
+                if key not in staged:
+                    hold(folder, SUPPORTING["reports"][key])
+                    staged.add(key)
     return [path for _, path in files.values()]
 
 
@@ -137,10 +150,10 @@ def board_archive(tmp_path, monkeypatch):
 def test_board_reports_are_publisher_files_and_one_schedule_can_support_many_notices(board_archive, capsys):
     args = ["import-reviewed", "bonfire-reports"]
     assert cli.main(args) == 0
-    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 474}
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 499}
     profiles = _profiles()
     files = [f for buyer in profiles.values() for f in buyer["bonfire_documents"]]
-    assert len({f["portal_url"] for f in files}) == 471
+    assert len({f["portal_url"] for f in files}) == 490
     assert len({f["sha256"] for f in files}) == len(board_archive)
     for f in files:
         assert f["filename"] == f["source_url"].rsplit("/", 1)[1]
@@ -148,7 +161,19 @@ def test_board_reports_are_publisher_files_and_one_schedule_can_support_many_not
     annual = [f for f in files if f["filename"] == "pdf_-_2019_public_rfxs_report_final.pdf"]
     assert len(annual) > 1
     assert len({f["archive_path"] for f in annual}) == 1
-    assert any(f["portal_url"].endswith("/23187") for f in annual)
+    assert {f["portal_url"].rsplit("/", 1)[1] for f in annual} >= {"23187", "27017"}
+    by_notice = {}
+    for file in files:
+        number = file["portal_url"].rsplit("/", 1)[1]
+        by_notice.setdefault(number, set()).add(file["sha256"])
+    # The three later histories explicitly mention both cancelled calls.
+    assert len(by_notice["43028"]) == 5
+    assert len(by_notice["53695"]) == 3
+    assert by_notice["53695"] < by_notice["43028"]
+    # Both reports describe separate prequalification and tender rounds.
+    assert by_notice["65196"] == by_notice["74614"]
+    assert by_notice["67798"] == by_notice["86797"]
+    assert len(by_notice["38652"]) == len(by_notice["36466"]) == 1
     assert all(not b["awards"] and not b["bids"] for b in profiles.values())
     assert not list(config.DATA_DIR.glob("agencies/bonfire/*/details/*.json"))
     assert cli.main(args) == 0
@@ -197,3 +222,28 @@ def test_publisher_report_needs_the_same_digest_as_the_archived_board_copy(archi
     assert cli.main(["import-reviewed", "bonfire-files"]) == 1
     assert "Conflicting" in capsys.readouterr().err
     assert _profiles() == {}
+
+
+@pytest.mark.parametrize("change", ["report_alias", "competing_title", "two_sources", "wrong_department", "foreign_file"])
+def test_conflicting_bonfire_support_prevents_new_archive_rows(board_archive, capsys, monkeypatch, change):
+    from toronto_bids.sources.bonfire_publishers import SUPPORTING
+
+    if change in ("report_alias", "competing_title"):
+        number = "31709" if change == "report_alias" else "28523"
+        ref = "TPL RFP 005-2020" if change == "report_alias" else "Another number"
+        with db.connect(config.DB_PATH) as conn:
+            conn.execute("""INSERT INTO portal_listing(buyer_id, portal_url, native_ref, title, closing_date, source)
+                            SELECT buyer_id, portal_url || '-copy', ?, title, closing_date, source
+                            FROM portal_listing WHERE portal_url LIKE ?""", (ref, "%/" + number))
+    else:
+        entry, = (e for e in SUPPORTING["notices"] if e["opportunity"].endswith("/65196"))
+        if change == "foreign_file":
+            monkeypatch.setitem(entry, "reports", ["tchc_2022_87"])
+        else:
+            monkeypatch.setitem(entry, "year", "2020")
+            if change == "wrong_department":
+                monkeypatch.delitem(entry, "reports")
+    assert cli.main(["import-reviewed", "bonfire-reports"]) == 1
+    assert "Bonfire" in capsys.readouterr().err
+    assert _profiles() == {}
+    assert not list(config.DATA_DIR.glob("agencies/bonfire/documents/*"))

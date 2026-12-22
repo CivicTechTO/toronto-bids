@@ -302,3 +302,50 @@ def test_parking_roster_closing_date_requires_the_matching_request(conn, closing
                       overwrite=False)
     assert apply_reviewed_links(conn, buyer, "tpa_board") == linked
     assert conn.execute("SELECT closing_date FROM agency_solicitation").fetchone()[0] == closing
+
+
+@pytest.mark.parametrize("notice,ref,day", [
+    ("28523", "TPL 134-2019", "2020-01-23"),
+    ("50996", "154-22-TPL-RFT", "2022-04-08"),
+    ("105300", "126-26-TPL-RFP", "2026-06-19"),
+    ("31709", "TPL 005-2020", None),
+])
+def test_library_notices_need_verified_stage_title_and_closing_timestamp(conn, notice, ref, day):
+    buyer = seed_buyers(conn)["toronto-public-library"]
+    url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/" + notice
+    link, = [r for r in reviewed_links("tpl_board") if r["portal_url"] == url]
+    assert link["portal_ref"] == ref and link["board_date"] == day
+    key = link["native_ref"]
+    assert key == ("TPL RFP 005-2020" if day is None else link["report_url"])
+    for row in (
+        PortalListing(buyer, url, ref, link["portal_title"], closing_date=link["portal_closing_date"], source="bonfire"),
+        AgencySolicitation(buyer, key, link["title"], closing_date=day, source="tpl_board"),
+        AgencyAward(buyer, key, "Recipient", report_url=link["report_url"], source="tpl_board"),
+        BackgroundPdf(link["report_url"], kind="agency_board", sha256=link["sha256"]),
+    ):
+        db.upsert_row(conn, row, overwrite=False)
+    # Another listing with the Board's reference or the same subject and
+    # deadline makes an otherwise exact match unsafe.
+    duplicate_ref = key if day is None else "another RFSQ"
+    conn.execute("SAVEPOINT duplicate")
+    db.upsert_row(conn, PortalListing(buyer, url + "-other", duplicate_ref, link["portal_title"],
+                                      closing_date=link["portal_closing_date"], source="bonfire"), overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "tpl_board") == 0
+    conn.execute("ROLLBACK TO duplicate")
+    conn.execute("RELEASE duplicate")
+    for statement in (
+        "UPDATE portal_listing SET title='different stage'",
+        "UPDATE portal_listing SET closing_date=substr(closing_date,1,10)",
+        "UPDATE agency_solicitation SET title='other subject'",
+        "UPDATE background_pdf SET sha256='new'",
+    ):
+        conn.execute("SAVEPOINT mismatch")
+        conn.execute(statement)
+        assert apply_reviewed_links(conn, buyer, "tpl_board") == 0
+        conn.execute("ROLLBACK TO mismatch")
+        conn.execute("RELEASE mismatch")
+    assert apply_reviewed_links(conn, buyer, "tpl_board") == 1
+    assert apply_reviewed_links(conn, buyer, "tpl_board") == 0
+    assert tuple(conn.execute("SELECT native_ref, portal_url, closing_date FROM agency_solicitation").fetchone()) == (
+        key, url, day,
+    )

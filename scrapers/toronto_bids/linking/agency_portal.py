@@ -124,10 +124,16 @@ def _without_reposts(conn, buyer_id, links):
     for link in links:
         reviewed = {link["portal_url"], link["other_notice_url"]}
         candidates = notices[key(link.get("title_ref", link["portal_ref"]))]
-        if slug == "toronto-parking-authority":
-            # A Parking memo can give a different project number from MERX.
-            # A competing notice under either number calls for a new review.
+        if slug in ("toronto-parking-authority", "toronto-public-library"):
+            # Board reports can name a call differently. A competing notice
+            # under either spelling needs review before assigning a URL.
             candidates = candidates | notices[key(link["native_ref"])]
+        if slug == "toronto-public-library" and link["native_ref"] == link["report_url"]:
+            # Without a printed identifier, the scope and closing day must be unique.
+            if conn.execute("""SELECT 1 FROM portal_listing WHERE buyer_id=? AND portal_url<>?
+                               AND title=? COLLATE NOCASE AND substr(closing_date, 1, 10)=?""",
+                            (buyer_id, link["portal_url"], link["portal_title"], link["closing_date"])).fetchone():
+                continue
         if link.get("unique_window"):
             # Gated notices lack a detail page corroborating the project number.
             dates = buyer_id, link["posted_date"], link["closing_date"]

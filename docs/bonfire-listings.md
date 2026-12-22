@@ -69,22 +69,36 @@ Use `solicitation`, `award_notice`, `addendum` or `supporting`. File revisions r
 Two offline imports attach public records to the same opportunities as a browser visit. They do not create a supplier result, change an award flag or mark a visit complete. A report may establish a decision even where Bonfire has no award flag. To review that evidence, follow the exported `source_url` and use the separate agency bid and award records.
 
 1. For `uv run tb import-reviewed bonfire-files`, collect the [44 file links](../scrapers/toronto_bids/data/bonfire_publishers.json) in `$TB_DATA_DIR/agencies/bonfire/publisher/<sha256>/<filename>`. Keep the last segment of each publisher URL as written, including percent escapes. Shared sources need only one file. This includes [TAF](research/taf-finance.md), [Quayside’s combined RFQ and eight addenda](https://www.waterfrontoronto.ca/sites/default/files/2022-04/Quayside%20Request%20for%20Qualifications%20%2B%20Addenda%201-8%20%282021%29.pdf), cancelled Exhibition Place tenders and the shared Housing profile’s individual, committee and joint records.
-2. For `uv run tb import-reviewed bonfire-reports`, use the original PDFs from the [Exhibition Place](../scrapers/toronto_bids/data/ep_links.toml), [Library](../scrapers/toronto_bids/data/tpl_links.toml) and [Housing](../scrapers/toronto_bids/data/tchc_links.toml) reviews. Include the three `original_report` entries and the [2019–22 Housing schedules](../scrapers/toronto_bids/data/tchc_awards.toml). Keep the 175 distinct PDFs as `$TB_DATA_DIR/agencies/<folder>/<sha256>.pdf`, using `ep`, `tpl`, `tchc` and `tchc_awards` respectively. This register pairs 474 reports and listings. Two pairs already appear in the first import.
+2. For `uv run tb import-reviewed bonfire-reports`, use the original PDFs from the [Exhibition Place](../scrapers/toronto_bids/data/ep_links.toml), [Library](../scrapers/toronto_bids/data/tpl_links.toml) and [Housing](../scrapers/toronto_bids/data/tchc_links.toml) reviews. Include the three `original_report` entries and the [2019–22 Housing schedules](../scrapers/toronto_bids/data/tchc_awards.toml). Include the [additional report references](../scrapers/toronto_bids/data/bonfire_supporting.toml) for earlier stages. Keep the 184 distinct PDFs as `$TB_DATA_DIR/agencies/<folder>/<sha256>.pdf`, using `ep`, `tpl`, `tchc` and `tchc_awards` respectively. This register pairs 499 reports and listings. Two pairs already appear in the first import.
 
 Each command checks the publisher hashes, buyer, exact opportunity URL, printed reference, title, closing time and published department. If the source or listing changed, review the discrepancy before updating the register. The transaction preserves prior registrations on error. Each archived file uses one content hash even if a report covers many opportunities.
 
+### Earlier stages in later reports
+
+The [additional register](../scrapers/toronto_bids/data/bonfire_supporting.toml) identifies the PDF page for each match. The four annual Housing schedules support 11 more roster notices. The printed call distinguishes the original fire alarm roster from its second round. The year is the disclosure year, which can follow the notice year. The importer adds no supplier prices for roster entries.
+
+Five Housing reports discuss [RFP 21126](https://torontohousing.bonfirehub.ca/opportunities/43028). Three also discuss [RFP 22091](https://torontohousing.bonfirehub.ca/opportunities/53695). The [2022 history, p. 2](https://torontohousing.ca/sites/default/files/2023-11/item_13_-_change_order_contract_extension_for_the_appliance_program_final1_a.pdf#page=2) describes one qualified proponent on the first call and none on the second. The [2023 report, p. 4](https://torontohousing.ca/sites/default/files/2023-06/item_7a_-_2023-39_-_change_order_contract_extension_for_the_appliance_supply_program_r.pdf#page=4) confirms both cancellations. Contract extensions for the incumbent and RFP 22278 remain separate.
+
+The [Library review](research/issue-381-library.md#december-22-bonfire-follow-up) adds four Board links and two earlier qualification stages. The [Waterfront review](research/issue-385-waterfront.md#ookwemin-minising-block-a) verifies five shortlisted teams directly against two issuer pages. Those HTML pages do not count as PDFs.
+
 ### December 22, 2026 replay
 
-On a copy of the [public release](https://github.com/CivicTechTO/toronto-bids-data/releases/tag/latest), running both imports twice preserved 208 PDFs (179,042,969 bytes) with 516 associations. The repeat inserted zero rows. The two Housing reports for RFP 22278 concern the same notice and retain distinct hashes. The combined Quayside PDF counts once.
+On a copy of the [public release](https://github.com/CivicTechTO/toronto-bids-data/releases/tag/latest), running both imports twice preserved 217 PDFs (182,979,871 bytes) with 541 associations. The repeat inserted zero rows. The two Housing reports for RFP 22278 concern the same notice and retain distinct hashes. The combined Quayside PDF counts once.
 
 | Buyer | Opportunities with files | Distinct PDFs | File links | Opportunities flagged for an award |
 |---|---:|---:|---:|---:|
 | Exhibition Place | 41 | 40 | 41 | 38 |
 | The Atmospheric Fund | 13 | 20 | 20 | 8 |
-| Shared Housing profile | 393 | 98 | 404 | 346 |
-| Toronto Public Library | 49 | 49 | 50 | 0 |
+| Shared Housing profile | 406 | 103 | 423 | 357 |
+| Toronto Public Library | 55 | 53 | 56 | 0 |
 | Waterfront Toronto | 1 | 1 | 1 | 0 |
 | TTC | 0 | 0 | 0 | 0 |
-| Total | 497 | 208 | 516 | 392 |
+| Total | 516 | 217 | 541 | 403 |
 
-The remaining 105 of these 497 listings explicitly lack a public award notice. Another 1,109 of the 1,606 archived listings have no file from these imports. The independent portal receipt audit still applies to every listing.
+The remaining 113 of these 516 listings explicitly lack a public award notice. Another 1,090 of the 1,606 archived listings have no file from these imports. The independent portal receipt audit still applies to every listing.
+
+### Visit receipts across all six profiles
+
+On the December 22 copy the verifier found **1,603 listings without a visit receipt and three blocked visits**. The blocked visits were [TAF 25Pr02](https://taf.bonfirehub.ca/opportunities/97473), [Exhibition Place 62685](https://explace.bonfirehub.ca/opportunities/62685) and [TTC 110871](https://ttc.bonfirehub.ca/opportunities/110871). All three stopped before the award table and file list. The receipts cannot show which individual downloads require sign-in.
+
+Across 1,606 listings, 733 carry a public award flag, 840 explicitly lack one and 33 have no recorded flag. The publisher imports left the visit results and flags unchanged. The original TAF award notification still needs an authorized visit.
