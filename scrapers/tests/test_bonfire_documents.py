@@ -1,4 +1,5 @@
 from pathlib import Path
+import shutil
 
 import pytest
 
@@ -8,6 +9,7 @@ from toronto_bids.sources.bonfire import archive_document
 from toronto_bids.store import db
 
 
+@pytest.mark.skipif(shutil.which("pdfinfo") is None, reason="Poppler pdfinfo is required")
 def test_archive_supporting_file_preserves_versions_and_exact_listing(tmp_path):
     conn = db.connect(':memory:')
     db.init_db(conn)

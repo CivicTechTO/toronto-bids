@@ -23,6 +23,27 @@ _DOWNLOAD = (
 )
 
 
+# Issue #376 documents one public result whose two pieces of evidence must
+# both survive replay. Never synthesize either from the financial reports.
+_TAF_GUIDE = "https://taf.bonfirehub.ca/opportunities/97473"
+_MISSING_VENDOR = "25Pr02 award table lacks the previously recorded supplier"
+
+
+def _guide_vendor_missing(opportunity, awards):
+    return opportunity == _TAF_GUIDE and not any(vendor == "Buy Social Canada" for vendor, _, _ in awards)
+
+
+def _guide_evidence_gap(report):
+    if report["opportunity"] != _TAF_GUIDE:
+        return None
+    if _guide_vendor_missing(report["opportunity"], report["award_rows"]):
+        return _MISSING_VENDOR
+    if not any(doc["filename"] == "Contract Award Notification.pdf" and doc["kind"] == "award_notice"
+               for doc in report["documents"]):
+        return "25Pr02 is missing the original Contract Award Notification.pdf"
+    return None
+
+
 class PortalAccessBlocked(ValueError):
     """Report a blocked session without attempting to defeat its access controls."""
 
@@ -138,6 +159,18 @@ def _store_awards(conn, listing, observations):
             db.rebuild_rows(conn, rows, scope=scope, params=identity)
 
 
+def _sign_in_gap(receipt, pending):
+    receipt["sign_in_required"] = True
+    reason = "sign-in required for supporting files"
+    if not pending:
+        receipt["gaps"].append({"reason": reason})
+    for _, (name, *_) in pending:
+        if name and not any(c in name for c in ("/", "\\", "\x00", "?")):
+            receipt["gaps"].append({"filename": name, "reason": reason})
+        else:
+            receipt["gaps"].append({"reason": reason})
+
+
 def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
     _open_page(page, listing)
     if blocked:
@@ -149,6 +182,8 @@ def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
     if any(not _nullable(vendor) for vendor, _, _ in awards):
         raise ValueError("A Bonfire award row is missing its supplier")
     try:
+        if awards and _guide_vendor_missing(listing["portal_url"], awards):
+            raise ValueError(_MISSING_VENDOR)
         _store_awards(conn, listing, awards)
     except ValueError:
         receipt["conflicting_award_rows"] = awards
@@ -163,8 +198,10 @@ def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
     download_login = page.get_by_text(re.compile(r"(?:log in|sign in|register).*?to download", re.I)).filter(visible=True)
     files = _table(page, _DOCUMENT_COLUMNS)
     if download_login.count() or (files is None and login.count()):
+        # Stop even when the table is paginated or fails to parse. When
+        # names are visible, keep a checklist without touching any action.
         receipt["sign_in_required"] = True
-        receipt["gaps"].append({"reason": "sign-in required for supporting files"})
+        _sign_in_gap(receipt, list(_rows(files, _DOCUMENT_COLUMNS)))
         return
     if files is None:
         receipt["gaps"].append({"reason": "supporting documentation table did not render"})
@@ -176,7 +213,7 @@ def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
         raise ValueError("Bonfire published indistinguishable document rows")
     retained = {(doc["filename"], doc["description"], doc["created"]): doc
                 for doc in prior.get("documents", []) if doc["created"]}
-    for row, (name, file_type, description, created, _) in descriptors:
+    for index, (row, (name, file_type, description, created, _)) in enumerate(descriptors):
         if not name or name in (".", "..") or any(c in name for c in ("/", "\\", "\x00")):
             raise ValueError("Bonfire supporting document has an invalid filename")
         held = retained.get((name, description, created))
@@ -188,11 +225,10 @@ def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
             actions = row.get_by_role("link", name="Download", exact=True).or_(
                 row.get_by_role("button", name="Download", exact=True)).filter(visible=True)
         if actions.count() != 1 or not actions.first.is_enabled():
-            signed_out = login.count()
-            if signed_out:
-                receipt["sign_in_required"] = True
-            reason = "sign-in required for supporting files" if signed_out else "download action unavailable"
-            receipt["gaps"].append({"filename": name, "reason": reason})
+            if login.count():
+                _sign_in_gap(receipt, descriptors[index:])
+                return
+            receipt["gaps"].append({"filename": name, "reason": "download action unavailable"})
             continue
         try:
             with tempfile.TemporaryDirectory(prefix="bonfire-supporting-") as staging:
@@ -310,6 +346,8 @@ def _read_receipt(conn, data_dir, path, row):
             and saved.get("result_notice") != row["result_notice"]):
         return "stale", {}
     try:
+        if saved["state"] == "complete" and _guide_evidence_gap(saved):
+            return "invalid", {}
         if not _awards_match(conn, row, saved) or not all(
             _document_matches(conn, data_dir, row, doc) for doc in saved["documents"]
         ):
@@ -317,6 +355,35 @@ def _read_receipt(conn, data_dir, path, row):
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
         return "invalid", {}
     return saved["state"], saved
+
+
+def _visit(browser, state, conn, data_dir, listing, path, report, prior):
+    """Finish one buyer's responses before writing its receipt or opening another page."""
+    blocked = []
+
+    def observe(response):
+        # Signed links and cookies must never enter receipts or logs.
+        if reason := _access_block(response):
+            blocked.append(reason)
+            defer_retry(path.parent.parent, response.headers.get("retry-after"), datetime.now(UTC))
+
+    with browser.new_context(storage_state=state, accept_downloads=True) as context:
+        context.on("response", observe)
+        page = context.new_page()
+        try:
+            _read_opportunity(page, conn, data_dir, listing, report, prior, blocked)
+        except PortalAccessBlocked as error:
+            blocked.append(str(error))
+        except Exception as error:
+            report["gaps"].append({"reason": str(error) if type(error) is ValueError
+                                   else f"opportunity failed ({type(error).__name__})"})
+        if not blocked and not report.get("sign_in_required"):
+            # Keep the listener active during the required pause. Late
+            # subrequests still belong to this opportunity and its publisher.
+            page.wait_for_timeout(1000)
+    if blocked:
+        report["gaps"].append({"reason": blocked[0]})
+    return bool(blocked)
 
 
 def capture_details(conn, data_dir, *, only=None, opportunity=None, limit=20,
@@ -362,34 +429,13 @@ def capture_details(conn, data_dir, *, only=None, opportunity=None, limit=20,
 
     reports = []
     with sync_playwright() as playwright, playwright.chromium.launch(headless=not headed) as browser:
-        context = browser.new_context(storage_state=state, accept_downloads=True)
-        page = context.new_page()
-        blocked = []
-
-        def observe(response):
-            # Signed links and cookies must never enter receipts or logs.
-            if reason := _access_block(response):
-                blocked.append(reason)
-                defer_retry(path.parent.parent, response.headers.get("retry-after"), datetime.now(UTC))
-
-        context.on("response", observe)
-        for index, (listing, path, prior) in enumerate(selected):
-            if index:
-                page.wait_for_timeout(1000)
+        for listing, path, prior in selected:
             report = dict(opportunity=listing["portal_url"], buyer=listing["slug"], documents=[], award_rows=[],
                           listing_status=listing["status"], result_notice=listing["result_notice"],
                           gaps=[], captured_at=datetime.now(UTC).isoformat())
-            if blocked:
-                break
-            try:
-                _read_opportunity(page, conn, data_dir, listing, report, {} if refresh else prior, blocked)
-            except PortalAccessBlocked as error:
-                blocked.append(str(error))
-            except Exception as error:
-                report["gaps"].append({"reason": str(error) if type(error) is ValueError
-                                       else f"opportunity failed ({type(error).__name__})"})
-            if blocked:
-                report["gaps"].append({"reason": blocked[0]})
+            blocked = _visit(browser, state, conn, data_dir, listing, path, report, {} if refresh else prior)
+            if not report["gaps"] and (reason := _guide_evidence_gap(report)):
+                report["gaps"].append({"reason": reason})
             # Retain successful files across partial rechecks and network failures.
             current = {(d["filename"], d["created"], d["sha256"]) for d in report["documents"]}
             report["documents"].extend(d for d in prior.get("documents", [])

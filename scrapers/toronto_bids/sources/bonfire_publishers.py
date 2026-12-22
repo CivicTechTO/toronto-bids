@@ -3,11 +3,28 @@
 from importlib import resources
 import json
 from pathlib import Path
+from typing import NamedTuple
 
 from toronto_bids.sources.bonfire import archive_document
 from toronto_bids.sources.reviewed import verify_pdf
 
 FILES = json.loads(resources.files("toronto_bids").joinpath("data/bonfire_publishers.json").read_text())
+
+
+class _Listing(NamedTuple):
+    buyer: str
+    reference: str
+    title: str
+    closing_date: str
+    label: str | None
+
+
+class _File(NamedTuple):
+    portal: str
+    url: str
+    kind: str
+    path: Path
+    digest: str
 
 
 def _check_listing(conn, portal, expected):
@@ -29,10 +46,10 @@ def _verify_source(conn, path, url, digest, kind=None):
 
 def _archive(conn, data_dir, sources):
     before = conn.total_changes
-    for portal, url, kind, path, digest in sources:
-        receipt = archive_document(conn, data_dir, portal, url, kind, path, publisher_filename=True)
-        if receipt["sha256"] != digest:
-            raise ValueError(f"Source changed during archive of {url}")
+    for file in sources:
+        receipt = archive_document(conn, data_dir, file.portal, file.url, file.kind, file.path, publisher_filename=True)
+        if receipt["sha256"] != file.digest:
+            raise ValueError(f"Source changed during archive of {file.url}")
     return {"bonfire_document": conn.total_changes - before}
 
 
@@ -44,9 +61,10 @@ def import_files(conn, data_dir):
         portal, url = entry["opportunity"], entry["source_url"]
         path = root / digest / url.rsplit("/", 1)[1]
         _verify_source(conn, path, url, digest)
-        _check_listing(conn, portal, (entry["buyer"], entry["reference"], entry["title"],
-                                      entry["closing_date"], entry["buyer_label"]))
-        sources.append((portal, url, entry["kind"], path, digest))
+        notice = _Listing(entry["buyer"], entry["reference"], entry["title"],
+                          entry["closing_date"], entry["buyer_label"])
+        _check_listing(conn, portal, notice)
+        sources.append(_File(portal, url, entry["kind"], path, digest))
     return _archive(conn, data_dir, sources)
 
 
@@ -58,15 +76,15 @@ def _reports():
     for folder, slug in (("ep", "exhibition-place"), ("tpl", "toronto-public-library"),
                          ("tchc", "toronto-community-housing")):
         for link in reviewed_links(folder + "_board"):
-            notice = (slug, link["portal_ref"], link["portal_title"], link["portal_closing_date"],
-                      link["portal_buyer_label"])
+            notice = _Listing(slug, link["portal_ref"], link["portal_title"], link["portal_closing_date"],
+                              link["portal_buyer_label"])
             yield notice, link["portal_url"], folder, link["report_url"], link["sha256"]
             if original := link.get("original_report"):
                 yield notice, link["portal_url"], folder, original["url"], original["sha256"]
 
     for item in tchc_awards.AWARDS:
-        notice = ("toronto-community-housing", item["portal_ref"], item["portal_title"], item["closing_date"],
-                  "Toronto Community Housing")
+        notice = _Listing("toronto-community-housing", item["portal_ref"], item["portal_title"],
+                          item["closing_date"], "Toronto Community Housing")
         portal = "https://torontohousing.bonfirehub.ca/opportunities/" + item["notice"]
         year = item["year"]
         yield notice, portal, "tchc_awards", tchc_awards.url(year), tchc_awards.REPORTS[year]["sha256"]
@@ -84,5 +102,5 @@ def import_reports(conn, data_dir):
             paths[url] = path
         elif paths[url] != path:
             raise ValueError(f"Inconsistent publisher report for {url}")
-        sources.append((portal, url, "supporting", path, digest))
+        sources.append(_File(portal, url, "supporting", path, digest))
     return _archive(conn, data_dir, sources)

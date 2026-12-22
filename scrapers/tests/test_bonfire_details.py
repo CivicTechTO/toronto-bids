@@ -4,6 +4,7 @@ from base64 import b64encode
 import hashlib
 import json
 from pathlib import Path
+import shutil
 
 import pytest
 from playwright.sync_api import Browser, sync_playwright
@@ -13,6 +14,8 @@ from toronto_bids.buyers import seed_buyers
 from toronto_bids.export.document import build_export_document
 from toronto_bids.models import PortalListing
 from toronto_bids.store import db
+
+requires_pdfinfo = pytest.mark.skipif(shutil.which("pdfinfo") is None, reason="Poppler pdfinfo is required")
 
 SLUG = "the-atmospheric-fund"
 OPPORTUNITY = "https://taf.bonfirehub.ca/opportunities/97473"
@@ -52,6 +55,8 @@ def portal(tmp_path, monkeypatch):
     original = Browser.new_context
 
     def intercept(route):
+        if route.request.url.endswith("/late-deferral"):
+            return route.fulfill(status=429, headers={"Retry-After": "120"}, body="Busy")
         if route.request.url.endswith("/protected"):
             return route.fulfill(status=429, body="Too many requests")
         if not route.request.is_navigation_request():
@@ -76,6 +81,7 @@ def receipt():
     return json.loads(path.read_text())
 
 
+@requires_pdfinfo
 def test_public_capture_keeps_the_exact_listing_and_separates_attachment_date(portal):
     replies, visits = portal
     replies.append(dict(body=_fixture_download_page(DOWNLOAD)))
@@ -100,6 +106,7 @@ def test_public_capture_keeps_the_exact_listing_and_separates_attachment_date(po
 
 
 @pytest.mark.parametrize("flag,expected", [("public_award", "partial"), ("no_public_award", "complete")])
+@requires_pdfinfo
 def test_closed_listing_without_a_visible_result_uses_the_explicit_award_flag(portal, flag, expected):
     replies, visits = portal
     with db.connect(config.DB_PATH) as conn:
@@ -107,15 +114,17 @@ def test_closed_listing_without_a_visible_result_uses_the_explicit_award_flag(po
     reply = _fixture_download_page(DOWNLOAD).split("<h2>Award Notices:")[0]
     reply = reply.replace("Contract Award Notification", "Original RFP")
     replies.append(dict(body=reply))
-    assert cli.main(["capture-bonfire-details", "--opportunity", OPPORTUNITY]) == int(expected == "partial")
-    saved = receipt()
+    # The second listing has no known supplier or mandatory document.
+    assert cli.main(["capture-bonfire-details", "--opportunity", OPPORTUNITY + "0"]) == int(expected == "partial")
+    saved = json.loads((config.DATA_DIR / "agencies/bonfire" / SLUG / "details/974730.json").read_text())
     assert saved["state"] == expected
     assert saved["result_notice"] == flag
     assert not saved["award_rows"]
     assert bool(saved["gaps"]) == (flag == "public_award")
-    assert visits == [OPPORTUNITY]
+    assert visits == [OPPORTUNITY + "0"]
 
 
+@requires_pdfinfo
 def test_challenge_stops_the_whole_batch_and_keeps_held_files(portal):
     replies, visits = portal
     replies.append(dict(body=_fixture_download_page(DOWNLOAD)))
@@ -172,6 +181,7 @@ def test_verify_without_a_receipt_distinguishes_missing_captures_from_unpublishe
     assert not (tmp_path / "agencies").exists()
 
 
+@requires_pdfinfo
 def test_receipt_cannot_be_reused_for_a_second_opportunity_with_the_same_reference(portal, capsys):
     replies, visits = portal
     replies.append(dict(body=_fixture_download_page(DOWNLOAD)))
@@ -194,6 +204,7 @@ def test_receipt_cannot_be_reused_for_a_second_opportunity_with_the_same_referen
 
 
 @pytest.mark.parametrize("damage", ["pdf", "registration", "award", "history", "listing", "broken_json"])
+@requires_pdfinfo
 def test_offline_receipt_requires_the_original_download_and_recorded_award(tmp_path, monkeypatch, capsys, damage):
     database = tmp_path / "release.sqlite"
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
@@ -239,6 +250,7 @@ def test_offline_receipt_requires_the_original_download_and_recorded_award(tmp_p
     assert item["state"] == ("stale" if damage == "listing" else "invalid")
 
 
+@requires_pdfinfo
 def test_refresh_archives_changed_bytes_under_the_same_name_and_timestamp(portal, capsys):
     replies, visits = portal
     replacement = NOTICE + b"\n"
@@ -278,6 +290,9 @@ def test_login_overlay_stops_before_trying_a_download_or_another_listing(portal)
     path, = (config.DATA_DIR / "agencies/bonfire" / SLUG / "details").glob("*.json")
     report = json.loads(path.read_text())
     assert report["sign_in_required"] and not report["documents"]
+    assert report["gaps"] == [
+        {"filename": "Contract Award Notification.pdf", "reason": "sign-in required for supporting files"},
+    ]
     assert report["award_rows"] == [["Buy Social Canada", None, None]]
 
 
@@ -316,6 +331,7 @@ def test_private_invalid_session_is_rejected_without_printing_the_payload(tmp_pa
     assert not (tmp_path / "agencies").exists()
 
 
+@requires_pdfinfo
 def test_bounded_backfill_makes_progress_past_an_inaccessible_file(portal):
     replies, visits = portal
     replies.extend([dict(body=_fixture_download_page("–")), dict(body=_fixture_download_page(DOWNLOAD))])
@@ -326,6 +342,7 @@ def test_bounded_backfill_makes_progress_past_an_inaccessible_file(portal):
     assert receipt()["state"] == "complete"
 
 
+@requires_pdfinfo
 def test_missing_award_table_is_unresolved_without_an_explicit_negative_flag(portal):
     replies, visits = portal
     with db.connect(config.DB_PATH) as conn:
@@ -338,6 +355,7 @@ def test_missing_award_table_is_unresolved_without_an_explicit_negative_flag(por
 
 
 @pytest.mark.parametrize("change", ["supplier", "disappearance", "merged"])
+@requires_pdfinfo
 def test_conflicting_awards_preserve_every_line_and_leave_a_reviewable_gap(portal, capsys, change):
     replies, visits = portal
     first = _fixture_download_page(DOWNLOAD)
@@ -408,3 +426,76 @@ def test_changed_result_indicator_invalidates_even_a_blocked_visit(portal, capsy
         conn.execute("UPDATE portal_listing SET result_notice='no_public_award'")
     assert cli.main(["verify-bonfire-details", "--only", SLUG]) == 1
     assert json.loads(capsys.readouterr().out)["by_buyer"][SLUG] == {"missing": 1, "stale": 1}
+
+
+def test_sign_in_on_one_row_stops_before_an_enabled_download_on_the_next(portal):
+    replies, visits = portal
+    second = f"<tr><td>Other.pdf</td><td>Other</td><td>Terms</td><td>May 1</td><td>{DOWNLOAD}</td></tr>"
+    html = _fixture_download_page("–").replace("</tbody>", second + "</tbody>", 1)
+    html = html.replace("</body>", "<p>Log in or Register</p></body>")
+    replies.extend([dict(body=html), dict(body=_fixture_download_page(DOWNLOAD))])
+    assert cli.main(["capture-bonfire-details", "--only", SLUG]) == 1
+    assert len(visits) == 1
+    data = json.loads(next((config.DATA_DIR / "agencies/bonfire" / SLUG / "details").glob("*.json")).read_text())
+    assert data["sign_in_required"] and data["documents"] == []
+    assert [gap["filename"] for gap in data["gaps"]] == ["Contract Award Notification.pdf", "Other.pdf"]
+    assert data["award_rows"] == [["Buy Social Canada", None, None]]
+    assert not list(config.DATA_DIR.glob("agencies/bonfire/documents/*"))
+
+
+def test_late_retry_belongs_to_the_visited_buyer_and_stops_the_next_one(portal, capsys):
+    replies, visits = portal
+    url = "https://ttc.bonfirehub.ca/opportunities/110871"
+    slug = "toronto-transit-commission"
+    with db.connect(config.DB_PATH) as conn:
+        buyer, = conn.execute("SELECT id FROM buyer WHERE slug=?", (slug,)).fetchone()
+        db.upsert_row(conn, PortalListing(buyer, url, native_ref="TTC example", source="bonfire",
+                                         status="Awarded", result_notice="public_award"), overwrite=False)
+    page = _fixture_download_page("–").replace("25Pr02", "TTC example")
+    start, end = page.index("<tbody>"), page.index("</tbody>")
+    page = (page[:start] + "<tbody><tr><td>No data available in table</td></tr>" + page[end:]
+            + '<script>setTimeout(() => fetch("/late-deferral"), 500)</script>')
+    replies.extend([dict(body=page), dict(body=_fixture_download_page(DOWNLOAD))])
+    assert cli.main(["capture-bonfire-details", "--limit", "2"]) == 1
+    report, = json.loads(capsys.readouterr().out)
+    assert visits == [url]
+    assert report["buyer"] == slug and report["state"] == "blocked"
+    assert "429" in report["gaps"][0]["reason"]
+    archive = config.DATA_DIR / "agencies/bonfire"
+    assert (archive / slug / "retry-not-before.txt").is_file()
+    assert not (archive / SLUG / "retry-not-before.txt").exists()
+    assert cli.main(["capture-bonfire-details", "--only", slug]) == 1
+    assert visits == [url]
+
+
+@pytest.mark.parametrize("missing", ["empty", "rfp_only", "vendor"])
+@requires_pdfinfo
+def test_25pr02_requires_the_observed_supplier_and_the_original_award_document(portal, capsys, missing):
+    replies, _ = portal
+    page = _fixture_download_page(DOWNLOAD)
+    if missing == "empty":
+        start, end = page.index("<tbody>"), page.index("</tbody>")
+        page = page[:start] + "<tbody><tr><td>No data available in table</td></tr>" + page[end:]
+    elif missing == "rfp_only":
+        page = page.replace("Contract Award Notification", "Original RFP")
+    else:
+        page = page.replace("Buy Social Canada", "Different Supplier")
+    replies.append(dict(body=page))
+    assert cli.main(["capture-bonfire-details", "--opportunity", OPPORTUNITY]) == 1
+    saved = receipt()
+    assert saved["state"] == "partial"
+    assert "25Pr02" in saved["gaps"][0]["reason"]
+    if missing == "vendor":
+        assert saved["conflicting_award_rows"] == [["Different Supplier", None, None]]
+        with db.connect(config.DB_PATH) as conn:
+            assert not conn.execute("SELECT * FROM agency_award").fetchall()
+    # An earlier collector could store the same incomplete evidence as a success.
+    saved.update(state="complete", gaps=[])
+    encoded = json.dumps(saved).encode()
+    history = config.DATA_DIR / "agencies/bonfire" / SLUG / "details/97473"
+    (history / (hashlib.sha256(encoded).hexdigest() + ".json")).write_bytes(encoded)
+    history.with_suffix(".json").write_bytes(encoded)
+    capsys.readouterr()
+    assert cli.main(["verify-bonfire-details", "--only", SLUG]) == 1
+    report, = [r for r in json.loads(capsys.readouterr().out)["opportunities"] if r["opportunity"] == OPPORTUNITY]
+    assert report["state"] == "invalid"

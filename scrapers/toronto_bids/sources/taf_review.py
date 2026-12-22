@@ -74,6 +74,15 @@ _ROWS = (
 )
 
 
+def _import(conn, data_dir, buyer, source, reports, calls, *, bids=(), awards=()):
+    check_report_aliases(conn, buyer, {r.native_ref for r in calls}, reports, source)
+    counts = import_agency_rows(
+        conn, buyer, verified_reports(conn, Path(data_dir) / "agencies/taf", reports, source),
+        {"agency_solicitation": calls, "agency_award": awards, "agency_bid": bids}, str.strip,
+    )
+    return {"agency_award": 0, "agency_bid": 0, **counts}
+
+
 def import_history(conn, data_dir):
     """Keep the selected providers and contract limits apart from portal outcomes."""
     buyer = conn.execute("SELECT id FROM buyer WHERE slug=?", (BUYER,)).fetchone()[0]
@@ -89,12 +98,7 @@ def import_history(conn, data_dir):
             calls.append(AgencySolicitation(buyer, ref, title, "awarded", source=SOURCE))
         awards.append(AgencyAward(buyer, ref, supplier, limit, report_url=report, source=SOURCE,
                                   lot=f"{method}, contract limit excl. applicable taxes"))
-    check_report_aliases(conn, buyer, {r.native_ref for r in calls}, REPORTS, SOURCE)
-    counts = import_agency_rows(
-        conn, buyer, verified_reports(conn, Path(data_dir) / "agencies/taf", REPORTS, SOURCE),
-        {"agency_solicitation": calls, "agency_award": awards, "agency_bid": []}, str.strip,
-    )
-    return {**counts, "agency_bid": 0}
+    return _import(conn, data_dir, buyer, SOURCE, REPORTS, calls, awards=awards)
 
 
 _UPLOADS = "https://taf.ca/custom/uploads/"
@@ -143,9 +147,4 @@ def import_rosters(conn, data_dir):
                   result_stage="Prequalification passed", status="not_stated")
         for ref, firm, product in results
     ]
-    check_report_aliases(conn, buyer, {r.native_ref for r in calls}, ROSTERS, source)
-    counts = import_agency_rows(
-        conn, buyer, verified_reports(conn, Path(data_dir) / "agencies/taf", ROSTERS, source),
-        {"agency_solicitation": calls, "agency_award": [], "agency_bid": bids}, str.strip,
-    )
-    return {**counts, "agency_award": 0}
+    return _import(conn, data_dir, buyer, source, ROSTERS, calls, bids=bids)

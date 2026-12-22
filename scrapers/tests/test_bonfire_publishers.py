@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+import shutil
 
 import pytest
 
@@ -11,6 +12,8 @@ from toronto_bids.buyers import seed_buyers
 from toronto_bids.export.document import build_export_document
 from toronto_bids.models import PortalListing
 from toronto_bids.store import db
+
+requires_pdfinfo = pytest.mark.skipif(shutil.which("pdfinfo") is None, reason="Poppler pdfinfo is required")
 
 
 @pytest.fixture
@@ -45,6 +48,7 @@ def _profiles():
         return {b["slug"]: b for b in build_export_document(conn)["buyers"] if b["bonfire_documents"]}
 
 
+@requires_pdfinfo
 def test_replay_retains_both_government_relations_versions_without_inventing_awards(archive, capsys):
     args = ["import-reviewed", "bonfire-files"]
     assert cli.main(args) == 0
@@ -69,6 +73,7 @@ def test_replay_retains_both_government_relations_versions_without_inventing_awa
     assert _profiles() == profiles
 
 
+@requires_pdfinfo
 def test_a_damaged_registration_cannot_pass_replay_and_an_earlier_insert_rolls_back(archive, capsys):
     args = ["import-reviewed", "bonfire-files"]
     assert cli.main(args) == 0
@@ -128,6 +133,7 @@ def board_archive(tmp_path, monkeypatch):
     return [path for _, path in files.values()]
 
 
+@requires_pdfinfo
 def test_board_reports_are_publisher_files_and_one_schedule_can_support_many_notices(board_archive, capsys):
     args = ["import-reviewed", "bonfire-reports"]
     assert cli.main(args) == 0

@@ -35,7 +35,7 @@ uv run tb capture-bonfire-details --only the-atmospheric-fund \
   --opportunity https://taf.bonfirehub.ca/opportunities/97473
 ```
 
-For [25Pr02](https://taf.bonfirehub.ca/opportunities/97473), compare the rendered Award Notices table and original `Contract Award Notification.pdf` to the receipt. The [human review](https://github.com/CivicTechTO/toronto-bids/issues/376) saw Buy Social Canada with blank award date and value. November 25, 2025 at 3:17 p.m. EST is the file posting time. Keep that timestamp on the document. A publisher copy of the RFP or a Board report cannot establish that the original notice was downloaded.
+For [25Pr02](https://taf.bonfirehub.ca/opportunities/97473), compare the rendered Award Notices table and original `Contract Award Notification.pdf` to the receipt. The [human review](https://github.com/CivicTechTO/toronto-bids/issues/376) saw Buy Social Canada with blank award date and value. November 25, 2025 at 3:17 p.m. EST is the file posting time. Keep that timestamp on the document. A complete receipt for this exact URL requires the observed supplier and the original award notice with its published filename. A missing or different result stays open for review, even if the page lists an RFP. A publisher copy of the RFP or a Board report cannot establish that the original notice was downloaded.
 
 ## Backfill in small batches
 
