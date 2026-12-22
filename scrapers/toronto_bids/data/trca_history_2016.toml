@@ -1,0 +1,805 @@
+# TRCA 2016 minute books (#384). Page references count PDF pages from one.
+# A is the Authority. B is the Executive Committee. Dates are approvals.
+# The 2017 Executive book supplies the original cost for 10000745.
+
+[documents]
+1336473 = {sha256="3788678429e61f80525de3970d5130c24c78327a7b4075d95e418986aaefd286"}
+1336422 = {sha256="6deb408715557d5dac7ef1fa265b856ec24058100c50a8bd492966586bb29dcf"}
+1327699 = {sha256="0937cb5e2590fbe0e819396f41cdc60b182dfda3b080f3a69864ef771767a974"}
+1452958 = {sha256="55782e4cbae5cab067cf57fae576ba37f27121a9171e6e4007b23563a48b2279"}
+
+# A17/16, pp. 32–34. The report notes City Fair Wage review. The 2016 award schedule in
+# 1452958, p. 39, confirms the supplier and cost.
+[items.10001325]
+document = "1336473"
+date = "2016-04-01"
+title = "Williamson Park Ravine slope stabilization and pedestrian access improvements"
+posted = "2016-02-09"
+closed = "2016-02-29"
+award = ["Forest Ridge Landscaping Inc.", "$312,972.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="CSL Group Ltd.", amount="$519,262.50"},
+    {name="Forest Ridge Landscaping Inc.", amount="$312,972.00", status="compliant"},
+    {name="Hawkins Contracting Services Ltd.", amount="$527,691.50"},
+    {name="J. Lipani Turf Group Ltd.", amount="$558,164.84"},
+]
+
+# A20/16, pp. 44–45. Preferred source. The earlier contract is separate.
+[items.10001837]
+document = "1336473"
+date = "2016-04-01"
+title = "South Mimico Trail Link crossing 3 relocation feasibility study and detailed design"
+award = ["AECOM", "$109,750.00"]
+
+# A41/16, pp. 81–83. All three met the minimum requirements. The posting paragraph prints
+# 1000645. The motion identifies 10001645.
+[items.10001645]
+document = "1336473"
+date = "2016-04-22"
+title = "Scarborough Bluffs West coastal, geotechnical and hydrogeological engineering"
+posted = "2016-03-11"
+award = ["Shoreplan Engineering Limited", "$248,000.00"]
+stage = "Proposal submissions"
+header = "Fees (plus HST)"
+bids = [
+    {name="Shoreplan Engineering Limited", amount="$248,000.00", status="compliant"},
+    {name="Riggs Engineering Limited", amount="$356,000.00", status="compliant"},
+    {name="Orbit Engineering Limited", amount="$570,000.00", status="compliant"},
+]
+
+# A45/16, pp. 99–103.
+[items.10001094]
+document = "1336473"
+date = "2016-04-22"
+title = "Design, supply and installation of an equipment storage facility at the Boyd Centre"
+posted = "2015-11-24"
+closed = "2016-01-14"
+award = ["DeMan Construction Corp.", "$203,706.60"]
+stage = "Proposal submissions"
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="DeMan Construction Corp.", amount="$203,706.60", status="compliant"},
+    {name="R-Chad General Contracting Inc.", amount="$160,000.00"},
+    {name="MN Dynamic Construction Ltd.", amount="$246,331.50"},
+    {name="Berkim Construction Inc.", amount="$239,195.00"},
+]
+
+# A50/16, pp. 106–107. B22/16, pp. 86–89. Use names from the two quotation tables on p. 89.
+# Nutemp gave no bid. A50 names no suppliers.
+[items.10001104]
+document = "1336473"
+bid_document = "1336422"
+title = "On-call mechanical and electrical services for 2016–2017"
+stage = "Quotation submissions"
+header = "Hourly labour and travel rates, no aggregate bid amount"
+bids = [
+    {name="R.A Graham", lot="Electrical"},
+    {name="Rand Electric", lot="Electrical"},
+    {name="JML Electric Inc", lot="Electrical"},
+    {name="Nor-Line Plumbing and Mechanical Ltd.", lot="Mechanical"},
+    {name="DNA Mechanical", lot="Mechanical"},
+    {name="LTK Litek mechanical Services Inc", lot="Mechanical"},
+]
+
+# A68/16, pp. 170–172. Hobden quoted less. The successful firm ranked first on the combined
+# score.
+[items.10001004]
+document = "1336473"
+date = "2016-05-27"
+title = "Mud Creek Reach 2 design-build pedestrian crossing"
+posted = "2016-03-03"
+closed = "2016-03-31"
+award = ["McPherson-Andrews Contracting Ltd.", "$231,969.00"]
+stage = "Proposal submissions"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="McPherson-Andrews Contracting", amount="$231,969.00", status="compliant"},
+    {name="Hobden Construction", amount="$152,400.00"},
+    {name="Bronte Construction", amount="$277,800.00"},
+]
+
+# A91/16, pp. 272–274.
+[items.10001696]
+document = "1336473"
+date = "2016-06-24"
+title = "Kortright Centre municipal water and sanitary site servicing"
+posted = "2016-04-18"
+award = ["TACC Construction Ltd.", "$1,315,500.00"]
+header = "Total (plus HST)"
+bids = [
+    {name="TACC Construction Ltd.", amount="$1,315,500.00", status="compliant"},
+    {name="Somerville", amount="$1,397,387.26"},
+    {name="Moretti Excavating Ltd.", amount="$1,880,000.00"},
+]
+
+# A92/16, pp. 275–278.
+[items.10002209]
+document = "1336473"
+date = "2016-06-24"
+title = "Bluffer’s Park navigation channel maintenance dredging"
+posted = "2016-05-27"
+award = ["Catalina Excavating", "$159,940.00"]
+stage = "Quotation submissions"
+header = "Total for 3,100 m³ (plus HST)"
+bids = [
+    {name="Catalina Excavating", amount="$159,940.00", status="compliant"},
+    {name="Galcon Marine", amount="$175,380.00"},
+    {name="Ontario Construction", amount="$240,390.00"},
+]
+
+# A94/16, pp. 281–282. Number repeated suppliers by position on p. 282, counting the no-bid
+# line as row 1. Keep Bob Mark’s malformed price and the distinct Richards spellings.
+[items.10001643]
+document = "1336473"
+date = "2016-06-24"
+title = "Acquisition of one large tracked skidsteer"
+posted = "2016-02-18"
+closed = "2016-03-04"
+award = ["Chas Richards & Sons Ltd. Limited", "$110,290.00"]
+header = "Bid (plus HST)"
+bids = [
+    {name="Kooy Brothers Lawn Equipment", amount="$92,800.00", lot="Skidsteer bid table, row 2"},
+    {name="Kooy Brothers Lawn Equipment", amount="$97,600.00", lot="Skidsteer bid table, row 3"},
+    {name="Moore JCB o/a Moore Equipment Ltd.", amount="$97,700.00"},
+    {name="Bobcat of Toronto", amount="$98,617.40"},
+    {name="Strongco Limited Partnership", amount="$99,600.00", lot="Skidsteer bid table, row 6"},
+    {name="BPT Components & Parts o/a BEC Equipment Ltd", amount="$105,340.00"},
+    {name="Hutchinson Farm Supply", amount="$106,031.00"},
+    {name="Connect Equipment Corporation", amount="$106,520.00"},
+    {name="Nortrax Canada Inc.", amount="$110,154.20"},
+    {name="Chas. Richards & Sons Ltd.", amount="$110,290.00", status="compliant"},
+    {name="Bob Mark New Holland Sales Ltd.", amount="$110.450.00"},
+    {name="Strongco Limited Partnership", amount="$110,900.00", lot="Skidsteer bid table, row 13"},
+    {name="Battlefield Equipment Industries a div. of Toromont Industries", amount="$112,250.00", lot="Skidsteer bid table, row 14"},
+    {name="Battlefield Equipment Industries a div. of Toromont Industries", amount="$132,970.00", lot="Skidsteer bid table, row 15"},
+]
+
+# A97/16, pp. 295–305. Bidder column on p. 301. The resolution gives a selection rule without
+# naming either supplier.
+[items.10002057]
+document = "1336473"
+title = "Granular materials supply and delivery, east GTA for 2016–2017"
+posted = "2016-05-03"
+closed = "2016-05-20"
+header = "Unit rates per tonne, no aggregate bid amount"
+bids = [
+    {name="TBG Environmental Inc."},
+    {name="Glen Windrem Trucking"},
+    {name="Blythe Dale Sand & Gravel"},
+    {name="Dufferin Aggregates"},
+    {name="James Dick Construction Limited"},
+    {name="C.D.R Young's Aggregates Inc."},
+    {name="Brock Aggregates Inc."},
+    {name="Strada Aggregates"},
+]
+
+# A97/16, pp. 295–305. Bidder column on p. 301.
+[items.10002058]
+document = "1336473"
+title = "Granular materials supply and delivery, west GTA for 2016–2017"
+posted = "2016-05-03"
+closed = "2016-05-20"
+header = "Unit rates per tonne, no aggregate bid amount"
+bids = [
+    {name="TBG Environmental Inc."},
+    {name="Glen Windrem Trucking"},
+    {name="Blythe Dale Sand & Gravel"},
+    {name="Dufferin Aggregates"},
+    {name="James Dick Construction Limited"},
+    {name="C.D.R Young's Aggregates Inc."},
+    {name="Brock Aggregates Inc."},
+    {name="Strada Aggregates"},
+    {name="Nelson Aggregates"},
+]
+
+# A97/16, pp. 295–305. Bidder column on p. 302.
+[items.10002059]
+document = "1336473"
+title = "Armour stone supply and delivery, east GTA for 2016–2017"
+posted = "2016-05-03"
+closed = "2016-05-20"
+header = "Unit rates per tonne, no aggregate bid amount"
+bids = [
+    {name="TBG Environmental Inc."},
+    {name="Glen Windrem Trucking"},
+    {name="J.C.Rock Ltd."},
+    {name="Dufferin Aggregates"},
+    {name="B-Town Group"},
+    {name="C.D.R Young's Aggregates Inc."},
+    {name="Cut Above Natural Stone Ltd."},
+    {name="Bot Aggregates Ltd."},
+]
+
+# A97/16, pp. 295–305. Bidder column on p. 302.
+[items.10002060]
+document = "1336473"
+title = "Armour stone supply and delivery, west GTA for 2016–2017"
+posted = "2016-05-03"
+closed = "2016-05-20"
+header = "Unit rates per tonne, no aggregate bid amount"
+bids = [
+    {name="TBG Environmental Inc."},
+    {name="Glen Windrem Trucking"},
+    {name="J.C.Rock Ltd."},
+    {name="Dufferin Aggregates"},
+    {name="B-Town Group"},
+    {name="C.D.R Young's Aggregates Inc."},
+    {name="Cut Above Natural Stone Ltd."},
+    {name="Bot Aggregates Ltd."},
+]
+
+# A97/16, pp. 295–305. Bidder column on p. 303.
+[items.10002061]
+document = "1336473"
+title = "Rip-rap and gabion supply and delivery, east GTA for 2016–2017"
+posted = "2016-05-03"
+closed = "2016-05-20"
+header = "Unit rates per tonne, no aggregate bid amount"
+bids = [
+    {name="TBG Environmental Inc."},
+    {name="Glen Windrem Trucking"},
+    {name="Blythe Dale Sand & Gravel"},
+    {name="J.C.Rock Ltd."},
+    {name="Dufferin Aggregates"},
+    {name="B-Town Group"},
+    {name="C.D.R Young's Aggregates Inc."},
+    {name="Brock Aggregates Inc."},
+    {name="Cut Above Natural Stone Ltd."},
+    {name="Bot Aggregates Ltd."},
+]
+
+# A97/16, pp. 295–305. Bidder column on p. 304.
+[items.10002062]
+document = "1336473"
+title = "Rip-rap and gabion supply and delivery, west GTA for 2016–2017"
+posted = "2016-05-03"
+closed = "2016-05-20"
+header = "Unit rates per tonne, no aggregate bid amount"
+bids = [
+    {name="TBG Environmental Inc."},
+    {name="Glen Windrem Trucking"},
+    {name="Blythe Dale Sand & Gravel"},
+    {name="J.C.Rock Ltd."},
+    {name="Dufferin Aggregates"},
+    {name="B-Town Group"},
+    {name="C.D.R Young's Aggregates Inc."},
+    {name="Brock Aggregates Inc."},
+    {name="Cut Above Natural Stone Ltd."},
+]
+
+# A97/16, pp. 295–305. Bidder column on p. 304.
+[items.10002063]
+document = "1336473"
+title = "Round stone and boulders supply and delivery, east GTA for 2016–2017"
+posted = "2016-05-03"
+closed = "2016-05-20"
+header = "Unit rates per tonne, no aggregate bid amount"
+bids = [
+    {name="TBG Environmental Inc."},
+    {name="Glen Windrem Trucking"},
+    {name="Blythe Dale Sand & Gravel"},
+    {name="Brock Aggregates Inc."},
+]
+
+# A97/16, pp. 295–305. Bidder column on p. 305.
+[items.10002064]
+document = "1336473"
+title = "Round stone and boulders supply and delivery, west GTA for 2016–2017"
+posted = "2016-05-03"
+closed = "2016-05-20"
+header = "Unit rates per tonne, no aggregate bid amount"
+bids = [
+    {name="TBG Environmental Inc."},
+    {name="Glen Windrem Trucking"},
+    {name="Blythe Dale Sand & Gravel"},
+    {name="Brock Aggregates Inc."},
+]
+
+# A115/16, pp. 347–350. WM. Petrie has a published price and was disqualified.
+[items.10001800]
+document = "1336473"
+date = "2016-07-22"
+title = "L’Amoreaux and Lower Duck stormwater ponds – disposal of stockpiled sediment dredgeate"
+posted = "2016-06-06"
+award = ["Ground Force Environmental Inc.", "$1,324,566.90"]
+stage = "Quotation submissions"
+header = "Total (plus HST)"
+bids = [
+    {name="Ground Force Environmental Inc.", amount="$1,324,566.90", status="compliant"},
+    {name="Sierra Excavating Enterprises Inc.", amount="$1,375,350.50"},
+    {name="WM. Petrie and Sons Contracting Ltd.", amount="$1,215,755.00", status="disqualified"},
+]
+
+# A115/16, pp. 347–350.
+[items.10001801]
+document = "1336473"
+date = "2016-07-22"
+title = "L’Amoreaux and Lower Duck stormwater ponds – supply and delivery of solidification reagent"
+posted = "2016-06-06"
+award = ["Diversity Technologies Corporation (Di-Corp)", "$412,753.00"]
+stage = "Quotation submissions"
+header = "Total (plus HST)"
+bids = [
+    {name="Diversity Technologies Corp", amount="$412,753.00", status="compliant"},
+    {name="MORS Refining Systems Inc.", amount="$434,008.68"},
+    {name="Ground Force Environmental Inc.", amount="$458,304.00"},
+]
+
+# A141/16, pp. 448–451. Six proposals. Beckett had the highest combined score. The committee
+# selected Precise ParkLink after a technical review.
+[items.10002619]
+document = "1336473"
+date = "2016-09-23"
+title = "Design, supply, installation and maintenance of 32 electric vehicle charging stations on GTAA lands"
+posted = "2016-08-12"
+closed = "2016-08-31"
+award = ["Precise ParkLink Inc.", "$1,806,158.00"]
+stage = "Proposal submissions"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Beckett Electrical", amount="$1,275,000"},
+    {name="Precise ParkLink", amount="$1,806,158", status="compliant"},
+    {name="Guild Electric", amount="$1,892,000"},
+    {name="Tech Mahindra", amount="$2,600,000"},
+    {name="Western Mechanical", amount="$1,768,137"},
+    {name="Four Seasons Site Development", amount="$3,370,000"},
+]
+
+# A144/16, pp. 487–489. Preferred source.
+[items.10002159]
+document = "1336473"
+date = "2016-09-23"
+title = "Yellow Creek at Heath Street East slope stability and erosion risk assessment"
+award = ["GeoTerre Ltd.", "$83,410.00"]
+
+# A170/16, pp. 531–533. Use the first price column on p. 533. Dashes are not bids.
+[items.10002636]
+document = "1336473"
+date = "2016-10-28"
+title = "Albion Hills Dam decommissioning – poured concrete footing and pedestal walls"
+award = ["Metric Contracting Services Corporation", "$600,000.00"]
+header = "Received submissions"
+hst_unspecified = true
+bids = [
+    {name="Metric Contracting Services Corporation", amount="$600,000.00", status="compliant"},
+    {name="Soncin Construction", amount="$632,400.00"},
+    {name="Alexman Contracting", amount="$746,145.00"},
+    {name="Marbridge Construction Ltd.", amount="$877,000.00"},
+    {name="Clearway", amount="$897,600.00"},
+    {name="W.G. Kelly Construction", amount="$1,063,303.00"},
+    {name="dpSL Group Ltd.", amount="$1,215,000.00"},
+]
+
+# A170/16, pp. 531–533. Use the second price column on p. 533. Dashes are not bids.
+[items.10002411]
+document = "1336473"
+date = "2016-10-28"
+title = "Albion Hills Dam decommissioning – precast concrete culvert"
+award = ["Metric Contracting Services Corporation", "$390,000.00"]
+header = "Received submissions"
+hst_unspecified = true
+bids = [
+    {name="Metric Contracting Services Corporation", amount="$390,000.00", status="compliant"},
+    {name="Marbridge Construction Ltd.", amount="$677,000.00"},
+    {name="Clearway", amount="$441,724.01"},
+    {name="dpSL Group Ltd.", amount="$595,000.00"},
+]
+
+# A175/16, pp. 547–548 cites Budget/Audit Advisory Board C13/16, pp. 210–211.
+# The latter book is catalogued under 2015. Its meeting was October 14, 2016.
+# Five qualified firms submitted. Only scores are shown. Appointments are annual.
+[items.10002580]
+document = "1336473"
+bid_document = "1327699"
+date = "2016-10-28"
+title = "External audit services – 2016 appointment"
+closed = "2016-09-16"
+award = ["KPMG LLP", "$46,000"]
+stage = "Proposal submissions"
+header = "Fees evaluated, no proposal amounts stated"
+bids = [
+    {name="Grant Thornton LLP"},
+    {name="MNP LLP"},
+    {name="KPMG LLP"},
+    {name="Collins Barrow LLP"},
+    {name="BDO Canada LLP"},
+]
+
+# A202/16, pp. 600–605. As amended. Only the last solicitation had Kanter’s bid. Metalcraft’s
+# offer was in a separate earlier process.
+[items.10002273]
+document = "1336473"
+date = "2017-01-06"
+title = "Design and construction of a 10 m aluminum work boat"
+award = ["Kanter Marine", "$561,600.00"]
+header = "Cost submitted for the MERX solicitation"
+hst_unspecified = true
+bids = [
+    {name="Kanter Marine", amount="$561,600.00", status="compliant"},
+]
+
+# A205/16, pp. 609–610. The three successful RFPQ applicants are the three
+# firms invited to submit hourly rates. No separate RFPQ identifier is given.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1336473&dbid=0#page=610"]
+document = "1336473"
+title = "RFPQ – legal services for 10001854"
+posted = "2016-04-04"
+stage = "Prequalification passed"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Fasken Martineau DuMoulin LLP"},
+    {name="Gardiner Roberts LLP"},
+    {name="Gowling WLG (Canada) LLP"},
+]
+
+# A205/16, pp. 609–611. Scores on p. 610. The motion does not name the three firms.
+[items.10001854]
+document = "1336473"
+title = "Legal services roster for 2017–2020"
+stage = "Quotation submissions"
+header = "Hourly rates evaluated, no aggregate bid amount"
+bids = [
+    {name="Gardiner Roberts LLP"},
+    {name="Fasken Martineau DuMoulin LLP"},
+    {name="Gowling WLG"},
+]
+
+# A208/16, p. 613. B117/16, pp. 581–582. The $66,500 abatement was part of the approved
+# price.
+[items.10003285]
+document = "1336473"
+bid_document = "1336422"
+date = "2017-01-06"
+title = "Boyd Centre basement interior renovations"
+award = ["Vema Corp.", "$350,000.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Vema Corp.", amount="$350,000.00", status="compliant"},
+    {name="Struct Con Construction Ltd.", amount="$383,000.00"},
+    {name="Berkim Construction", amount="$433,160.00"},
+    {name="Brown Daniels Associates Inc.", amount="$677,000.00"},
+]
+
+# A228/16, pp. 727–728.
+[items.10002835]
+document = "1336473"
+date = "2017-01-27"
+title = "Indian Line Campground hydro service upgrades"
+posted = "2016-10-25"
+award = ["Tiltran Power Services Corporation", "$382,560.00"]
+header = "Total tender amount (excluding HST)"
+bids = [
+    {name="Tiltran Power Services Corporation", amount="$382,560.00", status="compliant"},
+    {name="Dilisado Enterprises", amount="$383,500.00"},
+    {name="Sturdy Power Lines", amount="$385,879.28"},
+    {name="Beacon Utility Contractors", amount="$398,978.27"},
+]
+
+# B23/16, pp. 90–91. Donway did not meet the specifications.
+[items.10001574]
+document = "1336422"
+date = "2016-04-08"
+title = "Acquisition of one medium-duty truck"
+posted = "2016-02-18"
+closed = "2016-03-04"
+award = ["Tallman Truck Centre Limited", "$153,089.00"]
+stage = "Quotation submissions"
+header = "Bid (plus HST, excluding licensing and registration)"
+bids = [
+    {name="Donway Ford Sales Limited", amount="$149,798.00", status="non_compliant"},
+    {name="Tallman Truck Centre Limited", amount="$153,089.00", status="compliant"},
+    {name="Kenworth Truck Centres", amount="$154,153.70"},
+]
+
+# B24/16, pp. 92–93. The motion and advertisement agree on the number. The rejection
+# paragraph prints 10001549.
+[items.10001539]
+document = "1336422"
+date = "2016-04-08"
+title = "Acquisition of two 550/5500 crew cab chassis trucks"
+posted = "2016-02-05"
+closed = "2016-02-19"
+award = ["Blue Mountain Chrysler Ltd.", "$141,632.00"]
+stage = "Quotation submissions"
+header = "Bid (plus HST, excluding licensing and registration)"
+bids = [
+    {name="Donway Ford Sales Limited", amount="$140,184.00", status="non_compliant"},
+    {name="Blue Mountain Chrysler Ltd.", amount="$141,632.00", status="compliant"},
+    {name="East Court Ford Lincoln", amount="$141,829.80"},
+    {name="Barrie Chrysler Dodge Jeep Ram Ltd.", amount="$142,708.00"},
+]
+
+# B25/16, pp. 94–96. Use the 2016 amount. Renewal for 2017 was optional. The advertisement
+# prints 100014050. The motion and quotation tables identify each contract.
+[items.10001405]
+document = "1336422"
+date = "2016-04-08"
+title = "Cleaning and washroom supplies for conservation parks and field centres in 2016"
+posted = "2016-02-19"
+award = ["Staples Advantage", "$46,283.47"]
+stage = "Quotation submissions"
+header = "Total estimated annual cost (based on 2015 usage)"
+hst_unspecified = true
+bids = [
+    {name="Mister Chemical Ltd.", amount="$68,664.36"},
+    {name="Rally Distributors", status="disqualified"},
+    {name="Staples Advantage", amount="$46,283.47", status="compliant"},
+]
+
+# B25/16, pp. 94–96. Use the 2016 amount. Renewal for 2017 was optional.
+[items.10001790]
+document = "1336422"
+date = "2016-04-08"
+title = "Cleaning and washroom supplies for offices in 2016"
+posted = "2016-02-19"
+award = ["Staples Advantage", "$3,972.94"]
+stage = "Quotation submissions"
+header = "Total estimated annual cost (based on 2015 usage)"
+hst_unspecified = true
+bids = [
+    {name="Mister Chemical Ltd.", amount="$4,081.44"},
+    {name="Rally Distributors", status="disqualified"},
+    {name="Staples Advantage", amount="$3,972.94", status="compliant"},
+]
+
+# B25/16, pp. 94–96. Use the 2016 amount. Renewal for 2017 was optional.
+[items.10001789]
+document = "1336422"
+date = "2016-04-08"
+title = "Cleaning and washroom supplies for Black Creek Pioneer Village in 2016"
+posted = "2016-02-19"
+award = ["Mister Chemical Limited", "$13,891.40"]
+stage = "Quotation submissions"
+header = "Total estimated annual cost (based on 2015 usage)"
+hst_unspecified = true
+bids = [
+    {name="Mister Chemical Ltd.", amount="$13,891.40", status="compliant"},
+    {name="Staples Advantage", amount="$14,800.04"},
+]
+
+# B26/16, pp. 97–98. Annual quotes and a two-year award.
+[items.10001302]
+document = "1336422"
+date = "2016-04-08"
+title = "Solid waste and recycling removal across TRCA locations, 2016–2018"
+posted = "2016-02-18"
+award = ["Canadian Waste Management", "$110,854.00"]
+stage = "Proposal submissions"
+header = "Annual fee (plus HST)"
+bids = [
+    {name="Canadian Waste Management", amount="$55,427.00", status="compliant"},
+    {name="Tor Can", amount="$54,132.00"},
+    {name="Waste Reduction", amount="$60,008.38"},
+    {name="GFL", amount="$89,305.00"},
+]
+
+# B34/16, pp. 162–164. Motion and advertisement agree. The heading prints 100001723 and the
+# table prints 1001723.
+[items.10001723]
+document = "1336422"
+date = "2016-05-13"
+title = "Review of the TRCA compensation program"
+posted = "2016-03-21"
+closed = "2016-04-01"
+award = ["Gallagher McDowall Associates", "$100,045.00"]
+stage = "Proposal submissions"
+header = "Quote (plus HST)"
+bids = [
+    {name="Gallagher McDowall Associates", amount="$100,045.00", status="compliant"},
+    {name="Stratford Managers Corp", amount="$62,000.00"},
+    {name="MNP", amount="$54,950.00"},
+    {name="Pesce & Associates", amount="$68,600.00"},
+    {name="Mercer", amount="$148,885.00"},
+    {name="HR Strategies Consulting", amount="$118,230.00"},
+    {name="HRP Inc.", amount="$95,000.00"},
+]
+
+# B36/16, pp. 175–176. Original award and dated increase. The revised total includes
+# contingency. The following page also prints Communications.
+[items.10001224]
+document = "1336422"
+date = "2015-12-17"
+title = "Albion Hills communications conduit installation"
+award = ["Trinity Communication Services Ltd.", "$66,510.00"]
+change = {date="2016-05-13", lot="Additional 1,250 metres of cable conduit", amount="$89,250.00"}
+header = "Original lowest bidder, no bid total stated"
+bids = [
+    {name="Trinity Communication Services Ltd."},
+]
+
+# B37/16, pp. 177–178. Two quotes and three no-bids. The 2017 option is separate.
+[items.10001630]
+document = "1336422"
+date = "2016-05-13"
+title = "Septic collection and dumping services for 2016"
+award = ["Broughton’s Pumping Services", "$47,850.00"]
+stage = "Quotation submissions"
+header = "Total estimated annual cost (2015 usage, plus HST)"
+bids = [
+    {name="Broughton’s Pumping Service", amount="$47,850.00", status="compliant"},
+    {name="Smith Excavating, Grading and Septic Services", amount="$48,830.00"},
+]
+
+# B58/16, p. 290. Preferred source.
+[items.10002207]
+document = "1336422"
+date = "2016-07-08"
+title = "Purchase of high-resolution LiDAR data for TRCA’s jurisdiction"
+award = ["AirBorne Imaging Inc. (A Clean Harbours Company)", "$140,310.40"]
+
+# B63/16, pp. 327–328. The revised total includes the original $7,378.80 contingency.
+[items.10002155]
+document = "1336422"
+date = "2016-05-19"
+title = "Denison Road West hauling and off-site disposal of excavated soil"
+award = ["Sartor Environmental Group Inc.", "$36,894.00"]
+change = {date="2016-08-05", lot="Additional 240 loads of excavated soil", amount="$68,640.00"}
+header = "Original bid quoted $286.00 per load, no aggregate bid amount"
+bids = [
+    {name="Sartor Environmental Group Inc."},
+]
+
+# B64/16, pp. 329–331. Ontario Construction attended the site meeting but is absent from the
+# bid table.
+[items.10002375]
+document = "1336422"
+date = "2016-08-05"
+title = "Coatsworth Cut channel maintenance dredging"
+posted = "2016-06-28"
+award = ["Catalina Excavating", "$192,390.00"]
+header = "Total for 4,200 m³ (plus HST)"
+bids = [
+    {name="Catalina Excavating", amount="$192,390.00", status="compliant"},
+    {name="Galcon Marine Ltd.", amount="$585,196.00"},
+]
+
+# B65/16, pp. 332–334. RSD12-159 is a comparison for different work in Reach 5.
+[items.10001973]
+document = "1336422"
+date = "2016-08-05"
+title = "Mud Creek Reach 6 restoration – Phase 1 storm sewer extension"
+posted = "2016-04-22"
+award = ["Dynex Construction Inc.", "$226,085.00"]
+header = "Total tender amount (excluding HST)"
+bids = [
+    {name="Dynex Construction Inc.", amount="$226,085.00", status="compliant"},
+    {name="Four Seasons Site Development Ltd.", amount="$590,000.00"},
+]
+
+# B78/16, pp. 392–395. Four bidders. AECOM submitted by email and was disqualified.
+[items.10001861]
+document = "1336422"
+date = "2016-09-09"
+title = "Western Waterfront shoreline erosion control prioritization and maintenance study"
+posted = "2016-07-15"
+award = ["Riggs Engineering Limited", "$177,480.00"]
+stage = "Proposal submissions"
+header = "Total cost of services with recommended provisional items (excluding HST and contingency)"
+bids = [
+    {name="AECOM Canada Limited", status="disqualified"},
+    {name="Riggs Engineering Limited", amount="$177,480"},
+    {name="Shoreplan Engineering Limited", amount="$219,700"},
+    {name="W.F. Baird & Associates Coastal Engineers Limited", amount="$303,539"},
+]
+
+# B79/16, pp. 397–398. 1452958, p. 29 gives the original price. B79 names the original
+# awardee and increases the contract to $106,840. May 3 was the start meeting.
+[items.10000745]
+document = "1336422"
+award_document = "1452958"
+award_date_unreported = true
+title = "Upper Highland Creek at Ellesmere Road Pan Am Path connection – trail and bridge design"
+award = ["AQUAFOR BEECH LIMITED", "$85,440.00"]
+change = {date="2016-09-09", lot="Additional valley design services", amount="$21,400.00", name="Aquafor Beech Ltd."}
+stage = "Proposal submissions"
+header = "Highest ranked original proposal, no proposal price stated"
+bids = [
+    {name="Aquafor Beech Ltd."},
+]
+
+# B80/16, pp. 404–405.
+[items.10002429]
+document = "1336422"
+date = "2016-09-09"
+title = "Albion Hills Conservation Area chalet septic system replacement"
+posted = "2016-07-15"
+award = ["Reg-Con Inc.", "$104,549.97"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Reg-Con Inc.", amount="$104,549.97", status="compliant"},
+    {name="Berkim Construction Inc.", amount="$181,564.00"},
+    {name="Allto Construction Services Ltd.", amount="$221,216.00"},
+    {name="Nor-Line Plumbing & Mechanical Ltd.", amount="$324,900.00"},
+]
+
+# B81/16, pp. 406–407. Separate from the Phase I design contract.
+[items.10002738]
+document = "1336422"
+date = "2016-09-09"
+title = "Lakeview Waterfront Connection Phase II construction – coastal engineering consulting"
+award = ["Shoreplan Engineering Ltd.", "$98,800.00"]
+
+# B118/16, pp. 584–587. Blue Star submitted without the mandatory bid bond.
+[items.10003157]
+document = "1336422"
+date = "2016-12-09"
+title = "Yonge–York Mills flood control channel Reach 3 sediment haulage and disposal"
+posted = "2016-11-04"
+award = ["Glenn Windrem Trucking", "$123,606.00"]
+header = "Total value of contract for 327 loads (plus HST)"
+bids = [
+    {name="Glenn Windrem Trucking", amount="$123,606.00", status="compliant"},
+    {name="Waste Management of Canada Corporation", amount="$147,150.00"},
+    {name="Ground Force Environmental Inc.", amount="$179,241.78"},
+    {name="Blue Star Construction Corporation", status="disqualified"},
+]
+
+# B119/16, pp. 588–590. Only Rain for Rent’s original quote is stated. The comparison and
+# award use 50 weeks. Xylem was invited.
+[items.10002892]
+document = "1336422"
+date = "2016-12-09"
+title = "Wilket Creek Reach 2 bypass pumping system rental"
+award = ["Rain for Rent", "$111,610.00"]
+stage = "Proposal submissions"
+header = "Submitted quote for the original 40-week scope"
+hst_unspecified = true
+bids = [
+    {name="Rain for Rent", amount="$89,080.00"},
+    {name="Toromont"},
+    {name="Hertz"},
+    {name="Atlas"},
+    {name="Aquatech"},
+]
+
+# B120/16, pp. 593–594.
+[items.10002836]
+document = "1336422"
+date = "2016-12-09"
+title = "Petticoat Creek Conservation Area hydro service upgrade"
+posted = "2016-10-14"
+award = ["Sturdy Power Lines", "$104,789.57"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Sturdy Power Lines", amount="$104,789.57", status="compliant"},
+    {name="KPC Power", amount="$131,000.00"},
+    {name="Ainsworth", amount="$158,286.11"},
+]
+
+# B121/16, pp. 595–597. Six scored submissions. Civica was invited. The later annual recap
+# prints $146,435.10.
+[items.10002336]
+document = "1336422"
+date = "2016-12-09"
+title = "Don River watershed hydrology update"
+award = ["AECOM Canada Limited", "$146,435.00"]
+stage = "Proposal submissions"
+header = "Combined technical and fee proposal"
+hst_unspecified = true
+bids = [
+    {name="AECOM Canada Ltd.", amount="$146,435"},
+    {name="Matrix Solutions"},
+    {name="CHI"},
+    {name="Cole Engineering"},
+    {name="Aquafor Beech Ltd."},
+    {name="Stantec"},
+]
+
+# B133/16, pp. 664–666. Section I recommendation. The bid table and staff analysis name BRC
+# Construction Inc. The motion and A17/17 name BRC Restoration Inc. Only the 2017 collection
+# adds the award.
+[items.10003342]
+document = "1336422"
+title = "Locust Hill School House stabilization and remedial repairs"
+posted = "2016-12-02"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="BRC Construction Inc.", amount="$296,000.00", status="compliant"},
+    {name="Hobden Construction Company", amount="$334,800.00"},
+    {name="Berkim Construction", amount="$343,740.00"},
+    {name="MJK Construction Inc.", amount="$487,615.00"},
+    {name="Ritestart Limited", amount="$496,000.00"},
+    {name="Tri Capital Construction", amount="$1,109,000.00"},
+]

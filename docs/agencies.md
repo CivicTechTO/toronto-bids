@@ -106,7 +106,20 @@ uv run tb import-reviewed ttc-authorizations
 
 The [joint fuel purchase](research/issue-164-bid-coverage.md) also includes TTC results. Run `uv run tb import-reviewed joint-fuel` with the accompanying City records to include it. [Purchase order schedules](research/ttc-expenditures.md) can list payments for work authorized earlier. Use the [source register](research/ttc-remaining-recommendations.md) to identify proposals whose outcomes remain uncertain.
 
-## Historical TRCA minute books
+## Toronto and Region Conservation Authority
+
+The [TRCA review](research/issue-384-trca.md) documents carried minutes, missing attachments and the limits of the pre-amalgamation capture. With the verified files on a copy of the archive, import missing packets before rebuilding Board decisions. The attachment and historical imports follow the Board replay.
+
+```sh
+uv run --locked --offline tb import-reviewed trca-packets
+uv run --locked --offline tb extract --corpus trca --limit 0 --backfill
+uv run --locked --offline tb import-reviewed trca-attachments
+uv run --locked --offline tb import-reviewed trca
+```
+
+### Historical TRCA minute books
+
+Use the [annual register](research/issue-384-trca.md#historical-import) for the 1979–2018 collections. Each year checks its own original documents. The 30-year batch below covers only 1983–2012.
 
 The [1983–2012 review](research/trca-minute-books.md) links each year to the original opening tables and resolutions. Use `tb import-reviewed trca-YYYY` for one reviewed year, or `tb import-reviewed trca-1983-2012` for all 100 archived PDFs. Both commands require local files with matching hashes.
 

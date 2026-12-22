@@ -1,0 +1,653 @@
+# TRCA 2015 minute books (#384). References count physical PDF pages from one.
+# A is the Authority. B is the Executive Committee. Dates are approvals.
+# The 2016 Executive book confirms the conditional award of 10001003.
+
+[documents]
+1328270 = {sha256="aedd3fd609eaa2969add1e07dfbfbd46b98d70eb1583df919285dde5283e2e6e"}
+1328232 = {sha256="d42da1ab47adcbdb2d7b824b1ef3d465b69e0360dd1da548497f2ed8a19f0275"}
+1336422 = {sha256="6deb408715557d5dac7ef1fa265b856ec24058100c50a8bd492966586bb29dcf"}
+
+# A21/15, pp. 18–20. Four tenderers. Rain for Rent received a package.
+[items.10000250]
+document = "1328270"
+date = "2015-02-27"
+title = "Wilket Creek Site 3 Phase 2 bypass pumping"
+posted = "2015-01-15"
+award = ["Aquatech Pump and Power", "$227,304.00"]
+header = "Total (plus HST)"
+bids = [
+    {name="Aquatech Pump and Power", amount="$227,304.00", status="compliant"},
+    {name="Hertz Service Pump and Compressor", amount="$228,888.00"},
+    {name="Xylem Inc.", amount="$252,000.00"},
+    {name="Atlas Dewatering Corporation", amount="$510,000.00"},
+]
+
+# A22/15, pp. 20–22. The update names this 2014 procurement. The annual table on p. 34
+# identifies the awarded bidder, three complete responses and separate contingency.
+[items.10000097]
+document = "1328270"
+award_date_unreported = true
+title = "Engineering and design services for Simcoe Point Marsh restoration"
+award = ["Cole Engineering Group Ltd.", "$13,345.00"]
+stage = "Proposal submissions"
+header = "Awarded bidder, proposal price unreported"
+bids = [
+    {name="Cole Engineering Group Ltd."},
+]
+
+# A43/15, pp. 113–115. Thirteen bids from 19 site attendees.
+[items.10000289]
+document = "1328270"
+date = "2015-03-27"
+title = "Valleywood Trail pedestrian bridge over Etobicoke Creek"
+posted = "2015-01-30"
+award = ["R&M Construction", "$160,675.75"]
+header = "Bid (plus HST)"
+bids = [
+    {name="R&M Construction", amount="$160,675.75", status="compliant"},
+    {name="Esposito Bros Construction Ltd.", amount="$163,058.97"},
+    {name="Rutherford Contracting Ltd.", amount="$167,077.91"},
+    {name="Serve Construction", amount="$168,823.50"},
+    {name="Bronte Construction", amount="$170,090.00"},
+    {name="Seawaves Development Services Inc.", amount="$170,145.00"},
+    {name="MN Dynamic Construction Ltd.", amount="$173,423.85"},
+    {name="Torbridge Construction Ltd.", amount="$178,020.00"},
+    {name="MJ.K. Construction Inc.", amount="$181,298.00"},
+    {name="Joe Pace & Sons Contracting Inc.", amount="$189,378.00"},
+    {name="Bomar Landscaping Inc.", amount="$199,919.25"},
+    {name="Tascan Corp.", amount="$202,474.00"},
+    {name="McPherson-Andrews Contracting Limited", amount="$228,354.00"},
+]
+
+# A44/15, pp. 116–117. Sixteen named applications. Seven qualified for the tender. No
+# separate RFPQ identifier is given.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1328270&dbid=0#page=117"]
+document = "1328270"
+title = "RFPQ – operated heavy construction and specialty equipment for 10000235"
+posted = "2015-01-12"
+stage = "Prequalification"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Diamond Earthworks Corporation"},
+    {name="Four Seasons Site Development", stage="Prequalification passed"},
+    {name="Hawkins Construction Services Ltd", stage="Prequalification passed"},
+    {name="Joe Pace & Sons"},
+    {name="J-Rock Inc."},
+    {name="Marcus Contracting"},
+    {name="Multi Bobcat Services Ltd"},
+    {name="Pacific Paving Ltd"},
+    {name="Sartor and Susin Ltd", stage="Prequalification passed"},
+    {name="Superior Disposal"},
+    {name="TBG Landscape Inc.", stage="Prequalification passed"},
+    {name="TDI International Ag Inc."},
+    {name="Tedescon Infrastructure Ltd"},
+    {name="TMI Contracting Ltd", stage="Prequalification passed"},
+    {name="Trisan Construction", stage="Prequalification passed"},
+    {name="Valefield Contracting Inc.", stage="Prequalification passed"},
+]
+
+# A44/15, pp. 116–121. Six scored bids on p. 119 and a seventh on the image of Schedule B on
+# p. 121. Valefield gave no Schedule A price. No minimum hours or individual totals.
+[items.10000235]
+document = "1328270"
+date = "2015-03-27"
+title = "Operated heavy construction and specialty equipment for 2015–2016"
+roster = ["Sartor and Susin Limited", "TMI Contracting Limited"]
+header = "Operated equipment rates, no aggregate bid amount"
+bids = [
+    {name="Sartor and Susin Ltd.", status="compliant"},
+    {name="TMI Contracting Ltd.", status="compliant"},
+    {name="Four Seasons Site Development"},
+    {name="TBG Landscape Inc."},
+    {name="Trisan"},
+    {name="Hawkins Construction"},
+    {name="Valefield", header="Schedule B only, $91.00 rate for the 23,000 kg hydraulic backhoe"},
+]
+
+# A48/15, pp. 122–125. The original 135–137 tender was revised after 135 withdrew.
+[items.RSD14-195]
+document = "1328270"
+date = "2015-03-27"
+title = "Emergency shoring wall construction at 137 Whitburn Crescent"
+award = ["Hobden Construction Ltd.", "$551,270.53"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Hobden Construction", amount="$551,270.53", status="compliant"},
+    {name="McPherson Andrews Contracting Limited", amount="$551,374.00"},
+    {name="TBG Landscape Inc.", amount="$568,753.13"},
+]
+
+# A67/15, p. 160. Earlier study commissioned in October 2014. The 2014 approvals on p. 33
+# name the awarded bidder, location and cost with three complete bids.
+[items.RSD14-84]
+document = "1328270"
+award_date_unreported = true
+title = "Slope stability and erosion risk assessment at 70 Main Street South, Markham"
+award = ["Terraprobe Inc.", "17,398.00"]
+stage = "Competitive submissions"
+header = "Awarded bidder, bid price unreported"
+bids = [
+    {name="Terraprobe Inc."},
+]
+
+# A68/15, pp. 164–166. The supplier agreed to hold its pricing. Nelson gave no bid.
+[items.RSD14-174]
+document = "1328270"
+date = "2015-04-24"
+title = "Wilket Creek Site 3 Phase 2 – 4,000 tonnes of 600–1,300 mm granite rip rap"
+posted = "2014-10-23"
+award = ["Fowler Construction", "$185,000.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Fowler Construction", amount="$185,000.00", status="compliant"},
+    {name="Glenn Windrem Trucking", amount="$190,400.00"},
+    {name="TBG Landscape Inc.", amount="$372,040.00"},
+]
+
+# A68/15, pp. 164–166. The supplier agreed to hold its pricing. Nelson gave no bid.
+[items.RSD14-175]
+document = "1328270"
+date = "2015-04-24"
+title = "Wilket Creek Site 3 Phase 2 – 4,200 tonnes of 400–600 mm granite rip rap"
+posted = "2014-10-23"
+award = ["Fowler Construction", "$194,250.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Fowler Construction", amount="$194,250.00", status="compliant"},
+    {name="Glenn Windrem Trucking", amount="$204,960.00"},
+    {name="TBG Landscape Inc.", amount="$355,110.00"},
+]
+
+# A69/15, pp. 167–169. Two tenders from six package recipients.
+[items.10000275]
+document = "1328270"
+date = "2015-04-24"
+title = "Highland Creek at UTSC trail realignment – design and construction of an elevated boardwalk"
+posted = "2015-01-23"
+award = ["McPherson-Andrews Contracting Ltd.", "$397,472.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="McPherson-Andrews Contracting Ltd.", amount="$397,472.00", status="compliant"},
+    {name="Midome Construction", amount="$544,000.00"},
+]
+
+# A137/15, pp. 340–342. The proposal table says Consultants. The motion says Consulting.
+[items.10000230]
+document = "1328270"
+date = "2015-07-24"
+title = "Stouffville Dam deficiency repair design"
+posted = "2015-05-22"
+award = ["Hydrosys Consulting Inc.", "$110,050.00"]
+stage = "Proposal submissions"
+header = "Total (plus HST)"
+bids = [
+    {name="KGS Group Consulting Engineers", amount="$177,275.00"},
+    {name="MMM Group Ltd.", amount="$157,500.00"},
+    {name="Hydrosys Consultants Inc.", amount="$110,050.00"},
+    {name="Stantec Consulting Ltd.", amount="$398,269.00"},
+    {name="AMEC Foster Wheeler", amount="$164,375.00"},
+]
+
+# A138/15, pp. 343–346. The amended motion keeps the same price. EXP ranked lower but was not
+# disqualified.
+[items.10000231]
+document = "1328270"
+date = "2015-07-24"
+title = "Claireville Dam and Milne Dam safety reviews"
+posted = "2015-05-22"
+award = ["KGS Group Consulting Engineers Inc.", "$206,647.00"]
+stage = "Proposal submissions"
+header = "Total (plus HST)"
+bids = [
+    {name="KGS Group Consulting Engineers", amount="$206,647.00", status="compliant"},
+    {name="EXP", amount="$76,250.00"},
+    {name="Sanchez Engineering", amount="$296,000.00"},
+    {name="Hydrosys Consultants Inc.", amount="$150,390.00"},
+    {name="Stantec Consulting Ltd.", amount="$380,956.00"},
+    {name="AMEC Foster Wheeler", amount="$209,676.00"},
+]
+
+# A162/15, pp. 391–392. Three applications and three firms expressly qualified. Twenty
+# downloads.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1328270&dbid=0#page=392"]
+document = "1328270"
+title = "RFPQ – Heart Lake workshop photovoltaic system for 10000397"
+posted = "2015-03-30"
+closed = "2015-04-15"
+stage = "Prequalification"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Deltro Electric Ltd.", stage="Prequalification passed"},
+    {name="Power Vector", stage="Prequalification passed"},
+    {name="RESCo Energy Inc.", stage="Prequalification passed"},
+]
+
+# A162/15, pp. 391–393. The three bid amounts are printed without currency symbols.
+[items.10000397]
+document = "1328270"
+date = "2015-09-25"
+title = "Heart Lake Conservation Area workshop photovoltaic system design and construction"
+closed = "2015-06-24"
+award = ["Power Vector", "$129,405.57"]
+header = "Fees (including permitted expenses, plus HST)"
+bids = [
+    {name="Deltro Electric Ltd.", amount="202,000.00"},
+    {name="Power Vector", status="compliant", amount="129,405.57"},
+    {name="RESCo Energy Inc.", amount="225,600.00"},
+]
+
+# A163/15, pp. 394–396. The original approval is quoted on p. 395. The $37,465 change uses
+# the approved $16,183 contingency plus the $21,282 increase. The new ceiling is $118,380.
+[items.10000061]
+document = "1328270"
+date = "2014-08-29"
+title = "Scarborough Waterfront Project environmental assessment – third-party facilitator"
+award = ["Dillon Consulting Limited", "$80,915.00"]
+change = {date="2015-09-25", lot="Additional authorization for expanded public consultation", amount="$21,282.00", name="Dillon Consulting Ltd."}
+stage = "Proposal submissions"
+header = "Highest ranked proposal, bid price unreported"
+bids = [
+    {name="Dillon Consulting Limited", status="compliant"},
+]
+
+# A165/15, pp. 400–401. A164/15, p. 397, approved the prerequisite partnership. The quotation
+# caption prints 10009904. Motion, advertisement and recommendation agree on 10000904.
+[items.10000904]
+document = "1328270"
+date = "2015-09-25"
+title = "Annie Crescent stormwater pond sediment disposal in Ajax"
+posted = "2015-09-02"
+award = ["TBG Landscape Inc.", "$176,063.18"]
+stage = "Quotation submissions"
+header = "Total for approximately 4,186 tonnes (plus HST)"
+bids = [
+    {name="TBG Landscape Inc.", amount="$176,063.18", status="compliant"},
+    {name="Ground Force Environmental Inc.", amount="$202,749.60"},
+    {name="Ambler & Co. Inc.", amount="204,142.99"},
+]
+
+# A203/15, pp. 477–479. Ten shortlisted, nine named in the list on p. 479. Chamberlain
+# appears only as a no-bid.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1328270&dbid=0#page=479"]
+document = "1328270"
+title = "RFPQ – architectural and engineering services for Bolton Camp Phase 1, 10000181"
+posted = "2015-03-31"
+closed = "2015-04-17"
+stage = "Prequalification"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Coolearth Architecture", stage="Prequalification passed"},
+    {name="DTAH", stage="Prequalification passed"},
+    {name="ERA Architects", stage="Prequalification passed"},
+    {name="Gow Hastings Architects Inc.", stage="Prequalification passed"},
+    {name="Kongats Architects", stage="Prequalification passed"},
+    {name="LGA Architectural Partners", stage="Prequalification passed"},
+    {name="Sustainable.TO Architecture + Building", stage="Prequalification passed"},
+    {name="Ward99 Architects", stage="Prequalification passed"},
+    {name="Workshop Architecture Inc.", stage="Prequalification passed"},
+]
+
+# A203/15, pp. 477–480. Nine fee proposals. The award is to the team led by LGA Architectural
+# Partners.
+[items.10000181]
+document = "1328270"
+date = "2015-10-30"
+title = "Bolton Camp Phase 1 retrofit and renovation – architectural services"
+award = ["LGA Architectural Partners", "$332,695.00"]
+stage = "Proposal submissions"
+header = "Fees (plus HST)"
+bids = [
+    {name="LGA Architectural Partners", amount="$332,695.00", status="compliant"},
+    {name="Ward99 Architects", amount="$399,100.00"},
+    {name="Workshop Architecture", amount="$414,978.00"},
+    {name="DTAH Architectural Services", amount="$438,273.00"},
+    {name="Gow Hastings Architects", amount="$489,185.00"},
+    {name="Sustainable.TO", amount="$472,926.26"},
+    {name="Coolearth Architecture", amount="$543,372.50"},
+    {name="ERA Architects", amount="$567,520.00"},
+    {name="Kongats Architects", amount="$586,940.00"},
+]
+
+# A204/15, pp. 481–485. The price table and recommendation say TBG Landscape Inc. The motion
+# says TBG Contracting.
+[items.RSD14-214]
+document = "1328270"
+date = "2015-10-30"
+title = "111 Whitburn Crescent – stormwater management improvements"
+posted = "2015-01-13"
+closed = "2015-02-12"
+award = ["TBG Contracting", "$192,332.35"]
+stage = "Proposal submissions"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Bronte Construction", amount="$108,500.00"},
+    {name="Hilton Construction", amount="$190,000.00"},
+    {name="TBG Landscape Inc.", amount="$192,332.35", status="compliant"},
+    {name="Midome Construction", amount="$400,000.00"},
+    {name="Esposito Brothers", amount="$440,239.18"},
+    {name="Dynex Construction", amount="$669,700.00"},
+    {name="Four Seasons Site Development", amount="$1,045,000.00"},
+]
+
+# A204/15, pp. 481–485. The price table and recommendation say TBG Landscape Inc. The motion
+# says TBG Contracting.
+[items.RSD14-215]
+document = "1328270"
+date = "2015-10-30"
+title = "117 Whitburn Crescent – MSE wall and stormwater management improvements"
+posted = "2015-01-13"
+closed = "2015-02-12"
+award = ["TBG Contracting", "$572,061.20"]
+stage = "Proposal submissions"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Bronte Construction", amount="$549,100.00"},
+    {name="Hilton Construction", amount="$598,000.00"},
+    {name="TBG Landscape Inc.", amount="$572,061.20", status="compliant"},
+    {name="Midome Construction", amount="$600,000.00"},
+    {name="Esposito Brothers", amount="$794,943.97"},
+    {name="Dynex Construction", amount="$1,288,700.00"},
+    {name="Four Seasons Site Development", amount="$1,175,000.00"},
+]
+
+# A205/15, pp. 486–488. Six timely tenders including CSL on the wrong form. Basekamp also
+# submitted but was late. The motion confirms the number despite one shortened reference.
+[items.10000999]
+document = "1328270"
+date = "2015-10-30"
+title = "Don Valley Brick Works patio drainage and landscape improvements"
+posted = "2015-09-21"
+closed = "2015-10-07"
+award = ["Landtar Construction Inc.", "$359,655.80"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Alpeza General Contracting", amount="$678,837.90"},
+    {name="CSL Group Ltd.", amount="$323,374.66 *", status="disqualified"},
+    {name="Hawkins Contracting Services Ltd.", amount="$489,849.14"},
+    {name="Landtar Construction Inc.", amount="$359,655.80", status="compliant"},
+    {name="Seawaves Development Services Inc.", amount="$370,447.00"},
+    {name="TBG Environmental Inc.", amount="$374,992.54"},
+    {name="Basekamp Construction Corp.", status="disqualified"},
+]
+
+# A206/15, pp. 489–491.
+[items.10000909]
+document = "1328270"
+date = "2015-10-30"
+title = "Coatsworth Cut navigation channel dredging"
+posted = "2015-09-10"
+award = ["Catalina Excavating Inc.", "$206,710.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Catalina Excavating Inc", amount="$206,710.00", status="compliant"},
+    {name="Galcon Marine", amount="$280,043.00"},
+]
+
+# A230/15, pp. 656–658. Subject to York Region funding. The summary in 1336422 on p. 114
+# confirms the awarded bidder and amount. Later site works have a separate contract.
+[items.10001003]
+document = "1328270"
+date = "2015-11-27"
+title = "Kortright Centre municipal servicing along Pine Valley Drive"
+posted = "2015-09-30"
+award = ["TACC Construction Ltd.", "$488,324.00"]
+header = "Total (plus HST)"
+bids = [
+    {name="TACC Construction Ltd.", amount="$488,324.00", status="compliant"},
+    {name="HDC Services Ltd.", amount="$557,800.00"},
+]
+
+# A246/15, pp. 700–701. 2016 cost. A second year and $116,000 two-year total required mutual
+# approval. Report 5160 recites this decision before a separate procurement.
+[items.10000443]
+document = "1328270"
+date = "2016-01-08"
+title = "Supply of Campground Reservation Software and Call Centre Services"
+posted = "2015-07-31"
+closed = "2015-08-20"
+award = ["Camis Inc.", "$58,000.00"]
+stage = "Proposal submissions"
+header = "Proposed annual cost"
+hst_unspecified = true
+bids = [
+    {name="Camis Inc.", amount="$58,000.00", status="compliant"},
+    {name="Value Labs", amount="$372,054.00"},
+]
+
+# A261/15, pp. 800–802. Keep only the disqualifications printed in this contract’s own table.
+[items.10001349]
+document = "1328270"
+date = "2016-01-29"
+title = "Denison Road West – 4,500 tonnes of 150–300 mm gabion stone"
+posted = "2015-12-11"
+award = ["Glenn Windrem Trucking", "$141,300.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Glenn Windrem Trucking", amount="$141,300.00", status="compliant"},
+    {name="Dufferin Aggregates", amount="$152,640.00"},
+    {name="Brock Aggregates Inc.", amount="$164,250.00"},
+    {name="Bot Aggregates Ltd.", amount="$175,500.00"},
+    {name="James Dick Construction Ltd.", status="disqualified"},
+    {name="TBG Environmental Inc.", status="disqualified"},
+]
+
+# A261/15, pp. 800–802. Keep only the disqualifications printed in this contract’s own table.
+[items.10001348]
+document = "1328270"
+date = "2016-01-29"
+title = "Denison Road West – 5,500 tonnes of 3–5 tonne armourstone"
+posted = "2015-12-11"
+award = ["B-Town Group", "$297,825.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="B-Town Group", amount="$297,825.00", status="compliant"},
+    {name="Glenn Windrem Trucking", amount="$312,125.00"},
+    {name="Cut Above Natural Stone", amount="$313,500.00"},
+    {name="CDR Young’s Aggregates Inc.", amount="$316,580.00"},
+    {name="Bot Aggregates Ltd.", amount="$407,000.00"},
+    {name="TBG Environmental Inc.", status="disqualified"},
+]
+
+# B4/15, pp. 9–12. Keep each partnership in one row. Conestoga’s malformed $128.940.00 has no
+# numeric value.
+[items.10000145]
+document = "1328232"
+date = "2015-02-06"
+title = "Lower Don River 1D–2D hydraulic model and engineered floodline mapping"
+posted = "2014-12-09"
+award = ["Stantec Consulting Ltd.", "$131,638.00"]
+stage = "Proposal submissions"
+header = "Total (plus HST)"
+bids = [
+    {name="ADHYTECH Geomorphic", amount="$81,875.00"},
+    {name="Valdor Engineering Inc.", amount="$85,110.00"},
+    {name="Conestoga Rovers and Associates Ltd.", amount="$128.940.00"},
+    {name="Baird & Associates", amount="$129,436.00"},
+    {name="Stantec Consulting Ltd. (in partnership with DHI and RBWater)", amount="$131,638.00", status="compliant"},
+    {name="TMIG Ltd. (in partnership with DHI)", amount="$164,005.00"},
+    {name="AMEC Foster Wheeler", amount="$193,180.00"},
+    {name="Aquafor Beech Ltd. (in partnership with Limnotech)", amount="$197,090.00"},
+]
+
+# B18/15, pp. 55–56. Four quotations. Thirteen suppliers viewed the documents.
+[items.10000211]
+document = "1328232"
+date = "2015-03-06"
+title = "Acquisition of four one-tonne crew cab trucks"
+posted = "2015-01-28"
+closed = "2015-02-06"
+award = ["Barrie Chrysler Dodge Jeep Ram Ltd.", "$174,008.00"]
+stage = "Quotation submissions"
+header = "Total cost (plus HST)"
+bids = [
+    {name="Barrie Chrysler Dodge Jeep Ram Ltd.", amount="$174,008.00", status="compliant"},
+    {name="Donway Ford Sales Ltd.", amount="$174,160.00"},
+    {name="East Court Ford Lincoln", amount="$179,492.00"},
+    {name="Leggat Chevrolet Buick GMC Ltd.", amount="$176,420.00"},
+]
+
+# B32/15, pp. 126–128. B33/15 and B34/15 amend the main motion on outreach and tree planting.
+# No tender number is printed. Four bids and the amended decision.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1328232&dbid=0#page=126"]
+document = "1328232"
+date = "2015-05-01"
+title = "San Romanoway community vegetable garden construction"
+award = ["Elephant Landscape Ltd.", "$98,597.11"]
+header = "Base cost (plus HST)"
+bids = [
+    {name="Elephant Landscape Ltd", amount="$98,597.11", status="compliant"},
+    {name="The Beach Gardener", amount="$116,960.41"},
+    {name="Griffith Property Services Ltd", amount="$129,315.00"},
+    {name="Hank Deenan Landscaping", amount="$160,720.00"},
+]
+
+# B35/15, pp. 128–130. The RFP number and four proposals appear on p. 130. Ten unnamed
+# expressions of interest precede it. The table prints Simalam and the motion prints Similam.
+[items.201501W0010]
+document = "1328232"
+date = "2015-05-01"
+title = "Website redevelopment and web application support"
+award = ["Similam Media Inc.", "$123,500.00"]
+stage = "Proposal submissions"
+header = "Cost (plus HST)"
+bids = [
+    {name="Qualicom Innovations Inc.", amount="$330,600.00"},
+    {name="Tyger Shark Inc.", amount="$189,125.00"},
+    {name="Mojility Inc.", amount="$172,000.00"},
+    {name="Simalam Media Inc.", amount="$123,500.00", status="compliant"},
+]
+
+# B36/15, pp. 131–132.
+[items.10000364]
+document = "1328232"
+date = "2015-05-01"
+title = "Wilket Creek Site 3 Phase 2 – 1,700 tonnes of 2–4 tonne uniform stackable armourstone"
+posted = "2015-02-27"
+award = ["Cut Above Natural Stone Ltd.", "$98,056.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Cut Above Natural Stone Ltd.", amount="$98,056.00", status="compliant"},
+    {name="TBG Landscape Inc.", amount="$102,000.00"},
+    {name="B-Town Group", amount="$106,148.00"},
+    {name="J.C. Rock Ltd.", amount="$108,800.00"},
+    {name="Glenn Windrem Trucking", amount="$109,650.00"},
+    {name="Bot Aggregates", amount="$110,500.00"},
+    {name="C.D.R. Young", amount="$120,700.00"},
+]
+
+# B58/15, pp. 176–179. The rendered p. 179 shows two prices. A118/15, p. 301, repeated the
+# award and added a request for property acquisition funding.
+[items.10000469]
+document = "1328232"
+date = "2015-06-05"
+title = "81–83 Fishleigh Drive slope and shoreline stabilization – detailed design and construction inspection"
+closed = "2015-05-20"
+award = ["Terraprobe Inc.", "$177,244.00"]
+stage = "Proposal submissions"
+header = "Total price (plus HST)"
+bids = [
+    {name="Terraprobe Inc.", amount="$177,244", status="compliant"},
+    {name="Stantec", amount="$223,312"},
+]
+
+# B71/15, pp. 246–248. The lower Shoreplan bid was scored fifth. No disqualification was
+# stated.
+[items.10000581]
+document = "1328232"
+date = "2015-07-03"
+title = "Port Lands flood protection and enabling infrastructure – marine engineering for Essroc Quay"
+posted = "2015-06-12"
+closed = "2015-06-22"
+award = ["Riggs Engineering Ltd.", "$146,035.00"]
+stage = "Proposal submissions"
+header = "Bid (plus HST)"
+bids = [
+    {name="Riggs Engineering Ltd.", amount="$146,035.00", status="compliant"},
+    {name="ARCADIS Canada Inc.", amount="$335,652.50"},
+    {name="Hatch Mott MacDonald", amount="$395,713.00"},
+    {name="AECOM", amount="$395,517.00"},
+    {name="Shoreplan Engineering Ltd.", amount="$85,500.00"},
+]
+
+# B72/15, pp. 250–251. The Authority book, p. 40, shows one complete bid. The Executive
+# approved the increase after receipt of the invoice. The $107,070 revised total includes
+# contingency.
+[items.RSD14-103]
+document = "1328232"
+bid_document = "1328270"
+date = "2014-09-02"
+title = "Mud Creek Reach 5 Phase 2 creek bypass pumping system"
+award = ["Xylem Water Solutions", "$76,050.00"]
+change = {date="2015-07-03", lot="Two more weeks of bypass pumping and a fish screen repair", amount="$15,810.00"}
+stage = "Competitive submissions"
+header = "Awarded bidder, bid price unreported"
+bids = [
+    {name="Xylem Water Solutions"},
+]
+
+# B73/15, pp. 252–254. Seven tenders from ten package recipients.
+[items.10000576]
+document = "1328232"
+date = "2015-07-03"
+title = "G. Ross Lord Dam control building upgrades"
+posted = "2015-06-05"
+award = ["Solness Inc.", "$127,600.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Solness Inc.", amount="$127,600.00", status="compliant"},
+    {name="ASN Inc.", amount="$160,067.14"},
+    {name="ONIT Construction Inc.", amount="$168,516.00"},
+    {name="Brown Daniels Associates Inc.", amount="$171,300.00"},
+    {name="Struct-Con Construction Ltd.", amount="$236,500.00"},
+    {name="Berkim Construction Inc.", amount="$244,336.00"},
+    {name="Citycore Construction Inc.", amount="$301,685.60"},
+]
+
+# B83/15, pp. 288–291. Retain the partner spellings in the three fee proposals. The motion
+# names DeMan alone.
+[items.10000648]
+document = "1328232"
+date = "2015-08-07"
+title = "Restoration Services Centre tree seedling cold storage and holding facility"
+posted = "2015-06-22"
+closed = "2015-07-17"
+award = ["DeMan Construction Corp.", "$382,660.94"]
+stage = "Proposal submissions"
+header = "Fees (including permitted expenses, plus HST)"
+bids = [
+    {name="Buttcon Limited", amount="$711,000.00"},
+    {name="DeMan Construction Corp (Diacreek Enginerering Ltd.)", amount="$382,660.94", status="compliant"},
+    {name="METTKO Construction Inc (ETO Solutions)", amount="$341,000.00"},
+]
+
+# B84/15, pp. 292–294. The four quoted prices and weighted scores differ in rank.
+[items.10000620]
+document = "1328232"
+date = "2015-08-07"
+title = "Don Valley Golf Course erosion control – design and construction of a shoring wall"
+posted = "2015-07-07"
+award = ["The Ontario Construction Company", "$240,998.00"]
+header = "Total cost (plus HST)"
+bids = [
+    {name="Dynex Construction", amount="$239,087.00"},
+    {name="R & M Construction", amount="$260,730.00"},
+    {name="McPherson-Andrews Contracting Ltd", amount="$256,000.00"},
+    {name="The Ontario Construction Company", amount="$240,998.00", status="compliant"},
+]
+
+# B118/15, pp. 443–444. The printed table has trailing punctuation on CSL. The motion omits
+# it.
+[items.10000685]
+document = "1328232"
+date = "2015-10-16"
+title = "Hanlan’s Point Boardwalk improvements on the Toronto Islands"
+posted = "2015-09-09"
+closed = "2015-09-24"
+award = ["CSL Group Ltd", "$134,980.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="CSL Group Ltd;", status="compliant", amount="$ 134,980.00"},
+    {name="Ferdom Construction", amount="$ 357,530.00"},
+    {name="Joe Pace and Sons Contracting Inc.", amount="$ 189,700.00"},
+    {name="Ultimate Construction Inc.", amount="$ 262,360.00"},
+]

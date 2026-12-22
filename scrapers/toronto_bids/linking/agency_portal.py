@@ -15,6 +15,7 @@ _PORTALS = {
     "tpa_board": "merx",
     "tpl_board": "bonfire",
     "tpsb_board": "merx",
+    "trca_board": "bids_tenders",
     "ttc_board": "merx",
     "ttc_tmmis_board": "merx",
     "zoo_board": "bids_tenders",

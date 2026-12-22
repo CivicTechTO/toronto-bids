@@ -1,0 +1,2404 @@
+# TRCA procurement summaries and contract revision schedules. All positions and physical pages are one-based.
+# Original holds document, page, decision date, supplier amount and approved names.
+# Each schedule row gives document, contract position, pages, raw reference, title, and the
+# repeated supplier and amount pairs. Empty amounts represent absent values.
+# The 2023 schedules have identical copies under other URLs. A position applies to either copy.
+[documents]
+4383 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4383", "8eaa293a02c452be69c586f9596ac30f24148b1a258e110c3f3b2b2a4be3118c", "agency_board"]
+4469 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4469", "b065439ef598dde830f8ba74ff5d64915df337d7bf4849e63dae95b7b1b9894b", "agency_board"]
+4622 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4622", "12364785cc2488a7c223cc3cd2da01e7619abd3a6f761b49b7a73ff7de045a6c", "agency_board"]
+4831 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4831", "4619e07d56fcea3e642c24bb8f67c4b6453fe7c40f48d580ce714cfe5f240d6f", "agency_board"]
+4833 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4833", "ce28927dacadf3bb4a9f9cf3f6bb2cb51d88098cb92ef7666f8c8537efa0b461", "agency_board"]
+4888 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4888", "2ece933cc187eb33c1b75880ac4ff2545bc265e8d3f359ccca3070cfdff13783", "agency_board"]
+4940 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4940", "9882d2388bdadb647181a450200edef059528b6e337d7599bf4bf5bad65015b7", "agency_board"]
+5103 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5103", "844e83155f2279e668f2aed401289769d2ceb7d9620e5194460d98116ae46093", "agency_board"]
+5104 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5104", "535ecfc913004ff45da5029d45e8dd01e22536eb1e370b8bbf7e24f61b599840", "agency_board"]
+5240 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5240", "73a4a5ea5e7e0cf1e401139cba2a148a4af38daa3694ae36691cb9688fc5c67f", "agency_board"]
+5301 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5301", "c56366b95219ccbfbbfd6fbaee61f05a3d6036533d76fb49912d7cc63a1cbb21", "agency_board"]
+5426 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5426", "45ceef327aecfaae04d4d0e50d0a38f674273d943df2bba8426e5608d5b0c254", "agency_board"]
+5571 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=5571", "8f47512ce2d69cbf3165dce6c02f9d8a9dec451c3d71186ca7f583a391a41aa0", "agency_board"]
+5572 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=5572", "948eb78138ba3f507ef39be79cbc665d791083bfd345e8982ad9c8cffb6b7e71", "agency_board"]
+5714 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5714", "b26b84c2c831e5246521c3e7a8953d69cecc8fe754413da0d7f2d53fe9dc226f", "agency_board"]
+5859 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5859", "d16757b23ca761888890cb432437657a03461f613c71c3d66dfa6e283594dca8", "agency_board"]
+5924 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5924", "184def7d2af62b39400d4e4a9d9644a80543bf9a79cc05061c753d07c8125906", "agency_board"]
+6091 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6091", "fc71764cb19e5f482f609f47a490aeef767a5c32bff8ba8b9f1cfa4d8fbb0529", "agency_board"]
+6095 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6095", "077c734b724f5f39367f52ce8b02b4c467a98fefc06e466262f8bfd1749e9d07", "agency_board"]
+6329 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6329", "9958bb0f67e7f4d618d4cebfba04bcc09bed464ae473ae89002b37f407a2e7ab", "agency_board"]
+6383 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6383", "57071e8e660e6f87e189b078b729f995619befb6f59216614144aaaa557c941d", "agency_board"]
+6656 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6656", "5a104365641066bb8df1708b6b512018122948cab22d4d3436a1cb3828817cb6", "agency_board"]
+6721 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6721", "b8d6da423054823883b42cdd63c137223827be7fd8b57bd675b68ea9dc71ae8d", "agency_board"]
+6825 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6825", "367f51d30c8684e3d67f7ecca70207a13fc2e7d62682688e0a67afe021e9fbed", "agency_board"]
+6980 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6980", "dd0bf043625a54fac1005fb9f0d3ef9a758db3ed45e38cabb79a1ed14017ed76", "agency_board"]
+7020 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7020", "ddd5e142a012af698cfec6dc632814c04d6fc10e6a5c03ded66e36852c2b4c6c", "agency_board"]
+7021 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7021", "8b8793ac3ad7d576424bf6f28fed40f90fe5cf6930b56587a282829c53e7b196", "agency_board"]
+7129 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7129", "de2740f10d1167281319172701d08efd9b05cb043b14d5d2e81d27253c4f66df", "agency_board"]
+7130 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7130", "e6fd21c517b7d02f18216b79400e296c8de23d2c5433b3f7f7c332cdf3635fbe", "agency_board"]
+7233 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7233", "f9bf13e8c9623dae05724a8082aac871f8063b331f92701e7f2668ff9a394463", "agency_board"]
+7294 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7294", "9879370ff7f25b6685c7005026a76afaf9185987787fd6531fc9f4f044872d53", "agency_board"]
+7329 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7329", "fe19ee4a487bdcfd313d5838feb90151c0753a9850bd53484f8151516f083385", "agency_board"]
+7376 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7376", "ad46e3d51487b6181c1475288e4b115eeb899d9ca07e1e312c037659ec60b050", "agency_board"]
+7417 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7417", "b98fefbfe154107b40e2e9bb155cd4ddc2ab68997d57b6b6b77a30b38d76c948", "agency_board"]
+7569 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7569", "ecb1dd2a56b21755472fe4ca02bcdcc766987e45f68ba9f8d5a05a0a028c6626", "agency_board"]
+7663 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7663", "4c83380838c68e1ba6715436589ace015d19641a976aa2410854ce4eb0df791d", "agency_board"]
+7946 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7946", "ac0acd882e532c35bfe6708c3099b58bf2755ce7bfb829391c325a4d40131d89", "agency_board"]
+8034 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8034", "ddbc3b8d1e05502bb957ef3e9127acd7920bd9ae245b1b3250cb51c177e63524", "agency_board"]
+8056 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8056", "7dfc2123b8c87e1b80b88a4d1cd29a8e48a6fe659a19e497dd530030c6d6f23d", "agency_board"]
+8070 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8070", "4fcc15f3629898c8e3fe4277c879760671f1bf1f7372893c3b43c09475b5e94b", "agency_board"]
+8124 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8124", "6db45d036b9ed10ff239d6b3379c3b38a7509b3dba15ac2bc7883b29ced9b757", "agency_board"]
+8127 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8127", "3675a08228720151b2171f0244369fb4d1514c2cc0b08420ff84134587cefb9b", "agency_board"]
+8549 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8549", "87945cb1e44b2d4a594e0a16024051948c5b8caaf391a5c392099c50871d896d", "agency_board"]
+8700 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8700", "7db4f08cf80f833bad450688b476515611d1072790e42f62688add1b73604b85", "trca_minutes"]
+8723 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8723", "3678a16863a49e3a3bb44b1e9f315a145dbe39a51d62ebf43cf786aa882aab45", "agency_board"]
+9224 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=9224", "9e69ae5e8364f3d2d692cd406c9016286177b886b4c9080f40b86fdc04cd4d00", "agency_board"]
+10725 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=10725", "4f4465508fcd92cfef3efd8c0acb36a6c80859cafb3b54cc01f9ca30b7109c18", "agency_board"]
+10947 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=10947", "0da6f0c44529b7a092806a8280d70e847158384666d38e618734489b7c0a6d72", "agency_board"]
+11946 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=11946", "e2e5c646d71ff908c231565383dd6c6e167510faa16252c36efee0abd8cba457", "agency_board"]
+12186 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=12186", "31a059ed0168105b346e9d2f76a6b7f1e4b644b22ee98105ba7a19297724207e", "agency_board"]
+12311 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=12311", "1189cb3043361643860cac7c43fc05462d0dbb8a76d6c17e6a7e7fbca5b158fe", "trca_minutes"]
+12312 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=12312", "f22ca49ce108532a338522fbe3883bfc67888aa8551ee604d04c0e93877f10e7", "agency_board"]
+12376 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=12376", "8af22656bf77f488d0fe0f2920880883f2ad692467a3c1a933b9b1ce1e8f40db", "agency_board"]
+12377 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=12377", "16690c2ff1fdce9286472c00963941175044919a5da718cc6161b0784f1efad3", "agency_board"]
+12379 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=12379", "e7c165093af1c5537c3c1085c701f0cbf9df72d6f025f244a6970b10a15c3678", "agency_board"]
+12936 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=12936", "3f67f2033be715eabb228e2f71e188f6bc3565fa77e896517b2fcba4c17a6764", "agency_board"]
+14222 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14222", "8d0aa1f8ea2a3929600380a320d073fdfa3c1f873b7823fea6b75a21a46b8be3", "agency_board"]
+14223 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14223", "9c0d4a4462aef901a0e7bf3dbf8c359a70068542afeaa0ea06b0059b1a2133c8", "agency_board"]
+14284 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=14284", "31e1cf594ae96daa601502779d3a9c744831a5498897fb5d52cfce52a0e1d504", "trca_minutes"]
+14300 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=14300", "7fc3ec2d50483d599b70abfcd800103afada57ab07c3b0b82ee4d1a6864a4058", "agency_board"]
+14383 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=14383", "c5edac3d635636fc7302dda27c7afdbf884ada63d6bd5db31202808a130f2191", "agency_board"]
+14491 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=14491", "7a1e47f23c0ea00f2efdc0387dd57e100ef7538560dd6a667f0ca36ba1f56ce5", "agency_board"]
+14561 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=14561", "8c523dab8067cde8d5e72f3599311a7452de37c40b399f4a9b39dfd9b467ad5e", "trca_minutes"]
+14777 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=14777", "632750b58081df5db9f0efb97e026d42b2c49f53119c0a2858c1100215deafd2", "agency_board"]
+16645 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=16645", "477d81ad00be923c8d044d2c07d04ed8c523e44b0a7ba33387e71cf8a6e8e8d1", "agency_board"]
+16646 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=16646", "d41dd71c5b95ecd54ec109d278ce205117f653d6c4cffe03324f6372079214d1", "agency_board"]
+16696 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=16696", "477d81ad00be923c8d044d2c07d04ed8c523e44b0a7ba33387e71cf8a6e8e8d1", "agency_board"]
+16697 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=16697", "d41dd71c5b95ecd54ec109d278ce205117f653d6c4cffe03324f6372079214d1", "agency_board"]
+18035 = ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=18035", "8527db5faa16dfe8bccfe1675dddae740bfbcddadaf2917bbdc8c79ff1a7379e", "agency_board"]
+18407 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=18407", "7ac92ed2ef23525973f241e9f3e101c50678800bb09c81ec4d567b0e28b6f6d8", "agency_board"]
+18410 = ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=18410", "eb809e9c4a1eb05a5dd5419011516d2ea69e5ec521fe905b77b0fca3330fb908", "agency_board"]
+1328270 = ["https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1328270&dbid=0", "aedd3fd609eaa2969add1e07dfbfbd46b98d70eb1583df919285dde5283e2e6e", "trca_history"]
+1452956 = ["https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1452956&dbid=0", "958e2ab8965f7b2e913cd04be1ff0d5a787704257a92da4a71298c6236b74682", "trca_history"]
+1452958 = ["https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1452958&dbid=0", "55782e4cbae5cab067cf57fae576ba37f27121a9171e6e4007b23563a48b2279", "trca_history"]
+1625663 = ["https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1625663&dbid=0", "c9b7fdf87a62c2f782e0cf7c6a09a0d48ab2ca6d8c5f02a64bdfb1ebe253a183", "trca_history"]
+1625703 = ["https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1625703&dbid=0", "817fb179e10d53c6f0dbf91408b40b2d0096d2771876252ba326fc29c7a223ee", "trca_history"]
+1625711 = ["https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1625711&dbid=0", "6e1a4315e44f77ac8877924c230843e97e066f8fe7a31b377ba8ce5a6101bd94", "trca_history"]
+
+[[purchase]]
+ref = "10000181"
+original = [1328270, 477, "2015-10-30", "$332,695.00", ["LGA Architectural Partners"]]
+history = true
+schedules = [
+    [7130, 34, [6], "", "Bolton Camp Phase 1 Retrofit and Renovation Project", [["LGA ARCHITECTURAL PARTNERS", "$332,695.00"]]],
+]
+
+[[purchase]]
+ref = "10000745"
+original = [1452958, 29, "", "$85,440.00", ["AQUAFOR BEECH LIMITED"]]
+history = true
+schedules = [
+    [5572, 13, [2], "", "Engineering services for detailed design.", [["AQUAFOR BEECH LIMITED", "$85,440.00"]]],
+    [7130, 8, [2], "", "Upper Highland Creek at Ellesmere Pan Am Trail Connection", [["AQUAFOR BEECH LIMITED", "$85,440.00"]]],
+    [12377, 63, [8], "", "Upper Highland Creek at Ellesmere Pan Am Trail Connection — Engineering services for detailed design", [["Aquafor Beech Ltd.", "$       85,440"]]],
+    [16646, 54, [3], "", "Upper Highland Creek at Ellesmere Pan Am Trail Connection -Consulting Servics", [["AQUAFOR BEECH LIMITED", "$85,440.00"]]],
+]
+
+[[purchase]]
+ref = "10005933"
+original = [1452956, 652, "2018-01-05", "$9,949,934.01", ["Metric Contracting Services Corporation"]]
+history = true
+schedules = [
+    [5572, 39, [6], "", "Construction goods and services for 3.1km of asphalt trail, 1 boardwalk and 4 bridges.", [["Metric Contracting Services Corporation", "$9,949,934.01"]]],
+    [7130, 36, [6, 7], "", "East Don Trail Construction - Phase 1", [["Metric Contracting Services Corporation", "$10,621,598.01"]]],
+    [12377, 28, [2], "", "East Don Trail Construction - Phase 1 — Construction goods and services for asphalt trail, boardwalk and 4 bridges", [["Metric Contracting Services Corporation", "$       10,621,598"]]],
+]
+
+[[purchase]]
+ref = "10006369"
+original = [1452958, 655, "2017-12-21", "$2,490,000.00", ["Sprint Mechanical Inc."]]
+history = true
+schedules = [
+    [7130, 143, [23], "", "Black Creek Pioneer Village", [["Sprint Mechanical", "$2,490,000.00"]]],
+    [7233, 76, [184], "", "Mechanical system replacement services — Black Creek Pioneer Village", [["Sprint Mechanical", "$2,490,000.00"]]],
+]
+
+[[purchase]]
+ref = "10006438"
+original = [1452956, 652, "2018-01-05", "$9,797,493.62", ["Metric Contracting Services Corporation"]]
+history = true
+schedules = [
+    [5572, 40, [7], "", "Construction goods and services for 3.1km of asphalt trail, 1 boardwalk and 4 bridges.", [["Metric Contracting Services Corporation", "$9,797,493.62"]]],
+    [7130, 37, [8, 9], "", "East Don Trail Construction - Phase 2", [["Metric Contracting Services Corporation", "$9,797,493.62"]]],
+    [12377, 29, [3, 4], "", "East Don Trail Construction - Phase 2 — Construction goods and services for asphalt trail, boardwalk and 4 bridges", [["Metric Contracting Services Corporation", "$        9,797,494"]]],
+    [14223, 19, [2], "", "East Don Trail - Phase 2", [["Metric Contracting Services Corporation", "$ 9,797,493.62"]]],
+    [14383, 13, [130], "East Don Trail - Phase 2", "Construction goods and services for asphalt trail, one boardwalk and four bridges", [["Metric Contracting Services Corporation", "$9,797,493.62"]]],
+    [16646, 20, [1], "", "East Don Trail Construction Phase 2 - Design Build", [["Metric Contracting Services Corporation", "$9,797,493.62"]]],
+]
+
+[[purchase]]
+ref = "10007362"
+original = [1625663, 19, "2018-04-20", "$1,599,569", ["Ceridian HCM Inc."]]
+history = true
+schedules = [
+    [5572, 132, [18], "", "Human resources and payroll information system (software as a service).", [["Ceridian HCM Inc.", "$1,599,569.00"]]],
+    [16646, 30, [2], "", "Human Resources Information System Consulting Services", [["Ceridian HCM Inc.", "$1,599,569.00"]]],
+]
+
+[[purchase]]
+ref = "10007876"
+original = [1625703, 56, "2018-07-20", "$9,077,161", ["Galcon Marine Ltd."]]
+history = true
+schedules = [
+    [5572, 93, [14], "", "Construction goods and services for a near shore reef and groyne.", [["GALCON MARINE LTD", "$9,077,161.00"]]],
+    [7130, 101, [19], "", "Gibraltar Point Erosion Control Project", [["GALCON MARINE LTD", "$9,077,161.00"]]],
+    [7233, 34, [180], "", "Construction goods and services for a near shore reef and groyne — Gibraltar Point Erosion Control Project", [["GALCON MARINE LTD", "$9,077,161.00"]]],
+]
+
+[[purchase]]
+ref = "10008321"
+original = [1625703, 35, "2018-07-20", "$1,318,555", ["CSL Group Ltd."]]
+history = true
+schedules = [
+    [5572, 79, [12], "", "Construction goods and services for boardwalk structures and landscaping works.", [["CSL GROUP LTD.", "$1,318,555.00"]]],
+    [7130, 87, [17], "", "Franklin Pond Project", [["CSL GROUP LTD.", "$1,318,555.00"]]],
+    [7233, 20, [178], "", "Construction goods and services for boardwalk structures and landscaping works — Franklin Pond Project", [["CSL GROUP LTD.", "$1,318,555.00"]]],
+]
+
+[[purchase]]
+ref = "10008912"
+original = [1625711, 20, "2018-09-28", "$899,392", ["Dillon Consulting Limited"]]
+history = true
+schedules = [
+    [12377, 60, [7], "", "The Meadoway - Class EA & Detailed Design Services — Consulting services for class EA & detailed design development", [["Dillon Consulting Ltd.", "$     899,392"]]],
+]
+
+[[purchase]]
+ref = "10020047"
+original = [4469, 36, "2019-03-29", "", ["Sartor Environmental Group Inc.", "Dynex Construction Ltd.", "Valefield Contracting Inc.", "TMI Contracting and Equipment Rental Ltd.", "Trisan Construction"]]
+schedules = [
+    [5571, 34, [56], "unknown", "Rental of operated heavy construction equipment and dump trucks for various TRCA projects", [["Sartor Environmental Group Inc.", "$5,000,000.00"], ["Dynex Construction Inc.", "$5,000,000.00"], ["Valefield Contracting Inc.", "$5,000,000.00"], ["TMI Contracting and Equipment Rental Ltd.", "$5,000,000.00"], ["Trisan Construction", "$5,000,000.00"]]],
+    [7130, 167, [27], "", "Operated Heavy Construction Equipment", [["Sartor Environmental Group Inc.; Dynex Construction Inc.; Valefield Contracting Inc.; TMI Contracting and Equipment Rental Ltd.; Trisan Construction", "$5,000,000.00"]]],
+    [7233, 100, [188], "", "Rental of operated heavy construction equipment and dump trucks for various TRCA projects", [["Sartor Environmental Group Inc.; Dynex Construction Inc.; Valefield Contracting Inc.; TMI Contracting and Equipment Rental Ltd.; Trisan Construction", "$5,000,000.00"]]],
+]
+
+[[purchase]]
+ref = "10020367"
+original = [5301, 153, "2019-11-29", "$1,100,000", ["Midome Construction Services Limited"]]
+schedules = [
+    [7130, 38, [10], "", "30, 32, 36 Rose Park Crescent Slope Stabilization Project", [["Midome Construction Services Ltd,", "$1,100,000.00"]]],
+]
+
+[[purchase]]
+ref = "10021054"
+original = [4888, 141, "2019-06-21", "", ["1035477 Ontario Limited-Glenn Windrem Trucking", "Dufferin Aggregates (CRH Canada Group)", "Elite Stones Quarries", "James Dick Construction Ltd.", "J.C. Rock Ltd."]]
+schedules = [
+    [5571, 31, [56], "unknown", "Supply and delivery of various aggregate materials", [["Glenn Windrem Trucking", "$4,000,000.00"], ["James Dick Construction Ltd.", "$4,000,000.00"], ["Dufferin Aggregates", "$4,000,000.00"], ["JC Rock Ltd.", "$4,000,000.00"], ["Elite Stone Quarries", "$4,000,000.00"]]],
+    [7130, 172, [28], "", "Aggregate Materials", [["Glenn Windrem Trucking; James Dick Construction Ltd.; Dufferin Aggregates; JC Rock Ltd.; Elite Stone Quarries", "$4,000,000.00"]]],
+    [7233, 105, [189], "", "Supply and delivery of various aggregate materials", [["Glenn Windrem Trucking; James Dick Construction Ltd.; Dufferin Aggregates; JC Rock Ltd.; Elite Stone Quarries", "$4,000,000.00"]]],
+]
+
+[[purchase]]
+ref = "10021138"
+original = [4940, 22, "2019-07-26", "$27,363,894", ["H.R. Doornekamp Construction Ltd."]]
+schedules = [
+    [7130, 90, [17], "", "Ashbridges Bay Landform Project", [["Doornekamp Construction Ltd.", "$27,363,894.00"]]],
+    [7233, 23, [178], "", "Construction goods and services for east and central breakwater structures — Ashbridges Bay Landform Project", [["Doornekamp Construction Ltd.", "$27,363,894.00"]]],
+    [12377, 80, [10], "", "Ashbridges Bay Landform Project — Construction goods and services for the east and central breakwater structures", [["Doornekamp Construction Ltd.", "$        27,363,894"]]],
+    [14223, 100, [8], "", "Ashbridges Bay Landform Project", [["Doornekamp Construction Ltd.", "$ 27,363,894.00"]]],
+    [14383, 16, [136], "Ashbridges Bay Landform Project", "Construction goods and services for the east and central breakwater structures", [["Doornekamp Construction Ltd.", "$27,363,894.00"]]],
+    [16646, 113, [6], "", "Ashbridges Bay Landform East & Central Breakwater Structures - Construction Services", [["Doornekamp Construction Ltd.", "$27,363,894.00"]]],
+]
+
+[[purchase]]
+ref = "10021166"
+original = [6329, 89, "2020-09-25", "$2,592,188", ["Galcon Marine Ltd."]]
+schedules = [
+    [14223, 63, [6], "", "Ashbridges Bay Park Major Maintenance", [["GALCON MARINE LTD", "$ 2,592,188.00"]]],
+    [16646, 70, [4], "", "Ashbridges Bay Park - Major Maintenance Project Construction Materials/Supplies", [["GALCON MARINE LTD", "$2,592,188.00"]]],
+]
+
+[[purchase]]
+ref = "10021391"
+original = [5240, 53, "2019-11-01", "$278,531", ["Fresco Enterprises Inc."]]
+schedules = [
+    [5572, 91, [14], "", "Construction goods and services for interior renovation of Boyd Centre Cafeteria.", [["Fresco Enterprises Inc.", "$278,530.38"]]],
+    [7130, 100, [19], "", "Boyd Centre Cafeteria Interior Renovations", [["Fresco Enterprises Inc.", "$278,530.38"]]],
+    [7233, 33, [180], "", "Interior renovation construction goods and services — Boyd Centre Cafeteria Interior Renovations", [["Fresco Enterprises Inc.", "$278,530.38"]]],
+]
+
+[[purchase]]
+ref = "10021850"
+original = [5104, 10, "2019-10-04", "$257,180.00", ["CSL Group Ltd."]]
+schedules = [
+    [5572, 78, [12], "", "Supply, delivery and installation of concrete park infrastructure.", [["CSL GROUP LTD.", "$257,180.00"]]],
+    [7130, 86, [16], "", "Don Mills Access, South of Overlea Trail Project", [["CSL GROUP LTD.", "$257,180.00"]]],
+    [7233, 19, [177], "", "Supply, delivery and installation of concrete park infrastructure — Don Mills Access, South of Overlea Trail Project", [["CSL GROUP LTD.", "$257,180.00"]]],
+]
+
+[[purchase]]
+ref = "10022400"
+original = [5426, 39, "", "", []]
+provincial_arrangement = true
+schedules = [
+    [7129, 58, [29], "", "Vehicle Acquisitions January 2020 ‐ June 2022 — Supply, delivery, licensing and upfitting of motor vehicles", [["FCA Canada Inc.", "$2,300,000.00"], ["General Motors of Canada", "$2,300,000.00"], ["Ford Motor Company of Canada", "$2,300,000.00"], ["Toyoto Canada Inc.", "$2,300,000.00"], ["Nissan Canada Inc.", "$2,300,000.00"], ["Volkswagen Group Canada Inc.", "$2,300,000.00"], ["Mitsubishi Motor Sales of Canada Inc.", "$2,300,000.00"], ["Kia Canada Inc.", "$2,300,000.00"]]],
+    [14223, 109, [9], "", "Vehicle Acquisitions January 2020 ‐ June 2022 (Provincial of Ontario VOR)", [["FCA Canada Inc.", "$ 2,300,000.00"], ["General Motors of Canada", "$ 2,300,000.00"], ["Ford Motor Company of Canada", "$ 2,300,000.00"], ["Toyoto Canada Inc.", "$ 2,300,000.00"], ["Nissan Canada Inc.", "$ 2,300,000.00"], ["Volkswagen Group Canada Inc.", "$ 2,300,000.00"], ["Mitsubishi Motor Sales of Canada Inc.", "$ 2,300,000.00"], ["Kia Canada Inc", "$ 2,300,000.00"]]],
+]
+
+[[purchase]]
+ref = "10022883"
+original = [6383, 7, "2020-10-23", "$522,095", ["Dynex Construction Inc."]]
+schedules = [
+    [12377, 10, [1], "", "Home Smith Park Weir (FCC16.03) — Erosion and slope stability remedial works", [["Dynex Construction Inc.", "$           522,095"]]],
+]
+
+[[purchase]]
+ref = "10022885"
+original = [5859, 35, "2020-05-22", "", ["Neil Vanderkruk (NVK) Holdings Inc.", "Dutchmaster Nurseries LTD", "Sheridan Nurseries", "Verbinnen’s Nursery", "Hillen Nurseries Ltd.", "Baker Forestry Services"]]
+schedules = [
+    [7129, 57, [29], "", "Various Restoration Projects — Supply and delivery of various native tree and shrub plant material", [["Neil Vanderkruk Holdings Inc.", "$2,250,000.00"], ["Hillen Nursery Ltd.", "$2,250,000.00"], ["Verbinnen's Nursery", "$2,250,000.00"], ["Baker Forestry Services", "$2,250,000.00"], ["Dutchmaster Nurseries Ltd.", "$2,250,000.00"]]],
+    [14223, 120, [11], "", "Plant Materials", [["Neil Vanderkruk Holdings Inc.", "$ 2,250,000.00"], ["Hillen Nursery Ltd.", "$ 2,250,000.00"], ["Verbinnen's Nursery", "$ 2,250,000.00"], ["Baker Forestry Services", "$ 2,250,000.00"], ["Dutchmaster Nurseries Ltd.", "$ 2,250,000.00"]]],
+    [14383, 7, [139], "Plant Materials VOR", "Supply and delivery of various native tree and shrub plants for various restoration projects", [["Neil Vanderkruk Holdings Inc.", "$2,250,000.00"], ["Hillen Nursery Ltd.", ""], ["Verbinnen's Nursery", ""], ["Baker Forestry Services", ""], ["Dutchmaster Nurseries Ltd.", ""]]],
+]
+
+[[purchase]]
+ref = "10033033"
+original = [8700, 2, "2022-03-25", "$1,350,665", ["A. vanEgmond Construction (2005) Ltd"]]
+undated_summary = [14222, 6]
+schedules = [
+    [14223, 71, [6], "", "Claireville Watermain Replacement Project", [["A. vanEgmond Construction (2005) Ltd", "$ 1,350,665.00"]]],
+    [14383, 11, [113, 134], "Claireville Watermain Replacement Project", "Decommissioning old service connection, abandoning old plumbing, and installing new service connections", [["A. vanEgmond Construction (2005) Ltd", "$1,350,665.00"]]],
+    [16646, 83, [4], "", "Claireville - Construction Services Watermain Replacement", [["A. vanEgmond Construction (2005) Ltd", "$1,350,665.00"]]],
+]
+
+[[purchase]]
+ref = "10033257"
+original = [6091, 83, "2020-06-26", "", ["Aqua-tech Dewatering Company Inc.", "Atlas Dewatering Corporation", "CONEQ Rentals", "Cooper Equipment Rentals", "Herc Rentals", "Rapid Equipment Rental Limited", "Sunbelt Rentals of Canada", "United Rentals of Canada, Inc."]]
+schedules = [
+    [7129, 45, [26], "", "Construction Equipment — Rental of various construction equipment", [["United Rentals of Canada Inc.", "$735,000.00"], ["Cooper Equipment Rentals Ltd.", "$735,000.00"], ["Atlas Dewatering Corporation", "$735,000.00"], ["Sunbelt Rentals of Canada Inc.", "$735,000.00"], ["Rapid Equipment Rentals Ltd.", "$735,000.00"], ["Herc Rentals", "$735,000.00"], ["Aquatech Dewatering Company Inc.", "$735,000.00"], ["Coneq Rentals", "$735,000.00"]]],
+    [12377, 101, [13], "", "Rental of Construction Equipment — Rental of various construction equipment", [["United Rentals of Canada", "$              735,000"], ["Cooper Equipment Rentals", ""], ["Atlas Dewatering Corp.", ""], ["Sunbelt Rentals of Canada", ""], ["Rapid Equipment Rental Limited", ""], ["Herc Rentals", ""], ["Aquatech Dewatering Company", ""], ["CONEQ Rentals", ""]]],
+    [14223, 112, [10], "", "Construction Equipment Rental", [["United Rentals of Canada", "$    735,000.00"], ["Cooper Equipment Rentals", "$    735,000.00"], ["Atlas Dewatering Corp.", "$    735,000.00"], ["Sunbelt Rentals of Canada", "$    735,000.00"], ["Rapid Equipment Rental Limited", "$    735,000.00"], ["Herc Rentals", "$    735,000.00"], ["Aquatech Dewatering Company", "$    735,000.00"], ["CONEQ Rentals.", "$    735,000.00"]]],
+]
+
+[[purchase]]
+ref = "10033298"
+original = [6329, 84, "2020-09-25", "$1,716,000", ["Morrison Hershfield"]]
+schedules = [
+    [7130, 41, [10], "", "Rockcliffe Flood Remediation Environmental Assessment", [["Morrison Hershfield Limited", "$1,716,000.00"]]],
+    [12377, 31, [4], "", "Rockcliffe Flood Remediation Environmental Assessment — Engineering services for a riverine flood protection EA and flood protection plan", [["Morrison Hershfield Limited", "$             1,716,000"]]],
+    [14223, 45, [5], "", "Rockcliffe Flood Remediation Project Environmental Assessment", [["Morrison Hershfield Limited", "$ 1,716,000.00"]]],
+    [14383, 14, [133], "Rockcliffe Flood Remediation Environmental Assessment", "Environmental assessment engineering services for a riverine flood protection EA and flood protection plan", [["Morrison Hershfield Limited", "$1,716,000.00"]]],
+    [16646, 44, [3], "", "Rockcliffe Flood Remediatation EA - Consulting Services", [["Morrison Hershfield Limited", "$1,716,000.00"]]],
+]
+
+[[purchase]]
+ref = "10033680"
+original = [6825, 3, "2021-02-03", "$ 2,147,591", ["McPherson-Andrews Contracting Ltd."]]
+schedules = [
+    [12377, 66, [8], "", "The Meadoway Section 5 - Trail Implementation — Construction services for trail including bridge crossing and boardwalk", [["MCPHERSON-ANDREWS CONTRACTING LTD.", "$       2,147,591"]]],
+    [14223, 104, [9], "", "The Meadoway Section 5 Trail Implementation", [["MCPHERSON-ANDREWS CONTRACTING LTD.", "$ 2,147,591.00"]]],
+    [14383, 9, [137], "The Meadoway - Phase 2, Table Lands and East Slope and Trail Implementation", "Switchback design/build and trail implementation construction services", [["MCPHERSON-ANDREWS CONTRACTING LTD.", "$2,147,591.00"]]],
+]
+
+[[purchase]]
+ref = "10034734"
+original = [6329, 543, "2020-08-27", "$238,474", ["McIntosh Perry Consulting Engineers Ltd."]]
+schedules = [
+    [12377, 56, [7], "", "Scarborough Waterfront Project - Brimley Road South Multi-use Trail — Engineering services for detailed design development", [["McIntosh Perry Limited", "$     238,474"]]],
+    [14223, 48, [5], "", "Scarborough Waterfront Project - Brimley Road South Multi-use Trail", [["McIntosh Perry Limited", "$    238,474.00"]]],
+    [16646, 49, [3], "", "Scarborough Waterfront Brimley Road South Multi-use Trail-Detailed Design Consulting Services", [["McIntosh Perry Limited", "$238,474.00"]]],
+]
+
+[[purchase]]
+ref = "10034817"
+original = [6329, 543, "2020-09-16", "$1,108,170", ["Shoreplan Engineering Ltd."]]
+schedules = [
+    [12377, 57, [7], "", "Scarborough Waterfront Project - West Segment Shoreline and Multi-use Trail Detailed Design — Engineering services for detailed design development", [["Shoreplan Engineering Ltd.", "$   1,108,170"]]],
+    [16646, 50, [3], "", "Scarborough Waterfront West Segment Shoreline and Multi-use Trail - Consulting Servics Detailed Design", [["Shoreplan Engineering Ltd.", "$1,108,170.00"]]],
+]
+
+[[purchase]]
+ref = "10035339"
+original = [7020, 269, "2021-02-26", "", ["Dynex Construction Inc.", "Sartor Environmental Group Inc.", "TMI Contracting & Equipment Rentals Ltd.", "Valefield Contracting Inc"]]
+schedules = [
+    [14223, 115, [10], "", "Heavy Operated Construction Equipment Rental", [["Dynex Construction Inc", "$ 13,250,500.00"], ["TMI Contracting & Equipment Rental Ltd", "$ 13,250,500.00"], ["Sartor Environmental Group Inc", "$ 13,250,500.00"], ["Valefield Contracting Inc.", "$ 13,250,500.00"]]],
+    [14383, 8, [138], "Heavy Operated Construction Equipment Rental", "Rental of operated heavy construction equipment for various TRCA projects", [["Dynex Construction Inc", "$13,250,500.00"], ["TMI Contracting & Equipment Rental Ltd", ""], ["Sartor Environmental Group Inc", ""], ["Valefield Contracting Inc.", ""]]],
+]
+
+[[purchase]]
+ref = "10035353"
+original = [7021, 15, "2021-03-05", "$253,767", ["McPherson-Andrews Contracting Limited"]]
+schedules = [
+    [12377, 27, [2], "", "Lambton Woods Park Pedestrian Bridge — Construction services for pedestrian bridge and trail realignment", [["MCPHERSON-ANDREWS CONTRACTING LTD.", "$           253,767"]]],
+]
+
+[[purchase]]
+ref = "10035552"
+original = [7294, 133, "2021-03-26", "", ["Devron Sales Ltd.", "Erosion Solutions Ltd.", "Layfield Canada Ltd.", "Nilex Inc.", "Organic Express Inc.", "Terrafix Geosynthetics Inc."]]
+schedules = [
+    [12376, 5, [21], "", "Erosion and Sediment Control Materials ‐ Various Restoration and Construction Projects", [["Terrafix Geosynthetics Inc", "$ 635,333"], ["Devron Sales Ltd", "$ 635,333"], ["Nilex Inc", "$ 635,333"], ["Layfield Canada Ltd", "$ 635,333"], ["Organic Express", "$ 635,333"], ["Erosion Solutions Ltd", "$ 635,333"]]],
+    [12377, 96, [12], "", "Erosion Control Materials — Supply and delivery of various erosion and sediment control materials", [["Terrafix Geosyntetcis Inc.", "$     635,333"], ["Devron Sales Ltd.", ""], ["Nilex Inc.", ""], ["Layfield Canada Ltd.", ""], ["Organic Express", ""], ["Erosion Solutions Ltd.", ""]]],
+    [14223, 121, [11], "", "Erosion Control Materials", [["Terrafix Geosyntetcis Inc.", "$    635,333.00"], ["Devron Sales Ltd.", "$    635,333.00"], ["Nilex Inc.", "$    635,333.00"], ["Layfield Canada Ltd.", "$    635,333.00"], ["Organic Express", "$    635,333.00"], ["Erosion Solutions Ltd.", "$    635,333.00"]]],
+    [14383, 12, [139], "Erosion Control Materials", "Supply and delivery of various erosion and sediment control materials", [["Terrafix Geosyntetcis Inc.", "$635,333.00"], ["Devron Sales Ltd.", ""], ["Nilex Inc.", ""], ["Layfield Canada Ltd.", ""], ["Organic Express", ""], ["Erosion Solutions Ltd.", ""]]],
+]
+
+[[purchase]]
+ref = "10035559"
+original = [7329, 45, "2021-04-30", "$782,583", ["CSL Group Ltd."]]
+schedules = [
+    [12377, 77, [10], "", "Claireville North Multi-use Trail - North and South — Bridge fabrication and installation", [["CSL Group Ltd.", "$           782,583"]]],
+]
+
+[[purchase]]
+ref = "10035681"
+original = [7376, 68, "2021-05-28", "", ["Atlantis Marine Construction Canada Inc.", "Elite Stone Quarries Ltd.", "Glenn Windrem Trucking", "J.C. Rock Ltd", "James Dick Construction Limited", "Dufferin Aggregates, A Division of CRH Canada Group Inc.", "Natural Stone Source Ontario Ltd.", "Strada Aggregates Inc."]]
+schedules = [
+    [12376, 1, [20], "", "Aggregates Materials", [["Dufferin Aggregates", "$ 1,912,726"], ["Glenn Windrem Trucking", "$ 1,912,726"], ["James Dick Construction Ltd", "$ 1,912,726"], ["Strada Aggregates", "$ 1,912,726"], ["J.C. Rock Ltd", "$ 1,912,726"], ["Natural Stone Source Ontario Ltd", "$ 1,912,726"], ["Atlantis Marine Construction Canada Inc.", "$ 1,912,726"], ["Elite Stone Quarries Ltd", "$ 1,912,726"]]],
+    [14223, 119, [10, 11], "", "Aggregates Materials", [["Dufferin Aggregates", "$ 1,912,726.00"], ["Glenn Windrem Trucking", "$ 1,912,726.00"], ["James Dick Construction Ltd", "$ 1,912,726.00"], ["Strada Aggregates", "$ 1,912,726.00"], ["J.C. Rock Ltd", "$ 1,912,726.00"], ["Natural Stone Source Ontario Ltd", "$ 1,912,726.00"], ["Atlantis Marine Construction Canada Inc.", "$ 1,912,726.00"], ["Elite Stone Quarries Ltd.", "$ 1,912,726.00"]]],
+]
+
+[[purchase]]
+ref = "10036007"
+original = [7663, 144, "2021-06-25", "$2,414,500", ["H.R Doornekamp Construction Ltd."]]
+schedules = [
+    [14223, 80, [7], "", "Gibraltar Point Sand Dune Project", [["H.R. Doornekamp Construction Ltd", "$ 2,414,500.00"]]],
+]
+
+[[purchase]]
+ref = "10036288"
+original = [8124, 31, "2022-01-28", "$2,949,460", ["Verly Construction Group Inc."]]
+schedules = [
+    [14222, 13, [1], "", "Design/build services for detailed design, demolition and construction of a pre-engineered building — Albion Hills Maintenance Shop", [["Verly Construction Group Inc.", "$2,949,460.00"]]],
+    [14223, 6, [1], "", "Albion Hills Maintenance Shop", [["Verly Construction Group Inc.", "$ 2,949,460.00"]]],
+    [14383, 5, [108, 129], "Albion Hills Maintenance Shop", "Design/Build services for detailed design, demolition and construction of a pre-engineered building", [["Verly Construction Group Inc.", "$2,949,460.00"]]],
+    [16646, 4, [1], "", "Albion Hills - Maintenance Shop Design Build", [["Verly Construction Group Inc.", "$2,949,460.00"]]],
+]
+
+[[purchase]]
+ref = "10036549"
+original = [7946, 72, "2021-10-22", "$1,639,553", ["CSL Group Ltd."]]
+schedules = [
+    [14223, 103, [8], "", "The Meadoway - Section 5, Phase 2 - Table Lands and East Slope", [["CSL Group Ltd.", "$ 1,639,552.75"]]],
+    [14383, 9, [136], "The Meadoway - Phase 2, Table Lands and East Slope and Trail Implementation", "Switchback design/build and trail implementation construction services", [["CSL Group Ltd.", "$1,639,552.75"]]],
+    [16646, 124, [7], "", "The Meadoway Section 5, Phase 2 Table Lands and East Slope - Construction Services", [["CSL Group Ltd.", "$1,639,552.75"]]],
+]
+
+[[purchase]]
+ref = "10036957"
+original = [8700, 4, "2022-03-25", "$2,073,169.27", ["Hobden Construction Company Ltd."]]
+alternate = [18407, 2]
+schedules = [
+    [14223, 86, [7], "", "Humber Bay Park East Boardwalk and Bridges", [["Hobden Construction Company Ltd.", "$ 2,073,169.27"]]],
+    [14383, 6, [115, 135], "Humber Bay Park East - Armour Stone, Boardwalk and Bridges and Electrical Services", "Armour stone, boardwalk and bridges, and electrical services", [["Hobden Construction Company Ltd.", "$2,073,169.27"]]],
+    [16646, 99, [5], "", "Humber Bay Park - Construction Services East Boardwalk and Bridges", [["Hobden Construction Company Ltd.", "$2,073,169.27"]]],
+]
+
+[[purchase]]
+ref = "10038523"
+original = [14561, 3, "2023-05-26", "$3,022,925", ["Dynex Construction Inc."]]
+schedules = [
+    [16646, 53, [3], "", "Topcliff Avenue Erosion Control and Slope Stabilization Project - Design-Build", [["DYNEX CONSTRUCTION INC.", "$3,022,925.00"]]],
+]
+
+[[purchase]]
+ref = "10039254"
+original = [14777, 2, "2023-06-23", "", ["Brock Aggregates", "Dufferin Aggregates", "Glenn Windrem Trucking", "Gott Natural Stone ’99 Inc.", "J.C. Rock Ltd.", "James Dick Construction Ltd.", "Miller Paving Products", "Roman Building Materials"]]
+schedules = [
+    [16645, 21, [12], "", "Various Aggregates 2023 Supply and Delivery", [["Brock Aggregates", "$3,800,000.00"], ["Dufferin Aggregates", ""], ["Glenn Windrem Trucking", ""], ["Gott Natural Stone '99 Inc.", ""], ["J.C. Rock Ltd.", ""], ["James Dick Construction Ltd.", ""], ["Miller Pavement Products", ""], ["Roman Building Materials Ltd.", ""]]],
+]
+
+[[purchase]]
+ref = "10039381"
+original = [14777, 8, "2023-06-23", "$1,399,886", ["Morrison Hershfield Ltd."]]
+schedules = [
+    [16646, 48, [3], "", "Scarborough Bluffs West - Consulting Services Individual Environmental Assessment", [["Morrison Hershfield Limited", "$1,399,886.00"]]],
+]
+
+[[purchase]]
+ref = "2018-096T"
+original = [4469, 83, "2019-03-29", "$3,847,082", ["Earth Boring Co. Limited"]]
+schedules = [
+    [5572, 86, [13], "", "Construction of sewage pump station, sanitary sewer and watermain.", [["Earth Boring Co. Ltd.", "$3,847,082.00"]]],
+    [7130, 93, [18], "", "Bolton Camp", [["Earth Boring Co. Ltd.", "$3,847,082.00"]]],
+    [7233, 26, [179], "", "Construction of sewage pump station, sanitary sewer and watermain — Bolton Camp", [["Earth Boring Co. Ltd.", "$3,847,082.00"]]],
+    [12377, 81, [10, 11], "", "Bolton Camp — Construction services for sewage pump station, sanitary sewer and watermain", [["Earth Boring Co. Ltd.", "$         3,847,082"]]],
+]
+
+[[purchase]]
+ref = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=12379#1"
+original = [12379, 2, "", "$465,000", ["Dilisado Enterprises"]]
+schedules = [
+    [14223, 87, [7], "", "Humber Bay Park East Revitalization - Electrical Services", [["DILISADO ENTERPRISES", "$    465,000.00"]]],
+    [14383, 6, [116, 135], "Humber Bay Park East - Armour Stone, Boardwalk and Bridges and Electrical Services", "Armour stone, boardwalk and bridges, and electrical services", [["DILISADO ENTERPRISES", "$465,000.00"]]],
+    [16646, 100, [5], "", "Humber Bay Park East Revitalization - Construction Services Electrical Services", [["DILISADO ENTERPRISES", "$465,000.00"]]],
+]
+
+[[purchase]]
+ref = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=12379#3"
+original = [12379, 3, "", "$ 7,535,325", ["SONCIN Construction"]]
+schedules = [
+    [14383, 3, [114], "East Don Trail Phase 1 – Tunnel and Pedestrian Bridge", "Construction services for tunnel and bridge", [["Soncin Construction", "$7,535,325.00"]]],
+    [16646, 87, [5], "", "East Don Trail Phase 1 Tunnel and Pedestrian Bridge - Construction Services", [["Soncin Construction", "$7,535,325.00"]]],
+]
+
+# The 2021 schedule recaps two three-year arrangements. It splits Fasken Martineau DuMoulin on separate lines.
+[[purchase]]
+ref = "10033027"
+original = [6980, 117, "2021-01-29", "", ["Action Buildworks", "Adem’s Restoration", "B. A. Construction", "Brooks Restoration", "DJ McRae", "J.D. Strachan"]]
+schedules = [
+    [12376, 2, [21], "", "Black Creek Pioneer Village Heritage Building Specialists", [["JD Stachan Construction Ltd", "$ 400,000"], ["DJ McRae Contractors Ltd", "$ 400,000"], ["Brook Restoration Inc", "$ 400,000"], ["B.A. Construction and Restoration", "$ 400,000"], ["Adem's Restoration", "$ 400,000"], ["Action Buildworks Ltd.", "$ 400,000"]]],
+]
+
+[[purchase]]
+ref = "10034754"
+original = [7020, 269, "2021-02-26", "", ["Gowling WLG (Canada) LLP", "Gardener Roberts LLP", "Fasken Martineau DuMoulin LLP", "Fogler, Rubinoff LLP", "Willms & Shier Environmental Lawyers LLP", "Hicks Morley LLP"]]
+schedules = [
+    [12376, 3, [21], "", "Consolidated legal services", [["Gardiner Roberts", "$ 1,500,000"], ["Fogler Rubinoff LLP", "$ 1,500,000"], ["Gowling WLG (Canada) LLP", "$ 1,500,000"], ["Fasken Martineau", "$ 1,500,000"], ["DuMoulin LLP", "$ 1,500,000"], ["Hicks Morley Hamilton Stewart Stories LLP", "$ 1,500,000"], ["Wilms Shier Environmental Lawyers", "$ 1,500,000"]]],
+]
+
+# A16/19 identifies the seven 2018 agreements whose costs changed in February 2019.
+[[purchase]]
+ref = "10006471"
+term = "2018 original term"
+original = [4383, 4, "", "", ["Modu-Loc", "Sunbelt Rentals of Canada"]]
+schedules = [
+    [5572, 148, [21], "", "Rental of six foot high construction fencing.", [["Modu‐loc Fence Rentals", "$95,000.00"], ["Sunbelt Rentals of Canada", "$95,000.00"]]],
+]
+
+[[purchase]]
+ref = "10006472"
+term = "2018 original term"
+original = [4383, 4, "", "", ["Alpha Oil", "Canada Clean Fuels"]]
+schedules = [
+    [5572, 143, [20], "", "Supply and delivery of dyed diesel and fuel for various 2018 construction projects.", [["Alpha Oil Inc.", "$85,000.00"], ["Canada Clean Fuels Inc.", "$85,000.00"]]],
+]
+
+[[purchase]]
+ref = "10006473"
+term = "2018 original term"
+original = [4383, 4, "", "", ["Mobile mini", "ATCO Structures & Logistics"]]
+schedules = [
+    [5572, 147, [21], "", "Rental of office trailers and storage containers.", [["Mobile Mini Canada", "$70,000.00"], ["ATCO Structures and Logistics", "$70,000.00"]]],
+]
+
+[[purchase]]
+ref = "10006474"
+term = "2018 original term"
+original = [4383, 4, "", "", ["Cos Shore", "Sunbelt Rentals of Canada", "Superior Disposal"]]
+schedules = [
+    [5572, 150, [21], "", "Rental of steel road plates.", [["Superior Disposal", "$65,000.00"], ["Cos Shore Inc.", "$65,000.00"], ["Sunbelt Rentals of Canada", "$65,000.00"]]],
+]
+
+[[purchase]]
+ref = "10006475"
+term = "2018 original term"
+original = [4383, 4, "", "", ["A&G The Road Cleaners", "Durham Power Services", "Centennial Construction and Equipment"]]
+schedules = [
+    [5572, 142, [20], "", "Street sweeping and flusher truck services.", [["A&G The Road Cleaners Ltd.", "$90,000.00"], ["Durham Power Sweeping", "$90,000.00"], ["Centennial Construction & Equipment Rentals", "$90,000.00"]]],
+]
+
+[[purchase]]
+ref = "10006476"
+term = "2018 original term"
+original = [4383, 4, "", "", ["K. Winter Sanitation", "Chantler's Env. Services ltd.", "Ampot Portable Toilets", "Remediation Worx Env. Services Inc."]]
+schedules = [
+    [5572, 144, [20], "", "Rental of site toilets.", [["Chantler's Environmental Services Ltd.", "$80,000.00"], ["Remediation Worx Environmental Services Inc.", "$80,000.00"], ["K. Winter Sanitation Inc.", "$80,000.00"], ["Ampot Portable Toilets Inc.", "$80,000.00"]]],
+]
+
+[[purchase]]
+ref = "10006477"
+term = "2018 original term"
+original = [4383, 4, "", "", ["Miller Waste Systems Inc.", "Draglam Waste", "Kirby Waste Transfer Solutions", "Public Disposal and Recycling Inc.", "Superior Disposal"]]
+schedules = [
+    [5572, 146, [20], "", "Woody debris disposal services.", [["Draglam Waste & Recycling", "$90,000.00"], ["Kirby Waste Transfer Solutions", "$90,000.00"], ["Public Disposal and Recycling Inc.", "$90,000.00"], ["Superior Disposal", "$90,000.00"], ["Miller Waste Systems Inc.", "$90,000.00"]]],
+]
+
+[[purchase]]
+ref = "10032967"
+lots = ["Electrical", "Electrical", "Electrical", "Electrical", "Mechanical", "Mechanical", "Mechanical", "Mechanical"]
+original = [6095, 23, "2020-09-11", "", ["RPM Industrial Inc.", "Bolton Electric Company Inc.", "Ainsworth", "Black Creek Mechanical Ltd.", "Black Creek Mechanical Ltd.", "Ocean Mechanical Ltd.", "MSB Mechanical Ltd.", "Glen the Plumber"]]
+schedules = [
+    [7129, 48, [27], "", "Electrical and Mechanical Contractors 2020 ‐ 2022 — On-call electrical and mechanical contracting services", [["RPM Industrial Inc.", "$400,000.00"], ["Bolton Electric Company Inc.", "$400,000.00"], ["Ainsworth", "$400,000.00"], ["Black Creek Mechanical Ltd.", "$400,000.00"], ["Ocean Mechanical", "$400,000.00"], ["MSB Mechanical Inc.", "$400,000.00"], ["Glen the Plumber", "$400,000.00"]]],
+]
+
+# The appointment date differs between 12379 p. 4 and A66/23.
+[[purchase]]
+ref = "10037819"
+term = "2022 original term"
+original = [14491, 5, "", "", ["Atlas Dewatering Corporation", "Battlefield Equipment Rentals", "Cooper Equipment Rentals Ltd.", "Herc Rentals", "Sunbelt Rentals of Canada Inc.", "United Rentals of Canada Inc."]]
+schedules = [
+    [12379, 7, [4], "", "Vendors of Record for Rental of Construction Equipment", [["Atlas Dewatering Corporation", "$1,665,000"], ["Battlefield Equipment Rentals", "$1,665,000"], ["Cooper Equipment Rentals", "$1,665,000"], ["Matthews Equipment Limited O/A Herc Rentals", "$1,665,000"], ["Sunbelt Rentals of Canada, Inc.", "$1,665,000"], ["United Rentals of Canada Inc.", "$1,665,000"]]],
+]
+
+# A26/20 selected only Thomas Solutions. The summary lists all four respondents.
+[[purchase]]
+ref = "10022750"
+original = [5714, 142, "2020-04-24", "$765,000", ["Thomas Solutions"]]
+schedules = [
+    [7129, 52, [28], "", "Short Term Vehicle Rentals for 2020 ‐ 2023 — Supply and delivery of short term rental vehicles", [["Discount Car and Truck Rentals", "$765,000.00"], ["Enterprise Rent a Car", "$765,000.00"], ["The Driving Force", "$765,000.00"], ["Thomas Solutions", "$765,000.00"]]],
+]
+
+# B20/22 names four of the six sign proposals on pp. 52–54.
+[[purchase]]
+ref = "10037120"
+original = [8723, 6, "2022-04-01", "", ["Astley Gilbert", "Creative Path Digital Inc.", "Fontasy Sign & Display", "Reproart Imaging"]]
+schedules = [
+    [14222, 23, [13], "", "Sign production design, supply, and delivery — Marketing Sign Production Services 2022-2025", [["Reproart", "$300,000.00"], ["Fontasy Sign & Display", "$300,000.00"], ["Bullseye", "$300,000.00"], ["Creative Path Digital Imaging Inc.", "$300,000.00"], ["Avant Imaging & Integrated Medis Inc.", "$300,000.00"], ["Astley Gilbert", "$300,000.00"]]],
+]
+
+# B19/22 names five of the seven print proposals on pp. 48–50.
+[[purchase]]
+ref = "10037158"
+original = [8723, 5, "2022-04-01", "", ["Avant Imaging & Integrated Media Inc.", "Canadian Printing Resources", "Creative Path Digital Inc.", "Hueneye Communications", "Warren’s Waterless Printing"]]
+schedules = [
+    [14222, 24, [14], "", "Printing services 2022-2025", [["R.E. Gilmore Investments Corp.", "$300,000.00"], ["Warren's Waterless Printing", "$300,000.00"], ["The Lowe-Martin Group", "$300,000.00"], ["Creative Path Digital Imaging Inc.", "$300,000.00"], ["Avant Imaging and Integrated Media Inc.", "$300,000.00"], ["Canadian Printing Resources Inc.", "$300,000.00"], ["Hueneye Communications", "$300,000.00"]]],
+]
+
+# A43/22. The schedule includes two appointed firms. The third seed proposal missed the threshold.
+[[purchase]]
+ref = "10037306"
+original = [9224, 5, "2022-04-22", "", ["Native Plant Source", "St. Williams Nursery & Ecology Centre"]]
+schedules = [
+    [14222, 26, [14], "", "Supply and delivery of native seed", [["Native Plant Source", "$450,000.00"], ["St. Williams Nursery and Ecology Centre", "$450,000.00"]]],
+]
+
+# A250/21. The three-year fuel estimate rounds to $1,098,212 in the motion.
+[[purchase]]
+ref = "10036684"
+original = [8034, 167, "2021-11-19", "", ["Alpha Oil Inc", "Armstrong Petroleums Limited", "Parkland Corporation (operating as Ultramar)"]]
+schedules = [
+    [14222, 27, [14], "", "Supply and delivery of liquid fuels", [["Armstrong Petroleums", "$1,098,211.53"], ["Parkland Corporation", "$1,098,211.53"], ["Alpha Oil", "$1,098,211.53"]]],
+]
+
+# Initial construction fence term. The $195,500 limit includes the $25,500 contingency.
+[[purchase]]
+ref = "10040197"
+term = "Initial one-year term"
+original = [18410, 2, "2024-01-01", "", ["Sunbelt Rentals of Canada", "Super Save Group of Companies"]]
+schedules = [
+    [16645, 19, [12], "", "Construction Fence Rental Supply, Delivery, Set-Up, Teardown & Pickup", [["Supersave Fence Rentals Inc.", "$170,000.00"], ["Sunbelt Rentals of Canada", ""]]],
+]
+
+# A65/23. The $3,750,000 workload in 14410 p. 3 covers eight vendors.
+[[purchase]]
+ref = "10038886"
+original = [14491, 5, "2023-04-28", "", ["AVK Nursery Holdings Inc.", "Dutchmaster Nurseries Ltd.", "Grow Wild! Native Plant Nursery", "Hillen Nursery Ltd.", "Hortico Nurseries Inc.", "NVK Nurseries Inc.", "Pine Needle Farms Inc.", "Verbinnen’s Nursery Ltd."]]
+schedules = [
+    [16645, 20, [12], "", "Various Plant Materials native trees & shrubs Supply and Delivery", [["Grow Wild!", "$3,750,000.00"], ["Hortico Inc.", ""], ["Neil Vanderkruk Holdings Inc.", ""], ["Verbinnen's Nursery Ltd.", ""], ["Hillen Nursery Ltd.", ""], ["Dutchmaster Nurseries Limited", ""], ["Pineneedle Farms", ""], ["A.V.K. Nursery Holding Inc.", ""]]],
+]
+
+[[purchase]]
+ref = "10033374"
+term = "Extension through June 14, 2024"
+alternate = [12312, 6]
+original = [12311, 6, "2022-09-09", "", ["Bunzl", "Mr. Chemical", "Superior", "Staples", "Swish"]]
+schedules = [
+    [7129, 46, [27], "", "Custodial Supplies and Equipment 2020 ‐ 2022 — Supply and delivery of custodial supplies and equipment", [["Mister Chemical Ltd.", "$225,000.00"], ["Superior Solutions Ltd.", "$225,000.00"], ["Staples Advantage Canada", "$225,000.00"], ["Bunzl Canada Inc.", "$225,000.00"], ["Swish Maintenance Ltd.", "$225,000.00"]]],
+    [14223, 107, [9], "", "Custodial Supplies and Equipment 2020 - 2022", [["Mister Chemical Ltd.", "$    225,000.00"], ["Superior Solutions Ltd.", "$    225,000.00"], ["Staples Advantage Canada", "$    225,000.00"], ["Bunzl Canada Inc.", "$    225,000.00"], ["Swish Maintenance Ltd.", "$    225,000.00"]]],
+]
+
+[[purchase]]
+ref = "10020502"
+original = [5103, 227, "2019-09-27", "", ["KGS Group Inc.", "AECOM Canada Ltd.", "Terraprobe Inc.", "Frontop Engineering Ltd"]]
+schedules = [
+    [7130, 163, [26], "", "2019 Slope Stability and Erosion Risk Assessments within City of Toronto", [["KGS Group Consulting Engineers; AECOM Canada Ltd.; Terraprobe Inc.; Frontop Engineering Ltd.", "$417,814.00"]]],
+    [7233, 96, [187], "", "Detailed geotechnical investigations and updated review of previous geotechnical assessments — 2019 Slope Stability and Erosion Risk Assessments within City of Toronto", [["KGS Group Consulting Engineers; AECOM Canada Ltd.; Terraprobe Inc.; Frontop Engineering Ltd.", "$417,814.00"]]],
+]
+
+[[purchase]]
+ref = "10020448"
+original = [4622, 138, "2019-04-26", "", ["Armtec-Canada Culvert", "Devron Sales Ltd.", "Organic Express Inc."]]
+schedules = [
+    [7130, 173, [28], "", "Erosion and Sediment Control Materials", [["Devron Sales Ltd.; Organic Express; Armtec-Canada Culvert", "$500,000.00"]]],
+    [7233, 106, [189], "", "Supply and delivery of erosion and sediment control materials", [["Devron Sales Ltd.; Organic Express; Armtec-Canada Culvert", "$500,000.00"]]],
+]
+
+[[purchase]]
+ref = "10022070"
+term = "2019–20 original term"
+alternate = [6721, 78]
+original = [6656, 1, "", "", ["AAA Landscaping Company Limited", "Ivy Property Services Inc."]]
+schedules = [
+    [5571, 23, [54], "unknown", "Snow removal and ice management services for various TRCA properties", [["AAA Landscaping", "$170,000.00"], ["Ivy Property Services", "$170,000.00"]]],
+    [5714, 12, [108], "Snow Removal Services 2019‐2020", "Snow removal and ice management services for various TRCA properties", [["AAA Landscaping", "$170,000.00"], ["Ivy Property Services", "$170,000.00"]]],
+    [7130, 166, [27], "", "Snow Removal Services 2019-2020", [["AAA Landscaping; Ivy Property Services", "$170,000.00"]]],
+    [7233, 99, [188], "", "Snow removal and ice management services — Snow Removal Services 2019-2020", [["AAA Landscaping; Ivy Property Services", "$170,000.00"]]],
+    [12377, 100, [12], "", "Snow Removal Services 2019-2020 — Snow removal and ice management services", [["AAA Landscaping", "$     170,000"], ["Ivy Property Services", ""]]],
+]
+
+[shared]
+# Each entry below gives eSCRIBE ID, position, PDF page, raw reference, title,
+# the one contract cost and the names in the Awarded Bidder column.
+# These two documents put that cost on the first supplier alone in the cache.
+first_only = [12377, 16645]
+# Positions whose full claims are already registered in the purchase schedules above.
+purchases = [[5571, 23], [5571, 31], [5571, 34], [5572, 142], [5572, 143], [5572, 144], [5572, 146], [5572, 147], [5572, 148], [5572, 150], [5714, 12], [7129, 45], [7129, 46], [7129, 48], [7129, 52], [7129, 57], [7129, 58], [12376, 1], [12376, 2], [12376, 3], [12376, 5], [12377, 96], [12377, 100], [12377, 101], [12379, 7], [14222, 23], [14222, 24], [14222, 26], [14222, 27], [14223, 107], [14223, 109], [14223, 112], [14223, 115], [14223, 119], [14223, 120], [14223, 121], [14383, 7], [14383, 8], [14383, 12], [16645, 19], [16645, 20], [16645, 21]]
+# Date in the cached delegated award table, disputed by the later report and vote.
+reported_dates = [[5714, 12, "2020-03-09"], [12379, 7, "2022-08-09"]]
+# 5714 includes the same three positions as 5571. The cached date is a report date.
+# Columns are document, position, date, original document and original position.
+copies = [[5714, 13, "2020-03-09", 5571, 24], [5714, 14, "2020-03-09", 5571, 25]]
+rows = [
+    [5571, 24, 54, "unknown",
+     "Emergency spills response and hazardous waste disposal services", "$200,000.00",
+     ["Accuworx Inc.", "QM LP"]],
+    [5571, 25, 54, "unknown",
+     "Supply, delivery and installation of office seating and furniture", "$9,999.00",
+     ["Allsteel", "Ergo Industrial Seating Systems", "Global Upholstery Co Inc.", "Haworth Inc.", "Teknion Ltd."]],
+    [5571, 27, 55, "unknown",
+     "Development of conceptual and detailed designs for multiple TRCA-owned erosion control structures throughout the City of Toronto", "$163,329.00",
+     ["Aquafor Beech Ltd.", "Geo Morphix Ltd."]],
+    [5571, 29, 55, "unknown",
+     "Rental of portable toilets for TRCA projects, events and parks facilities", "$149,640.00",
+     ["Chantlers Environmental Services Ltd.", "Portable Toilet Rentals Inc."]],
+    [5571, 30, 55, "unknown",
+     "Supply and delivery of top screen and stockpiled topsoil", "$106,785.00",
+     ["Cliffords Haulage Ltd.", "Glenn Windrem Trucking", "J Jenkins and Son Landscape Contractors Ltd.", "Earthco Soil Mixtures"]],
+    [5571, 32, 56, "unknown",
+     "Rental of construction fencing (including delivery/setup and tear down/pickup)", "$124,000.00",
+     ["Modu‐loc Fence Rentals", "Sunbelt Rentals of Canada Inc."]],
+    [5571, 33, 56, "unknown",
+     "Professional services for designated substance surveys", "$90,000.00",
+     ["Peritus Environmental", "Maple Environmental", "OHE Consultants"]],
+    [5572, 145, 20, "",
+     "Vendor or record arrangement for rental of small construction equipment.", "$300,000.00",
+     ["Cooper Equipment Rentals", "Sunbelt Rentals Canada", "United Rentals", "Hertz Equipment Rental", "Battlefield Equipment Rentals"]],
+    [5572, 151, 21, "",
+     "Vendor of record arrangement for supply and delivery of erosion and sediment control materials.", "$350,000.00",
+     ["Terrafix Geosynthetics Inc.", "Hanes GeoComponents"]],
+    [5714, 13, 108, "Emergency Response, Clean‐up and Disposal of Spills and Hazardous Materials",
+     "Emergency spills response and hazardous waste disposal services", "$200,000.00",
+     ["Accuworx Inc.", "QM LP"]],
+    [5714, 14, 108, "Office Seating",
+     "Supply, delivery and installation of office seating and furniture", "$9,999.00",
+     ["Allsteel", "Ergo Industrial Seating Systems", "Global Upholstery Co Inc.", "Haworth Inc.", "Teknion Ltd."]],
+    [7129, 43, 26, "",
+     "Building and Infrastructure Condition Assessments — Consulting services to complete building and infrastructure condition assessments and capital reserve plans", "$78,626.19",
+     ["F.CAP.X Ltd.", "Cion Coulter", "Nadine International Inc."]],
+    [7129, 44, 26, "",
+     "Bulk Propane Services 2020 ‐ 2023 — Supply and delivery of bulk propane and related services", "$256,000.00",
+     ["Superior Propane", "Parkland Fuel Corporation", "Armstrong Propane Ltd."]],
+    [7129, 47, 27, "",
+     "Data Centre Migration — IT professional services", "$93,520.00",
+     ["Levio Conseils Inc.", "Procom Services", "A.T. Consulting & Recovery"]],
+    [7129, 51, 28, "",
+     "Paper Supplies — Supply and delivery of paper and card-stock supplies", "$20,000.00",
+     ["Staples Advantage Canada", "Grand and Toy Ltd."]],
+    [7129, 53, 28, "",
+     "TRCA Residential Rental Portfolio — Consulting services for condition assessment and capital reserve plans for rental properties", "$94,500.00",
+     ["Levio Conseils Inc.", "Procom Services", "A.T. Consulting & Recovery"]],
+    [7129, 54, 28, "",
+     "TRCA Residential Rental Portfolio — Grass cutting and maintenance services", "$50,000.00",
+     ["Green Warriors", "AAA Landscaping"]],
+    [7129, 55, 28, "",
+     "TRCA Residential Rental Portfolio — Roofing services", "$136,057.00",
+     ["Tony K. Roofing", "T. Hamilton & Son Roofing Inc.", "Triumph Roofing and Sheet Metal Inc.", "Masi Group Inc."]],
+    [7129, 56, 28, "",
+     "Various Restoration Projects — Supply and delivery of native seed", "$150,000.00",
+     ["St Williams Nursery", "Native Plant Source", "Kayanase"]],
+    [12376, 4, 21, "",
+     "Construction waste disposal services", "$ 173,247",
+     ["GFL Environmental Inc", "Draglam Waste & Recycling"]],
+    [12376, 6, 22, "",
+     "Provincial Vendor of Record for Learning and Training Services ‐ Business Communications and Accessibility, Diversity and Inclusion Training", "$ 90,038",
+     ["Eclectic Communications Inc", "Insight Advantage"]],
+    [12376, 7, 22, "",
+     "Provincial Vendors of Record for Leadership Talent Services ‐ Leadership Coaching ‐ Leadership Development", "$ 200,000",
+     ["Feldman Daxon", "Hazzell & Collins Associates", "Verity International Limited", "Boyden", "Waterhouse Executive Search", "HR Associates", "Odgers Berndtson Canada Inc.", "Lee Hecht Harrison Knightsbridge", "MTCG"]],
+    [12376, 10, 23, "",
+     "Snow Removal 2021‐2022", "$ 206,005",
+     ["AAA Landscaping Management Services Co Ltd", "Ivy Property Services", "Forest Ridge Landscaping"]],
+    [12377, 97, 12, "",
+     "Building Condition Assessments and Capital Reserve Plans for Rental Properties — Consulting services building and infrastructure condition assessments and capital reserve plans", "$     173,126",
+     ["F.CAP.X Ltd.", "Cion Coulter", "Nadine International Inc."]],
+    [12377, 99, 12, "",
+     "End User Computing Devices and Services - OECM VOR — Supply of various computer goods (hardware and/or software)", "$     400,000",
+     ["DELL", "CDW Canada", "Compugen"]],
+    [12377, 103, 13, "",
+     "City of Toronto Major Maintenance Projects - Master Detailed Designs — Conceptual and detailed designs for multiple TRCA owned erosion control structures", "$               163,329",
+     ["Aquafor Beech Ltd.", "Geo Morphix Ltd."]],
+    [14222, 17, 13, "",
+     "Corporate sanitization and cleaning services for COVID-19", "$21,573.00",
+     ["Green Leaf", "Giulianos Garden Inc."]],
+    [14222, 18, 13, "",
+     "Consulting services Phase 1 Environmental Site Assessment (ESA)", "$150,000.00",
+     ["S2S Environmental Inc.", "OHE Consultants", "PGL Environmental Consultants"]],
+    [14222, 19, 13, "",
+     "Supply and delivery of face masks for COVID-19 protection", "$225,000.00",
+     ["AGMD Group", "Bio Nuclear Diagnostics Inc.", "The Stevens Company", "OurO Health"]],
+    [14222, 20, 13, "",
+     "Electrical and mechanical contracting services 2022-2023", "$225,000.00",
+     ["Bolton Electric Company Inc.", "Glen the Plumber", "Black Creek Mechanical Ltd.", "RPM Industrial Inc.", "Vital Inc.", "Nor-Line Plumbing & Mechanical Ltd.", "Rand Electric Inc."]],
+    [14222, 25, 14, "",
+     "Appraisal services 2021-2024", "$300,000.00",
+     ["Trinity Consultants Ontario Inc.", "PGL Environmental Consultants"]],
+    [14222, 28, 14, "",
+     "Rental of construction equipment for various TRCA projects", "$1,665,000.00",
+     ["Atlas Dewatering Corp.", "Battlefield Equipment Rentals Inc.", "Cooper Equipment Rentals Ltd.", "Sunbelt Rentals of Canada Inc.", "Herc Rentals Inc.", "United Rentals of Canada Inc.", "Toromont Cat Division of Toromont Industrial Ltd."]],
+    [14223, 113, 10, "",
+     "Various Restoration Projects", "$    150,000.00",
+     ["St Williams Nursery", "Native Plant Source", "Kayanase"]],
+    [14223, 114, 10, "",
+     "Construction Waste Disposal 2022-2023", "$    173,246.82",
+     ["GFL Environmental Inc", "Draglam Waste & Recycling"]],
+    [14223, 116, 10, "",
+     "Steel Road Plates Rental", "$     75,197.18",
+     ["Cos Shore Inc", "United Rentals of Canada Inc"]],
+    [14223, 118, 10, "",
+     "Topsoil Supply and Delivery", "$     41,250.00",
+     ["EarthCo Soil Mixtures", "J.Jenkins & Son Landscape", "TMI Contracting; Eqpt. Rental Ltd."]],
+    [14223, 122, 11, "",
+     "Leadership Talent/Coaching/Development Training Services", "$    200,000.00",
+     ["Feldman Daxon", "Hazzell & Collins Associates", "Verity International Limited", "Boyden", "Waterhouse Executive Search", "HR Associates", "Odgers Berndtson Canada Inc.", "Lee Hecht Harrison Knightsbridge", "MTCG"]],
+    [16645, 18, 12, "",
+     "Topsoil Supply and Delivery", "$144,820.80",
+     ["G&L Group Ltd.", "Rice Aggregates Ltd.", "Garden City Inc."]],
+]
+
+# The original summary and later revision print the same appointed vendors.
+# Prefer the original when both are held. Retain a single revision on its own.
+[[shared.group]]
+positions = [[7129, 56], [14223, 113]] # native seed
+
+[[shared.group]]
+positions = [[12376, 4], [14223, 114]] # construction waste
+
+[[shared.group]]
+positions = [[12376, 7], [14223, 122]]
+ref = "10036736"
+title = "Leadership Talent Services"
+evidence = [[8056, 1], [8070, 25], [8124, 243]]
+
+# Pages 27–28 identify two vendors and two responses in each row.
+# The next cell separates the same firms. Paper has its own shared cost.
+[[shared.joined]]
+claim = ["Staples Advantage Canada Grand and Toy Ltd.", "$76,000.00"]
+suppliers = ["Staples Advantage Canada", "Grand and Toy Ltd."]
+rows = [[7129, 50, 27, "Office Supplies — Supply and delivery of office supplies"]]
+
+# A single cached name spans multiple firms in the original and embedded
+# copies of the 2020 revision table. Match only these exact cells.
+
+[[shared.joined]]
+claim = ["Taylor Hazell Architects; James Bailey Architect; EVOQ Architects; ERA Architects; Ojdrovic Engineering; Engineering Link; RDH; Tacoma Engineers; Strachan; Action Buildworks; Clifford Restoration Limited; G.V. Miller Custom Contracting; RTM; Colonial Building Restoration; Ultimate Construction; and BRC Restoration.", "$400,000.00"]
+suppliers = [
+    "Taylor Hazell Architects",
+    "James Bailey Architect",
+    "EVOQ Architects",
+    "ERA Architects",
+    "Ojdrovic Engineering",
+    "Engineering Link",
+    "RDH",
+    "Tacoma Engineers",
+    "Strachan",
+    "Action Buildworks",
+    "Clifford Restoration Limited",
+    "G.V. Miller Custom Contracting",
+    "RTM",
+    "Colonial Building Restoration",
+    "Ultimate Construction",
+    "BRC Restoration",
+]
+rows = [
+    [7130, 161, 26, "Black Creek Pioneer Village Heritage Building Specialists"],
+    [7233, 94, 187, "Heritage building consulting and contractor services — Black Creek Pioneer Village Heritage Building Specialists"],
+]
+
+[[shared.group]]
+positions = [[7130, 161], [7233, 94]]
+
+[[shared.joined]]
+claim = ["Rand Electric; R.A. Graham; Bolton Electric; Black Creek Mechanical; Pipe-All Plumbing; Glen the Plumber; and Nor-Line", "$400,000.00"]
+suppliers = [
+    "Rand Electric",
+    "R.A. Graham",
+    "Bolton Electric",
+    "Black Creek Mechanical",
+    "Pipe-All Plumbing",
+    "Glen the Plumber",
+    "Nor-Line",
+]
+rows = [
+    [7130, 162, 26, "Mechanical & Electrical Contractors 2018-2020"],
+    [7233, 95, 187, "Vendor of Record for Electrical and Mechanical Contractors 2018-2020"],
+]
+
+[[shared.group]]
+positions = [[7130, 162], [7233, 95]]
+
+[[shared.joined]]
+claim = ["KGS Group Consulting Engineers; AECOM Canada Ltd.; Terraprobe Inc.; Frontop Engineering Ltd.", "$417,814.00"]
+suppliers = [
+    "KGS Group Consulting Engineers",
+    "AECOM Canada Ltd.",
+    "Terraprobe Inc.",
+    "Frontop Engineering Ltd.",
+]
+rows = [
+    [7130, 163, 26, "2019 Slope Stability and Erosion Risk Assessments within City of Toronto"],
+    [7233, 96, 187, "Detailed geotechnical investigations and updated review of previous geotechnical assessments — 2019 Slope Stability and Erosion Risk Assessments within City of Toronto"],
+]
+
+[[shared.group]]
+positions = [[7130, 163], [7233, 96]]
+
+[[shared.joined]]
+claim = ["F.CAP.X Ltd.; Cion Coulter; Nadine International Inc.", "$78,626.19"]
+suppliers = [
+    "F.CAP.X Ltd.",
+    "Cion Coulter",
+    "Nadine International Inc.",
+]
+rows = [
+    [7130, 164, 27, "Building and Infrastructure Condition Assessments"],
+    [7233, 97, 188, "Building and infrastructure condition assessments and capital reserve plans"],
+]
+
+[[shared.group]]
+positions = [[7129, 43], [7130, 164], [7233, 97]]
+
+[[shared.joined]]
+claim = ["Aquafor Beech Ltd.; Geo Morphix Ltd.", "$163,329.00"]
+suppliers = [
+    "Aquafor Beech Ltd.",
+    "Geo Morphix Ltd.",
+]
+rows = [
+    [7130, 165, 27, "Master Detailed Designs for City of Toronto Major Maintenance Projects"],
+    [7233, 98, 188, "Development of conceptual and detailed designs for multiple TRCA-owned erosion control structures throughout the City of Toronto — Master Detailed Designs for City of Toronto Major Maintenance Projects"],
+]
+
+[[shared.group]]
+positions = [[5571, 27], [12377, 103], [7130, 165], [7233, 98]]
+
+[[shared.joined]]
+claim = ["AAA Landscaping; Ivy Property Services", "$170,000.00"]
+suppliers = [
+    "AAA Landscaping",
+    "Ivy Property Services",
+]
+rows = [
+    [7130, 166, 27, "Snow Removal Services 2019-2020"],
+    [7233, 99, 188, "Snow removal and ice management services — Snow Removal Services 2019-2020"],
+]
+
+[[shared.group]]
+positions = [[5571, 23], [5714, 12], [7130, 166], [7233, 99], [12377, 100]]
+
+[[shared.joined]]
+claim = ["Sartor Environmental Group Inc.; Dynex Construction Inc.; Valefield Contracting Inc.; TMI Contracting and Equipment Rental Ltd.; Trisan Construction", "$5,000,000.00"]
+suppliers = [
+    "Sartor Environmental Group Inc.",
+    "Dynex Construction Inc.",
+    "Valefield Contracting Inc.",
+    "TMI Contracting and Equipment Rental Ltd.",
+    "Trisan Construction",
+]
+rows = [
+    [7130, 167, 27, "Operated Heavy Construction Equipment"],
+    [7233, 100, 188, "Rental of operated heavy construction equipment and dump trucks for various TRCA projects"],
+]
+
+[[shared.group]]
+positions = [[7130, 167], [7233, 100]]
+
+[[shared.joined]]
+claim = ["Modu-loc Fence Rentals; Sunbelt Rentals of Canada Inc.", "$124,000.00"]
+suppliers = [
+    "Modu‐loc Fence Rentals",
+    "Sunbelt Rentals of Canada Inc.",
+]
+rows = [
+    [7130, 169, 27, "Rental of Construction Fence"],
+    [7233, 102, 188, "Rental of construction fencing, including delivery/setup and tear down/pickup"],
+]
+
+[[shared.group]]
+positions = [[5571, 32], [7130, 169], [7233, 102]]
+
+[[shared.joined]]
+claim = ["Cos Shore Inc.; Superior Disposal", "$45,505.00"]
+suppliers = [
+    "Cos Shore Inc.",
+    "Superior Disposal",
+]
+rows = [
+    [7130, 170, 27, "Rental of Steel Road Plates"],
+    [7233, 103, 188, "Rental of steel road plates for TRCA construction and restoration projects"],
+]
+
+[[shared.group]]
+positions = [[7130, 170], [7233, 103]]
+
+[[shared.joined]]
+claim = ["Sunbelt Rentals of Canada Inc.; Mobile Mini Canada; Williams Scotsman Inc.", "$34,250.00"]
+suppliers = [
+    "Sunbelt Rentals of Canada Inc.",
+    "Mobile Mini Canada",
+    "Williams Scotsman Inc.",
+]
+rows = [
+    [7130, 171, 28, "Rental of Storage Containers and Office Trailers"],
+    [7233, 104, 189, "Rental of mobile offices and steel storage containers for construction and restoration projects"],
+]
+
+[[shared.group]]
+positions = [[7130, 171], [7233, 104]]
+
+[[shared.joined]]
+claim = ["Glenn Windrem Trucking; James Dick Construction Ltd.; Dufferin Aggregates; JC Rock Ltd.; Elite Stone Quarries", "$4,000,000.00"]
+suppliers = [
+    "Glenn Windrem Trucking",
+    "James Dick Construction Ltd.",
+    "Dufferin Aggregates",
+    "JC Rock Ltd.",
+    "Elite Stone Quarries",
+]
+rows = [
+    [7130, 172, 28, "Aggregate Materials"],
+    [7233, 105, 189, "Supply and delivery of various aggregate materials"],
+]
+
+[[shared.group]]
+positions = [[7130, 172], [7233, 105]]
+
+[[shared.joined]]
+claim = ["Devron Sales Ltd.; Organic Express; Armtec-Canada Culvert", "$500,000.00"]
+suppliers = [
+    "Devron Sales Ltd.",
+    "Organic Express",
+    "Armtec-Canada Culvert",
+]
+rows = [
+    [7130, 173, 28, "Erosion and Sediment Control Materials"],
+    [7233, 106, 189, "Supply and delivery of erosion and sediment control materials"],
+]
+
+[[shared.group]]
+positions = [[7130, 173], [7233, 106]]
+
+# One appointment may recur in a meeting packet or a later revision schedule.
+# Prefer the first available source. Keep the price with its one printed supplier.
+# Each row gives document, cache position, physical page, reference, title,
+# supplier, price and cached date (the committee packet date is not an award date).
+# cost_as_bid identifies an explicit Awarded Bidder with the contract cost
+# repeated as a bid price in the cache. receipt_only corrects a report date.
+
+[[individual]]
+rows = [
+    [7130, 73, 15, "", "Indian Line Campground", "Ambient Mechanical", "$42,009.44", ""],
+    [7233, 6, 176, "", "Supply and delivery of energy efficient heating equipment — Indian Line Campground", "Ambient Mechanical", "$42,009.44", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 74, 15, "", "Indian Line Campground", "Anthony Furlano Construction Inc.", "$27,900.00", ""],
+    [7233, 7, 176, "", "Supply and installation of chain link fence and gate — Indian Line Campground", "Anthony Furlano Construction Inc.", "$27,900.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 75, 15, "", "Parks 2019 - 2020 Operating Seasons", "Arctic Glacier Canada Inc.", "$9,900.00", ""],
+    [7233, 8, 176, "", "Ice for resale — Parks 2019 - 2020 Operating Seasons", "Arctic Glacier Canada Inc.", "$9,900.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 67, 11, "", "Ontario Land Surveyor (OLS) services to complete a legal survey, property boundary stakeout, installation of property monuments, and a Reference Plan (R‐Plan).", "AVANTI SURVEYING INC.", "$10,500.00", ""],
+    [7130, 76, 15, "", "19 - 31 Ridge Point Crescent", "AVANTI SURVEYING INC.", "$10,500.00", ""],
+    [7233, 9, 176, "", "Ontario Land Surveyor services for legal survey, property boundary stakeout, property monuments and Reference Plan — 19-31 Ridge Point Crescent", "AVANTI SURVEYING INC.", "$10,500.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 68, 11, "", "Ontario Land Surveyor (OLS) for Surveyor's Real Property Report (SRPR), property boundary stakeout prior to construction, and installation of new property monuments.", "AVANTI SURVEYING INC.", "$14,000.00", ""],
+    [7130, 77, 16, "", "Mimico Creek Behind Ridgegate Crescent", "AVANTI SURVEYING INC.", "$14,000.00", ""],
+    [7233, 10, 177, "", "Ontario Land Surveyor services for Surveyor's Real Property Report, property boundary stakeout and property monuments — Mimico Creek Behind Ridgegate Crescent", "AVANTI SURVEYING INC.", "$14,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 78, 16, "", "Humber River Sanitary Infrastructure Protection Project", "Badger Daylighting Inc.", "$3,425.00", ""],
+    [7233, 11, 177, "", "Hydrovac investigation services — Humber River Sanitary Infrastructure Protection Project", "Badger Daylighting Inc.", "$3,425.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 79, 16, "", "Jefferson Park Stream Restoration", "Beacon", "$48,045.00", ""],
+    [12377, 69, 9, "", "Jefferson Park Stream Restoration — Engineering services for detail design development services", "Beacon", "$            48,045", ""],
+    [7233, 12, 177, "", "Engineering and design services — Jefferson Park Stream Restoration", "Beacon", "$48,045.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 80, 16, "", "Upper Highland Creek at Ellesmere Road - Pan Am Path Connection Project", "Bronte Construction Ltd.", "$2,977,000.00", ""],
+    [12377, 74, 9, "", "Upper Highland Creek at Ellesmere Road - Pan Am Path Connection Project — Labour, equipment and materials for installation of 3 pedestrian bridges and connecting asphalt trail", "Bronte Construction Ltd.", "$         2,977,000", ""],
+    [7233, 13, 177, "", "Installation of three pedestrian bridges and connecting asphalt trail — Upper Highland Creek at Ellesmere Road - Pan Am Path Connection Project", "Bronte Construction Ltd.", "$2,977,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 81, 16, "", "Bluffer's Park South Beach (WF22.05) Phase III", "CABLE MASTER INC.", "$660.00", ""],
+    [7233, 14, 177, "", "Private locates services — Bluffer's Park South Beach (WF22.05) Phase III", "CABLE MASTER INC.", "$660.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 82, 16, "", "South Mimico Trail Connection Project", "Central Earth Engineering", "$875.00", ""],
+    [7233, 15, 177, "", "Professional geotechnical engineering services for peer review and detailed designs — South Mimico Trail Connection Project", "Central Earth Engineering", "$875.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 83, 16, "", "Parks Locations 2018", "Citron Hygiene", "$36,444.00", ""],
+    [7233, 16, 177, "", "Pest control and hygiene services — Parks Locations 2018", "Citron Hygiene", "$36,444.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 84, 16, "", "Pinemeadow SWMP", "Con-Cast Pipe Inc.", "$2,939.28", ""],
+    [7233, 17, 177, "", "Supply and delivery of culvert components — Pinemeadow SWMP", "Con-Cast Pipe Inc.", "$2,939.28", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 85, 16, "", "Equipment Acquisition", "Coxon's Sales and Rentals", "$53,850.00", ""],
+    [7233, 18, 177, "", "Supply and delivery of 3 (three) 20ft Office/Storage Containers — Equipment Acquisition", "Coxon's Sales and Rentals", "$53,850.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 86, 16, "", "Don Mills Access, South of Overlea Trail Project", "CSL GROUP LTD.", "$257,180.00", ""],
+    [7233, 19, 177, "", "Supply, delivery and installation of concrete park infrastructure — Don Mills Access, South of Overlea Trail Project", "CSL GROUP LTD.", "$257,180.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 87, 17, "", "Franklin Pond Project", "CSL GROUP LTD.", "$1,318,555.00", ""],
+    [7233, 20, 178, "", "Construction goods and services for boardwalk structures and landscaping works — Franklin Pond Project", "CSL GROUP LTD.", "$1,318,555.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 88, 17, "", "Riverdale Park East", "Diamond Earthworks Corporation", "$10,382.00", ""],
+    [7233, 21, 178, "", "Asphalt repair services — Riverdale Park East", "Diamond Earthworks Corporation", "$10,382.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 89, 17, "", "Petticoat Creek Conservation Area", "Dilisado Enterprises", "$537,000.00", ""],
+    [12377, 78, 10, "", "Petticoat Creek Conservation Area - High Voltage Cable Upgrade Project — Labour, equipment and materials for new high voltage hydro service", "Dilisado Enterprises", "$           537,000", ""],
+    [7233, 22, 178, "", "Installation of new high voltage hydro service — Petticoat Creek Conservation Area", "Dilisado Enterprises", "$537,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 90, 17, "", "Ashbridges Bay Landform Project", "Doornekamp Construction Ltd.", "$27,363,894.00", ""],
+    [7233, 23, 178, "", "Construction goods and services for east and central breakwater structures — Ashbridges Bay Landform Project", "Doornekamp Construction Ltd.", "$27,363,894.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 91, 17, "", "Mimico Creek behind Ridgegate Crescent", "DST Consulting Engineers Inc.", "$26,600.00", ""],
+    [7233, 24, 178, "", "Pre and post condition surveys and vibration monitoring services — Mimico Creek behind Ridgegate Crescent", "DST Consulting Engineers Inc.", "$26,600.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 92, 18, "", "Black Creek Pioneer Village", "DUNCAN STEWART", "$5,500.00", ""],
+    [7233, 25, 179, "", "Annual farrier services for livestock — Black Creek Pioneer Village", "DUNCAN STEWART", "$5,500.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 93, 18, "", "Bolton Camp", "Earth Boring Co. Ltd.", "$3,847,082.00", ""],
+    [7233, 26, 179, "", "Construction of sewage pump station, sanitary sewer and watermain — Bolton Camp", "Earth Boring Co. Ltd.", "$3,847,082.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 94, 18, "", "TRCA Spring 2020 Planting Program", "EarthCo Soil Mixtures Inc.", "$6,550.00", ""],
+    [7233, 27, 179, "", "Supply and delivery of mulch — TRCA Spring 2020 Planting Program", "EarthCo Soil Mixtures Inc.", "$6,550.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 95, 18, "", "TRCA Fall 2019 Planting Program", "EarthCo Soil Mixtures Inc.", "$10,080.00", ""],
+    [7233, 28, 179, "", "Supply and delivery of mulch — TRCA Fall 2019 Planting Program", "EarthCo Soil Mixtures Inc.", "$10,080.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 96, 18, "", "TRCA Fall 2020 Planting Program", "EarthCo Soil Mixtures Inc.", "$24,562.50", ""],
+    [7233, 29, 179, "", "Supply and delivery of mulch — TRCA Fall 2020 Planting Program", "EarthCo Soil Mixtures Inc.", "$24,562.50", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 97, 18, "", "24 Norfield Cresecent", "Eaves Experts", "$6,210.00", ""],
+    [7233, 30, 179, "", "Drainage assessment and relocation of downspouts and sump pump drainage outlet — 24 Norfield Cresecent", "Eaves Experts", "$6,210.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 98, 19, "", "7 Moon Valley Drive", "Eaves Experts", "$5,860.00", ""],
+    [7233, 31, 180, "", "Downspout/Eavestrough assessment and relocation services — 7 Moon Valley Drive", "Eaves Experts", "$5,860.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 99, 19, "", "Black Creek Pioneer Village", "Fairytale Horse and Carriage", "$12,000.00", ""],
+    [7233, 32, 180, "", "Wagon ride services — Black Creek Pioneer Village", "Fairytale Horse and Carriage", "$12,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 100, 19, "", "Boyd Centre Cafeteria Interior Renovations", "Fresco Enterprises Inc.", "$278,530.38", ""],
+    [7233, 33, 180, "", "Interior renovation construction goods and services — Boyd Centre Cafeteria Interior Renovations", "Fresco Enterprises Inc.", "$278,530.38", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 101, 19, "", "Gibraltar Point Erosion Control Project", "GALCON MARINE LTD", "$9,077,161.00", ""],
+    [7233, 34, 180, "", "Construction goods and services for a near shore reef and groyne — Gibraltar Point Erosion Control Project", "GALCON MARINE LTD", "$9,077,161.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 102, 19, "", "Yellow Creek near Heath Street Erosion Control and Slope Stabilization Projects", "Gallo Contracting Ltd.", "$28,950.00", ""],
+    [7233, 35, 180, "", "Rental, delivery and assembly of timber or equivalent access mud mats — Yellow Creek near Heath Street Erosion Control and Slope Stabilization Projects", "Gallo Contracting Ltd.", "$28,950.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 103, 19, "", "Royal York Road (MC06) Minor Maintenance Project", "Gallo Ground Support", "$8,190.00", ""],
+    [7233, 36, 180, "", "Rental of access mats — Royal York Road (MC06) Minor Maintenance Project", "Gallo Ground Support", "$8,190.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 104, 20, "", "Toronto Island Park Flood and Erosion Mitigation Project", "Gazzola Paving Limited", "$99,800.00", ""],
+    [7233, 37, 181, "", "Asphalt road paving at Cibola Avenue and Lake Shore Avenue — Toronto Island Park Flood and Erosion Mitigation Project", "Gazzola Paving Limited", "$99,800.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 105, 20, "", "Toronto Island Flood Mitigation", "Geomaple Geotechnics", "$1,200.00", ""],
+    [7233, 38, 181, "", "Third party inspection services for compaction testing and road raising works — Toronto Island Flood Mitigation", "Geomaple Geotechnics", "$1,200.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 106, 20, "", "Beltline Trail Moore-Heath Connection", "GeoTerre Limited", "$6,500.00", ""],
+    [12377, 84, 11, "", "Beltline Trail Moore-Heath Connection — Geotechnical investigation and detail design peer review", "GeoTerre Limited", "$             6,500", ""],
+    [7233, 39, 181, "", "Geotechnical investigation and peer review of detailed design — Beltline Trail Moore-Heath Connection", "GeoTerre Limited", "$6,500.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 107, 20, "", "Nashville-Kirby Trail Phase 2", "GeoTerre Limited", "$11,350.00", ""],
+    [7233, 40, 181, "", "Geotechnical and structural engineering services — Nashville-Kirby Trail Phase 2", "GeoTerre Limited", "$11,350.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 108, 20, "", "Don Mills Access Trail", "GHD", "$3,140.00", ""],
+    [7233, 41, 181, "", "Compaction testing services — Don Mills Access Trail", "GHD", "$3,140.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 109, 20, "", "Lakeview Waterfront Connection Project", "Glenn Windrem Trucking", "$194,400.00", ""],
+    [7233, 42, 181, "", "Supply and delivery of 225mm-450mm Rip-Rap — Lakeview Waterfront Connection Project", "Glenn Windrem Trucking", "$194,400.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 110, 20, "", "Toronto SWMP Maintenance", "Ground Force Environmental Inc.", "$819,467.00", ""],
+    [7233, 43, 181, "", "Hauling and disposal services — Toronto SWMP Maintenance", "Ground Force Environmental Inc.", "$819,467.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 111, 20, "", "Herbaceous Plants Summer 2020", "Grow Wild!", "$3,419.52", ""],
+    [7233, 44, 181, "", "Supply and delivery of herbaceous plants — Herbaceous Plants Summer 2020", "Grow Wild!", "$3,419.52", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 112, 20, "", "Compensation Planting 2021", "Grow Wild!", "$4,625.00", ""],
+    [7233, 45, 181, "", "Supply and delivery of Juglans cinerea with MNRF parent tree DNA tested documentation — Compensation Planting 2021", "Grow Wild!", "$4,625.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 113, 20, "", "Toronto Islands and Eastern Beaches Flood Mitigation", "Herc Rentals", "$49,840.00", ""],
+    [7233, 46, 181, "", "Rental of silent trash pumps and related equipment — Toronto Islands and Eastern Beaches Flood Mitigation", "Herc Rentals", "$49,840.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 114, 20, "", "Tommy Thompson Park", "Hobden Construction Company Ltd..", "$36,700.00", ""],
+    [7233, 47, 181, "", "Supply and installation of railings at pedestrian bridges/crossings — Tommy Thompson Park", "Hobden Construction Company Ltd..", "$36,700.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 115, 20, "", "Toronto SWMP CCTV", "Infrastructure Intelligence Services Inc.", "$17,160.00", ""],
+    [7233, 48, 181, "", "CCTV inspection services — Toronto SWMP CCTV", "Infrastructure Intelligence Services Inc.", "$17,160.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 116, 21, "", "Peacham Crescent Slope Stabilization Project", "Ivan B. Wallace Ontario Land Surveyor Ltd", "$14,300.00", ""],
+    [12377, 22, 2, "", "Peacham Crescent Slope Stabilization Project — Ontario legal survey services", "Ivan B. Wallace Ontario Land Surveyor Ltd", "$            14,300", ""],
+    [7233, 49, 182, "", "Ontario Land Surveyor services — Peacham Crescent Slope Stabilization Project", "Ivan B. Wallace Ontario Land Surveyor Ltd", "$14,300.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 117, 21, "", "2019 Various Restoration Sites", "KING HYDROSEEDING INC.", "$54,762.24", ""],
+    [7233, 50, 182, "", "Terraseeding services — 2019 Various Restoration Sites", "KING HYDROSEEDING INC.", "$54,762.24", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 118, 21, "", "Patterson Richvale Sanitary Protection Project", "King Hydroseeding Inc.", "$10,178.00", ""],
+    [7233, 51, 182, "", "Terraseeding services — Patterson Richvale Sanitary Protection Project", "King Hydroseeding Inc.", "$10,178.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 119, 21, "", "Mimico Creek behind Ridgegate Crescent Erosion Control", "LANDSOURCE ORGANIX LTD.", "$14,074.82", ""],
+    [7233, 52, 182, "", "Terraseeding services — Mimico Creek behind Ridgegate Crescent Erosion Control", "LANDSOURCE ORGANIX LTD.", "$14,074.82", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 120, 21, "", "Ajax Waterfront Love Crescent Outfall", "Layfield Canada Ltd", "$867.12", ""],
+    [7233, 53, 182, "", "Supply and delivery of non-woven geotexile of tensile strength 1690N — Ajax Waterfront Love Crescent Outfall", "Layfield Canada Ltd", "$867.12", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 106, 15, "", "Fire inspection Services.", "Life Line Fire Protection", "$8,890.00", ""],
+    [7130, 121, 21, "", "Parks and Culture Facilities", "Life Line Fire Protection", "$8,890.00", ""],
+    [7233, 54, 182, "", "Fire inspection services — Parks and Culture Facilities", "Life Line Fire Protection", "$8,890.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 107, 15, "", "Construction goods and services for a boardwalk, water feature, and culvert replacement.", "MCPHERSON‐ANDREWS CONTRACTING LTD.", "$602,647.00", ""],
+    [7130, 122, 21, "", "Mud Creek Reach 2 Culvert Replacement Project", "MCPHERSON-ANDREWS CONTRACTING LTD.", "$602,647.00", ""],
+    [7233, 55, 182, "", "Construction goods and services for a boardwalk, water feature and culvert replacement — Mud Creek Reach 2 Culvert Replacement Project", "MCPHERSON-ANDREWS CONTRACTING LTD.", "$602,647.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 123, 21, "", "TRCA Construction Site Trailers", "Mr. Heating and Cooling", "$12,350.00", ""],
+    [7233, 56, 182, "", "Supply and installation of five (5) propane furnaces — TRCA Construction Site Trailers", "Mr. Heating and Cooling", "$12,350.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 124, 21, "", "Tommy Thompson Park", "Northcrete", "$3,938.00", ""],
+    [7233, 57, 182, "", "Supply and delivery of concrete to create underwater habitat enhancements (sunken forest) — Tommy Thompson Park", "Northcrete", "$3,938.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 125, 21, "", "Mud Creek Reach 6", "Northern Mat & Bridge", "$14,550.00", ""],
+    [7233, 58, 182, "", "Rental of access mats — Mud Creek Reach 6", "Northern Mat & Bridge", "$14,550.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 126, 21, "", "Ashbridges Bay Landform Project", "NRB Inc.", "$60,000.00", ""],
+    [7233, 59, 182, "", "Supply and delivery of elevated security booth — Ashbridges Bay Landform Project", "NRB Inc.", "$60,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 127, 22, "", "Mud Creek Reach 6 (Phase 2 & 3)", "Palmer Environmental Consulting Group Inc.", "$3,360.00", ""],
+    [7233, 60, 183, "", "Engineering support services — Mud Creek Reach 6 (Phase 2 & 3)", "Palmer Environmental Consulting Group Inc.", "$3,360.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 128, 22, "", "Glen Haffy Conservation Area", "PLATINUM ELECTRICAL CONTRACTORS INC.", "$299,095.00", ""],
+    [7233, 61, 183, "", "Hydro service replacement — Glen Haffy Conservation Area", "PLATINUM ELECTRICAL CONTRACTORS INC.", "$299,095.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 129, 22, "", "Beaucourt Road (12-30) Major Maintenance Project", "R & M CONSTRUCTION", "$818,313.00", ""],
+    [7233, 62, 183, "", "Repair of TRCA-owned retaining wall — Beaucourt Road (12-30) Major Maintenance Project", "R & M CONSTRUCTION", "$818,313.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 130, 22, "", "Indian Line Campground", "Rapid Plumbing Inc.", "$180,400.00", ""],
+    [12377, 95, 12, "", "Indian Line Campground — Construction goods and services for sewage system improvements", "Rapid Plumbing Inc.", "$           180,400", ""],
+    [7233, 63, 183, "", "Construction goods and services for improvements to Indian Line Campground sewage system", "Rapid Plumbing Inc.", "$180,400.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 131, 22, "", "TRCA New administrative Office", "Read Jones Christoffersen Ltd.", "$45,500.00", ""],
+    [16646, 127, 7, "", "TRCA New Head Office - Consulting Services Building Envelope Inspection and Testing", "Read Jones Christoffersen Ltd.", "$45,500.00", ""],
+    [7233, 64, 183, "", "Consulting services for building envelope inspections and testing — TRCA New administrative Office", "Read Jones Christoffersen Ltd.", "$45,500.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 132, 22, "", "Heart Lake Conservation Area - Splash Pad", "Rubaroc", "$32,400.00", ""],
+    [7233, 65, 183, "", "Goods and services to replace outdoor rubber flooring — Heart Lake Conservation Area - Splash Pad", "Rubaroc", "$32,400.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 133, 22, "", "Kortright Centre Glass House", "Soil Engineers Ltd.", "$5,000.00", ""],
+    [7233, 66, 183, "", "Geo-technical engineering services — Kortright Centre Glass House", "Soil Engineers Ltd.", "$5,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 134, 22, "", "Toronto Island Park Flood Mitigation", "Strada", "$35,075.00", ""],
+    [7233, 67, 183, "", "Supply and delivery of recycled concrete for road raising — Toronto Island Park Flood Mitigation", "Strada", "$35,075.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 135, 22, "", "Restoration and Erosion Projects 2019", "TERRAFIX GEOSYNTHETICS INC.", "$91,800.00", ""],
+    [7233, 68, 183, "", "Supply and delivery of biodegradable and net free erosion control blankets — Restoration and Erosion Projects 2019", "TERRAFIX GEOSYNTHETICS INC.", "$91,800.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 117, 16, "", "Truck rental.", "THOMAS SOLUTIONS", "$11,872.00", ""],
+    [7130, 136, 23, "", "Brock Road North", "THOMAS SOLUTIONS", "$11,872.00", ""],
+    [7233, 69, 184, "", "Truck rental — Brock Road North", "THOMAS SOLUTIONS", "$11,872.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 137, 23, "", "Jennifer - Whitburn Multiuse Trail Connection Project", "TMI Contracting and Equipment Rental Ltd.", "$1,800.00", ""],
+    [7233, 70, 184, "", "Off-site disposal of excavated impacted soil — Jennifer-Whitburn Multiuse Trail Connection Project", "TMI Contracting and Equipment Rental Ltd.", "$1,800.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 138, 23, "", "BCPV Livestock", "TOTTENHAM FEED SERVICE LTD.", "$5,175.35", ""],
+    [7233, 71, 184, "", "Supply and delivery of farm and feed supplies — BCPV Livestock", "TOTTENHAM FEED SERVICE LTD.", "$5,175.35", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 139, 23, "", "Intracorp and Pinemeadow SWMP", "Tristar Fence Ltd.", "$26,050.00", ""],
+    [7233, 72, 184, "", "Supply and delivery of permanent chain-link fencing and gates — Intracorp and Pinemeadow SWMP", "Tristar Fence Ltd.", "$26,050.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 140, 23, "", "TRCA’s New Administrative Office Building", "Van Velzen & Radchenko", "$12,750.00", ""],
+    [7233, 73, 184, "", "Kitchen/Food Service design services for a small cafeteria — TRCA's New Administrative Office Building", "Van Velzen & Radchenko", "$12,750.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 141, 23, "", "Albion Hills CA; Boyd CA; Indian Line Campground; and Bruce's Mill CA.", "Vant Play Equipment Inc.", "$1,492.00", ""],
+    [7233, 74, 184, "", "Annual playground inspection services — Albion Hills CA; Boyd CA; Indian Line Campground; and Bruce's Mill CA.", "Vant Play Equipment Inc.", "$1,492.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 142, 23, "", "Aquatic Facilities - 2019", "Wristband Resources", "$13,240.00", ""],
+    [7233, 75, 184, "", "Supply and delivery of plastic wristbands for use at 3 TRCA Aquatic Facilities — Aquatic Facilities - 2019", "Wristband Resources", "$13,240.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 143, 23, "", "Black Creek Pioneer Village", "Sprint Mechanical", "$2,490,000.00", ""],
+    [7233, 76, 184, "", "Mechanical system replacement services — Black Creek Pioneer Village", "Sprint Mechanical", "$2,490,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 144, 24, "", "Green Cleaning Services - Eastville Office", "Allcare Maintenance Services Inc.", "$2,650.00", ""],
+    [7233, 77, 185, "", "Provision of green cleaning services — Green Cleaning Services - Eastville Office", "Allcare Maintenance Services Inc.", "$2,650.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 145, 24, "", "Yellow Creek Below Summerhill Gardens Emergency Works", "Andrews Engineer", "$19,500.00", ""],
+    [7233, 78, 185, "", "CCTV inspection and pipe condition report — Yellow Creek Below Summerhill Gardens Emergency Works", "Andrews Engineer", "$19,500.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 123, 17, "", "Consulting services to update the detailed design drawings and associated HECRAS modelling.", "AQUAFOR BEECH LIMITED", "$6,200.00", ""],
+    [7130, 146, 24, "", "P-524 Yonge Street Flume 2", "AQUAFOR BEECH LIMITED", "$6,200.00", ""],
+    [7233, 79, 185, "", "Consulting services to update detailed design drawings and associated HECRAS modelling — P-524 Yonge Street Flume 2", "AQUAFOR BEECH LIMITED", "$6,200.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7129, 42, 25, "", "World Green Building Week — Development of a short film", "BBC Global News", "$52,900.00", ""],
+    [7130, 147, 24, "", "BBC Storyworks Production", "BBC Global News", "$52,900.00", ""],
+    [7233, 80, 185, "", "TRCA and BBC's Storyworks series production — BBC Storyworks Production", "BBC Global News", "$52,900.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 148, 24, "", "2020 Parks Campaign", "CP24 - A DIVISION OF BELL MEDIA INC.", "$28,728.00", ""],
+    [7233, 81, 185, "", "Traffic ads on CP24 — 2020 Parks Campaign", "CP24 - A DIVISION OF BELL MEDIA INC.", "$28,728.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 149, 24, "", "Land as Teacher: a Pedagogy of Relationships Webinar Series", "Edge of the Bush Consulting and Facilitating", "$7,200.00", ""],
+    [7233, 82, 185, "", "Land as Teacher webinar facilitation — Land as Teacher: a Pedagogy of Relationships Webinar Series", "Edge of the Bush Consulting and Facilitating", "$7,200.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 150, 24, "", "Minutes and Agendas System", "eSCRIBE Software Ltd.", "$23,062.50", ""],
+    [7233, 83, 185, "", "Board meeting management solution — Minutes and Agendas System", "eSCRIBE Software Ltd.", "$23,062.50", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 151, 24, "", "TRCA New Administrative Office Building", "GOLDER ASSOCIATES LTD", "$8,910.00", ""],
+    [7233, 84, 185, "", "Additional soils testing services — TRCA New Administrative Office Building", "GOLDER ASSOCIATES LTD", "$8,910.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 152, 24, "", "TRCA Planting 2020", "S.L. NATURAL FIBRE PRODUCTS INC.", "$17,089.00", ""],
+    [7233, 85, 185, "", "Supply and delivery of cocofibre pot liners — TRCA Planting 2020", "S.L. NATURAL FIBRE PRODUCTS INC.", "$17,089.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 128, 17, "", "Preventative maintenance services for Boyd HVAC systems.", "Service Experts", "$5,000.00", ""],
+    [7130, 153, 24, "", "Boyd Centre HVAC Systems", "Service Experts", "$5,000.00", ""],
+    [12377, 111, 14, "", "Boyd Centre HVAC Systems — HVAC preventative maintenance & repairs", "Service Experts", "$             5,000", ""],
+    [7233, 86, 185, "", "Preventive maintenance service for Boyd Centre HVAC Systems", "Service Experts", "$5,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 154, 25, "", "Maple Syrup Festival Campaign", "Suite 66", "$600.00", ""],
+    [7233, 87, 186, "", "Digital ads posted on the BlogTO site — Maple Syrup Festival Campaign", "Suite 66", "$600.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 155, 25, "", "BCPV March Break", "Suite 66", "$500.00", ""],
+    [7233, 88, 186, "", "Digital ads posted on the BlogTO site — BCPV March Break", "Suite 66", "$500.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 156, 25, "", "Mud Creek Reach 3", "GEO MORPHIX LTD.", "$12,200.00", ""],
+    [7233, 89, 186, "", "Professional consulting services — Mud Creek Reach 3", "GEO MORPHIX LTD.", "$12,200.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 157, 25, "", "Cottonwood Flats Phase 2 Implementation", "SCHOLLEN & COMPANY INC.", "$46,476.00", ""],
+    [7233, 90, 186, "", "Professional landscape architectural consulting services for design drawings and cost estimate — Cottonwood Flats Phase 2 Implementation", "SCHOLLEN & COMPANY INC.", "$46,476.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 139, 19, "", "Geotechnical engineering services for slope stability assessment and conceptual alternatives.", "TERRAPROBE INC.", "$32,515.00", ""],
+    [7130, 158, 25, "", "12 Azalea Court", "TERRAPROBE INC.", "$32,515.00", ""],
+    [7233, 91, 186, "", "Geotechnical investigation, slope stability assessment and conceptual alternatives — 12 Azalea Court", "TERRAPROBE INC.", "$32,515.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 159, 25, "", "Gibraltar Point Erosion Control Project", "W.F. Baird & Associates Coatal Engineering Ltd.", "$79,430.00", ""],
+    [7233, 92, 186, "", "Coastal engineering construction support services — Gibraltar Point Erosion Control Project", "W.F. Baird & Associates Coatal Engineering Ltd.", "$79,430.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 140, 19, "", "Additional analysis of 130.5 hours to complete the final report.", "WSP Canada Group Ltd.", "$18,830.00", ""],
+    [7130, 160, 25, "", "SWM Humber Hydrology Update", "WSP Canada Group Ltd.", "$18,830.00", ""],
+    [7233, 93, 186, "", "Additional analysis to complete final report — SWM Humber Hydrology Update", "WSP Canada Group Ltd.", "$18,830.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5571, 26, 54, "unknown", "Supply and delivery of dyed diesel to fuel equipment on TRCA projects", "Alpha Oil", "$134,498.00", ""],
+    [7130, 168, 27, "", "Dyed Diesel", "Alpha Oil Inc.", "$134,498.00", ""],
+    [5714, 15, 108, "Dyed Diesel", "Supply and delivery of dyed diesel to fuel equipment on TRCA projects", "Alpha Oil", "$134,498.00", "2020-03-09"],
+    [7233, 101, 188, "", "Supply and delivery of dyed diesel to TRCA projects", "Alpha Oil Inc.", "$134,498.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 149, 21, "Rogers Communications Inc. VOR Adoption Agreement", "Rogers wireless devices and services.", "Rogers Wireless Inc.", "$1,200,000.00", ""],
+    [7130, 174, 28, "", "Rogers Communications Inc. VOR Adoption Agreement", "Rogers Wireless Inc.", "$1,200,000.00", ""],
+    [14223, 111, 9, "", "Rogers Communications Inc. VOR Adoption Agreement", "Rogers Communications Inc.", "$ 1,200,000.00", ""],
+    [12377, 102, 13, "Rogers Communications Inc. VOR Adoption Agreement", "Rogers wireless devices and services", "Rogers Wireless Inc.", "$         1,200,000", ""],
+    [7233, 107, 189, "", "Rogers wireless devices and services — Rogers Communications Inc. VOR Adoption Agreement", "Rogers Wireless Inc.", "$1,200,000.00", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 1]
+rows = [
+    [5714, 1, 112, "Eldorado Court, Grandravine Drive and Ladyshot Crescent, in the City of Toronto", "Engineering services for slope stability, erosion risk assessment, and alternative conceptual design for forty-five (45) properties in the City of Toronto", "AECOM CANADA LTD.", "$225,489.00", "2020-03-09"],
+    [5571, 1, 1, "unknown", "Engineering services for slope stability, erosion risk assessment, and alternative conceptual design for forty-five (45) properties in the City of Toronto", "AECOM CANADA LTD.", "$225,489.00", ""],
+    [5572, 3, 1, "", "Engineering services for slope stability, erosion risk assessment, and conceptual design alternatives for forty‐five (45) properties.", "AECOM CANADA LTD.", "$225,489.00", ""],
+    [7130, 2, 1, "", "Eldorado Court, Grandravine Drive and Ladyshot Crescent", "AECOM CANADA LTD.", "$225,489.00", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 3]
+rows = [
+    [5714, 3, 55, "Wiley Bridge", "Professional engineering services for preliminary design, detailed design and contract administration services", "AMTEC Engineering Ltd.", "$36,325.00", "2020-03-09"],
+    [5571, 3, 1, "unknown", "Professional engineering services for preliminary design, detailed design and contract administration services", "AMTEC Engineering Ltd.", "$36,325.00", ""],
+    [5572, 8, 1, "", "Professional engineering services for design and contract administration.", "AMTEC Engineering Ltd.", "$36,325.00", ""],
+    [7130, 5, 1, "", "Wiley Bridge", "AMTEC Engineering Ltd.", "$36,325.00", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 4]
+rows = [
+    [5714, 4, 55, "Upper Highland Creek Pan Am Path Connection", "Pre-construction and post-construction CCTV inspection services of sanitary infrastructure", "Andrews Engineer", "$33,274.00", "2020-03-09"],
+    [5571, 4, 1, "unknown", "Pre-construction and post-construction CCTV inspection services of sanitary infrastructure", "Andrews Engineer", "$33,274.00", ""],
+    [5572, 9, 1, "", "Pre and post construction CCTV inspection services.", "Andrews Engineer", "$33,274.00", ""],
+    [7130, 6, 1, "", "Upper Highland Creek Pan Am Path Connection", "Andrews Engineer", "$33,274.00", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 5]
+rows = [
+    [5714, 5, 55, "Newtonbrook Creek Bridge Replacement Slope Stabilization Project", "Engineering services for detailed designs for slope stabilization", "AQUAFOR BEECH LIMITED", "$35,800.00", "2020-03-09"],
+    [5571, 5, 1, "unknown", "Engineering services for detailed designs for slope stabilization", "AQUAFOR BEECH LIMITED", "$35,800.00", ""],
+    [14223, 41, 4, "", "Newtonbrook Creek Bridge Replacement Slope Stabilization Project", "AQUAFOR BEECH LIMITED", "$     35,800.00", ""],
+    [12377, 3, 1, "", "Newtonbrook Creek Bridge Replacement Slope Stabilization Project — Engineering services to develop detailed design", "Aquafor Beech Ltd.", "$            35,800", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 6]
+rows = [
+    [5714, 6, 56, "Grey Abbey Ravine Slope Stabilization Project", "Engineering services for development of detailed designs", "AQUAFOR BEECH LIMITED", "$59,160.00", "2020-03-09"],
+    [5571, 6, 2, "unknown", "Engineering services for development of detailed designs", "AQUAFOR BEECH LIMITED", "$59,160.00", ""],
+    [12377, 4, 1, "", "Grey Abbey Ravine Slope Stabilization Project — Engineering services to develop detailed designs and associated report material", "Aquafor Beech Ltd.", "$            59,160", ""],
+]
+
+[[individual]]
+rows = [
+    [5571, 8, 4, "unknown", "Coastal engineering services for detailed designs", "GHD Limited", "$39,319.50", ""],
+    [5572, 29, 4, "", "Coastal engineering services for detailed design.", "GHD Limited", "$39,319.50", ""],
+    [7130, 21, 4, "", "Palace Pier Court Headland Maintenance Project", "GHD Limited", "$39,319.50", ""],
+]
+
+[[individual]]
+rows = [
+    [5571, 13, 9, "unknown", "Consulting engineering services to undertake a flood remediation technical study and a municipal class environmental assessment", "MORRISON HERSHFIELD LIMITED", "$367,158.00", ""],
+    [7130, 40, 10, "", "Highland Creek Markham Branch (Corporate Drive) Flood Remediation Class EA", "MORRISON HERSHFIELD LIMITED", "$367,158.00", ""],
+    [14223, 29, 4, "", "Highland Creek Markham Branch (Corporate Drive) Flood Remediation", "MORRISON HERSHFIELD LIMITED", "$    367,158.00", ""],
+    [14383, 15, 132, "Highland Creek Markham Branch (Corporate Drive) Flood Remediation", "Engineering services for flood remediation study and municipal class action EA", "MORRISON HERSHFIELD LIMITED", "$367,158.00", ""],
+]
+
+# Dillon facilitated consultations. The adjoining Morrison appointment has its own approval.
+[[individual]]
+rows = [
+    [14223, 46, 5, "", "Rockcliffe Flood Remediation Environmental Assessment", "Dillon Consulting Limited", "$     24,880.00", ""],
+    [14383, 14, 133, "Rockcliffe Flood Remediation Environmental Assessment", "Environmental assessment engineering services for a riverine flood protection EA and flood protection plan", "Dillon Consulting Limited", "$24,880.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5571, 18, 8, "unknown", "Engineering services for detailed design development and engineering support", "Mooney Mataxas Inc.", "$52,184.40", ""],
+    [7130, 39, 10, "", "70 Main Street South Erosion Control Project", "Mooney Mataxas Inc.", "$52,184.40", ""],
+    [14223, 4, 1, "", "70 Main Street South Erosion Control", "Mooney Mataxas Inc.", "$     52,184.40", ""],
+    [12377, 30, 4, "", "70 Main Street South Erosion Control Project — Detailed Design Development", "Mooney Mataxas Inc.", "$         52,184", ""],
+]
+
+[[individual]]
+rows = [
+    [5571, 21, 17, "unknown", "Demolition and new construction of the Albion Hills Field Centre loading dock", "Adems Restoration", "$149,000.00", ""],
+    [5572, 60, 10, "", "General contractor for the demolition and new construction of the Albion Hills Field Centre loading dock.", "Adems Restoration", "$149,000.00", ""],
+    [7130, 70, 15, "", "Albion Hills Field Centre", "Adems Restoration", "$149,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 2, 1, "", "EA planning and engineering services for Phase 1 ‐ 4 of the Municipal Class EA.", "AECOM", "$248,870.00", ""],
+    [7130, 1, 1, "", "Downtown Brampton Flood Protection EA", "AECOM", "$248,870.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 5, 1, "", "Green cleaning services for the Allcare Boyd Centre.", "Allcare Maintenance Services Inc.", "$33,480.00", ""],
+    [7130, 3, 1, "", "Green Cleaning Services", "Allcare Maintenance Services Inc.", "$33,480.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 7, 1, "", "Green Cleaning Services for the Swan Lake Centre for Innovation and Conservation.", "Allcare Maintenance Services Inc.", "$20,340.00", ""],
+    [7130, 4, 1, "", "Green Cleaning Services", "Allcare Maintenance Services Inc.", "$20,340.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 10, 2, "", "Project management and EA expertise services.", "Anneliese Grieve Strategic Env Plan Solutions", "$220,590.00", ""],
+    [7130, 7, 1, "", "Brampton Flood Protection Project", "Anneliese Grieve Strategic Env Plan Solutions", "$220,590.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 15, 2, "", "Geotechnical engineering services for detailed design.", "Central Earth Engineering", "$56,280.00", ""],
+    [7130, 13, 3, "", "19 - 31 Ridge Point Crescent Erosion Control and Slope Stabilization Project", "Central Earth Engineering", "$56,280.00", ""],
+    [14223, 12, 1, "", "Black Creek near 19 - 31 Ridge Point Crescent Erosion Control and Slope Stabilization Project", "Central Earth Engineering", "$     56,280.00", ""],
+    [16646, 7, 1, "", "Black Creek near 19 - 31 Ridge Point Crescent - Consulting Services Erosion Control and Slope Stabilization", "Central Earth Engineering", "$56,280.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 19, 3, "", "Professional engineering services for a geotechnical investigation to update detailed design package.", "Central Earth Engineering, Ltd.", "$17,990.00", ""],
+    [7130, 14, 3, "", "37-39 Topcliff Avenue Slope Stabilization Project", "Central Earth Engineering, Ltd.", "$17,990.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 20, 3, "", "Professional EA management, planning, and engineering services.", "DILLON CONSULTING LTD", "$290,002.00", ""],
+    [7130, 16, 3, "", "Eastern & Broadview Flood Protection Project Class EA", "DILLON CONSULTING LTD", "$290,002.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 22, 3, "", "Geomorphic engineering services for detailed design.", "Ecosystem Recovery Inc.", "$79,742.00", ""],
+    [7130, 18, 3, "", "Appletree Court and Seeley Drive Erosion Control and Slope Stabilization Project – Phase 2", "Ecosystem Recovery Inc.", "$79,742.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 32, 4, "", "Rental, installation and demobilization of bypass pumping systems.", "Herc Rentals", "$40,125.00", ""],
+    [7130, 27, 5, "", "Patterson Richvale and Valley", "Herc Rentals", "$40,125.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 34, 5, "", "Pre-construction and post-construction closed circuit television (CCTV) inspections.", "INFRASTRUCTURE INTELLIGENCE SERVICES INC.", "$30,370.00", ""],
+    [7130, 28, 5, "", "Master CCTV Contract for City of Toronto Erosion Control and Slope Stabilization Projects - 2019/2020", "INFRASTRUCTURE INTELLIGENCE SERVICES INC.", "$30,370.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 38, 5, "", "Water resource engineering services.", "Matrix Solutions Inc.", "$173,670.00", ""],
+    [7130, 35, 6, "", "Downtown Brampton Flood Protection EA", "Matrix Solutions Inc.", "$173,670.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 46, 8, "", "Geotechnical engineering services for slope stability assessment and conceptual design alternatives.", "TERRAPROBE INC.", "$66,085.00", ""],
+    [7130, 61, 12, "", "Denison Road Long Term Stable Slope Crest (LTSSC) Update", "TERRAPROBE INC.", "$66,085.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 49, 8, "", "Geotechnical and structural engineering services for concept designs.", "Terraprobe Inc.", "$21,115.00", ""],
+    [7130, 62, 12, "", "Yellow Creek behind Heath Street East", "Terraprobe Inc.", "$21,115.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 54, 9, "", "Coastal engineering services for detailed designs.", "WF Baird and Associates", "$57,998.00", ""],
+    [14223, 24, 3, "", "Sunnyside Park Revetment Maintenance", "WF Baird and Associates", "$     57,998.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 63, 10, "", "Labour, equipment, and material for asphalt paving.", "AMAC Paving Ltd.", "$181,157.50", ""],
+    [7130, 72, 15, "", "Jennifer - Whitburn Multi-use Trail Connection", "AMAC Paving Ltd.", "$181,157.50", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 124, 17, "", "Engineering services for construction support and construction verification reporting.", "GRECK & ASSOCIATES LTD.", "$26,500.00", ""],
+    [14223, 129, 12, "", "Patterson Richvale Sanitary Infrastructure Protection and Valleylands Erosion Control Project", "GRECK & ASSOCIATES LTD.", "$     26,500.00", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 131, 18, "", "Engineering services for tender design drawings.", "WSP Canada Group Ltd.", "$5,000.00", ""],
+    [12377, 115, 14, "", "Emergency Repairs for Kortright Centre Glass House — Detail design development", "WSP Canada Group Ltd.", "$             5,000", ""],
+]
+
+[[individual]]
+rows = [
+    [5572, 137, 19, "", "Professional consulting services to develop the sustainability program and manage the sustainability certification process.", "Green Reason Inc.", "$87,500.00", ""],
+    [14223, 128, 11, "", "TRCA New Head Office", "Green Reason Inc.", "$     87,500.00", ""],
+    [16646, 147, 9, "", "New TRCA Head Office - Consulting Services Sustainability", "Green Reason Inc.", "$87,500.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7129, 15, 22, "", "Heart Lake Conservation Area — 3 year sewage treatment service and biofilter septic services for pool washroom building", "Waterloo Biofilter Systems Inc.", "$18,136.00", ""],
+    [16646, 150, 9, "", "Heart Lake - Sewage Treatment Service 2020-2023", "Waterloo Biofilter Systems Inc.", "$18,136.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7129, 30, 23, "", "Tommy Thompson Park — Barge and tugboat services", "Toronto Port Authority", "$60,924.00", ""],
+    [12377, 114, 14, "", "TTP Aquatic Habitat Enhancement Project — PortsToronto barge and tugboat services", "Toronto Port Authority", "$            60,924", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 8]
+rows = [
+    [5714, 8, 56, "Humber River Bank Stabilization Project (P‐004, P‐005)", "Professional engineering services for geomorphic assessment, geotechnical investigation, and detailed design development", "Aquafor Beech Ltd.", "$59,980.00", "2020-03-09"],
+    [7130, 9, 2, "", "Humber River Bank Stabilization Project (P-004, P-005)", "Aquafor Beech Ltd.", "$59,980.00", ""],
+    [12377, 2, 1, "", "Humber River Bank Stabilization Project (P-004, P-005) — Engineering services", "Aquafor Beech Ltd.", "$           59,980", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 10, 2, "", "Yellow Creek Detailed Design", "Aquafor Beech Ltd.", "$25,830.00", ""],
+    [16646, 59, 3, "", "Yellow Creek - Detailed Design Consulting Services", "Aquafor Beech Ltd.", "$25,830.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 22, 4, "", "German Mills Settlers Park Sanitary Infrastructure Protection Project", "GRECK & ASSOCIATES LTD.", "$56,020.00", ""],
+    [14223, 28, 3, "", "German Mills Settlers Park Sanitary Infrastructure Protection Channel Realignment & Pedestrian Bridge Extension", "GRECK & ASSOCIATES LTD.", "$     56,020.00", ""],
+    [12377, 19, 2, "", "German Mills Settlers Park Sanitary Infrastructure Protection Project — Engineering services for detailed design", "Greck and Associates Limited", "$            56,020", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 32, 5, "", "Petticoat Creek Conservation Area", "Kavski Engineering", "$18,750.00", ""],
+    [12377, 24, 2, "", "Petticoat Creek Conservation Area — Electrical engineering services", "Kavski Engineering", "$            18,750", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 33, 5, "", "Bolton Berm Major Maintenance - Detailed Designs", "KGS Group Consulting Engineers", "$204,139.00", ""],
+    [12377, 25, 2, "", "Bolton Berm Major Maintenance — Two-phased detail design development", "KGS Group Consulting Engineers", "$           204,139", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 51, 11, "", "Bocce Court Restoration", "Superior Disposal Excavating and Demolition", "$69,600.00", ""],
+    [12377, 49, 6, "", "Bocce Court Restoration — Design/Build for sanitary infrastructure protection", "Superior Disposal Excavating and Demolition", "$            69,600", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 54, 11, "", "21, 23 , & 25 Peacham Crescent Erosion Control and Slope Stabilization Project", "TERRAPROBE INC.", "$94,990.00", ""],
+    [14223, 1, 1, "", "21, 23 , & 25 Peacham Crescent Erosion Control and Slope Stabilization Project", "TERRAPROBE INC.", "$     94,990.00", ""],
+    [12377, 50, 6, "", "21, 23 , & 25 Peacham Crescent Erosion Control and Slope Stabilization Project — Engineering services for detail designs development", "Terraprobe Inc.", "$            94,990", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 60, 12, "", "Burbank Drive Slope Stabilization", "Terraprobe, Inc", "$64,845.00", ""],
+    [14223, 8, 1, "", "Burbank Drive Slope Stabilization Project", "Terraprobe, Inc", "$     64,845.00", ""],
+    [16646, 10, 1, "", "Burbank Drive Slope Stabilization - Consulting Services Additional Geotechnical Investigation and Detailed Designs", "Terraprobe, Inc", "$64,845.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 34, 4, "", "Kilgour Road Stormwater Outfall Remediation Phase 1", "Ecosystem Recovery Inc.", "$     59,508.00", ""],
+    [12377, 11, 1, "", "Kilgour Road Stormwater Outfall Remediation Project - Phase 1 — Geotechnical investigation, CCTV inspection and hydrologic/hydraulic analyses", "Ecosystem Recovery Inc.", "$            59,508", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 43, 4, "", "Prince of Wales Major Maintenance Project", "GHD Limited", "$     53,371.00", ""],
+    [16646, 41, 2, "", "Prince of Wales Major Maintenance - Consulting Servics Coastal Engineering", "GHD Limited", "$53,371.00", ""],
+    [12377, 15, 2, "", "Prince of Wales Major Maintenance Project — Coastal engineering services", "GHD Limited", "$            53,371", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 18, 2, "", "East Don River, Clarinda Drive", "GHD", "$     81,136.25", ""],
+    [16646, 18, 1, "", "East Don River behind Clarinda Drive Erosion Control and Slope Stabilization - Consulting Services Detailed Designs", "GHD", "$81,136.25", ""],
+    [12377, 16, 2, "", "East Don River - Clarinda Drive — Erosion control and slope stabilization", "GHD Limited", "$            81,136", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 16, 2, "", "Petticoat Creek Workshop Renovation Design Services", "Organica Studio + Inc.", "$     65,750.00", ""],
+    [16646, 16, 1, "", "Petticoat Creek - Consulting Workshop Renovations", "Organica Studio + Inc.", "$65,750.00", ""],
+    [12377, 35, 5, "", "Petticoat Creek Workshop Renovation Design Services — Preliminary and detailed design development", "Organica Studio + Inc.", "$       65,750", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 32, 4, "", "I-700 Sanitary Infrastructure Protection", "Palmer", "$     73,470.00", ""],
+    [16646, 34, 2, "", "I-700 Sanitary Infrastructure Protection - Consulting Services Detailed Designs", "Palmer", "$73,470.00", ""],
+    [12377, 37, 5, "", "I-700 Sanitary Infrastructure Protection Project — Detailed Design Development", "Palmer", "$       73,470", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 38, 4, "", "Mid Humber Gap - Municipal Class Environmental Assessment (MCEA)", "R.J. BURNSIDE & ASSOCIATES LIMITED", "$    185,516.04", ""],
+    [12377, 45, 6, "", "Mid Humber Gap - Municipal Class Environmental Assessment (MCEA) — Engineering services for a Schedule B MCEA for multi-use trail", "R.J. Burnside & Associates Limited", "$           185,516", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 20, 3, "", "Yellow Creek near Heath St. E. Erosion Control & Slope Stabilization", "Terraprobe Inc.", "$     47,280.00", ""],
+    [12377, 51, 6, "", "Yellow Creek (Heath St. E. Erosion Control & Slope Stabilization Project) — Geotechnical investigation and SS & ERA report for 3 properties", "Terraprobe Inc.", "$            47,280", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 26, 3, "", "Gaffney Park Erosion Control & Drainage Project", "Terraprobe Inc", "$     40,935.00", ""],
+    [12377, 52, 7, "", "Gaffney Park Erosion Control & Drainage Project - Detail Design — Stormwater management analyses and detailed design development", "Terraprobe Inc.", "$            40,935", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 40, 4, "", "TRCA New Administrative Office Building - Open Loop/ATES Test Hole Drilling", "Well Initiatives Ltd.", "$     94,880.00", ""],
+    [12377, 55, 7, "", "TRCA New Administrative Office Building — Open Loop/ATES Test Hole Drilling", "Well Initiatives Ltd.", "$       94,880", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 52, 5, "", "UTSC Area B Bank Stabilization", "Aquafor Beech Limited", "$     22,250.00", ""],
+    [12377, 64, 8, "", "UTSC Area B Bank Stabilization — Detail design update and finalization", "Aquafor Beech Limited", "$       22,250", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 127, 11, "", "ESRI Advantage Program", "ESRI CANADA LIMITED", "$     28,000.00", ""],
+    [16646, 154, 9, "", "ESRI Advantage Program IT Agreement", "ESRI CANADA LIMITED", "$28,000.00", ""],
+    [12377, 105, 13, "", "ESRI Advantage Program — IT professional services for migration and re-architecture of the ArcGIS application", "ESRI CANADA LIMITED", "$            28,000", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 130, 12, "", "TRCA New Admin Building - BCPV", "LEA Consulting Ltd.", "$     45,700.00", ""],
+    [16646, 141, 9, "", "TRCA New Admin Building - BCPV Consulting Services Security, Lighting Design, and Contract Administration", "LEA Consulting Ltd.", "$45,700.00", ""],
+    [12377, 108, 14, "", "TRCA New Admin Building - BCPV — Security and Lighting Design and Contract Admin", "LEA Consulting Ltd.", "$            45,700", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 126, 11, "", "Cudmore Creek", "SCHOLLEN & COMPANY INC.", "$     43,458.00", ""],
+    [16646, 152, 9, "", "Cudmore Creek - Consulting Servics Detailed Design and Constrution Drawings", "SCHOLLEN & COMPANY INC.", "$43,458.00", ""],
+    [12377, 110, 14, "", "Cudmore Creek — Landscape architectural services for detail design and costing", "Schollen & Company INC.", "$            43,458", ""],
+]
+
+[[individual]]
+rows = [
+    [14222, 2, 1, "", "Consulting services for wing wall and gate decommissioning study — Claireville Dam", "KGS", "$73,646.00", ""],
+    [16646, 13, 1, "", "Claireville Dam Wing Wall and Gate Decommissioning Study Consulting Srvices", "KGS", "$73,646.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14222, 3, 1, "", "Coastal engineering services for conceptual design development — Rouge Beach Shoreline Analysis Project", "W.F. Baird & Associates", "$140,836.00", ""],
+    [16646, 46, 3, "", "Rouge Beach Shoreline Analysis - Consulting Services Coastal Designs", "W.F. Baird & Associates", "$140,836.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14222, 4, 1, "", "Detailed design development — Colonel Samuel Smith Park Major Maintenance Project", "W.F. Baird & Associates", "$290,557.00", ""],
+    [14223, 14, 2, "", "Colonel Samuel Smith Park Major Maintenance - Detailed Designs", "W.F. Baird & Associates", "$    290,557.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14222, 6, 1, "", "Coastal analysis and designs engineering services — Erosion West of Highland Creek Project", "W.F. Baird & Associates", "$99,819.00", ""],
+    [16646, 23, 2, "", "Erosion West of Highland Creek - Consulting Services Coastal Engineer", "W.F. Baird & Associates", "$99,819.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14222, 8, 1, "", "Conceptual and final graphic design and installation — Black Creek Pioneer Village, McNair Gallery Exhibit (Invented)", "Juiceworks & Nuria Montblanch Design", "$44,000.00", ""],
+    [14223, 9, 1, "", "Black Creek Pioneer Village, McNair Gallery Exhibit (Invented)", "Juiceworks & Nuria Montblanch Design", "$     44,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14222, 9, 1, "", "Conceptual and detailed designs — Church Street Trans Canada Trail, Ajax", "Resilient Consulting Corporation", "$22,910.00", ""],
+    [16646, 12, 1, "", "Church Street TCT Repair - Consulting Services - Design detail conceptual?", "Resilient Consulting Corporation", "$22,910.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14222, 10, 1, "", "Consulting services to complete fluvial geomorphic and hydraulic assessment and engineered designs — Eco Space Project - Centennial Park Stream Restoration Project", "GHD", "$41,847.17", ""],
+    [14223, 25, 3, "", "Centennial Park Stream Restoration Project", "GHD", "$     41,847.17", ""],
+    [16646, 25, 2, "", "Centennial Park Stream Eco Space Restoration - Consulting Services Fluvial Geomorphic/Hydraulic Assessment, Engineered Design/Support", "GHD", "$41,847.17", ""],
+]
+
+[[individual]]
+rows = [
+    [14222, 12, 1, "", "Dam safety engineering services to investigate deficiencies and develop mitigation plans — Palgrave Dam Deficiency Repair Project", "Geosyntec Consultants", "$146,350.00", ""],
+    [16646, 40, 2, "", "Palgrave Dam - Consulting Services Deficiency Repair Design", "Geosyntec Consultants", "$146,350.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14222, 15, 1, "", "Design-build services for an elevated boardwalk — Bolton RMT Boardwalk", "MCPHERSON-ANDREWS CONTRACTING LTD.", "$244,381.00", ""],
+    [16646, 8, 1, "", "Bolton RMT Boardwalk Design Build", "MCPHERSON-ANDREWS CONTRACTING LTD.", "$244,381.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 7, 1, "", "Area 3 - E.T. Seton Park", "Palmer Environmental Group", "$     50,931.00", ""],
+    [16646, 5, 1, "", "E.T. Seton Park Area 3 - Detailed Design Consulting Services", "Palmer Environmental Group", "$50,931.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 10, 1, "", "Burke Brook Ravine, East of Bayview Trail Improvements", "R.V. ANDERSON ASSOCIATES LIMITED", "$     93,173.75", ""],
+    [16646, 11, 1, "", "Burke Brook Ravine, East of Bayview Trail Improvements - Consulting Services Detailed Design and Engineering Serivces", "R.V. ANDERSON ASSOCIATES LIMITED", "$93,173.75", ""],
+    [12377, 48, 6, "", "Burke Brook Ravine, East of Bayview Trail Improvements — Detailed design and geotechnical engineering services", "R.V. Anderson Associates Limited", "$            93,174", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 22, 3, "", "East Don Trail Tunnel and Pedestrian Overpass - Metrolinx Bala Subdivision Railway Corridor", "R.J. BURNSIDE & ASSOCIATES LIMITED", "$    409,040.00", ""],
+    [16646, 21, 1, "", "East Don Trail Tunnel and Pedestrian Overpass (Within Metrolinx Bala Subdivision Railway Corridor) Consulting Services Detailed Design", "R.J. BURNSIDE & ASSOCIATES LIMITED", "$409,040.00", ""],
+    [12377, 46, 6, "", "East Don Trail Tunnel and Pedestrian Overpass - Metrolinx Bala Subdivision Railway Corridor — Engineering services for final design, permits/approvals, tendering and contract administration", "R.J. Burnside & Associated Limited", "$           409,040", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 31, 4, "", "I-360/I-361 Sanitary Infrastructure Protection Project", "Aquafor Beech Ltd.", "$     66,850.00", ""],
+    [16646, 33, 2, "", "I-360/I-361 Sanitary Infrastructure Protection Consulting Services Detailed Designs", "Aquafor Beech Ltd.", "$66,850.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 35, 4, "", "Lakeland Drive Major Maintenance and Slope Stabilization", "GEI Consultants", "$     65,900.00", ""],
+    [16646, 36, 2, "", "Lakeland Drive Major - Maintenance and Slope Stabilization Project Consulting Services Detailed Designs", "GEI Consultants", "$65,900.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 47, 5, "", "Rosedale Valley Road Multiuse Trail Improvements", "WSP Canada Group Ltd.", "$    183,710.00", ""],
+    [16646, 45, 3, "", "Rosedale Valley Road Multiuse Trail Improvements - Consulting Services Design", "WSP Canada Group Ltd.", "$183,710.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 54, 5, "", "Wilket Creek Park Retaining Wall Repair", "GRECK & ASSOCIATES LTD.", "$     44,630.00", ""],
+    [16646, 57, 3, "", "Wilket Creek Park Retaining Wall Repair - Detailed Design Consulting Services", "GRECK & ASSOCIATES LTD.", "$44,630.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 55, 5, "", "Woodsworth Road Minor Maintenance Project", "GRECK & ASSOCIATES LTD.", "$     15,190.00", ""],
+    [16646, 58, 3, "", "Woodsworth Road Minor Maintenance- Detailed Design Consulting Services", "GRECK & ASSOCIATES LTD.", "$15,190.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 77, 6, "", "Gaffney Park Erosion Control and Drainage Project", "Dynex Construction Inc.", "$    794,889.00", ""],
+    [16646, 90, 5, "", "Gaffney Park Erosion Control and Drainage Project Implementation Construction Services", "Dynex Construction Inc.", "$794,889.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 79, 7, "", "German Mills Settlers Park Sanitary Infrastructure Protection Project", "R & M Construction", "$ 1,237,913.76", ""],
+    [16646, 92, 5, "", "German Mills Settlers Park – Construction Services Sanitary Infrastructure Protection", "R & M Construction", "$1,237,913.76", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 81, 7, "", "G. Ross Lord Dam", "Geosyntec", "$     12,000.00", ""],
+    [16646, 94, 5, "", "G. Ross Lord Dam - Consulting Services Field Inspections, Review and Recommendations", "Geosyntec", "$12,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 96, 8, "", "Port Union Phase I – Beach Curb Major Maintenance", "Doornekamp Construction Ltd", "$    502,200.00", ""],
+    [16646, 108, 6, "", "Port Union Phase I Beach Curb Major Maintenance - Construction Matreials Supply and Delivery of 1-2 tonne piece non-stackable armourstone by Barge", "Doornekamp Construction Ltd", "$502,200.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 97, 8, "", "Port Union Phase I – Beach Curb Major Maintenance - Supply and Delivery of 350mm to 500mm Round Stone by Barge", "Doornekamp Construction Ltd", "$    319,200.00", ""],
+    [16646, 110, 6, "", "Port Union Phase I Beach Curb Major Maintenance - Construction Materials Supply and Delivery of 350mm to 500mm Round Stone by Barge", "Doornekamp Construction Ltd", "$319,200.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 98, 8, "", "Port Union Phase I – Beach Curb Major Maintenance", "Doornekamp Construction Ltd.", "$    503,200.00", ""],
+    [16646, 111, 6, "", "Port Union Phase I Beach Curb Major Maintenance - Construction Matrials Supply and Delivery of 75mm to", "Doornekamp Construction Ltd.", "$503,200.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 101, 8, "", "Staff Work Wear Apparel", "Dufferin Apparel", "$     84,307.75", ""],
+    [16646, 115, 6, "", "Staff Work Wear Apparal - Supply and Delivery", "Dufferin Apparel", "$84,307.75", ""],
+]
+
+[[individual]]
+rows = [
+    [16645, 3, 1, "", "Ontario Flood Forecasting Warning Workshop Venue Rental", "2012111 Ont Inc O/A Pearson Convention Center", "$10,000.00", ""],
+    [16646, 39, 2, "", "Ontario Flood Forecasting and Warning Workshop - Venue Rental", "2012111 Ont Inc O/A Pearson Convention Center", "$10,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [16645, 7, 1, "", "Albion Hills - Hydro Service Supply and Assessment of 5 Main Electrical Panels", "Kavski Engineering Ltd.", "$16,845.00", ""],
+    [16646, 3, 1, "", "Albion Hills - Consulting Services Hydro Service Assessment of 5 Main Electrical Panels", "KAVSKI ENGINEERING LTD.", "$16,845.00", ""],
+]
+
+[[individual]]
+rows = [
+    [16645, 12, 1, "", "Eastbourne Park Eco Space & Tiny Forest Community Engagement Development and Implementation of Activities for Community Engagment", "Recreate Place", "$25,000.00", ""],
+    [16646, 14, 1, "", "Eastbourne Park Eco Space & Tiny Forest - Community Engagement Servics", "Recreate Place", "$25,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [16645, 14, 1, "", "GM1 North Point Bank Stabilization Consulting Services", "Matrix Solutions Inc.", "$25,835.00", ""],
+    [16646, 28, 2, "", "GM1 North Point Bank - Consulting Servics Stabilization", "MATRIX SOLUTIONS INC.", "$25,835.00", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 12, 2, "", "7560 11th Concession Project (Whittamore Property RNUP)", "Beacon Environmental", "$19,907.50", ""],
+    [12377, 5, 1, "", "7560 11th Concession Project — Fluvial Geomorphic Assessment and Project Design", "Beacon Environmental", "$            19,908", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 39, 4, "", "Mud Creek Restoration Reach 3", "Infrastructure Intelligence Services Inc.", "$     11,100.00", ""],
+    [12377, 20, 2, "", "Mud Creek Restoration Reach 3 — Risk mitigation plan and CCTV inspections", "Infrastructure Intelligence", "$            11,100", ""],
+]
+
+[[individual]]
+rows = [
+    [12377, 32, 4, "", "Broadview and Eastern Flood Protection - Phase 1 — Professional engineering services for first phase design", "Morrison Hershfield Limited", "$               62,000", ""],
+    [7130, 42, 10, "", "Broadview and Eastern Flood Protection Phase 1", "Morrison Hershfield Limited/Morrison", "$62,000.00", ""],
+]
+
+[[individual]]
+rows = [
+    [14223, 37, 4, "", "Governor's Bridge Lookout Redesign", "PLANT Architect Inc.", "$    105,173.50", ""],
+    [12377, 41, 5, "", "Governor's Bridge Lookout Redesign — Engineering stamped design package", "PLANT Architect Inc.", "$      105,174", ""],
+]
+
+[[individual]]
+rows = [
+    [7130, 71, 15, "", "LiDAR 2019", "Airborne Imaging", "$153,775.62", ""],
+    [12377, 68, 9, "", "LiDAR 2019 — Lidar data for TRCA and York Region jurisdictions", "Airborne Imaging", "$           153,776", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 10]
+rows = [
+    [5714, 10, 56, "Outdoor Gathering Space at Morningside Park Project", "Urban indigenous collaboration and consultation services to develop design requirements", "Cambium Aboriginal Inc", "$54,634.74", "2020-03-09"],
+    [5571, 10, 2, "unknown", "Urban indigenous collaboration and consultation services to develop design requirements", "Cambium Aboriginal Inc", "$54,634.74", ""],
+    [12377, 7, 1, "", "Outdoor Gathering Space at Morningside Park Project — Urban indigenous collaboration and consultation", "Cambium Aboriginal Inc", "$            54,635", ""],
+]
+
+[[individual]]
+rows = [
+    [12376, 11, 24, "", "Temp HR Agencies 2021‐2023", "Altis Recruitment", "$ 200,000", ""],
+    [14223, 110, 9, "", "Temp HR Agencies 2021-2023", "Altis", "$    200,000.00", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 2]
+rows = [
+    [5714, 2, 55, "Fill Quality Control, Site Decommissioning and Environmental Monitoring Programs", "2019 laboratory analytical services", "ALS Canada Ltd", "$49,300.00", "2020-03-09"],
+    [5571, 2, 1, "unknown", "2019 laboratory analytical services", "ALS Canada Ltd", "$49,300.00", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 7]
+rows = [
+    [5714, 7, 56, "Yellow Creek Channel Stabilization", "Professional engineering services for 3 conceptual designs and detailed design package", "Aquafor Beech Ltd.", "$36,950.00", "2020-03-09"],
+    [5571, 7, 2, "unknown", "Professional engineering services for 3 conceptual designs and detailed design package", "Aquafor Beech Ltd.", "$36,950.00", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 9]
+rows = [
+    [5714, 9, 56, "TRCA New Administrative Office Building", "Facilities management services", "Bouygues Energies & Services", "$386,410.79", "2020-03-09"],
+    [5571, 9, 2, "unknown", "TRCA New Administrative Office Building facilities management services", "Bouygues Energies & Services", "$386,410.79", ""],
+]
+
+[[individual]]
+cost_as_bid = [5714, 11]
+rows = [
+    [5714, 11, 57, "TRCA GIS Plotter Machine", "Toner and printhead", "CDW Canada Inc.", "$16,009.20", "2020-03-09"],
+    [5571, 11, 3, "unknown", "Toner and printhead", "CDW Canada Inc.", "$16,009.20", ""],
+]
+
+[[individual]]
+receipt_only = true
+rows = [
+    [7233, 5, 133, "unknown", "Cost estimating services for slope stabilization works", "A.W. Hooker Associates Ltd.", "$24,930.00", "2021-03-10"],
+]
+
+# A numbered decision supersedes the matching cost across all reviewed reprints.
+# The individual key is the first document and slot of an existing repeated-cost group.
+[[purchase]]
+ref = "10020114"
+original = [4831, 394, "2019-05-24", "$386,411", ["Bouygues Energies and Services"]]
+individual = [5714, 9]
+schedules = []
+
+[[purchase]]
+ref = "10009279"
+original = [4940, 26, "2019-07-26", "$2,977,000.00", ["2220742 Ontario Ltd. o/a Bronte Construction"]]
+individual = [7130, 80]
+schedules = []
+
+[[purchase]]
+ref = "10020873"
+original = [4940, 25, "2019-07-26", "$819,467.00", ["Ground Force Environmental Inc."]]
+individual = [7130, 110]
+schedules = []
+
+[[purchase]]
+ref = "10020533"
+original = [5103, 227, "2019-09-27", "$818,313.00", ["560789 Ontario Ltd. o/a R&M Construction"]]
+individual = [7130, 129]
+schedules = []
+
+[[purchase]]
+ref = "10021137"
+original = [18035, 8, "2020-06-26", "$409,040", ["R.J. Burnside & Associates Ltd."]]
+individual = [14223, 22]
+schedules = []
+
+[[purchase]]
+ref = "10037151"
+original = [11946, 8, "2022-06-10", "$290,557.00", ["W.F. Baird and Associates Coastal Engineers Ltd."]]
+individual = [14222, 4]
+schedules = []
+
+[[purchase]]
+ref = "10036543"
+original = [10947, 12, "2022-05-20", "$1,500,000", ["Midome Construction Services Ltd."]]
+schedules = [
+    [14222, 14, [1], "", "Design/build services for a remedial slope stabilization solution — 193-195 Hudson Drive Slope Stabilization Project", [["Midome Construction Services Ltd.", "$1,500,000.00"]]],
+]
+
+[[purchase]]
+ref = "10038153"
+original = [12936, 5, "2022-10-28", "$1,221,145", ["Ashland Construction Group"]]
+schedules = [
+    [16646, 66, [4], "", "Albion Hills Conservation Area - Road Surface Improvement and Asphalt Project Construction Services", [["Ashland Construction Group Ltd.", "$1,221,144.60"]]],
+]
+
+[[purchase]]
+ref = "10036918"
+original = [9224, 2, "2022-04-22", "$1,237,914", ["R & M Construction"]]
+individual = [14223, 79]
+schedules = []
+
+[[purchase]]
+ref = "10037624"
+original = [12186, 8, "2022-06-24", "$757,313", ["Gott Natural Stone '99 Inc."]]
+schedules = [
+    [16646, 105, [6], "", "Lakeview Waterfront Connection Project (JTLWC) - Construction Materials Supply and Delivery of 3 - 5 Tonne Piece Non-stackable Armourstone for the South Island", [["Gott Natural Stone '99 Inc.", "$757,312.50"]]],
+]
+
+[[purchase]]
+ref = "10037623"
+original = [12186, 8, "2022-06-24", "$333,218", ["Gott Natural Stone '99 Inc."]]
+schedules = [
+    [16646, 104, [6], "", "Lakeview Waterfront Connection Project (JTLWC) - Construction Matrials Supply and Delivery of 2 - 5 Tonne Piece Non-stackable Armourstone for the South Island", [["Gott Natural Stone '99 Inc.", "$333,217.50"]]],
+]
+
+[[purchase]]
+ref = "10038444"
+original = [12936, 5, "2022-10-28", "$281,646", ["Melrose Paving"]]
+schedules = [
+    [16646, 106, [6], "", "Petticoat Creek Conservation Area - Construction Servics Road Surface Improvement and Asphalt", [["Melrose Paving Co. Ltd.", "$281,646.30"]]],
+]
+
+[[purchase]]
+ref = "10037003"
+original = [8549, 9, "2022-02-25", "$502,200", ["Doornekamp Construction Ltd."]]
+individual = [14223, 96]
+schedules = [
+    [14383, 10, [118, 136], "Port Union Phase I – Beach Curb Major Maintenance", "Supply and delivery of armourstone, round stone, rip rap and core stone by barge", [["Doornekamp Construction Ltd", "$502,200.00"]]],
+]
+
+[[purchase]]
+ref = "10037000"
+original = [8127, 21, "2022-02-11", "$ 319,200", ["Doornekamp Construction Ltd."]]
+individual = [14223, 97]
+schedules = [
+    [14383, 10, [118, 136], "Port Union Phase I – Beach Curb Major Maintenance", "Supply and delivery of armourstone, round stone, rip rap and core stone by barge", [["Doornekamp Construction Ltd", "$319,200.00"]]],
+]
+
+[[purchase]]
+ref = "10037001"
+original = [8549, 9, "2022-02-25", "$503,200", ["Doornekamp Construction Ltd."]]
+individual = [14223, 98]
+schedules = [
+    [14383, 10, [118, 136], "Port Union Phase I – Beach Curb Major Maintenance", "Supply and delivery of armourstone, round stone, rip rap and core stone by barge", [["Doornekamp Construction Ltd", "$503,200.00"]]],
+]
+
+[[purchase]]
+ref = "10038152"
+original = [12936, 5, "2022-10-28", "$713,653", ["Diamond Earthworks Corporation"]]
+schedules = [
+    [16646, 93, [5], "", "Glen Haffy Conservation Area - Construction Services Road Surface Improvement and Asphalt Project", [["Diamond Earthworks Corporation", "$713,652.71"]]],
+]
+
+[[purchase]]
+ref = "10038972"
+original = [14284, 7, "2023-03-24", "$800,130", ["Airborne Imaging Inc."]]
+alternate = [14300, 7]
+schedules = [
+    [16646, 37, [2], "", "LiDAR 2023", [["Airborne Imaging Inc.", "$800,130.40"]]],
+]
+
+[[purchase]]
+ref = "10038154"
+original = [14491, 4, "2023-04-28", "$564,881", ["Melrose Paving Co. Ltd."]]
+schedules = [
+    [16646, 95, [5], "", "Heart Lake Hills Conservation - Construction Services Road Surface Asphalt Paving", [["Melrose Paving Co. Ltd.", "$564,880.91"]]],
+]
+
+[[purchase]]
+ref = "10039040"
+original = [14491, 6, "2023-04-28", "$ 315,471", ["Ed Stewart’s Garage and Equipment Ltd."]]
+schedules = [
+    [16646, 1, [1], "", "Equipment Acquisitions Supply and Delivery of Agricultural Utility Tractors", [["Ed Stewart's Equipment Ltd.", "$315,471.28"]]],
+]
+
+[[purchase]]
+ref = "10039061"
+original = [14561, 3, "2023-05-26", "$671,449", ["Gott Natural Stone '99 Inc."]]
+schedules = [
+    [16646, 116, [6], "", "Jim Tovey Lakeview Conservation Area Cell 3 Beach - Construction Materials Supply and Delivery of 100mm-200mm Cobble Stone", [["Gott Natural Stone '99 Inc.", "$671,449.00"]]],
+]
+
+[[purchase]]
+ref = "10038520"
+original = [14561, 4, "2023-05-26", "$1,698,480", ["Esposito Bros. Construction"]]
+schedules = [
+    [16646, 101, [5], "", "Humber River Sanitary Infrastructure Protection Construation Services", [["Esposito Bros Construction Ltd.", "$1,698,480.25"]]],
+]
+
+[[purchase]]
+ref = "10038477"
+original = [14777, 17, "2023-06-23", "$870,954", ["Lyncon Construction Inc."]]
+schedules = [
+    [16646, 85, [4], "", "Lakeland Drive Major Maintenance and Slope Stabilization Construction Services", [["Lyncon Construction Inc.", "$870,954.24"]]],
+]
+
+[[purchase]]
+ref = "10039159"
+original = [14777, 18, "2023-06-23", "$853,852", ["Hawkins Contracting Services Limited"]]
+schedules = [
+    [16646, 114, [6], "", "Burbank Drive Slope Stabilization - Construction Services", [["HAWKINS CONTRACTING SERVICES LIMITED.", "$853,851.84"]]],
+]
+
+[[purchase]]
+ref = "10037002"
+original = [8127, 21, "2022-02-11", "$ 255,500", ["Doornekamp Construction Ltd."]]
+schedules = [
+    [16646, 109, [6], "", "Port Union Phase I Beach Curb Major Maintenance - Construction Services Supply and Delivery of 350mm to 500mm Rip Rap by Barge", [["Doornekamp Construction Ltd", "$255,500.00"]]],
+]
+
+[[purchase]]
+ref = "10036854"
+original = [8070, 35, "2022-01-14", "$244,381", ["McPherson-Andrews Contracting Ltd."]]
+individual = [14222, 15]
+schedules = []
+
+[[purchase]]
+ref = "10037684"
+original = [10725, 11, "2022-05-06", "$314,860", ["H.R. Doornekamp Construction Ltd."]]
+schedules = [
+    [14223, 57, [5], "", "Coatsworth Cut Channel Dredging 2022", [["H.K.Doornekamp Construction Ltd.", "$    314,860.00"]]],
+]
+
+[[purchase]]
+ref = "10037083"
+original = [10947, 11, "2022-05-20", "$794,889", ["Dynex Construction Inc."]]
+individual = [14223, 77]
+schedules = []
+
+[[purchase]]
+ref = "10037234"
+original = [8700, 7, "2022-03-25", "$1,542,250", ["Glenn Windrem Trucking"]]
+schedules = [
+    [14383, 4, [112], "Ashbridges Bay Landform Project Supply and Delivery of Aggregates", "Supply and delivery of aggregates", [["Glenn Windrem Trucking", "$1,542,250.00"]]],
+]
+
+[[purchase]]
+ref = "10037235"
+original = [8700, 7, "2022-03-25", "$682,860", ["CDR Young's Aggregates Inc."]]
+schedules = [
+    [14383, 4, [112], "Ashbridges Bay Landform Project Supply and Delivery of Aggregates", "Supply and delivery of aggregates", [["CDR Young's Aggregates Inc", "$682,860.00"]]],
+]
+
+[[purchase]]
+ref = "10009146"
+original = [4383, 13, "2019-02-22", "$169,775", ["KGS Group Inc."]]
+schedules = [
+    [5572, 36, [5], "", "Don River floodplain mapping update and G. Ross Lord Dam gate operational review.", [["KGS Group Consulting Engineers", "$169,775.00"]]],
+]
+
+[[purchase]]
+ref = "10009033"
+original = [4831, 232, "2019-05-24", "$498,126", ["Wood Environment & Infrastructure Solutions"]]
+schedules = [
+    [5572, 56, [9], "", "Professional engineering services.", [["Wood Environmental & Infrastructure Solutions", "$498,126.00"]]],
+]
+
+[[purchase]]
+ref = "10009657"
+original = [4833, 69, "2019-06-07", "$299,095.00", ["Platinum Electrical Contractors"]]
+individual = [7130, 128]
+schedules = []
+
+[[purchase]]
+ref = "10022239"
+original = [5240, 50, "2019-11-01", "$347,500", ["CAMIS Inc."]]
+schedules = [
+    [7129, 33, [24], "", "TRCA Campgrounds — Campground reservation software for Jan 1, 2020 to Dec 31, 2025", [["camis", "$347,500.00"]]],
+]
+
+[[purchase]]
+ref = "10033498"
+original = [5924, 117, "2020-06-12", "$392,250", ["PortsToronto"]]
+schedules = [
+    [7129, 6, [21], "", "Coatsworth Cut — Maintenance dredging services", [["PortsToronto", "$392,250.00"]]],
+]
+
+[[purchase]]
+ref = "10033092"
+original = [6091, 29, "2020-06-26", "$537,000", ["Dilisado Enterprises"]]
+individual = [7130, 89]
+schedules = []
+
+[[purchase]]
+ref = "10034747"
+original = [7021, 10, "2021-03-05", "$295,171", ["W.F. Baird & Associates Coastal Engineers Ltd."]]
+schedules = [
+    [12377, 61, [7], "", "Toronto Island Park Flood and Risk Mitigation Project - Class EA Development — Consulting services for conceptual design development EA", [["W.F. Baird & Associates", "$     295,171"]]],
+]
+
+[[purchase]]
+ref = "10035844"
+original = [7663, 145, "2021-06-25", "$789,750", ["Gott Natural Stone '99 Inc."]]
+schedules = [
+    [14223, 88, [7], "", "Lakeview Waterfront Connection Project ‐ Jim Tovey Lakeview Conservation Area Project ‐ Central Island", [["Gott Natural Stone '99 Inc.", "$    789,750.00"]]],
+]
+
+[[purchase]]
+ref = "10021875"
+original = [5301, 152, "2019-11-29", "$594,472", ["Long View Systems Corporation"]]
+schedules = [
+    [5571, 16, [8], "unknown", "Microsoft subscription for products and services", [["Long View Systems Corporation", "$594,472.08"]]],
+]
+
+[[purchase]]
+ref = "10033306"
+original = [7417, 1, "", "$180,400", ["Rapid Plumbing Inc."]]
+alternate = [7569, 158]
+individual = [7130, 130]
+schedules = []

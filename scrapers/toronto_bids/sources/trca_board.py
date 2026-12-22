@@ -1,6 +1,7 @@
 """Download, index, and store TRCA eSCRIBE board/executive PDF reports."""
 
 import base64
+from collections import Counter
 import hashlib
 from contextlib import ExitStack, contextmanager
 import pathlib
@@ -12,6 +13,7 @@ from urllib.parse import parse_qs, urlsplit
 from html import unescape
 
 import httpx
+from lxml import etree, html
 
 from toronto_bids import config
 from toronto_bids.models import BackgroundPdf
@@ -79,6 +81,51 @@ def _download_failure(prefix, message, log, failures):
         failures.append((f"download:{prefix}", message))
 
 
+def _attachment_slots(markup):
+    """Identify a PDF within its meeting item, ignoring duplicate mobile links."""
+    slots = {}
+    if not markup.strip():
+        return slots
+    for link in html.fromstring(markup).xpath("//a[@href]"):
+        href = link.get("href")
+        title = " ".join(link.text_content().split())
+        if "filestream.ashx?" not in href.lower() or not title.lower().endswith(".pdf"):
+            continue
+        doc_id = _trca_document_id(_absolute(href))
+        parent = link.getparent()
+        item = re.search(r"\bAgendaItemAttachment(\d+)\b", parent.get("class", ""))
+        sequence = parent.findtext('span[@class="Sequence"]')
+        # Identical filenames in different agenda items can be different files.
+        slots[doc_id] = (item[1], sequence, title) if item and sequence else None
+    return slots
+
+
+def _late_attachments(http, url, minutes_id, agenda):
+    """Check the posted minutes for presentations added after the agenda was published."""
+    # Cache the public HTML by the published minutes PDF ID. A new version
+    # automatically invalidates that meeting's cache without polling old pages.
+    folder = config.TRCA_REPORTS_DIR / "post_minutes"
+    cache = folder / f"{minutes_id}.html"
+    cached = cache.is_file()
+    page = cache.read_text(encoding="utf-8") if cached else http.get_text(url)
+    posted = _attachment_slots(page)
+    if not posted and "AgendaItem" not in page:
+        raise ValueError("Not a public eSCRIBE minutes page")
+    if not cached:
+        folder.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=folder, mode="w", encoding="utf-8", delete=False) as tmp:
+            tmp.write(page)
+        pathlib.Path(tmp.name).replace(cache)
+    original = _attachment_slots(agenda)
+    before, after = Counter(original.values()), Counter(posted.values())
+    # eSCRIBE gives the same report a second document ID in the minutes.
+    # Only suppress a one-to-one match on item, position and printed filename.
+    return {
+        doc_id for doc_id, slot in posted.items() if doc_id not in original
+        and (not slot or before[slot] != 1 or after[slot] != 1)
+    }
+
+
 def download_reports(conn, http, log=lambda _m: None, *, failures=None) -> int:
     """Index eSCRIBE meeting PDFs by year and download queued (sha256 IS NULL) reports. Resumable.
 
@@ -86,6 +133,20 @@ def download_reports(conn, http, log=lambda _m: None, *, failures=None) -> int:
     """
     config.TRCA_REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     assets: set[str] = set()
+    minutes: set[int] = set()
+    attachments: set[int] = set()
+    # Calendar and agenda links spell FileStream.ashx differently. Preserve the
+    # original URL and kind when a subsequent agenda links earlier minutes.
+    known = {
+        url.casefold(): url for (url,) in conn.execute(
+            "SELECT url FROM background_pdf WHERE url LIKE '%escribemeetings%'"
+        )
+    }
+
+    def queue(url, kind):
+        original = known.setdefault(url.casefold(), url)
+        db.upsert_row(conn, BackgroundPdf(url=original, kind=kind), overwrite=False)
+
     for year in config.TRCA_ESCRIBE_YEARS:
         try:
             calendar = http.post_json(
@@ -98,23 +159,62 @@ def download_reports(conn, http, log=lambda _m: None, *, failures=None) -> int:
         except httpx.HTTPError as exc:
             _download_failure("trca", f"{year}: calendar fetch failed: {exc}", log, failures)
             continue
+        # The final meeting need not have a later agenda to carry its minutes.
+        # Archive the signed decisions separately from reports sent for extraction.
+        pages = {}
+        for meeting in calendar.get("d", []):
+            links = meeting.get("MeetingDocumentLink") or []
+            minutes_id = None
+            # Some meetings publish only a combined set of minutes and reports.
+            # Prefer the short copy whenever possible. A later agenda can still
+            # supply the same document as an agency_board report.
+            packets = [link for link in links if link.get("Type") == "MinutesWithAttachments"
+                       and link.get("Format") == ".pdf"]
+            standalone = [link for link in links if link.get("Type") == "PostMinutes"
+                          and link.get("Format") == ".pdf"]
+            for link in standalone or packets:
+                try:
+                    doc_id = _trca_document_id(_absolute(link.get("Url") or ""))
+                except ValueError as exc:
+                    _download_failure("trca", f"{year}: invalid minutes link: {exc}", log, failures)
+                    continue
+                minutes.add(doc_id)
+                minutes_id = doc_id
+            if not minutes_id or packets:
+                continue
+            mid = meeting.get("ID") or ""
+            if not re.fullmatch(r"[A-Za-z0-9-]+", mid):
+                continue
+            url = _absolute(f"Meeting.aspx?Id={mid}&Agenda=PostMinutes&lang=English")
+            if any(link.get("Type") == "PostMinutes" and link.get("Format") == "HTML"
+                   and _absolute(link.get("Url") or "") == url for link in links):
+                pages[url.replace("Agenda=PostMinutes", "Agenda=Agenda")] = (url, minutes_id)
         detail_urls = meeting_detail_urls(calendar)
         log(f"  trca {year}: {len(detail_urls)} meetings")
-        for murl in detail_urls:
+        for murl in dict.fromkeys([*detail_urls, *pages]):
             try:
-                mhtml = http.get_text(murl)
+                mhtml = http.get_text(murl) if murl in detail_urls else ""
             except httpx.HTTPError as exc:
                 _download_failure("trca", f"skip meeting {murl}: {exc}", log, failures)
                 continue
             for durl in escribe_document_urls(mhtml):
                 if "ashx" in durl.lower():
-                    db.upsert_row(
-                        conn,
-                        BackgroundPdf(url=durl, kind="agency_board"),
-                        overwrite=False,
-                    )
+                    queue(durl, "agency_board")
             assets.update(escribe_asset_urls(mhtml))
+            if murl in pages:
+                url, minutes_id = pages[murl]
+                try:
+                    attachments.update(_late_attachments(http, url, minutes_id, mhtml))
+                except (httpx.HTTPError, OSError, ValueError, etree.ParserError) as exc:
+                    _download_failure("trca", f"skip minutes attachments {url}: {exc}", log, failures)
         conn.commit()
+    # A later year's agenda may link the same minutes. Preserve agenda coverage
+    # on a fresh archive and only add otherwise missing calendar documents.
+    for doc_id in sorted(minutes):
+        queue(_absolute(f"FileStream.ashx?DocumentId={doc_id}"), "trca_minutes")
+    for doc_id in sorted(attachments - minutes):
+        queue(_absolute(f"FileStream.ashx?DocumentId={doc_id}"), "trca_minutes_attachment")
+    conn.commit()
     _prune_page_assets(conn, assets, log)
     return _store_pending_pdfs(
         conn, http, config.TRCA_REPORTS_DIR, "%escribemeetings%", log, "trca",
@@ -176,6 +276,66 @@ def _trca_document_id(url: str) -> int:
     return int(ids[0])
 
 
+def _browser_response(page, url):
+    """Bound the download before passing the PDF to Python in small messages."""
+    maximum = _browser_limit(_trca_document_id(url))
+    response = page.evaluate_handle(
+        """async ({url, maximum}) => {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 60000);
+            try {
+                const r = await fetch(url, {signal: controller.signal});
+                const info = {status: r.status, url: r.url,
+                              content_type: r.headers.get('content-type'),
+                              retry_after: r.headers.get('retry-after'), size: 0};
+                if (!r.ok || !r.body || info.retry_after) return {info};
+                if (Number(r.headers.get('content-length')) > maximum)
+                    throw new Error('Document exceeds byte limit');
+                const chunks = [];
+                const reader = r.body.getReader();
+                while (true) {
+                    const {done, value} = await reader.read();
+                    if (done) break;
+                    info.size += value.length;
+                    if (info.size > maximum) throw new Error('Document exceeds byte limit');
+                    chunks.push(value);
+                }
+                return {info, body: new Blob(chunks)};
+            } finally {
+                clearTimeout(timer);
+                controller.abort();
+            }
+        }""",
+        {"url": url, "maximum": maximum},
+    )
+    try:
+        result = response.evaluate("r => r.info")
+        size = result.pop("size")
+        if not 0 <= size <= maximum:
+            raise ValueError("Document exceeds byte limit")
+        # Sending the entire 577-page packet as one base64 string can exceed
+        # the browser protocol's message size and create several large copies.
+        block = 3 * 1024 * 1024
+        body = bytearray()
+        for start in range(0, size, block):
+            encoded = response.evaluate(
+                """async (r, [start, end]) => {
+                    const bytes = new Uint8Array(await r.body.slice(start, end).arrayBuffer());
+                    let binary = '';
+                    for (let i = 0; i < bytes.length; i += 32768)
+                        binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+                    return btoa(binary);
+                }""", [start, start + block],
+            )
+            body.extend(base64.b64decode(encoded, validate=True))
+        if len(body) != size:
+            raise ValueError("Incomplete PDF from browser")
+        result["body"] = bytes(body)
+        return result
+    finally:
+        response.dispose()
+
+
 @contextmanager
 def _browser_fetch():
     """Anonymous headed browser fallback for eSCRIBE verification interstitials."""
@@ -198,37 +358,20 @@ def _browser_fetch():
                 _trca_document_id(url)
                 time.sleep(max(0, 1.0 - (time.monotonic() - previous)))
                 previous = time.monotonic()
-                result = page.evaluate(
-                    """async ({url, maximum}) => {
-                    const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 60000);
-                    try {
-                        const r = await fetch(url, {signal: controller.signal});
-                        if (Number(r.headers.get('content-length')) > maximum)
-                            throw new Error('Document exceeds byte limit');
-                        const bytes = new Uint8Array(await r.arrayBuffer());
-                        if (bytes.length > maximum) throw new Error('Document exceeds byte limit');
-                        let binary = '';
-                        for (let i = 0; i < bytes.length; i += 32768)
-                            binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
-                        return {status: r.status, url: r.url,
-                                content_type: r.headers.get('content-type'),
-                                retry_after: r.headers.get('retry-after'), body: btoa(binary)};
-                    } finally { clearTimeout(timer); }
-                }""",
-                    {"url": url, "maximum": _MAX_PDF_BYTES},
-                )
-                result["body"] = base64.b64decode(result["body"], validate=True)
-                return result
+                return _browser_response(page, url)
 
             yield fetch
         finally:
             browser.close()
 
 
-def _validate_pdf_bytes(blob: bytes, directory: pathlib.Path) -> None:
-    if not isinstance(blob, bytes) or not blob.startswith(b"%PDF-") or len(blob) > _MAX_PDF_BYTES:
+def _validate_pdf_bytes(blob: bytes, directory: pathlib.Path, doc_id=None) -> None:
+    if not isinstance(blob, bytes) or not blob.startswith(b"%PDF-"):
         raise ValueError("Response is not a valid PDF")
+    if len(blob) > _MAX_PDF_BYTES:
+        packet = reviewed_packets().get(doc_id)
+        if not packet or len(blob) != packet["size"] or hashlib.sha256(blob).hexdigest() != packet["sha256"]:
+            raise ValueError("Oversized PDF does not match the reviewed minutes packet")
     with tempfile.NamedTemporaryFile(dir=directory, suffix=".pdf", delete=False) as temp:
         path = pathlib.Path(temp.name)
         temp.write(blob)
@@ -278,14 +421,14 @@ def _fetch_report(http, url, prefix, stack, session, reports_dir, log):
     if _trca_document_id(response["url"]) != expected_id:
         raise ValueError("browser response changed the document identity")
     blob = response["body"]
-    _validate_pdf_bytes(blob, reports_dir)
+    _validate_pdf_bytes(blob, reports_dir, expected_id)
     return blob
 
 
 def _store_pending_pdfs(
     conn, http, reports_dir, url_like: str, log, prefix: str, *, failures=None
 ) -> int:
-    """Download queued (sha256 IS NULL, not permanently absent) agency_board PDFs matching url_like.
+    """Download pending agency board PDFs and TRCA minutes.
 
     Records HTTP 404/410 on background_pdf.http_status and logs a warning so permanently missing
     PDFs do not fail nightly runs or get retried indefinitely. Other HTTP, transport, or non-PDF
@@ -296,11 +439,12 @@ def _store_pending_pdfs(
     session = {}
     with ExitStack() as stack:
         for row in conn.execute(
-            "SELECT id, url FROM background_pdf WHERE kind='agency_board' "
+            "SELECT id, url FROM background_pdf WHERE kind IN ('agency_board', ?, ?) "
             "AND url LIKE ? AND sha256 IS NULL "
             "AND (http_status IS NULL OR http_status NOT IN (404, 410)) "
             "ORDER BY id",
-            (url_like,),
+            ("trca_minutes" if prefix == "trca" else None,
+             "trca_minutes_attachment" if prefix == "trca" else None, url_like),
         ).fetchall():
             try:
                 blob = _fetch_report(http, row["url"], prefix, stack, session, reports_dir, log)
@@ -353,6 +497,106 @@ def _pdftotext(path: pathlib.Path) -> str | None:
         return out.stdout.decode("utf-8", errors="replace") or None
     except (FileNotFoundError, subprocess.TimeoutExpired):
         return None
+
+
+def reviewed_packets():
+    """Minutes published only in a combined packet, missing from the December 18 release."""
+    import tomllib
+    from importlib import resources
+
+    source = resources.files("toronto_bids.data").joinpath("trca_packets.toml")
+    return {p["id"]: p for p in tomllib.loads(source.read_text(encoding="utf-8"))["packet"]}
+
+
+def _browser_limit(doc_id):
+    # The September 2020 Board packet is larger than the normal limit.
+    return max(_MAX_PDF_BYTES, reviewed_packets().get(doc_id, {}).get("size", 0))
+
+
+def import_packets(conn, data_dir):
+    """Restore verified calendar packets on an offline copy before replaying the reports."""
+    from toronto_bids.sources.reviewed import verify_pdf
+
+    folder = data_dir / "agencies" / "trca"
+    additions = []
+    for number, packet in reviewed_packets().items():
+        url = _absolute(f"FileStream.ashx?DocumentId={number}")
+        digest = packet["sha256"]
+        matches = conn.execute(
+            "SELECT * FROM background_pdf WHERE url=? COLLATE NOCASE", (url,)
+        ).fetchall()
+        if matches:
+            row = matches[0]
+            if (len(matches) != 1 or row["http_status"] is not None
+                    or row["kind"] not in ("agency_board", "trca_minutes")):
+                raise ValueError(f"Conflicting TRCA packet at {url}")
+            if row["sha256"] == digest:
+                continue
+            if (row["url"] != url or row["kind"] != "trca_minutes" or
+                    any(row[k] is not None for k in ("sha256", "text", "reference", "document_number", "local_path"))):
+                raise ValueError(f"Changed TRCA packet at {url}")
+        path = folder / (digest + ".pdf")
+        verify_pdf(path, digest)
+        text = _pdftotext(path)
+        if not text or not text.strip() or text.count("\f") != packet["pages"]:
+            raise ValueError(f"Incomplete text for TRCA packet {number}")
+        additions.append(BackgroundPdf(url, kind="trca_minutes", sha256=digest, local_path=str(path), text=text))
+    for pdf in additions:
+        db.upsert_row(conn, pdf, overwrite=False)
+    return {"background_pdf": len(additions)}
+
+
+def reviewed_attachments():
+    """Public eSCRIBE attachments previously captured with the minutes of their meeting."""
+    import tomllib
+    from importlib import resources
+
+    source = resources.files("toronto_bids.data").joinpath("trca_attachments.toml")
+    return tomllib.loads(source.read_text(encoding="utf-8"))["meeting"]
+
+
+def import_attachments(conn, data_dir):
+    """Fill empty download rows from verified local copies, leaving sync history untouched."""
+    from toronto_bids.sources.reviewed import verify_pdf
+
+    folder = data_dir / "agencies" / "trca"
+    prefix = _absolute("FileStream.ashx?DocumentId=")
+    pending = {
+        row["url"]: row for row in conn.execute("""
+            SELECT id, url, local_path, text, reference, document_number FROM background_pdf
+            WHERE kind='trca_minutes_attachment' AND sha256 IS NULL AND http_status IS NULL
+        """)
+    }
+    additions = []
+    for meeting in reviewed_attachments():
+        minutes = meeting["minutes"]
+        slots = None
+        for item in meeting["attachment"]:
+            doc_id = item["id"]
+            row = pending.get(prefix + str(doc_id))
+            if row is None:
+                continue
+            if any(row[k] is not None for k in ("local_path", "text", "reference", "document_number")):
+                raise ValueError(f"Conflicting TRCA attachment at {row['url']}")
+            if slots is None:
+                if not conn.execute("""
+                    SELECT 1 FROM background_pdf WHERE url=? AND sha256=? AND http_status IS NULL
+                    AND kind IN ('agency_board','trca_minutes')
+                """, (prefix + str(minutes), meeting["sha256"])).fetchone():
+                    raise ValueError(f"Missing or changed TRCA minutes {minutes}")
+                page = folder / "post_minutes" / f"{minutes}.html"
+                slots = _attachment_slots(page.read_text(encoding="utf-8"))
+            if slots.get(doc_id) != tuple(item["slot"]):
+                raise ValueError(f"TRCA attachment {doc_id} no longer matches minutes {minutes}")
+            path = folder / (item["sha256"] + ".pdf")
+            verify_pdf(path, item["sha256"])
+            text = _pdftotext(path)
+            if not text or not text.strip():
+                raise ValueError(f"Missing text for TRCA attachment {doc_id}")
+            additions.append((item["sha256"], str(path), text, row["id"]))
+    # Validate the whole set before changing any record. The caller owns the transaction.
+    conn.executemany("UPDATE background_pdf SET sha256=?, local_path=?, text=? WHERE id=?", additions)
+    return {"background_pdf": len(additions)}
 
 
 def store_trca_reports(conn, log=lambda _m: None, failures=None) -> dict:

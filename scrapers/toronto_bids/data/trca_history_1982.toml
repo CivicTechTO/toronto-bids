@@ -1,0 +1,684 @@
+# TRCA 1982 minute books (#384). Pages count from one in each PDF.
+# I is the quotation index. B is the Executive Committee.
+# Z is the Marketing Plan Sub-Committee.
+# E is the 1983 Executive Committee book.
+# F is the 1984 Executive Committee book.
+# T is the 1985 Executive Committee book.
+# U is the 1986 Executive Committee book.
+
+[documents]
+198259 = {sha256="40dfc5278f32068a7d4950ca2bc575789f2873f2e63451f7bbe3df5964359399"}
+198269 = {sha256="391fe592928c92dc5b6c3848b7b92040424de1ff1f0c24992a4321292c1b0e6e"}
+198219 = {sha256="27e617557b3ff98395f9bd401f46b09925c60f7aba22152c8c5846fa8fb5f765"}
+198135 = {sha256="fc604619f646f4b976e881b1bf4d45ec156f983d3cc1f396811812b82feb2681"}
+198167 = {sha256="3d8e17ec7d05a0b5bd79279a5d6812bd9d8548c2ed5b3589dbb7f84bef8727f0"}
+202224 = {sha256="b91a6bcb54491443871a01f72b5319a5e97c03786dc461121c44b8025078c431"}
+198283 = {sha256="c3ee112c6462e9fafb45ead5d85110ab696a9e9514c2013931f8106b83cfaf3f"}
+
+# B, pp. 5–6, Res. 8, heading 82-01. I, p. 29 lists CLM82-01. The pumping entry on I, p. 28
+# conflicts with both.
+[items.CLM82-01]
+document = "198259"
+bid_document = "198269"
+award_document = "198269"
+date = "1982-02-17"
+title = "Albion Hills and Boyd Conservation Areas – two submersible pumps and controls"
+lot_awards = [
+    {lot="Plus Provincial Sales Tax", name="Brampton Plumbing & Heating Supplies Limited", amount="$1,708.00"},
+]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Brampton Plumbing & Heating Supplies Limited", amount="$1,708.00"},
+    {name="Jacuzzi Pump", amount="1,760.00"},
+    {name="Submersible Pump Service", amount="2,001.92"},
+    {name="Boadway Well Drilling", amount="2,300.00"},
+    {name="Fred Cowstable Well Drilling", amount="2,700.00"},
+]
+
+# B, p. 6, Res. 9, heading 82-02. I, p. 29 lists CLM82-02.
+[items.CLM82-02]
+document = "198259"
+bid_document = "198269"
+award_document = "198269"
+date = "1982-02-17"
+title = "Conservation Areas – paper products"
+lot_awards = [
+    {lot="Including 7% Provincial Sales Tax", name="Kimberly-Clark of Canada Limited", amount="$10,196.57"},
+]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Kimberly-Clark of Canada Ltd.", amount="$10,196.57"},
+    {name="G.H. Wood", amount="11,927.77"},
+    {name="Albion Hardware", amount="12,120.64"},
+    {name="Fenton Products", amount="14,653.06"},
+]
+
+# B, p. 6, Res. 10, heading 82-03. I, p. 29 lists CLM82-03.
+[items.CLM82-03]
+document = "198259"
+bid_document = "198269"
+award_document = "198269"
+date = "1982-02-17"
+title = "Plastic garbage bags in two sizes"
+lot_awards = [
+    {lot="Including 7% Provincial Sales Tax", name="Poly Tarp Co.", amount="$2,563.24"},
+]
+stage = "Quotation submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Poly Tarp Co.", amount="$2,563.24"},
+    {name="Apache Plastics", amount="2,858.02"},
+    {name="Fenton Products", amount="3,330.64"},
+    {name="Albion Hardware", amount="3,407.20"},
+    {name="Canada Bolt & Hook", amount="5,226.81"},
+]
+
+# B, p. 19, Res. 27.
+[items."82-2(I&E)"]
+document = "198269"
+date = "1982-03-03"
+title = "Black Creek Pioneer Village – printing and supply of 200,000 brochures"
+lot_awards = [
+    {lot="Including Federal and Provincial Taxes", name="Huddlestone & Barney Limited", amount="$6,998.00"},
+]
+
+# B, p. 19, Res. 28.
+[items."82-3(I&E)"]
+document = "198269"
+date = "1982-03-03"
+title = "Black Creek Pioneer Village – printing, folding and supply of 120,000 Walkaround tabloids"
+lot_awards = [
+    {lot="Including Federal and Provincial Taxes", name="Phipps Reproductions Co. Limited", amount="$3,358.94"},
+]
+
+# B, p. 19, Res. 30. E, p. 216, Res. 102 authorizes the same consultant for Phase II under the
+# project addendum. Separate engineering estimates.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=19"]
+document = "198269"
+date = "1982-03-03"
+title = "Bolton – Humber River channel improvements, detailed engineering and contract administration"
+lot_awards = [
+    {lot="Original estimate, Minister’s approval requested", name="Marshall Macklin Monaghan Ltd.", amount="$137,500.00"},
+    {lot="Phase II estimate", name="Marshall Macklin Monaghan Ltd.", amount="$53,500.00", document="198219", date="1983-05-04"},
+]
+
+# B, p. 150, Res. 37.
+[items.CLM82-04]
+document = "198269"
+date = "1982-03-17"
+title = "Cold Creek Conservation Area – 1982 clay birds and ammunition for resale"
+lot_awards = [
+    {lot="Provincial Sales Tax exempt", name="Searle Shooting Supplies", amount="$16,327.00"},
+]
+
+# B, p. 162, Res. 55.
+[items.CLM82-05]
+document = "198269"
+date = "1982-04-07"
+title = "Supply of light bulbs"
+lot_awards = [
+    {lot="Plus Provincial Sales Tax", name="Westburne Electric", amount="$5,429.16"},
+]
+
+# B, p. 162, Res. 56. Only the supplier meeting the requirements is named.
+[items.CLM82-07]
+document = "198269"
+date = "1982-04-07"
+title = "Rental of pick-up trucks, vans and a crew cab"
+lot_awards = [
+    {lot="Three pick-up trucks, 1,000 free kilometres, 10 cents per extra kilometre", name="Somerville Car & Truck Limited", amount="$385.00 a month"},
+    {lot="Three vans, 1,000 free kilometres, 10 cents per extra kilometre", name="Somerville Car & Truck Limited", amount="$385.00 a month"},
+    {lot="One crew cab, 1,000 free kilometres, 14 cents per extra kilometre", name="Somerville Car & Truck Limited", amount="$500.00 a month"},
+]
+
+# B, p. 162, Res. 57.
+[items.CLM82-08]
+document = "198269"
+date = "1982-04-07"
+title = "Three 1982 diesel tractors similar to MF-245"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Westmetro Ford Equipment Sales Limited", amount="$43,514.76"},
+]
+
+# B, p. 162, Res. 58. Two periods as printed.
+[items.CLM82-10]
+document = "198269"
+date = "1982-04-07"
+title = "Two 1982 propane-powered one-ton window vans"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Woodbridge Motors Limited", amount="$22.660.00"},
+]
+
+# B, p. 163, Res. 59.
+[items.CLM82-11]
+document = "198269"
+date = "1982-04-07"
+title = "Three 1982 one-ton trucks, cab, chassis and platform"
+award = ["Wilson Niblett Motors Limited", "$38,808.48"]
+
+# B, p. 163, Res. 60.
+[items.CLM82-15]
+document = "198269"
+date = "1982-04-07"
+title = "Two hydraulic-lift PTO-driven reel mowers"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Brouwer Turf Equipment Limited", amount="$15,443.29"},
+]
+
+# B, p. 176, Res. 89.
+[items.CLM82-09]
+document = "198269"
+date = "1982-04-28"
+title = "Two 1982 four-door station wagons"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Wilson Niblett Motors Limited", amount="$20,957.18 + $47.08"},
+]
+
+# B, p. 176, Res. 90.
+[items.CLM82-17]
+document = "198269"
+date = "1982-04-28"
+title = "Two riding lawn mowers"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Clark Moore Motors", amount="$8,022.06"},
+]
+
+# B, p. 176, Res. 91.
+[items.CLM82-18]
+document = "198269"
+date = "1982-04-28"
+title = "One triplex lawn mower"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Duke Lawn Equipment", amount="$6,698.20"},
+]
+
+# B, p. 244, Res. 112.
+[items.CLM82-24]
+document = "198269"
+date = "1982-05-19"
+title = "Indian Line Campground – quartzite epoxy flooring and cove base for washroom and change room"
+award = ["Delso Contracting & Enterprises Inc.", "$7,295.00"]
+
+# B, p. 244, Res. 113. Rate as printed, without changing the unit.
+[items.CLM82-25]
+document = "198269"
+date = "1982-05-19"
+title = "Approximately 45,000 gallons of 22% calcium chloride"
+award = ["Vaughan Minerals Company", ".2437¢ a gallon"]
+
+# B, p. 254, Res. 141. B, p. 5 requests a proposal and estimate. Z, p. 2 describes a joint
+# proposal.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=254&search=Telidon"]
+document = "198269"
+date = "1982-06-02"
+title = "Telidon terminals – 17-page database on Black Creek Pioneer Village, Kortright and Indian Line"
+lot_awards = [
+    {lot="Estimated cost, August 1, 1982 to July 31, 1983", name="Infomart", amount="$3,037.50"},
+]
+
+# B, p. 254, Res. 141. Z, p. 2 gives the scope.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=254&search=Posters"]
+document = "198269"
+date = "1982-06-02"
+title = "Printing and supply of 450 posters for Black Creek, Kortright and Conservation Areas"
+lot_awards = [
+    {lot="Plus taxes", name="General Printers", amount="$3,106.00"},
+]
+
+# B, p. 264, Res. 162.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=264"]
+document = "198269"
+date = "1982-06-16"
+title = "G. Ross Lord Dam – 116 lineal feet of chain link fence"
+award = ["Roma Fence Limited", "$1,730.00"]
+
+# Z, pp. 2–3, Res. 3 and 8. Staff directed to obtain proposals. The sub-committee received Woods
+# Gordon’s proposal and recommended a fee and estimated expenses. B, p. 266, Res. 169 approves
+# the contract.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=266&search=Marketing"]
+document = "198269"
+bid_document = "198283"
+date = "1982-06-16"
+title = "Marketing plan for Conservation Areas, Black Creek Pioneer Village and Kortright Centre – 1982, 1983 and longer term"
+lot_awards = [
+    {lot="Contract fee plus an estimated $3,000 for expenses", name="Woods Gordon", amount="$27,000.00"},
+]
+stage = "Proposal submissions"
+header = "Proposal received, no separate bid price"
+hst_unspecified = true
+bids = [
+    {name="Woods Gordon"},
+]
+
+# B, p. 266, Res. 170. Opening Report 1/82 received. No comparison table in this volume.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=266&search=Paving"]
+document = "198269"
+date = "1982-06-16"
+title = "Bluffers Waterfront Park Phase II – site paving"
+lot_awards = [
+    {lot="Subject to approval of the Province of Ontario", name="Associated Paving Company Limited", amount="$32,994.00"},
+]
+
+# B, p. 358, Res. 196. B, p. 771 identifies Mimico Creek as the focus of the Authority’s
+# hydrology review. E, p. 328, Res. 170 approves the additional fee.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=358"]
+document = "198219"
+award_document = "198269"
+date = "1982-07-14"
+title = "Hydrology review study with particular reference to Mimico Creek"
+lot_awards = [
+    {lot="Fee ceiling, Ministry approval to be obtained", name="M.M. Dillon Limited", amount="$32,500.00"},
+]
+change = {date="1983-06-29", lot="Mimico Creek study increase, Minister’s approval requested", amount="$5,000.00", name="M.M. Dillon Limited"}
+
+# B, p. 363, Res. 204.
+[items.CLM82-27]
+document = "198269"
+date = "1982-07-14"
+title = "Heart Lake Conservation Area – Beach Centre roofing"
+lot_awards = [
+    {lot="Plus Provincial Sales Tax", name="C.T.M. General Contracting Limited", amount="$6,575.00"},
+]
+
+# B, p. 363, Res. 205. Two table sizes and rates.
+[items.CLM82-28]
+document = "198269"
+date = "1982-07-14"
+title = "Picnic tables"
+lot_awards = [
+    {lot="180 six-foot tables", name="S. & S. Wood Products", amount="$78.50/table + PST"},
+    {lot="30 eight-foot tables", name="S. & S. Wood Products", amount="$81.50/table + PST"},
+]
+
+# B, p. 363, Res. 206.
+[items.CLM82-29]
+document = "198269"
+date = "1982-07-14"
+title = "Conservation Area washrooms – grab bars, mounting kits and folding shower seats"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Rocomora Brothers", amount="$1,820.61"},
+]
+
+# B, pp. 365–366, July 14 opening and review. B, p. 364, Res. 208. The consultant confirmed the
+# low bid. Count the comparison once.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=365"]
+document = "198269"
+date = "1982-07-14"
+title = "Bluffers Waterfront Park Phase II – extension of roadway lighting and electrical services"
+lot_awards = [
+    {lot="Subject to approval of the Minister of Natural Resources", name="Ontario Electric Construction Company Limited", amount="$42,563.00"},
+]
+stage = "Tender opening"
+header = "Tender amount"
+hst_unspecified = true
+bids = [
+    {name="Ontario Electric Construction Co. Ltd.", amount="$42,563.00"},
+    {name="Pearl and Russell Limited", amount="$56,985.00"},
+    {name="Black & McDonald Ltd.", amount="$75,062.00"},
+    {name="Cliffside Pipelayers", amount="$78,665.00"},
+    {name="Guild Electric", amount="$79,750.00"},
+    {name="Commerce Electric", amount="$95,840.00"},
+]
+
+# B, p. 379, Res. 229 and p. 657, Res. 380.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=379"]
+document = "198269"
+date = "1982-08-18"
+title = "Bluffers Waterfront Area – water circulation and modelling studies"
+lot_awards = [
+    {lot="Fee ceiling, Ministry approval requested", name="Beak Consultants Limited", amount="$15,053.50"},
+]
+change = {date="1982-12-08", lot="Further analysis of sediment movement", amount="$1,000", name="Beak Consultants Limited"}
+
+# B, p. 380, Res. 231. Six accepted quotations. CLM82-41 covers subsequent paving.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=380"]
+document = "198269"
+date = "1982-08-18"
+title = "Albion Hills Conservation Area – river crossing replacement on main road"
+lot_awards = [
+    {lot="Culverts, including all taxes", name="J.V. Holt", amount="$10,862.81"},
+    {lot="10–24 inch armour stone, including all taxes", name="Indusmin", amount="$4,195.00"},
+    {lot="Two-inch clear limestone, including all taxes", name="Dick Construction", amount="$1,480.00"},
+    {lot="Granular B, including all taxes", name="Dick Construction", amount="$1,960.00"},
+    {lot="Granular A, including all taxes", name="Dick Construction", amount="$1,168.00"},
+    {lot="Machine work", name="Herb Davis & Son", amount="$11,800.00"},
+]
+
+# B, p. 381, Res. 234.
+[items."82-4(I&E)"]
+document = "198269"
+date = "1982-08-18"
+title = "Kortright Centre for Conservation – printing and supply of 300,000 brochures"
+lot_awards = [
+    {lot="Including Federal and Provincial Taxes", name="Target Graphics Limited", amount="$6,489.29"},
+]
+
+# B, p. 393, Res. 252.
+[items.CLM82-32]
+document = "198269"
+date = "1982-09-08"
+title = "Boyd Conservation Area – asphalt emulsion and stone chip road resurfacing"
+lot_awards = [
+    {lot="Including taxes", name="Royel Paving Limited", amount="$14,666.25"},
+]
+
+# B, p. 393, Res. 253.
+[items.CLM82-33]
+document = "198269"
+date = "1982-09-08"
+title = "Indian Line Campground – interlocking stones"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Perma Paving Stone Co.", amount="$2,362.80"},
+]
+
+# B, pp. 393–394, Res. 254. Only accepted per-pair rates are given. The $5,862.50 total
+# including Federal Sales Tax covers both firms.
+[items.CLM82-34]
+document = "198269"
+date = "1982-09-08"
+title = "Replacement cross-country ski equipment"
+lot_awards = [
+    {lot="Skis, 27 pairs", name="VIKSKI CANADA LTD.", amount="$45.00/pair"},
+    {lot="Boots, 183 pairs", name="VIKSKI CANADA LTD.", amount="$18.00/pair"},
+    {lot="Poles, 160 pairs", name="VIKSKI CANADA LTD.", amount="$6.25/pair"},
+    {lot="Bindings, 7 pairs", name="KARHU-TITAN LTD.", amount="$5.05/pair"},
+]
+
+# B, p. 394, Res. 257. August 12 is the date on the invitation document.
+[items."82-5(I&E)"]
+document = "198269"
+date = "1982-09-08"
+title = "Claremont Conservation Field Centre – roof replacement"
+award = ["Roy Burton Roofing (Oshawa) Ltd.", "$15,968.00"]
+
+# B, p. 395, Res. 259. B, pp. 429–430, September 1 opening. Consultants found all three
+# submissions correct. Extra work orders 1–4 on B, pp. 632, 636 and 731, Res. 332, 343 and 421.
+# Orders 5–7 on E, pp. 216 and 299, Res. 103 and 147. E, pp. 631 and 732 distinguish Phase II.
+# Exclude E, p. 357, Res. 221 due to conflicting phase and order numbers.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=429"]
+document = "198269"
+date = "1982-09-08"
+title = "Bolton – Humber River channel improvements, Phase I construction"
+lot_awards = [
+    {lot="Contract, subject to Ministry approval", name="Mardave Construction Limited", amount="$779,460.00"},
+    {lot="Extra work order 1, Ministry approval requested", name="Mardave Construction Limited", amount="$11,160.00", date="1982-11-10"},
+    {lot="Extra work order 2, Ministry approval requested", name="Mardave Construction Limited", amount="$12,645.00", date="1982-11-10"},
+    {lot="Extra work order 3, Ministry approval requested", name="Mardave Construction Limited", amount="$1,085.00", date="1983-01-26"},
+    {lot="Extra work order 4, Ministry approval requested", name="Mardave Construction Limited", amount="$5,000.00", date="1983-01-26"},
+    {lot="Extra work order 5, Ministry approval requested", name="Mardave Construction Limited", amount="$5,740.00", date="1983-05-04", document="198219"},
+    {lot="Extra work order 6, Ministry approval requested", name="Mardave Construction Limited", amount="$50,270.00 (deletion)", date="1983-06-15", document="198219"},
+    {lot="Extra work order 7, addition, Ministry approval requested", name="Mardave Construction Limited", amount="$50,260.00", date="1983-06-15", document="198219"},
+]
+stage = "Tender opening"
+header = "Tender amount"
+hst_unspecified = true
+bids = [
+    {name="Mardave Construction Limited", amount="$779,460.00", status="compliant"},
+    {name="Dagmar Construction Limited", amount="$1,020,351.47", status="compliant"},
+    {name="Con Drain Company Limited", amount="$1,125,856.07", status="compliant"},
+]
+
+# B, p. 395, Res. 260, lowest proper bid. B, pp. 431–432, September 1 opening and staff review.
+# Use the opening spelling for Marshall.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=431"]
+document = "198269"
+date = "1982-09-08"
+title = "Flood Control Programme – mapping update 1982"
+lot_awards = [
+    {lot="Subject to Ministry of Natural Resources approval", name="Air-Map Ltd.", amount="$15,189.00"},
+]
+stage = "Tender opening"
+header = "Tender amount"
+hst_unspecified = true
+bids = [
+    {name="Air-Map Ltd.", amount="$15,189.00", status="compliant"},
+    {name="Kenting Earth Sciences Ltd.", amount="$28,097.70"},
+    {name="Marshall, Macklin Monaghan", amount="$31,049.41"},
+    {name="J.D. Barnes Ltd., Surveyors", amount="$32,449.14"},
+    {name="Northway-Gestalt Corporation", amount="$39,484.00"},
+    {name="Photomap Air Surveys Ltd.", amount="$42,220.50"},
+]
+
+# B, p. 580, Res. 293.
+[items.CLM82-41]
+document = "198269"
+date = "1982-10-06"
+title = "Albion Hills Conservation Area – new river crossing asphalt paving"
+award = ["Graham Bros. Construction", "$6,300.00"]
+
+# B, p. 580, Res. 294.
+[items.CLM82-37A]
+document = "198269"
+date = "1982-10-06"
+title = "Indian Line Campground – turning circle road construction"
+award = ["Davis Construction Co.", "$14,175.00"]
+
+# B, p. 580, Res. 295.
+[items.CLM82-37B]
+document = "198269"
+date = "1982-10-06"
+title = "Indian Line Campground – asphalt paving and concrete curbing"
+award = ["Armbro Materials & Construction Ltd.", "$14,000.00"]
+
+# B, p. 580, Res. 296. B, p. 779 confirms the appointment. F, p. 137, Res. 49 approves
+# additional expenses.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=580"]
+document = "198135"
+award_document = "198269"
+date = "1982-10-06"
+title = "Boyd Conservation Area – master planning study"
+lot_awards = [
+    {lot="Subject to Ministry approval", name="M.M. Dillon Limited", amount="$90,000.00"},
+]
+change = {date="1984-03-21", lot="Additional meetings, disbursements, concept evaluation and graphics, subject to Ministry approval", amount="$9,980.00", name="M.M. Dillon Limited"}
+
+# B, p. 593, Res. 311.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=593&search=Windmill"]
+document = "198269"
+date = "1982-10-27"
+title = "Kortright Centre for Conservation – windmill battery house materials"
+lot_awards = [
+    {lot="Including PST", name="Argo Lumber", amount="$2,584.38"},
+]
+
+# B, pp. 593–594, Res. 312–315 under Quotation, Land Theme Building.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=593&search=Land"]
+document = "198269"
+date = "1982-10-27"
+title = "Kortright Centre for Conservation – Land Theme Building completion"
+lot_awards = [
+    {lot="Framing materials, including PST", name="Argo Lumber", amount="$2,321.90"},
+    {lot="Hardware and roofing materials, excluding PST", name="United Lumber", amount="$2,242.53"},
+    {lot="Carpentry labour, excluding PST", name="Scioli Carpenters", amount="$6,500.00"},
+    {lot="Concrete floor installation, excluding PST", name="Franore Drain & Concrete", amount="$17,040.00"},
+]
+
+# B, p. 594, Res. 316–317 under Quotation, Forestry Trail.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=594"]
+document = "198269"
+date = "1982-10-27"
+title = "Kortright Centre for Conservation – Forestry Trail materials"
+lot_awards = [
+    {lot="Gravel, up to 500 tons, excluding PST", name="Dick Construction", amount="$5.00/ton"},
+    {lot="Lumber, excluding PST", name="Cadillac Lumber", amount="$5,978.08"},
+]
+
+# B, p. 596, Opening Report 5/82 and Res. 326.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=596"]
+document = "198269"
+date = "1982-10-27"
+title = "Bluffers Waterfront Park Phase II – sanitary sewer and watermain extension"
+lot_awards = [
+    {lot="Subject to approval of the Province of Ontario", name="Silvio Construction Co. Ltd.", amount="$30,900.00"},
+]
+stage = "Tender opening"
+header = "Tender amount"
+hst_unspecified = true
+bids = [
+    {name="Silvio Construction Co. Ltd.", amount="$30,900.00"},
+    {name="Craftwood Construction", amount="33,250.00"},
+    {name="King Cross Contracting Ltd.", amount="33,847.00"},
+    {name="Roseway Construction", amount="40,502.00"},
+    {name="Alcan-Colony Contracting Co. Limited", amount="41,569.00"},
+    {name="Rob Robinson Limited", amount="45,850.00"},
+    {name="Memme Excavation Company Limited", amount="47,510.00"},
+    {name="Fusion Equipment Canada Ltd.", amount="47,642.00"},
+    {name="Wardet Limited", amount="48,418.00"},
+    {name="Mark O'Connor Disposal Demolition Ltd.", amount="51,896.00"},
+    {name="Pisa Construction Company Limited", amount="57,500.00"},
+    {name="Lednier Construction Co. Ltd.", amount="64,050.00"},
+    {name="Warden Construction Co. Limited", amount="70,449.40"},
+]
+
+# B, p. 635, Res. 337. Only quotation received.
+[items.CLM82-26]
+document = "198269"
+date = "1982-11-10"
+title = "Nursery operation – riding tractor and tiller"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Otto Richter & Sons Equipment Ltd.", amount="$7,389.48"},
+]
+
+# B, p. 636, Res. 338. Superior quality cited in the decision.
+[items.CLM82-35]
+document = "198269"
+date = "1982-11-10"
+title = "Glen Haffy Forest and Wildlife Area – 45,000 rainbow trout fry"
+award = ["Springvalley Trout Hatchery Limited", "$1,395.00"]
+
+# B, p. 636, Res. 339.
+[items.CLM82-40]
+document = "198269"
+date = "1982-11-10"
+title = "5,000 feet of lined forestry hose"
+lot_awards = [
+    {lot="Plus Provincial Sales Tax", name="Wajax Industries Ltd.", amount="$5,330.40"},
+]
+
+# B, p. 636, Res. 340.
+[items.CLM82-44]
+document = "198269"
+date = "1982-11-10"
+title = "Albion Hills Conservation Area – eight-foot snow plow for one-ton truck"
+lot_awards = [
+    {lot="Plus 7% PST", name="Altco Hydraulics", amount="$2,100.00"},
+]
+
+# B, p. 636, Res. 341.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=636"]
+document = "198269"
+date = "1982-11-10"
+title = "Black Creek Pioneer Village – gatehouse multi-key register replacement"
+award = ["Sweda International", "$2,294.00"]
+
+# B, p. 642, Res. 362. I, p. 29 confirms this identifier belongs to the lifter.
+[items.CLM82-46]
+document = "198269"
+date = "1982-11-24"
+title = "Nursery operation – tree and shrub lifter"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Otto Timm Enterprises Limited", amount="$3,662.18"},
+]
+
+# B, p. 643, Res. 363.
+[items."82-7(I&E)"]
+document = "198269"
+date = "1982-11-24"
+title = "Black Creek Pioneer Village – printing and supply of 250,000 brochures"
+lot_awards = [
+    {lot="Including Federal and Provincial Taxes", name="Consumer Graphics Inc.", amount="$7,986.82"},
+]
+
+# B, p. 643, Res. 364.
+[items."82-6(I&E)"]
+document = "198269"
+date = "1982-11-24"
+title = "Printing and supply of 100,000 general brochures"
+lot_awards = [
+    {lot="Including Federal and Provincial Taxes", name="Consumer Graphics Inc.", amount="$10,943.63"},
+]
+
+# B, p. 657, Res. 381.
+[items.CLM82-48]
+document = "198269"
+date = "1982-12-08"
+title = "Central workshop – three FM two-way mobile radios, supply and installation"
+lot_awards = [
+    {lot="Plus Provincial Sales Tax", name="Ace-Comm Inc.", amount="$5,225.00"},
+]
+
+# B, p. 658, Res. 382. The CLM82-46 heading repeats the tree lifter reference. I, pp. 26 and 29
+# explicitly correct the playground reference to CLM82-39.
+[items.CLM82-39]
+document = "198259"
+award_document = "198269"
+date = "1982-12-08"
+title = "Indian Line Campground – playground equipment installation"
+lot_awards = [
+    {lot="Including all applicable taxes", name="Children's Playground Inc.", amount="$13,250.00"},
+]
+
+# B, p. 658, Res. 383. B, p. 785 confirms engagement.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=658"]
+document = "198269"
+date = "1982-12-08"
+title = "Kortright Centre for Conservation – Centre Core Area Concept Plan"
+lot_awards = [
+    {lot="Quoted fee plus expenses", name="The Landplan Collaborative Limited", amount="$3,975.00"},
+]
+
+# B, p. 703, Res. 406. B, pp. 711, 717 and 720–721 name the company, its November 26 proposal
+# and the first-year rate. Renewals of the January 12 agreement on E, p. 607, Res. 301, F, p.
+# 796, Res. 322 and T, p. 580, Res. 203. Extension and retainer on U, pp. 493–494, Res. 221.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=703"]
+document = "198269"
+date = "1983-01-12"
+title = "Management of Authority food service facilities"
+stage = "Proposal submissions"
+header = "Proposal submitted, no separate bid price"
+hst_unspecified = true
+bids = [
+    {name="Dalmar Foods Limited"},
+]
+lot_awards = [
+    {lot="One year from March 1, 1983, 6.5% of operating costs", name="Dalmar Foods Limited"},
+    {lot="March 1, 1984 to February 28, 1985, 4.25% of net sales", name="Dalmar Foods Limited", date="1983-11-02", document="198219"},
+    {lot="March 1, 1985 to February 28, 1986, 3.60% of sales", name="Dalmar Foods Limited", date="1984-12-12", document="198135"},
+    {lot="March 1, 1986 to February 28, 1987, 3.0% of net sales", name="Dalmar Foods Limited", date="1985-11-15", document="198167"},
+    {lot="Management extension until a Food Services Manager is appointed", name="Dalmar Foods Limited", date="1987-01-30", document="202224"},
+    {lot="Purchasing group membership and advisory services as required", name="Dalmar Foods Limited", date="1987-01-30", document="202224", amount="$2,200.00 a month"},
+]
+
+# B, p. 705, Res. 411.
+[items."83-1(I&E)"]
+document = "198269"
+date = "1983-01-12"
+title = "Printing and supply of 1,500 copies of the 1982 Annual Report"
+lot_awards = [
+    {lot="Including Federal and Provincial Taxes", name="Panographics Limited", amount="$2,145.00"},
+]
+
+# B, p. 736, Res. 429.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=736&search=Videocassette"]
+document = "198269"
+date = "1983-01-26"
+title = "Kortright Centre for Conservation – Renewable Energy Theme videocassette playback system components"
+lot_awards = [
+    {lot="Plus Provincial Sales Tax", name="Applied Electronics", amount="$5,145.00"},
+]
+
+# B, p. 736, Res. 430, January 26, 1983. The resolution specifies 1982. Two lowest quotations,
+# rates on file.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198269&dbid=0#page=736&search=Rental"]
+document = "198269"
+date = "1983-01-26"
+title = "Construction equipment rental during 1982 for Water Resource and Conservation Land Management"
+lot_awards = [
+    {name="Sartor & Susin Limited", lot="As required, Ministry approval requested"},
+    {name="Mark O'Connor Disposal Demolition Ltd.", lot="As required, Ministry approval requested"},
+]

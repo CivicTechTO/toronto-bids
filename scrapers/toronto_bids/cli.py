@@ -331,7 +331,7 @@ def _reviewed_collections():
         ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
         city_panel, city_prices, city_submissions, createto_history, createto_review, highland_creek, joint_fuel,
         tpasc_review, tpl_archives, tpl_highlights, tpl_history, tplc_history,
-        tpsb_minutes, tpsb_review, trca_review, waterfront_review,
+        tpsb_minutes, tpsb_review, trca_board, trca_review, waterfront_review,
     )
 
     return {
@@ -339,6 +339,9 @@ def _reviewed_collections():
         "createto-history": ("createto", createto_history.import_history),
         "tplc-history": ("createto", tplc_history.import_history),
         "tpasc": ("toronto-pan-am-sports-centre", tpasc_review.import_history),
+        "trca": ("trca", trca_review.import_history),
+        "trca-attachments": (None, trca_board.import_attachments),
+        "trca-packets": (None, trca_board.import_packets),
         "trca-1983-2012": ("trca", trca_review.import_minute_books),
         **{f"trca-{year}": ("trca", partial(trca_review.import_year, year=year))
            for year in trca_review.HISTORY_YEARS},

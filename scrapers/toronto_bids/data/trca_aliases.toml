@@ -1,0 +1,322 @@
+# Original eSCRIBE links. The case of FileStream varies in the release.
+[documents]
+4637 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=4637", sha256 = "8b79288afba41c92675ef626dd15208c69132c1bafdfd1652e94e560e710f62d" }
+4831 = { url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4831", sha256 = "4619e07d56fcea3e642c24bb8f67c4b6453fe7c40f48d580ce714cfe5f240d6f" }
+5460 = { url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5460", sha256 = "53786a7d4a8e069e347985e5fe1063d122c38b6eb627da200b6c1ba9d70f870b" }
+5944 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=5944", sha256 = "2a35684cc60a72e8b6b0a5019cdf6a61b7608ce5b711cdc6e22fa82c36d91cad" }
+6091 = { url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6091", sha256 = "fc71764cb19e5f482f609f47a490aeef767a5c32bff8ba8b9f1cfa4d8fbb0529" }
+6186 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6186", sha256 = "e3b8aa15a2180f48743578842104718657d55be42aa8d46b23762ea3587087cc" }
+6329 = { url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6329", sha256 = "9958bb0f67e7f4d618d4cebfba04bcc09bed464ae473ae89002b37f407a2e7ab" }
+6530 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6530", sha256 = "ea006cc92c91ab82514247b4e15ea58afc8e5e4cd9d3fba2e8deedf198951d0b" }
+6636 = { url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6636", sha256 = "c6bb1c4f24462f388fd33082075288322c32b4f0f105207cf9a72d24ffcefb86" }
+6825 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6825", sha256 = "367f51d30c8684e3d67f7ecca70207a13fc2e7d62682688e0a67afe021e9fbed" }
+6826 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6826", sha256 = "a091ffcd100984a954e9f3094c94fbb1e3c18eb663948a16ca3f997297e98532" }
+7020 = { url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7020", sha256 = "ddd5e142a012af698cfec6dc632814c04d6fc10e6a5c03ded66e36852c2b4c6c" }
+7129 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7129", sha256 = "de2740f10d1167281319172701d08efd9b05cb043b14d5d2e81d27253c4f66df" }
+7608 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7608", sha256 = "8816d27e78ac5d2d35597c056926dce5bb94e781607560d9f3871abed463c098" }
+8105 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8105", sha256 = "54618bd0da04d282ff386a066412df86ef225d8543b8c40e1f4a154832f0738d" }
+8549 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8549", sha256 = "87945cb1e44b2d4a594e0a16024051948c5b8caaf391a5c392099c50871d896d" }
+12376 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=12376", sha256 = "8af22656bf77f488d0fe0f2920880883f2ad692467a3c1a933b9b1ce1e8f40db" }
+12377 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=12377", sha256 = "16690c2ff1fdce9286472c00963941175044919a5da718cc6161b0784f1efad3" }
+14223 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14223", sha256 = "9c0d4a4462aef901a0e7bf3dbf8c359a70068542afeaa0ea06b0059b1a2133c8" }
+14998 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14998", sha256 = "0976943fa2180ba12ff87d2407c460f593aa0deb95005575dc7a0e2335db9ed6" }
+16646 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=16646", sha256 = "d41dd71c5b95ecd54ec109d278ce205117f653d6c4cffe03324f6372079214d1" }
+16697 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=16697", sha256 = "d41dd71c5b95ecd54ec109d278ce205117f653d6c4cffe03324f6372079214d1" }
+19420 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19420", sha256 = "e7aaa64caa1a4c9773bf4b7326c3e30dd50036c7739e00f5e350adb8579cdf16" }
+19429 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19429", sha256 = "a5e36ef658aa816b23dd4421453d618dcdf04f76d501bf33e593f46cfbdcd056" }
+19465 = { url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=19465", sha256 = "1e425f4c95bef426f20134b685a69ec92d6c6e122d01080c6897884af68a16dc" }
+19466 = { url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=19466", sha256 = "3a82d805aff5a3200ed68dcf23116cee20693ca86dcd59ed16351c9ad93fe35a" }
+19544 = { url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=19544", sha256 = "6c861202cc37113f19beb1d897bb7cec220961a956206462eac17b1704d50e07" }
+20707 = { url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=20707", sha256 = "7abf3c46bcd740b667aa11983344944ae89ba1c5d476f228fe8d83fe3b86079c" }
+20757 = { url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=20757", sha256 = "37ad62d1ab2238fd375ce1cd8954cf8105f36675c01b1d5439b4eba33fe1c407" }
+
+# Guard each exact position in the frozen extraction. The original spelling,
+# punctuation and spaces are significant for reconciling repeated entries.
+
+[claims.unionville]
+document = 4637
+slot = 1
+title = "Consulting services to undertake the Unionville SPA 2D Modelling and Floodplain Mapping Update"
+awards = [
+    ["Valdor Engineering Ltd."],
+]
+
+[claims.unionville_minutes]
+document = 4831
+slot = 2
+reference = "unknown"
+title = "Unionville SPA 2D Modelling and Floodplain Mapping Update"
+awards = [
+    ["Valdor Engineering Ltd."],
+]
+
+[claims.investment]
+document = 5460
+slot = 11
+reference = "not stated"
+title = "Third-party review of the proposed TRCA investments strategy"
+decision_date = "2020-01-24"
+awards = [
+    ["KPMG"],
+]
+
+[claims.water]
+document = 5944
+slot = 1
+reference = "10034683"
+title = "Claireville Conservation Area Watermain Replacement Project"
+decision_date = "2020-06-26"
+
+[claims.water_minutes]
+document = 6091
+slot = 7
+reference = "Contract 10034683"
+title = "Claireville Conservation Area Watermain Replacement Project"
+decision_date = "2020-06-26"
+
+[claims.eoi]
+document = 6329
+slot = 3
+reference = "Request for Expressions of Interest"
+title = "Alternative uses for the Etobicoke Field Studies Centre"
+decision_date = "2020-09-25"
+closed_date = "2020-09-04"
+declared_submissions = 0
+
+[claims.qualification]
+document = 6530
+slot = 1
+reference = "RFPQ"
+title = "General contractor services for construction of the Highland Creek Trail – Section 5 of The Meadoway"
+decision_date = "2020-11-20"
+posted_date = "2020-07-23"
+closed_date = "2020-08-06"
+
+[claims.planning]
+document = 6636
+slot = 2
+reference = "RFP"
+title = "External technical support services for the Mid-Humber Gap Municipal Class Environmental Assessment"
+decision_date = "2020-11-20"
+
+[claims.trail]
+document = 6825
+slot = 1
+reference = "#10033680"
+title = "Supply of all labour, equipment and materials necessary for the construction of Highland Creek trail as part of The Meadoway Project"
+decision_date = "2021-02-03"
+posted_date = "2020-07-23"
+closed_date = "2020-12-21"
+bids = [
+    ["McPherson-Andrews Contracting Ltd.","$ 2,147,591"],
+    ["CSL Group Ltd.","$ 2,227,646"],
+    ["Loc-Pave Construction","$ 2,403,994"],
+    ["Metric Contracting Services Corporation","$ 2,492,280"],
+    ["Bronte Construction Ltd.","$ 2,620,764"],
+    ["Dynex Construction Inc.","$ 3,108,169"],
+]
+awards = [
+    ["McPherson-Andrews Contracting Ltd.","$ 2,147,591"],
+]
+applications = ["Bronte Construction Ltd.","Clearway Construction Inc.","CSL Group Ltd.","Dynex Construction Inc.","Loc-Pave Construction Ltd.","McPherson-Andrews Contracting Ltd.","Metric Contracting Services Corporation"]
+
+[claims.trail_minutes]
+document = 7020
+slot = 1
+reference = "Contract #10033680"
+title = "Construction of Highland Creek trail as part of The Meadoway Project – Section 5"
+decision_date = "2021-02-03"
+posted_date = "2020-07-23"
+closed_date = "2020-12-21"
+repeated_table = "trail"
+
+[claims.support]
+document = 6826
+slot = 1
+reference = "10035248"
+title = "Planning and engineering consulting services in support of the Mid Humber Gap Municipal Class Environmental Assessment"
+posted_date = "2020-12-14"
+closed_date = "2021-01-22"
+bids = [
+    ["AECOM Canada Ltd."],
+    ["Aquafor Beech Ltd."],
+    ["R.J. Burnside and Associates Ltd."],
+    ["WSP Canada Ltd."],
+    ["Planmac Engineering"],
+]
+awards = [
+    ["R.J. Burnside and Associates Ltd.","$185,516.04"],
+]
+
+[claims.support_minutes]
+document = 7020
+slot = 2
+reference = "Contract No. 10035248"
+title = "Planning and engineering consulting services in support of the Mid Humber Gap Municipal Class Environmental Assessment"
+posted_date = "2020-12-14"
+closed_date = "2021-01-22"
+repeated_table = "support"
+
+[claims.subscriptions]
+document = 7129
+slot = 49
+title = "IT Research and Analysis Services"
+awards = [
+    ["Info-Tech Research Group","$92,850.00"],
+    ["Forrester Research Ltd.","$92,850.00"],
+    ["Gartner Canada Co.","$92,850.00"],
+]
+
+[claims.trail_recap]
+document = 7608
+slot = 2
+reference = "#10033680"
+title = "General contractor services for construction of the Highland Creek trail, Phase 1"
+decision_date = "2021-02-03"
+awards = [
+    ["McPherson-Andrews Contracting Ltd."],
+]
+
+[claims.it_extension]
+document = 8105
+slot = 1
+reference = "10034756"
+title = "IT Research Subscription Services"
+decision_date = "2022-02-11"
+
+[claims.it_motion]
+document = 8549
+slot = 6
+reference = "Extension of Contract No. 10034756"
+title = "IT Research and Advisory Services"
+decision_date = "2022-02-25"
+
+[claims.fence]
+document = 12376
+slot = 9
+title = "Rental of Construction Fencing 2022"
+awards = [
+    ["Modu‐Loc Fence Rentals","$ 237,288"],
+    ["Safeguard Perimeter Solutions","$ 237,288"],
+]
+
+[claims.support_2021]
+document = 12377
+slot = 45
+title = "Mid Humber Gap - Municipal Class Environmental Assessment (MCEA) — Engineering services for a Schedule B MCEA for multi-use trail"
+awards = [
+    ["R.J. Burnside & Associates Limited","$           185,516"],
+]
+
+[claims.support_2022]
+document = 14223
+slot = 38
+title = "Mid Humber Gap - Municipal Class Environmental Assessment (MCEA)"
+awards = [
+    ["R.J. BURNSIDE & ASSOCIATES LIMITED","$    185,516.04"],
+]
+
+[claims.it_2021]
+document = 12377
+slot = 98
+title = "IT Research and Analysis Services (Province of Ontario VOR) — IT consulting services"
+awards = [
+    ["Info-Tech Research Group","$92,850,00"],
+]
+
+[claims.it_2022]
+document = 14223
+slot = 108
+title = "IT Research and Analysis Services (Province of Ontario VOR)"
+awards = [
+    ["Info-Tech Research Group","$     92,850.00"],
+    ["Forrester Research Ltd.","$     92,850.00"],
+    ["Gartner Canada Co.","$     92,850.00"],
+]
+
+[claims.fence_extension]
+document = 14998
+slot = 1
+reference = "10036565"
+title = "Construction Fence VOR Value Extension"
+
+[claims.propane]
+document = 19420
+slot = 1
+reference = "RFP No. 10043769"
+title = "Adoption of Provincial Vendor of Record Arrangement Tender 15492 for Supply and Delivery of Bulk Propane"
+decision_date = "2025-10-10"
+
+[claims.propane_committee]
+document = 19465
+slot = 1
+reference = "Tender 15492"
+title = "Supply of bulk propane"
+decision_date = "2025-10-10"
+
+[claims.propane_motion]
+document = 19544
+slot = 3
+reference = "Province of Ontario VOR Tender 15492"
+title = "Supply of bulk propane"
+decision_date = "2025-10-24"
+
+[claims.fleet]
+document = 20707
+slot = 1
+reference = "Tender 20997"
+title = "Provincial Vendor of Record Arrangement for Category 1 – General Fleet Management Services"
+decision_date = "2026-06-26"
+
+[claims.fleet_motion]
+document = 20757
+slot = 3
+reference = "20997"
+title = "Category 1 – General Fleet Management Services"
+decision_date = "2026-06-26"
+
+[claims.trucks]
+document = 19429
+slot = 1
+reference = "RFQ No. 10042722-01"
+title = "Supply, Delivery, and Licensing of Class 2a Hybrid Electric Trucks"
+decision_date = "2025-10-10"
+bids = [
+    ["Fines Ford Lincoln Sales and Service Ltd.","$309,026.25"],
+    ["Blue Mountain Chrysler","$323,501.00"],
+    ["2281610 Ontario Inc. (as Downtown Autogroup o/a Ford Downtown / Lincoln Downtown)","$598,341.00"],
+]
+awards = [
+    ["Fines Ford Lincoln Sales and Service Ltd.","$309,026.25"],
+]
+
+[claims.trucks_committee]
+document = 19465
+slot = 2
+reference = "10042722-01"
+title = "Supply, Delivery, and Licensing of Class 2a Hybrid Electric Trucks"
+decision_date = "2025-10-10"
+bids = [
+    ["Fines Ford Lincoln Sales and Service Ltd","$309,026.25"],
+]
+awards = [
+    ["Fines Ford Lincoln Sales and Service Ltd","$309,026.25"],
+]
+
+[claims.trucks_bundle]
+document = 19466
+slot = 2
+reference = "RFQ No. 10042722-01"
+title = "Supply, Delivery, and Licensing of Class 2a Hybrid Electric Trucks"
+decision_date = "2025-10-10"
+repeated_table = "trucks"
+
+[claims.trucks_motion]
+document = 19544
+slot = 4
+reference = "RFQ No. 10042722-01"
+title = "Supply, Delivery, and Licensing of Class 2a Hybrid Electric Trucks"
+decision_date = "2025-10-24"
+awards = [
+    ["Fines Ford Lincoln Sales and Service Ltd","$309,026.25"],
+]

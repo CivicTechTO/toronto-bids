@@ -476,11 +476,16 @@ def _check_plain_rebuild(conn, source):
                 )
 
 
-def _agency_review(corpus, conn, rows, buyer_id):
+def _agency_review(corpus, conn, rows, solicitations, buyer_id):
     """Pair each document review with its post-rebuild solicitation corrections."""
     from toronto_bids.sources import (
-        ep_review, tchc_review, tpa_review, tpl_review, tpsb_review, ttc_tmmis_review, zoo_review,
+        ep_review, tchc_review, tpa_review, tpl_review, tpsb_review, trca_decisions, trca_review, ttc_tmmis_review, zoo_review,
     )
+
+    if corpus == "trca":
+        decisions = trca_decisions.Review(conn, rows)
+        return (partial(trca_review.review_contracts, conn=conn, decisions=decisions),
+                partial(trca_review.cleanup_solicitations, solicitations=solicitations, rows=rows, decisions=decisions))
 
     available = _report_check(conn, corpus, rows, buyer_id) if corpus in ("tchc", "zoo", "ep", "ttc_tmmis") else None
     reviews = {
@@ -499,18 +504,6 @@ def _agency_review(corpus, conn, rows, buyer_id):
 
     if rows:
         _check_plain_rebuild(conn, _CORPUS_SOURCE[corpus])
-    # The Black Creek filter removes duplicate information reports only.
-    if corpus == "trca":
-        from toronto_bids.sources.trca_black_creek import Review
-
-        creek = Review()
-
-        def apply(row, contracts):
-            creek.apply(row, contracts)
-            return contracts
-
-        return apply, creek.cleanup
-
     return None, None
 
 
@@ -597,12 +590,14 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
     contracts_skipped = 0
     cleanup = None
     removed = {"agency_bid": [], "agency_award": []}
+    annual_costs = None
+    procurements = None
 
     if corpus in _CORPUS_BUYER_SLUG:
         from toronto_bids.linking.agency_reference import normalize_agency_reference, report_reference
 
         buyer_slug = _CORPUS_BUYER_SLUG[corpus]
-        review, cleanup = _agency_review(corpus, conn, rows, buyer_id)
+        review, cleanup = _agency_review(corpus, conn, rows, solicitations, buyer_id)
         for row in rows:
             supplemental = isinstance(row, dict) and (row.get("_tpl_history") or row.get("_zoo_history"))
             contracts = [] if supplemental else cached_contracts(row)
@@ -687,6 +682,13 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
             from toronto_bids.sources.zoo_review import unnamed_solicitations
 
             solicitations.extend(unnamed_solicitations(conn, buyer_id, rows, solicitations))
+        if corpus == "trca" and buyer_id is not None:
+            from toronto_bids.sources import trca_costs, trca_humber_bay, trca_procurements
+
+            trca_humber_bay.add_tender(conn, buyer_id, solicitations, bids, awards)
+            annual_costs = trca_costs.Review(conn, buyer_id, rows, awards)
+            annual_costs.filter_rows(solicitations, bids, awards)
+            procurements = trca_procurements.Review(conn, buyer_id, rows, solicitations, bids, awards)
         rebuilt = [("agency_bid", bids), ("agency_award", awards)]
 
     elif corpus in ("award_summary", "committee"):
@@ -744,11 +746,17 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
                 log(f"  backfill {corpus}: nothing derived for {table}, skipping general sweep")
         for r in solicitations:
             upsert_row(conn, r, overwrite=False)
-        # A completed TPA summary can withdraw a previously reviewed scan.
+        # An expression of interest with zero responses can still identify a
+        # TRCA solicitation. Its reviewed minutes need no derived supplier rows.
+        # A completed TPA summary can also withdraw a previously reviewed scan.
         if (cleanup and buyer_id is not None
                 and (solicitations or any(removed.values()) or corpus == "tpl"
                      or (corpus in ("trca", "tpa") and rows))):
             cleanup(conn, buyer_id)
+        if annual_costs:
+            annual_costs.cleanup(conn, buyer_id, remove_existing=not awards)
+        if procurements:
+            procurements.cleanup(conn, buyer_id, bids, awards)
         if solicitations:
             from toronto_bids.linking.agency_portal import apply_reviewed_links
 

@@ -1,0 +1,310 @@
+# Verified Board titles only. These entries supply no link to a portal notice.
+# The picnic shelter award and portal notice disagree on the closing date.
+
+[[titles]]
+native_ref = "10039976"
+title = "Supply and installation of 6 picnic shelters"
+stale_title = "ACQUISITION FROM CLAREMONT DEVELOPMENT INC. Greenspace Acquisition Project 2021 – 2030. Flood Plain and Conservation Component, Duffins Creek Watershed Claremont Development Inc. (CFN 69352)"
+closing_date = "2023-07-29"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=14830"
+sha256 = "2e7695051bede23b83ca45d9cb1052a8b879e6c61a16056361c44a5c43a366da"
+
+# The original Board projection sometimes kept a neighbouring agenda heading.
+# alternate_title is the exact broader heading on an empty rebuild. A missing
+# close is verified separately in the three undated contract reports.
+
+[[titles]]
+native_ref = "10003898"
+title = "End-User Computing Devices and Services"
+stale_title = "GTA West Highway and Transit Corridor Study – Toronto and Region Conservation Authority Request for Voluntary Project Review"
+missing_date = true
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7884"
+sha256 = "57452d37598535b65aba5795aba3d7f945c56ab583f7344703a8dfec3fd03357"
+
+[[titles]]
+native_ref = "10009033"
+title = "Black Creek at Rockcliffe Special Policy Area (SPA) Flood Remediation and Transportation Feasibility Study"
+stale_title = "Message for you as Toronto and Region Conservation Authority (TRCA)"
+closing_date = "2019-04-08"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=4648"
+sha256 = "e6e5c2c4070ec16527b163ff09948e687d33d26606213d8d6b5d251b94f81267"
+
+[[titles]]
+native_ref = "10009657"
+title = "Glen Haffy Conservation Area Hydro Service Replacement Project"
+stale_title = "TRCA INVESTMENT MANAGEMENT STRATEGY Proposed updates to align with partner municipalities"
+closing_date = "2019-04-04"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=4746"
+sha256 = "db27e4bca9e68e6489bdeb5e8411a60044be0c0f862bd1dfeef14e2a627b1560"
+
+[[titles]]
+native_ref = "10020114"
+title = "Facility management services for TRCA’s new administrative office building"
+stale_title = "Message for you as Toronto and Region Conservation Authority (TRCA)"
+closing_date = "2019-03-13"
+report_url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4623"
+sha256 = "57c0fab49e2d022e3981bba0ea948133fb2d5fa4600e2aba85f5bfdc9e1bd4bd"
+
+[[titles]]
+native_ref = "10021054"
+title = "supply and delivery of various aggregates for TRCA restoration and construction projects"
+stale_title = "TRCA INVESTMENT MANAGEMENT STRATEGY Proposed updates to align with partner municipalities"
+closing_date = "2019-05-21"
+report_url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4833"
+sha256 = "ce28927dacadf3bb4a9f9cf3f6bb2cb51d88098cb92ef7666f8c8537efa0b461"
+
+[[titles]]
+native_ref = "10022885"
+title = "Supply and delivery of large volumes of various plant materials for TRCA restoration and environmental initiatives"
+stale_title = "Aquatic Park Sailing Club Lease Renewal at Tommy Thompson Park"
+closing_date = "2020-03-03"
+report_url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5859"
+sha256 = "d16757b23ca761888890cb432437657a03461f613c71c3d66dfa6e283594dca8"
+
+[[titles]]
+native_ref = "10033027"
+title = "Heritage restoration work at Black Creek Pioneer Village"
+stale_title = "REQUEST FOR DISPOSAL OF TORONTO AND REGION CONSERVATION AUTHORITY OWNED LAND Former Tompion Limited Property, City of Markham, Regional Municipality of York, Rouge River Watershed (CFN 61935)"
+closing_date = "2020-08-21"
+report_url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6721"
+sha256 = "b8d6da423054823883b42cdd63c137223827be7fd8b57bd675b68ea9dc71ae8d"
+
+[[titles]]
+native_ref = "10034734"
+title = "Detailed Design of the Brimley Road South Multi-Use Trail"
+stale_title = "GTA West Highway and Transit Corridor Study – Toronto and Region Conservation Authority Request for Voluntary Project Review"
+closing_date = "2020-07-23"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6212"
+sha256 = "79d100b314bcf29dd18678d142da05d9a06230e4ddda62730370e8434b332606"
+
+[[titles]]
+native_ref = "10034817"
+title = "Detailed Design of the West Segment Shoreline and Multi-Use Trail"
+stale_title = "GTA West Highway and Transit Corridor Study – Toronto and Region Conservation Authority Request for Voluntary Project Review"
+closing_date = "2020-09-04"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6212"
+sha256 = "79d100b314bcf29dd18678d142da05d9a06230e4ddda62730370e8434b332606"
+
+[[titles]]
+native_ref = "10035223"
+title = "Supply and Delivery of 30,600 tonnes of 100-700 mm Core Stone"
+stale_title = "REQUEST FOR DISPOSAL OF TORONTO AND REGION CONSERVATION AUTHORITY OWNED LAND Former Tompion Limited Property, City of Markham, Regional Municipality of York, Rouge River Watershed (CFN 61935)"
+closing_date = "2020-11-30"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6652"
+sha256 = "61b3a7ecdc2da2506cb04f0d02bba80ae6af783ece764ab3f7ae8f0f77345258"
+
+[[titles]]
+native_ref = "10035225"
+title = "Supply and Delivery of 35,300 tonnes of 4 - 6 tonne Armour Stone"
+stale_title = "REQUEST FOR DISPOSAL OF TORONTO AND REGION CONSERVATION AUTHORITY OWNED LAND Former Tompion Limited Property, City of Markham, Regional Municipality of York, Rouge River Watershed (CFN 61935)"
+closing_date = "2020-11-30"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6652"
+sha256 = "61b3a7ecdc2da2506cb04f0d02bba80ae6af783ece764ab3f7ae8f0f77345258"
+
+[[titles]]
+native_ref = "10035552"
+title = "Supply and delivery of various erosion and sediment control materials"
+stale_title = "APPROVAL TO ENTER INTO DISCUSSIONS WITH PARKS CANADA AND INITIATE REQUIRED PUBLIC CONSULTATION ON POTENTIAL TRCA LANDS TO BE INCLUDED IN AN EXPANDED ROUGE NATIONAL URBAN PARK IN DURHAM REGION Approval to enter into discussions for conveyance of certain Toronto and Region Conservation Authority-owned lands, in the municipalities of Uxbridge and Pickering, for inclusion in a potential future expansion of the Rouge National Urban Park (CFN 46156)"
+closing_date = "2021-02-04"
+report_url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7021"
+sha256 = "8b8793ac3ad7d576424bf6f28fed40f90fe5cf6930b56587a282829c53e7b196"
+
+[[titles]]
+native_ref = "10035681"
+title = "Supply and delivery of various aggregates"
+stale_title = "REQUEST FOR TENDER FOR GERMAN MILLS SETTLERS PARK SANITARY INFRASTRUCTURE PROTECTION PROJECT – SITES 2/3 RFT No. 10036918"
+closing_date = "2021-04-05"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7302"
+sha256 = "c39c349f7dcfe4cec9af0ae876eaea13fb459c554818f74549a9bf38af310e60"
+
+[[titles]]
+native_ref = "10035844"
+title = "supply and delivery of 100-200mm Cobble Stone Material to Jim Tovey Lakeview Conservation Area Project"
+stale_title = "Regulatory proposals (Phase 1) under the Conservation Authorities Act (ERO #019-2986)"
+closing_date = "2021-04-14"
+report_url = "https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7569"
+sha256 = "ecb1dd2a56b21755472fe4ca02bcdcc766987e45f68ba9f8d5a05a0a028c6626"
+
+[[titles]]
+native_ref = "10036543"
+title = "Design-Build services for the 193–195 Hudson Drive Slope Stabilization Project"
+stale_title = "2022 UNFUNDED PRIORITIES"
+closing_date = "2022-01-14"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10702"
+sha256 = "926232dac6f0be73c7a71429755b39a51f744f12c3d88e711f6af7b6b311b4ba"
+
+[[titles]]
+native_ref = "10036684"
+title = "Supply and delivery of liquid fuels"
+stale_title = "DELEGATED AUTHORITY TO AWARD VENDOR OF RECORD (VOR) ARRANGEMENT FOR RENTAL OF CONSTRUCTION EQUIPMENT RFP No. 10037819"
+closing_date = "2021-10-05"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7883"
+sha256 = "2deb0c920a23fbc648e69415dd3dc03e384611c2595386d12b2ef2501e112c1e"
+
+[[titles]]
+native_ref = "10036710"
+title = "Brock North Phase II Restoration Soil Placement"
+stale_title = "GTA West Highway and Transit Corridor Study – Toronto and Region Conservation Authority Request for Voluntary Project Review"
+closing_date = "2021-10-29"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7977"
+sha256 = "19c8238aa569868c8cc5684a3c2027d1173181a0beca36bbacc2ddc26756a75a"
+
+[[titles]]
+native_ref = "10037083"
+title = "Gaffney Park Erosion Control and Drainage Project"
+stale_title = "2022 UNFUNDED PRIORITIES"
+alternate_title = "Gaffney Park Erosion Control and Drainage Project, City of Toronto"
+closing_date = "2022-04-08"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10697"
+sha256 = "fc37fa888a210664b1557e5acd97d98dc6cb496a1978f0cb3def06eaa8bbad5e"
+
+[[titles]]
+native_ref = "10037120"
+title = "Vendors of Record arrangement for marketing sign production services"
+stale_title = "REQUEST FOR TENDER FOR GERMAN MILLS SETTLERS PARK SANITARY INFRASTRUCTURE PROTECTION PROJECT – SITES 2/3 RFT No. 10036918"
+closing_date = "2022-02-01"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8633"
+sha256 = "728959911c0da1b79e6b5e3b1d36aa24c3e7afbf5214f664ecec9e3b31b489f5"
+
+[[titles]]
+native_ref = "10037151"
+title = "Detail Designs for Colonel Samuel Smith Park Major Maintenance Project"
+stale_title = "Executive Committee June 10, 2022 Agenda Item 7.5 - Uxbridge Trail Sustainability Fund and Paid Parking at TRCA Trail Heads"
+closing_date = "2022-04-14"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10842"
+sha256 = "846e6b628ed34b3b8de3a03948e744aa44d0ac9aca7c49736f5ddd5dcc54bedd"
+
+[[titles]]
+native_ref = "10037158"
+title = "Supply and delivery of various printing materials and marketing printing services"
+stale_title = "REQUEST FOR TENDER FOR GERMAN MILLS SETTLERS PARK SANITARY INFRASTRUCTURE PROTECTION PROJECT – SITES 2/3 RFT No. 10036918"
+closing_date = "2022-02-01"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8632"
+sha256 = "9966f99703d42628fd9f8ae62acb66344bc0762634162714fb080bbf07db2014"
+
+[[titles]]
+native_ref = "10037330"
+title = "Supply and Delivery of 6,300 tonnes of 2 – 4 tonne Non-Stackable Armour Stone"
+stale_title = "2022 UNFUNDED PRIORITIES"
+alternate_title = "Supply and delivery of various armour stone and rip rap for Humber Bay Park East Revetment Project"
+closing_date = "2022-03-30"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10689"
+sha256 = "e96dbdaf2cbfb442d0468ab43d6c8cffdc7ac9a56d197dbb369e2d98ad80493d"
+
+[[titles]]
+native_ref = "10037331"
+title = "Supply and Delivery of 2,350 tonnes of 3 – 5 Tonne Stackable Armour Stone"
+stale_title = "2022 UNFUNDED PRIORITIES"
+alternate_title = "Supply and delivery of various armour stone and rip rap for Humber Bay Park East Revetment Project"
+closing_date = "2022-03-30"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10689"
+sha256 = "e96dbdaf2cbfb442d0468ab43d6c8cffdc7ac9a56d197dbb369e2d98ad80493d"
+
+[[titles]]
+native_ref = "10037333"
+title = "Supply and Delivery of 4,700 tonnes of 300mm to 600mm Rip Rap"
+stale_title = "2022 UNFUNDED PRIORITIES"
+alternate_title = "Supply and delivery of various armour stone and rip rap for Humber Bay Park East Revetment Project"
+closing_date = "2022-03-30"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10689"
+sha256 = "e96dbdaf2cbfb442d0468ab43d6c8cffdc7ac9a56d197dbb369e2d98ad80493d"
+
+[[titles]]
+native_ref = "10037422"
+title = "Supply and Delivery of 4,600 tonnes of 3 – 5 tonne Non-Stackable Armour Stone"
+stale_title = "2022 UNFUNDED PRIORITIES"
+alternate_title = "Supply and delivery of various armour stone and rip rap for Humber Bay Park East Revetment Project"
+closing_date = "2022-03-30"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10689"
+sha256 = "e96dbdaf2cbfb442d0468ab43d6c8cffdc7ac9a56d197dbb369e2d98ad80493d"
+
+[[titles]]
+native_ref = "10037473"
+title = "Supply and installation of audio-visual equipment for the New Administration Building Project"
+stale_title = "PEOPLE FIRST DIVERSITY, EQUITY, AND INCLUSION STRATEGIC PLAYBOOK"
+closing_date = "2022-04-06"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10732"
+sha256 = "2a668f25b29538b96ad58055ae953feeeb7b9daafa35b597de0c438ff5d4d084"
+
+[[titles]]
+native_ref = "10037622"
+title = "Supply and Delivery of 3,500 tonnes of 0.2 - 0.5 tonne piece armourstone"
+stale_title = "Executive Committee June 10, 2022 Agenda Item 7.5 - Uxbridge Trail Sustainability Fund and Paid Parking at TRCA Trail Heads"
+closing_date = "2022-05-04"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10868"
+sha256 = "9f3e2a716805145840f5d2d7a2d0fffb0bc49b66586aa676f346fece04704838"
+
+[[titles]]
+native_ref = "10037623"
+title = "Supply and Delivery of 3,850 tonnes of 2 – 5 tonne piece non-stackable armourstone"
+stale_title = "Executive Committee June 10, 2022 Agenda Item 7.5 - Uxbridge Trail Sustainability Fund and Paid Parking at TRCA Trail Heads"
+closing_date = "2022-05-04"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10868"
+sha256 = "9f3e2a716805145840f5d2d7a2d0fffb0bc49b66586aa676f346fece04704838"
+
+[[titles]]
+native_ref = "10037624"
+title = "Supply and Delivery of 8,750 tonnes of 3 – 5 tonne piece non-stackable armourstone"
+stale_title = "Executive Committee June 10, 2022 Agenda Item 7.5 - Uxbridge Trail Sustainability Fund and Paid Parking at TRCA Trail Heads"
+closing_date = "2022-05-04"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10868"
+sha256 = "9f3e2a716805145840f5d2d7a2d0fffb0bc49b66586aa676f346fece04704838"
+
+[[titles]]
+native_ref = "10037627"
+title = "Supply and Delivery of 13,800 tonnes of 100 - 200mm Cobble Stone"
+stale_title = "Executive Committee June 10, 2022 Agenda Item 7.5 - Uxbridge Trail Sustainability Fund and Paid Parking at TRCA Trail Heads"
+closing_date = "2022-05-04"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10868"
+sha256 = "9f3e2a716805145840f5d2d7a2d0fffb0bc49b66586aa676f346fece04704838"
+
+[[titles]]
+native_ref = "10037684"
+title = "Coatsworth Cut Channel Dredging Project (City of Toronto)"
+stale_title = "2022 UNFUNDED PRIORITIES"
+alternate_title = "Coatsworth Cut Dredging Project (City of Toronto)"
+closing_date = "2022-04-28"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=10719"
+sha256 = "a54fc8cccb3f47f80779b0858f9d68824d87068f1f00bc86dc2ffb31f86bd9ff"
+
+[[titles]]
+native_ref = "10039817"
+title = "Design-Build services for 150 Kilgour Road Stormwater Outfall Remediation Project"
+stale_title = "ACQUISITION FROM 77 WOODSTREAM INC., CITY OF VAUGHAN Greenspace Acquisition Project 2021 – 2030. Flood Plain and Conservation Component, Humber River Watershed, 77 Woodstream Boulevard, City of Vaughan (CFN 69686)"
+closing_date = "2023-08-29"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=15441"
+sha256 = "3acc10eb523f4071cd7e3911ecfc8541afed108522e4bd1f4c28e84987cdd92a"
+
+[[titles]]
+native_ref = "10040440"
+title = "The Meadoway Multi-Use Trail - Implementation of Section 3, Toronto"
+stale_title = "VENDOR OF RECORD ARRANGEMENT FOR SUPPLY AND DELIVERY OF CUSTODIAL AND JANITORIAL SUPPLIES, EQUIPMENT AND RELATED SERVICES RFP No. 10042522"
+alternate_title = "The Meadoway Multi-Use Trail- Implementation of Section 3"
+closing_date = "2024-11-26"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=18302"
+sha256 = "b04a56bb470890966b2acd7c4cf556725d26a5e33ec343682453d56f7b485f8b"
+
+[[titles]]
+native_ref = "10040463"
+title = "Access Upgrades - Lower Don Trail Phase 4"
+stale_title = "2024 BUDGET APPROVAL"
+closing_date = "2024-01-22"
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=16296"
+sha256 = "2bf0845b21707ac1f77e8782618169a61fba36a8570001d90261a3de4b20f21c"
+
+[[titles]]
+native_ref = "10041619"
+title = "Rental of temporary construction fence for the Centennial Park Restoration Project"
+stale_title = "AWARD OF REQUEST FOR TENDER FOR CONTRACT 10043246 - ALLAN KERBEL PARK (EMS926) HAZARD PROTECTION PROJECT, CITY OF BRAMPTON RFT No. 10043246"
+alternate_title = "Centennial Park Restoration Project"
+missing_date = true
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19255"
+sha256 = "ff09e4f3653b43101a1e1cadb0ec4de148314390eb0e808205024af88ea8ba9c"
+
+[[titles]]
+native_ref = "10042472"
+title = "Earl Bales Stormwater Management Pond Maintenance Project"
+stale_title = "AWARD OF REQUEST FOR TENDER FOR CONTRACT 10043246 - ALLAN KERBEL PARK (EMS926) HAZARD PROTECTION PROJECT, CITY OF BRAMPTON RFT No. 10043246"
+missing_date = true
+report_url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19243"
+sha256 = "425749de66fdf1be7290245e592fec8af812712af20d9bda81b67042b1510f9d"

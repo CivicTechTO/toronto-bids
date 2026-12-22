@@ -1,0 +1,323 @@
+# TRCA rosters, a provincial arrangement and an associated single-supplier decision. IDs identify eSCRIBE documents by SHA-256.
+# Additional documents repeat the selection or authorize an extension.
+# An index identifies an exact minutes item, one-based in the cache.
+
+[documents]
+5303 = "894429bb9596ba6bddef89dde8c313313f530cc28bbaefc8bd6988e9d520caa3"
+5341 = "7a7fb96ca0a6b9cc5dce499cb09118c4bc1668531bed0eb58e942fbae80c2db8"
+5426 = "45ceef327aecfaae04d4d0e50d0a38f674273d943df2bba8426e5608d5b0c254"
+5460 = "53786a7d4a8e069e347985e5fe1063d122c38b6eb627da200b6c1ba9d70f870b"
+5721 = "5a336d040b3a00b637a53d0c4490c6cb8e919e6af567b268ddd99d60ec93c870"
+5859 = "d16757b23ca761888890cb432437657a03461f613c71c3d66dfa6e283594dca8"
+16589 = "a18c0d9cae229fa3808b49b0f18f516292994b06631ed2c3026226df0b585138"
+19635 = "d4f9945120745fe932b5eaab80093b1300653849d50527ea4344d60c8c6074c9"
+19889 = "011b8c373ec08a00b9e8de632a9f87c3c299862ae5fd10d3e9c17c3946928502"
+16588 = "4f5a6d89fede8c5cf4aecafe56cb8f81ffbd276343f6c0aa2e8d5284be9895fd"
+16635 = "66a06a99936f7872b271e8abfd2d5d7b854ae8b86f5e7deff722c7c46092a773"
+18739 = "f95f7e82351ec3ef5b7adcacfb9c9787c7ec754648cc1ea865567678ee251989"
+18856 = "fd0668c6660340401dfc997ea5a34ab76a85da269b093677b3edbc3dcba87ba5"
+18973 = "ebf94119603014ef19af24e842d6256347fab5050b70e1de18aafb1d8b059a55"
+19018 = "a00961d95202ffc4181e7b5afcd4aa84b556c44688a1503eb13fdedebbee938f"
+19377 = "eb0af5b235d483ace065d03a18479fe54b3b2f81220f2c0b91811570cf8f9a3f"
+19468 = "53b64d7af39543239b9c54e33489e01612454c197562c9b9d57206ce5c9d29ff"
+19648 = "0a4830a01e7e676463e49c42e9a2da52a1dca2e62db0fffbc10a12337c8aa79d"
+19726 = "388c298280c6fea08c97dfb03137a3445246ce4f9f21fbee165b68889c18838a"
+19774 = "7c5380d50fe3ed993585ca0d09526b47dbd50d079fa0c13ae02f62b07ad4444d"
+19843 = "a09f28213f9b5f25424847fcb63a9e861c384278fa03b0aaecb3ebe29abc1a41"
+19880 = "bdbed2ffedba37ddae3474e28724c35a7bd0b30e4d162588ca709f996f5f55ca"
+19982 = "afa722738fe02481f0e95b50a322071588d32c428fb968be526d6517de52d00b"
+20166 = "a522175e59305ca4c64697fe1edc8c863e135fd4e3cee384a5a8bc88e6b5f6e3"
+20175 = "0fabd5e528f7d392638e7e9d29977a0ee87af393093a9d5611c77b126ef7415e"
+20220 = "f1a0bd036a5e1ac34d5a62a07a84acdac3463a08e00487d860b5d3561b0d8263"
+20458 = "43373b75d801a2598a8ac529854272a361a587c9278db75bf3922378c5dfc3c1"
+20488 = "551b04e7149f6a9b45d3fb4e022a13942ee48de0baf8514ad7f80f3aff042e94"
+20600 = "e56cb37cbf83720815163b7362d90c952991807e68b9ab5fa66470ed286e0098"
+20665 = "506d572f33c144f1d6a294b28c02bebd052f33c48763f74df3a43621f55e6795"
+20666 = "4bebfa0dc63bd7ce042fea0f5927ebadc3ec4f227be323f96208ebc7b833d45d"
+20757 = "37ad62d1ab2238fd375ce1cd8954cf8105f36675c01b1d5439b4eba33fe1c407"
+
+[[rosters]]
+reference = "10040929"
+report = 16588
+minutes = 16635
+resolution = "A81/24"
+date = "2024-05-24"
+additional = [19468, 19377, 20488, 20458]
+index = 1
+minutes_title = "Rental of construction equipment"
+ceilings = ["$1,125,000", "$1,600,000.00"]
+names = [
+    "Atlas Dewatering Corporation",
+    "Battlefield Equipment Rentals (Division of Toromont Industries Ltd.)",
+    "Cooper Equipment Rentals",
+    "Matthews Equipment Limited O/A Herc Rentals",
+    "United Rentals of Canada, Inc.",
+]
+
+[[rosters]]
+reference = "10042141"
+report = 20175
+minutes = 20220
+resolution = "A56/26"
+ceilings = ["$230,500.00"]
+names = [
+    "Chantler's Environmental Services Ltd.",
+    "Super Save Toilet Rentals Inc.",
+    "Nature's Call",
+    "Jack Pot Portable Sanitation",
+]
+
+[[rosters]]
+reference = "10042692"
+report = 18739
+minutes = 18856
+resolution = "A55/25"
+date = "2025-04-25"
+index = 1
+minutes_title = "Supply and delivery of erosion and sediment control materials"
+ceilings = ["$950,000"]
+names = [
+    "Devron Sales Limited",
+    "Erosion Solutions Ltd",
+    "Organic Express Inc.",
+    "Terrafix Geosynthetics Inc.",
+    "Titan Environmental Containment Ltd.",
+]
+
+[[rosters]]
+reference = "10042823"
+report = 18973
+minutes = 19018
+resolution = "A68/25"
+date = "2025-05-23"
+index = 2
+minutes_title = "Supply and delivery of various aggregates"
+ceilings = ["$10,400,000"]
+names = [
+    "Brock Aggregates Inc.",
+    "Dufferin Aggregates, division of CRH Canada",
+    "1035477 Ontario Ltd. o/a Glenn Windrem Trucking",
+    "827133 Ontario Ltd. o/a Rock to Shore",
+    "Miller Aggregates, a Division of Miller Paving Limited",
+    "Stonescape Ontario Inc",
+    "Strada Aggregates",
+    "Van Beek’s Landscape Supply Ltd.",
+]
+
+[[rosters]]
+reference = "10043400"
+report = 19648
+minutes = 19726
+resolution = "A153/25"
+date = "2025-11-28"
+unnamed = true
+ceilings = ["$836,982.10"]
+names = [
+    "Altis Human Resources Inc.",
+    "Maplesoft Consulting",
+    "Olade Consulting Inc.",
+]
+
+[[rosters]]
+reference = "10043668"
+report = 19880
+minutes = 19982
+resolution = "A18/26"
+date = "2026-01-30"
+additional = [19774, 19843]
+ceilings = ["$205,000"]
+names = [
+    "Nor-Line Plumbing & Mechanical Ltd.",
+    "Firenza Heating & Plumbing Ltd.",
+    "Glen the Plumber",
+    "Active Mechanical o/b 1246175 Ontario Limited",
+]
+
+[[rosters]]
+reference = "10043669"
+report = 19880
+minutes = 19982
+resolution = "A18/26"
+date = "2026-01-30"
+additional = [19774, 19843]
+ceilings = ["$205,000"]
+names = [
+    "Salson Electric Limited",
+    "Bolton Electric Company Incorporated",
+    "PowerLink Solutions Inc.",
+    "RPM Industrial Inc.",
+]
+
+[[rosters]]
+reference = "10043670"
+report = 19880
+minutes = 19982
+resolution = "A18/26"
+date = "2026-01-30"
+additional = [19774, 19843]
+ceilings = ["$205,000"]
+names = [
+    "Nor-Line Plumbing & Mechanical Ltd.",
+    "TRI-Air Systems Ltd.",
+    "Bird Infrastructure Ltd.",
+    "Dexterra Group Inc.",
+]
+
+[[rosters]]
+reference = "10043803"
+report = 20166
+minutes = 20220
+resolution = "A53/26"
+date = "2026-04-24"
+index = 1
+minutes_title = "Supply and delivery of various plant materials for the 2026-2031 planting seasons"
+ceilings = ["$5,750,000.00"]
+names = [
+    "Hortico Nurseries Inc.",
+    "Neil Vanderkruk Holdings Inc.",
+    "Harbers Greenhouses and Forestry Inc.",
+    "Dutchmaster Nurseries Ltd.",
+    "Verbinnen’s Nursery Ltd.",
+    "Grow Wild! Native Plant Nursery",
+    "Ontario Inc.",
+    "Pine Needle Farms Inc.",
+    "Hillen Nursery Ltd.",
+]
+
+[[rosters]]
+reference = "10044658"
+report = 20666
+minutes = 20757
+resolution = "A113/26"
+date = "2026-06-26"
+additional = [20600, 20665]
+ceilings = ["$395,000"]
+names = [
+    "Icon Digital Productions Inc",
+    "ARC Document Solutions Canada",
+    "Everest Signs",
+]
+
+[[rosters]]
+reference = "10043863"
+report = 19635
+minutes = 19726
+resolution = "A148/25"
+date = "2025-11-28"
+index = 1
+minutes_title = "Rental of construction fence"
+raw_reference = "RFQ No. 10043863 / contract No. 10043792"
+title = "Rental and installation of construction fencing"
+posted = "2025-10-10"
+closed = "2025-10-27"
+ceilings = ["$875,700"]
+names = [
+    "Sunbelt Rentals of Canada",
+    "Super Save Group of Companies",
+]
+
+[[rosters]]
+reference = "10042179"
+report = 19889
+minutes = 19982
+resolution = "A9/26"
+date = "2026-01-30"
+index = 1
+minutes_title = "Invasive plant management services 2026-2028"
+minutes_reference = "unknown"
+raw_reference = "RFP No. 10042179 / contract No. 10040929"
+title = "Invasive plant management services 2026-2028"
+posted = "2025-10-02"
+closed = "2025-10-28"
+ceilings = ["$1,035,000"]
+names = [
+    "Aerodrome International Maintenance Inc.",
+    "Brinkman Reforestation Ltd.",
+    "Enviro Spray Land and Aquatic",
+    "Invasive Phragmites Control Centre Inc.",
+    "R. Leuschner Spraying Ltd.",
+    "Restoration Artists",
+    "Spectrum Resource Group Inc.",
+    "Sustainable Roots Ecological Restoration Inc.",
+]
+
+[workwear]
+reference = "RFP NO. 100041036"
+report = 16589
+minutes = 16635
+resolution = "A82/24"
+date = "2024-05-24"
+index = 2
+minutes_title = "Supply & delivery of staff work wear"
+minutes_reference = "RFP 100041036"
+raw_reference = "RFP No. 100041036"
+title = "Supply and delivery of staff work wear"
+posted = "2024-03-20"
+closed = "2024-04-12"
+ceilings = ["$268,523.91"]
+approved_amount = "$268,523.91"
+names = [
+    "FM Embroidery",
+]
+
+# Ontario selected these vendors. B132/19 only adopts its arrangement.
+[vehicles]
+names = [
+    "FCA Canada Inc.",
+    "General Motors of Canada Company",
+    "Kia Canada Inc.",
+    "Mitsubishi Motor Sales of Canada Inc.",
+    "Volkswagen Group Canada Inc.",
+    "Toyota Canada Inc.",
+    "Nissan Canada Inc.",
+    "Ford Motor Company of Canada, Limited",
+    "Darta Enterprises Inc.",
+    "G.W. Anglin Manufacturing Inc.",
+]
+
+[vehicles.reports.5303]
+reference = "RFP No. 10022400 / OSS-00634452"
+title = "Adoption of Province of Ontario Vendor of Record arrangement OSS-00634452 Vehicle Acquisitions and Upfitting"
+
+[vehicles.reports.5341]
+reference = "OSS-00634452; RFP No. 10022400"
+title = "Vehicle Acquisitions and Upfitting"
+
+[vehicles.reports.5426]
+reference = "OSS-00634452 / RFP No. 10022400"
+title = "Vehicle Acquisitions and Upfitting"
+
+# A61/20, pages 30–32. The amount is projected revenue to TRCA.
+[brock]
+reference = "10033336"
+report = 5721
+minutes = 5859
+resolution = "A61/20"
+posted = "2020-04-21"
+date = "2020-05-22"
+names = ["TACC Construction Ltd"]
+ceilings = ["$1,375,000"]
+title = "Supply and placement of 250,000 cubic metres of clean surplus topsoil to restore TRCA-owned lands at Brock South"
+stale_title = "Aquatic Park Sailing Club Lease Renewal at Tommy Thompson Park"
+ranking = ["TACC Construction Ltd", "Gentile Contracting Ltd", "Roni Excavating Ltd."]
+
+# Additional empty aliases left by earlier imports. Match the original title as well.
+[[aliases]]
+document = 19635
+reference = "10043792"
+title = "VENDORS OF RECORD FOR RENTAL OF CONSTRUCTION FENCE RFQ No. 10043863"
+
+[[aliases]]
+document = 16589
+reference = "10004103"
+title = "REQUEST FOR PROPOSAL: SUPPLY & DELIVERY OF STAFF WORK WEAR RFP No. 100041036"
+
+[[aliases]]
+document = 5341
+reference = "10022400"
+title = "Vehicle Acquisitions and Upfitting"
+
+[[aliases]]
+document = 5460
+reference = "00634452"
+title = "VEHICLE ACQUISITIONS AND UPFITTING"
