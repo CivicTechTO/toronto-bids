@@ -411,6 +411,7 @@ def _reviewed_collections():
         "zoo-calls": ("toronto-zoo", zoo_calls.import_history),
         "zoo-consulting": ("toronto-zoo", zoo_consulting.import_orders),
         "waterfront": ("waterfront-toronto", waterfront_review.import_history),
+        "waterfront-rosters": ("waterfront-toronto", waterfront_review.import_rosters),
     }
 
 
