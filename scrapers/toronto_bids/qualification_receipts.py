@@ -8,7 +8,7 @@ import shutil
 from tempfile import TemporaryDirectory
 
 from toronto_bids import openai_responses
-from toronto_bids.qualification import digest, identity, load_cohort, qualification_report
+from toronto_bids.qualification import digest, identity, load_cohort, load_count_reviews, qualification_report
 from toronto_bids.qualification_candidate import (
     CANDIDATE_SCHEMA, prepare_candidate_campaign, summarize_candidate_campaign,
 )
@@ -119,7 +119,7 @@ def _restore(row, attempt, document, trial):
                    usage=raw['usage'], reason=None, charged_microdollars=charge)
 
 
-def replay(cohort_path, receipts):
+def replay(cohort_path, receipts, *, count_reviews=None):
     """Rebuild every request from its source and recompute all scores and charges."""
     cohort_path = Path(cohort_path)
     if receipts.get('responses_sha256') != identity(receipts['responses']):
@@ -132,10 +132,15 @@ def replay(cohort_path, receipts):
         local = out / 'cohort.json'
         shutil.copyfile(cohort_path, local)
         for doc in cohort['documents']:
-            for key in ('text_path', 'publication_path'):
-                if key not in doc:
-                    continue
-                path = Path(doc[key])
+            sources = [doc['text_path']]
+            if 'publication_path' in doc:
+                sources.append(doc['publication_path'])
+            for extra in doc.get('additional_evidence', []):
+                sources.append(extra['text_path'])
+                if extra.get('pdf_path'):
+                    sources.append(extra['pdf_path'])
+            for source in sources:
+                path = Path(source)
                 if path.is_absolute() or '..' in path.parts:
                     raise ValueError('Invalid source path')
                 (out / path).parent.mkdir(parents=True, exist_ok=True)
@@ -154,15 +159,18 @@ def replay(cohort_path, receipts):
             for doc, a in trial['attempts'].items():
                 _restore(next(rows), a, doc, trial)
             path.write_text(json.dumps(trial, ensure_ascii=False))
-        return summarize_candidate_campaign(out), qualification_report(local, paths)
+        return summarize_candidate_campaign(out, count_reviews=count_reviews), qualification_report(local, paths)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('cohort', type=Path)
     parser.add_argument('receipts', type=Path)
+    parser.add_argument('--reviews', type=Path, action='append',
+                        help='Show response-specific count decisions without changing qualification scores.')
     args = parser.parse_args(argv)
-    summary, report = replay(args.cohort, openai_responses.decode_json(args.receipts.read_bytes()))
+    reviews = load_count_reviews(args.reviews) if args.reviews else None
+    summary, _ = replay(args.cohort, openai_responses.decode_json(args.receipts.read_bytes()), count_reviews=reviews)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0
 

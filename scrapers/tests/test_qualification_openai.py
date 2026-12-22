@@ -26,6 +26,13 @@ def campaign(tmp_path):
             document_sha256=digest(name.encode()), review_status='reviewed',
             contracts=[], relations=[], review_notes='Negative control.',
         ))
+    # Supplemental evidence belongs to the label review, outside the model input.
+    (tmp_path / 'minutes.txt').write_text('Committee vote')
+    (tmp_path / 'minutes.pdf').write_bytes(b'held minutes')
+    documents[0]['additional_evidence'] = [dict(
+        text_path='minutes.txt', text_sha256=digest(b'Committee vote'),
+        pdf_path='minutes.pdf', held_pdf_sha256=digest(b'held minutes'),
+    )]
     cohort = tmp_path / 'cohort.json'
     cohort.write_text(json.dumps(dict(version=1, documents=documents, thresholds={
         'ep': dict(precision=1.0, recall=1.0, modes=['sync', 'batch'], difficult_repeats=2),
@@ -400,8 +407,8 @@ def test_frozen_trial_membership_is_checked_before_charging(campaign, mutation):
     assert not budget.path.exists()
 
 
-def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_metadata(campaign, tmp_path):
-    from toronto_bids.qualification_receipts import public_receipts, replay
+def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_metadata(campaign, tmp_path, capsys):
+    from toronto_bids.qualification_receipts import main, public_receipts, replay
 
     paths, budget = campaign
     with pytest.raises(ValueError, match='incomplete'):
@@ -439,6 +446,15 @@ def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_me
     assert not summary['production_qualified']
     assert all(d['covered'] for d in report['corpora']['ep']['comparisons'])
     assert json.dumps(public) == before
+    receipts, reviews = tmp_path / 'public.json', tmp_path / 'reviews.json'
+    receipts.write_text(before)
+    reviews.write_text(json.dumps({'unused': {}}))
+    assert main([str(tmp_path / 'cohort.json'), str(receipts), '--reviews', str(reviews)]) == 0
+    annotated = json.loads(capsys.readouterr().out)
+    assert annotated.pop('count_review_summary') == dict(
+        warnings=0, distinct_keys=0, resolved=0, unresolved=0, declaration_errors=0, unused_review_keys=['unused'],
+    )
+    assert annotated == json.loads(json.dumps(summary))
     # A one-token change rounds to the same charge. A digest of just the
     # extraction or a price check cannot detect it.
     changed = json.loads(before)
