@@ -318,7 +318,7 @@ def _reviewed_collections():
     from toronto_bids.sources import (
         ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
         city_panel, city_prices, city_submissions, createto_history, createto_review, highland_creek, joint_fuel,
-        tpasc_review, tplc_history, trca_review, waterfront_review,
+        tpasc_review, tplc_history, tpsb_minutes, tpsb_review, trca_review, waterfront_review,
     )
 
     return {
@@ -335,6 +335,8 @@ def _reviewed_collections():
         "city-bid-prices": (None, city_prices.import_prices),
         "city-panel-review": (None, city_panel.import_review),
         "city-submissions": (None, city_submissions.import_submissions),
+        "tpsb": ("toronto-police-service", tpsb_review.import_history),
+        "tpsb-minutes": ("toronto-police-service", tpsb_minutes.import_history),
         "ep": ("exhibition-place", ep_review.import_results),
         "ep-history": ("exhibition-place", ep_history.import_history),
         "ep-consulting": ("exhibition-place", ep_consulting.import_orders),

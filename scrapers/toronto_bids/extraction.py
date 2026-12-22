@@ -458,7 +458,7 @@ def _report_check(conn, corpus, rows, buyer_id):
 
 def _agency_review(corpus, conn, rows, buyer_id):
     """Pair each document review with its post-rebuild solicitation corrections."""
-    from toronto_bids.sources import ep_review, tpa_review, zoo_review
+    from toronto_bids.sources import ep_review, tpa_review, tpsb_review, zoo_review
 
     if corpus == "trca":
         from toronto_bids.sources.trca_black_creek import Review
@@ -474,6 +474,7 @@ def _agency_review(corpus, conn, rows, buyer_id):
     available = _report_check(conn, corpus, rows, buyer_id) if corpus in ("zoo", "ep") else None
     return {
         "zoo": (partial(zoo_review.review_contracts, available=available, conn=conn), zoo_review.cleanup_solicitations),
+        "tpsb": (partial(tpsb_review.review_contracts, conn=conn), tpsb_review.clean_solicitations),
         "tpa": (partial(tpa_review.review_contracts, conn=conn), tpa_review.clean_solicitations),
         "ep": (partial(ep_review.review_contracts, available=available), ep_review.cleanup_solicitations),
     }.get(corpus, (None, None))

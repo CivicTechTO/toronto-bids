@@ -43,6 +43,18 @@ The [Parking Authority review](research/issue-379-tpa.md) uses those records alo
 
 The bid tables preserve separately priced lots, phases, options and explicit no-bids. Count distinct suppliers within each call and exclude no-bids when measuring participation.
 
+## Toronto Police Service Board
+
+The [Police review](research/issue-380-tpsb.md#replay-totals) distinguishes procurement records from annual summaries and the separate MERX results. Start from an archive copy with the cached reports, then stage the [earlier decisions](research/issue-380-tpsb.md#reproduce-the-historical-import) and [complete meeting packages](research/tpsb-complete-minutes.md#rehearse-on-a-copy).
+
+```sh
+uv run --locked tb extract --corpus tpsb --limit 0 --backfill
+uv run --locked tb import-reviewed tpsb
+uv run --locked tb import-reviewed tpsb-minutes
+```
+
+A page extracted from a meeting package can support a new portal link only when the archived parent and page both match the reviewed digests.
+
 ## Historical TRCA minute books
 
 The [1983–2012 review](research/trca-minute-books.md) links each year to the original opening tables and resolutions. Use `tb import-reviewed trca-YYYY` for one reviewed year, or `tb import-reviewed trca-1983-2012` for all 100 archived PDFs. Both commands require local files with matching hashes.

@@ -57,6 +57,27 @@ def test_existing_claim_to_a_notice_blocks_a_second_automatic_link(conn, buyer, 
     ))) == [("OTHER", _PORTAL)]
 
 
+def test_police_minutes_slice_requires_its_original_public_meeting_package(conn):
+    buyer = seed_buyers(conn)["toronto-police-service"]
+    notice = next(d for d in reviewed_links("tpsb_board") if d["native_ref"] == "#1398675-20")
+    parent = notice["report_url"].split("#")[0]
+    for row in (
+        PortalListing(buyer, notice["portal_url"], notice["portal_ref"], notice["portal_title"],
+                      closing_date=notice["portal_closing_date"], source="merx"),
+        AgencySolicitation(buyer, notice["native_ref"], notice["title"], source="tpsb_board"),
+        BackgroundPdf(notice["report_url"], kind="agency_board", sha256=notice["sha256"]),
+        AgencyAward(buyer, notice["native_ref"], "Firm", source="tpsb_board", report_url=notice["report_url"]),
+    ):
+        db.upsert_row(conn, row, overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "tpsb_board") == 0
+    db.upsert_row(conn, BackgroundPdf(parent, kind="agency_board", sha256="pending"), overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "tpsb_board") == 0
+    conn.execute("UPDATE background_pdf SET sha256=?,http_status=404 WHERE url=?", (notice["parent_sha256"], parent))
+    assert apply_reviewed_links(conn, buyer, "tpsb_board") == 0
+    conn.execute("UPDATE background_pdf SET http_status=NULL WHERE url=?", (parent,))
+    assert apply_reviewed_links(conn, buyer, "tpsb_board") == 1
+
+
 def test_reposted_competition_with_different_rfx_prefix_blocks_new_links_only(conn, buyer):
     url = "https://example.org/reposted"
     db.upsert_row(conn, PortalListing(buyer, url, "EP102-2023", source="bonfire"), overwrite=False)

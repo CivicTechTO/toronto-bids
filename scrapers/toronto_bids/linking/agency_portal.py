@@ -11,6 +11,7 @@ from toronto_bids.linking.agency_reference import comparison_reference
 _PORTALS = {
     "ep_board": "bonfire",
     "tpa_board": "merx",
+    "tpsb_board": "merx",
     "zoo_board": "bids_tenders",
 }
 
@@ -27,7 +28,13 @@ def reviewed_links(source):
         if len({link[field] for link in links}) != len(links):
             raise ValueError(f"Duplicate {field} in {filename}")
     for link in links:
-        link["parent_url"] = link["parent_sha256"] = None
+        # Police pages are extracted sections. A replaced meeting package
+        # can leave an otherwise matching section in the archive.
+        parent, page, _ = link["report_url"].partition("#page=")
+        link["parent_url"] = parent if page else None
+        link.setdefault("parent_sha256", None)
+        if bool(page) != bool(link["parent_sha256"]):
+            raise ValueError(f"Missing or unexpected parent digest for {link['native_ref']}")
         closing = link["closing_date"]
         link.setdefault("portal_closing_date", closing)
         if link["portal_closing_date"][:10] != closing:
