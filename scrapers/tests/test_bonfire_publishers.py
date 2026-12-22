@@ -52,11 +52,11 @@ def _profiles():
 def test_replay_retains_both_government_relations_versions_without_inventing_awards(archive, capsys):
     args = ["import-reviewed", "bonfire-files"]
     assert cli.main(args) == 0
-    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 44}
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 51}
     profiles = _profiles()
     assert {k: len(p["bonfire_documents"]) for k, p in profiles.items()} == {
         "the-atmospheric-fund": 20, "toronto-community-housing": 19,
-        "toronto-public-library": 1, "exhibition-place": 3, "waterfront-toronto": 1,
+        "toronto-public-library": 8, "exhibition-place": 3, "waterfront-toronto": 1,
     }
     quay, = profiles["waterfront-toronto"]["bonfire_documents"]
     assert quay["kind"] == "solicitation" and quay["portal_url"].endswith("/39388")
@@ -472,3 +472,28 @@ def test_library_decision_respects_the_original_archive_role(decisions, capsys, 
         receipt = conn.execute("SELECT kind, sha256, http_status FROM background_pdf WHERE url=?",
                                (decisions["url"],)).fetchone()
         assert tuple(receipt) == (role, decisions["sha256"], status)
+
+
+@requires_pdfinfo
+def test_library_calls_bind_to_the_application_link_and_preserve_both_deadlines(archive):
+    assert cli.main(["import-reviewed", "bonfire-files"]) == 0
+    library = _profiles()["toronto-public-library"]
+    documents = library["bonfire_documents"]
+    calls = [r for r in documents if r["kind"] == "solicitation"]
+    assert len(calls) == len({r["sha256"] for r in calls}) == 6
+    assert all(r["source_url"].startswith("https://cdn-web-main.bibliocms.com/") for r in calls)
+    assert {(r["portal_url"].rsplit("/", 1)[1], r["filename"]) for r in calls} == {
+        ("104243", "ArtIR-2026-Expression-of-Interest.pdf"),
+        ("105435", "Innovator-in-Residence-Applied-AI-Development-Expression-of-Interest.pdf"),
+        ("105438", "Innovator-in-Residence-AI-Literacy-and-Public-Life-Expression-of-Interest.pdf"),
+        ("106169", "Innovator-in-Residence-Civic-Innovation-Expression-of-Interest.pdf"),
+        ("106169", "Innovator-in-Residence-Civic-Innovation-Expression-of-Interest-Extended.pdf"),
+        ("113137", "TPL-2027-Spring-NYCL-WIR-Short-Stories-Expression-of-Interest.pdf"),
+    }
+    posting, = [r for r in documents if r["portal_url"].endswith("/7153")]
+    assert posting["kind"] == "supporting" and posting["source_url"].startswith("https://www.dri.ca/docs/")
+    with db.connect(config.DB_PATH) as conn:
+        assert conn.execute(
+            "SELECT closing_date FROM portal_listing WHERE portal_url LIKE '%/106169'"
+        ).fetchone()[0] == "2026-06-08T04:00:00+00:00"
+    assert not library["bids"] and not library["awards"]
