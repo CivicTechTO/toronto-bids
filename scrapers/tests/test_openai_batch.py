@@ -131,6 +131,8 @@ class API:
                 }
             if not i and self.change == 'unreported_writes':
                 raw['usage']['input_tokens_details'].pop('cache_write_tokens', None)
+            if not i and self.change == 'pending':
+                raw['status'] = 'in_progress'
             if not i and self.change == 'accounting':
                 raw['usage']['output_tokens_details'] = []
             if not i and self.change == 'bad_id':
@@ -202,7 +204,7 @@ def test_restart_pending_and_ordered_import_use_only_openai(queued, conn, monkey
     ('file', ['reserved', 'reserved']), ('duplicate', ['reserved', 'reserved']),
     ('foreign', ['reserved', 'reserved']), ('truncated', ['reported', 'reported']),
     ('usage', ['reserved', 'reported']), ('unknown', ['reserved', 'reported']),
-    ('bad_id', ['reported', 'reported']), ('accounting', ['reserved', 'reported']),
+    ('pending', ['reserved', 'reported']), ('bad_id', ['reported', 'reported']), ('accounting', ['reserved', 'reported']),
 ])
 def test_mixed_result_never_admits_a_partial_document(queued, conn, change, expected):
     queue, api = queued
@@ -362,10 +364,7 @@ def test_confirmed_input_validation_failure_is_terminal_and_unbilled(queued, con
     queue, api = queued
     queue.submit()
     api.status = 'failed'
-    api._receipt = lambda: dict(id='batch_example', input_file_id='file-source', endpoint='/v1/responses',
-                                status='failed', in_progress_at=None, output_file_id=None, error_file_id=None,
-                                request_counts={'completed': 0, 'failed': 0, 'total': 0},
-                                errors={'data': [{'code': 'invalid_request'}]})
+    api._receipt = _invalid_input
     assert queue.collect(conn)['errors']
     assert queue.status()['jobs'] == {'failed': 2}
     assert charges(queue) == [('rejected', 0)] * 2
@@ -438,3 +437,68 @@ def test_direct_batch_client_respects_selected_provider(monkeypatch):
     monkeypatch.delenv('ANTHROPIC_API_KEY', raising=False)
     body = batch.BatchExtractionClient().request_body('public report')
     assert body['model'] == 'gpt-6-luna' and body['service_tier'] == 'default'
+
+
+def _invalid_input():
+    return dict(id='batch_example', input_file_id='file-source', endpoint='/v1/responses',
+                status='failed', in_progress_at=None, output_file_id=None, error_file_id=None,
+                request_counts={'completed': 0, 'failed': 0, 'total': 0},
+                errors={'data': [{'code': 'invalid_request'}]})
+
+
+@pytest.mark.parametrize("unclear", ["started", "failed_request", "server", "bool"])
+def test_unclear_validation_failure_cannot_release_reservations(queued, conn, unclear):
+    queue, api = queued
+    queue.submit()
+    receipt = _invalid_input()
+    if unclear == "started":
+        del receipt["in_progress_at"]
+    elif unclear == "failed_request":
+        receipt["request_counts"].update(failed=1, total=1)
+    elif unclear == "server":
+        receipt["errors"]["data"][0]["code"] = "server_error"
+    elif unclear == "bool":
+        receipt["request_counts"]["completed"] = False
+    api._receipt = lambda: receipt
+    assert queue.collect(conn)['errors']
+    assert charges(queue) == [('reserved', 104488)] * 2
+    with pytest.raises(ValueError, match='failed'):
+        queue.retry(queue.jobs()[0]['id'])
+
+
+def test_recover_confirmed_input_rejection_after_losing_creation_response(queued, conn):
+    queue, api = queued
+    api.change = 'lost'
+    with pytest.raises(httpx.ReadTimeout):
+        queue.submit()
+    local = queue.status()['submissions'][0]['id']
+    api._receipt = _invalid_input
+    api.change = 'file'
+    with pytest.raises(ValueError):
+        queue.attach(local, 'batch_example')
+    assert charges(queue) == [('reserved', 104488)] * 2
+    api.change = None
+    queue.attach(local, 'batch_example')
+    assert queue.status()['jobs'] == {'failed': 2}
+    assert charges(queue) == [('rejected', 0)] * 2
+    with sqlite3.connect(queue.path) as ops:
+        key, raw = ops.execute("SELECT remote_id, receipt FROM openai_batch_submission").fetchone()
+        assert key == "batch_example" and json.loads(raw)["batch"] == _invalid_input()
+    with pytest.raises(ValueError):
+        queue.attach(local, 'batch_example')
+    assert not queue.collect(conn)['cached']
+
+
+def test_result_hash_cannot_travel_with_a_different_job(queued, conn):
+    queue, api = queued
+    queue.submit()
+    api.status = 'completed'
+    assert queue.collect(conn)['cached'] == 1
+    conn.execute("DELETE FROM extraction_cache")
+    conn.commit()
+    with sqlite3.connect(queue.path) as ops:
+        ops.execute("""UPDATE openai_batch_job SET (result, result_sha256)=
+                       (SELECT result, result_sha256 FROM openai_batch_job WHERE rowid=2)
+                       WHERE rowid=1""")
+    assert queue.collect(conn)['errors']
+    assert db.get_extraction(conn, 'my-pdf', EXTRACTOR_VERSION) is None

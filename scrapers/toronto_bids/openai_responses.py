@@ -52,6 +52,8 @@ def _cost(inputs, outputs, *, batch):
 
 
 def charge(response, *, batch):
+    if not isinstance(response, dict) or response.get("status") not in ("completed", "failed", "incomplete", "cancelled"):
+        raise ValueError("No terminal OpenAI usage")
     if response.get("model") != MODEL:
         raise ValueError("Unknown OpenAI model")
     tiers = ("default", "batch") if batch else ("default",)
@@ -182,6 +184,22 @@ def retrieve_batch(http, headers, remote_id, input_file):
     data = response.json()
     check_batch(data, input_file, remote_id)
     return data
+
+
+def input_rejected(data):
+    """Only release reservations for explicit pre-execution validation failures."""
+    if (data.get("status") != "failed" or "in_progress_at" not in data or data["in_progress_at"] is not None
+            or data.get("output_file_id") or data.get("error_file_id")):
+        return False
+    counts, errors = data.get("request_counts"), data.get("errors")
+    if not isinstance(counts, dict) or not isinstance(errors, dict):
+        return False
+    reasons = errors.get("data")
+    return (all(type(counts.get(k)) is int and counts[k] == 0 for k in ("completed", "failed", "total"))
+            and isinstance(reasons, list) and bool(reasons)
+            and all(isinstance(e, dict) and e.get("code") in (
+                "invalid_request", "invalid_request_error", "invalid_json_line", "duplicate_custom_id",
+            ) for e in reasons))
 
 
 def result_files(http, headers, data):

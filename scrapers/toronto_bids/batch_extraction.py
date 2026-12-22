@@ -400,9 +400,7 @@ class BatchQueue:
             files = dict(openai_responses.result_files(self.http, headers, data))
             if store is not None:
                 store(_json({'batch': data, 'files': files}))
-            if (data['status'] == 'failed' and not files and data.get('in_progress_at') is None
-                    and (data.get('request_counts') or {}).get('completed') == 0
-                    and (data.get('errors') or {}).get('data')):
+            if openai_responses.input_rejected(data):
                 raise _InvalidBatchFile('OpenAI rejected the input file before execution')
             return list(openai_responses.results(files, manifest).values())
 
@@ -438,7 +436,7 @@ class BatchQueue:
         else:
             saved = _json(data)
             conn.execute(f"UPDATE {self._job} SET status='ready',result=?,result_sha256=?,error=NULL WHERE id=?",
-                         (saved, _sha(saved), item['job']))
+                         (saved, _sha(item['job'] + saved), item['job']))
 
     def _record(self, conn, item, line):
         row = conn.execute(f'SELECT * FROM {self._job} WHERE id=?', (item['job'],)).fetchone()
@@ -562,7 +560,7 @@ class BatchQueue:
                or _job_key(version, json.loads(job['body'])) != job['id'] for job in jobs):
             raise ValueError('Missing or incompatible batch request')
         if self.provider == 'openai' and any(
-                job['status'] == 'ready' and (not job['result'] or _sha(job['result']) != job['result_sha256'])
+                job['status'] == 'ready' and (not job['result'] or _sha(job['id'] + job['result']) != job['result_sha256'])
                 for job in jobs):
             raise ValueError('Stored answer differs from the verified batch result')
         return jobs
@@ -607,10 +605,26 @@ class BatchQueue:
             batch = conn.execute(f'SELECT * FROM {self._submission} WHERE id=?', (local_id,)).fetchone()
             if batch is None or batch['remote_id'] or batch['status'] not in ('submitting', 'uncertain'):
                 raise ValueError('Local submission is not awaiting receipt recovery')
-            if self._read_batch(batch, remote_id, json.loads(batch['manifest'])) is None:
-                raise ValueError('Recovery requires an ended batch so its custom IDs can be verified')
+            receipts = []
+            try:
+                if self._read_batch(batch, remote_id, json.loads(batch['manifest']), store=receipts.append) is None:
+                    raise ValueError('Recovery requires an ended batch so its custom IDs can be verified')
+            except _InvalidBatchFile as exc:
+                # No output rows exist. Verify the stored input file, endpoint and
+                # local manifest before releasing a rejected submission exactly once.
+                with conn:
+                    conn.execute('BEGIN IMMEDIATE')
+                    self._reject_before_execution(conn, local_id, batch['status'], str(exc))
+                    conn.execute(f"UPDATE {self._submission} SET remote_id=?,receipt=? WHERE id=?",
+                                 (remote_id, receipts[0], local_id))
+                return
             with conn:
-                conn.execute(f"UPDATE {self._submission} SET remote_id=?,status='submitted',error=NULL WHERE id=?", (remote_id, local_id))
+                cursor = conn.execute(
+                    f"UPDATE {self._submission} SET remote_id=?,status='submitted',error=NULL,receipt=? "
+                    "WHERE id=? AND remote_id IS NULL AND status=? AND manifest=?",
+                    (remote_id, receipts[0], local_id, batch['status'], batch['manifest']))
+                if cursor.rowcount != 1:
+                    raise ValueError('Local submission changed during recovery')
                 conn.execute(f"UPDATE {self._job} SET status='submitted',error=NULL WHERE submission=?", (local_id,))
         finally:
             conn.close()
