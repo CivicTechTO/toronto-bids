@@ -7,7 +7,7 @@ from pathlib import Path
 import tomllib
 
 from toronto_bids.models import Bid
-from toronto_bids.sources.reviewed import verify_pdf
+from toronto_bids.sources.reviewed import verify_council_reports
 from toronto_bids.store import db
 
 
@@ -30,26 +30,17 @@ def _rows(table, version):
 
 def _verify(conn, folder, table):
     ref, doc = table["reference"], table["document"]
-    item = conn.execute("SELECT title FROM council_item WHERE reference=?", (ref,)).fetchone()
+    item = conn.execute("SELECT title, decision_text FROM council_item WHERE reference=?", (ref,)).fetchone()
     spine = conn.execute("""
         SELECT odata_id, rfx_type, issue_date, submission_deadline, source, status
         FROM solicitation WHERE document_number=?
     """, (doc,)).fetchone()
     expected = (*table["odata"], "odata", "Awarded") if "odata" in table else ()
-    if not item or item[0] != table["title"] or tuple(spine or ()) != expected:
+    # Recheck the external decisions if Council ever supplies a local disposition.
+    if tuple(item or ()) != (table["title"], None) or tuple(spine or ()) != expected:
         raise ValueError(f"Conflicting City call at {ref}")
 
-    files = dict(table["files"])
-    held = conn.execute("""
-        SELECT url, sha256, kind, http_status, document_number FROM background_pdf
-        WHERE reference=? OR document_number=?
-    """, (ref, doc)).fetchall()
-    if ({row[0] for row in held} != files.keys()
-            or any(digest not in (None, files[url]) or kind != "bgrd" or status is not None or linked is not None
-                   for url, digest, kind, status, linked in held)):
-        raise ValueError(f"Conflicting Council reports at {ref}")
-    for url, digest in files.items():
-        verify_pdf(folder / url.rsplit("/", 1)[1], digest)
+    verify_council_reports(conn, folder, ref, doc, table["files"])
 
 
 def _plan(conn, doc, reports):

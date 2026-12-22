@@ -24,7 +24,7 @@ The `price_header` field retains each column's scope. The two category lists kee
 
 The wireless call number 2104-14-3019 matches OData `2104143019` after removing separators. Both sources give July 9 and August 18, 2014 as the issue and closing dates. The Council report describes an RFP and OData labels it RFQ. The review creates one explicit link and preserves both descriptions. The second explicit link keeps the withdrawn report with Doc2991705089 once the repeated rows are removed.
 
-The three existing 2019 crosswalks stay in place. For 4305-18-5085 the report gives RFQ and September 18, 2018. OData gives RFT and October 5. Both show November 16 as the deadline. The security, material handling and door service reports give closing dates of July 2, 2021, December 23, 2022 and January 31, 2023 respectively. The corresponding OData dates are July 1, December 20 and January 27. The review leaves those dates as published. The heritage and IT reports have no matching solicitation row in this release.
+The three existing 2019 crosswalks stay in place. For 4305-18-5085 the report gives RFQ and September 18, 2018. OData gives RFT and October 5. Both show November 16 as the deadline. For 6037-18-0250 the report gives December 18, 2018 as the issue date and OData gives January 23, 2019. Both give March 7, 2019 as the deadline. The security, material handling and door service reports give closing dates of July 2, 2021, December 23, 2022 and January 31, 2023 respectively. The corresponding OData dates are July 1, December 20 and January 27. The review leaves those dates as published. The heritage and IT reports have no matching solicitation row in this release.
 
 ## Reproduce on a copy
 
@@ -37,6 +37,6 @@ uv run tb import-reviewed city-bid-tables
 uv run tb import-reviewed city-bid-tables
 ```
 
-The [import](../../scrapers/toronto_bids/sources/city_bid_tables.py) checks each PDF digest, report set, title, solicitation, crosswalk and complete bid table before changing any competition. Both security reports are checked together. The first pass removes 101 earlier rows, revises 28 in place, adds 72 and creates the two links. Retained keys keep their IDs and first-seen times. The CLI rebuilds supplier links in the same transaction.
+The [import](../../scrapers/toronto_bids/sources/city_bid_tables.py) checks each PDF digest, report set, title, solicitation, crosswalk and complete bid table before changing any competition. Both security reports are checked together. The release has no local decision text for these items. If Council supplies a decision later, check it before replaying. The first pass removes 101 earlier rows, revises 28 in place, adds 72 and creates the two links. Retained keys keep their IDs and first-seen times. The CLI rebuilds supplier links in the same transaction.
 
 The second pass reports zero changes. Fixed-time JSON exports agreed across both passes. Bids with both a Council reference and a matching document number stay under their Council item. The two security reports also appear under the solicitation. Replaying the Award Summary and Bid Committee caches preserved all panel rows. The original reports, awards, extraction cache and unrelated panel bids were unchanged by the import.

@@ -6,7 +6,7 @@ from pathlib import Path
 import tomllib
 
 from toronto_bids.models import Bid
-from toronto_bids.sources.reviewed import verify_pdf
+from toronto_bids.sources.reviewed import verify_council_reports
 
 
 def calls():
@@ -16,8 +16,6 @@ def calls():
 
 def _verify(conn, folder, call):
     doc, ref = call["document"], call["reference"]
-    for url, digest in call["files"]:
-        verify_pdf(folder / url.rsplit("/", 1)[1], digest)
     if not conn.execute("""
         SELECT 1 FROM solicitation s JOIN council_item c ON c.reference=?
         WHERE s.document_number=? AND s.source='odata' AND s.status='Awarded'
@@ -27,18 +25,7 @@ def _verify(conn, folder, call):
     """, (ref, doc, call["odata_id"], call["issued"], call["closed"], call["title"])).fetchone():
         raise ValueError(f"Conflicting City panel identity for {ref}")
 
-    # The release holds these links without bytes. Any subsequently indexed
-    # copy must agree with the exact report or supporting attachment.
-    expected = dict(call["files"])
-    held = conn.execute("""
-        SELECT url,sha256,kind,http_status,document_number FROM background_pdf
-        WHERE reference=? OR document_number=?
-    """, (ref, doc)).fetchall()
-    if (len(held) != len(expected)
-            or any(url not in expected or digest not in (None, expected[url])
-                   or kind != "bgrd" or status is not None or linked is not None
-                   for url, digest, kind, status, linked in held)):
-        raise ValueError(f"Conflicting City panel sources for {ref}")
+    verify_council_reports(conn, folder, ref, doc, call["files"])
 
 
 def _plan(conn, call):

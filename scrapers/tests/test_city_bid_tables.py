@@ -131,6 +131,8 @@ def test_preserve_keys_and_recover_group_prices_categories_and_explicit_no_bids(
     "UPDATE solicitation SET issue_date='2018-09-18' WHERE document_number='4305185085'",
     "INSERT INTO solicitation(document_number,source) VALUES ('2102349866','odata')",
     "UPDATE council_item SET title='new' WHERE reference='2021.BA155.4'",
+    "UPDATE council_item SET decision_text='Adopted' WHERE reference='2021.BA155.4'",
+    "UPDATE council_item SET decision_text='Withdrawn' WHERE reference='2021.BA158.1'",
     "DELETE FROM background_pdf WHERE url LIKE '%234866.pdf'",
     "UPDATE background_pdf SET http_status=404 WHERE reference='2021.BA155.4'",
     "UPDATE background_pdf SET sha256='new' WHERE reference='2023.BA18.6'",
