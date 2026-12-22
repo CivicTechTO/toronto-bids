@@ -99,3 +99,12 @@ description = "Tax basis mapped from the extraction ('including' or 'excluding' 
 
 ["agency_bid.price_header"]
 description = "Verbatim price column header when present in the source report."
+
+["bonfire_document.portal_url"]
+description = "Exact archived Bonfire opportunity URL. Printed tender references can recur."
+["bonfire_document.source_url"]
+description = "Stable public provenance URL for the publisher’s file or its opportunity page."
+["bonfire_document.sha256"]
+description = "SHA-256 digest of the original supporting document bytes."
+["bonfire_document.archive_path"]
+description = "Path to the original bytes relative to the archive data directory."

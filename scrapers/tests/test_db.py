@@ -630,7 +630,9 @@ def test_init_db_drops_retired_tables_and_strips_procurement_fks(tmp_path):
         db.init_db(conn)
 
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        assert not ({"procurement", "bonfire_document", "city_bid_evidence", "agency_derivation", "published_award"} & tables)
+        assert not ({"procurement", "city_bid_evidence", "agency_derivation", "published_award"} & tables)
+        assert "sha256" in {r[1] for r in conn.execute("PRAGMA table_info(bonfire_document)")}
+        assert not conn.execute("SELECT * FROM bonfire_document").fetchall()
         assert "procurement_id" not in {r[1] for r in conn.execute("PRAGMA table_info(solicitation)")}
         assert "publisher_identity_json" not in {r[1] for r in conn.execute("PRAGMA table_info(solicitation)")}
         assert "award_review_context_json" not in {r[1] for r in conn.execute("PRAGMA table_info(background_pdf)")}

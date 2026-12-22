@@ -12,6 +12,7 @@ from toronto_bids import __version__, config, nightly, notify, pipeline
 from toronto_bids.export.bundle import export_all
 from toronto_bids.extraction import CORPORA
 from toronto_bids.http import HttpClient
+from toronto_bids.sources.bonfire import DOCUMENT_KINDS
 from toronto_bids.store import db
 
 # Re-exported test seams used by CLI/nightly unit tests.
@@ -78,6 +79,24 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_bonfire = sub.add_parser("capture-bonfire-listings", help="Capture public Bonfire portal listings")
     p_bonfire.add_argument("--only", choices=[p["slug"] for p in config.BONFIRE_PORTALS])
+
+    details = sub.add_parser("capture-bonfire-details", help="Capture award notices and supporting files")
+    details.add_argument("--only", choices=[p["slug"] for p in config.BONFIRE_PORTALS])
+    details.add_argument("--opportunity", help="Exact URL of one archived public Bonfire listing")
+    details.add_argument("--limit", type=int, default=20)
+    details.add_argument("--storage-state", type=Path, help="Private Playwright session file outside the repository")
+    details.add_argument("--headed", action="store_true")
+    details.add_argument("--refresh", action="store_true", help="Revisit completed opportunities")
+
+    check = sub.add_parser("verify-bonfire-details", help="Check capture receipts against the archive offline")
+    check.add_argument("--only", choices=[p["slug"] for p in config.BONFIRE_PORTALS])
+    check.add_argument("--database", type=Path, help="Read a saved SQLite release instead of the working database")
+
+    p_docs = sub.add_parser("archive-bonfire-document", help="Archive a publisher file for an existing Bonfire listing")
+    p_docs.add_argument("--opportunity", required=True)
+    p_docs.add_argument("--source-url", required=True)
+    p_docs.add_argument("--kind", required=True, choices=DOCUMENT_KINDS)
+    p_docs.add_argument("--file", type=Path, required=True)
 
     p_bt = sub.add_parser("capture-bids-tenders", help="Snapshot a permitted bids&tenders portal without Board extraction")
     p_bt.add_argument("--only", required=True, choices=[p["slug"] for p in config.BIDS_TENDERS_PORTALS if p["enabled"]])
@@ -530,6 +549,73 @@ def _cmd_capture_listings(args) -> int:
         conn.close()
 
 
+def _cmd_bonfire_details(args) -> int:
+    import fcntl
+    from playwright.sync_api import Error as BrowserError
+    from toronto_bids.linking.supplier import build_supplier_dimension
+    from toronto_bids.sources.bonfire_details import capture_details
+
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with (config.DATA_DIR / ".pipeline.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("Another archive job owns the pipeline lock", file=sys.stderr)
+            return 1
+        conn = _open_db()
+        try:
+            reports = capture_details(
+                conn, config.DATA_DIR, only=args.only, opportunity=args.opportunity,
+                limit=args.limit, storage_state=args.storage_state or os.getenv("BONFIRE_STORAGE_STATE"),
+                refresh=args.refresh, headed=args.headed, log=lambda line: print(line, file=sys.stderr),
+            )
+            if any(r["award_rows"] for r in reports):
+                build_supplier_dimension(conn)
+            print(json.dumps(reports, indent=2))
+            return int(any(r["state"] != "complete" for r in reports))
+        except BrowserError:
+            print("Could not use Chromium or the supplied Bonfire session", file=sys.stderr)
+            return 1
+        except (OSError, ValueError, sqlite3.Error) as exc:
+            print(f"Bonfire capture failed: {exc}", file=sys.stderr)
+            return 1
+        finally:
+            conn.close()
+
+
+def _cmd_verify_bonfire_details(args) -> int:
+    from toronto_bids.sources.bonfire_details import verify_details
+
+    database = args.database or config.DB_PATH
+    try:
+        conn = sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)
+        try:
+            conn.row_factory = sqlite3.Row
+            report = verify_details(conn, config.DATA_DIR, only=args.only)
+        finally:
+            conn.close()
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        print(f"Bonfire verification failed: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(report, indent=2))
+    return int(not report["opportunities"] or any(row["state"] != "complete" for row in report["opportunities"]))
+
+
+def _cmd_archive_bonfire_document(args) -> int:
+    from toronto_bids.sources.bonfire import archive_document
+
+    conn = _open_db()
+    try:
+        report = archive_document(conn, config.DATA_DIR, args.opportunity, args.source_url, args.kind, args.file)
+        print(json.dumps(report, indent=2))
+        return 0
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        print(f"Bonfire archive failed: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        conn.close()
+
+
 def _cmd_verify_snapshot(args) -> int:
     from toronto_bids.sources.bids_tenders import verify_snapshot
 
@@ -764,6 +850,9 @@ def main(argv: list[str] | None = None) -> int:
         "import-reviewed": _cmd_import_reviewed,
         "enrich-agencies": _cmd_enrich_agencies,
         "capture-bonfire-listings": _cmd_capture_listings,
+        "archive-bonfire-document": _cmd_archive_bonfire_document,
+        "capture-bonfire-details": _cmd_bonfire_details,
+        "verify-bonfire-details": _cmd_verify_bonfire_details,
         "capture-bids-tenders": _cmd_capture_listings,
         "verify-bids-tenders": _cmd_verify_snapshot,
         "backfill-portal-metadata": _cmd_backfill_portal_metadata,

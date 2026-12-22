@@ -22,7 +22,7 @@ Set `TB_DATA_DIR` to store `bids.sqlite` and downloads somewhere other than `scr
 ### Core & operations
 - `tb sync [--only ...]` — Fetch core City feeds (`schema_check`, OData solicitations & non-competitive, 4 CKAN datasets, Ariba Discovery, suspended firms) and run post-sync linking passes (placeholder title cleanup, Ariba bridge, numeric amounts & `amount_labels.toml`, canonical `supplier` table).
 - `tb nightly` — Run the full unattended pipeline (batch collection, core sync, Award Summary Forms, bids&tenders, Bonfire, MERX, Ariba attachments, 8 agency boards, Waterfront awards, 1st-of-month council enrichment, batch submission, supplier rebuild, export, and Slack summary).
-- `tb export [--out PATH]` — Build `bids.json`, `schema.json`, `bids-csv.zip`, `<table_name>.parquet` for all 18 exported tables, frozen `bids.sqlite`, and `.export-complete.json`.
+- `tb export [--out PATH]` — Build `bids.json`, `schema.json`, `bids-csv.zip`, `<table_name>.parquet` for all 19 exported tables, frozen `bids.sqlite`, and `.export-complete.json`.
 - `tb status` — Print table counts and last run per source.
 - `tb amounts unlabelled` — List raw amount strings that failed parsing and have no verdict in `data/amount_labels.toml`.
 - `tb manifest` / `tb record-step` — Release-publishing helpers called by `deploy/publish-data.sh`.
@@ -37,6 +37,7 @@ Set `TB_DATA_DIR` to store `bids.sqlite` and downloads somewhere other than `scr
 - `tb verify-bids-tenders MANIFEST [--database FILE]` — Check a saved snapshot offline, optionally comparing each listing to a saved database read-only.
 - `tb backfill-portal-metadata` — Fill missing buyer labels and result indicators from previously captured Bonfire and MERX responses, offline.
 - `tb capture-bonfire-listings [--only SLUG]` — Capture public Bonfire portal listings.
+- `tb capture-bonfire-details`, `tb verify-bonfire-details` and `tb archive-bonfire-document` — [Visit public opportunities, verify receipts and keep supporting files](../docs/bonfire-listings.md).
 - `tb capture-merx [--only SLUG] [--backfill] [--resume] [--details] ...` — Capture public MERX listings and award/bid-result tabs.
 - `tb capture-waterfront-awards [--limit N]` — Fetch and extract Waterfront Toronto monthly awards into `agency_award`.
 

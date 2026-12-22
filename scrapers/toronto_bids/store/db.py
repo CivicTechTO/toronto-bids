@@ -97,6 +97,7 @@ EXPORT_TABLES = [
     "solicitation_link",
     "buyer",
     "portal_listing",
+    "bonfire_document",
     "agency_solicitation",
     "agency_award",
     "agency_bid",
@@ -108,7 +109,6 @@ _RETIRED_TABLES = (
     "bid_response_price",
     "bid_response",
     "bid_scope",
-    "bonfire_document",
     "city_scoped_bid_evidence",
     "city_crosswalk_evidence",
     "city_bid_evidence",
@@ -194,6 +194,12 @@ def _retire_legacy_schema(conn, schema: str) -> None:
 
     retired_set = set(_RETIRED_TABLES)
     to_drop = [t for t in _RETIRED_TABLES if t in existing]
+    # Only the old key-only stub is obsolete. The November document archive already
+    # has the full schema and must survive both migration and subsequent opens.
+    if "bonfire_document" in existing:
+        fields = {r[1] for r in conn.execute("PRAGMA table_info(bonfire_document)")}
+        if fields == {"id", "buyer_id", "portal_url"}:
+            to_drop.append("bonfire_document")
 
     with closing(sqlite3.connect(":memory:")) as canonical:
         canonical.executescript(schema)

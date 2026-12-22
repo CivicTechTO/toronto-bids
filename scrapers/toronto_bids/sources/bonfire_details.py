@@ -1,0 +1,412 @@
+"""Capture rendered public Bonfire awards and supporting files in an authorized session."""
+
+import hashlib
+import json
+import os
+import re
+import tempfile
+from datetime import UTC, datetime
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from toronto_bids import config
+from toronto_bids.models import AgencyAward
+from toronto_bids.sources.bonfire import archive_document, check_retry_deadline, defer_retry, validate_document_pdf
+from toronto_bids.store import db
+
+_DOCUMENT_COLUMNS = ("file", "type", "description", "date created", "actions")
+_AWARD_COLUMNS = ("vendor", "date awarded", "value")
+_EMPTY_TABLE = {"no data available in table", "no matching records found", "no records to display"}
+_DOWNLOAD = (
+    "a[download], a[title*='download' i], button[title*='download' i], "
+    "a[aria-label*='download' i], button[aria-label*='download' i]"
+)
+
+
+class PortalAccessBlocked(ValueError):
+    """Report a blocked session without attempting to defeat its access controls."""
+
+
+def _normalize(text):
+    return " ".join(text.split())
+
+
+def _table(page, columns):
+    matches = []
+    for table in page.get_by_role("table").all():
+        labels = tuple(_normalize(s).casefold() for s in table.get_by_role("columnheader").all_inner_texts())
+        if labels[:len(columns)] == columns:
+            matches.append(table)
+    if len(matches) > 1:
+        raise ValueError(f"Multiple visible Bonfire tables match {columns[0]}")
+    return matches[0] if matches else None
+
+
+def _rows(table, columns):
+    if table is None:
+        return
+    # DataTables may only render the first page. Do not silently import that subset.
+    wrapper = table.locator("xpath=ancestor::*[contains(@class,'dataTables_wrapper') "
+                            "or contains(@class,'dt-container')][1]")
+    for info in wrapper.locator(".dataTables_info, .dt-info").all_inner_texts():
+        message = _normalize(info).replace(",", "").casefold()
+        count = re.fullmatch(r"showing (\d+) to (\d+) of (\d+) (?:entries|rows|records)", message)
+        if not count or int(count[1]) > 1 or count[2] != count[3]:
+            raise ValueError(f"Bonfire {columns[0]} table pagination needs review")
+    rows = table.locator("tbody tr").all()
+    if not rows:
+        raise ValueError(f"Bonfire {columns[0]} table has no rows or empty-table message")
+    for row in rows:
+        cells = [_normalize(c) for c in row.locator("td").all_inner_texts()]
+        if len(cells) == 1 and cells[0].casefold() in _EMPTY_TABLE:
+            continue
+        if len(cells) < len(columns):
+            raise ValueError(f"Unrecognized Bonfire {columns[0]} table row")
+        yield row, tuple(cells[:len(columns)])
+
+
+def _nullable(text):
+    return None if text in ("", "-", "—", "–") else text
+
+
+def _award_date(text):
+    if not text:
+        return None
+    match = re.match(r"^([A-Za-z]+) (\d{1,2})(?:st|nd|rd|th)?[,]? (\d{4})(?:,|$)", text)
+    if match:
+        for fmt in ("%b %d %Y", "%B %d %Y"):
+            try:
+                return datetime.strptime(" ".join(match.groups()), fmt).date().isoformat()
+            except ValueError:
+                continue
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return datetime.strptime(text, "%Y-%m-%d").date().isoformat()
+    return None  # The visible string is retained in the capture receipt.
+
+
+def _access_block(response):
+    if response.headers.get("cf-mitigated") == "challenge":
+        return f"Cloudflare challenge (HTTP {response.status})"
+    if response.status in (401, 403, 429) or response.headers.get("retry-after"):
+        return f"Bonfire access blocked (HTTP {response.status})"
+    return None
+
+
+def _open_page(page, listing):
+    response = page.goto(listing["portal_url"], wait_until="domcontentloaded", timeout=30_000)
+    if response is None:
+        raise ValueError("Bonfire returned no navigation response")
+    if reason := _access_block(response):
+        raise PortalAccessBlocked(reason)
+    if response.status >= 400:
+        raise ValueError(f"Bonfire returned HTTP {response.status}")
+    wanted, actual = map(urlsplit, (listing["portal_url"], page.url))
+    if (wanted.netloc, wanted.path) != (actual.netloc, actual.path) or actual.scheme != "https":
+        raise PortalAccessBlocked("Bonfire redirected away from the opportunity")
+    page.get_by_text("Project Details", exact=True).first.wait_for(timeout=15_000)
+    identity = listing["native_ref"] or listing["title"]
+    if not identity or not page.get_by_text(identity, exact=True).filter(visible=True).count():
+        raise ValueError("Rendered Bonfire opportunity identity disagrees with the archived listing")
+
+
+def _store_awards(conn, listing, observations):
+    url = listing["portal_url"]
+    rows = [
+        AgencyAward(buyer_id=listing["buyer_id"], native_ref=url, supplier_name_raw=vendor,
+                    award_amount=value, award_date=_award_date(date), report_url=url, source="bonfire")
+        for vendor, date, value in observations
+    ]
+    if len(rows) != len({(r.supplier_name_raw, r.award_amount) for r in rows}):
+        raise ValueError("Bonfire published ambiguous repeated award rows")
+    scope = "buyer_id=? AND native_ref=? AND source='bonfire'"
+    identity = (listing["buyer_id"], url)
+    with conn:
+        conn.execute("BEGIN IMMEDIATE")
+        prior = {tuple(r) for r in conn.execute(f"""SELECT supplier_name_raw,award_amount,award_date
+                                                     FROM agency_award WHERE {scope}""", identity)}
+        incoming = {(r.supplier_name_raw, r.award_amount, r.award_date) for r in rows}
+        # Match identical lines first. Only a unique, unused replacement can
+        # supply a missing date or amount on a previously published line.
+        available = incoming - prior
+        for supplier, amount, date in prior - incoming:
+            matches = [line for line in available if line[0] == supplier
+                       and (amount is None or line[1] == amount) and (date is None or line[2] == date)]
+            if len(matches) != 1:
+                raise ValueError("Bonfire award table omits or changes previously recorded evidence")
+            available.remove(matches[0])
+        if rows:
+            db.rebuild_rows(conn, rows, scope=scope, params=identity)
+
+
+def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
+    _open_page(page, listing)
+    if blocked:
+        return
+    table = _table(page, _AWARD_COLUMNS)
+    awards = [(vendor, _nullable(date), _nullable(value))
+              for _, (vendor, date, value) in _rows(table, _AWARD_COLUMNS)]
+    receipt["award_table_observed"] = table is not None
+    if any(not _nullable(vendor) for vendor, _, _ in awards):
+        raise ValueError("A Bonfire award row is missing its supplier")
+    try:
+        _store_awards(conn, listing, awards)
+    except ValueError:
+        receipt["conflicting_award_rows"] = awards
+        raise
+    receipt["award_rows"] = awards
+    if not awards and (listing["result_notice"] == "public_award" or listing["status"] == "Awarded"):
+        receipt["gaps"].append({"reason": "public award table has no visible rows"})
+    elif table is None and listing["result_notice"] != "no_public_award":
+        receipt["gaps"].append({"reason": "award table missing and award indicator unknown"})
+
+    login = page.get_by_text(re.compile(r"log in or register", re.I)).filter(visible=True)
+    download_login = page.get_by_text(re.compile(r"(?:log in|sign in|register).*?to download", re.I)).filter(visible=True)
+    files = _table(page, _DOCUMENT_COLUMNS)
+    if download_login.count() or (files is None and login.count()):
+        receipt["sign_in_required"] = True
+        receipt["gaps"].append({"reason": "sign-in required for supporting files"})
+        return
+    if files is None:
+        receipt["gaps"].append({"reason": "supporting documentation table did not render"})
+        return
+
+    descriptors = list(_rows(files, _DOCUMENT_COLUMNS))
+    keys = {(name, description, created) for _, (name, _, description, created, _) in descriptors}
+    if len(keys) != len(descriptors):
+        raise ValueError("Bonfire published indistinguishable document rows")
+    retained = {(doc["filename"], doc["description"], doc["created"]): doc
+                for doc in prior.get("documents", []) if doc["created"]}
+    for row, (name, file_type, description, created, _) in descriptors:
+        if not name or name in (".", "..") or any(c in name for c in ("/", "\\", "\x00")):
+            raise ValueError("Bonfire supporting document has an invalid filename")
+        held = retained.get((name, description, created))
+        if held:
+            receipt["documents"].append(held)
+            continue
+        actions = row.locator(_DOWNLOAD).filter(visible=True)
+        if actions.count() == 0:
+            actions = row.get_by_role("link", name="Download", exact=True).or_(
+                row.get_by_role("button", name="Download", exact=True)).filter(visible=True)
+        if actions.count() != 1 or not actions.first.is_enabled():
+            signed_out = login.count()
+            if signed_out:
+                receipt["sign_in_required"] = True
+            reason = "sign-in required for supporting files" if signed_out else "download action unavailable"
+            receipt["gaps"].append({"filename": name, "reason": reason})
+            continue
+        try:
+            with tempfile.TemporaryDirectory(prefix="bonfire-supporting-") as staging:
+                path = Path(staging) / name
+                page.wait_for_timeout(1000)
+                if blocked:
+                    return
+                with page.expect_download(timeout=35_000) as pending:
+                    actions.first.click(timeout=8000)
+                pending.value.save_as(path)
+                label = f"{name} {description}".casefold()
+                kind = ("award_notice" if re.search(r"award (notice|notification)|notice of award", label)
+                        else "addendum" if "addendum" in label
+                        else "solicitation" if file_type.casefold() == "documentation"
+                        else "supporting")
+                archived = archive_document(conn, data_dir, listing["portal_url"],
+                                            listing["portal_url"], kind, path)
+                receipt["documents"].append(dict(archived, description=description, created=created))
+        except Exception as error:
+            # Browser exceptions can include signed attachment URLs.
+            receipt["gaps"].append({"filename": name, "reason": f"download failed ({type(error).__name__})"})
+
+
+def _opportunities(conn, data_dir, only=None, opportunity=None):
+    portals = {p["slug"]: p["portal_url"] for p in config.BONFIRE_PORTALS if p["enabled"] and p.get("permission")}
+    rows = conn.execute("""SELECT p.*, b.slug FROM portal_listing p JOIN buyer b ON p.buyer_id=b.id
+                           WHERE p.source='bonfire'
+                           ORDER BY p.result_notice='public_award' DESC, p.status='Awarded' DESC, p.id DESC""").fetchall()
+    for row in rows:
+        slug, url = row["slug"], row["portal_url"]
+        if slug not in portals or (only and slug != only) or (opportunity and url != opportunity):
+            continue
+        expected = re.escape(portals[slug].rstrip("/")) + r"/opportunities/([1-9]\d*)"
+        match = re.fullmatch(expected, url)
+        if not match:
+            raise ValueError("Stored Bonfire opportunity does not match its configured public portal")
+        receipt = data_dir / "agencies" / "bonfire" / slug / "details" / (match[1] + ".json")
+        yield row, receipt
+
+
+def verify_details(conn, data_dir, *, only=None):
+    """Audit enabled public listings without loading a browser or modifying the archive."""
+    report = {"by_buyer": {}, "opportunities": []}
+    for row, path in _opportunities(conn, Path(data_dir), only):
+        item = dict(opportunity=row["portal_url"], buyer=row["slug"], result_notice=row["result_notice"],
+                    listing_status=row["status"], state="missing", award_rows=None, documents=None, gaps=[])
+        state, saved = _read_receipt(conn, data_dir, path, row)
+        item["state"] = state
+        if saved:
+            for name in ("award_rows", "documents", "gaps", "captured_at"):
+                item[name] = saved[name]
+            if "conflicting_award_rows" in saved:
+                item["conflicting_award_rows"] = saved["conflicting_award_rows"]
+        report["opportunities"].append(item)
+        counts = report["by_buyer"].setdefault(row["slug"], {})
+        counts[item["state"]] = counts.get(item["state"], 0) + 1
+    return report
+
+
+def _document_matches(conn, data_dir, row, doc):
+    digest = doc["sha256"]
+    expected = f"agencies/bonfire/documents/{digest}.bin"
+    if (doc["opportunity"] != row["portal_url"] or not re.fullmatch("[0-9a-f]{64}", digest)
+            or doc["archive_path"] != expected or not isinstance(doc["created"], str)
+            or not isinstance(doc["description"], str)):
+        return False
+    path = data_dir / expected
+    if path.is_symlink() or not path.is_file() or path.stat().st_size != doc["size_bytes"]:
+        return False
+    if doc["filename"].lower().endswith(".pdf"):
+        validate_document_pdf(path)
+    with path.open("rb") as held:
+        if hashlib.file_digest(held, "sha256").hexdigest() != digest:
+            return False
+    return conn.execute("""SELECT 1 FROM bonfire_document
+                           WHERE buyer_id=? AND portal_url=? AND source_url=? AND filename=? AND kind=?
+                             AND sha256=? AND size_bytes=? AND archive_path=?""",
+                        (row["buyer_id"], row["portal_url"], row["portal_url"], doc["filename"],
+                         doc["kind"], digest, doc["size_bytes"], expected)).fetchone() is not None
+
+
+def _awards_match(conn, row, saved):
+    if not saved["award_rows"] and saved["state"] != "complete":
+        return True  # An access failure says nothing about earlier awards.
+    if not saved["award_rows"]:
+        if row["status"] == "Awarded" or row["result_notice"] == "public_award":
+            return False
+        if row["result_notice"] != "no_public_award" and saved.get("award_table_observed") is not True:
+            return False
+    expected = {(name, amount, _award_date(date)) for name, date, amount in saved["award_rows"]}
+    held = conn.execute("""SELECT supplier_name_raw,award_amount,award_date FROM agency_award
+                           WHERE buyer_id=? AND native_ref=? AND report_url=? AND source='bonfire'""",
+                        (row["buyer_id"], row["portal_url"], row["portal_url"])).fetchall()
+    return len(expected) == len(held) == len(saved["award_rows"]) and expected == set(map(tuple, held))
+
+
+def _read_receipt(conn, data_dir, path, row):
+    if not path.exists():
+        return "missing", {}
+    try:
+        data = path.read_bytes()
+        history = path.with_suffix("") / (hashlib.sha256(data).hexdigest() + ".json")
+        saved = json.loads(data)
+        if (not isinstance(saved, dict) or saved.get("buyer") != row["slug"]
+                or saved.get("opportunity") != row["portal_url"] or history.read_bytes() != data
+                or saved.get("state") not in ("complete", "partial", "blocked")
+                or not isinstance(saved.get("captured_at"), str)
+                or any(not isinstance(saved.get(k), list) for k in ("award_rows", "documents", "gaps"))
+                or (saved["state"] == "complete") == bool(saved["gaps"])):
+            return "invalid", {}
+    except (OSError, ValueError):
+        return "invalid", {}
+    if (saved.get("listing_status") != row["status"]
+            or (saved["state"] == "complete" or "result_notice" in saved)
+            and saved.get("result_notice") != row["result_notice"]):
+        return "stale", {}
+    try:
+        if not _awards_match(conn, row, saved) or not all(
+            _document_matches(conn, data_dir, row, doc) for doc in saved["documents"]
+        ):
+            return "invalid", {}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return "invalid", {}
+    return saved["state"], saved
+
+
+def capture_details(conn, data_dir, *, only=None, opportunity=None, limit=20,
+                    storage_state=None, refresh=False, headed=False, log=print):
+    """Run a bounded capture and preserve results and gaps for each attempted opportunity."""
+    from playwright.sync_api import sync_playwright
+
+    if limit < 1:
+        raise ValueError("Bonfire opportunity limit must be positive")
+    state = None
+    if storage_state:
+        path = Path(storage_state)
+        if not path.is_file() or path.is_symlink() or path.stat().st_mode & 0o077:
+            raise ValueError("Bonfire session file must be private (mode 0600)")
+        try:
+            state = json.loads(path.read_bytes())
+            if not isinstance(state, dict) or not all(isinstance(state.get(k), list) for k in ("cookies", "origins")):
+                raise ValueError
+        except (OSError, ValueError):
+            raise ValueError("Invalid Playwright session file") from None
+
+    selected = []
+    data_dir = Path(data_dir)
+    for row, receipt in _opportunities(conn, data_dir, only, opportunity):
+        status, prior = _read_receipt(conn, data_dir, receipt, row)
+        if not refresh and not opportunity and status == "complete":
+            continue
+        selected.append((row, receipt, prior))
+    # Visit unseen listings in publisher-priority order. Rotate retries by the
+    # last visit so unavailable documents cannot monopolize a bounded run.
+    selected.sort(key=lambda item: item[2].get("captured_at", ""))
+    selected = selected[:limit]
+    if opportunity and not selected:
+        raise ValueError("Opportunity is absent from the enabled public Bonfire listings")
+    if not selected:
+        return []
+
+    for root in {path.parent.parent for _, path, _ in selected}:
+        try:
+            check_retry_deadline(root, datetime.now(UTC))
+        except RuntimeError as error:
+            raise ValueError(str(error)) from None
+
+    reports = []
+    with sync_playwright() as playwright, playwright.chromium.launch(headless=not headed) as browser:
+        context = browser.new_context(storage_state=state, accept_downloads=True)
+        page = context.new_page()
+        blocked = []
+
+        def observe(response):
+            # Signed links and cookies must never enter receipts or logs.
+            if reason := _access_block(response):
+                blocked.append(reason)
+                defer_retry(path.parent.parent, response.headers.get("retry-after"), datetime.now(UTC))
+
+        context.on("response", observe)
+        for index, (listing, path, prior) in enumerate(selected):
+            if index:
+                page.wait_for_timeout(1000)
+            report = dict(opportunity=listing["portal_url"], buyer=listing["slug"], documents=[], award_rows=[],
+                          listing_status=listing["status"], result_notice=listing["result_notice"],
+                          gaps=[], captured_at=datetime.now(UTC).isoformat())
+            if blocked:
+                break
+            try:
+                _read_opportunity(page, conn, data_dir, listing, report, {} if refresh else prior, blocked)
+            except PortalAccessBlocked as error:
+                blocked.append(str(error))
+            except Exception as error:
+                report["gaps"].append({"reason": str(error) if type(error) is ValueError
+                                       else f"opportunity failed ({type(error).__name__})"})
+            if blocked:
+                report["gaps"].append({"reason": blocked[0]})
+            # Retain successful files across partial rechecks and network failures.
+            current = {(d["filename"], d["created"], d["sha256"]) for d in report["documents"]}
+            report["documents"].extend(d for d in prior.get("documents", [])
+                                       if (d["filename"], d["created"], d["sha256"]) not in current)
+            report["state"] = "blocked" if blocked else "partial" if report["gaps"] else "complete"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            history = path.with_suffix("")
+            history.mkdir(exist_ok=True)
+            encoded = (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode()
+            digest = hashlib.sha256(encoded).hexdigest()
+            (history / (digest + ".json")).write_bytes(encoded)
+            temporary = path.with_suffix(".tmp")
+            temporary.write_bytes(encoded)
+            os.replace(temporary, path)
+            reports.append(report)
+            log(f"{listing['portal_url']} {report['state']} "
+                f"({len(report['award_rows'])} awards, {len(report['documents'])} files)")
+            if blocked or report.get("sign_in_required"):
+                break
+    return reports

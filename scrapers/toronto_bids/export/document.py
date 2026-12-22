@@ -232,6 +232,14 @@ def build_export_document(conn, generated_at: str | None = None) -> dict:
                         f"SELECT * FROM portal_listing WHERE buyer_id={bid_} ORDER BY portal_url",
                     )
                 ],
+                "bonfire_documents": [
+                    _drop(r, "id", "buyer_id")
+                    for r in _rows(
+                        conn,
+                        f"SELECT * FROM bonfire_document WHERE buyer_id={bid_} "
+                        "ORDER BY portal_url, filename, sha256, source_url",
+                    )
+                ],
                 "awards": [
                     _drop(r, "id", "buyer_id")
                     for r in _rows(

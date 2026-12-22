@@ -3,6 +3,8 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import tempfile
 import time
 from datetime import datetime, timedelta, timezone
@@ -19,6 +21,7 @@ from toronto_bids.models import PortalListing
 from toronto_bids.store import db
 
 USER_AGENT = 'toronto-bids (+https://github.com/CivicTechTO/toronto-bids)'
+DOCUMENT_KINDS = ('solicitation', 'award_notice', 'addendum', 'supporting')
 SECTIONS = {'open': '/PublicPortal/getOpenPublicOpportunitiesSectionData',
             'past': '/PublicPortal/getPastPublicOpportunitiesSectionData'}
 
@@ -64,15 +67,32 @@ def _retry_after(value, now):
         return 0
 
 
-def _get(client, url, root, *, sleep, clock, retries=3):
+def check_retry_deadline(root, now):
+    """Honor a buyer's outstanding deferral across listing and detail captures."""
     cooldown = root / 'retry-not-before.txt'
     if cooldown.exists():
         until = datetime.fromisoformat(cooldown.read_text().strip())
         if until.tzinfo is None:
             raise ValueError('Bonfire invalid held retry deadline')
-        if until > clock():
+        if until > now:
             raise RuntimeError('Bonfire retry deferred until ' + until.isoformat())
         cooldown.unlink()
+
+
+def defer_retry(root, header, now):
+    """Persist the server's retry deadline for a stopped browser session."""
+    seconds = _retry_after(header, now)
+    if seconds > 0:
+        root.mkdir(parents=True, exist_ok=True)
+        deadline = now + timedelta(seconds=seconds)
+        path = root / 'retry-not-before.txt'
+        if not path.exists() or datetime.fromisoformat(path.read_text().strip()) < deadline:
+            path.write_text(deadline.isoformat() + '\n')
+
+
+def _get(client, url, root, *, sleep, clock, retries=3):
+    check_retry_deadline(root, clock())
+    cooldown = root / 'retry-not-before.txt'
     for attempt in range(retries + 1):
         sleep(1.0)  # Space all requests and retries at least 1s apart.
         try:
@@ -267,3 +287,75 @@ def run_bonfire_capture(conn, *, only=None, log=lambda _m: None):
             results[portal['slug']] = f'FAILED: {exc}'
             log(f"  FAILED {portal['slug']}: {exc}")
     return results
+
+
+def validate_document_pdf(path):
+    """Reject login pages and incomplete PDFs before registering or trusting a file."""
+    with path.open("rb") as stream:
+        if stream.read(5) != b"%PDF-":
+            raise ValueError("Supporting PDF has an invalid header")
+        stream.seek(max(0, path.stat().st_size - 1024))
+        if b"%%EOF" not in stream.read():
+            raise ValueError("Supporting PDF is incomplete")
+    try:
+        info = subprocess.run(["pdfinfo", str(path)], capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        raise ValueError("Could not check the supporting PDF with pdfinfo") from None
+    pages = re.search(rb"^Pages:\s+(\d+)\s*$", info.stdout, re.MULTILINE)
+    if info.returncode or not pages or int(pages[1]) < 1:
+        raise ValueError("Supporting PDF has no readable pages")
+
+
+def archive_document(conn, data_dir, opportunity, source_url, kind, file):
+    """Keep original supporting bytes with provenance on an existing Bonfire listing."""
+    origin = urlsplit(source_url)
+    if (origin.scheme != 'https' or not origin.hostname or origin.username or origin.password
+            or origin.query or origin.fragment or any(c.isspace() for c in source_url)):
+        raise ValueError('Use a stable HTTPS publisher URL without session parameters')
+    if kind not in DOCUMENT_KINDS:
+        raise ValueError('Unknown Bonfire document kind')
+
+    path = Path(file)
+    with conn:
+        conn.execute('BEGIN IMMEDIATE')
+        listings = conn.execute("""SELECT buyer_id FROM portal_listing
+                                   WHERE source='bonfire' AND portal_url=?""", (opportunity,)).fetchall()
+        if len(listings) != 1:
+            raise ValueError('Opportunity must match exactly one archived Bonfire listing')
+        buyer_id = listings[0]['buyer_id']
+        root = Path(data_dir) / 'agencies' / 'bonfire' / 'documents'
+        root.mkdir(parents=True, exist_ok=True)
+        with path.open('rb') as source, tempfile.NamedTemporaryFile(dir=root, delete=False) as staged:
+            temporary = Path(staged.name)
+            try:
+                shutil.copyfileobj(source, staged)
+                size = staged.tell()
+                if size == 0:
+                    raise ValueError('Supporting document is empty')
+                staged.flush()
+                if path.suffix.lower() == '.pdf':
+                    validate_document_pdf(temporary)
+                staged.seek(0)
+                digest = hashlib.file_digest(staged, 'sha256').hexdigest()
+                prior = conn.execute("""SELECT kind FROM bonfire_document
+                    WHERE buyer_id=? AND portal_url=? AND source_url=? AND filename=? AND sha256=?""",
+                                     (buyer_id, opportunity, source_url, path.name, digest)).fetchone()
+                if prior and prior['kind'] != kind:
+                    raise ValueError('This exact document is already recorded under another kind')
+                target = root / (digest + '.bin')
+                if target.exists():
+                    with target.open('rb') as held:
+                        if hashlib.file_digest(held, 'sha256').hexdigest() != digest:
+                            raise ValueError('Bonfire archived document failed hash verification')
+                else:
+                    os.replace(temporary, target)
+                archive_path = target.relative_to(data_dir).as_posix()
+                if prior is None:
+                    conn.execute("""INSERT INTO bonfire_document
+                        (buyer_id, portal_url, source_url, filename, kind, sha256, size_bytes, archive_path)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                                 (buyer_id, opportunity, source_url, path.name, kind, digest, size, archive_path))
+            finally:
+                temporary.unlink(missing_ok=True)
+    return dict(opportunity=opportunity, filename=path.name, kind=kind, sha256=digest,
+                size_bytes=size, archive_path=archive_path)
