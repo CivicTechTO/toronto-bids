@@ -11,7 +11,7 @@ from lxml import html
 from toronto_bids.linking.agency_reference import comparison_reference
 from toronto_bids.models import AgencyAward, AgencyBid
 from toronto_bids.sources import waterfront
-from toronto_bids.sources.reviewed import check_report_aliases, missing_rows, verify_pdf
+from toronto_bids.sources.reviewed import missing_rows, verify_pdf
 from toronto_bids.store import db
 
 
@@ -520,27 +520,63 @@ _ROSTERS = {
 }
 
 
-_RFP = re.compile(r"\bRFP\s*#?\s*(\d{4})\s*[-\u2010-\u2015]\s*(\d{2})\b", re.I)
+_RFP = re.compile(r"(?<![A-Z0-9])RFP\s*(?:No\.?\s*)?#?\s*(\d{4})\s*-\s*(\d{2})(?!\d)", re.I)
+
+
+def _roster_refs(text):
+    text = re.sub(r"[\u2010-\u2015\u2212]", "-", text or "").strip()
+    # A bare solicitation number may be an alias. Do not conflate the
+    # monthly award ledger's YYYY-MM#position keys with these numbers.
+    if re.fullmatch(r"\d{4}-\d{2}", text):
+        return {"RFP #" + text}
+    return {f"RFP #{year}-{number}" for year, number in _RFP.findall(text)}
+
+
+def _roster_url(text):
+    return re.split(r"[?#]", (text or "").strip(), maxsplit=1)[0].rstrip("/").lower()
 
 
 def _roster_portals(conn, buyer):
     # Weaken spacing and punctuation only to detect possible reposts.
     # Each accepted record still needs the exact archived listing.
+    portals = {ref: "https://waterfrontoronto.bonfirehub.ca/opportunities/" + entry[0]
+               for ref, entry in _ROSTERS.items()}
+    by_url = {url: ref for ref, url in portals.items()}
     found = {}
     for row in conn.execute("""
         SELECT portal_url,native_ref,title,closing_date,status,source,buyer_label
         FROM portal_listing WHERE buyer_id=?
     """, (buyer,)):
-        for text in row[1:3]:
-            for year, number in _RFP.findall(text or ""):
-                found.setdefault(f"RFP #{year}-{number}", set()).add(tuple(row))
-    portals = {}
-    for ref, (number, close, title) in _ROSTERS.items():
-        url = "https://waterfrontoronto.bonfirehub.ca/opportunities/" + number
-        if found.get(ref) != {(url, ref, title, close, "Closed", "bonfire", None)}:
+        keys = _roster_refs(row[1]) | _roster_refs(row[2])
+        if ref := by_url.get(_roster_url(row[0])):
+            keys.add(ref)
+        for ref in keys:
+            found.setdefault(ref, set()).add(tuple(row))
+    for ref, (_, close, title) in _ROSTERS.items():
+        if found.get(ref) != {(portals[ref], ref, title, close, "Closed", "bonfire", None)}:
             raise ValueError(f"Missing or conflicting Waterfront roster listing for {ref}")
-        portals[ref] = url
     return portals
+
+
+def _check_roster_aliases(conn, buyer, portals):
+    urls = set(portals.values())
+    for table, columns in (("agency_award", "report_url,staff_report_url"),
+                           ("agency_solicitation", "portal_url"), ("agency_bid", "report_url")):
+        for key, source, *links in conn.execute(
+            f"SELECT native_ref,source,{columns} FROM {table} WHERE buyer_id=?", (buyer,)
+        ):
+            if key in urls and table == "agency_award":
+                continue  # missing_rows compares every field at these exact keys.
+            evidence = {_roster_url(link) for link in links if link}
+            conflict = source == "waterfront_roster" or _ROSTER_URL in evidence
+            if key in urls:
+                if table == "agency_solicitation" and evidence and evidence != {key}:
+                    conflict = True
+            elif (_roster_refs(key) & portals.keys() or _roster_url(key) in urls | {_ROSTER_URL}
+                  or evidence & urls):
+                conflict = True
+            if conflict:
+                raise ValueError(f"Conflicting Waterfront roster reference {key} in {table}")
 
 
 def _placements(page):
@@ -588,10 +624,7 @@ def import_rosters(conn, data_dir):
         for ref, supplier, lot in placements
     ]
     urls = set(portals.values())
-    check_report_aliases(conn, buyer[0], urls, {_ROSTER_URL, *urls}, "waterfront_roster")
-    for (key,) in conn.execute("SELECT DISTINCT native_ref FROM agency_award WHERE buyer_id=?", (buyer[0],)):
-        if any(f"RFP #{year}-{n}" in portals for year, n in _RFP.findall(key)):
-            raise ValueError(f"Conflicting Waterfront roster award under {key}")
+    _check_roster_aliases(conn, buyer[0], portals)
     marks = ",".join("?" for _ in urls)
     additions = missing_rows(
         conn, "agency_award", rows, f"buyer_id=? AND native_ref IN ({marks})", (buyer[0], *urls),

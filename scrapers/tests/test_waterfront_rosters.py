@@ -6,7 +6,7 @@ import pytest
 
 from toronto_bids.export.document import build_export_document
 from toronto_bids.linking.supplier import build_supplier_dimension
-from toronto_bids.models import AgencyAward, PortalListing
+from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation, PortalListing
 from toronto_bids.sources import waterfront_review as review
 from toronto_bids.store import db
 
@@ -88,6 +88,9 @@ def test_require_the_original_notice(conn, archive, tmp_path, column, value):
 @pytest.mark.parametrize("ref, title", [
     ("RFP# 2022-30", "Other work"),
     ("rfp 2022–30", "Other work"),
+    ("RFP No. 2022-30", "Another"),
+    ("RFP #2022-30_REISSUE", "Another"),
+    ("2022-30", "Other service"),
     ("Other reference", "Repost of RFP #2022-30"),
     (None, "RFP #2022-30 Re-issued"),
 ])
@@ -143,6 +146,10 @@ def test_changed_notice_register_cannot_reassign_a_roster(conn, archive, tmp_pat
     (PORTAL + "61493", PORTAL + "61493", "bonfire"),
     (PORTAL + "123", ISSUER, "other"),
     ("RFP# 2022-30", None, "other"),
+    ("2022-30", None, "other"),
+    ("RFP No. 2022-30", None, "other"),
+    (PORTAL + "61493/", PORTAL + "61493/", "bonfire"),
+    (PORTAL + "61493?tab=awards", PORTAL + "61493?tab=awards", "bonfire"),
     ("unknown", ISSUER + "#roster", "other"),
     ("archived", PORTAL + "61493", "other"),
     ("elsewhere", None, "waterfront_roster"),
@@ -190,3 +197,28 @@ def test_offline_cli_import_and_failed_replay(conn, archive, tmp_path, monkeypat
     assert "roster" in capsys.readouterr().err
     with db.connect(target) as stored:
         assert stored.execute("SELECT count(supplier_id) FROM agency_award").fetchone()[0] == 48
+
+
+@pytest.mark.parametrize("problem", ["link", "bid", "url"])
+def test_reject_conflicting_award_provenance_on_related_rows(conn, tmp_path, archive, problem):
+    buyer, _ = archive
+    ref = PORTAL + "54242"
+    if problem == "link":
+        row = AgencySolicitation(buyer, ref, source="other", portal_url=PORTAL + "123")
+    elif problem == "bid":
+        row = AgencyBid(buyer, ref, "Cision", report_url=ISSUER + "#companies", source="waterfront_design")
+    else:
+        row = PortalListing(buyer, ref + "/?tab=details", "Other", "Other", source="bonfire")
+    db.upsert_row(conn, row, overwrite=False)
+    with pytest.raises(ValueError, match="[Cc]onflicting"):
+        review.import_rosters(conn, tmp_path)
+    assert conn.execute("SELECT count(*) FROM agency_award").fetchone()[0] == 1
+
+
+def test_keep_unrelated_monthly_keys_and_independent_bid_evidence(conn, tmp_path, archive):
+    buyer, _ = archive
+    db.upsert_row(conn, AgencyAward(buyer, "2022-11#1", "BTY", source="waterfront"), overwrite=False)
+    db.upsert_row(conn, AgencyBid(buyer, PORTAL + "54242", "Supplier", source="other",
+                                 report_url="https://example.org/bid"), overwrite=False)
+    assert review.import_rosters(conn, tmp_path) == {"agency_award": 47}
+    assert conn.execute("SELECT count(*) FROM agency_bid").fetchone()[0] == 1

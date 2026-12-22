@@ -499,3 +499,37 @@ def test_25pr02_requires_the_observed_supplier_and_the_original_award_document(p
     assert cli.main(["verify-bonfire-details", "--only", SLUG]) == 1
     report, = [r for r in json.loads(capsys.readouterr().out)["opportunities"] if r["opportunity"] == OPPORTUNITY]
     assert report["state"] == "invalid"
+
+
+@requires_pdfinfo
+@pytest.mark.parametrize("visible", [True, False])
+def test_review_a_new_portal_award_alongside_a_prior_vendor_appointment(portal, visible):
+    from toronto_bids.models import AgencyAward
+
+    replies, visits = portal
+    slug = "waterfront-toronto"
+    url = "https://waterfrontoronto.bonfirehub.ca/opportunities/54242"
+    with db.connect(config.DB_PATH) as conn:
+        buyer = seed_buyers(conn)[slug]
+        db.upsert_row(conn, PortalListing(buyer, url, native_ref="RFP #2022-17", source="bonfire",
+                                         status="Closed", result_notice="no_public_award"), overwrite=False)
+        db.upsert_row(conn, AgencyAward(buyer, url, "Cision Canada Inc.", lot="Vendor of Record",
+                                       report_url="https://www.waterfrontoronto.ca/node/6573",
+                                       source="waterfront_roster"), overwrite=False)
+    body = _fixture_download_page(DOWNLOAD).replace("25Pr02", "RFP #2022-17")
+    body = body.replace("Buy Social Canada", "Cision Canada Inc.")
+    if not visible:
+        body = body.split("<h2>Award Notices:")[0].replace("Contract Award Notification", "Original RFP")
+    replies.append(dict(body=body))
+    assert cli.main(["capture-bonfire-details", "--only", slug, "--opportunity", url]) == int(visible)
+    saved = json.loads((config.DATA_DIR / "agencies/bonfire" / slug / "details/54242.json").read_text())
+    if visible:
+        assert saved["conflicting_award_rows"] == [["Cision Canada Inc.", None, None]]
+        assert "roster" in str(saved["gaps"])
+    else:
+        assert saved["state"] == "complete" and not saved["award_rows"]
+    with db.connect(config.DB_PATH) as conn:
+        assert [tuple(r) for r in conn.execute("SELECT source,lot FROM agency_award")] == [
+            ("waterfront_roster", "Vendor of Record")
+        ]
+    assert visits == [url]
