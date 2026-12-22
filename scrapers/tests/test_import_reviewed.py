@@ -5,6 +5,7 @@ import pytest
 from toronto_bids import cli, config
 from toronto_bids.models import AgencyBid
 from toronto_bids.sources import (
+    tchc_awards, tchc_consulting, tchc_pac, tchc_votes, tshc_review,
     tpl_archives, tpl_highlights, tpl_history, tpsb_minutes, tpsb_review,
     ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
     createto_history, createto_review, highland_creek, joint_fuel, tpasc_review, tplc_history, trca_review, waterfront_review,
@@ -27,6 +28,12 @@ def archive(tmp_path, monkeypatch):
     ("trca-1983-2012", trca_review, "import_minute_books", "trca"),
     *[(f"trca-{year}", trca_review, "import_year", "trca") for year in trca_review.HISTORY_YEARS],
     ("joint-fuel", joint_fuel, "import_joint_fuel", "toronto-transit-commission"),
+    ("tshc", tshc_review, "import_history", "toronto-community-housing"),
+    ("tchc-awards", tchc_awards, "import_awards", "toronto-community-housing"),
+    ("tchc-history", tchc_awards, "import_legacy", "toronto-community-housing"),
+    ("tchc-votes", tchc_votes, "import_votes", "toronto-community-housing"),
+    ("tchc-pac", tchc_pac, "import_pac", "toronto-community-housing"),
+    ("housing-consulting", tchc_consulting, "import_orders", "toronto-community-housing"),
     ("tpl", tpl_history, "import_history", "toronto-public-library"),
     ("tpl-history", tpl_archives, "import_history", "toronto-public-library"),
     ("tpl-tenders", tpl_archives, "import_tenders", "toronto-public-library"),

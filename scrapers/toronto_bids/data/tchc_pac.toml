@@ -1,0 +1,80 @@
+# Q3 2020 PAC, BIFAC:2020-66 attachment 1. Physical pp. 31–37.
+# Only the lines with a printed winning bid receive a bid row.
+packet = "bifac_2020_09_14"
+price_header = "Total of Winning Bids (excl. taxes)"
+footer = "$18,324,758.50"
+line_total = "$18,321,758.49"
+
+[reports]
+hubs = ["https://torontohousing.ca/sites/default/files/2023-11/item_5_-_change_order_design_revisions_and_extension_to_contract_schedule_for_the_tenant_service_hubs_projects_final_a.pdf", "e44eee7554867729de5c4f7c1f7689435049f69ddbb24e59302779a13a671470"]
+pegasus = ["https://torontohousing.ca/sites/default/files/2023-11/item_9e_-_vac_22064_co_for_tightening_lubrication_and_thermography_of_electrical_mains_and_switchgears_rfp_16297_a.pdf", "b387298e0ed0963034ce95d0b5d982e40dbd6b87ed98f0ee5c2df7a848549929"]
+
+# URL, raw reference, title, close, listed status and result visibility.
+[notices]
+20033 = ["https://torontohousing.bonfirehub.ca/opportunities/30623", "RFP 20033-PP", "RFP 20033-PP Construction - Common Area Accessibility Upgrades - 444 Lumsden Ave", "2020-04-03T18:00:00+00:00", "Closed", "no_public_award"]
+20031 = ["https://torontohousing.bonfirehub.ca/opportunities/30406", "RFQ 20031", "RFQ 20031 Protective Body Armour and Use of Force Equipment", "2020-05-15T18:00:00+00:00", "Awarded", "public_award"]
+20137 = ["https://torontohousing.bonfirehub.ca/opportunities/32157", "RFP 20137-PP", "RFP 20137-PP Construction – Roof Replacement at 175 Cummer Avenue", "2020-06-15T18:00:00+00:00", "Awarded", "public_award"]
+20176 = ["https://torontohousing.bonfirehub.ca/opportunities/32877", "RFQ 20176", "RFQ 20176 - Supply of March NVR’s, Axis Lens Covers, Hard Drives, UPS’s", "2020-07-06T18:00:00+00:00", "Awarded", "public_award"]
+20126 = ["https://torontohousing.bonfirehub.ca/opportunities/32464", "RFQ 20126", "RFQ 20126 - ServiceNow Software Subscription and Professional Services", "2020-07-29T18:00:00+00:00", "Closed", "no_public_award"]
+20147 = ["https://torontohousing.bonfirehub.ca/opportunities/32247", "RFPQ 20147", "RFPQ 20147 - Foundation Wall Waterproofing at Symington Place", "2020-06-26T18:00:00+00:00", "Awarded", "public_award"]
+
+[committee]
+# Physical page, approval date, call, bids submitted, envelopes opened,
+# winning bid excluding taxes, printed vendor and scope, followed by lot.
+single = [
+    [31, "2020-07-22", "RFP 20033-PP", 6, 4, "$697,724.00", "Joe Pace & Sons Contracting Inc.", "Common area accessibility upgrades at 444 Lumsden Avenue", "444 Lumsden Avenue"],
+    [31, "2020-07-22", "RFQ 20149-PP", 5, 5, "$509,800.00", "Martinway Contracting Ltd.", "Common area accessibility upgrades at 750 Wilson Heights Boulevard", "750 Wilson Heights Boulevard"],
+    [31, "2020-08-05", "RFQ 20031", 6, 4, "$563,370.75", "M.D. Charlton Co. Ltd.", "Protective body armour for the Community Safety Unit", "Protective body armour"],
+    [31, "2020-08-05", "RFP 20137-PP", 12, 7, "$908,609.00", "Trinity Roofing Ltd.", "Roof replacement at 175 Cummer Avenue", "175 Cummer Avenue"],
+    [31, "2020-08-05", "RFQ 20176", 9, 8, "$1,057,913.25", "Vista Security & Investigations Inc.", "March recorders, Axis camera lens covers, storage and other CCTV hardware", ""],
+    [32, "2020-08-28", "RFQ 20126", 4, 2, "$1,847,377.40", "Coreio Inc.", "ServiceNow software subscription and professional services", ""],
+    [32, "2020-08-28", "RFPQ 20147", 13, 9, "$920,000.00", "Trinity Services Ltd.", "Foundation wall waterproofing at 512–592 Symington Place", "512–592 Symington Place"],
+    [32, "2020-08-28", "RFQ 20168-PP", 3, 2, "$657,789.00", "Joe Pace & Sons Contracting Inc.", "Pool replacement at 15 Tobermory Drive", "15 Tobermory Drive"],
+    [32, "2020-09-16", "RFQ 20225-PP", 5, 5, "$597,044.00", "Joe Pace & Sons Contracting Inc.", "Floor replacement at 145 Strathmore Boulevard", "145 Strathmore Boulevard"],
+    [36, "2020-09-30", "RFQ 20223", 4, 3, "$595,525.00", "Aplus General Contractors Corp.", "Common area accessibility upgrades at 675 Kennedy Road", "675 Kennedy Road"],
+]
+# These three awards already use the notice key in the annual collection.
+annual = ["20031", "20176", "20126"]
+
+[committee.hubs]
+printed = "RFP 20123"
+reference = "RFP 20123-PP"
+submitted = 19
+opened = 12
+date = "2020-09-23"
+# Physical page, site, winning bid and vendor. The later contract history
+# already supplies the award at 5 Wakunda Place under a different name.
+recorded = "5 Wakunda Place"
+sites = [
+    [33, "855 Roselawn Avenue", "$1,064,588.61", "C2C Construction Ltd."],
+    [33, "5 Wakunda Place", "$576,449.57", "CGI Constructors Inc."],
+    [33, "59 Edgewood Avenue", "$678,361.65", "Cypruss Contracting Inc."],
+    [33, "2 Brahms Avenue", "$567,552.00", "Gablie Construction Inc."],
+    [34, "31 and 89 Gilder Drive", "$636,020.64", "Green Leaf Contracting Inc."],
+    [34, "15 Tobermory Drive", "$564,220.64", "Joe Pace & Sons Contracting Inc."],
+    [34, "15 Scadding Avenue", "$528,611.30", "Martinway Contracting Ltd."],
+    [34, "1901 Weston Road", "$649,147.42", "Stracor Inc."],
+    [35, "10 Old Meadow Lane", "$797,522.23", "Joe Pace & Sons Contracting Inc."],
+    [35, "2765 Islington Avenue", "$593,980.81", "Stracor Inc."],
+    [35, "200 Sherbourne Street", "$702,099.32", "Trinity Services Ltd."],
+    [35, "110 River Street", "$572,984.25", "Trinity Services Ltd."],
+    [36, "10 Driftwood Court", "$598,730.13", "Joe Pace & Sons Contracting Inc."],
+    [36, "232 Jamestown Crescent", "$597,322.52", "Stracor Inc."],
+    [36, "415 Driftwood Avenue", "$649,300.00", "Joe Pace & Sons Contracting Inc."],
+]
+
+[committee.change]
+page = 32
+date = "2020-09-16"
+reference = "VAC 20376"
+scope = "Electrical maintenance change for 24 former OUW developments under RFP 16297"
+supplier = "Pegasus Electric Company Ltd."
+amount = "$107,800.00"
+
+[committee.excluded]
+# No independent order number for Amlin. Other changes already in tchc_history.
+orders = [
+    [31, "2020-07-07", "$20,000.00", "Amlin Contracting Ltd.", "Underground garage repairs at 225 Morningside Drive"],
+    [32, "2020-08-28", "$35,500.00", "SVN Architects", "Additional consulting fees at 3947 Lawrence Avenue East, VAC 20329"],
+    [36, "2020-09-30", "$26,415.00", "Aplus General Contractors Corp.", "Lobby renovation at 251 Sherbourne Street, VAC 20418"],
+]

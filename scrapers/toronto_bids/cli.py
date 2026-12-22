@@ -325,6 +325,7 @@ def _cmd_enrich_ariba_attachments(args) -> int:
 def _reviewed_collections():
     from toronto_bids.linking import archived_calls, ep_city
     from toronto_bids.sources import (
+        tchc_awards, tchc_consulting, tchc_pac, tchc_votes, tshc_review,
         ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
         city_panel, city_prices, city_submissions, createto_history, createto_review, highland_creek, joint_fuel,
         tpasc_review, tpl_archives, tpl_highlights, tpl_history, tplc_history,
@@ -345,6 +346,12 @@ def _reviewed_collections():
         "city-bid-prices": (None, city_prices.import_prices),
         "city-panel-review": (None, city_panel.import_review),
         "city-submissions": (None, city_submissions.import_submissions),
+        "tshc": ("toronto-community-housing", tshc_review.import_history),
+        "tchc-awards": ("toronto-community-housing", tchc_awards.import_awards),
+        "tchc-history": ("toronto-community-housing", tchc_awards.import_legacy),
+        "tchc-votes": ("toronto-community-housing", tchc_votes.import_votes),
+        "tchc-pac": ("toronto-community-housing", tchc_pac.import_pac),
+        "housing-consulting": ("toronto-community-housing", tchc_consulting.import_orders),
         "tpl": ("toronto-public-library", tpl_history.import_history),
         "tpl-history": ("toronto-public-library", tpl_archives.import_history),
         "tpl-tenders": ("toronto-public-library", tpl_archives.import_tenders),

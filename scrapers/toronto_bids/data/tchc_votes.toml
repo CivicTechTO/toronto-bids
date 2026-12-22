@@ -1,0 +1,351 @@
+# Board minutes, supporting recommendations and subsequent confirmation.
+[minutes]
+bifac_2023_06_23 = ["https://torontohousing.ca/sites/default/files/2023-07/item_4_-_public_bifac_minutes_-_june_23_2023_r.pdf", "df8fc117b486e09a05dfa6f2f2557da972aa3abeb3edbc997fb6dfd0b6c24f2b"]
+board_2015_10_29 = ["https://torontohousing.ca/events/board-directors-meeting-october-29-2015", "4e853a16c2125bbe11cb0da0c28c8f09a5f588a04c870ad67d19500c81b0dd8f"]
+board_2019_12_12 = ["https://torontohousing.ca/events/board-directors-meeting-december-12-2019", "49c95e6eaf9d2fd255086a66aa0df1da12801f6591f8bb5c1e9e53656cc4e6e2"]
+board_2020_04_27 = ["https://torontohousing.ca/events/board-directors-meeting-april-27-2020", "f7538c1b840bcac183004ba1adb6d95ba3c641b8692cf9faf0f356208cfa9f11"]
+board_2020_06_24 = ["https://torontohousing.ca/events/board-directors-meeting-june-24-2020", "9ccec7a2cc02af9b4c8b182a0c35ba746ecc34212a7ece7e6a96badb46042189"]
+board_2020_07_30 = ["https://torontohousing.ca/events/board-directors-meeting-july-30-2020", "47a0c5ea1869deff7b640459990332f3a66311c5c3926100d5e7141d80ac78db"]
+board_2020_09_25 = ["https://torontohousing.ca/events/board-directors-meeting-september-25-2020", "a9604c772c89850ae16dcc5d5a2c8bce0e8716f839aac2b01fc3a75c63250f6a"]
+board_2020_12_15 = ["https://torontohousing.ca/events/board-directors-meeting-december-15-2020", "0cfb9234a441926b3da1e61984bec75c605acd21cdb774f717a700766a64e8cf"]
+bifac_2019_10_08 = ["https://torontohousing.ca/events/building-investment-finance-and-audit-committee-bifac-meeting-october-8-2019", "7047f815fd70f6f7eb61f049f3e3f45522983d8168e383ddc7791338553470ec"]
+bifac_2019_11_20 = ["https://torontohousing.ca/events/building-investment-finance-and-audit-committee-bifac-meeting-november-20-2019", "afb68a55fc2790cf3906d0037ccb5a7bc613934f36d07acb9dbe101b723b2313"]
+bifac_2019_12_20 = ["https://torontohousing.ca/events/building-investment-finance-and-audit-committee-bifac-meeting-december-20-2019", "045a09903b518279acabe69f670843d0a93319a1410e58b6837870f4c169e135"]
+bifac_2020_05_20 = ["https://torontohousing.ca/events/building-investment-finance-and-audit-committee-bifac-public-session-may-20-2020", "9540fa8e2ea2594eb9659ba9f1aeeb607ab1deb407f7acf2ec747cb53c1d1f58"]
+bifac_2020_06_17 = ["https://torontohousing.ca/events/building-investment-finance-and-audit-committee-bifac-public-session-june-17-2020", "1b8c6b2edb63e51e6ab1c8d487baa422ca58240738571e33463b003ea68938a4"]
+bifac_2020_09_14 = ["https://torontohousing.ca/sites/default/files/2023-04/bifac-20package-20-20-20public-20nov-2016-202020-20-20-20web-20posting-202020-11-14-200824.pdf", "34ffd950a9b5d27197b5a4d7de7fa0f700288519c7480d4745536abfa7a18df0"]
+bifac_2022_03_08 = ["https://torontohousing.ca/sites/default/files/2023-11/item_2c_-_public_bifac_minutes_-_march_8_2022_v2_a.pdf", "3dfe381f5889b898f0b4fed1f134818194b818b233b9a3062cfc1a9a39f990ab"]
+bifac_2023_09_08 = ["https://torontohousing.ca/sites/default/files/2023-10/item_4_-_public_bifac_minutes_-_september_8_2023_r.pdf", "f7832ef0a5265c0ef0590a4d0c03d0d5ff1fa9c87a985d2a1c03699a100e7405"]
+board_2022_12_08 = ["https://torontohousing.ca/sites/default/files/2023-11/item_4_-_public_boad_of_directors_minutes_-_december_8_2022_final_1_1_a.pdf", "9a1170cc8317798e6dc72699e6a27324452d6560c5a42d759204c5d2359d9744"]
+
+# Reports in the existing agency_board archive.
+[reports]
+restoration = ["https://torontohousing.ca/sites/default/files/2023-04/item-202f-20-20contract-20award-20emergency-20property-20containment-20and-20restoration-20services.pdf", "c72556c6d86d2ea703ed512190962c8896a5197a568f0403814dd599c94ba111", 2]
+shuter = ["https://torontohousing.ca/sites/default/files/2023-11/item_2g-_change_order_additional_scope_to_renovate_townhouse_units_at_275_285_and_295_shuter_-board_report_-_final_a.pdf", "0af3d5137a31bf620dedf7c4ffd72e263ae6f85161c9a59525cb54f68a73dc92", 2]
+
+# Archived notice identity, including the one separate pre-solicitation.
+[notices]
+19173 = ["https://torontohousing.bonfirehub.ca/opportunities/24995", "RFP 19173", "RFP 19173 - Termite Treatment Services", "2019-08-07T18:00:00+00:00"]
+20045 = ["https://torontohousing.bonfirehub.ca/opportunities/29892", "RFP 20045", "RFP 20045 - Plumbing Sanitary Replacement at 275, 285 & 295 Shuter Street", "2020-03-17T18:00:00+00:00"]
+20098 = ["https://torontohousing.bonfirehub.ca/opportunities/31520", "PP RFP 20098 – Water Efficiency Programs at Various TCHC Locations", "PP RFP 20098 – Water Efficiency Programs at Various TCHC Locations", "2020-05-12T18:00:00+00:00"]
+
+[pre_notice]
+20045 = ["https://torontohousing.bonfirehub.ca/opportunities/29629", "20045", "Pre-Solicitation Notice No 20045 - Plumbing Sanitary Replacement  - 275, 285 & 295 Shuter St", "2020-02-10T17:00:00+00:00"]
+
+# The 2021 history identifies the 2018 approval. The register names all four original firms.
+[[decision]]
+ref = "TCHC:C2018-11"
+aliases = ["RFVQ 17065", "RFP 17065"]
+title = "Emergency property containment and restoration services, RFVQ 17065"
+annual = ["2018", 4]
+report = "restoration"
+date = 2018-02-23
+shared = "$20,000,000"
+suppliers = [
+    "CCC Restoration",
+    "BiView Building Service Ltd.",
+    "Sure General Contractors Inc.",
+    "Universal Cleaning & Painting Ltd.",
+]
+
+# The April 2022 increase already has the portal link for RFP 19267.
+[[decision]]
+ref = "TCHC:2019-46"
+aliases = ["RFP 19267", "VAC 19573"]
+title = "Original award for demand maintenance services for plumbing, RFP 19267"
+minutes = "board_2019_12_12"
+item = "2F"
+annual = ["2020", 2]
+date = 2019-12-12
+shared = "$26,500,000"
+suppliers = [
+    "Bomben Plumbing & Heating Ltd",
+    "Carmar Mechanical Inc.",
+    "Firenza Plumbing & Heating Ltd",
+    "Midsteel Mechanical Ltd",
+]
+
+# The two other authorities repeated under item 2G are included there once.
+[[decision]]
+ref = "TCHC:2020-32"
+aliases = ["VAC 20054", "VAC 20085", "VAC 20127"]
+title = "Facilities management direct awards and contract changes"
+minutes = "board_2020_04_27"
+item = "2D"
+date = 2020-04-27
+awards = [
+    ["Greater Toronto Fire Protection Inc.", "$700,000", "Direct award for sprinkler head replacement at 717 Broadview, VAC 20054"],
+    ["Mircom Engineered Systems", "$597,317.50", "Direct award for fire alarm panels at the sites in attachment 2"],
+    ["OnX Enterprise Solutions", "$645,525.36", "Direct award for 197 Cisco network switches and accessories"],
+    ["Ameresco Canada Inc.", "$831,261.00", "Three-year Asset Planner, iAuditor and support renewal including contingency"],
+    ["United Building Restoration Ltd.", "$328,791.45", "Garage restoration change for phases 1 and 2 at 675 Kennedy Road, VAC 20085"],
+    ["Firenza Plumbing & Heating Ltd.", "$893,217.20", "Additional residential furnaces and hot water heaters for 2020–2021 including contingency, VAC 20127"],
+]
+
+[[decision]]
+ref = "TCHC:2020-35"
+aliases = ["VAC 20142", "VAC 20143"]
+title = "Capital repairs at Parliament Street and construction management at 389 Church Street"
+minutes = "board_2020_04_27"
+item = "2G"
+date = 2020-04-27
+awards = [
+    ["Dixon Hall Inc.", "$947,460.00", "Direct award for capital repairs at 502, 504, 506 and 508 Parliament Street"],
+    ["Canadian Turner Construction Company Ltd.", "$2,140,580.00", "Increase for construction management, general conditions, requirements and contingency at 389 Church Street"],
+]
+
+[[decision]]
+ref = "TCHC:2020-25"
+title = "Ceridian Dayforce Pay & Time renewal and Time & Attendance implementation, three years"
+minutes = "board_2020_04_27"
+item = "2E"
+date = 2020-04-27
+awards = [
+    ["Ceridian Canada Inc.", "$1,293,669.03"],
+]
+
+[[decision]]
+ref = "TCHC:2020-26"
+title = "Cloud-based Cisco Unified Communication telephony, June 2020 to May 2023"
+minutes = "board_2020_04_27"
+item = "2F"
+date = 2020-04-27
+awards = [
+    ["Onx Enterprise Solutions Canada", "$2,739,971.00"],
+]
+
+[[decision]]
+ref = "TCHC:2020-15"
+aliases = ["VAC 20033"]
+title = "Bulk general repairs change for 2020 and 2021, VAC 20033"
+minutes = "board_2020_04_27"
+item = "8A"
+annual = ["2020", 1]
+date = 2020-04-27
+shared = "$14,000,000.00"
+suppliers = [
+    "C2C Construction Ltd",
+    "Greenline Renovations Plus Limited",
+    "Joe Pace & Sons Contracting Inc.",
+    "Multitech Contracting 2000 Inc.",
+]
+
+[[decision]]
+ref = "TCHC:2020-40"
+aliases = ["RFP 19173", "19173"]
+title = "Termite treatment services, RFP 19173"
+notice = "19173"
+minutes = "board_2020_06_24"
+item = "5C"
+annual = ["2020", 2]
+date = 2020-06-24
+awards = [
+    ["Safe Guard Inc. 24/7 O/A Termi Guard 24/7", "$6,000,000.00"],
+]
+
+# April 27 item 8C included $152,000 for Group 11. The July vote brought that group to $1,824,000.
+[[decision]]
+ref = "TCHC:2020-55"
+title = "Grounds maintenance and snow clearing increase under RFP 19387"
+minutes = "board_2020_07_30"
+item = "6C"
+date = 2020-07-30
+awards = [
+    ["2218029 Ontario Ltd. operating as Pro-Tech Property Maintenance and Construction", "$1,672,000.00", "Group 11 increase only, five-year term"],
+]
+
+# The committee forwarded its recommendation on p. 11. The register and 2021 report confirm the award.
+[[decision]]
+ref = "RFP 20045"
+aliases = ["20045", "RFP 20045"]
+title = "Plumbing sanitary replacement at Moss Park, 275, 285 and 295 Shuter Street"
+notice = "20045"
+minutes = "bifac_2020_09_14"
+item = "4E"
+annual = ["2020", 3]
+report = "shuter"
+awards = [
+    ["Martinway Contracting Ltd.", "$4,024,935.00"],
+]
+
+[[decision]]
+ref = "TCHC:2020-60"
+aliases = ["VAC 20315"]
+title = "Additional spending for demand general repairs, VAC 20315 under RFP 18036"
+minutes = "board_2020_09_25"
+item = "2F"
+annual = ["2020", 2]
+date = 2020-09-25
+shared = "$26,350,000.00"
+suppliers = [
+    "BiView Building Services",
+    "C2C Construction",
+    "Richview Renovations",
+    "Finecraft Group Inc.",
+    "G&G Contracting",
+    "Universal Cleaning & Painting",
+    "Greenline Renovations",
+    "Joe Pace & Sons Contracting",
+    "Malomar Construction",
+]
+
+[[decision]]
+ref = "TCHC:2020-61"
+aliases = ["VAC 20314"]
+title = "Additional spending for move-out and unit-turn repairs, VAC 20314"
+minutes = "board_2020_09_25"
+item = "2G"
+annual = ["2020", 1]
+date = 2020-09-25
+shared = "$10,950,000.00"
+suppliers = [
+    "Bi-Views Building Services Limited",
+    "Greenline Renovations Plus Ltd.",
+    "Joe Pace & Sons Contracting Inc.",
+    "Malomar Construction and Renovations",
+    "Richview Renovations and Restoration",
+    "Universal Cleaning and Painting Ltd.",
+]
+
+[[decision]]
+ref = "TCHC:2020-62"
+aliases = ["RFP 20098", "20098"]
+title = "Water efficiency program at various locations, RFP 20098"
+notice = "20098"
+minutes = "board_2020_09_25"
+item = "2H"
+annual = ["2020", 4]
+date = 2020-09-25
+shared = "$20,000,000.00"
+suppliers = [
+    "Joe Pace & Sons Contracting Inc.",
+    "Solid General Contractors Inc.",
+    "Summit Building Solutions Inc.",
+    "Watershed Technologies Inc.",
+]
+
+[[decision]]
+ref = "TCHC:2020-76"
+title = "Additional garage restoration costs at 675 Kennedy Road"
+minutes = "board_2020_09_25"
+item = "2N"
+date = 2020-09-25
+awards = [
+    ["United Building Restoration Ltd.", "$750,300.00", "September change order"],
+]
+
+[[decision]]
+ref = "TCHC:2020-96"
+aliases = ["VAC 20543"]
+title = "Emergency property containment and restoration extension to May 31, 2021, VAC 20543 under RFP 17065"
+minutes = "board_2020_12_15"
+item = "7"
+annual = ["2020", 2]
+date = 2020-12-15
+shared = "$8,550,000.00"
+suppliers = [
+    "1519448 Ontario Inc. operating as CCC Restoration",
+    "Bi-Views Building Services Limited",
+    "Universal Cleaning and Painting Ltd",
+]
+
+# Committee decisions with direct authority to approve the purchase.
+[[decision]]
+ref = "BIFAC:2019-78"
+title = "Design and construction for fire alarm panel replacement at seven locations"
+minutes = "bifac_2019_10_08"
+item = "3B"
+date = 2019-10-08
+awards = [["Tyco Integrated Fire & Security Canada", "$600,600.00"]]
+
+[[decision]]
+ref = "BIFAC:2019-98"
+aliases = ["RFP 19344"]
+title = "Mechanical and electrical upgrades at 2180 Ellesmere Road, RFP 19344"
+minutes = "bifac_2019_11_20"
+item = "3F"
+annual = ["2019", 5]
+date = 2019-11-20
+awards = [["Superior Boiler Works and Welding Ltd.", "$3,494,946.00"]]
+
+[[decision]]
+ref = "BIFAC:2019-107"
+aliases = ["VAC 19638"]
+title = "Sprinkler head replacement at 150 Dan Leckie Way, VAC 19638"
+minutes = "bifac_2019_12_20"
+item = "4A"
+date = 2019-12-20
+awards = [["Eurotech Safety Inc.", "$780,000.00"]]
+
+[[decision]]
+ref = "BIFAC:2020-17"
+title = "Two changes for the HoMES project"
+minutes = "bifac_2020_05_20"
+item = "3"
+date = 2020-05-20
+awards = [
+    ["PwC", "$236,360.00", "Change 3, remote Track 2 tenancy management design and documentation"],
+    ["PwC", "$122,776.00", "Change 4, nine-day workshop once the teams can reconvene in person"],
+]
+
+[[decision]]
+ref = "BIFAC:2020-20"
+title = "Preventive maintenance and demand repairs for 16 elevators at ten buildings, 2020 to 2025"
+minutes = "bifac_2020_06_17"
+item = "5A"
+date = 2020-06-17
+awards = [["Schindler Elevator Canada", "$892,500.00"]]
+
+[[decision]]
+ref = "BIFAC:2020-55"
+title = "One year of grounds maintenance and snow clearing at 24 OUW developments"
+minutes = "bifac_2020_09_14"
+item = "4K"
+page = 16
+date = 2020-09-14
+awards = [["Zegas Group Ltd.", "$1,221,420.00"]]
+
+# The 2019 roster links RFVQ 18262 to Regent Park phases 4 and 5.
+# RFP 19159 identifies the final selection in the 2020 table. The
+# Board's authority for internal costs is not the developer's price.
+[[decision]]
+ref = "RFP 19159"
+title = "Developer partner for Regent Park revitalization phases 4 and 5"
+aliases = ["RFVQ 18262", "18262", "RFP 19159", "19159", "TCHC:2020-89"]
+minutes = "board_2020_12_15"
+item = "5B"
+date = 2020-12-15
+awards = [["Tridel Builders Inc.", ""]]
+
+[decision.evaluation]
+qualification = "RFVQ 18262"
+title = "Qualification for Regent Park revitalization phases 4 and 5 developer partner"
+issued = 2019-04-09
+annual = [["2019", 8], ["2020", 2]]
+proponents = ["Capital Developments", "The Daniels Corporation", "Tridel Builders Inc."]
+
+[backgrounders]
+vista = ["https://torontohousing.ca/sites/default/files/2023-06/item_9c_-_2023-54_-_supplier_award_supply_of_security_hardware_for_capital_projects_r.pdf", "d8d0a5bd30b20f91df33a7c618dd609e27218118d204a2731f08310dd1e2bab0"]
+regent_background = ["https://torontohousing.ca/news-and-updates/backgrounder-developer-partner-phases-4-and-5-regent-park-revitalization", "ec12d9e9a28dfe9d3439e08e5f2e701d6818426d50e22e6686d7d837dfaab534"]
+regent_selection = ["https://torontohousing.ca/news-and-updates/regent-park-rfp-developer-partner-selection-phases-4-and-5", "b4816fc8a532551587c5e5cd68aea7ef9eb9f761e428f08f0c536cd418874b00"]
+
+[[decision]]
+ref = "RFQ 23075"
+title = "Supply of security hardware for 2023 capital projects at 29 TCHC and TSHC sites"
+aliases = ["23075", "RFQ 23075", "BIFAC:2023-54"]
+# The notice closed April 14. The committee report gives April 3.
+unlinked_notice = "https://torontohousing.bonfirehub.ca/opportunities/64244"
+issued = 2023-03-17
+closed = 2023-04-03
+minutes = "bifac_2023_06_23"
+page = 10
+item = "9C"
+date = 2023-06-23
+awards = [["V.S.I. Inc. o/a Vista Security", "$2,557,459.22"]]
+[decision.offer]
+report = "vista"
+page = 2
+received = 11
+qualified = 8
+bidder = "V.S.I Inc. o/a Vista Security"
+price = "$2,557,459.22"

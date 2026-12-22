@@ -69,6 +69,24 @@ uv run tb import-reviewed tpl-highlights
 
 These commands read local evidence. A recommendation alone cannot establish an award. The [decision review](research/tpl-decisions.md) and [contract histories](research/tpl-commitments.md) explain how to distinguish a renewal, a change in scope and the original selection. Separate lots can give multiple prices for a single bidder.
 
+## Community and Seniors Housing
+
+These organizations share a [single procurement profile](research/issue-377-housing.md). Preserve the department on each listing. The Board review checks the organization, notice, date and supporting report before adding a link. A joint notice can still identify a single organization as the approving body.
+
+With `TB_DATA_DIR` set to an archive copy containing the [decision records](research/issue-377-housing-decisions.md) and the corresponding public files, run from `scrapers/`.
+
+```sh
+uv run tb extract --corpus tchc --limit 0 --backfill
+uv run tb import-reviewed tshc
+uv run tb import-reviewed tchc-awards
+uv run tb import-reviewed tchc-history
+uv run tb import-reviewed tchc-votes
+uv run tb import-reviewed tchc-pac
+uv run tb import-reviewed housing-consulting
+```
+
+The Board backfill comes first so [earlier awards](research/issue-377-housing-history.md) can reuse the original heading when later changes are present. The [minutes](research/issue-377-housing-votes.md), [Procurement Award Committee results](research/issue-377-housing-pac.md) and [consulting orders](research/issue-377-housing-orders.md) have separate evidence requirements. A spending ceiling or change order can share a call number with an earlier award. Check the cited dates and scope before aggregating amounts.
+
 ## Historical TRCA minute books
 
 The [1983–2012 review](research/trca-minute-books.md) links each year to the original opening tables and resolutions. Use `tb import-reviewed trca-YYYY` for one reviewed year, or `tb import-reviewed trca-1983-2012` for all 100 archived PDFs. Both commands require local files with matching hashes.

@@ -1,0 +1,2980 @@
+# TCHC Public Procurement Awards. PDF page numbering starts at one.
+# Awards have a matching notice. History rows have no corresponding notice in the archive.
+
+[reports.2018]
+file = "pdf_-_2018_public_rfxs_report_v4.pdf"
+sha256 = "f01e16c47335123e093a51e8cae14cada1cc40ce89ba4c8649dce3e1fbaf9c33"
+
+[reports.2019]
+file = "pdf_-_2019_public_rfxs_report_final.pdf"
+sha256 = "37a99a2a70bf8699ccfbf0e3cd2e9a0d97c007a73377e5676bcb46d1232d75de"
+
+[reports.2020]
+file = "pdf_-_2020_public_rfxs_report.pdf"
+sha256 = "98fdaba5d5fcd42062013a676b7102d7853d88dd9d8891f700cfa73f775d386a"
+
+[reports.2021]
+file = "2021_public_rfxs_report_final_revised.pdf"
+sha256 = "8107e9ebb733e0c33d3cec5d75d459b249aad9a09cbe837cd8f0438aed9aa676"
+
+[reports.2022]
+file = "2022_public_rfxs_report_final_revised_021523.pdf"
+sha256 = "b7ac10c3c1d9da08f347016cfed083dc93eb2b6e7cb3c17179a2640b7db8cdfc"
+
+[[awards]]
+year = "2019"
+page = 4
+reference = "RFP-19176"
+supplier = "Humber College"
+amount = "$320,262"
+scope = "Leadership Development Training Program"
+notice = "23187"
+portal_ref = "RFP 19176"
+portal_title = "RFP 19176 - Leadership Development Training Program"
+closing_date = "2019-06-05T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 4
+reference = "RFP-19193"
+supplier = "Riviera Restoration Services Ltd"
+amount = "$2,178,574"
+scope = "Construction-Envelope Repairs and New Balconies-275 Bleeker Street"
+notice = "23743"
+portal_ref = "RFP 19193"
+portal_title = "RFP 19193- Building Envelope and Balcony Repairs at 275 Bleecker Street"
+closing_date = "2019-06-27T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 4
+reference = "RFP-19198"
+supplier = "Martinway Contracting Ltd"
+amount = "$689,800"
+scope = "Construction-Flooring Upgrade - Sheppard/Victoria Park"
+notice = "24023"
+portal_ref = "RFP 19198"
+portal_title = "RFP 19198 Construction Flooring Upgrade - Sheppard Victoria Park"
+closing_date = "2019-07-02T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19201"
+supplier = "Control Fire Systems Ltd"
+amount = "$202,022"
+scope = "Monthly Fire Life Safety Inspections at TCHC Agency Houses"
+notice = "23629"
+portal_ref = "RFP 19201"
+portal_title = "RFP 19201 - Monthly Fire Life Safety Inspections at TCHC Agency Houses"
+closing_date = "2019-06-17T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19205"
+supplier = "Trinity Roofing Ltd."
+amount = "$1,098,250"
+scope = "495 Wilson Avenue - Roof Replacement"
+notice = "23590"
+portal_ref = "RFP 19205"
+portal_title = "RFP 19205 – Construction – Roof Replacement – 495 Wilson Ave"
+closing_date = "2019-06-14T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19212"
+supplier = "Trinity Services Ltd."
+amount = "$1,298,000"
+scope = "15 Canlish Rd. - Building Envelope Repairs, window and door replacements"
+notice = "23737"
+portal_ref = "RFP 19212"
+portal_title = "RFP 19212 – Construction – Exterior Alterations of Townhouses – 15 Canlish Rd."
+closing_date = "2019-07-04T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19218"
+supplier = "Trinity Services Ltd."
+amount = "$2,697,048"
+scope = "Construction – Building Envelope Repairs and Windows – Pelham Park Gardens"
+notice = "23929"
+portal_ref = "RFP 19218"
+portal_title = "RFP 19218 Building Envelope Repairs and Windows Replacement at Pelham Park"
+closing_date = "2019-07-09T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19229"
+supplier = "Zerem Electrical Services Ltd."
+amount = "$1,220,000"
+scope = "Replacement of Natural Gas Generator at 2739 & 2743 Victoria Park"
+notice = "24423"
+portal_ref = "RFP 19229"
+portal_title = "RFP 19229 - Replacement of Natural Gas Generator at 2739 & 2743 Victoria Park"
+closing_date = "2019-07-12T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19251"
+supplier = "Taylor Smyth Architects"
+amount = "$394,819"
+scope = "Design – Architectural and Mechanical – Dundas/Mabelle"
+notice = "24641"
+portal_ref = "RFP 19251"
+portal_title = "RFP 19251 Design Services for Architectural and Mechanical Retrofits 5005 Dundas Street West    "
+closing_date = "2019-07-23T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19254"
+supplier = "Martinway Contracting Ltd"
+amount = "$718,800"
+scope = "Construction – Common Area Accessibility Upgrades – 2739 and 2743 Victoria Park Avenue"
+notice = "25049"
+portal_ref = "RFP 19254"
+portal_title = "RFP 19254 Construction Common Area Accessibility Upgrades at 2739 and 2743 Victoria Park Avenue"
+closing_date = "2019-08-08T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19288"
+supplier = "Summit Building Solutions Inc"
+amount = "$790,270"
+scope = "Plumbing System Retrofit at 1420 Victoria Park"
+notice = "25444"
+portal_ref = "RFP 19288"
+portal_title = "RFP 19288 - Plumbing System Retrofit at 1420 Victoria Park"
+closing_date = "2019-08-26T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19292"
+supplier = "Eurotech Safety Inc."
+amount = "$2,139,060"
+scope = "Fire Alarm Upgrades at 2063 & 2067 Islington Ave."
+notice = "25584"
+portal_ref = "RFP 19292"
+portal_title = "RFP 19292 - Fire Alarm Upgrades at 2063 & 2067 Islington Ave."
+closing_date = "2019-08-29T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19325"
+supplier = "Martinway Contracting Ltd"
+amount = "$849,800"
+scope = "Construction-Flooring and Common Area Upgrades-190 Woolner Ave."
+notice = "25953"
+portal_ref = "RFP 19325"
+portal_title = "RFP 19325 Construction - Flooring and Common Area Upgrades at 190 Woolner Ave"
+closing_date = "2019-09-18T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19357"
+supplier = "Martinway Contracting Ltd"
+amount = "$835,800"
+scope = "Construction-Common Area Renovations-17 Brimley Rd"
+notice = "26176"
+portal_ref = "RFP 19357"
+portal_title = "RFP 19357 - Construction - Common Area Renovations at 17 Brimley Road"
+closing_date = "2019-10-01T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 5
+reference = "RFP-19363"
+supplier = "Stephenson Engineering Limited"
+amount = "$343,500"
+scope = "Engineering Consulting – Garage Restoration at 200 Wellesley St and 275 Bleecker St."
+notice = "26281"
+portal_ref = "RFP 19363"
+portal_title = "RFP 19363 - Engineering Consulting – Garage Restoration at 200 Wellesley St and 275 Bleecker St."
+closing_date = "2019-10-07T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 7
+reference = "RFQ-19164"
+supplier = "Water Matrix Inc."
+amount = "$173,350"
+scope = "Supply of Toilets to Various TCHC Locations"
+notice = "23151"
+portal_ref = "RFQ 19164"
+portal_title = "RFQ 19164 - Supply of Toilets to Various TCHC Locations"
+closing_date = "2019-05-21T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 7
+reference = "RFQ-19186"
+supplier = "Colossus Security Inc."
+amount = "$721,297"
+scope = "Supply of CCTV Hardware"
+notice = "23229"
+portal_ref = "RFQ 19186"
+portal_title = "RFQ 19186 - Supply of CCTV Hardware"
+closing_date = "2019-05-22T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 7
+reference = "RFQ-19282"
+supplier = "Trident Elevator Company Limited"
+amount = "$611,830"
+scope = "Maintenance & Modernization for 3 Elevators Located at 3947 Lawrence E Bldg"
+notice = "25057"
+portal_ref = "RFQ 19282"
+portal_title = "RFQ 19282 Maintenance & Modernization for 3 Elevators Located at 3947 Lawrence E Bldg"
+closing_date = "2019-07-30T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 7
+reference = "RFQ-19378"
+supplier = "G4S Secure Solutions Canada"
+amount = "$284,492"
+scope = "Supply of additional CCTV Hardware"
+notice = "26651"
+portal_ref = "RFQ 19378 - Supply of CCTV Hardware"
+portal_title = "RFQ 19378 - Supply of CCTV Hardware "
+closing_date = "2019-10-07T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 7
+reference = "RFQ-19399"
+supplier = "International Distribution Network Canada Ulc."
+amount = "$115,575"
+scope = "10 Boultbee Avenue – Doors & Hardware Replacement"
+notice = "26712"
+portal_ref = "RFQ 19399"
+portal_title = "RFQ 19399 - Supply - Doors & Hardware - 10 Boultbee Ave"
+closing_date = "2019-10-03T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+page = 8
+reference = "RFQ-19441"
+supplier = "GE Appliances"
+amount = "$3,445,000"
+scope = "Supply of Portable Air Conditioner (AC) Units"
+notice = "28065"
+portal_ref = "RFQ 19441 - Supply of Portable AC Units at Multiple TCHC Locations"
+portal_title = "RFQ 19441 - Supply of Portable AC Units at Multiple TCHC Locations"
+closing_date = "2019-12-05T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 2
+reference = "RFP-19126"
+supplier = "The Uniform Group"
+amount = "$180,077"
+scope = "Community Safety Unit Uniforms & Accessories"
+notice = "27400"
+portal_ref = "RFP 19126"
+portal_title = "RFP 19126 - Supply and Delivery of Community Safety Unit (CSU) Ceremonial Uniforms"
+closing_date = "2019-11-19T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 2
+reference = "RFP-19319"
+supplier = "Enform Architects Inc."
+amount = "$241,000"
+scope = "Design-Window and Mechanical Upgrade-33 Coatsworth Cr."
+notice = "26407"
+portal_ref = "RFP 19319"
+portal_title = "Design-Window and Mechanical Upgrade-33 Coatsworth Crescent"
+closing_date = "2019-10-17T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 2
+reference = "RFP-19374"
+supplier = "Waste Management Of Canada Corp"
+amount = "$150,408"
+scope = "Waste Collection & Disposal"
+notice = "27218"
+portal_ref = "RFP 19374"
+portal_title = "RFP 19374 Waste Collection and Disposal"
+closing_date = "2019-11-08T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 3
+reference = "RFP-19419-PP"
+supplier = "Martinway Contracting Ltd"
+amount = "$736,737"
+scope = "Construction – Plumbing and Architectural Work – Danzig Townhouses"
+notice = "28301"
+portal_ref = "RFP 19419 PP"
+portal_title = "RFP 19419 PP - Construction – Plumbing and Architectural Work – Danzig Townhouses"
+closing_date = "2020-01-10T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 3
+reference = "RFP-19428-PP"
+supplier = "Trinity Services Ltd"
+amount = "$1,359,700"
+scope = "Construction-Building Envelope Repairs- 160 Chester LE Blvd and 51 More Cambe Gate"
+notice = "27989"
+portal_ref = "RFP 19428-PP"
+portal_title = "RFP 19428-PP Construction- Building Envelope Repairs at 160 Chester Le Blvd and 51 Morecambe Gate"
+closing_date = "2019-12-20T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 3
+reference = "RFP-19429"
+supplier = "LGA Architectural Partners"
+amount = "$1,520,000"
+scope = "Design-Grounds, Building Repairs, and Retrofit-Lawrence Orton"
+notice = "27730"
+portal_ref = "RFP 19429"
+portal_title = "RFP 19429 - Architectural Design at Lawrence Orton"
+closing_date = "2019-12-13T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 3
+reference = "RFP-20018"
+supplier = "Plant Architect Inc."
+amount = "$359,999"
+scope = "Design- Envelope and Foundation Wall Repair -Thistletown II"
+notice = "29893"
+portal_ref = "RFP 20018 Envelope and Foundation Wall Repair Design – Thistletown II"
+portal_title = "RFP 20018 Envelope and Foundation Wall Repair Design – Thistletown II"
+closing_date = "2020-04-09T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 3
+reference = "RFP-20054"
+supplier = "Workplace Medical Corp."
+amount = "$339,550"
+scope = "Disability Management Services"
+notice = "31524"
+portal_ref = "RFP 20054"
+portal_title = "RFP 20054 - Disability Management Services"
+closing_date = "2020-07-20T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 4
+reference = "RFP-20079-PP"
+supplier = "Trinity Services Ltd"
+amount = "$7,649,270"
+scope = "Construction-Envelope Repairs, Cladding And Roofing-2 Brahms Ave."
+notice = "30889"
+portal_ref = "RFP 20079-PP"
+portal_title = "RFP 20079-PP Construction - Envelope Repairs, Cladding and Roofing-2 Brahms Ave"
+closing_date = "2020-05-07T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 4
+reference = "RFP-20096"
+supplier = "Active Mechanical Services"
+amount = "$904,539"
+scope = "Backflow Prevention Device Inspection, Repair, Replacement"
+notice = "30928"
+portal_ref = "RFP 20096"
+portal_title = "RFP 20096 Backflow Prevention Program - Device Inspection, Repair, Replacement"
+closing_date = "2020-04-22T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 4
+reference = "RFP-20099"
+supplier = "Forum Research Inc."
+amount = "$399,368"
+scope = "Biannual tenant survey"
+notice = "31336"
+portal_ref = "RFP-20099"
+portal_title = "RFP 20099 Tenant Surveys"
+closing_date = "2020-05-06T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 4
+reference = "RFP-20211"
+supplier = "Richmond Mechanical Ltd"
+amount = "$498,225"
+scope = "Elevator Room A/C and Exhaust Fan Preventative Maintenance"
+notice = "33828"
+portal_ref = "RFP 20211"
+portal_title = "RFP 20211 Elevator A/C and Exhaust Fan Preventative Maintenance"
+closing_date = "2020-09-08T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 5
+reference = "RFQ-19334"
+supplier = "Staples Advantage Canada"
+amount = "$100,000"
+scope = "Indoor Furniture and Fixtures required for Participatory Budgeting Catalogue for 2019 for Tenants"
+notice = "25971"
+portal_ref = "RFQ 19334"
+portal_title = "RFQ 19334 - Participatory Budgeting 2019 (Indoor Furniture)"
+closing_date = "2019-09-03T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 5
+reference = "RFQ-19437-PP"
+supplier = "Icon Restoration Services Inc."
+amount = "$309,100"
+scope = "Asbestos Abatement (Type 2 & 3) and Reconstruction Project at Alexandra Park Apartments (91 Augusta Avenue)"
+notice = "27861"
+portal_ref = "RFQ 19437 PP - Asbestos Abatement (Type 2 & 3) and Reconstruction Project"
+portal_title = "RFQ 19437 PP - Asbestos Abatement (Type 2 & 3) and Reconstruction Project"
+closing_date = "2019-11-28T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 5
+reference = "RFQ-19457"
+supplier = "Accara IT Services"
+amount = "$96,009"
+scope = "Supply - Digital IP Cameras for Leslie Nymark"
+notice = "28808"
+portal_ref = "RFQ 19457 - Supply of Digital IP Cameras at Leslie Nymark"
+portal_title = "RFQ 19457 - Supply of Digital IP Cameras at Leslie Nymark"
+closing_date = "2020-01-15T22:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 5
+reference = "RFQ-19458"
+supplier = "Active Office Mover Inc."
+amount = "$112,913"
+scope = "Office Furniture Solution for TCHC Regional Centers"
+notice = "28796"
+portal_ref = "RFQ 19458"
+portal_title = "RFQ 19458 - Office Furniture Solution for TCHC Regional Centres"
+closing_date = "2020-01-20T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 5
+reference = "RFQ-19459"
+supplier = "Timax Inc."
+amount = "$319,799"
+scope = "Warehousing and Dispatch Services for 14,000 Portable Air Conditioning Units"
+notice = "28888"
+portal_ref = "RFQ 19459 - Warehousing & Dispatch Services for 14,000 Portable Air Conditioning Units"
+portal_title = "RFQ 19459 - Warehousing & Dispatch Services for 14,000 Portable Air Conditioning Units "
+closing_date = "2020-01-27T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 5
+reference = "RFQ-20029"
+supplier = "Derks Formals Ltd"
+amount = "$206,000"
+scope = "Community Safety Unit Regalia and Uniform Accessories"
+notice = "29925"
+portal_ref = "RFQ 20029"
+portal_title = "RFQ 20029 Community Safety Unit Regalia and Uniform Accessories"
+closing_date = "2020-03-04T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 5
+reference = "RFQ-20034"
+supplier = "Active Office Mover Inc."
+amount = "$997,880"
+scope = "Supply and installation of office furniture for 94 new regional hubs"
+notice = "29548"
+portal_ref = "RFQ 20034"
+portal_title = "RFQ 20034 - Office Furniture Solution for TCHC Regional Hubs"
+closing_date = "2020-04-14T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20038"
+supplier = "Certified Building Systems"
+amount = "$260,641"
+scope = "Supply and Delivery of Boilers and Mechanical Supplies - 675 Kennedy"
+notice = "29446"
+portal_ref = "RFQ 20038"
+portal_title = "RFQ 20038 - Supply and Delivery of Boilers and Mechanical Supplies  - 675 Kennedy Rd."
+closing_date = "2020-02-28T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20041"
+supplier = "ABC Security Access Systems"
+amount = "$215,952"
+scope = "Supply of Doors and Hardware - Arbordell Road"
+notice = "29915"
+portal_ref = "RFQ 20041 Supply of Door and Hardware Replacement – Arbordell Road"
+portal_title = "RFQ 20041 Supply of Door and Hardware Replacement – Arbordell Road"
+closing_date = "2020-02-26T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20092"
+supplier = "Visions Electronics Ltd Partnership"
+amount = "$127,338"
+scope = "Information Screens for Toronto Community Housing’s 90 Service Hubs"
+notice = "31695"
+portal_ref = "RFQ 20092"
+portal_title = "RFQ 20092 - TVs for Toronto Community Housing’s 90 Service Hubs"
+closing_date = "2020-05-11T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20101"
+supplier = "Nsafe Engineering Inc."
+amount = "$77,047"
+scope = "Supply and Install Window Bars at Six TCHC Buildings"
+notice = "31296"
+portal_ref = "RFQ 20101"
+portal_title = "RFQ 20101 - Supply and Installation of Window Bars at 6 TCHC Buildings"
+closing_date = "2020-04-20T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20126"
+supplier = "Coreio Inc."
+amount = "$1,847,377"
+scope = "IT Service Management Solution (\"Service Now\")"
+notice = "32464"
+portal_ref = "RFQ 20126"
+portal_title = "RFQ 20126 - ServiceNow Software Subscription and Professional Services"
+closing_date = "2020-07-29T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20141"
+supplier = "Siemens Canada Ltd"
+amount = "$238,170"
+scope = "Supply & Delivery of 51,000 HID Contactless Smart Key FOBs"
+notice = "31891"
+portal_ref = "RFQ 20141"
+portal_title = "RFQ 20141- HID Contactless Smart Key FOBs"
+closing_date = "2020-05-25T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20146"
+supplier = "Noble Corporation"
+amount = "$142,324"
+scope = "Plumbing Retrofit at 4000 Don Mills."
+notice = "32074"
+portal_ref = "RFQ 20146"
+portal_title = "Plumbing Material Supply and Delivery at 4000 Don Mills Rd."
+closing_date = "2020-06-04T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20185"
+supplier = "M.D. Charlton Co. Ltd"
+amount = "$190,555"
+scope = "Community Safety Unit Patrol Boots and Footwear"
+notice = "33132"
+portal_ref = "RFQ 20185"
+portal_title = "RFQ 20185 Community Safety Unit Patrol Boots and Footwear "
+closing_date = "2020-07-17T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20187"
+supplier = "International Distr. Network Canada ULC"
+amount = "$108,961"
+scope = "Supply-Doors and Hardward-44 Willowridge Road"
+notice = "33148"
+portal_ref = "RFQ 20187"
+portal_title = "RFQ 20187 Supply-Doors and Hardware-44 Willowridge Road"
+closing_date = "2020-07-17T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20206-PP"
+supplier = "Smith Energy Inc."
+amount = "$133,977"
+scope = "Boiler Replacement at 369 Pape Ave"
+notice = "33691"
+portal_ref = "RFQ 20206-PP"
+portal_title = "RFQ 20206 - PP - Boiler Replacement at 369 Pape Ave"
+closing_date = "2020-08-12T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20222"
+supplier = "New Vision Systems Canada Inc."
+amount = "$238,387"
+scope = "Security Hardware for HUB Projects – Group 1 IP Cameras, Access Control Hardware (Device Controllers, Power Supplies, Door Furniture), Alarm Intrusion Hardware (Intrusion Kit), Accessories."
+notice = "33930"
+portal_ref = "RFQ 20222 - Supply of Security Hardware for HUB Projects"
+portal_title = "RFQ 20222 - Supply of Security Hardware for HUB Projects "
+closing_date = "2020-08-14T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20300"
+supplier = "Comfort Vacuum Service Co. Ltd"
+amount = "$121,020"
+scope = "Purchase of Floor Scrubbing Machines"
+notice = "36327"
+portal_ref = "RFQ 20300"
+portal_title = "Supply of Floor Scrubbers"
+closing_date = "2020-12-04T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20301"
+supplier = "CDW Canada Corp"
+amount = "$127,503"
+scope = "Additional Commvault Licenses to address capacity concerns"
+notice = "36329"
+portal_ref = "RFQ 20301"
+portal_title = "RFQ 20301 - Commvault Back-Up & Recovery Subscription (Additional)"
+closing_date = "2020-12-04T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 6
+reference = "RFQ-20306"
+supplier = "Kooy Brothers Lawn Equipment"
+amount = "$126,400"
+scope = "Purchase of 7 Tractors"
+notice = "36656"
+portal_ref = "RFQ 20306"
+portal_title = "Supply of Tractors"
+closing_date = "2020-12-11T19:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 2
+reference = "RFP-21043"
+supplier = "Axia Design Associates Inc."
+amount = "$290,000"
+scope = "Design-Interior Renovations-237 Sherbourne St."
+notice = "40395"
+portal_ref = "RFP 21043"
+portal_title = "Design - Interior Renovations - 237 Sherbourne Street"
+closing_date = "2021-05-17T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 2
+reference = "RFP-21057"
+supplier = "Plant Architect Inc"
+amount = "$210,000"
+scope = "Design-Vacant Unit Rehabilitation-1 Ardwick Blvd"
+notice = "40481"
+portal_ref = "RFP 21057"
+portal_title = "Design-Vacant Unit Rehabilitation-1 Ardwick Blvd"
+closing_date = "2021-05-07T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 3
+reference = "RFP-21075"
+supplier = "Clearview Strategic Partners Inc."
+amount = "$87,801"
+scope = "Fraud Hotline Service Provider"
+notice = "43346"
+portal_ref = "RFP21075"
+portal_title = "RFP 21075 - Fraud Hotline Services"
+closing_date = "2021-07-30T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 3
+reference = "RFP-21121"
+supplier = "EQ Building Performance"
+amount = "$128,160"
+scope = "Enhanced Commissioning Services – Don Summerville and Leslie Nymark"
+notice = "42704"
+portal_ref = "RFP 21121"
+portal_title = "RFP 21121 - Enhanced Commissioning Services at Various TCHC Locations"
+closing_date = "2021-07-06T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 3
+reference = "RFP-21128"
+supplier = "Baird Sampson Neuert"
+amount = "$125,250"
+scope = "Design-Tenant Hub and Interior Renovation-265 to 267 Sherbourne St."
+notice = "42500"
+portal_ref = "RFP 21128"
+portal_title = "Design - Tenant Hub and Interior Renovations at 265 to 267 Sherbourne St"
+closing_date = "2021-07-05T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 3
+reference = "RFQ-20231"
+supplier = "Active Office Mover Inc"
+amount = "$187,500"
+scope = "Moving Services for HUBs"
+notice = "34380"
+portal_ref = "RFQ 20231"
+portal_title = "RFQ 20231 - Moving Services For HUBs"
+closing_date = "2020-09-11T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 3
+reference = "RFQ-20281"
+supplier = "Metrobit Inc."
+amount = "$416,637"
+scope = "Security Hardware for HUB Projects – Group 2 & 3 IP Cameras, Access Control Hardware (Device Controllers, Power Supplies, Door Furniture), Alarm Intrusion Hardware (Intrusion Kit), Accessories."
+notice = "35759"
+portal_ref = "RFQ 20281 - Supply of Security Hardware for HUB Projects Wave 2 and 3"
+portal_title = "RFQ 20281 - Supply of Security Hardware for HUB Projects Wave 2 and 3"
+closing_date = "2020-11-16T19:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 3
+reference = "RFQ-20302"
+supplier = "H. B. Baker Enterprises (Atwork Office Interiors)"
+amount = "$131,435"
+scope = "Office Furniture Solution for 90 Wildcat"
+notice = "36599"
+portal_ref = "RFQ 20302"
+portal_title = "RFQ 20302 - New Office Furniture Solution for 90 Wildcat Rd., North York, M3J 2V4"
+closing_date = "2021-02-01T19:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 3
+reference = "RFQ-20308-PP"
+supplier = "Next Plumbing Hydronics Supply Inc."
+amount = "$94,301"
+scope = "Booster Pump Supplies/Materials – 25 Mutual St"
+notice = "36825"
+portal_ref = "RFQ 20308 PP"
+portal_title = "RFQ 20308 PP - Booster Pump Supplies/Materials at 25Mutual St. "
+closing_date = "2021-01-05T19:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 3
+reference = "RFQ-21045"
+supplier = "Royal Security Solutions Inc."
+amount = "$91,046"
+scope = "Supply-Doors and Hardware-3680 Keele St."
+notice = "39780"
+portal_ref = "RFQ 21045"
+portal_title = "Supply-Doors and Hardware-3680 Keele St"
+closing_date = "2021-04-05T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 4
+reference = "RFQ-21098"
+supplier = "IDN Canada"
+amount = "$96,697"
+scope = "Supply-Unit and Common Area Door Replacement - 30 Denarda Street"
+notice = "41832"
+portal_ref = "RFQ 21098"
+portal_title = "Supply - Unit and Common Area Door Replacement - 30 Denarda Street"
+closing_date = "2021-05-31T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 4
+reference = "RFQ-21161"
+supplier = "1944542 Ontario Inc. (Rain or Shine Window Cleaning Inc.)"
+amount = "$114,750"
+scope = "External Window Cleaning Services for various TCHC Locations - Senior Housing Unit South/East (OUN)"
+notice = "43772"
+portal_ref = "RFQ 21161"
+portal_title = "External Window Cleaning Services for various TCHC Locations - Senior Housing Unit – South/East (OUN)"
+closing_date = "2021-07-30T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 4
+reference = "RFQ-21162"
+supplier = "E.L.S. Div. of 646321 Ont. Ltd. (Emergency Lighting Service)"
+amount = "$140,525"
+scope = "Supply - Kiddie Combo Smoke/CO Detectors - West Region"
+notice = "43386"
+portal_ref = "RFQ 21162"
+portal_title = "Supply and Deliver Kidde Combo Smoke/CO Detectors for West Region"
+closing_date = "2021-07-19T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 4
+reference = "RFQ-21194"
+supplier = "Accara IT Services"
+amount = "$405,355"
+scope = "Cisco Network Switches for 2021 Capital Projects"
+notice = "44280"
+portal_ref = "RFQ 21194"
+portal_title = "Supply of Cisco Network Switches for 2021 Capital Projects"
+closing_date = "2021-08-23T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 5
+reference = "RFQ-21212"
+supplier = "Independent Mechanical Supply Inc."
+amount = "$106,337"
+scope = "Supply – Plumbing Materials - 98 Cavelle"
+notice = "44802"
+portal_ref = "RFQ 21212"
+portal_title = "Supply of Plumbing Materials at 98 Cavelle Ave. "
+closing_date = "2021-09-02T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 5
+reference = "RFQ-21232"
+supplier = "Next Plumbing Hydronics Supply Inc."
+amount = "$177,168"
+scope = "Materials – Booster Pump – 200 Wellesley St E."
+notice = "45329"
+portal_ref = "RFQ 21232"
+portal_title = "Materials Booster Pump at 200 Wellesley St E."
+closing_date = "2021-09-22T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 5
+reference = "RFQ-21271"
+supplier = "Kooy Brothers Lawn Equipment"
+amount = "$108,080"
+scope = "Purchase of Tractors (4 Nos.)"
+notice = "46225"
+portal_ref = "RFQ 21271"
+portal_title = "Supply of Tractors"
+closing_date = "2021-10-15T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 1
+reference = "RFP-22216-PP"
+supplier = "QMC Metering Solutions"
+amount = "$223,160"
+scope = "Submetering System Platform Migration at Eight (8) TCHC Locations"
+notice = "55044"
+portal_ref = "RFP 22216 PP"
+portal_title = "Submetering System Platform Migration at Eight (8) TCHC Locations"
+closing_date = "2022-07-29T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 1
+reference = "RFQ-22104"
+supplier = "CDW Canada Corp"
+amount = "$358,090"
+scope = "Commvault Software Maintenance Services"
+notice = "52506"
+portal_ref = "RFQ 22104"
+portal_title = "RFQ 22104 - CommVault Software Maintenance and Services"
+closing_date = "2022-05-16T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 1
+reference = "RFQ-22214"
+supplier = "ONX Enterprise Solutions Ltd."
+amount = "$362,102"
+scope = "Hitachi SAN Storage Upgrade"
+notice = "54916"
+portal_ref = "RFQ 22214"
+portal_title = "RFQ 22214 - Hitachi SAN Storage Upgrade"
+closing_date = "2022-07-15T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 1
+reference = "RFQ-22241"
+supplier = "Province Electric Supply Ltd."
+amount = "$78,925"
+scope = "Supply – Electrical Material for in-Suite and Common Area LED Lighting – 200 Sherbourne St"
+notice = "55420"
+portal_ref = "RFQ 22241"
+portal_title = "Supply Electrical Material for In-Suite and Common Area LED Lighting at 200 Sherbourne St."
+closing_date = "2022-08-03T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 1
+reference = "RFP-22139-PP"
+supplier = "Ambient Mechanical Ltd."
+amount = "$1,446,079"
+scope = "Boiler and Makeup Air Unit Replacement at 1420 Victoria Park"
+notice = "52659"
+portal_ref = "RFP 22139 PP"
+portal_title = "Boiler and Makeup Air Unit Replacement at 1420 Victoria Park Ave. "
+closing_date = "2022-05-27T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 1
+reference = "RFQ-22118"
+supplier = "ONX Enterprise Solutions Ltd."
+amount = "$203,244"
+scope = "CISCO Catalyst 9200L Switches"
+notice = "53147"
+portal_ref = "RFQ 22118"
+portal_title = "CISCO Catalyst 9200L Switches"
+closing_date = "2022-06-02T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 1
+reference = "RFP-21176"
+supplier = "Karakusevic Carson Architects LLP"
+amount = "$3,796,000"
+scope = "Integrated Design Consulting Services for Alexandra Park Phase 2B"
+notice = "44371"
+portal_ref = "RFP 21176"
+portal_title = "Integrated Design Consulting Services for Alexandra Park Phase 2B"
+closing_date = "2021-11-01T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 2
+reference = "RFQ-22129"
+supplier = "Province Electric Supply Ltd."
+amount = "$129,487"
+scope = "Supply – Electrical Material for In Suite and Common Area LED Lighting – 176 The Esplanade"
+notice = "52597"
+portal_ref = "RFQ 22129"
+portal_title = "Supply Electrical Material for In Suite and Common Area LED Lighting at 176 The Esplanade"
+closing_date = "2022-05-05T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 2
+reference = "RFQ-22105"
+supplier = "Noble Corporation"
+amount = "$222,938"
+scope = "Supply – Plumbing Material – 71 Merton St."
+notice = "51620"
+portal_ref = "RFQ 22105"
+portal_title = "Supply Plumbing Material at 71 Merton St."
+closing_date = "2022-04-20T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 2
+reference = "RFQ-22092"
+supplier = "O'Connors Utility Management"
+amount = "$79,946"
+scope = "Supply – Electrical Material for In-Suite and Exterior LED Lighting – Pelham Park Gardens Townhouses"
+notice = "51400"
+portal_ref = "RFQ 22092"
+portal_title = "Supply Electrical Material for In-Suite and Exterior LED Lighting at Pelham Park Gardens Townhouses"
+closing_date = "2022-04-11T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 2
+reference = "RFQ-22087"
+supplier = "O'Connors Utility Management"
+amount = "$98,711"
+scope = "Supply – Insuite and Common Area LED Lighting - 246 and 252 Sackville St"
+notice = "51301"
+portal_ref = "RFQ 22087"
+portal_title = "Supply Insuite and Common Area LED Lighting at 246 and 252 Sackville St."
+closing_date = "2022-04-14T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 2
+reference = "RFQ-22101"
+supplier = "Province Electric Supply Ltd."
+amount = "$119,250"
+scope = "Supply - Kiddie Combo Smoke/CO Detectors - Central Region"
+notice = "51599"
+portal_ref = "RFQ 22101"
+portal_title = "Supply Kiddie Combo Smoke/CO Detectors at Central Region"
+closing_date = "2022-04-20T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 2
+reference = "RFP-22030"
+supplier = "Greater Toronto Fire Protection"
+amount = "$434,130"
+scope = "Garage Dry Pipe Sprinkler Replacement – 220 Oak Street"
+notice = "49768"
+portal_ref = "RFP 22030"
+portal_title = "Garage Dry Pipe Sprinkler Replacement at 220 Oak Street"
+closing_date = "2022-03-14T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 2
+reference = "RFQ-22049"
+supplier = "Noble Corporation"
+amount = "$217,505"
+scope = "Supply – Plumbing at 3174 Bathurst St."
+notice = "50243"
+portal_ref = "RFQ 22049"
+portal_title = "Supply Plumbing Material at 3174 Bathurst St. "
+closing_date = "2022-03-10T19:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 2
+reference = "RFQ-21339"
+supplier = "Exp Services Inc. (Les Services Exp Inc.)"
+amount = "$90,100"
+scope = "Geotechnical Services – Lawrence Heights Revitalization Northeast District"
+notice = "48714"
+portal_ref = "RFQ 21339"
+portal_title = "Geotechnical Services – Lawrence Heights Revitalization Northeast District – Phase 1 (Stage 3/4)"
+closing_date = "2022-01-25T19:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 2
+reference = "RFQ-22054"
+supplier = "Province Electric Supply Ltd."
+amount = "$75,895"
+scope = "Supply – Electrical Material for In-Suite Common Area Lighting Upgrade – 1 Oak Street"
+notice = "50394"
+portal_ref = "RFQ 22054"
+portal_title = "Supply Electrical Material for In-Suite Common Area Lighting Upgrade at 1 Oak Street"
+closing_date = "2022-03-16T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 2
+reference = "RFQ-21303"
+supplier = "Noble Corporation"
+amount = "$204,003"
+scope = "Supply – Plumbing Material – Various TCHC Locations"
+notice = "47300"
+portal_ref = "RFQ 21303"
+portal_title = "Supply Plumbing Material at Various TCHC Locations"
+closing_date = "2021-12-07T19:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 3
+reference = "RFP-21002"
+supplier = "Aon Fire Protection Engineering Corp"
+amount = "$140,000"
+scope = "Insurance Optimization Studies"
+notice = "41106"
+portal_ref = "RFP 21002"
+portal_title = "Insurance Optimization Studies"
+closing_date = "2021-05-20T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 3
+reference = "RFP-21296-PP"
+supplier = "Solid General Contractors Inc."
+amount = "$825,657"
+scope = "Construction-Exterior Common Area Accessibility Upgrades- 2739 and 2743 Victoria Park Ave."
+notice = "47256"
+portal_ref = "RFP 21296-PP"
+portal_title = "Construction - Exterior Common Area Accessibility Upgrades-2739 and 2743 Victoria Park Ave"
+closing_date = "2022-01-07T19:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 3
+reference = "RFP-22225"
+supplier = "C2C Construction Ltd."
+amount = "$1,507,436"
+scope = "55-77 Rankin Cres. SOGR program"
+notice = "55267"
+portal_ref = "RFP 22225"
+portal_title = "State of Good Repair Program at 55-77 Rankin Cres. Dev. # 196"
+closing_date = "2022-08-08T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 3
+reference = "RFP-22160-PP"
+supplier = "Zerem Electrical Services Ltd."
+amount = "$1,358,700"
+scope = "Fire Alarm System Upgrade at 31 Gilder Dr."
+notice = "53733"
+portal_ref = "RFP 22160 PP"
+portal_title = "Fire Alarm System Upgrade at 31 Gilder Dr."
+closing_date = "2022-06-22T18:00:00+00:00"
+
+[[history]]
+year = "2018"
+page = 1
+reference = "RFP-17092"
+supplier = "The Planning Partnership Ltd."
+amount = "$239,800"
+scope = "Design Rfx for walkway at 200 Wellesley"
+
+[[history]]
+year = "2018"
+page = 1
+reference = "RFP-17178"
+supplier = "Oshawa Public Utility Company"
+amount = "$8,957,005"
+scope = "Design-Build Combined Heat and Power Project at TCHC Moss Park Buildings"
+
+[[history]]
+year = "2018"
+page = 1
+reference = "RFP-17323"
+supplier = "2450419 Ontario Inc. (O/A Snl Techlink)"
+amount = "$941,286"
+scope = "HVAC Preventive and Demand Maintenance Services for Commercial Properties"
+
+[[history]]
+year = "2018"
+page = 1
+reference = "RFP-17354"
+supplier = "2431933 Ontario Inc."
+amount = "$612,480"
+scope = "Project management for a multi-year transformational enterprise-wide implementation of a new integrated housing management solution."
+
+[[history]]
+year = "2018"
+page = 1
+reference = "RFP-17369"
+supplier = "Zerem Electrical Services Ltd."
+amount = "$2,384,188"
+scope = "Replacement of Emergency Generators at Various TCHC Locations in 2018"
+
+[[history]]
+year = "2018"
+page = 2
+reference = "RFP-18002"
+supplier = "Evaluation personnel selection international Inc. (EPSI)"
+amount = "$134,014"
+scope = "Employee Engagement Services"
+
+[[history]]
+year = "2018"
+page = 2
+reference = "RFP-18007"
+supplier = "Joe Pace & Sons Contracting Inc"
+amount = "$1,869,982"
+scope = "Door, Access Controls and Intercom Upgrade- Flemingdon Park"
+
+[[history]]
+year = "2018"
+page = 2
+reference = "RFP-18013"
+supplier = "PMC Engineering Solutions"
+amount = "$76,600"
+scope = "Investment Grade Level 3 Energy Audit Services (9 Locations)"
+
+[[history]]
+year = "2018"
+page = 2
+reference = "RFP-18045"
+supplier = "North Grid Solar Inc."
+amount = "$163,070"
+scope = "Solar Panel Inspection Services at Various TCHC Locations"
+
+[[history]]
+year = "2018"
+page = 2
+reference = "RFP-18046"
+supplier = "Orchango, A Division Of Transitus Inc."
+amount = "$1,275,125"
+scope = "Change Management Consulting Services"
+
+[[history]]
+year = "2018"
+page = 2
+reference = "RFP-18050"
+supplier = "Active Mechanical Services"
+amount = "$1,373,682"
+scope = "Plumbing Retrofit at 25 Henry Lane Terrace"
+
+[[history]]
+year = "2018"
+page = 2
+reference = "RFP-18067"
+supplier = "Zerem Electrical Services Ltd."
+amount = "$1,983,000"
+scope = "Fire Alarm Upgrades at 30 & 40 Teesdale Place"
+
+[[history]]
+year = "2018"
+page = 2
+reference = "RFP-18068"
+supplier = "Joe Pace & Sons Contracting Inc"
+amount = "$1,776,000"
+scope = "Construction of Waste Disposal Sheds and New Drive Access 1 Swansea Mews"
+
+[[history]]
+year = "2018"
+page = 2
+reference = "RFP-18069"
+supplier = "E.S. Fox Ltd"
+amount = "$853,887"
+scope = "Replacement of Natural Gas Generator at 423 Yonge Street"
+
+[[history]]
+year = "2018"
+page = 2
+reference = "RFP-18074"
+supplier = "Buttcon Limited"
+amount = "$6,632,782"
+scope = "Child Care construction – 3947 Lawrence Ave. E (Lawrence Orton)"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18085"
+supplier = "Aplus General Contractors Corp."
+amount = "$1,231,000"
+scope = "Internal Reconfiguration of Ground Level – 251 Sherbourne"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18094"
+supplier = "Bomben Plumbing & Heating Ltd."
+amount = "$2,266,000"
+scope = "Boiler Plant Retrofit at Multiple TCHC Locations"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18109"
+supplier = "Joe Pace & Sons Contracting Inc"
+amount = "$2,765,120"
+scope = "Accessibility Common Area Upgrades – 4 Locations"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18126"
+supplier = "Solid General Contractors Inc"
+amount = "$776,384"
+scope = "Accessibility Common Area Upgrades-90 Parma Court"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18141"
+supplier = "Zerem Electrical Services Ltd."
+amount = "$2,166,700"
+scope = "Fire Alarm Upgrades at 250 Davenport Road"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18151"
+supplier = "2063722 Ontario Ltd. O/A C.I. Group"
+amount = "$853,984"
+scope = "Sanitary Kitchen Drain Cleaning at Various TCHC Locations"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18175"
+supplier = "Superior Boiler Works & Welding Ltd."
+amount = "$648,037"
+scope = "Boiler Plant Retrofit at 98-100 Cavell Ave."
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18187"
+supplier = "Trinity Services Ltd."
+amount = "$1,070,348"
+scope = "Building Envelope Repairs - 49 Henry Lane Terrace"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18193"
+supplier = "C.E.S Engineering Ltd."
+amount = "$736,995"
+scope = "Mechanical and Electrical Consulting Services"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18194"
+supplier = "Compugen Inc"
+amount = "$2,264,574"
+scope = "Microsoft Licenses (Server and Desktop) - License + 3YR Software Assurance"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18199"
+supplier = "Solid General Contractors Inc"
+amount = "$1,205,079"
+scope = "Accessibility Upgrades and Renovations for Common Areas-145 Strathmore"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18229"
+supplier = "Ambient Mechanical Ltd."
+amount = "$409,278"
+scope = "Preventive Maintenance for Garage CO Systems"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18278"
+supplier = "Aplus General Contractors Corp."
+amount = "$1,555,525"
+scope = "Architectural Construction Services at 325 Bleeker Str."
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18304"
+supplier = "Efficiency Engineering Inc."
+amount = "$374,439"
+scope = "Mechanical and Electrical Consulting Service"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18310"
+supplier = "Solid General Contractors Inc"
+amount = "$794,512"
+scope = "Common area flooring replacement 4301 Kingston Rd"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18314"
+supplier = "Paul Johnston Architect"
+amount = "$112,400"
+scope = "Architectural Consulting Services for Window and Door Replacement Design for 2 Locations"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18345"
+supplier = "Solid General Contractors Inc"
+amount = "$906,175"
+scope = "Toilet, Aerators & Showerhead Replacements at Multiple TCHC Locations"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18352"
+supplier = "QMC Metering Solutions"
+amount = "$198,494"
+scope = "Supply and Install of Electric Sub ‐metering System at Various TCHC Locations"
+
+[[history]]
+year = "2018"
+page = 3
+reference = "RFP-18369"
+supplier = "BDA Inc. (Formerly Brown Daniels Associates)"
+amount = "$897,700"
+scope = "Child Care Centre Renovation – 31 Gilder"
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-17367"
+supplier = "Selco Elevators Ltd"
+amount = "$4,405,591"
+scope = "Elevator Modernization and Maintenance at Various Locations"
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18030"
+supplier = "Vanguard Mechanical Inc."
+amount = "$153,400"
+scope = "Supply of Boilers at 65 Greencrest Cir."
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18053"
+supplier = "Solid General Contractors Inc"
+amount = "$397,265"
+scope = "Accessibility Common Area Upgrades – 5 Brahms"
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18081"
+supplier = "Tenaquip Limited"
+amount = "$290,194"
+scope = "Supply of Self-Evaporating Portable AC Units"
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18092"
+supplier = "A.P.I. Alarm Inc."
+amount = "$797,879"
+scope = "2018 CCTV Bulk Purchase for TCHC Inventory"
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18095"
+supplier = "L. J. Repath And Associates"
+amount = "$116,760"
+scope = "Supply of Boilers and Storage Tanks at 6250 Bathurst"
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18102"
+supplier = "Independent Mechanical Supply Inc."
+amount = "$252,241"
+scope = "Supply of Plumbing Materials at 325 Bleecker Str."
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18123"
+supplier = "L. J. Repath And Associates"
+amount = "$177,220"
+scope = "Supply of Boilers and Storage Tanks at 15 Scadding Ave and 145 Strathmore Blvd."
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18149"
+supplier = "Midnorthern Appliance"
+amount = "$214,060"
+scope = "Supply of 24” Gas Stoves"
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18301"
+supplier = "Ipoh Construction Ltd."
+amount = "$85,633"
+scope = "Storm Water Catch Basin Repairs - 15 Canlish Road."
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18354"
+supplier = "Kooy Brothers Lawn Equipment"
+amount = "$167,462"
+scope = "Purchase of Tractors and Accessories at various TCHC locations."
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18363"
+supplier = "Evergreen Maintenance & Janitorial Services"
+amount = "$1,163,609"
+scope = "Supply of Self-Evaporating Portable AC Units"
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18394"
+supplier = "Green Tractors Inc. (John Deere Halton)"
+amount = "$227,600"
+scope = "Purchase of RTVs (Rough Terrain Vehicles) For Various Locations"
+
+[[history]]
+year = "2018"
+page = 4
+reference = "RFQ-18416"
+supplier = "Joe Johnson Equipment"
+amount = "$263,070"
+scope = "Litter Vacuum Machines For Various Locations"
+
+[[history]]
+year = "2019"
+page = 2
+reference = "RFP-18219"
+supplier = "Roma Building Restoration Ltd."
+amount = "$3,768,953"
+scope = "Envelope Repairs – 325 Bleeker Street"
+
+[[history]]
+year = "2019"
+page = 2
+reference = "RFP-18338"
+supplier = "Lga Formerly (Levitt Goodman) Architects Ltd"
+amount = "$935,000"
+scope = "220 Oak Street – Consultant for Modernization Design"
+
+[[history]]
+year = "2019"
+page = 2
+reference = "RFP-18379"
+supplier = "Appliance Canada"
+amount = "$6,397,000"
+scope = "Appliance Refresh: The Supply, Delivery and Installation of New Appliances and the Removal and Disposal of Appliances Being Replaced As and When Required at Various TCHC Locations"
+
+[[history]]
+year = "2019"
+page = 2
+reference = "RFP-18429"
+supplier = "Joe Pace & Sons Contracting Inc"
+amount = "$385,000"
+scope = "114 River Street –Commercial Office Fit Out"
+
+[[history]]
+year = "2019"
+page = 2
+reference = "RFP-18431"
+supplier = "Joe Pace & Sons Contracting Inc"
+amount = "$1,084,955"
+scope = "4000 Don Mills Road - Accessibility Common Area Upgrades"
+
+[[history]]
+year = "2019"
+page = 3
+reference = "RFP-19010"
+supplier = "Summit Building Solutions Inc"
+amount = "$1,887,042"
+scope = "Plumbing Riser Replacement at 4175 Lawrence Ave. East"
+
+[[history]]
+year = "2019"
+page = 3
+reference = "RFP-19017"
+supplier = "Timax"
+amount = "$89,682"
+scope = "Warehousing & Dispatch Service for 4,400 Portable AC Units for Twelve Monthsh"
+
+[[history]]
+year = "2019"
+page = 3
+reference = "RFP-19021"
+supplier = "Aplus General Contractors Corp."
+amount = "$1,355,573"
+scope = "Construction-Landscape Revitalization – Phase 4 &5"
+
+[[history]]
+year = "2019"
+page = 3
+reference = "RFP-19039"
+supplier = "Mma Construction"
+amount = "$2,493,800"
+scope = "Townhouse Renovations at Agnes MacPhail"
+
+[[history]]
+year = "2019"
+page = 3
+reference = "RFP-19057"
+supplier = "Dom-Meridian Construction Limited"
+amount = "$9,213,543"
+scope = "Site Servicing - Lawrence Heights Revitalization Northeast District Subdivision Stages I & II"
+
+[[history]]
+year = "2019"
+page = 3
+reference = "RFP-19074"
+supplier = "Kon-Strutt Construction"
+amount = "$631,995"
+scope = "Construction-Landscape Upgrades-236-257 Roywood Drive"
+
+[[history]]
+year = "2019"
+page = 4
+reference = "RFP-19104"
+supplier = "The Control Institute Inc."
+amount = "$2,112,825"
+scope = "Training Program for Community Patrol Officers and Special Constables"
+
+[[history]]
+year = "2019"
+page = 4
+reference = "RFP-19108"
+supplier = "Aplus General Contractors Corp."
+amount = "$520,000"
+scope = "Construction- Common Area Accessibility Upgrades-8 and 12 Broadway Ave."
+
+[[history]]
+year = "2019"
+page = 4
+reference = "RFP-19132"
+supplier = "Enform Architects Inc."
+amount = "$180,000"
+scope = "Design-Building Envelope Refurbishment- 3725 and 3735 Dundas Street West"
+
+[[history]]
+year = "2019"
+page = 4
+reference = "RFP-19133"
+supplier = "Trinity Services Ltd."
+amount = "$1,993,375"
+scope = "Construction- Roofing and Envelope repairs-410 McCowan"
+
+[[history]]
+year = "2019"
+page = 4
+reference = "RFP-19136"
+supplier = "Trinity Services Ltd."
+amount = "$1,190,560"
+scope = "Construction-Foundation Wall Waterproofing-Chester Le Blvd and Morecambe Gate (Multiple Units)"
+
+[[history]]
+year = "2019"
+page = 4
+reference = "RFP-19145"
+supplier = "Ambient Mechanical Ltd."
+amount = "$945,836"
+scope = "Boiler Replacement at 2 Brahms Rd."
+
+[[history]]
+year = "2019"
+page = 4
+reference = "RFP-19154"
+supplier = "Brook Restoration Ltd."
+amount = "$1,201,465"
+scope = "Construction- Windows Replacement and Envelope Rehabilitation-1201 Midland Ave"
+
+[[history]]
+year = "2019"
+page = 4
+reference = "RFP-19169"
+supplier = "Trinity Services Ltd."
+amount = "$1,323,475"
+scope = "Construction-Envelope and Underground Parking Repairs-320 Kingston Rd."
+
+[[history]]
+year = "2019"
+page = 4
+reference = "RFP-19174"
+supplier = "Brook Restoration Ltd."
+amount = "$1,597,600"
+scope = "Construction-Cladding, Windows, and Roof Replacement-415 Willowdale Ave."
+
+[[history]]
+year = "2019"
+page = 4
+reference = "RFP-19178"
+supplier = "Vanguard Mechanical Inc."
+amount = "$1,169,000"
+scope = "384 Mount Pleasant Road - Heating and Central Cooling System Installation."
+
+[[history]]
+year = "2019"
+page = 6
+reference = "RFQ-18382"
+supplier = "Mister Chemical Ltd."
+amount = "$175,146"
+scope = "Floor Polishing Machines For Various Locations"
+
+[[history]]
+year = "2019"
+page = 6
+reference = "RFQ-18383"
+supplier = "Cdw Canada Corp"
+amount = "$144,915"
+scope = "Commvault Email Archive Solution"
+
+[[history]]
+year = "2019"
+page = 6
+reference = "RFQ-18386"
+supplier = "Compugen Inc"
+amount = "$160,514"
+scope = "Microsoft Windows Server and SQL Server Licenses and Software Assurance"
+
+[[history]]
+year = "2019"
+page = 6
+reference = "RFQ-18447"
+supplier = "L.J. Repath & Associates"
+amount = "$136,840"
+scope = "2835 IN-HOUSE TRADES - 2835 Lakeshore Boulevard W. - Heating Boilers Replacement(BCQ 2019 – 1101). Design CMS 439793"
+
+[[history]]
+year = "2019"
+page = 6
+reference = "RFQ-19102"
+supplier = "Trident Elevator Company Limited"
+amount = "$192,022"
+scope = "530 Kingston Road- 2019 Advanced Projects - Single Elevator Cab Replacements"
+
+[[history]]
+year = "2019"
+page = 7
+reference = "RFQ-19139"
+supplier = "Butt'S Pumps And Motors Ltd."
+amount = "$830,314"
+scope = "Supply of Pumps, Seals and Couplings"
+
+[[history]]
+year = "2019"
+page = 7
+reference = "RFQ-19149"
+supplier = "Vanguard Mechanical Inc."
+amount = "$343,000"
+scope = "Supply of Boilers at 10 Deauville Ln."
+
+[[history]]
+year = "2019"
+page = 7
+reference = "RFQ-19158"
+supplier = "Greenline Renovations Plus Limited"
+amount = "$363,644"
+scope = "Supply and Delivery of Millwork for Neptune Drive"
+
+[[history]]
+year = "2019"
+page = 7
+reference = "RFQ-19162"
+supplier = "2617805 Ontario Inc. O/A N.A.T Painting And Contracting"
+amount = "$79,585"
+scope = "Painting-Common Areas-Regent Park"
+
+# Individually priced work, repeated publications and RFx numbers distinct from similarly numbered VACs.
+
+[[history]]
+year = "2018"
+reference = "RFP-17359"
+scope = "Fire hose and valve replacement at various locations"
+allocations = [
+    { page = 1, supplier = "Eurotech Safety Inc.", amount = "$187,910", lot = "Group 2" },
+    { page = 1, supplier = "Greater Toronto Fire Protection", amount = "$152,490", lot = "Group 1" },
+]
+
+[[history]]
+year = "2018"
+reference = "RFP-18017"
+scope = "Envelope repairs and window replacement"
+allocations = [
+    { page = 2, supplier = "Trinity Services Ltd.", amount = "$809,500", lot = "Jarvis/Carlton Apartments" },
+    { page = 2, supplier = "Trinity Services Ltd.", amount = "$965,900", lot = "Joseph Brown Manor" },
+    { page = 2, supplier = "Trinity Services Ltd.", amount = "$1,078,334", lot = "Roywood Drive" },
+]
+
+[[history]]
+year = "2018"
+reference = "RFP-18298"
+scope = "Solar PV sub-metering installations at various TCHC locations"
+allocations = [
+    { page = 3, supplier = "Ediom Group Inc.", amount = "$50,358" },
+    { page = 3, supplier = "Zerem Electrical Services Ltd.", amount = "$99,290" },
+]
+
+# The 2020 VAC with the same digits concerns construction management at Church/Granby.
+[[history]]
+year = "2018"
+reference = "RFQ-18348"
+scope = "CCTV bulk purchase for TCHC inventory"
+page = 4
+supplier = "G4S Secure Solutions (Canada) Ltd"
+amount = "$331,049"
+
+[[history]]
+year = "2019"
+reference = "RFP-18375"
+scope = "Integrated Housing Management System business process development and process improvement services"
+allocations = [
+    { page = 2, supplier = "Pricewaterhousecoopers Llp", amount = "$1,996,020", lot = "Original services" },
+    { page = 1, supplier = "Pricewaterhousecoopers Llp", amount = "$495,600", lot = "Additional change management scope" },
+]
+
+[[history]]
+year = "2019"
+reference = "RFP-18443"
+scope = "Energy retrofit system commissioning with measurement and verification"
+allocations = [
+    { page = 3, supplier = "Eq Building Performance Inc.", amount = "$264,280", lot = "Group 1, VAC 19115" },
+    { page = 3, supplier = "Cdml Consulting Ltd.", amount = "$274,400", lot = "Group 2, VAC 19114" },
+    { page = 3, supplier = "Ces Engineering Ltd.", amount = "$345,500", lot = "Group 3, VAC 19113" },
+]
+
+[[history]]
+year = "2019"
+reference = "RFP-19062"
+scope = "Design, build, operate and maintain combined heat and power and emergency generator systems"
+allocations = [
+    { page = 3, supplier = "Ecosystem Energy Services Inc.", amount = "$20,323,212", lot = "Group 2" },
+    { page = 3, supplier = "Ecosystem Energy Services Inc.", amount = "$19,682,435", lot = "Group 5" },
+    { page = 3, supplier = "Ecosystem Energy Services Inc.", amount = "$19,671,545", lot = "Group 4" },
+]
+
+[[history]]
+year = "2019"
+reference = "RFP-19086"
+scope = "Design for building envelope repairs, windows, doors and cladding"
+allocations = [
+    { page = 3, supplier = "Enform Architects Inc.", amount = "$330,000", lot = "2 and 5 Brahms Ave" },
+    { page = 3, supplier = "Rebanks Pepper Littlewoods Architects Inc.", amount = "$203,300", lot = "855 Roselawn and 2195 Jane Street, Dev. 116" },
+]
+
+[[history]]
+year = "2019"
+reference = "RFP-19089"
+scope = "Supply and installation of in-suite electric sub-metering systems"
+allocations = [
+    { page = 3, supplier = "Intellimeter Canada Inc.", amount = "$336,152", lot = "Group 2, VAC 19208" },
+    { page = 4, supplier = "Intellimeter Canada Inc.", amount = "$707,637", lot = "Group 1, VAC 19207" },
+]
+
+[[history]]
+year = "2019"
+reference = "RFP-19095"
+scope = "Landscape revitalization"
+allocations = [
+    { page = 4, supplier = "Kon-Strutt Construction", amount = "$1,209,227", lot = "Finch/Ardwick, VAC 19230" },
+    { page = 4, supplier = "S. Mcpherson Lawn & Snow Services", amount = "$1,015,003", lot = "Greenwood/Walpole, phases 2 and 3, VAC 19229" },
+]
+
+# The same digits in the 2020 Turner ceramic and porcelain tile package are a VAC.
+[[history]]
+year = "2019"
+reference = "RFP-19096"
+scope = "Common area accessibility upgrades at 3725 and 3735 Dundas West"
+page = 4
+supplier = "Joe Pace & Sons Contracting Inc"
+amount = "$1,304,100"
+
+# The same digits in the 2020 Turner glass and glazing package are a VAC.
+[[history]]
+year = "2019"
+reference = "RFP-19135"
+scope = "Heating boiler retrofit at 25 Henry Lane Terrace"
+page = 4
+supplier = "Lcd Mechanical"
+amount = "$720,288"
+
+[[history]]
+year = "2019"
+reference = "RFP-19144"
+scope = "Plumbing fixture and shutoff valve replacement"
+allocations = [
+    { page = 4, supplier = "Summit Building Solutions Inc", amount = "$725,134", lot = "101 Humber Blvd" },
+    { page = 4, supplier = "Active Mechanical Services", amount = "$429,325", lot = "34 Oxford Str." },
+]
+
+[[history]]
+year = "2019"
+reference = "RFQ-18376"
+scope = "Elevator modernization and maintenance"
+allocations = [
+    { page = 6, supplier = "Selco Elevators Ltd", amount = "$389,895", lot = "Byng Towers, VAC 19004" },
+    { page = 6, supplier = "Selco Elevators Ltd", amount = "$361,931", lot = "East York Acres, VAC 19003" },
+    { page = 6, supplier = "Trident Elevators", amount = "$397,715", lot = "Finch/Brahms, VAC 19002" },
+    { page = 6, supplier = "Trident Elevators", amount = "$421,348", lot = "McClain Park Apartments, VAC 19001" },
+    { page = 6, supplier = "Trident Elevators", amount = "$388,235", lot = "Mornelle/Morningside, VAC 19000" },
+]
+
+[[awards]]
+year = "2019"
+reference = "RFP-19329"
+scope = "Supply and installation of toilets, aerators and showerheads"
+notice = "26307"
+portal_ref = "RFP 19329 - Supply and Installation of Toilets, Aerators, & Showerheads at Various TCHC Locations"
+portal_title = "RFP 19329 - Supply and Installation of Toilets, Aerators, & Showerheads at Various TCHC Locations"
+closing_date = "2019-09-30T18:00:00+00:00"
+allocations = [
+    { page = 5, supplier = "Water Matrix Inc.", amount = "$263,160", lot = "Group Two" },
+    { page = 5, supplier = "Water Matrix Inc.", amount = "$262,140", lot = "Group Three" },
+    { page = 5, supplier = "Water Matrix Inc.", amount = "$267,580", lot = "Group One" },
+]
+
+[[awards]]
+year = "2019"
+reference = "RFP-19394"
+scope = "BAS central connectivity"
+notice = "26791"
+portal_ref = "RFP 19394 BAS Central Connectivity"
+portal_title = "RFP 19394 BAS Central Connectivity"
+closing_date = "2019-10-23T18:00:00+00:00"
+allocations = [
+    { page = 5, supplier = "Ambient Mechanical Ltd.", amount = "$41,160" },
+    { page = 5, supplier = "Automated Controls And Energy Solutions Group Inc.", amount = "$107,079" },
+]
+
+[[awards]]
+year = "2019"
+reference = "RFQ-19189"
+scope = "Elevator maintenance and modernization at five buildings"
+notice = "23559"
+portal_ref = "RFQ 19189"
+portal_title = "RFQ 19189 Elevator Maintenance & Modernization for 15 Elevators at  5 TCHC Buildings "
+closing_date = "2019-06-14T18:00:00+00:00"
+allocations = [
+    { page = 7, supplier = "Elcan Elevators", amount = "$1,052,500", lot = "40 Asquith Ave, 275 Shuter St" },
+    { page = 7, supplier = "Quality Allied Elevator", amount = "$1,882,795", lot = "30 Falstaff Av, 325 Bleecker St, 30 Teesdale Place" },
+]
+
+[[awards]]
+year = "2020"
+reference = "RFP-19340"
+scope = "Natural gas generator replacement"
+notice = "26106"
+portal_ref = "RFP 19340"
+portal_title = "RFP 19340 Replacement of Natural Gas Generator at 140 The Esplanade and 69 Holly Street & 70 Dunfield"
+closing_date = "2019-10-02T18:00:00+00:00"
+allocations = [
+    { page = 2, supplier = "Zerem Electrical Services Ltd", amount = "$1,243,039", lot = "140 the Esplanade" },
+    { page = 2, supplier = "Zerem Electrical Services Ltd", amount = "$1,264,335", lot = "69 Holly and 70 Dunfield" },
+]
+
+[[awards]]
+year = "2020"
+reference = "RFP-19387"
+scope = "Annual ground maintenance and snow cleaning services"
+notice = "28871"
+portal_ref = "RFP 19387"
+portal_title = "RFP 19387 - Grounds Maintenance and Snow Clearing Services"
+closing_date = "2020-02-19T19:00:00+00:00"
+allocations = [
+    { page = 2, supplier = "Federated Building Maintenance", amount = "$6,787,900" },
+    { page = 2, supplier = "Humberview Maintenance Group", amount = "$7,338,470" },
+    { page = 2, supplier = "2218029 Ontario Ltd Pro-Tech Property Maintenance And Construction", amount = "$6,431,350" },
+    { page = 3, supplier = "S. Mcpherson Lawn And Snow", amount = "$5,990,000" },
+    { page = 3, supplier = "Lomco Limited", amount = "$15,910,000" },
+    { page = 3, supplier = "Executive Landscaping Ltd", amount = "$12,070,750" },
+]
+
+[[awards]]
+year = "2020"
+reference = "RFP-19453"
+scope = "CHP system design, build, operations and maintenance"
+notice = "28794"
+portal_ref = "RFP 19453"
+portal_title = "RFP 19453 - CHP System Design, Build, Operations and Maintenance at 16 TCHC Locations"
+closing_date = "2020-02-25T19:00:00+00:00"
+allocations = [
+    { page = 3, supplier = "JTS Mechanical Services Inc.", amount = "$18,482,700", lot = "Group 3, eight locations" },
+    { page = 3, supplier = "JTS Mechanical Services Inc.", amount = "$18,264,052", lot = "Group 1, eight locations" },
+]
+
+[[awards]]
+year = "2020"
+reference = "RFP-20024-PP"
+scope = "Interior common area corridor upgrades"
+notice = "29539"
+portal_ref = "RFP 20024-PP"
+portal_title = "RFP 20024-PP Construction- Upgrade To Interior Common Area Corridors at 10 Boultbee Ave & 80 Blake St"
+closing_date = "2020-02-27T19:00:00+00:00"
+allocations = [
+    { page = 3, supplier = "Martinway Contracting Ltd", amount = "$416,800", lot = "80 Blake St." },
+    { page = 3, supplier = "Joe Pace & Sons Contracting Inc.", amount = "$379,900", lot = "10 Boultbee Ave" },
+]
+
+# The same call, supplier and amount appear in 2019 on page 7.
+[[awards]]
+year = "2020"
+reference = "RFQ-19331"
+scope = "Fitness equipment for the 2019 participatory budgeting catalogue"
+notice = "25968"
+portal_ref = "RFQ 19331"
+portal_title = "RFQ 19331 – Participatory Budgeting 2019 (Fitness Equipment)"
+closing_date = "2019-09-03T18:00:00+00:00"
+page = 5
+supplier = "Advantage Fitness Sales Inc."
+amount = "$210,000"
+
+# The same call, supplier and amount appear in 2019 on page 7.
+[[awards]]
+year = "2020"
+reference = "RFQ-19396"
+scope = "Office workstations and furniture for 729 Petrolia"
+notice = "27092"
+portal_ref = "RFQ 19396"
+portal_title = "RFQ 19396 - Office Furniture Solution for 729 Petrolia Road"
+closing_date = "2019-10-28T18:00:00+00:00"
+page = 5
+supplier = "UNRC Inc."
+amount = "$103,472"
+
+# The same call, supplier and amount appear in 2019 on page 7.
+[[awards]]
+year = "2020"
+reference = "RFQ-19400"
+scope = "Microsoft Windows Server CAL and SCCM licences"
+notice = "26854"
+portal_ref = "RFQ 19400"
+portal_title = "RFQ 19400 - Supply of Microsoft Software"
+closing_date = "2019-10-18T18:00:00+00:00"
+page = 5
+supplier = "Dell Canada Inc."
+amount = "$190,164"
+
+# The 2019 publication lists the same two awards on pages 7 and 8.
+[[awards]]
+year = "2020"
+reference = "RFQ-19408"
+scope = "Roof ladder and railing upgrades at various locations"
+notice = "26989"
+portal_ref = "RFQ 19408"
+portal_title = "Roof and Railing Upgrades at Various TCHC Locations"
+closing_date = "2019-11-14T19:00:00+00:00"
+allocations = [
+    { page = 5, supplier = "ISR Install Inc.", amount = "$236,702" },
+    { page = 5, supplier = "Nsafe Engineering Inc.", amount = "$188,763" },
+]
+
+[[awards]]
+year = "2020"
+reference = "RFQ-19417"
+scope = "Contract administration and payment certification at various locations"
+notice = "27328"
+portal_ref = "RFQ 19417"
+portal_title = "RFQ 19417  - Contract Administration and Payment Certification at Various TCHC Locations"
+closing_date = "2019-11-08T19:00:00+00:00"
+allocations = [
+    { page = 5, supplier = "Building Innovation Inc.", amount = "$121,200", lot = "Group C" },
+    { page = 5, supplier = "Building Innovation Inc.", amount = "$121,200", lot = "Group B" },
+    { page = 5, supplier = "Building Innovation Inc.", amount = "$121,200", lot = "Group A" },
+]
+
+[[awards]]
+year = "2020"
+reference = "RFQ-20007"
+scope = "Maintenance and modernization for 15 elevators at eight buildings"
+notice = "28923"
+portal_ref = "RFQ 20007"
+portal_title = "RFQ 20007 Maintenance and Modernization of 15 elevators at 8 bldgs"
+closing_date = "2020-02-12T19:00:00+00:00"
+allocations = [
+    { page = 5, supplier = "Quality Allied Elevator", amount = "$396,550", lot = "The Kempford, 5430 Yonge St." },
+    { page = 5, supplier = "Quality Allied Elevator", amount = "$398,550", lot = "Jane/Yewtree, 2999 Jane St." },
+    { page = 5, supplier = "Quality Allied Elevator", amount = "$364,550", lot = "Blair Court, 266 Donlands Ave" },
+    { page = 5, supplier = "Quality Allied Elevator", amount = "$368,550", lot = "Louise Tower, 130 Vaughn Rd." },
+    { page = 5, supplier = "Selco Elevators Ltd", amount = "$334,550", lot = "Joseph Brown Manor, 3179 Yonge St." },
+    { page = 5, supplier = "Selco Elevators Ltd", amount = "$349,908", lot = "Brimley Acres, 2950 Lawrence Ave. E" },
+    { page = 5, supplier = "Selco Elevators Ltd", amount = "$175,217", lot = "Bathurst/Eglinton, 790 Eglinton Ave. West" },
+    { page = 5, supplier = "Selco Elevators Ltd", amount = "$337,905", lot = "Sanderling Place, 20 Sanderling Place" },
+]
+
+[[awards]]
+year = "2020"
+reference = "RFQ-20031"
+scope = "Protective body armour and use of force equipment for the Community Safety Unit"
+notice = "30406"
+portal_ref = "RFQ 20031"
+portal_title = "RFQ 20031 Protective Body Armour and Use of Force Equipment"
+closing_date = "2020-05-15T18:00:00+00:00"
+allocations = [
+    { page = 5, supplier = "Rampart International Corporation", amount = "$385,229", lot = "Use of force equipment" },
+    { page = 5, supplier = "M.D Charlton Co. Ltd", amount = "$563,371", lot = "Protective body armor" },
+]
+
+[[awards]]
+year = "2020"
+reference = "RFQ-20064"
+scope = "Portable air conditioning unit installation and disposal services"
+notice = "30639"
+portal_ref = "RFQ 20064"
+portal_title = "RFQ 20064 – Portable Air Conditioning Unit Installation and Disposal Services at Various TCHC Locations"
+closing_date = "2020-03-27T18:00:00+00:00"
+allocations = [
+    { page = 6, supplier = "Universal Cleaning & Painting Ltd", amount = "$334,126" },
+    { page = 6, supplier = "Building Up", amount = "$491,362" },
+]
+
+# The same supplier, work and price appear again in the 2022 file on page 3.
+[[awards]]
+year = "2021"
+reference = "RFP-21269"
+scope = "Site servicing for Lawrence Heights revitalization, Northeast District subdivision stages 3 and 4"
+notice = "45904"
+portal_ref = "RFP 21269"
+portal_title = "Site Servicing - Lawrence Heights Revitalization Northeast District Subdivision - Stage #3 and #4         "
+closing_date = "2021-11-02T18:00:00+00:00"
+page = 3
+supplier = "Dom-Meridian Construction Limited"
+amount = "$12,654,941"
+
+[[awards]]
+year = "2021"
+reference = "RFQ-21016"
+scope = "Elevator maintenance and modernization at eight buildings"
+notice = "38336"
+portal_ref = "RFQ 21016"
+portal_title = "Elevator Maintenance and Modernization for 8 Elevators Located in 8 TCHC Buildings"
+closing_date = "2021-03-10T19:00:00+00:00"
+allocations = [
+    { page = 3, supplier = "Quality Allied Elevator", amount = "$157,900", lot = "29 Louvain Ave" },
+    { page = 3, supplier = "Cantech Elevators Inc", amount = "$141,300", lot = "William Clarkin Mews, 2755 Yonge St." },
+    { page = 3, supplier = "Cantech Elevators Inc", amount = "$141,300", lot = "William Clarkin Mews, 2745 Yonge St." },
+    { page = 3, supplier = "Cantech Elevators Inc", amount = "$175,000", lot = "1167 Queen St. E" },
+    { page = 3, supplier = "Cantech Elevators Inc", amount = "$140,700", lot = "Bathurst Eglinton, 840 Eglinton Ave. W." },
+    { page = 3, supplier = "Cantech Elevators Inc", amount = "$140,700", lot = "Bathurst Eglinton, 800 Eglinton Ave. W." },
+    { page = 3, supplier = "Cantech Elevators Inc", amount = "$157,800", lot = "190 John St." },
+    { page = 3, supplier = "Cantech Elevators Inc", amount = "$150,900", lot = "Eastview Park, 1080 Eastern St." },
+]
+
+# The 2022 file on page 2 combines the three allocations into $568,036.
+[[awards]]
+year = "2021"
+reference = "RFQ-21285"
+scope = "BAS and control upgrades at various locations"
+notice = "46487"
+portal_ref = "RFQ 21285"
+portal_title = "BAS and Control Upgrade at Various TCHC Locations"
+closing_date = "2021-11-22T19:00:00+00:00"
+allocations = [
+    { page = 5, supplier = "Watershed Technologies Inc", amount = "$172,200", lot = "Group 3" },
+    { page = 5, supplier = "Automated Controls and Energy Solutions Group Inc.", amount = "$135,101", lot = "Group 2" },
+    { page = 5, supplier = "Mircom Technologies Ltd.", amount = "$260,735", lot = "Group 1" },
+]
+
+# The original consultant began work, withdrew and terminated the contract.
+# BIFAC:2025-03 p. 2 identifies the second-ranked proponent separately.
+[torbolton]
+year = "2019"
+reference = "RFP-19077"
+scope = "Design- Vacant Units Rehabilitation-50 Torbolton Drive"
+page = 3
+supplier = "Paul Didur Architect Inc."
+amount = "$229,500"
+lot = "Original contract, later terminated"
+report = "https://torontohousing.ca/sites/default/files/2025-01/item_8b_-_2025-03_-_change_order_-_extension_of_architectural_design_services_at_50_torbolton_drive.pdf"
+sha256 = "50ac51dedb01cc4f8cf0199e092dccac9c00cbc2d12749460a8d6f87507f3d79"
+second = "Enform Architects Inc."
+
+# Further exact notices. A shared total stays here as context for all the named vendors.
+
+[[awards]]
+year = "2019"
+reference = "RFP-18388"
+scope = "Demand services for duct and vent cleaning"
+notice = "23616"
+portal_ref = "RFP 18388"
+portal_title = "RFP 18388 Demand Services - Duct and Vent Cleaning"
+closing_date = "2019-06-27T18:00:00+00:00"
+[awards.shared]
+page = 2
+total = "$5,000,000"
+suppliers = ["2004666 Ont. Ltd. O/A Ont. Duct Cleaning", "Climate Works"]
+
+[[awards]]
+year = "2019"
+reference = "RFQ-19225"
+scope = "Supply and delivery of boilers at 5 Wakunda Place"
+page = 7
+supplier = "L. J. Repath And Associates"
+amount = "$263,000"
+notice = "24145"
+portal_ref = "RFQ 19225"
+portal_title = "RFQ 19225 - Supply and Delivery of Boilers at 5 Wakunda Place"
+closing_date = "2019-06-24T18:00:00+00:00"
+
+[[awards]]
+year = "2019"
+reference = "RFQ-19230"
+scope = "Sump pump pit and catch basin cleaning, re-tender of RFP 18360"
+page = 7
+supplier = "Firenza Plumbing & Heating Ltd"
+amount = "$896,216"
+notice = "24993"
+portal_ref = "RFQ 19230"
+portal_title = "RFQ 19230 Sump Pump Pit and Catch Basin Cleaning Services"
+closing_date = "2019-08-12T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+reference = "RFP-18361"
+scope = "Demand electrical maintenance services"
+notice = "24334"
+portal_ref = "RFP 18361"
+portal_title = "RFP 18361 Demand Electrical Maintenance Services"
+closing_date = "2019-07-12T18:00:00+00:00"
+[awards.shared]
+page = 2
+total = "$10,000,000"
+suppliers = ["Igman Electric Ltd", "Pegasus Electric Co Ltd"]
+
+[[awards]]
+year = "2020"
+reference = "RFP-19231"
+scope = "Demand maintenance services for drains and watermains"
+notice = "24967"
+portal_ref = "RFP 19231"
+portal_title = "RFP 19231 Demand Maintenance Services - Drains and Watermains"
+closing_date = "2019-08-14T18:00:00+00:00"
+[awards.shared]
+page = 2
+total = "$6,500,000"
+suppliers = ["Bomben Plumbing & Heating Ltd", "Firenza Plumbing & Heating Ltd"]
+
+[[awards]]
+year = "2020"
+reference = "RFP-19268"
+scope = "Demand maintenance of air conditioning and ventilation over five tons"
+notice = "24911"
+portal_ref = "RFP 19268"
+portal_title = "RFP 19268 - Demand Maintenance - Air Conditioning and Ventilation - Over 5 Tons"
+closing_date = "2019-08-15T18:00:00+00:00"
+[awards.shared]
+page = 2
+total = "$24,000,000"
+suppliers = ["2450419 Ontario Inc. (SNL Techlink)", "Ambient Mechanical Ltd", "HVAC Dimensions Ltd"]
+
+[[awards]]
+year = "2020"
+reference = "RFP-19269"
+scope = "Demand maintenance services for heating"
+notice = "24913"
+portal_ref = "RFP 19269"
+portal_title = "RFP 19269 - Demand Maintenance Services - Heating"
+closing_date = "2019-08-14T18:00:00+00:00"
+[awards.shared]
+page = 2
+total = "$30,000,000"
+suppliers = [
+    "2450419 Ontario Inc. (SNL Techlink)",
+    "Bomben Plumbing & Heating Ltd",
+    "Firenza Plumbing & Heating Ltd",
+    "Richmond Mechanical Ltd",
+]
+
+[[awards]]
+year = "2020"
+reference = "RFP-19278"
+scope = "Demand maintenance of air conditioning and ventilation under five tons"
+notice = "24912"
+portal_ref = "RFP 19278"
+portal_title = "RFP 19278 - Demand Maintenance - Air Conditioning and Ventilation - Under 5 Tons"
+closing_date = "2019-08-15T18:00:00+00:00"
+[awards.shared]
+page = 2
+total = "$22,500,000"
+suppliers = [
+    "2450419 Ontario Inc. (SNL Techlink)",
+    "Firenza Plumbing & Heating Ltd",
+    "Richmond Mechanical Ltd",
+]
+
+[[awards]]
+year = "2020"
+reference = "RFP-19284"
+scope = "Environmental health assessment, investigation and compliance"
+notice = "25021"
+portal_ref = "RFP 19284"
+portal_title = "RFP 19284 - Environmental Health Assessment, Investigation and Compliance: Planned and Demand Services"
+closing_date = "2019-08-09T18:00:00+00:00"
+[awards.shared]
+page = 2
+total = "$2,342,228"
+suppliers = [
+    "ECOH Management Inc.",
+    "Englobe Corp.",
+    "OHE Consultants",
+    "Safetech Environmental Limited",
+    "WSP Canada Group Limited (Formerly MMM Group Limited)",
+]
+
+# The separately priced preventive work and shared emergency repairs are distinct.
+# Top-Line ends in Inc. for preventive work and Ltd in the shared list.
+[[awards]]
+year = "2020"
+reference = "RFP-19418"
+scope = "Roofing preventive maintenance program and emergency demand repairs"
+notice = "27327"
+portal_ref = "RFP 19418"
+portal_title = "Roofing Preventative Maintenance Program"
+closing_date = "2019-11-19T19:00:00+00:00"
+allocations = [
+    { page = 3, supplier = "Triumph Roofing & Sheet Metal Inc.", amount = "$166,655" },
+    { page = 3, supplier = "Top-Line Roofing & Sheet Metal Inc.", amount = "$462,500" },
+    { page = 3, supplier = "Trinity Roofing Ltd", amount = "$153,790" },
+    { page = 3, supplier = "Cordeiro Roofing Ltd", amount = "$284,350" },
+]
+[awards.shared]
+page = 3
+total = "$22,500,000"
+suppliers = [
+    "Cordeiro Roofing Ltd",
+    "Top-Line Roofing & Sheet Metal Ltd",
+    "Trinity Roofing Ltd",
+    "Triumph Roofing & Sheet Metal Inc.",
+]
+lot = "Emergency demand repairs"
+
+[[awards]]
+year = "2020"
+reference = "RFP-19422-PP"
+scope = "Landscape revitalization at 3190 Kingston Road"
+page = 3
+supplier = "Prestige Construction & Landscaping Inc."
+amount = "$450,757"
+notice = "27908"
+portal_ref = "RFP 19422-PP"
+portal_title = "RFP 19422-PP Construction-Landscape Revitalization at 3190 Kingston Rd"
+closing_date = "2019-12-16T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+reference = "RFP-20139"
+scope = "Fire life safety investigations"
+notice = "32062"
+portal_ref = "RFP 20139"
+portal_title = "RFP 20139 - Fire Life Safety Investigations at TCHC locations"
+closing_date = "2020-06-11T18:00:00+00:00"
+[awards.shared]
+page = 4
+total = "$150,000"
+suppliers = ["Jensen Hughes Consulting Canada Ltd(Formerly AON FPE)", "Risk Solutions"]
+
+[[awards]]
+year = "2020"
+reference = "RFQ-19432"
+scope = "Storm water drainage improvement at 271–311 and 202–310 Grandravine Drive"
+page = 5
+supplier = "Firenza Plumbing & Heating Ltd"
+amount = "$986,752"
+notice = "27765"
+portal_ref = "RFQ 19432 - Storm Water Drainage Improvement at 271-311, 202-310 Grandravine Drive"
+portal_title = "RFQ 19432 - Storm Water Drainage Improvement at 271-311, 202-310 Grandravine Drive"
+closing_date = "2019-11-29T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+reference = "RFQ-20037"
+scope = "Supply and delivery of boilers and mechanical supplies at 193 Wilson Avenue"
+page = 6
+supplier = "LJ Repath And Associates"
+amount = "$190,800"
+notice = "29444"
+portal_ref = "RFQ 20037"
+portal_title = "RFQ 20037 - Supply and Delivery of Boilers and Mechanical Supplies  - 193 Wilson Ave"
+closing_date = "2020-02-18T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+reference = "RFQ-20176"
+scope = "March NVRs, Axis lens covers, hard drives and UPSs"
+page = 6
+supplier = "V.S.I. Inc. O/A Vista Security & Investigations"
+amount = "$1,057,913"
+notice = "32877"
+portal_ref = "RFQ 20176"
+portal_title = "RFQ 20176 - Supply of March NVR’s, Axis Lens Covers, Hard Drives, UPS’s"
+closing_date = "2020-07-06T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+reference = "RFP-20122"
+scope = "IT assets and electronic device disposal and recycling services"
+page = 2
+supplier = "OEM Corporation O/A(Techreset)"
+amount = "$82,949"
+notice = "37726"
+portal_ref = "RFP 20122"
+portal_title = "RFP 20122 - IT Assets Disposal (ITAD)"
+closing_date = "2021-04-16T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+reference = "RFP-20276"
+scope = "Remote BAS central integration"
+page = 2
+supplier = "Automated Controls and Energy Solutions Group Inc."
+amount = "$169,091"
+notice = "36031"
+portal_ref = "RFP 20276"
+portal_title = "RFP 20276 - Remote BAS Central Integration at Various TCHC Locations"
+closing_date = "2020-12-11T19:00:00+00:00"
+
+[[awards]]
+year = "2021"
+reference = "RFP-21059"
+scope = "Integrated pest management services, OUW"
+page = 2
+supplier = "Safe Guard Inc 24/7 O/A Termi Guard 24/7"
+amount = "$494,610"
+notice = "41100"
+portal_ref = "RFP 21059"
+portal_title = "Integrated Pest Management Services (OUW)"
+closing_date = "2021-06-21T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+reference = "RFQ-20309-PP"
+scope = "Boiler purchase for 275 and 325 Bleecker Street"
+page = 3
+supplier = "L. J. Repath and Associates"
+amount = "$125,000"
+notice = "36819"
+portal_ref = "RFQ 20309 PP"
+portal_title = "RFQ 20309 PP - Boiler Purchase for 275 & 325 Bleecker St."
+closing_date = "2021-01-13T19:00:00+00:00"
+
+[[awards]]
+year = "2021"
+reference = "RFQ-21206"
+scope = "Supply of Axiom V controller hardware"
+page = 4
+supplier = "Capital Fire & Security Inc."
+amount = "$283,897"
+notice = "44621"
+portal_ref = "RFQ 21206"
+portal_title = "Supply of RBH Axiom V Controller Hardware"
+closing_date = "2021-09-14T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+reference = "RFQ-22234"
+scope = "TSSA ten-year fuel system upgrade at various locations"
+notice = "55230"
+portal_ref = "RFQ 22234"
+portal_title = "TSSA 10 yr. Fuel System Upgrade 2022 – Various Locations"
+closing_date = "2022-08-03T18:00:00+00:00"
+[awards.shared]
+page = 1
+total = "$1,397,801"
+suppliers = [
+    "Canadian Tech Air Systems Inc.",
+    "Genworx Power Systems Inc.",
+    "Premier Mechanical",
+    "Total Power",
+]
+
+[[awards]]
+year = "2022"
+reference = "RFP-22154"
+scope = "State of Good Repair program at 100 Cavell Avenue"
+page = 1
+supplier = "Joe Pace & Sons Contracting Inc."
+amount = "$1,702,571"
+notice = "53584"
+portal_ref = "RFP 22154"
+portal_title = "State of Good Repair Program at 100 Cavell Ave. Dev. # 142"
+closing_date = "2022-06-16T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+reference = "RFP-22021"
+scope = "BAS central integration (iBMS) at multiple locations"
+notice = "50099"
+portal_ref = "RFP 22021"
+portal_title = "BAS Central Integration (iBMS) – Multiple Location"
+closing_date = "2022-03-15T18:00:00+00:00"
+[awards.shared]
+page = 1
+total = "$329,331"
+suppliers = ["Automated Controls And Energy Solutions Group Inc.", "Watershed Technologies Inc."]
+
+[[awards]]
+year = "2022"
+reference = "RFQ-22231"
+scope = "BAS and control upgrades at various TCHC locations"
+notice = "55113"
+portal_ref = "RFQ 22231"
+portal_title = "BAS & Control Upgrades at Various TCHC Locations"
+closing_date = "2022-07-22T18:00:00+00:00"
+[awards.shared]
+page = 1
+total = "$294,557"
+suppliers = [
+    "Automated Controls And Energy Solutions Group Inc.",
+    "VT Controls Ltd.",
+    "Watershed Technologies Inc.",
+]
+
+[[awards]]
+year = "2022"
+reference = "RFP-22138-PP"
+scope = "Boiler replacement at 3825 Sheppard Avenue East"
+page = 1
+supplier = "Bomben Plumbing & Heating Ltd."
+amount = "$754,400"
+notice = "52833"
+portal_ref = "RFP 22138 - PP"
+portal_title = "Boiler Replacement at 3825 Sheppard Ave East "
+closing_date = "2022-05-30T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+reference = "RFQ-22142-PP"
+scope = "Boiler purchase, delivery and commissioning at 310 Dundas Street East"
+page = 1
+supplier = "Albino Moose Sales & Marketing Inc."
+amount = "$154,000"
+notice = "52851"
+portal_ref = "RFQ 22142 PP"
+portal_title = "Supply - Boiler Purchase, Delivery and Commissioning for 310 Dundas St. East"
+closing_date = "2022-05-17T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+reference = "RFQ-22041-PP"
+scope = "Supply, delivery and commissioning of boiler at 101 Humber Boulevard"
+page = 2
+supplier = "L. J. Repath And Associates"
+amount = "$84,120"
+notice = "50021"
+portal_ref = "RFQ 22041-PP"
+portal_title = "Supply and Delivery – Boiler and Commissioning at 101 Humber Blvd"
+closing_date = "2022-03-07T19:00:00+00:00"
+
+# Only the RFQ here. CO-VAC-22068 covers Architecture Counsel on page 3.
+[[awards]]
+year = "2022"
+reference = "RFQ-22068"
+scope = "Plumbing and pump material at 375 Bleecker Street"
+page = 2
+supplier = "Independent Mechanical Supply Inc."
+amount = "$75,497"
+notice = "50611"
+portal_ref = "RFQ 22068"
+portal_title = "Supply Plumbing and Pump Material at 375 Bleecker St."
+closing_date = "2022-03-22T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+reference = "RFQ-21266"
+scope = "Supply and installation of glass door bulletin boards"
+page = 2
+supplier = "Malomar Construction And Renovations"
+amount = "$82,585"
+notice = "46907"
+portal_ref = "RFQ 21266"
+portal_title = "Supply, and Installation of Bulletin Boards at Various TCHC Locations"
+closing_date = "2021-11-16T19:00:00+00:00"
+
+[[awards]]
+year = "2022"
+reference = "RFP-21205-PP"
+scope = "Building drainage system retrofit at 1–15 Arbordell Road"
+page = 3
+supplier = "Bomben Plumbing & Heating Ltd."
+amount = "$384,500"
+notice = "44751"
+portal_ref = "RFP 21205 PP"
+portal_title = "RFP 21205 PP - Construction – Building Drainage System Retrofit – 1-15 Arbordell Rd.   "
+closing_date = "2021-09-22T18:00:00+00:00"
+
+# Earlier or separately documented calls without an archived notice.
+
+[[history]]
+year = "2018"
+reference = "RFP-18054"
+scope = "Detailed engineering study for co-generation systems at various TCHC locations"
+[history.shared]
+page = 2
+total = "$415,925"
+suppliers = ["Ecosystem Energy Services", "Genecho Energy Solutions", "WalterFedy"]
+
+[[history]]
+year = "2018"
+reference = "RFP-18260"
+scope = "Preventive maintenance of emergency electrical power and generator systems"
+[history.shared]
+page = 3
+total = "$2,465,320"
+suppliers = ["Genworx Power Systems Inc.", "T & T Power Group"]
+
+[[history]]
+year = "2018"
+reference = "RFQ-18357"
+scope = "Supply of smoke and carbon monoxide alarms"
+allocations = [
+    { page = 4, supplier = "Amre Supply Co. Ltd", amount = "$700,750" },
+    { page = 4, supplier = "Gerrie Electric Wholesale Limited", amount = "$330,600" },
+    { page = 4, supplier = "Robertson Electric Wholesale 2008 Ltd", amount = "$337,500" },
+    { page = 4, supplier = "Sexauer Ltd", amount = "$342,500" },
+    { page = 4, supplier = "HD Supply Canada Facilities Maintenance", amount = "$182,500" },
+]
+
+# Repeated at the same value in 2020, page 4.
+[[history]]
+year = "2019"
+reference = "RFQ-19200"
+scope = "Three-year Commvault data email archiving software maintenance renewal"
+page = 7
+supplier = "Cdw Canada Corp"
+amount = "$320,250"
+
+[[history]]
+year = "2020"
+reference = "RFQ-20291"
+scope = "Change Management Lead resource for the HoMES project"
+page = 6
+supplier = "Altis Human Resources Inc."
+amount = "$240,000"
+
+[[history]]
+year = "2021"
+reference = "RFQ-21155"
+scope = "Purchase of four tractors"
+page = 4
+supplier = "Kooy Brothers Lawn Equipment"
+amount = "$103,000"
+
+[[history]]
+year = "2022"
+reference = "RFQ-22204"
+scope = "Electrical material for in-suite and common area LED lighting at 4400 Jane Street"
+page = 1
+supplier = "Province Electric Supply Ltd."
+amount = "$88,103"
+
+[[history]]
+year = "2022"
+reference = "RFP-21092"
+scope = "Roof anchor inspections and testing at various TCHC locations"
+page = 2
+supplier = "Anchorpoint Inspections Inc."
+amount = "$457,500"
+
+# Work orders and changes. Keep these distinct from RFP and RFQ identifiers
+# even when the digits coincide. Turner rows give PDF page in the 2020 report,
+# printed key, amount, scope and tender package number when stated.
+# VAC 18692 describes a pre-approval and remains outside the import.
+[orders]
+turner_supplier = "Canadian Turner Construction Company Ltd"
+turner = [
+    [7, "VAC-18348", "$600,624", "Construction management services at Church/Granby"],
+    [7, "VAC-18533", "$2,137,000", "General requirements allowance for renovations at Church/Granby"],
+    [7, "VAC-18681", "$4,672,400", "Mechanical HVAC and plumbing work at 389 Church", 25],
+    [7, "VAC-18682", "$1,000,000", "Major equipment supply for 389 Church", 24],
+    [7, "VAC-18683", "$3,185,000", "Electrical work at 389 Church", 26],
+    [7, "VAC-18684", "$3,684,100", "Drywall and acoustics work at 389 Church", 22],
+    [7, "VAC-18693", "$987,464", "Window demolition and installation at 389 Church", 11],
+    [7, "VAC-18694", "$120,079", "Excavation and backfill at 389 Church", 13],
+    [7, "VAC-18695", "$96,840", "Concrete cutting at 389 Church", 10],
+    [7, "VAC-18696", "$857,014", "Elevator modernization and maintenance at 389 Church", 28],
+    [7, "VAC-18697", "$1,097,300", "Concrete formwork, concrete and reinforcement at 389 Church", 14],
+    [7, "VAC-18698", "$670,000", "Fire protection work at 389 Church", 23],
+    [7, "VAC-19058", "$218,370", "Masonry work at 389 Church", 31],
+    [7, "VAC-19059", "$701,391", "Architectural metal panels and louvres at 389 Church", 19],
+    [7, "VAC-19060", "$331,665", "Rough carpentry at 389 Church", 32],
+    [7, "VAC-19061", "$414,794", "Structural steel and miscellaneous metals at 389 Church", 16],
+    [7, "VAC-19069", "$2,025,525", "Architectural millwork for 389 Church", 33],
+    [7, "VAC-19070", "$1,253,594", "Doors, frames and hardware for 389 Church", 42],
+    [7, "VAC-19071", "$105,148", "Roofing and sheet metal flashing at 389 Church", 20],
+    [8, "VAC-19072", "$75,700", "Waterproofing and traffic coatings at 389 Church", 18],
+    [8, "VAC-19073", "$76,505", "LULA elevator at 389 Church", 29],
+    [8, "VAC-19095", "$416,100", "Painting at 389 Church", 50],
+    [8, "VAC-19096", "$762,500", "Ceramic and porcelain tile work", 44],
+    [8, "VAC-19097", "$418,480", "Resilient and athletic flooring", 45],
+    [8, "VAC-19134", "$481,978", "Slab strengthening at 389 Church", 59],
+    [8, "VAC-19135", "$335,277", "Glass and glazing at 389 Church", 41],
+    [8, "VAC-20035", "$246,478", "Residential appliances at Church/Granby"],
+    [8, "VAC-20059", "$1,121,550", "Brick facade repair and steel upstand replacement at Church/Granby"],
+]
+
+# Year, PDF page, printed key, amount, winning vendor and scope.
+# CO-VAC-20453 appears again in 2021 on page 1.
+changes = [
+    ["2018", 1, "CO 18207", "$457,673", "Dom-Meridian Construction Limited", "Design changes for site servicing at Lawrence Heights Phase 1B linear park"],
+    ["2018", 1, "CO 18344", "$58,863", "Platinum Electrical Contractors", "Electrical upgrades at 250 Davenport under MHPM RFP 810670-0040(1.0)"],
+    ["2018", 1, "CO 18455", "$1,050,000", "G4S Secure Solutions (Canada) Ltd", "Violence Reduction Strategy security guard expansion"],
+    ["2019", 1, "CO 19591", "$357,608", "The Atmospheric Fund", "Replacement of 595 radiators and installation of 1,318 valves"],
+    ["2019", 1, "CO 19661", "$75,241", "The Atmospheric Fund", "Replacement of 126 radiators and installation of 252 valves"],
+    ["2020", 1, "CO-VAC-19632", "$183,358", "GHD Inc.", "Additional site servicing reports and storm sewer analysis under RFP AP18-01, Regent Park Phase 3"],
+    ["2020", 1, "CO-VAC-20076", "$316,565", "Eurotech Safety Inc.", "Sprinkler piping revisions at 10 and 30 Gordonridge Place"],
+    ["2020", 1, "CO-VAC-20116", "$1,054,918", "Trinity Services Ltd", "Exterior insulation and finish system compliance at 40 Falstaff Avenue"],
+    ["2020", 1, "CO-VAC-20182", "$492,636", "Aplus General Contractors Corp.", "Building envelope repairs on Northey and Woodsworth"],
+    ["2020", 1, "CO-VAC-20274", "$224,438", "Compugen Inc.", "End-user hardware, workstations and accessories"],
+    ["2020", 2, "CO-VAC-20329", "$35,500", "SVN Architects + Planners Inc. (Formerly Regional Architects; Planning Alliance)", "Additional consultant contract administration fees at 3947 Lawrence Childcare Facility"],
+    ["2020", 2, "CO-VAC-20418", "$26,415", "Aplus General Contractors Corp.", "Maglock for the Dan Harrison complex phase 2 lobby renovation at 251 Sherbourne Street"],
+    ["2020", 2, "CO-VAC-20453", "$60,000", "Trinity Services Ltd", "Additional weeks as constructor for recladding at 40 Falstaff Avenue"],
+    ["2021", 1, "CO-VAC-21072", "$168,870", "Stantec Consulting Ltd.", "Additional environmental assessment services for Regent Park Phase 3"],
+]
+
+# Order, year, page, supplier and original annual figure, motion day,
+# approved amount, item. The April motion removed the contingency.
+# For VAC 20116 the motion separately states $754,917.00 as costs.
+approvals = [
+    ["VAC 20076", "2020", 1, "Eurotech Safety Inc.", "$316,565", 2020-04-27, "$316,565", "2D, attachment 5"],
+    ["VAC 20116", "2020", 1, "Trinity Services Ltd", "$1,054,918", 2020-04-27, "Up to $754,917.50", "2D, attachment 7"],
+    ["VAC 20453", "2020", 2, "Trinity Services Ltd", "$60,000", 2020-12-15, "$60,000", "2F"],
+]
+
+# Individually identified projects and a qualified ceiling. The Tuxedo
+# result covers only the roof work named on the combined notice.
+[[awards]]
+year = "2019"
+page = 4
+reference = "RFP-19151"
+supplier = "Diamond & Schmitt Architects Inc."
+amount = "$669,150"
+scope = "Design for Alexandra Park Phase 2A townhomes"
+notice = "24781"
+portal_ref = "RFP 19151"
+portal_title = "RFP 19151 – Design – Passive House Pilot Project at Alexandra Park – Phase 2A"
+closing_date = "2019-07-26T18:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 4
+reference = "RFPQ-19456-PP"
+supplier = "Brook Restoration Ltd"
+amount = "$1,378,810"
+scope = "Roof canopy and parapet restoration at 50 Tuxedo Court"
+lot = "Roof canopy and parapet at 50 Tuxedo Court"
+notice = "28804"
+portal_ref = "RFPQ 19456 PP"
+portal_title = "RFPQ 19456 - PP – Roof Canopy and Parapet Restoration at 50 Tuxedo Court and Prequalification of Balcony Projects at Various TCHC Sites"
+closing_date = "2020-01-29T19:00:00+00:00"
+
+[[awards]]
+year = "2020"
+page = 4
+reference = "RFP-20085-PP"
+supplier = "Superior Boiler Works & Welding Ltd"
+amount = "$573,579"
+scope = "Heating and cooling system retrofit at 11 Randolph Avenue"
+notice = "30938"
+portal_ref = "RFP 20085 PP"
+portal_title = "RFP 20085 PP - Heating and Cooling System Retrofit at 11 Randolph Ave."
+closing_date = "2020-04-30T18:00:00+00:00"
+
+[[awards]]
+year = "2021"
+page = 4
+reference = "RFQ-21064"
+supplier = "Royal Security Solutions Inc."
+amount = "$136,727"
+scope = "Supply of doors and hardware for replacement at 375 Bleecker Street"
+notice = "40731"
+portal_ref = "RFQ 21064"
+portal_title = "Supply-Doors and Hardware Replacement-375 Bleecker St."
+closing_date = "2021-05-03T18:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 1
+reference = "RFP-21053"
+supplier = "Procept Associates Ltd."
+amount = "$272,050"
+scope = "Construction contract management training"
+notice = "47550"
+portal_ref = "RFP 21053"
+portal_title = "Construction Contract Management Training"
+closing_date = "2022-01-31T19:00:00+00:00"
+
+[[awards]]
+year = "2022"
+page = 3
+reference = "RFP-21243"
+supplier = "BA Fire Consulting Inc."
+amount = "Up To $1,163,600"
+scope = "TCHC unit floor plans, photos and amenities"
+notice = "45722"
+portal_ref = "RFP 21243"
+portal_title = "TCHC Unit Floor Plans, Unit Photos and Unit Amenities"
+closing_date = "2021-10-25T18:00:00+00:00"
+
+# Only the individual work named in the winning-vendor entries is priced.
+[[history]]
+year = "2018"
+reference = "RFPQ-18075"
+scope = "Balcony restoration at Holly Park and Jane/Milo"
+allocations = [
+    { page = 4, supplier = "Adco Building Restoration Ltd.", lot = "Holly Park", amount = "$1,247,200" },
+    { page = 4, supplier = "Adco Building Restoration Ltd.", lot = "Jane/Milo", amount = "$777,300" },
+]
+
+[[history]]
+year = "2019"
+reference = "RFPQ-19003"
+scope = "Parking garage restoration at Finch/Birchmount and Yorkwoods Village"
+allocations = [
+    { page = 6, supplier = "Heritage Restoration Inc.", lot = "Finch/Birchmount", amount = "$1,209,896" },
+    { page = 6, supplier = "Heritage Restoration Inc.", lot = "Yorkwoods Village", amount = "$1,540,961" },
+]
+
+[[history]]
+year = "2019"
+page = 6
+reference = "RFQ-19009"
+scope = "Sprinkler replacement at 10, 30 and 40 Gordonridge Place, tendered as part of RFVQ 18163"
+supplier = "Eurotech Safety Inc."
+amount = "$896,515"
+
+[[history]]
+year = "2019"
+page = 8
+reference = "RFVQ-18163"
+scope = "Sprinkler system upgrades at 2745, 2755 and 2765 Yonge Street"
+supplier = "Greater Toronto Fire Protection"
+amount = "$242,428"
+
+[[history]]
+year = "2019"
+page = 8
+reference = "RFVQ-19041"
+scope = "Carbon monoxide monitoring system upgrades, installation and communication"
+supplier = "Ambient Mechanical Ltd."
+amount = "$108,782"
+
+[[history]]
+year = "2019"
+reference = "RFR 19242"
+scope = "IHMS data architecture services"
+allocations = [
+    { page = 8, supplier = "Procom Consultants Groups Ltd", lot = "Resource 1", amount = "Upset Limit: $500,000" },
+    { page = 8, supplier = "Procom Consultants Groups Ltd", lot = "Resource 2", amount = "Upset Limit: $500,000" },
+]
+
+# 2019 p. 1 labels the column Total of Winning Bids. 2020 p. 1
+# labels its column Award Amount. Preserve both when a named row,
+# individual amount, scope and call match across both registers.
+[[awards]]
+year = "2020"
+page = 5
+reference = "RFQ-19333"
+scope = "Audio video equipment for the 2019 participatory budgeting catalogue"
+notice = "25970"
+portal_ref = "RFQ 19333"
+portal_title = "RFQ 19333 - Participatory Budgeting 2019 (Audio-Video Technology Equipment)"
+closing_date = "2019-09-03T18:00:00+00:00"
+supplier = "Visions Electronics Ltd Partnership"
+amount = "$180,000"
+
+[[awards]]
+year = "2020"
+reference = "RFVQ-19379"
+scope = "Level I and Level II energy audits"
+notice = "26908"
+portal_ref = "RFVQ 19379 - Level I and Level II Energy Audits"
+portal_title = "RFVQ 19379 - Level I and Level II Energy Audits"
+closing_date = "2019-10-30T18:00:00+00:00"
+allocations = [
+    { page = 7, supplier = "Synchronicity Projects Inc. (Finn Projects)", lot = "Group 1", amount = "$136,506" },
+    { page = 6, supplier = "Watershed Technologies Inc.", lot = "Group 2", amount = "$149,642" },
+    { page = 7, supplier = "Ediom Group Inc.", lot = "Group 3", amount = "$139,731" },
+    { page = 7, supplier = "Internat Energy Solutions Canada Inc.", lot = "Group 4", amount = "$159,946" },
+    { page = 7, supplier = "Efficiency Engineering Inc.", lot = "Group 5", amount = "$146,147" },
+]
+
+# Page in 2019, reference, lot, printed winner and price, then
+# independently checked supplier and award amount in 2020.
+[winning]
+entries = [
+    [7, "RFQ-19331", "", "Advantage Fitness Sales Inc", "$210,000", "Advantage Fitness Sales Inc.", "$210,000"],
+    [7, "RFQ-19333", "", "Visions Electronics Ltd. Partnership", "$176,812", "Visions Electronics Ltd Partnership", "$180,000"],
+    [8, "RFVQ-19379", "Group 1", "Synchronicity Projects Inc O/A Finn Projects", "$136,506", "Synchronicity Projects Inc. (Finn Projects)", "$136,506"],
+    [8, "RFVQ-19379", "Group 2", "Watershed Technologies Inc", "$146,642", "Watershed Technologies Inc.", "$149,642"],
+    [8, "RFVQ-19379", "Group 3", "Ediom Group Inc.", "$139,731", "Ediom Group Inc.", "$139,731"],
+    [8, "RFVQ-19379", "Group 4", "Internat Energy Solutions Canada Inc.", "$162,180", "Internat Energy Solutions Canada Inc.", "$159,946"],
+    [8, "RFVQ-19379", "Group 5", "Efficiency Engineering Inc.", "$146,147", "Efficiency Engineering Inc.", "$146,147"],
+    [7, "RFQ-19396", "", "Unrc Inc.", "$103,472", "UNRC Inc.", "$103,472"],
+    [7, "RFQ-19400", "", "Dell Canada Inc.", "$190,164", "Dell Canada Inc.", "$190,164"],
+    [7, "RFQ-19408", "", "Isr Install Inc.", "$236,702", "ISR Install Inc.", "$236,702"],
+    [8, "RFQ-19408", "", "Nsafe Engineering Inc.", "$188,763", "Nsafe Engineering Inc.", "$188,763"],
+]
+
+# Separate changes when the register names the parent RFx but no VAC.
+# The two RFQ 18196 increases recur on p. 1 in both 2018 and 2019.
+[[orders.additional]]
+year = "2018"
+page = 1
+reference = "RFP 167/14"
+scope = "Change order for after-hours maintenance response"
+supplier = "Universal Cleaning & Painting Ltd."
+amount = "$542,013"
+lot = "Change order for after-hours maintenance response"
+
+[[orders.additional]]
+year = "2019"
+page = 1
+reference = "RFP 17185"
+scope = "Change order for cladding rehabilitation at 400 McCowan Road"
+supplier = "Mekker Construction O/A Zero Defects"
+amount = "$408,768"
+lot = "Change order for increased cladding rehabilitation scope"
+
+[[orders.additional]]
+year = "2019"
+reference = "RFQ 18196"
+scope = "Change orders for asbestos abatement and constructor services"
+allocations = [
+    { page = 1, supplier = "Trinity Services Ltd.", amount = "$745,188", lot = "Change order for asbestos abatement at 40 Falstaff Avenue" },
+    { page = 1, supplier = "Tritan Inc. (Formerly Tritan Building Restoration)", amount = "$565,000", lot = "Change order for constructor services at 2190 Ellesmere" },
+]
+
+# CO-VAC-21512 names additional suppliers for an existing roster.
+# The July 2021 award to 13 other firms stays with RFP 21008.
+[[orders.additional]]
+year = "2021"
+page = 1
+reference = "VAC 21512"
+scope = "Additional move-out unit turnover vendors for RFP 21008"
+roster = ["Malomar Construction and Renovation", "Multitech 2000 Contracting"]
+
+[[history]]
+year = "2018"
+reference = "RFVQ-17181"
+scope = "Contract cleaner roster for backfill, move-outs and anomalies, three years plus two possible one-year extensions"
+[history.shared]
+page = 5
+total = "$12,250,000"
+suppliers = [
+    "BiView Building Service Ltd.",
+    "Cheema Cleaning Services Ltd.",
+    "Entrust The Care",
+    "Evergreen Maintenance Janitorial Services",
+    "Kleenway Maintenance",
+    "Universal Cleaning & Painting Ltd.",
+]
+
+[[history]]
+year = "2018"
+page = 5
+reference = "RFVQ-18024"
+scope = "Accessibility movers roster, three years plus two possible one-year extensions"
+supplier = "Campbell Moving Services."
+amount = "$2,000,000"
+
+# 2019 pp. 1–2 distinguish the original move-out roster and named
+# additions. The 2020 VACs authorize further spending on the programs.
+[[history]]
+year = "2019"
+page = 1
+reference = "RFP-18036"
+scope = "Additional vendors for the demand general repairs roster"
+roster = ["Richview Renovations & Restorations Ltd.", "G&G Contracting"]
+
+[[history]]
+year = "2019"
+reference = "RFP-18038"
+scope = "Move-out and unit-turn roster"
+[history.shared]
+page = 2
+total = "$37,500,000"
+suppliers = [
+    "Ace Painting & Decorating",
+    "Greenline Renovations Plus Limited",
+    "Joe Pace & Sons Contracting Inc",
+    "Malomar Construction And Renovations",
+    "Richview Renovations & Restorations Ltd.",
+    "Universal Cleaning & Painting Ltd.",
+]
+
+[[history]]
+year = "2019"
+page = 2
+reference = "RFP-18295"
+scope = "Additional vendor for the move-out and unit-turn roster"
+roster = ["Biview Building Service Ltd."]
+
+[[history]]
+year = "2019"
+page = 2
+reference = "RFP-18296"
+scope = "Additional vendor for the demand general repairs roster"
+roster = ["Universal Cleaning & Painting Ltd."]
