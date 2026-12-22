@@ -397,6 +397,10 @@ citation = "25-162, pp. 6–7. Award. Draft minutes."
 opportunity = "https://torontopubliclibrary.bonfirehub.ca/opportunities/92209"
 report_sha256 = "f8d1c18910a78a5ef90e891f40660fad61609ad6c581d4ac8b8295aa2a281d7f"
 citation = "25-163, p. 7. Deferral only. Draft minutes."
+[[documents.notices]]
+opportunity = "https://torontopubliclibrary.bonfirehub.ca/opportunities/45981"
+report_sha256 = "aa125f8471d781cc68c9f0cf8eb23ee37158ead064afa91aea331d5ec5dded6b"
+citation = "25-164, p. 8. Deferral of the architect increase. Item 18 addresses construction separately."
 
 [[documents]]
 collection = "tpl_minutes"
@@ -468,6 +472,10 @@ sha256 = "2cbdc2c513402d17e57085fb069ec3d205fd04aed36cadf8c67cc118694fb65b"
 opportunity = "https://torontopubliclibrary.bonfirehub.ca/opportunities/91774"
 report_sha256 = "26b250fb4a3c68e6e5996a5687f0ad71f025be1f946e1e693c2183edbe148d84"
 citation = "26-109, p. 7. Contract increase. Draft minutes."
+[[documents.notices]]
+opportunity = "https://torontopubliclibrary.bonfirehub.ca/opportunities/103174"
+report_sha256 = "e7383cb88b26c41986063fad1954eed007e655c8099195855108159b2ebe28fd"
+citation = "26-108, pp. 6–7. The minutes record the three sites. The revised report names two."
 
 [[documents]]
 collection = "tpl_minutes"
@@ -726,6 +734,14 @@ citation = "BIFAC 2022-03-08, item 4C, pp. 7–8. Award under BIFAC:2022-34."
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/29588"
 report_sha256 = "0833837c78a2d8ab50855476fecc59d2ba30bc7ea4fdf27cb3836847aa9e677e"
 citation = "BIFAC 2022-03-08, item 4I, p. 10. Change under BIFAC:2022-42."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/24910"
+report_sha256 = "2d7328d3cbc3ccba79e73efad0e6eaccf4db3097eca4f8ccbbfce1845a536e8d"
+citation = "BIFAC:2022-35, p. 8. Demand plumbing deferred to April 8. VAC 22063 is internal. Subsequent approval on 2022-04-25 under TCHC:2022-25."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/23725"
+report_sha256 = "1bb4fa422d6e27b2dbafdfd9cae43737dab8f4b6f4dba04bffa171a0abf4638f"
+citation = "BIFAC:2022-36, pp. 8–9. Deferrals of the elevator changes under VAC 19307 and VAC 19308 (BIFAC:2022-37) to April 8. Subsequent approval on 2022-04-08 under BIFAC:2022-36."
 
 [[documents]]
 collection = "tchc_votes"
@@ -735,6 +751,10 @@ sha256 = "0df0e7792e125e76431d2ef1decd1f7dad70c91dc38aa6155c8b5d8a5cfcda72"
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/23725"
 report_sha256 = "1bb4fa422d6e27b2dbafdfd9cae43737dab8f4b6f4dba04bffa171a0abf4638f"
 citation = "BIFAC 2022-04-08, item 9C, pp. 12–13. Change under BIFAC:2022-36."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/24910"
+report_sha256 = "2d7328d3cbc3ccba79e73efad0e6eaccf4db3097eca4f8ccbbfce1845a536e8d"
+citation = "BIFAC:2022-35, pp. 11–12. Recommendation for the demand plumbing change after the March deferral. Subsequent approval on 2022-04-25 under TCHC:2022-25."
 
 [[documents]]
 collection = "tchc"
@@ -775,6 +795,14 @@ citation = "BIFAC 2022-06-17, item 10E, pp. 13–14. Change under BIFAC:2022-76.
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/24392"
 report_sha256 = "85dc56ffbaba8ea48a62bb99f7bb65197dd246353d99a18f46b1077d2c8e0eaa"
 citation = "BIFAC 2022-06-17, item 10F, pp. 14–15. Change under BIFAC:2022-77."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/48544"
+report_sha256 = "1c41b058d9cc9da3c8d1e742497b9236ade407638656e1b130a4a6df8746b90f"
+citation = "BIFAC:2022-70, pp. 4–5. Recommendation for fire alarm monitoring services. Subsequent approval on 2022-06-28 under TCHC:2022-32."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/48209"
+report_sha256 = "b190ee6c867780bed58cb76c343e792b98269caeb668780b4576c0882a738620"
+citation = "BIFAC:2022-74, pp. 9–10. Recommendation for kitchen drain treatment and cleaning. Subsequent approval on 2022-06-28 under TCHC:2022-33."
 
 [[documents]]
 collection = "tchc_votes"
@@ -893,6 +921,14 @@ citation = "BIFAC 2023-07-17, item 6A, p. 3. Award under BIFAC:2023-72. The repo
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/64320"
 report_sha256 = "6bb5ca7a1b096708c028a379b6ebac54b325fbeb3bf4f0d0e15dcbca329d0398"
 citation = "BIFAC 2023-07-17, item 6B, pp. 3–5. Award under BIFAC:2023-73. The report supplies the call number."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/62875"
+report_sha256 = "7d0e5e3b67d65ac1a9c00b1961d36f450a93bb74837f7761698e038d454f369a"
+citation = "BIFAC:2023-76, pp. 8–11. Recommendation for demand repairs under RFP 23013. The recommendation distinguishes this from move-out work. Subsequent approval on 2023-07-26 under TCHC:2023-46."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/62480"
+report_sha256 = "a9b721fa43c14c3e46383510b0239ce0735800640fbf6aaaa3ad4a9b20302cf2"
+citation = "BIFAC:2023-77, pp. 11–12. Recommendation for move-out turnover under RFP 23012. Subsequent approval on 2023-07-26 under TCHC:2023-47."
 
 [[documents]]
 collection = "tchc_votes"
@@ -915,6 +951,10 @@ sha256 = "ca942d3d34b8cebdbafcc48e73b37883958cd01ecca94d5123411eb19ea7ac32"
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/62875"
 report_sha256 = "7d0e5e3b67d65ac1a9c00b1961d36f450a93bb74837f7761698e038d454f369a"
 citation = "TCHC:2023-46, p. 1. Staff report for Board 2023-07-26, item 7D."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38832"
+report_sha256 = "c81de74e1876b0ef92b2c40c0ffdbd50a2764c98a432138e4c42793030b8846d"
+citation = "TCHC:2023-46, p. 3. July 22, 2021 approval under RFP 21032. Keep the malformed figure as printed and separate from the next procurement."
 
 [[documents]]
 collection = "tchc"
@@ -924,6 +964,10 @@ sha256 = "984b631b0184871c47277194770e9c139c6cb4b02e7e71d1c0523930344c9f1c"
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/62480"
 report_sha256 = "a9b721fa43c14c3e46383510b0239ce0735800640fbf6aaaa3ad4a9b20302cf2"
 citation = "TCHC:2023-47, p. 1. Staff report for Board 2023-07-26, item 7E."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38776"
+report_sha256 = "69ff5ca608a13ec08406e05ba317077605e3d745f73da5882b9e705e84b6c064"
+citation = "TCHC:2023-47, p. 3. July 22, 2021 approval under RFP 21008 and TCHC:2021-44. The replacement RFP 23012 is separate."
 
 [[documents]]
 collection = "tchc_votes"
@@ -933,6 +977,10 @@ sha256 = "f7832ef0a5265c0ef0590a4d0c03d0d5ff1fa9c87a985d2a1c03699a100e7405"
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/29588"
 report_sha256 = "6cc93007cd4c49c4b67a473dafd6c9890a623a6e59e301ef0b21937b0ea22877"
 citation = "BIFAC 2023-09-08, item 7I, pp. 10–11. Change under BIFAC:2023-94. The report supplies the call number."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/65534"
+report_sha256 = "497ee5a2ff572b541cc3e0ba62691c531b07a4eb8b79b527522de217d4524de1"
+citation = "BIFAC:2023-91R, p. 4. Recommendation for security services and fire watch. Subsequent approval on 2023-10-27 under TCHC:2023-55."
 
 [[documents]]
 collection = "tchc_votes"
@@ -1070,6 +1118,10 @@ sha256 = "bcccffc0c292124c10a4fb166ef9235b639396327291557634c635e9c58143fc"
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/96857"
 report_sha256 = "a674107f48a2faf57c7f2efd02ac6a8dc6cf2c70bd24b91e25a9b30654bca10b"
 citation = "BIFAC 2026-03-24, item 6A, p. 4. Award under BIFAC:2026-23."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/49870"
+report_sha256 = "3f93db9a6feee662c60a4ff1f1e06b778b4b3ff42d1f293cb948d05c27df552f"
+citation = "BIFAC:2026-26, pp. 6–7. Committee plumbing approval forwarded to the Board for final approval of the same 2026–27 change. Subsequent approval on 2026-04-28 under TCHC:2026-15."
 
 [[documents]]
 collection = "tchc_votes"
@@ -1079,6 +1131,10 @@ sha256 = "cac1c6d86d72880d7266cc34f757f49dd275eb87f1af9a33d77e7f074b3ef037"
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/96433"
 report_sha256 = "ad2b8f1ecd24674d196285bb454f648c9e122af2f9bcfe3142b77a4a91f16f66"
 citation = "Board 2026-04-28, item 9, pp. 15–16. Award under TCHC:2026-13."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/49870"
+report_sha256 = "3f93db9a6feee662c60a4ff1f1e06b778b4b3ff42d1f293cb948d05c27df552f"
+citation = "Board 2026-04-28, 10B, TCHC:2026-15. p. 17. Plumbing maintenance in 2026 and 2027."
 
 [[documents]]
 collection = "tchc_votes"
@@ -1097,6 +1153,14 @@ sha256 = "2e1edba7c75b80f0f1c7ffa74dc8134e22188f6ec3f19ddf0038474e3407f66b"
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/104188"
 report_sha256 = "940493b32cf04ec859dbdf31fcc6186fda0be087ddfb3f00859460844edc6eeb"
 citation = "Board 2026-07-27, item 8D, pp. 19–20. Award under TCHC:2026-38."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/50626"
+report_sha256 = "ad94e30da1b30c39e4ff3235a6129a424cc719ca8e9511ca7f442b4b70795f73"
+citation = "Board 2026-07-27, 8B, TCHC:2026-36. pp. 17–18. Demand heating years four and five, four vendors."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/65534"
+report_sha256 = "497ee5a2ff572b541cc3e0ba62691c531b07a4eb8b79b527522de217d4524de1"
+citation = "Board 2026-07-27, 8C, TCHC:2026-37. pp. 18–19. Star Security, guard and fire watch services through November 14, 2027. Page 6 of the staff report is one dollar below the recommendation and motion. Keep the figures as printed."
 
 [[documents]]
 collection = "tchc"
@@ -1137,3 +1201,584 @@ sha256 = "521fafc47f395ed2cac9d1aa482b016839169c45eac88cfb5327c6e46f6265da"
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/104890"
 report_sha256 = "532234d8754b05edf447bccf944038dff1750cfe36afb658338adb9fa391e330"
 citation = "TCHC:2026-51, p. 1. Staff report for Board 2026-10-15, item 7B."
+
+[[documents]]
+collection = "tpl"
+url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/05/16-grounds-construction-award-of-contract.pdf"
+sha256 = "a5c5b42afb66f6e98d57df8a3d5e8a05f25730fccbfcec1539f0b5aa68a6094f"
+[[documents.notices]]
+opportunity = "https://torontopubliclibrary.bonfirehub.ca/opportunities/103174"
+report_sha256 = "e7383cb88b26c41986063fad1954eed007e655c8099195855108159b2ebe28fd"
+citation = "Original item 16, pp. 2–4. The three-site recommendation for 123-26-TPL-RFT includes Gerrard/Ashdale. Preserve the amended two-site report separately."
+
+[[documents]]
+collection = "tpl"
+url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/09/21-extended-authority-awards.pdf"
+sha256 = "e62e106f92a263d13f2159c864598ba5aabee78f28ba764fc777bb27f3e2a990"
+[[documents.notices]]
+opportunity = "https://torontopubliclibrary.bonfirehub.ca/opportunities/103174"
+report_sha256 = "e7383cb88b26c41986063fad1954eed007e655c8099195855108159b2ebe28fd"
+citation = "September delegated awards, pp. 4–5. Page 5 names 123-26-TPL-RFT and records a separate Gerrard/Ashdale award. Check the conflicting dates and totals."
+
+[[documents]]
+collection = "tpl"
+url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/19-pleasant-view-branch-expansion-and-renovation-project-increase-to-architect-contract.pdf"
+sha256 = "bcb9192079fee3e502ffd50ccc9d1992569677e0fd0893d96aad55c07f166287"
+[[documents.notices]]
+opportunity = "https://torontopubliclibrary.bonfirehub.ca/opportunities/45981"
+report_sha256 = "aa125f8471d781cc68c9f0cf8eb23ee37158ead064afa91aea331d5ec5dded6b"
+citation = "June item 19, pp. 2–3. Proposed change to the architect contract for Pleasant View, 246-21-TPL-RFP. The Board deferred it."
+
+[[documents]]
+collection = "tpl"
+url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/11/15-pleasant-view-branch-expansion-and-renovation-project-award-of-construction-contract-combined.pdf"
+sha256 = "ce95bac12659ede03f12ce25f7b86475654ae050a9ff1169b8d81cd5aef92872"
+[[documents.notices]]
+opportunity = "https://torontopubliclibrary.bonfirehub.ca/opportunities/92209"
+report_sha256 = "f8d1c18910a78a5ef90e891f40660fad61609ad6c581d4ac8b8295aa2a281d7f"
+citation = "October item 15, pp. 3, 5–6. The April construction tender was cancelled. The award for the reissue belongs to 96820."
+
+[[documents]]
+collection = "tpl"
+url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/22-extended-authority-awards-combined.pdf"
+sha256 = "79b168545263c815950fd595d1984f361e928dd9a639e8f1e1a33697b5365138"
+[[documents.notices]]
+opportunity = "https://torontopubliclibrary.bonfirehub.ca/opportunities/19450"
+report_sha256 = "141098d807918ad2a49a2dd33acfd7fe899cb49f36fd3980b157ebcec74cd7ee"
+citation = "Attachment 3, pp. 10–11. HVAC filter increase under the 2019 Smith & Long contract. Attachment 2 covers a different branch and call."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_9_-_q2_2022_pac_awards-revenue_contracts_w_attachment1_a.pdf"
+sha256 = "bb9ae82c2211f6c510b842a10c52117b939133ec7a442d1daf35bae072eef014"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41636"
+report_sha256 = "114163fd507f67a9fe4cb43c03802e3fd6166e83d082f3b94d403436346d2677"
+citation = "Q2 2022 PAC, p. 6. June 23 change to Richmond Mechanical's furnace and water heater contract under RFP 21094. No new submissions."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2024-03/item_10_-_2024-34_-_q4_2023_procurement_award_committee_awards_and_revenue_contracts_w_atth.pdf"
+sha256 = "278d2aff45f17abd2c231b8ff9b9983a2f93bddf4ca03ae699c5d3f27534671f"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "Q4 2023 PAC, p. 4. October 26 fire suppression and hydrant services under RFP 23059. No group number is printed here."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2024-05/item_12_-_bifac-2024-54_q1_2024_pac_awards_and_revenue_contracts_w_atth.pdf"
+sha256 = "2baab8afe184192c331bad441ba935ce7a6cab17acd2bb51993c0b8db819cd93"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "Q1 2024 PAC, p. 5. February 16 selection of Oak Ridge for fire services in operating units N and P under RFP 23059. Keep separate from the November 2023 decision."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2024-10/item_14_-_2024-98_-_q3_2024_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf"
+sha256 = "66410f2c49a90f93947371fd9cf7847a15997bfaffd3fceaf1c75bbe85727344"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/81409"
+report_sha256 = "9942e95cc5a1e9c0f528ff069fd645b1c46244f3208821c512acf153e86ab52e"
+citation = "Q3 2024 PAC, p. 5. September 3 Cisco SmartNet renewal, RFQ 24103, repeated in the Q4 report."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/79189"
+report_sha256 = "9942e95cc5a1e9c0f528ff069fd645b1c46244f3208821c512acf153e86ab52e"
+citation = "Q3 2024 PAC, p. 5. September 3 catch basin and sump pump cleaning, RFQ 24019, repeated in the Q4 report."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/77167"
+report_sha256 = "9942e95cc5a1e9c0f528ff069fd645b1c46244f3208821c512acf153e86ab52e"
+citation = "Q3 2024 PAC, p. 6. September 19 retrofit at 410 McCowan, RFP 23262-PP, repeated in the Q4 report. Both PAC copies print PP for the reviewed RFP 23262 listing."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2024-09/item_15_-_bifac-2024-84_q2_2024_procurement_award_committee_awards_and_revenue_contracts_w_attachments.pdf"
+sha256 = "c6c8a83d6a61ac21790c25406197550c286f061fe76adb30e1dd5552484134d9"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/73246"
+report_sha256 = "66410f2c49a90f93947371fd9cf7847a15997bfaffd3fceaf1c75bbe85727344"
+citation = "Q2 2024 PAC, p. 4. RFPQ 23248-PP at 17 Brimley Road. A separate site from 1 Firvalley Court."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/75435"
+report_sha256 = "daf7f7ef5e86bb23bd1a28e75b6b670f3df399b06f5d55c4dbba25b39c4ef927"
+citation = "Q2 2024 PAC, p. 5. May 15 selection for RFP 24016, covering 31 elevators in 15 buildings. No allocation of the combined figure."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2025-03/Public%20Item%2012%20-%20BIFAC2025-20%20-%20Q4%202024%20PAC%20Awards%20and%20Revenue%20Contracts%20w%20attachment.pdf"
+sha256 = "9942e95cc5a1e9c0f528ff069fd645b1c46244f3208821c512acf153e86ab52e"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/76744"
+report_sha256 = "66410f2c49a90f93947371fd9cf7847a15997bfaffd3fceaf1c75bbe85727344"
+citation = "Q4 2024 PAC, p. 4. RFP 24017-PP, 3181 Eglinton Avenue East. Fifth roof site in the listed package. The listing prints Eglinton Rd. E."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2025-11/item_10_-_2025-104_-_q3_2025_procurement_award_committee_pac_awards_and.pdf"
+sha256 = "8dd231d8abb2c683e8fd978a02ed00c76cf945ddd2b93605294a22a68e95c3d2"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/93289"
+report_sha256 = "175747c86732cce1a5a4335bb3fb7a2726f150b8dec619ba823cd28e3dd1cc12"
+citation = "Q3 2025 PAC, p. 7. RFP 25057, Lawrence Heights stages 3–4 topworks. Keep the PAC selection separate from the later BIFAC approval."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_2k_-_firenza_change_order_-_rfp_21096_pm_and_demand_211026_-_final_a.pdf"
+sha256 = "082028cd4c294018af3a9305b024e3f720753df657365631a6aa997ef40e5edc"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41637"
+report_sha256 = "581be92aefde7837fd3649320e79c0eab87bb76f376991b7dfba86f765123239"
+citation = "TCHC:2021-68, p. 1. Staff report for Board 2021-12-09, item 2K. Additional OUX and OUY equipment services, Firenza."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_9c_-_ca_over_cladding_window_and_roof_replacement_at_2195_jane_st_rfp_22114-pp_vac_22562_final_1_a.pdf"
+sha256 = "ed4b357193e592953acdd66ba92ebd1d79934383a7246cac0f8d16f97cabbe40"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/52333"
+report_sha256 = "3304ac172e3083a014fce2bd00fde35c8b1040e3d28a8f5476ae3546b9c40fc6"
+citation = "TCHC:2023-06, p. 1. Staff report for Board 2023-02-24, item 9C. Trinity Services, 2195 Jane Street only."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2023-10/item_4_-_public_boad_of_directors_minutes_-_february_24_2023_final_a.pdf"
+sha256 = "446d52d96204517f3334e6da395b9295c26cd15844a0c9e93dcb17a1926b3b5a"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/52333"
+report_sha256 = "3304ac172e3083a014fce2bd00fde35c8b1040e3d28a8f5476ae3546b9c40fc6"
+citation = "Board 2023-02-24, 9C, TCHC:2023-06. p. 12. Trinity Services, 2195 Jane Street only."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_8h_-_2023-72_-_va_pm_dm_services_for_fire_alarm_suppression_systems_-_seniors_west_region_group_5_r.pdf"
+sha256 = "24bbf50ce834c5f709349bff7d5ea1fc2eb27e9e25510b2dae62ac707d8724b6"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "TCHC:2023-72, p. 1. Staff report for Board 2023-12-06, item 8H. Greater Toronto Fire Protection, Group 5, Seniors West. The original supplier subsequently withdrew."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_8i_-_2023-73_-_va_pm_services_for_fire_alarm_suppression_systems_group_2_r.pdf"
+sha256 = "195135151e4b522399d5469acaa67913ec59ab990c41ec11835a9780ef338372"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "TCHC:2023-73, p. 1. Staff report for Board 2023-12-06, item 8I. Eurotech Safety, Central Group 2 preventive work."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2026-04/item_10b_-_2026-15_-_change_order_demand_plumbing_program.pdf"
+sha256 = "880d230d9d763a078c29624258436eeb8fdd379f245c863e53eb0b8aeabddfbd"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/49870"
+report_sha256 = "3f93db9a6feee662c60a4ff1f1e06b778b4b3ff42d1f293cb948d05c27df552f"
+citation = "TCHC:2026-15, p. 1. Staff report for Board 2026-04-28, item 10B. Plumbing maintenance in 2026 and 2027."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2026-07/item_8b_-_2026-36_-_change_order_demand_heating_services.pdf"
+sha256 = "45b2e7cc7a6afc054271ca58f7a172a386758e9373e22fac64783e1049edce28"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/50626"
+report_sha256 = "ad94e30da1b30c39e4ff3235a6129a424cc719ca8e9511ca7f442b4b70795f73"
+citation = "TCHC:2026-36, p. 1. Staff report for Board 2026-07-27, item 8B. Demand heating years four and five, four vendors."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2026-07/item_8c_-_2026-37_-_change_order_third_party_security_services.pdf"
+sha256 = "0b81b14f6cd0043cef0f448dedadbd0e9fe744990c32a59449ee2e88e37096cf"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/65534"
+report_sha256 = "497ee5a2ff572b541cc3e0ba62691c531b07a4eb8b79b527522de217d4524de1"
+citation = "TCHC:2026-37, p. 1. Staff report for Board 2026-07-27, item 8C. Star Security, guard and fire watch services through November 14, 2027. Page 6 of the staff report is one dollar below the recommendation and motion. Keep the figures as printed."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_9d_-_vac_19308_co_addtl_funding_for_elevator_demand_repairs_rfq_19207_a.pdf"
+sha256 = "cfb1c7d064251f93cf4b33eea8c5dfee065f7baaaedee367c55260d5e2fe0776"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/23725"
+report_sha256 = "1bb4fa422d6e27b2dbafdfd9cae43737dab8f4b6f4dba04bffa171a0abf4638f"
+citation = "BIFAC:2022-37, p. 1. Staff report for BIFAC 2022-04-08, item 9D. Elcan Elevator, VAC 19308, 34 elevators in 15 buildings."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-10/item_9g_-_2023-126_-_va_pm_dm_services_for_fire_alarm_suppression_systems_-_seniors_east_region_group_4_r.pdf"
+sha256 = "b17120b716c3a53ae8c261ea3444d2f4e8195a7c71d4de248d9e0accd78554ab"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "BIFAC:2023-126, p. 1. Staff report for BIFAC 2023-11-02, item 9G. Greater Toronto Fire Protection, Group 4, Seniors East. The Q1 2024 PAC report later names Oak Ridge for units N and P."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2024-10/Item%204%20-%20Public%20BIFAC%20Minutes%20-%20November%202%2C%202023%20%28R%29_a.pdf"
+sha256 = "c094988ee0dac595f59c7e8b777a9029ebce9fef33c574f8895a7a2b9d1e6182"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "BIFAC 2023-11-02, 9G, BIFAC:2023-126. pp. 16–18. Greater Toronto Fire Protection, Group 4, Seniors East. The Q1 2024 PAC report later names Oak Ridge for units N and P. BIFAC 2023-11-02, 9H, BIFAC:2023-129. p. 18. Oak Ridge, Group 2 Central demand work only."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-10/item_9h_-_2023-129_-_va_dm_services_for_fire_alarm_suppression_systems_group_2_r.pdf"
+sha256 = "a94f39109ac89f666cf1baa1b607f43cc7633a9fa2a151896b07dd605f08f3f8"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "BIFAC:2023-129, p. 1. Staff report for BIFAC 2023-11-02, item 9H. Oak Ridge, Group 2 Central demand work only."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2024-03/item_6c_-_2024-27_-_vendor_award_pm_demand_services_for_fire_alarm_suppression_systems_group_5_-_seniors_west.pdf"
+sha256 = "21b3f632bf6ed575aaf02578ad2c47c3f740dcf0d3e9a188a023d2b0495ed65e"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "BIFAC:2024-27, p. 2. Staff report for BIFAC 2024-03-18, item 6C. Oak Ridge, Group 5, units O and Q. The earlier 2023 recipient withdrew."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2024-05/item_4_-_1_public_bifac_minutes_-_march_18_2024_final.pdf"
+sha256 = "83f9b9bffa29ee3c3556760fca3058a14858a18627627f969dacfeb1a8cece3c"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "BIFAC 2024-03-18, 6C, BIFAC:2024-27. pp. 5–6. Oak Ridge, Group 5, units O and Q. The earlier 2023 recipient withdrew."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2026-07/item_6e_-_2026-66_-_change_order_replacement_of_residential_furnaces_and_domestic_water_heaters.pdf"
+sha256 = "7b97e04b9734173a858595facb4c7add932eb4aa485f05baa7d7d33c355d2d08"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41636"
+report_sha256 = "114163fd507f67a9fe4cb43c03802e3fd6166e83d082f3b94d403436346d2677"
+citation = "BIFAC:2026-66, p. 1. Staff report for BIFAC 2026-07-10, item 6E. Richmond Mechanical, furnace and domestic water heater replacements and repairs for year five. Printed components exceed the stated ceiling by one dollar."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2026-09/item_4_-_public_bifac_meeting_minutes_-_july_10_2026.pdf"
+sha256 = "fa470f9d175070806fab71272fb55ce9b2826b2841614d3d7fbd7e9f98fabac9"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41636"
+report_sha256 = "114163fd507f67a9fe4cb43c03802e3fd6166e83d082f3b94d403436346d2677"
+citation = "BIFAC 2026-07-10, 6E, BIFAC:2026-66. p. 7. Richmond Mechanical, furnace and domestic water heater replacements and repairs for year five. Printed components exceed the stated ceiling by one dollar."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/65534"
+report_sha256 = "497ee5a2ff572b541cc3e0ba62691c531b07a4eb8b79b527522de217d4524de1"
+citation = "BIFAC:2026-67, pp. 7–8. Recommendation for the change to Star Security, ending November 14, 2027. Subsequent approval on 2026-07-27 under TCHC:2026-37."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/104188"
+report_sha256 = "940493b32cf04ec859dbdf31fcc6186fda0be087ddfb3f00859460844edc6eeb"
+citation = "BIFAC:2026-68, p. 8. Recommendation for the Field and Tree Sparroway envelope work. Subsequent approval on 2026-07-27 under TCHC:2026-38."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_2o_-_change_order_fire_alarm_suppression_systems_-_final_a.pdf"
+sha256 = "d36ef8b7b28a9d00ba68c1f1524e1ae7ff20f0eda295bfe1dc2ef0ae94be6f2c"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/26718"
+report_sha256 = "ca754eb545a20cb377d95db3f4bf5ba5520e3161d4d32107e4292cf1f6cc1ff9"
+citation = "TCHC:2021-82, p. 3. TBR's December 2019 retender award for F, L and M under RFP 19390. The original RFP 18349 is separate."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_2d_-_eight_month_contract_extension_for_appliance_supply_and_delivery_-_final_a.pdf"
+sha256 = "9fd3efd6766f3b5dfda9ac09a59ca47b038254945d17c74c0eaaf87a242e6d7c"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37654"
+report_sha256 = "0ab0586c8d4b8e786a275f02c13ded84a514eec3064d9cdfd8c7856f731ed362"
+citation = "TCHC:2021-65, p. 2. CARE was the sole successful proponent for RFP 20314 and took the east portfolio. Keep the west extension separate."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_7_-_change_order-8month_contract_extensin-appliance_supply-delivery_w_attachment_a.pdf"
+sha256 = "84ac4c8b0458396bd2c2279c2553acebd8410d3393ac4781f13ba99298c07ee5"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37654"
+report_sha256 = "0ab0586c8d4b8e786a275f02c13ded84a514eec3064d9cdfd8c7856f731ed362"
+citation = "BIFAC:2021-106, p. 2. CARE was the sole successful proponent for RFP 20314 and took the east portfolio. Keep the west extension separate."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_13_-_change_order_contract_extension_for_the_appliance_program_final1_a.pdf"
+sha256 = "effae39204ed3f8f88714c0c415000a131b8eef0e95003492a89470992f4a4ee"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37654"
+report_sha256 = "0ab0586c8d4b8e786a275f02c13ded84a514eec3064d9cdfd8c7856f731ed362"
+citation = "TCHC:2022-87, p. 2. June 15, 2021 Board approval of the east portfolio for CARE, RFP 20314. No west award under this call."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-06/item_7a_-_2023-39_-_change_order_contract_extension_for_the_appliance_supply_program_r.pdf"
+sha256 = "8fbc2638b75b3ee70a4f45dff3ce4f945b6b183b14dfdaaa2b52543d00d9a2d7"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37654"
+report_sha256 = "0ab0586c8d4b8e786a275f02c13ded84a514eec3064d9cdfd8c7856f731ed362"
+citation = "TCHC:2023-39, p. 2. June 15, 2021 Board approval for CARE in the east under RFP 20314. The extension and later calls are separate."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-06/item_7_-_2023-67_-_change_order_contract_extension_for_the_appliance_supply_program_r.pdf"
+sha256 = "86b1fcedfd4dae1e3cdc773060f93750a1ffccf660892c9163603b3283c2ccbb"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37654"
+report_sha256 = "0ab0586c8d4b8e786a275f02c13ded84a514eec3064d9cdfd8c7856f731ed362"
+citation = "BIFAC:2023-67, p. 2. June 15, 2021 Board approval for CARE in the east under RFP 20314. The extension and later calls are separate."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-07/item_9a_-_2023-76_-_vendor_award_demand_general_repairs_program.pdf"
+sha256 = "7d0e5e3b67d65ac1a9c00b1961d36f450a93bb74837f7761698e038d454f369a"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38832"
+report_sha256 = "c81de74e1876b0ef92b2c40c0ffdbd50a2764c98a432138e4c42793030b8846d"
+citation = "BIFAC:2023-76, p. 3. July 22, 2021 approval under RFP 21032. Keep the malformed figure as printed and separate from the next procurement."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2024-03/Item%207%20-%202024-37%20-%20Change%20Order%20Demand%20General%20Repairs%20Program.pdf"
+sha256 = "ecbbf1f6edb51f04499435949f8c4347b799a4f41b144a07105806b6c7209f30"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38832"
+report_sha256 = "c81de74e1876b0ef92b2c40c0ffdbd50a2764c98a432138e4c42793030b8846d"
+citation = "BIFAC:2024-37, p. 2. July 22, 2021 approval of RFP 21032 general repairs roster in TCHC:2021-45. The proposed increase is a later action."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-07/item_9b_-_2023-77_-_vendor_award_move_out_unit_turnover_program.pdf"
+sha256 = "a9b721fa43c14c3e46383510b0239ce0735800640fbf6aaaa3ad4a9b20302cf2"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38776"
+report_sha256 = "69ff5ca608a13ec08406e05ba317077605e3d745f73da5882b9e705e84b6c064"
+citation = "BIFAC:2023-77, p. 3. July 22, 2021 approval under RFP 21008 and TCHC:2021-44. The replacement RFP 23012 is separate."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-07/item_9c_-_2023-81_-_change_order_integrated_pest_management_program.pdf"
+sha256 = "3f5362ba0abb3dead6b9aef855e3a7ce40e502c2011c10eced0ab2e21c347e28"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/46521"
+report_sha256 = "580e3f2920333d4ee446d95b954fe334c91ea7c7fdf463f9ad69f3c51b0919de"
+citation = "BIFAC:2023-81, p. 3. December 23, 2021 PAC award under RFP 21291 for OUX and OUY. Two suppliers share one ceiling with an option."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2024-07/item_8b_-_bifac-2024-61_change_order_integrated_pest_management_services.pdf"
+sha256 = "a8acf9592866c7a953cf2bd68f93fbd0bdaed8c000fe26e12c5f38ddd3cc1e4b"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/46521"
+report_sha256 = "580e3f2920333d4ee446d95b954fe334c91ea7c7fdf463f9ad69f3c51b0919de"
+citation = "BIFAC:2024-61, p. 3. December 23, 2021 PAC award under RFP 21291, covering OUX and OUY. No supplier split."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-09/item_7j_-_2023-95_-_change_order_additional_funds_for_elevator_demand_repairs_r.pdf"
+sha256 = "74e98502474437e29ba5307bbe73dd6176bca51bcb8281e168b23130c0a51779"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/23725"
+report_sha256 = "1bb4fa422d6e27b2dbafdfd9cae43737dab8f4b6f4dba04bffa171a0abf4638f"
+citation = "BIFAC:2023-95, pp. 2–3. June 29, 2019 PAC award and April 8, 2022 change for Elcan under RFQ 19207, 15 buildings. The later request is separate."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2024-02/item_11e_-_2024-15_-_va_pm_dm_services_for_fire_alarm_suppression_systems_-_seniors_east_region_group_4_r_revised.pdf"
+sha256 = "f9972854d4cb966206fe4f44371b360131664b5673abb23acaa8710c9af8ee5d"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "TCHC:2024-15, p. 1. Reports BIFAC's November 2, 2023 Group 4 approval under RFP 23059 for information. Keep separate from the February PAC observation for N and P."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_7a_-_contractor_award_move-out_unit_turnover_services_rfp_21008_final_a.pdf"
+sha256 = "8f0a3613abaa5b951126e8efc72b728f4ad8e877750374d4e6e1790dac8b972f"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38776"
+report_sha256 = "69ff5ca608a13ec08406e05ba317077605e3d745f73da5882b9e705e84b6c064"
+citation = "BIFAC:2021-59, p. 1. Move-out roster recommendation under RFP 21008. TCHC:2023-47 p. 3 records the July 22, 2021 approval under TCHC:2021-44."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_7b_-_contractor_award_demand_general_repairs_program_rfp_21032_final_a.pdf"
+sha256 = "81a9df5bf02d2381583696a60f772d709e00ddfe2b6e308a606d49452ec7bc4f"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38832"
+report_sha256 = "c81de74e1876b0ef92b2c40c0ffdbd50a2764c98a432138e4c42793030b8846d"
+citation = "BIFAC:2021-60, p. 1. General repairs roster recommendation under RFP 21032. Board approval in TCHC:2021-45."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-04/item_3_-_contract_award_emergency_property_containment_and_restoration_ats_cw1.pdf"
+sha256 = "afaf0b49122555594f018bee4b54c2779ea778aecc19bc2a9a5573b2bd2b2503"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/36632"
+report_sha256 = "c72556c6d86d2ea703ed512190962c8896a5197a568f0403814dd599c94ba111"
+citation = "BIFAC:2021-27, p. 1. Committee report for RFP 20299 emergency containment and restoration. Board approval in TCHC:2021-15."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_8c_-_contractor_award_supply_delivery_and_installation_of_new_appliances_final_w_attachment_a.pdf"
+sha256 = "e64c1761f63250bd109ae1f3f5f15ff00b8bb843a4378a90dce03b158b1fc438"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37654"
+report_sha256 = "0ab0586c8d4b8e786a275f02c13ded84a514eec3064d9cdfd8c7856f731ed362"
+citation = "BIFAC:2021-49, pp. 1–2. RFP 20314 supply and installation in the east, closing March 19, 2021. TCHC:2022-87 p. 2 records the June 15 approval."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_8d_-_firenza_change_order_-_rfp_21096_pm_and_demand_repairs_furnace_and_dhw_211026_a.pdf"
+sha256 = "ce759ef6a2a6e138a7d99aca779681ccd5d4b0e8c4eb7c0de10d33f50376ff9d"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41637"
+report_sha256 = "581be92aefde7837fd3649320e79c0eab87bb76f376991b7dfba86f765123239"
+citation = "BIFAC:2021-110, p. 1. RFP 21096, added units OUX and OUY. Board change under TCHC:2021-68."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_9b_-_vac_22063_co_addtl_funding_for_demand_maintenance_services_-_plumbing_rfp_19267_a.pdf"
+sha256 = "2a9f51eade0b8bd61e201fe117fa7b4dc142b502304df6cab783b005b6227206"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/24910"
+report_sha256 = "2d7328d3cbc3ccba79e73efad0e6eaccf4db3097eca4f8ccbbfce1845a536e8d"
+citation = "BIFAC:2022-35, p. 1. April 8 plumbing report under RFP 19267, VAC 22063. Board approval in TCHC:2022-25 followed the March deferral."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_4f_-_vac_19308_co_addtl_funding_for_elevator_demand_repairs_rfq_19207_-_deferred1_a.pdf"
+sha256 = "7271c5725ccbcb7c3e1f64193e4494a08bccf45d282aac38074bd5cafc8ce55b"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/23725"
+report_sha256 = "1bb4fa422d6e27b2dbafdfd9cae43737dab8f4b6f4dba04bffa171a0abf4638f"
+citation = "BIFAC:2022-37, pp. 1–2. Deferred March 8 report on RFQ 19207, VAC 19308. April 8 approval is separate from VAC 19307."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_10a_-_vac22240_ca_climate_works_kitchen_sanitary_drain_treatment_and_cleaning_program_rfp_21313_220516_0_a.pdf"
+sha256 = "36c1aca102c44cbbb765864741ca83899eb0d7b6631bf22c20ae6cb217a6d4d3"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/48209"
+report_sha256 = "b190ee6c867780bed58cb76c343e792b98269caeb668780b4576c0882a738620"
+citation = "BIFAC:2022-74, p. 1. RFP 21312, kitchen drain treatment and cleaning. The June 28 Board approval in TCHC:2022-33 adds a review requirement."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_8d_-_ca_over_cladding_window_and_roof_replacement_at_2195_jane_st_rfp_22114-pp_vac_22562_final_1_1_a.pdf"
+sha256 = "322632d99c92657f6f48318e42972ebea11d8e22eab7a495cae05ba612e29103"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/52333"
+report_sha256 = "3304ac172e3083a014fce2bd00fde35c8b1040e3d28a8f5476ae3546b9c40fc6"
+citation = "BIFAC:2023-16, pp. 1, 3. RFP 22114-PP explicitly covers 2195 Jane and 855 Roselawn. The February approval applies to Jane."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-10/item_9e_-_2023-127_-_va_pm_dm_services_for_fire_alarm_suppression_systems_-_seniors_west_region_group_5_r.pdf"
+sha256 = "ae7c492f1df12f23d567c636f3c5e86d93f6ccc79771a1b1fd9fc460917bd65c"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "BIFAC:2023-127, p. 1. RFP 23059, Group 5. The December approval preceded a withdrawal and replacement."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-10/item_9f_-_2023-128_-_va_pm_services_for_fire_alarm_suppression_systems_group_2_r.pdf"
+sha256 = "a65753a916429b6e6660a988b5b5a9638a62e19c287a23a96c29c334c146062f"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/63971"
+report_sha256 = "fa10f83dfcde0a4dbf1939bcc3e7811355111db62f1d4fec8a0bf7bba2ef5632"
+citation = "BIFAC:2023-128, p. 1. RFP 23059, Group 2 preventive work. The December approval is separate from the demand contract."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2025-11/item_7c_-_2025-94_-_vendor_award_state_of_good_repair_interiors_program_and_roster.pdf"
+sha256 = "4dabd2588cecffd8c2127da2595d55eb26caee19e12c3e82891b90c4e1b14f98"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/95505"
+report_sha256 = "a835608a48fe86df59a9d01845261ce59d4d04874434a9214359c17e743d2b81"
+citation = "BIFAC:2025-94, pp. 1, 4. RFVQ 25190 interiors roster, approved under TCHC:2025-80. No allocation by vendor."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2026-03/item_6d_-_2026-26_-_change_order_demand_plumbing_program_revised.pdf"
+sha256 = "8debede190254501e1a93394f74e7c58375f26a343dcb8966cfe909106162aa2"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/49870"
+report_sha256 = "3f93db9a6feee662c60a4ff1f1e06b778b4b3ff42d1f293cb948d05c27df552f"
+citation = "BIFAC:2026-26, p. 1. Plumbing change under RFP 22037 for 2026 and 2027. Board approval in TCHC:2026-15."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2026-07/item_6b_-_2026-63_-_change_order_demand_heating_services.pdf"
+sha256 = "a4005fce8bc2d675ff91ba90206a18eb1dcb76648f695773759d6d85198a92ab"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/50626"
+report_sha256 = "ad94e30da1b30c39e4ff3235a6129a424cc719ca8e9511ca7f442b4b70795f73"
+citation = "BIFAC:2026-63, p. 1. Heating change under RFP 22033 for years four and five, approved under TCHC:2026-36. A different heading in the committee minutes is excluded."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2026-07/item_6f_-_2026-67_-_change_order_third_party_security_services.pdf"
+sha256 = "a41ad0c0f77de2c136667ec6ea58afbcdab79832214e36f123df59eb51317e59"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/65534"
+report_sha256 = "497ee5a2ff572b541cc3e0ba62691c531b07a4eb8b79b527522de217d4524de1"
+citation = "BIFAC:2026-67, p. 1. Security and fire watch change under RFP 23062, approved under TCHC:2026-37. Page 6 differs by one dollar."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2023-04/item_2c_-_public_bifac_minutes_-_march_26_20211.pdf"
+sha256 = "76d46a5a5b1af6a3d88155aec6c9d746dd520f34f4a806cbcc77e2e81a4152fe"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/36632"
+report_sha256 = "c72556c6d86d2ea703ed512190962c8896a5197a568f0403814dd599c94ba111"
+citation = "BIFAC:2021-27, pp. 3–5. Recommendation for emergency property containment and restoration. Subsequent approval on 2021-04-27 under TCHC:2021-15."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_2c_-_public_bifac_minutes_-_november_3_2021_final1_a.pdf"
+sha256 = "6fb49254ebfa3879729001af1d59eb7c3734200404358bc56c3b916bd6d505f8"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41637"
+report_sha256 = "581be92aefde7837fd3649320e79c0eab87bb76f376991b7dfba86f765123239"
+citation = "BIFAC:2021-109, pp. 9–12. Recommendations on Firenza maintenance and the subsequent addition of OUX and OUY under BIFAC:2021-110. The latter went to the Board under TCHC:2021-68. Subsequent approval on 2021-12-09 under TCHC:2021-67."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41636"
+report_sha256 = "114163fd507f67a9fe4cb43c03802e3fd6166e83d082f3b94d403436346d2677"
+citation = "BIFAC:2021-112, pp. 13–14. Recommendation on the furnace replacement contract. Subsequent approval on 2021-12-09 under TCHC:2021-70."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_2c_-_public_bifac_minutes_-_january_27_2022_v2_a.pdf"
+sha256 = "b3a7e5d69efb611dd47fad9e0683f3e82d63226b5d78b9c0432ccd797707db2c"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/45856"
+report_sha256 = "ddcd7fc26f29380525b737e4ddaf24c9e47c8fbeec1694f6c0da2a0f50624c31"
+citation = "BIFAC:2022-18, p. 6. Recommendation on the PTAC replacement program. Subsequent approval on 2022-02-25 under TCHC:2022-03."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/43109"
+report_sha256 = "2ef8fffbd5a4f7f8acdd7c8ac198a06daf000230a9757a816957be2fda8eee3a"
+citation = "BIFAC:2022-19, pp. 7–8. Recommendation for 3943–3945 Lawrence Avenue East. Subsequent approval on 2022-02-25 under TCHC:2022-04."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2023-07/item_4_-_public_bifac_minutes_-_june_23_2023_r.pdf"
+sha256 = "df8fc117b486e09a05dfa6f2f2557da972aa3abeb3edbc997fb6dfd0b6c24f2b"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/62474"
+report_sha256 = "41dceadf48d99e92382152344d7e5f214ee02e2808c34462598075737487b759"
+citation = "BIFAC:2023-51, pp. 7–8. Recommendation for the three-vendor state of good repair roster. Subsequent approval on 2023-06-27 under TCHC:2023-31."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2026-11/item_4_-_public_bifac_meeting_minutes_-_september_9_2026.pdf"
+sha256 = "ceea27f1a195e62a9673e3c0c925f4d07feac70bf0a2bb94ac00f101675d2b8b"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/104870"
+report_sha256 = "f4cb3b3744305872d7e7708944c02c42facb0d5bf476884998a0ef305aa67249"
+citation = "BIFAC:2026-84, p. 5. Recommendation to replace residential heating, hot water and air conditioning equipment. Subsequent approval on 2026-10-15 under TCHC:2026-50."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/104890"
+report_sha256 = "532234d8754b05edf447bccf944038dff1750cfe36afb658338adb9fa391e330"
+citation = "BIFAC:2026-85, pp. 6–7. Recommendation for preventive maintenance and repairs, separate from the 26039 replacement contract. Subsequent approval on 2026-10-15 under TCHC:2026-51."

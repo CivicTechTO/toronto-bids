@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 
 import pytest
@@ -351,6 +352,46 @@ def test_decision_conflict_leaves_no_earlier_files_or_new_awards(decisions, monk
     assert not list(config.DATA_DIR.glob("agencies/bonfire/documents/*"))
 
 
+def _separate_meetings(housing, documents):
+    # Each entry names a different proceeding from the ones already attached to
+    # that notice's staff reports. Keep deferrals and committee votes distinct.
+    actions = {
+        ("2021-03-26", "36632"): "BIFAC:2021-27",
+        ("2021-11-03", "41637"): "BIFAC:2021-109",
+        ("2021-11-03", "41636"): "BIFAC:2021-112",
+        ("2022-01-27", "45856"): "BIFAC:2022-18",
+        ("2022-01-27", "43109"): "BIFAC:2022-19",
+        ("2022-03-08", "24910"): "BIFAC:2022-35",
+        ("2022-03-08", "23725"): "BIFAC:2022-36",
+        ("2022-04-08", "24910"): "BIFAC:2022-35",
+        ("2022-06-17", "48544"): "BIFAC:2022-70",
+        ("2022-06-17", "48209"): "BIFAC:2022-74",
+        ("2022-09-29", "50626"): "TCHC:2022-57",
+        ("2022-12-08", "49870"): "TCHC:2022-71R",
+        ("2022-12-08", "52333"): "TCHC:2022-73",
+        ("2023-06-23", "62474"): "BIFAC:2023-51",
+        ("2023-07-17", "62875"): "BIFAC:2023-76",
+        ("2023-07-17", "62480"): "BIFAC:2023-77",
+        ("2023-09-08", "65534"): "BIFAC:2023-91R",
+        ("2026-03-24", "49870"): "BIFAC:2026-26",
+        ("2026-07-10", "41636"): "BIFAC:2026-66",
+        ("2026-07-10", "65534"): "BIFAC:2026-67",
+        ("2026-07-10", "104188"): "BIFAC:2026-68",
+        ("2026-07-27", "65534"): "TCHC:2026-37",
+        ("2026-09-09", "104870"): "BIFAC:2026-84",
+        ("2026-09-09", "104890"): "BIFAC:2026-85",
+    }
+    meetings = {(housing["minutes"][date][1], number): ref for (date, number), ref in actions.items()}
+    for doc in documents:
+        if doc["url"].endswith("/2025-09-29-04-june-23-minutes.pdf"):
+            meetings[doc["sha256"], "92209"] = "25-163"
+            meetings[doc["sha256"], "45981"] = "25-164"
+        if doc["url"].endswith("/05-may-25-minutes.pdf"):
+            meetings[doc["sha256"], "103174"] = "26-108"
+    assert len(meetings) == 27
+    return meetings
+
+
 def test_decision_register_preserves_reviewed_report_and_motion_pairs():
     from collections import Counter, defaultdict
 
@@ -388,6 +429,8 @@ def test_decision_register_preserves_reviewed_report_and_motion_pairs():
                 reports[portal].add(doc["sha256"])
 
     covered = Counter()
+    without_pair = Counter()
+    separate = _separate_meetings(housing, bonfire_publishers.DECISIONS)
     pleasant_view = {}
     for doc in bonfire_publishers.DECISIONS:
         if doc["collection"] not in ("tpl_minutes", "tchc_votes"):
@@ -395,12 +438,20 @@ def test_decision_register_preserves_reviewed_report_and_motion_pairs():
         for notice in doc["notices"]:
             portal = notice["opportunity"]
             matches = {url for digest in reports[portal] for url in minutes[digest]}
-            if matches:
+            other_action = separate.pop((doc["sha256"], portal.rsplit("/", 1)[1]), None)
+            if other_action:
+                assert re.search(rf"\b{re.escape(other_action)}\b", notice["citation"])
+                assert doc["url"] not in matches
+            elif matches:
                 assert doc["url"] in matches
                 covered[doc["collection"]] += 1
+            else:
+                without_pair[doc["collection"]] += 1
             if portal.endswith(("/92209", "/96820")):
                 pleasant_view[portal.rsplit("/", 1)[1]] = notice["citation"]
-    assert covered == {"tpl_minutes": 53, "tchc_votes": 26}
+    assert not separate
+    assert without_pair == {"tpl_minutes": 3, "tchc_votes": 18}
+    assert covered == {"tpl_minutes": 53, "tchc_votes": 31}
     assert "Deferral only" in pleasant_view["92209"]
     assert "25-216" in pleasant_view["96820"] and "Award" in pleasant_view["96820"]
 
@@ -421,9 +472,9 @@ def test_decision_register_matches_the_original_library_sources():
             pair = notice["opportunity"], doc["url"]
             assert pair not in pairs
             pairs.add(pair)
-    assert len(pairs) == 69
-    assert len({url for _, url in pairs}) == 50
-    assert len({portal for portal, _ in pairs}) == 46
+    assert len(pairs) == 76
+    assert len({url for _, url in pairs}) == 55
+    assert len({portal for portal, _ in pairs}) == 47
 
 
 def test_decision_register_separates_exhibition_place_letters_from_their_appendices():
@@ -446,10 +497,14 @@ def test_decision_register_pairs_housing_minutes_with_the_correct_report_and_not
         group = votes if doc["collection"] == "tchc_votes" else reports
         for n in doc["notices"]:
             group.add((n["opportunity"].rsplit("/", 1)[1], doc["sha256"]))
-    assert len(votes) == 47 and len({digest for _, digest in votes}) == 27
-    assert len(reports) == len({digest for _, digest in reports}) == 23
+    assert len(votes) == 73 and len({digest for _, digest in votes}) == 36
+    assert len(reports) == 75 and len({digest for _, digest in reports}) == 70
     assert len({portal for portal, _ in votes}) == 46
-    assert {portal for portal, _ in reports} <= {portal for portal, _ in votes}
+    # The quarterly tables and retrospective staff reports can supply a
+    # reference without an independently matched minute for that notice.
+    histories = {"26718", "37654", "38776", "46521"}
+    quarterly = {"73246", "75435", "76744", "77167", "79189", "81409"}
+    assert {portal for portal, _ in reports} - {portal for portal, _ in votes} == histories | quarterly
     assert len([digest for portal, digest in votes if portal == "29588"]) == 2
     assert all(portal != "24995" for portal, _ in votes | reports)
 
