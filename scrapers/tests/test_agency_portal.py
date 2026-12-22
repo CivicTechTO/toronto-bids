@@ -167,6 +167,31 @@ def test_reused_zoo_number_needs_the_right_project_and_both_reviewed_urls(conn):
     assert "PARKING LOT 2" in titles["RFT 56"]
 
 
+@pytest.mark.parametrize("older_heading", [True, False])
+def test_north_york_architect_original_requires_its_own_verified_evidence(conn, older_heading):
+    buyer = seed_buyers(conn)["toronto-public-library"]
+    ref = "TPL 061-2014"
+    link, = (item for item in reviewed_links("tpl_board") if item["native_ref"] == ref)
+    original = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/14-53.pdf"
+    title = "Architectural services for the North York Central Library capital project"
+    for row in (
+        PortalListing(buyer, link["portal_url"], ref, link["portal_title"],
+                      closing_date=link["portal_closing_date"], source="bonfire"),
+        AgencySolicitation(buyer, ref, link["title"] if older_heading else title, source="tpl_board"),
+        BackgroundPdf(original, kind="agency_board", sha256="changed"),
+        BackgroundPdf(link["report_url"], kind="agency_board", sha256=link["sha256"]),
+        AgencyAward(buyer, ref, "Diamond and Schmitt Architects Inc.", source="tpl_board",
+                    report_url="https://example.org/minutes", staff_report_url=original),
+    ):
+        db.upsert_row(conn, row, overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "tpl_board") == 0
+    conn.execute("UPDATE background_pdf SET sha256=? WHERE url=?",
+                 ("aa834c45fcb132f26c4c1ee75ac4d12fadf4d619f2ab8509ee8ba7bab504cd63", original))
+    assert apply_reviewed_links(conn, buyer, "tpl_board") == 1
+    assert conn.execute("SELECT portal_url FROM agency_solicitation").fetchone()[0] == link["portal_url"]
+    assert apply_reviewed_links(conn, buyer, "tpl_board") == 0
+
+
 @pytest.mark.parametrize("number", ["0000248205", "0000208196", "0000296147", "0000269703", "879565045"])
 def test_parking_notices_preserve_both_project_numbers_and_source_dates(conn, number):
     buyer = seed_buyers(conn)["toronto-parking-authority"]

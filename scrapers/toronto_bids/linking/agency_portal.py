@@ -11,6 +11,7 @@ from toronto_bids.linking.agency_reference import comparison_reference
 _PORTALS = {
     "ep_board": "bonfire",
     "tpa_board": "merx",
+    "tpl_board": "bonfire",
     "tpsb_board": "merx",
     "zoo_board": "bids_tenders",
 }
