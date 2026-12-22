@@ -550,9 +550,9 @@ def test_same_supplier_and_count_cannot_exchange_calls_within_one_report(conn):
 @pytest.mark.parametrize(("count", "price"), [(6, "$100"), (16, "$10"), (7, "$10")])
 def test_same_bidder_on_one_call_cannot_clear_a_different_site(conn, count, price):
     # The reference, vendor and amount or count repeat across two site rows.
-    rows = ["RFQ 42   Supplier Ltd.   6  4  $10   York",
-            f"RFQ 42   Supplier Ltd.   {count}  6  {price}   Weston"]
-    header = "RFX      Vendor          Bids Submitted   Envelopes Opened   Price   Site"
+    rows = ["RFQ 42   Supplier Ltd.   6           4           $10   York",
+            f"RFQ 42   Supplier Ltd.   {count:<12}6           {price}   Weston"]
+    header = "RFX      Vendor          Submitted   Envelopes Opened   Price   Site"
     text = "\n".join([header, *rows])
     first = dict(extraction()["contracts"][0], reference="RFQ 42", declared_submissions=6)
     second = dict(first, declared_submissions=count, bids=[dict(first["bids"][0], amount_raw=price)])
@@ -571,6 +571,66 @@ def test_same_bidder_on_one_call_cannot_clear_a_different_site(conn, count, pric
     swapped = count_discrepancy_report(conn, reviews={keys[0]: review(1), keys[1]: review(0)})
     assert not swapped["malformed"]
     assert swapped["unresolved"] == 2
+
+
+@pytest.mark.parametrize(("declaration", "price", "pending"), [
+    ("6", "$10", 1), (" 06 ", "$10", 1), (6, 10, 2), (6, "", 2), (6, ["$10"], 2),
+])
+def test_vendor_review_never_drops_sibling_warnings(conn, declaration, price, pending):
+    data = extraction()
+    first = data["contracts"][0]
+    first.update(reference="RFQ 42", declared_submissions=declaration)
+    first["bids"][0]["amount_raw"] = price
+    data["contracts"].append({"reference": "RFQ 73", "declared_submissions": 3})
+    header = "RFX      Vendor          Submitted   Envelopes Opened   Price"
+    row = "RFQ 42   Supplier Ltd.   6           4                  $10"
+    text = header + "\n" + row + "\nRFQ 73"
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash',?)", (text,))
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps(data))
+    findings = count_discrepancy_report(conn)["findings"]
+    review = dict(disposition="published_subset", reason="One named winner.", named_bidder="Supplier Ltd.",
+                  evidence=[row], evidence_pages=[1], text_sha256=digest(text.encode()),
+                  vendor_column=dict(page=1, first_line=2, last_line=2, start=9, stop=22))
+    report = count_discrepancy_report(conn, reviews={findings[0]["review_key"]: review})
+    assert not report["malformed"]
+    assert [r["reference"] for r in report["findings"]] == ["RFQ 42", "RFQ 73"]
+    assert not report["findings"][1]["resolved"] and report["unresolved"] == pending
+
+
+@pytest.mark.parametrize(("reference", "claimed", "tail"), [
+    ("RFQ 42", 6, "6    4 Weston Rd"),
+    ("RFQ 42", 2021, "October 2021   90 Mornelle"),
+    ("RFQ 21250", 21250, "12   2 King St"),
+])
+def test_submitted_count_excludes_neighbouring_numbers(reference, claimed, tail):
+    header = "RFX          Submitted   Envelopes   Price    Vendor           Months   Site"
+    row = f"{reference:<13}7           6           $10      Supplier Ltd.    {tail}"
+    text = header + "\n" + "                         Opened\n" + row
+    start = row.index("Supplier")
+    review = dict(disposition="published_subset", reason="One named winner.", named_bidder="Supplier Ltd.",
+                  evidence=[row], evidence_pages=[1], text_sha256=digest(text.encode()),
+                  vendor_column=dict(page=1, first_line=3, last_line=3, start=start, stop=start + 13))
+    contract = dict(extraction()["contracts"][0], reference=reference, declared_submissions=7)
+    assert count_review_resolved(review, text, contract=contract, multiple_contracts=True)
+    assert not count_review_resolved(review, text, contract=dict(contract, declared_submissions=claimed),
+                                     multiple_contracts=True)
+
+
+def test_unpriced_repeated_site_rows_cannot_be_cleared_by_a_shared_name_and_count(conn):
+    lines = ["RFQ 42   Supplier Ltd.   7           6           " + site for site in ("North", "South")]
+    text = "RFX      Vendor          Submitted   Envelopes Opened\n" + "\n".join(lines)
+    contracts = [dict(reference="RFQ 42", title=site, declared_submissions=7,
+                      bids=[{"supplier_name": "Supplier Ltd.", "amount_raw": None}]) for site in ("North", "South")]
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash',?)", (text,))
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps({"contracts": contracts}))
+    keys = [f["review_key"] for f in count_discrepancy_report(conn)["findings"]]
+    reviews = {key: dict(disposition="published_subset", reason="One named winner.",
+                         named_bidder="Supplier Ltd.", evidence=[lines[1-i]], evidence_pages=[1],
+                         text_sha256=digest(text.encode()),
+                         vendor_column=dict(page=1, first_line=3-i, last_line=3-i, start=9, stop=22))
+               for i, key in enumerate(keys)}
+    result = count_discrepancy_report(conn, reviews=reviews)
+    assert not result["malformed"] and result["unresolved"] == 2
 
 
 def test_reference_can_wrap_inside_one_quote_but_must_identify_the_vendor_row():

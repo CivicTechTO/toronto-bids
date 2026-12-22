@@ -12,7 +12,7 @@ The Procurement Award Committee reports give the number of submissions and the n
 | [Q3 2021, pages 3–5](https://torontohousing.ca/sites/default/files/2023-11/item_2f_-_q3_2021_pac_awards_and_revenue_contracts_w_attachment_a.pdf#page=3) | 10 | The vendor and price for 21147 wrap across lines. The evidence covers the entire row. |
 | [Q1 2022, pages 3–5](https://torontohousing.ca/sites/default/files/2023-11/item_13_-_q1_2022_pac_awards_and_revenue_contracts_w_attachment_0_a.pdf#page=3) | 15 | Trinity Roofing appears three times for RFQ 22025-PP. Symington has six submissions. Yorkwoods and Weston Bellevue each have seven, with different prices. |
 
-Do not add site counts to estimate the number of firms. A firm could submit for more than one location. The audit checks the printed count and any cached bid price on the quoted vendor row. The price helps distinguish sites. Its presence does not validate the amount or tax basis. The separate stages for RFP 20123-PP and the repeated Enform entry at Jane Street remain open.
+Do not add site counts to estimate the number of firms. A firm could submit for more than one location. The audit checks the submitted and opened columns together, then looks for any cached bid price on the quoted vendor row. A repeated count with no bid price stays open when the vendor column alone cannot distinguish the sites. The price helps distinguish sites. Its presence does not validate the amount or tax basis. The separate stages for RFP 20123-PP and the repeated Enform entry at Jane Street remain open.
 
 ## Two reports with companion evidence
 

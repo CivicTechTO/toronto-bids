@@ -41,21 +41,22 @@ def check_file(path, expected):
 
 
 def register():
-    path = BASE / "runtime-count-holds-2026-12-18.json"
-    check_file(path, REGISTER)
-    return load_count_reviews([path])  # Reject duplicate URLs or fields. These are never count decisions.
+    # Reject duplicate URLs and fields. These are never count decisions.
+    return pinned_reviews("runtime-count-holds-2026-12-18.json", REGISTER)
+
+
+def pinned_reviews(filename, expected):
+    path = BASE / filename
+    check_file(path, expected)
+    return load_count_reviews([path])
 
 
 def supplement():
-    path = BASE / "runtime-count-reviews-2026-12-22.json"
-    check_file(path, SUPPLEMENT)
-    return load_count_reviews([path])
+    return pinned_reviews("runtime-count-reviews-2026-12-22.json", SUPPLEMENT)
 
 
 def housing_reviews():
-    path = BASE / "housing-count-reviews-2026-12-22.json"
-    check_file(path, HOUSING)
-    return load_count_reviews([path])
+    return pinned_reviews("housing-count-reviews-2026-12-22.json", HOUSING)
 
 
 def add_housing_pages(proofs, reviews):
