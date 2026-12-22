@@ -6291,3 +6291,43 @@ reference = "S85-42"
 title = "Bloor-Yonge Station Capacity Enhancement"
 bids = []
 awards = [["AECOM Canada Ltd.", "$4,000,000", "July 2022 increase"]]
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/April-20/7_PA_SRT_Repairs.pdf?rev=3c0c1fecec8841c780ff8eb88a3c0446&hash=495138C5AC31BCB9CEFB49A75E44EFD6", "db8f9a14ee56c45c6fc5d7c61e84e49af4cfadb9351c0983e87dae191aa97f1a", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/April-20/7_PA_SRT_Vehicle_Structural_Repairs_Decision.pdf?rev=b1ac0783d5494fda83385d871b386951&hash=40F87F98763989901B43E1E09550DD2F", "69b8382e94cb07b825b352e8cc8f9cf9fb0e31af7e47339cb62fba4d827ffa82", "ttc_archive_decision"]
+date = "2017-04-20"
+related = [
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/May-8/13_Fleet_Life_Extension_Line_3_Scarborough.pdf?rev=18c5f34047404d4d85b96739a28dc881&hash=F29A1814799B8442598FB4275E1AA16E", "0b7e12817a15500b06cf0fb4ecfa9dfff59c3c0b9f0a7ef38ba8b3b4fbf0d946", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/May-8/13_Fleet_Life_Extension_Line_3_Scarborough_Decision.pdf?rev=6780aca083444c1cad17eb1ae9fae9f9&hash=C908B75466BDA7E87981B6C77C489C2B", "5833211a84ad91abf57e6cf6fff5ca27d3881cc0af7d42671fe419266e5cd04c", "ttc_archive_decision"],
+]
+fleet = [
+  ["2018-05-08", "Bombardier Transportation", "$5,303,979.88", "XL5004 increase, 58 trucks including HST"],
+]
+fleet_evidence = [
+  [
+    [1, "Date: April 20, 2017"],
+    [1, "Contract amendment to Bombardier for Repair and Replacement Contract XL5004, increasing the amount by $6,040,671.52 for the repair of the remaining 26 SRT"],
+    [2, "vehicles, bringing the total contract price to $6,773,127.35 and extending the contract expiry date to December 19, 2019 on the basis of sole source of which: i. $4,996,211.38 is set as base repair work for the fleet which includes the removal of the vehicle floors and door corner post structural components, performing a condition assessment of the frames, re-assembly of the vehicle, installation of new floor substructure and installation of new flooring material. ii. $1,044,460.14 has been included in the above contract price as an allowance for additional condition based repairs"],
+    [4, "Bombardier has provided three repair prices for varying degrees of deterioration in the frames."],
+    [4, "A Request for Quotation (RFQ) was issued to Bombardier on January 25, 2017 for structural repair services of 26 Line 3 vehicles on the basis of sole source"],
+  ],
+  [
+    [1, "At its meeting of April 20, 2017, the Board approved the recommendations in the staff report, as follows: It is recommended that the Board authorize 1. Contract amendment to Bombardier for Repair and Replacement Contract XL5004, increasing the amount by $6,040,671.52 for the repair of the remaining 26 SRT vehicles, bringing the total contract price to $6,773,127.35 and extending the contract expiry date to December 19, 2019 on the basis of sole source of which: 1. $4,996,211.38 is set as base repair work for the fleet which includes the removal of the vehicle floors and door corner post structural components, performing a condition assessment of the frames, re-assembly of the vehicle, installation of new floor substructure and installation of new flooring material. 2. $1,044,460.14 has been included in the above contract price as an allowance for additional condition based repairs"],
+  ],
+  [
+    [1, "Date: May 08, 2018"],
+    [1, "The Board authorize an amendment to the Bombardier Transportation Contract XL5004 \"Repair and Replacement of SRT Carbody\", by $5,303,979.88 (Incl. HST) to complete reconditioning of the fleet's 58 trucks, bringing the overall contract price to $13,942,448.33. This will also extend the contract expiry date to December 31, 2020 on the basis of an amendment to TTC PO C31PA16912 (OEM Bombardier Transportation contract XL5004) of which: i. $3,566,023.49 is set as base repair costs including the machining, welding, and mechanical repair of the truck components by the OEM approved vendor; ii. $482,393.05 is set as condition dependant repair costs by OEM vendor"],
+    [2, "iii. $1,255,563.34 is set for component evaluation, project oversight"],
+  ],
+  [
+    [1, "At its meeting on May 8, 2018, the TTC Board adopted the recommendations in the staff report as follows: It is recommended that: 1. The Board authorize an amendment to the Bombardier Transportation Contract XL5004 “Repair and Replacement of SRT Carbody”, by $5,303,979.88 (Incl. HST) to complete reconditioning of the fleet’s 58 trucks, bringing the overall contract price to $13,942,448.33. This will also extend the contract expiry date to December 31, 2020 on the basis of an amendment to TTC PO C31PA16912 (OEM Bombardier Transportation contract XL5004) of which: a. $3,566,023.49 is set as base repair costs including the machining, welding, and mechanical repair of the truck components by the OEM approved vendor; b. $482,393.05 is set as condition dependent repair costs by OEM vendor; c. $1,255,563.34 is set for component evaluation, project oversight"],
+  ],
+]
+review = "c893350d822fca1b5dac2638b6b3514699239fbb57016e995ecb68cbdc17aab2"
+
+[[reports.calls]]
+reference = "C31PA16912"
+title = "Repair and Replacement of SRT Carbody (XL5004)"
+stage = "Sole-source RFQ for 26 SRT vehicles"
+bids = [["Bombardier", "not_stated"]]
+awards = [["Bombardier", "$6,040,671.52", "XL5004 increase, 26 SRT vehicles including allowance"]]

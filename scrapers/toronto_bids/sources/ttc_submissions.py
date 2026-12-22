@@ -14,7 +14,7 @@ from toronto_bids.linking import agency_portal
 from toronto_bids.linking.agency_reference import normalize_agency_reference
 from toronto_bids.linking.supplier import supplier_key
 from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation
-from toronto_bids.sources import council, ttc_confirmations, ttc_minutes, ttc_schedules
+from toronto_bids.sources import council, ttc_confirmations, ttc_fleet, ttc_minutes, ttc_schedules
 from toronto_bids.sources.reviewed import import_agency_rows, verify_pdf
 from toronto_bids.sources.ttc_minutes import ARCHIVE
 from toronto_bids.sources.ttc_review import BOARD
@@ -840,135 +840,37 @@ def _qualification_bids(conn, buyer, item, call):
             for name in names]
 
 
-def _conditional_buses(item, evidence, supplier):
-    """An approved order with an irreconcilable published total. Keep the amount unknown."""
-    report, decision, later, financial, delivery = evidence
-    if not item.get("conditional"):
-        raise ValueError("Missing conditional TTC purchase")
-    day, units, printed, components = item["conditional"]
-    if (day != "2016-11-30" or units != 285 or "Date: November 30, 2016" not in report
-            or "310 forty-foot diesel buses have been approved" not in report
-            or "The Board approved the recommendations" not in decision
-            or "At its November 30, 2016 meeting, the Board approved the purchase of 285 buses" not in later
-            or "November_30/Reports/12_PAA_-_Purchase_285.pdf" not in later
-            or "285 40‐foot low floor clean diesel buses in November 2016 for delivery in 2017 and 2018" not in financial
-            or "Bus Maintenance received 342" not in delivery or "new Nova buses in 2017 and 40" not in delivery
-            or "new Nova buses in Q1-2018" not in delivery):
-        raise ValueError("Unconfirmed conditional TTC order")
-    for text in (report, decision):
-        if ("Authorize the amendment to Contract C32PM13774" not in text
-                or f"with Nova in the amount of {printed}" not in text
-                or "purchase of 285 additional 40 foot buses" not in text
-                or "subject to City Council approval" not in text
-                or re.findall(ttc_minutes._AMOUNT, text) != [printed, *components]
-                or _dollars(printed) - sum(map(_dollars, components)) != Decimal("180000")):
-            raise ValueError("Changed TTC funding condition or published discrepancy")
-    return 8, day, supplier, None, "C32PM13774 amendment, 285 additional buses (published amounts disagree)"
-
-
-def _dollars(amount):
-    return Decimal(amount.removeprefix("$").replace(",", ""))
-
-
-def _bus_increases(item, evidence):
-    """The February vote is undated. The May 2016 report confirms that approval and the option count."""
-    call, = item["calls"]
-    (supplier, price), = call["awards"]
-    original, approval, *changes = evidence[:8]
-    if (item["date"] != "2014-04-30" or "April 30, 2014 meeting adopted" not in approval
-            or len(changes) != 6 or "approved at the February 25, 2015 Board meeting" not in changes[4]
-            or any(f"{supplier} in the amount of {price}" not in text or "purchase of 55" not in text
-                   for text in (original, approval))):
-        raise ValueError("Missing TTC approval for the original 55 Nova buses")
-
-    aliases = ("Nova", "Nova Bus", supplier.removesuffix(" (Nova)"))
-    for index, ((day, units, amount, components), report, vote) in enumerate(
-        zip(item["fleet"], changes[::2], changes[1::2], strict=True)
-    ):
-        date = datetime.date.fromisoformat(day).strftime("%B %d, %Y")
-        if (f"Date: {date}" not in report or index > 0 and date not in vote
-                or "a contract was awarded to Nova on April 30, 2014 for the 55 buses" not in report
-                or not re.search(r"Board (?:adopted|approved) the recommendation", vote)
-                or sum(map(_dollars, components)) != _dollars(amount)):
-            raise ValueError(f"Missing or inconsistent TTC bus approval on {day}")
-        for text in (report, vote):
-            # Clause 4 of the May vote omits the dollar sign on the last allowance.
-            values = text.replace("4. 263,010.00 inclusive", "4. $263,010.00 inclusive")
-            limits = [_dollars(v) for v in re.findall(ttc_minutes._AMOUNT, values)]
-            if (not re.search(r"amendment to [Cc]ontract C32PM13774 .*?with Nova", text)
-                    or f"in the amount of {amount}" not in text
-                    or f"purchase of {units} additional" not in text
-                    or limits != list(map(_dollars, [amount, *components]))):
-                raise ValueError(f"Conflicting TTC bus amounts or quantities on {day}")
-        lot = f"C32PM13774 amendment, {units} additional buses including allowances"
-        yield 2 + index * 2, day, supplier, amount, lot, aliases
-    yield (*_conditional_buses(item, evidence[8:], supplier), aliases)
-
-
-def _sedan_increases(item, evidence):
-    """Only the sedan votes allocate the increase between suppliers."""
-    call, = item["calls"]
-    original, approval, deferral, resumed, report, vote = evidence
-    if (call.get("reference") != "P34PZ13766" or item["date"] != "2014-05-28"
-            or "REQUEST FOR BIDS (RFB) NO. P34PZ13766" not in original
-            or "April 30, 2014 meeting deferred" not in deferral
-            or "April 30, 2014, Attachment ‘A’ was deferred" not in resumed
-            or "two compliant and acceptable bids" not in resumed
-            or "May 28, 2014 adopted" not in approval or "Approve the recommendation in the deferred report" not in approval
-            or "competitive bid process was conducted in early 2014" not in report
-            or "/April_30/Reports/Procurement_Authorization_Sedan_MeterBased" not in report.replace(" ", "")
-            or "July 12, 2017, the Board approved" not in vote or "to distribute the subject increases" not in vote):
-        raise ValueError("Unverified TTC sedan contract history")
-    # Contract numbers and names are printed together in the amended decision.
-    prior = {"C34PZ14797": "Associated Toronto Taxi Cab Co-Operative Limited (Co-Op)",
-             "C34PZ14798": "Beck Taxi Limited (Beck)"}
-    if {r[1] for r in item["fleet"]} != prior.keys() or len(item["fleet"]) != len(prior):
-        raise ValueError("Missing or repeated TTC sedan contract")
-    for day, code, name, increase, total in item["fleet"]:
-        clause = (f"Contract No. {code}, {name}, in the amount of {increase} inclusive of all applicable taxes, "
-                  f"increasing the total upset limit from $40,000,000 to {total}")
-        if (day != "2017-07-12" or [prior[code], "$ 40,000,000"] not in call["awards"]
-                or f"{prior[code]} $ 40,000,000" not in original or clause not in report or clause not in vote
-                or parse_agency_amount(increase) + 40_000_000 != parse_agency_amount(total)):
-            raise ValueError(f"Conflicting TTC sedan increase for {code}")
-        aliases = (prior[code], prior[code].split(" (")[0], "Beck Taxi" if code == "C34PZ14798" else "Co-Op")
-        yield 4, day, name, increase, f"{code} sedan service increase", aliases
-
-
 def _fleet_increases(conn, buyer, item):
     call, = item["calls"]
     ref = call.get("reference", item["staff"][0])
     docs = [item["staff"], item["decision"], *item["related"]]
-    role = "ttc_archive_report", "ttc_archive_decision"
-    sedan = ref == "P34PZ13766"
-    roles = (*role, *reversed(role), *role) if sedan else (*role * 5, "ttc_board", role[0], role[0])
     if (not item.get("fleet") or not item.get("fleet_evidence")
-            or tuple(doc[2] for doc in docs) != roles or len({doc[1] for doc in docs}) != len(docs)
             or ttc_confirmations.fingerprint(item, []) != item["review"]):
         raise ValueError(f"Changed TTC fleet record for {ref}")
     evidence = [" ".join(_passage(conn, doc, quote) for quote in pages)
                 for doc, pages in zip(docs, item["fleet_evidence"], strict=True)]
-    increases = _sedan_increases if sedan else _bus_increases
+    identifiers, changes = ttc_fleet.verify(item, docs, evidence)
     notice = next((link for link in agency_portal.reviewed_links(SOURCE) if link["native_ref"] == ref), None)
     # An earlier import may use an executed contract number in place of the tender number.
-    identifiers = {"P34PZ13766", "C34PZ14797", "C34PZ14798"} if sedan else {"P32PM13774", "C32PM13774"}
-    amendments = {doc[0] for doc in (docs[4:] if sedan else docs[2:10])}
+    amendments = {docs[c.report_index + i][0] for c in changes if c.report_index for i in (0, 1)}
     for other, url in conn.execute("""
         SELECT native_ref,portal_url FROM agency_solicitation WHERE buyer_id=?
         UNION ALL SELECT native_ref,report_url FROM agency_bid WHERE buyer_id=?
         UNION ALL SELECT native_ref,NULL FROM agency_award WHERE buyer_id=?
     """, (buyer, buyer, buyer)):
-        if url in amendments or other != ref and (other in amendments or identifiers & agency_portal.ttc_identifiers(other)):
+        # The OEM uses a short order number outside the standard TTC numbering scheme.
+        codes = agency_portal.ttc_identifiers(other) | set(re.findall(r"\bXL5004\b", other.upper()))
+        if url in amendments or other != ref and (other in amendments or codes & identifiers):
             raise ValueError(f"Conflicting TTC contract reference for {ref}")
-    for index, day, supplier, amount, lot, aliases in increases(item, evidence):
+    for change in changes:
+        index = change.report_index
         report, vote = docs[index][0], docs[index + 1][0]
-        amounts = (amount,) if amount else (None, item["conditional"][2], "$185,422,800.97", *item["conditional"][3])
-        events = {(day, parse_agency_amount(value)) for value in amounts}
-        _check_award_overlap(conn, buyer, ref, supplier, set(), events=events,
-                             sources=(report, vote), aliases=aliases, notice=notice)
-        yield AgencyAward(buyer, ref, supplier, amount, award_date=day, lot=lot,
-                          report_url=vote, staff_report_url=report, source=SOURCE)
-
+        events = {(change.day, parse_agency_amount(value)) for value in (change.amount, *change.other_amounts)}
+        _check_award_overlap(conn, buyer, ref, change.supplier, set(), events=events,
+                             sources=(report, vote), aliases=change.aliases, notice=notice)
+        if index:  # The first repair approval is already included with the initial call.
+            yield AgencyAward(buyer, ref, change.supplier, change.amount, award_date=change.day, lot=change.lot,
+                              report_url=vote, staff_report_url=report, source=SOURCE)
 
 def _award_source(conn, item, call):
     decision, approval_sha, role = item["decision"]
