@@ -468,6 +468,48 @@ def test_supplier_repeated_across_contracts_cannot_borrow_the_other_bid():
     assert projected['contracts'][1] == raw['contracts'][1]
 
 
+@pytest.mark.parametrize('ref, first, second', [
+    ('RFQ 123', 'RFQ 123', 'RFQ 456'),
+    ('RFQ No. 123', 'RFQ No. 123', 'RFQ 456'),
+    ('RFQ 123', 'Contract #123', 'RFQ 456'),
+    ('123', 'RFQ 123', '2. RFQ 456'),
+    ('RFP A123-PP', 'RFP A123-PP', 'RFP A123'),
+    ('RFT 123', 'RFT 123', 'RFT 456'),
+    ('Tender 123', 'Tender 123', 'Tender 456'),
+    ('Contract 123', 'Contract 123', 'Contract 456'),
+    ('RFQ 123', 'RFQ 123', 'RFP 123'),
+    ('RFQ 123', 'RFQ 123', 'RFQ 123 and RFQ 456'),
+    ('RFQ 123', 'RFQ 123', 'Bid Price for RFQ 456'),
+])
+def test_bare_headings_prevent_price_transfer_from_an_omitted_call(ref, first, second):
+    source = (f'{first}\nBid Price\nAcme Ltd. $100\n'
+              f'{second}\nSee appendix 123 for drawings.\nBid Price\nAcme Ltd. $250')
+    bids = [{'supplier_name': 'Acme Ltd.', 'amount_raw': price, 'amount_evidence': 'Acme Ltd. ' + price}
+            for price in ('$100', '$250')]
+    raw = {'contracts': [{'reference': ref, 'bids': bids}]}
+    projected, interventions = validate_candidate_extraction(raw, source)
+    assert [b['amount_raw'] for b in projected['contracts'][0]['bids']] == ['$100', None]
+    assert [i['original_amount'] for i in interventions] == ['$250']
+
+
+@pytest.mark.parametrize('reference', ['123', 'Contract #123'])
+def test_number_alone_cannot_choose_between_two_call_types(reference):
+    source = 'RFQ 123\nBid Price\nAcme Ltd. $100\nRFP 123\nContract #123\nBid Price\nAcme Ltd. $250'
+    bid = {'supplier_name': 'Acme Ltd.', 'amount_raw': '$250', 'amount_evidence': 'Acme Ltd. $250'}
+    raw = {'contracts': [{'reference': reference, 'bids': [bid]}]}
+    projected, _ = validate_candidate_extraction(raw, source)
+    assert projected['contracts'][0]['bids'][0]['amount_raw'] is None
+
+
+def test_numbers_in_prose_and_bid_prices_do_not_start_new_contracts():
+    source = ('We extended the contract 3 times.\nBid Price\n'
+              'Other Ltd. $123\nAcme Ltd. $250')
+    bid = {'supplier_name': 'Acme Ltd.', 'amount_raw': '$250', 'amount_evidence': 'Acme Ltd. $250'}
+    raw = {'contracts': [{'reference': '123', 'bids': [bid]}]}
+    assert validate_candidate_extraction(raw, source) == (raw, [])
+    assert validate_candidate_extraction(raw, 'RFQ 123\n' + source) == (raw, [])
+
+
 def test_omitted_contract_cannot_lend_its_price_table_to_another_contract():
     # Both calls name all four suppliers. Simulate an omitted contract without
     # modifying any of the frozen source, label or response files.

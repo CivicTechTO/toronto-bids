@@ -173,34 +173,58 @@ _PRICE_HEADING = re.compile(
     r'|^awards?(?=:?$)|award(?:ed)? (?:value|amount|price)|contract(?:or)? awards?|contract (?:amount|value)'
     r'|(?:recommended|selected) (?:contract|supplier|amount|price)|upset limit)\b'
 )
-_PRINTED_REFERENCE = re.compile(r'\b(?:rf[qtp]|contract|tender)\s*(?:no\.?\s*#?|#)\s*((?=[\w-]*\d)[\w-]+)\b')
+_PRINTED_REFERENCE = re.compile(
+    r'\b(rf[qtp]|contract|tender)(?:\s*(no\.?\s*#?|#)\s*|\s+)'
+    r'((?=[\w-]*\d)[\w-]+)\b'
+)
 _ROW_PREFIX = re.compile(r'^(?:\d+[.)] )?\** *')
 _PRICE = re.compile(r'(?:\$ ?)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)')
 _SUBMISSION = re.compile(r' submitted (?:a )?(?:bid|tender) (?:of|for)\b')
 
 
+def _reference_parts(match):
+    # A generic "Contract #123" can also be "RFQ 123", but "RFP 123" is a different call.
+    kind, _, number = match.groups()
+    return (kind if kind.startswith('rf') else None), number
+
+
 def _source_rows(text, contracts):
     """Track table headers and explicit reference boundaries within this input."""
     lines = [_normal_name(s) for s in text.splitlines()]
+    # Keep unmarked references at the start of a heading. In running text
+    # "extended the contract 3 times" is not a new call.
+    labels = []
+    for line in lines:
+        printed = set()
+        for match in _PRINTED_REFERENCE.finditer(line):
+            if match[2] or printed or _ROW_PREFIX.fullmatch(line[:match.start()]) or _PRICE_HEADING.match(line):
+                printed.add(_reference_parts(match))
+        labels.append(printed)
+    labelled = any(labels)
+    # A bare number can stand for a single call type, never two different types.
+    families = Counter(number for kind, number in set().union(*labels) if kind)
+    scoped = len(contracts) > 1 or labelled
     references = {}
-    # A missing contract in the response must not make its prices available to
-    # another bidder table. Track explicit headings even for a single result.
-    scoped = len(contracts) > 1 or any(_PRINTED_REFERENCE.search(line) for line in lines)
     if scoped:
         for contract in contracts:
             ref = contract.get('reference')
             if ref:
-                # Printed headings can alternate between "RFQ No. 12345" and
-                # "Contract #12345" within a single report.
                 key = _normal_name(ref)
-                if match := _PRINTED_REFERENCE.fullmatch(key):
-                    key = match[1]
-                references[ref] = (key, re.compile(r'(?<![\w-])' + re.escape(key) + r'(?![\w-])'))
+                match = _PRINTED_REFERENCE.fullmatch(key)
+                references[ref] = _reference_parts(match) if match else (None, key)
 
     current, bid_table = None, None
-    for i, line in enumerate(lines):
-        printed = set(_PRINTED_REFERENCE.findall(line))
-        matches = [ref for ref, (key, pattern) in references.items() if pattern.search(line) and printed <= {key}]
+    for i, (line, printed) in enumerate(zip(lines, labels, strict=True)):
+        # An isolated number in a price or note cannot reopen the former
+        # table when an intervening heading is missing from the response.
+        if labelled:
+            matches = [ref for ref, (kind, key) in references.items() if printed and all(
+                number == key and (family == kind if family and kind else families[key] < 2)
+                for family, number in printed
+            )]
+        else:
+            matches = [ref for ref, (_, key) in references.items()
+                       if re.search(r'(?<![\w-])' + re.escape(key) + r'(?![\w-])', line)]
         if printed or matches:
             current = matches[0] if len(matches) == 1 else None
             bid_table = None
