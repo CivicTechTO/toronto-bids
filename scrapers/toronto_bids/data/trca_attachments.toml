@@ -1,0 +1,189 @@
+# TRCA posted minutes reviewed on December 17, 2026. Item, sequence and name identify the attachment within the archived HTML.
+
+[[meeting]]
+minutes = 12423
+sha256 = "aa01cf5f68285ed2a376a7797279d84e86d160775e67d22fa6b48654bc63e8f8"
+[[meeting.attachment]]
+id = 12424
+slot = ["12", "1.", "4.2.2 Presentation.pdf"]
+sha256 = "53157b9de6974109732d431297118826970a30cdd627fe9ce8d8a2eaf46f7f92"
+[[meeting.attachment]]
+id = 12427
+slot = ["22", "1.", "Item 4.1.1 - TRCA Presentation for 149-21-VAUG (270 Stegman's Mill, Vaughan).pdf"]
+sha256 = "4e503665007409114504500079bb135e8e36992765879110644820b4450a2b83"
+
+[[meeting]]
+minutes = 12628
+sha256 = "4885567e9b4b91a5937dc9cea82ab356feba458e12f0e4f5ecb6bc9f56573c9f"
+[[meeting.attachment]]
+id = 12651
+slot = ["13", "2.", "2022 Water and Climate Resiliency Consortium Update Presentation Revised Aug 15 2022.pdf"]
+sha256 = "1cdfc9fd5afce7a2b292c88e4d35a705aa159f63fa18446ce20e28f2807867ef"
+
+[[meeting]]
+minutes = 13567
+sha256 = "eeb6bc49ce09272b58d513a78bc38e55f81fd07f20e993620c3076df9e7d7009"
+[[meeting.attachment]]
+id = 13618
+slot = ["8", "1.", "REVISED Presentation - Oct 7, 2022.pdf"]
+sha256 = "d006d83e893226859321ea56dccc6cb4af9d9f6804a004b50a8f781e340cd521"
+
+[[meeting]]
+minutes = 14185
+sha256 = "2c0dcc965678e9d4dad0bc0e507d207529feeb6b289ef186362cd42cfba61bea"
+[[meeting.attachment]]
+id = 14164
+slot = ["19", "2.", "PRESENTATION Natural Channel Restoration Projects in Brampton.pdf"]
+sha256 = "1aa3354552b6eb3f894080e0dabfe44910bf0c983badc24009cfb8bea6898e2d"
+[[meeting.attachment]]
+id = 14167
+slot = ["20", "3.", "PRESENTATION -2022 YOUTH COUNCIL ANNUAL REPORT.pdf"]
+sha256 = "6494cfc839e1967d53c1f600f3debe2d58976c61a8bb2cf08255173616ae84d3"
+[[meeting.attachment]]
+id = 14169
+slot = ["21", "2.", "PRESENTATION - Introduction to TRCA and the Regional Watershed Alliance .pdf"]
+sha256 = "d41d00851039a1a83dac9d69e71dd6a76690fd9b4ddbfa849e83337630565790"
+
+[[meeting]]
+minutes = 16603
+sha256 = "6d0f0fd552891f29e4f3251c7ea391d3f2d4f9e59614fcc4eb3a8c02779e037e"
+[[meeting.attachment]]
+id = 16599
+slot = ["13", "1.", "PPG Executive Management Committee Meeting April 23 2024 v2.pdf"]
+sha256 = "d45e4beddf2951c94b16b97024bf7ce076b01cb2dab826335511f38cb58525e2"
+
+[[meeting]]
+minutes = 18227
+sha256 = "cb4cc459aeeea7e83ae8f25220e744efe52dcd372b4709eb450c2a5d86958f65"
+[[meeting.attachment]]
+id = 18218
+slot = ["12", "2.", "PRESENTATION 2024 Erosion Risk Management Program Update.pdf"]
+sha256 = "5c85da32a6871e30df1d8a13fbaf04633696d0bb13d0fcdb1d96bbb11509c405"
+[[meeting.attachment]]
+id = 18222
+slot = ["13", "4.", "OPEN SESSION PRESENTATION Uxbridge Urban Provincial Park.pdf"]
+sha256 = "3bd88d503cd6fc0fd9d224dbb70d81c3e4f1339c22b4f564ea6fbfaa79038608"
+[[meeting.attachment]]
+id = 18223
+slot = ["14", "1.", "Regional Watershed Alliance November 20, 2024 Presenation.pdf"]
+sha256 = "82e96cc2190c39ee8fc3af1f54e51d0c3109f65e2d1bebad6d403d98fad3d90b"
+
+[[meeting]]
+minutes = 19758
+sha256 = "29274a1ae04da6bb9d17d0e1a5ce6e2cd7af5f03873436df27e7d5608102f0bb"
+[[meeting.attachment]]
+id = 19753
+slot = ["14", "2.", "PRESENTATION ADVANCING WASTE REDUCTION THROUGH TARGETD PILOTS.pdf"]
+sha256 = "ed6a9760996cb3e1cb3ad919db16787a01173e003f1e6fbb495fbbf90db98b39"
+[[meeting.attachment]]
+id = 19754
+slot = ["19", "1.", "PRESENTATION ADVANCING WASTE REDUCTION THROUGH TARGETD PILOTS(1).pdf"]
+sha256 = "2f6213be57d3a0484995cd08efab2d00faa185a8164ff711b16a50deb6761559"
+
+[[meeting]]
+minutes = 19996
+sha256 = "84f38657e54adbbb2dadbde82a5cd8ba9b62d45e1fa13f08c7bb389acfeb1e9d"
+[[meeting.attachment]]
+id = 19984
+slot = ["12", "2.", "Peel EcoSchools_Presentation to PPG_01-2026.pdf"]
+sha256 = "bc9b2766d56f172b18f8073288311992fc465fd099085029e15f10bb73bdabf0"
+[[meeting.attachment]]
+id = 19990
+slot = ["14", "4.", "Presentation 10.1.pdf"]
+sha256 = "be253965d46b359a500af7f51d5a262c324eb5e72ac3870ce8be7f58f7faebf4"
+[[meeting.attachment]]
+id = 19992
+slot = ["15", "2.", "SLIDE DECK BUILDING UP.pdf"]
+sha256 = "707a472300bc238188c182f8fd4827bc83448339239e8791be0deda26f899c2d"
+
+[[meeting]]
+minutes = 20043
+sha256 = "beb1e4bd9064453df741fe5aeb83b996d117a3119c194b28cef870423e034cdc"
+[[meeting.attachment]]
+id = 20034
+slot = ["12", "1.", "2026-02-25_TTPBRS_RWA Presentation.pdf"]
+sha256 = "699276b1113d57dd6df5be80fa71b95657ccdf7ba73b40d43d0195a7fed3c1cb"
+[[meeting.attachment]]
+id = 20037
+slot = ["13", "3.", "2025 Youth Council RWA Presentation.pdf"]
+sha256 = "e82b52d6b86e30b8bd8dc51ebb183ebcc47695660a81af0577e2b5066236c417"
+[[meeting.attachment]]
+id = 20039
+slot = ["14", "2.", "BAFS-RWA Meeting Feb 25-25.pdf"]
+sha256 = "c4d45175475644974fdc32e537464dcde5fad7eea52c9ac76cfde30cf3afbbf0"
+
+[[meeting]]
+minutes = 20355
+sha256 = "4de968f8d2014c6e8e2284915502918904adf5fd461e5e267fdf47b2da1ae346"
+[[meeting.attachment]]
+id = 20347
+slot = ["13", "2.", "JIM TOVEY LAKEVIEW CONSERVATION AREA PROJECT OVERVIEW(1).pdf"]
+sha256 = "4ad9eecd707fef3e64b6e5c97e1dc7ff8f53f564ebe7f62b65329e8f8cad3704"
+[[meeting.attachment]]
+id = 20349
+slot = ["14", "2.", "INTEGRATED WATERSHED PLANNING AT TRCA - AN OVERVIEW_final.pdf"]
+sha256 = "41534cce7b18f2157c1956a3f85d69c5e72e18483b43082c4139f699ac48caa5"
+[[meeting.attachment]]
+id = 20351
+slot = ["15", "2.", "TRCA INVASIVE SPECIES MANAGEMENT OVERVIEW 2020-2025(1).pdf"]
+sha256 = "8d460762104d66fc58947fdf7b1437dae4fb3f14aec42cb352ced189ec3c8b16"
+
+[[meeting]]
+minutes = 20636
+sha256 = "1408970c589a2eaa78c102ad09afacc5f788039f48ba11aaa8648cdf565450fe"
+[[meeting.attachment]]
+id = 20189
+slot = ["12", "2.", "SLIDE DECK DECARBONIZING BUILDINGS REPORT KEY INSIGHTS.pdf"]
+sha256 = "851eae85f7c54205ed7f70b66dae2f07ace0786d220f6960eff66dda56bcf229"
+[[meeting.attachment]]
+id = 20191
+slot = ["13", "2.", "SLIDE DECK Earth District Overview.pdf"]
+sha256 = "cd50f2faa28735697eeaddbbbfcf957d54a25158d6358d62117a55377e3085e4"
+[[meeting.attachment]]
+id = 20193
+slot = ["14", "2.", "ATTACHMENT 1 PPG 2025 YEAR IN REVIEW.pdf"]
+sha256 = "c0875d097d5b42057ac6c7efd3610a6adcc7bb3c4c4df9018101ec8b1d98ef42"
+
+[[meeting]]
+minutes = 20812
+sha256 = "54e75536115fa1149ba9e7e9d7355a34b261325adef59ba7b6d6830b21a1b347"
+[[meeting.attachment]]
+id = 20804
+slot = ["12", "2.", "PPG NETWORK UPDATE PRESENTATION.pdf"]
+sha256 = "a0f9f3b26b1c85e2a886097244736d4a287eae07d21120f39fa0787d79a3bad6"
+[[meeting.attachment]]
+id = 20808
+slot = ["14", "2.", "TORONTO EMPLOYMENT LANDS PRESENTATION.pdf"]
+sha256 = "ad1d0213668c249c78898aebb2d03a82da56af037322deff5355d64bce556d9f"
+
+[[meeting]]
+minutes = 20965
+sha256 = "e20344286317e95cedeebc12b930728d04dd00167b47257401a60443a366e6af"
+[[meeting.attachment]]
+id = 20971
+slot = ["12", "6.", "SLIDE DECK 2026 State of Repair Presentation.pdf"]
+sha256 = "14bc12ddcf67a92a32998ef45ad232b01a484a86f29f19605b10b8bd6313e9d7"
+[[meeting.attachment]]
+id = 20975
+slot = ["13", "4.", "SBW Update Slide Deck.pdf"]
+sha256 = "85e40a96c01c84fbf8ed806f576d9396d7b38d86cf1ec71fa6a23d6c44d2f47b"
+[[meeting.attachment]]
+id = 20977
+slot = ["14", "2.", "Trail Strategy Presentation.pdf"]
+sha256 = "087e8b6d241977cac782de8963f13c794adc8e546d655c815e180fcf089369bc"
+
+[[meeting]]
+minutes = 21126
+sha256 = "f0890dbe288fb78bfaa6b6f372554435473ca5fd05aed958a8df4817ad2c193f"
+[[meeting.attachment]]
+id = 21119
+slot = ["13", "3.", "RWA - The Village at Black Creek Guiding Plan.pdf"]
+sha256 = "04d4d17b693c17114d80193c5f82b0388ccd23042530b32746727d1a1e3364b7"
+[[meeting.attachment]]
+id = 21121
+slot = ["14", "2.", "International River Symposium(1).pdf"]
+sha256 = "17a04bdf7f4e46862e95226d11ab10266e92cca4e0549133bd931b8e5c83ad45"
+[[meeting.attachment]]
+id = 21122
+slot = ["15", "1.", "30 years of wetland restoration.pdf"]
+sha256 = "85a771522e1d6163e8d71fecca5b711dd6a41e3c3515878a143acab15a518fec"

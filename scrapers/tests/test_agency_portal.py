@@ -47,6 +47,35 @@ def test_bid_report_alone_can_confirm_a_competition_without_an_award(conn, buyer
     assert not conn.execute("SELECT * FROM agency_award").fetchone()
 
 
+@pytest.mark.parametrize("change", [None, "terminated_only", "wrong_date", "repost"])
+def test_albion_hills_uses_only_the_october_reissue(conn, change):
+    buyer = seed_buyers(conn)["trca"]
+    ref = "10039863"
+    link, = (r for r in reviewed_links("trca_board") if r["native_ref"] == ref)
+    for record in (
+        PortalListing(buyer, link["other_notice_url"], ref, link["portal_title"].upper(),
+                      posted_date="2023-08-28T14:00:00+00:00", closing_date="2023-09-22T16:00:00+00:00",
+                      status="Terminated", source="bids_tenders"),
+        AgencySolicitation(buyer, ref, "Albion Hills Conservation Park Electrical Upgrades, Phase I",
+                           posted_date="2023-10-24", closing_date="2023-11-13", source="trca_board"),
+        BackgroundPdf(link["report_url"], kind="agency_board", sha256=link["sha256"]),
+        AgencyBid(buyer, ref, "Bidder", report_url=link["report_url"], source="trca_board"),
+    ):
+        db.upsert_row(conn, record, overwrite=False)
+    if change != "terminated_only":
+        db.upsert_row(conn, PortalListing(
+            buyer, link["portal_url"], ref, link["portal_title"], posted_date="2023-10-24T16:00:00+00:00",
+            closing_date="2023-09-22T16:00:00+00:00" if change == "wrong_date" else "2023-11-13T17:00:00+00:00",
+            status="Awarded", source="bids_tenders",
+        ), overwrite=False)
+    if change == "repost":
+        db.upsert_row(conn, PortalListing(buyer, "https://example.org/third", ref, link["portal_title"],
+                                          source="bids_tenders"), overwrite=False)
+    apply_reviewed_links(conn, buyer, "trca_board")
+    actual, = conn.execute("SELECT portal_url FROM agency_solicitation").fetchone()
+    assert actual == (None if change else link["portal_url"])
+
+
 @pytest.mark.parametrize("source", ["ep_board", "manual"])
 def test_existing_claim_to_a_notice_blocks_a_second_automatic_link(conn, buyer, source):
     db.upsert_row(conn, AgencySolicitation(buyer, "OTHER", "Other project", portal_url=_PORTAL, source=source),

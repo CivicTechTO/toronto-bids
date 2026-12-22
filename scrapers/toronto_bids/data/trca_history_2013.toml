@@ -1,0 +1,1225 @@
+# TRCA 2013 minute books (#384). References count physical PDF pages from one.
+# A is the Authority. B is the Executive Committee. Dates are approvals.
+# T is the Tender Opening Committee. Date omitted where only an annual summary is available.
+
+[documents]
+1026074 = {sha256="8e6f47dd3dd58633fb08131ab9a1509328d7d1804b5dbc4521f531285820fc36"}
+1025737 = {sha256="af28394ea7ce7cbb28b3ab21187c081828e7f146122fbb1994a18dae885ecc3f"}
+426415 = {sha256="44ac2d94a8b3e45a6a2d4170ffedf1bb650474f6d0e9d4e7529a0c8ecec91e0a"}
+1046313 = {sha256="93d7361a51238ecab229d58039aadd930e8e492c23bc049635441d4971aa4e76"}
+
+# A37/13, pp. 75–76. T pp. 1–2 preserve all ten opening names. A p. 76 restates the totals
+# with different name spellings.
+[items.RSD13-017]
+document = "1026074"
+bid_document = "1046313"
+date = "2013-03-22"
+title = "Meadowcliffe Drive slope stabilization, 4,000 tonnes of beach cobble stone"
+posted = "2013-02-11"
+award = ["Nelson Aggregate Co.", "$103,600.00"]
+stage = "Tender opening"
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Dufferin Aggregates", amount="$113,560.00"},
+    {name="Fowler Construction", amount="$128,960.00"},
+    {name="Glenn Windrem", amount="$139,800.00"},
+    {name="James Dick Construction", amount="$162,200.00"},
+    {name="Nelson Aggregate Co.", amount="$103,600.00", status="compliant"},
+    {name="TBG Landscape Inc.", amount="$140,000.00"},
+    {name="Rock Valley", amount="$175,520.00"},
+    {name="Brock Aggregates", amount="$170,760.00"},
+    {name="Cambridge Aggregates Services Inc.", amount="$122,000.00"},
+    {name="Dale O Hewell Construction", amount="$140,000.00"},
+]
+
+# Tender Opening, p. 2. A p. 594, 2013 award summary. Humber Station Road, six bids and
+# exact fee. Excludes 20% contingency.
+[items.PMO13-02]
+document = "1026074"
+bid_document = "1046313"
+award_date_unreported = true
+title = "Humber Station Road municipal environmental assessment"
+award = ["WalterFedy", "39,540.00"]
+stage = "Proposal submissions"
+header = "Total value including permitted expenses (plus HST)"
+bids = [
+    {name="Aquafor Beech", amount="$66,670.00"},
+    {name="Cole Engineering", amount="$39,831.00"},
+    {name="GHD", amount="$43,615.00"},
+    {name="Greck and Associates Limited", amount="$43,580.00"},
+    {name="URS Corporation", amount="$49,497.41"},
+    {name="Walter Fedy", amount="$39,540.00"},
+]
+
+# A39/13, pp. 81–82. T p. 3 shortens the number to RSD13-21. All six totals agree. A121/13,
+# pp. 297–298 adds marine equipment. Use the printed increment despite the inconsistent
+# revised total.
+[items.RSD13-021]
+document = "1026074"
+bid_document = "1046313"
+date = "2013-03-22"
+title = "Frenchman's Bay Harbour Entrance channel dredging"
+posted = "2013-02-15"
+award = ["Galcon Marine Ltd.", "$152,860.00"]
+change = {date="2013-07-26", lot="East breakwater, two barges and tugboat", amount="$148,435.00"}
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Catalina Excavating", amount="$188,850.00"},
+    {name="Dean Construction Co. Ltd.", amount="$303,300.00"},
+    {name="Galcon Marine", amount="$152,860.00", status="compliant"},
+    {name="Metric Contracting Services Co.", amount="$329,000.00"},
+    {name="Newalta", amount="$334,480.00"},
+    {name="Ontario Construction Company Ltd.", amount="$180,925.00"},
+]
+
+# Tender Opening, p. 6. A p. 596, 2013 award summary. Same project, nine bids and exact
+# fee. Retain both printed names independently. Excludes 10% contingency.
+[items.FMS13-01]
+document = "1026074"
+bid_document = "1046313"
+award_date_unreported = true
+title = "Stouffville Dam safety review"
+award = ["OEL-HydroSys, a BluMetric Company", "59,988.00"]
+stage = "Proposal submissions"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="IBI Group", amount="$89,995.95"},
+    {name="KGS Group Consulting Engineers", amount="$134,344.00"},
+    {name="AECOM", amount="$127,701.30"},
+    {name="Sanchez Engineering Inc.", amount="$103,460.00"},
+    {name="AMEC Environment & Infrastructure", amount="$77,240.00"},
+    {name="Hatch Ltd.", amount="$90,596.00"},
+    {name="Coffey Geotechnics", amount="$103,777.00"},
+    {name="GHD", amount="$99,690.00"},
+    {name="WESA", amount="$59,988.00"},
+]
+
+# Tender Opening, p. 7.
+[items.RSD13-037]
+document = "1046313"
+title = "Meadowcliffe Drive shoreline improvements, 4–6 tonne stackable armour stone"
+stage = "Tender opening"
+header = "Total tender amount"
+hst_unspecified = true
+bids = [
+    {name="Strada Aggregates", amount="$264,775"},
+    {name="Glenn Windrem Trucking", amount="$220,500"},
+    {name="C.D.R. Young's Aggregates Inc.", amount="$195,475"},
+    {name="Landvision Contracting", amount="$196,000"},
+    {name="B-Town Group", amount="$198,800"},
+]
+
+# Tender Opening, p. 8.
+[items.RSD13-028]
+document = "1046313"
+title = "Claireville Conservation Area, decommissioning and installation of water main and sewer connection"
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Develco Contracting", amount="$331,353.00"},
+    {name="Direct Underground Inc.", amount="$350,880.00"},
+    {name="Drainstar Contracting Ltd.", amount="$794,000.00"},
+    {name="Four Seasons Site Development", amount="$334,000.00"},
+    {name="Kenwood Trenching & Excavating", amount="$496,900.00"},
+    {name="TBG Landscape Inc.", amount="$227,677.50"},
+]
+
+# Tender Opening, p. 9. A p. 590 gives a different name and amount. No award assigned.
+[items.RSD13-038]
+document = "1046313"
+title = "Alfred Keuhne Boulevard sewer encasement works"
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Develco Contracting Inc.", amount="$55,500.00"},
+    {name="Drainstar Contracting Ltd", amount="$129,800.00"},
+    {name="Four Seasons Site Dev", amount="$39,500.00"},
+    {name="McPherson Andrews", amount="$66,934.00"},
+    {name="Serve Contruction", amount="$44,300.00"},
+    {name="TBG Landscape", amount="$66,460.00"},
+]
+
+# Tender Opening, p. 9.
+[items.RSD13-039]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$102,440.00"},
+    {name="A. Vanegmond Construction", amount="$272,854.00"},
+    {name="Avertex Utility Solutions", amount="$125,162.00"},
+    {name="Dilisado Enterprise", amount="$102,380.00"},
+    {name="Four Seasons Site", amount="$126,740.00"},
+    {name="Langley Utilities", amount="$91,310.00"},
+    {name="R. Chad General Construction", amount="$165,918.00"},
+    {name="Trinity Communication", amount="$114,706.82"},
+]
+
+# Tender Opening, p. 9.
+[items.RSD13-040]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$18,426.00"},
+    {name="A. Vanegmond Construction", amount="$53,568.00"},
+    {name="Avertex Utility Solutions", amount="$23,446.00"},
+    {name="Dilisado Enterprise", amount="$20,540.00"},
+    {name="Four Seasons Site", amount="$27,040.00"},
+    {name="Langley Utilities", amount="$17,058.00"},
+    {name="R. Chad General Construction", amount="$31,878.00"},
+    {name="Trinity Communication", amount="$19,375.72"},
+]
+
+# Tender Opening, p. 9. A p. 591, 2013 award summary. Same scope, eight prices and unique
+# exact low supplier and price. Excludes contingency.
+[items.RSD13-041]
+document = "1026074"
+bid_document = "1046313"
+award_date_unreported = true
+title = "Cable conduit installations, Boyd Office"
+award = ["Langley Utilities", "14,406.00"]
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$16,128.00"},
+    {name="A. Vanegmond Construction", amount="$45,583.00"},
+    {name="Avertex Utility Solutions", amount="$20,080.00"},
+    {name="Dilisado Enterprise", amount="$17,990.00"},
+    {name="Four Seasons Site", amount="$23,980.00"},
+    {name="Langley Utilities", amount="$14,406.00"},
+    {name="R. Chad General Construction", amount="$27,186.00"},
+    {name="Trinity Communication", amount="$16,258.96"},
+]
+
+# Tender Opening, p. 9.
+[items.RSD13-042]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$31,024.00"},
+    {name="A. Vanegmond Construction", amount="$85,884.00"},
+    {name="Avertex Utility Solutions", amount="$38,058.00"},
+    {name="Dilisado Enterprise", amount="$32,060.00"},
+    {name="Four Seasons Site", amount="$44,040.00"},
+    {name="Langley Utilities", amount="$28,248.00"},
+    {name="R. Chad General Construction", amount="$51,028.00"},
+    {name="Trinity Communication", amount="$32,606.66"},
+]
+
+# Tender Opening, p. 9.
+[items.RSD13-043]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$10,856.00"},
+    {name="A. Vanegmond Construction", amount="$33,348.00"},
+    {name="Avertex Utility Solutions", amount="$13,058.00"},
+    {name="Dilisado Enterprise", amount="$12,220.00"},
+    {name="Four Seasons Site", amount="$18,880.00"},
+    {name="Langley Utilities", amount="$9,196.00"},
+    {name="R. Chad General Construction", amount="$18,616.00"},
+    {name="Trinity Communication", amount="$9,550.11"},
+]
+
+# Tender Opening, p. 9. A p. 591, 2013 award summary. Same scope, eight prices and unique
+# exact low supplier and price. Excludes contingency.
+[items.RSD13-044]
+document = "1026074"
+bid_document = "1046313"
+award_date_unreported = true
+title = "Cable conduit installations, Eastville Office"
+award = ["Langley Utilities", "4,516.00"]
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$4,716.00"},
+    {name="A. Vanegmond Construction", amount="$28,108.00"},
+    {name="Avertex Utility Solutions", amount="$7,118.00"},
+    {name="Dilisado Enterprise", amount="$7,720.00"},
+    {name="Four Seasons Site", amount="$13,480.00"},
+    {name="Langley Utilities", amount="$4,516.00"},
+    {name="R. Chad General Construction", amount="$10,336.00"},
+    {name="Trinity Communication", amount="$4,609.91"},
+]
+
+# Tender Opening, p. 9.
+[items.RSD13-045]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$23,576.00"},
+    {name="A. Vanegmond Construction", amount="$137,866.00"},
+    {name="Avertex Utility Solutions", amount="$28,858.00"},
+    {name="Dilisado Enterprise", amount="$24,640.00"},
+    {name="Four Seasons Site", amount="$39,960.00"},
+    {name="Langley Utilities", amount="$21,322.00"},
+    {name="R. Chad General Construction", amount="$39,422.00"},
+    {name="Trinity Communication", amount="$23,881.32"},
+]
+
+# Tender Opening, p. 9. Four Seasons Site marked “No Bid”.
+[items.RSD13-046]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$9,864.00"},
+    {name="A. Vanegmond Construction", amount="$31,932.00"},
+    {name="Avertex Utility Solutions", amount="$12,002.00"},
+    {name="Dilisado Enterprise", amount="$11,420.00"},
+    {name="Langley Utilities", amount="$8,364.00"},
+    {name="R. Chad General Construction", amount="$17,144.00"},
+    {name="Trinity Communication", amount="$8,572.55"},
+]
+
+# Tender Opening, p. 9. Four Seasons Site marked “No Bid”.
+[items.RSD13-047]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$26,454.00"},
+    {name="A. Vanegmond Construction", amount="$69,827.00"},
+    {name="Avertex Utility Solutions", amount="$29,584.00"},
+    {name="Dilisado Enterprise", amount="$25,190.00"},
+    {name="Langley Utilities", amount="$21,894.00"},
+    {name="R. Chad General Construction", amount="$40,434.00"},
+    {name="Trinity Communication", amount="$24,553.56"},
+]
+
+# Tender Opening, p. 9. Four Seasons Site marked “No Bid”.
+[items.RSD13-048]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$5,336.00"},
+    {name="A. Vanegmond Construction", amount="$25,668.00"},
+    {name="Avertex Utility Solutions", amount="$7,778.00"},
+    {name="Dilisado Enterprise", amount="$8,220.00"},
+    {name="Langley Utilities", amount="$5,036.00"},
+    {name="R. Chad General Construction", amount="$11,256.00"},
+    {name="Trinity Communication", amount="$5,214.67"},
+]
+
+# Tender Opening, p. 9. Four Seasons Site marked “No Bid”.
+[items.RSD13-049]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$44,876.00"},
+    {name="A. Vanegmond Construction", amount="$111,038.00"},
+    {name="Avertex Utility Solutions", amount="$49,634.00"},
+    {name="Dilisado Enterprise", amount="$41,280.00"},
+    {name="Langley Utilities", amount="$37,046.00"},
+    {name="R. Chad General Construction", amount="$66,946.00"},
+    {name="Trinity Communication", amount="$43,527.51"},
+]
+
+# Tender Opening, p. 9. Four Seasons Site marked “No Bid”.
+[items.RSD13-050]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$38,580.00"},
+    {name="A. Vanegmond Construction", amount="$114,850.00"},
+    {name="Avertex Utility Solutions", amount="$42,414.00"},
+    {name="Dilisado Enterprise", amount="$35,360.00"},
+    {name="Langley Utilities", amount="$31,680.00"},
+    {name="R. Chad General Construction", amount="$58,100.00"},
+    {name="Trinity Communication", amount="$36,640.11"},
+]
+
+# Tender Opening, p. 9. Four Seasons Site marked “No Bid”.
+[items.RSD13-051]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$25,524.00"},
+    {name="A. Vanegmond Construction", amount="$67,562.00"},
+    {name="Avertex Utility Solutions", amount="$28,594.00"},
+    {name="Dilisado Enterprise", amount="$24,440.00"},
+    {name="Langley Utilities", amount="$21,114.00"},
+    {name="R. Chad General Construction", amount="$39,054.00"},
+    {name="Trinity Communication", amount="$23,636.81"},
+]
+
+# Tender Opening, p. 9. Four Seasons Site marked “No Bid”.
+[items.RSD13-052]
+document = "1046313"
+title = "Cable conduit installations"
+stage = "Tender opening"
+header = "Cable conduit installation (plus HST)"
+bids = [
+    {name="Alpeza General Construction", amount="$9,182.00"},
+    {name="A. Vanegmond Construction", amount="$30,271.00"},
+    {name="Avertex Utility Solutions", amount="$11,276.00"},
+    {name="Dilisado Enterprise", amount="$10,870.00"},
+    {name="Langley Utilities", amount="$7,792.00"},
+    {name="R. Chad General Construction", amount="$16,132.00"},
+    {name="Trinity Communication", amount="$7,914.23"},
+]
+
+# B63/13, pp. 209–211. T p. 10. B p. 211 documents failed quarry inspections for the three
+# lowest prices and compliance for the fourth.
+[items.RSD13-053]
+document = "1025737"
+bid_document = "1046313"
+date = "2013-06-07"
+title = "Mud Creek Reach 5, 2–4 tonne stackable armour stone"
+posted = "2013-04-08"
+award = ["TBG Landscape Inc.", "$89,570.00"]
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="B-Town Group", amount="$82,049.50", status="non_compliant"},
+    {name="CDR Young", amount="$100,538.10"},
+    {name="Glenn Windrem", amount="$94,640.00"},
+    {name="JC Rock", amount="$92,105.00"},
+    {name="TBG Landscape", amount="$89,570.00", status="compliant"},
+    {name="Natural Stone Source Ontario", amount="$76,050.00", status="non_compliant"},
+    {name="Limestone & Forestry Products", amount="$87,204.00", status="non_compliant"},
+]
+
+# A109/13, p. 279. T p. 11. Approval is subject to permits, funding and approvals. Excludes
+# contingency. B61/13, p. 204 gives the closing date.
+[items.PMO13-04]
+document = "1026074"
+bid_document = "1046313"
+date = "2013-06-21"
+title = "Swan Lake Residence retrofit and renovation"
+closed = "2013-05-23"
+award = ["Berkim Construction Inc.", "$1,728,350.00"]
+stage = "Tender opening"
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Ameresco", amount="$2,500,000.00"},
+    {name="Berkim Construction Inc.", amount="$1,728,350.00", status="compliant"},
+    {name="Pre-Eng Construction Ltd.", amount="$2,195,000.00"},
+    {name="Silver Birch Contracting Ltd.", amount="$1,890,000.00"},
+    {name="Steelcore Construction Ltd.", amount="$1,797,500.00"},
+    {name="Struct-Con Construction Ltd.", amount="$1,792,000.00"},
+    {name="Vema Corp", amount="$2,210,000.00"},
+]
+
+# A101/13, pp. 267–268. T p. 13 items 1.2 and 1.3 use the same identifier. The decision
+# covers only the 7,500-tonne scope.
+[items.RSD13-085]
+document = "1026074"
+bid_document = "1046313"
+date = "2013-06-21"
+title = "Bob Hunter Memorial Park Trail, crusher run limestone and screenings"
+award = ["Glenn Windrem Trucking", "$124,275.00"]
+stage = "Tender opening"
+header = "Total contract price (plus HST)"
+bids = [
+    {name="Glenn Windrem Trucking", amount="$124,275.00", status="compliant", lot="7,500 tonnes of 19mm crusher run limestone"},
+    {name="James Dick Aggregates", amount="$132,150.00", lot="7,500 tonnes of 19mm crusher run limestone"},
+    {name="LaFarge North America", amount="$135,000.00", lot="7,500 tonnes of 19mm crusher run limestone"},
+    {name="Strada Aggregates", amount="$146,250.00", lot="7,500 tonnes of 19mm crusher run limestone"},
+    {name="Glenn Windrem Trucking", amount="$8,563.50", lot="550 tonnes of limestone screenings"},
+    {name="James Dick Aggregates", amount="$9,828.50", lot="550 tonnes of limestone screenings"},
+    {name="LaFarge North America", amount="$9,625.00", lot="550 tonnes of limestone screenings"},
+    {name="Strada Aggregates", amount="$9,762.50", lot="550 tonnes of limestone screenings"},
+]
+
+# Tender Opening, p. 14. A p. 595, 2013 award summary. Claremont retrofit design, exact
+# supplier and fee with three submissions. Excludes 25% contingency.
+[items.PMO13-07]
+document = "1026074"
+bid_document = "1046313"
+award_date_unreported = true
+title = "Claremont Field Centre retrofit and renovation, architectural and engineering services"
+award = ["Levitt Goodman Architects", "39,200.00"]
+stage = "Proposal submissions"
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Levitt Goodman Architects", amount="$39,200.00"},
+    {name="Ten-2-Four Architecture Inc.", amount="$67,500.00"},
+    {name="Montgomery Sisam Archtects Inc.", amount="$100,795.00"},
+]
+
+# Tender Opening, p. 16.
+[items.PMO13-05]
+document = "1046313"
+title = "Albion Hills Conservation Area gatehouse construction"
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Ameresco Canada Inc.", amount="$583,500.00"},
+    {name="J.D. Strachan Construction Limited", amount="$658,300.00"},
+    {name="Martinway Contracting Limited", amount="$931,193.00"},
+    {name="Morosons Construction Limited", amount="$1,245,000.00"},
+    {name="Silver Birch Contracting Limited", amount="$534,800.00"},
+    {name="Snyder Construction", amount="$694,900.00"},
+    {name="Steelcore Construction Limited", amount="$722,590.00"},
+]
+
+# Tender Opening, p. 17. The subsequent re-tender PMO14-05 is a separate call.
+[items.PMO13-06]
+document = "1046313"
+title = "Albion Hills Conservation Area Field Centre retrofit, mechanical, electrical and washroom upgrades"
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Ameresco Canada Inc.", amount="1,456,546.00"},
+    {name="Berkim Construstion Inc.", amount="1,374,092.00"},
+    {name="Martinway Contracting Limited", amount="975,940.00"},
+]
+
+# Tender Opening, p. 18. A p. 586, 2013 award summary. Port Union Waterfront parking lot,
+# six bids and exact price. Preserve the separate names. Excludes contingency.
+[items.RSD13-096]
+document = "1026074"
+bid_document = "1046313"
+award_date_unreported = true
+title = "Port Union Waterfront parking lot construction"
+award = ["Loc Pave Construction", "69,900.00"]
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Four Seasons Site Development", amount="70,000.00"},
+    {name="LocPav Construction Ltd.", amount="69,900.00"},
+    {name="Lomco Contracting", amount="87,980.00"},
+    {name="Mopal Construction", amount="215,002.00"},
+    {name="Pacific Paving", amount="94,950.00"},
+    {name="Serve Construction", amount="118,200.00"},
+]
+
+# Tender Opening, pp. 19–20. A p. 596, 2013 award summary. Same address, scope, named
+# supplier and six bids. Preserve different award ceiling, excluding 10% contingency.
+[items.RSD13-087]
+document = "1026074"
+bid_document = "1046313"
+award_date_unreported = true
+title = "Detailed design of slope stabilization and erosion control works, 4180 to 4190 Dundas Street West, Toronto"
+award = ["Cole Engineering Group Ltd.", "16,928.00"]
+stage = "Proposal submissions"
+header = "Bid amount (plus HST)"
+bids = [
+    {name="AMEC Earth & Environmental", amount="$99,040.00"},
+    {name="Cole Engineering Group Ltd.", amount="$18,561.50"},
+    {name="LVM", amount="$36,312.00"},
+    {name="Soil Probe Consulting Engineers", amount="$43,100.00"},
+    {name="Stantec Consulting Ltd.", amount="$37,090.00"},
+    {name="Terraprobe Inc.", amount="$38,400.00"},
+]
+
+# A7/13, pp. 9–12.
+# Additional bids from the 2012 Tender Opening book, p. 22.
+[items.RSD13-006]
+document = "1026074"
+date = "2013-02-22"
+title = "Frenchman’s Bay Harbour Entrance, east breakwater, 8,790 tonnes of 3–5 tonne armour stone"
+posted = "2013-01-11"
+award = ["C.D.R. Young’s Aggregates Inc.", "$403,812.60"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="C.D.R. Young’s Aggregates Inc.", amount="$403,812.60", status="compliant"},
+    {name="J.C. Rock Ltd.", amount="$413,130.00"},
+    {name="Glenn Windrem Trucking", amount="$417,525.00"},
+    {name="TGB Landscape", amount="457,080.00", document="426415", stage="Tender opening", header="Contract RSD13-006 (plus HST)"},
+    {name="Coco Aggregates Inc.", amount="609,762.30", document="426415", stage="Tender opening", header="Contract RSD13-006 (plus HST)"},
+]
+
+# A7/13, pp. 9–12.
+# Additional bids from the 2012 Tender Opening book, p. 22.
+# Retain the A p. 11 TBG price. The opening prints TGB Landscape at 248,098.00.
+[items.RSD13-011]
+document = "1026074"
+date = "2013-02-22"
+title = "Frenchman’s Bay Harbour Entrance, east breakwater, 9,320 tonnes of 400–600mm rip-rap stone"
+posted = "2013-01-11"
+award = ["TBG Landscape Inc.", "$248,098.40"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="TBG Landscape Inc.", amount="$248,098.40", status="compliant"},
+    {name="Glenn Windrem Trucking", amount="$250,708.00"},
+    {name="Miller Paving Ltd.", amount="$253,970.00"},
+    {name="R. W. Tomlinson Ltd.", amount="265,247.20", document="426415", stage="Tender opening", header="Contract RSD13-011 (plus HST)"},
+    {name="Bot Aggregates", amount="265,620.00", document="426415", stage="Tender opening", header="Contract RSD13-011 (plus HST)"},
+    {name="Coco Aggregates Inc.", amount="450,808.40", document="426415", stage="Tender opening", header="Contract RSD13-011 (plus HST)"},
+]
+
+# B88/13, pp. 328–329. A7/13, pp. 9–12 approves 7,800 tonnes plus 25% contingency. The
+# extension starts from 9,750 tonnes and adds 3,000. A150/13, p. 381 records receipt.
+# Additional bids from the 2012 Tender Opening book, p. 22.
+[items.RSD13-012]
+document = "1025737"
+award_document = "1026074"
+bid_document = "1026074"
+date = "2013-02-22"
+title = "Frenchman’s Bay Harbour Entrance, east breakwater, 7,800 tonnes of 100–200mm gabion stone"
+posted = "2013-01-11"
+award = ["Glenn Windrem Trucking", "$177,450.00"]
+change = {date="2013-08-09", lot="Additional 3,000 tonnes of gabion stone", amount="$68,250.00"}
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Glenn Windrem Trucking", amount="$177,450.00", status="compliant"},
+    {name="Miller Paving Ltd.", amount="$181,740.00"},
+    {name="C.D.R. Young’s Aggregates", amount="$185,640.00"},
+    {name="R. W. Tomlinson Ltd.", amount="186,888.00", document="426415", stage="Tender opening", header="Contract RSD13-012 (plus HST)"},
+    {name="TGB Landscape", amount="195,000.00", document="426415", stage="Tender opening", header="Contract RSD13-012 (plus HST)"},
+    {name="Strada Aggregates", amount="188,370.00", document="426415", stage="Tender opening", header="Contract RSD13-012 (plus HST)"},
+    {name="Bot Aggregates", amount="214,500.00", document="426415", stage="Tender opening", header="Contract RSD13-012 (plus HST)"},
+    {name="Coco Aggregates Inc.", amount="201,786.00", document="426415", stage="Tender opening", header="Contract RSD13-012 (plus HST)"},
+]
+
+# A45/13, pp. 93–94. B6/13, pp. 13–15. Nine sealed submissions. The 2012 Tender Opening
+# book, p. 21 explicitly marks TMI's 13,500 kg crawler loader as “No Bid”. Omit the
+# conflicting $0.00 on B p. 14. Two vendors of record with different mandates.
+[items.RSD13-01]
+document = "1026074"
+bid_document = "1025737"
+date = "2013-03-22"
+title = "Supply of operated heavy construction equipment and dump trucks, 2013–14"
+posted = "2013-01-12"
+roster = ["TBG Landscape Inc.", "Sartor & Susin Ltd."]
+header = "Hourly rates (excluding HST)"
+bids = [
+    {name="TBG Landscape Inc.", amount="$62.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="TBG Landscape Inc.", amount="$75.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="TBG Landscape Inc.", amount="$94.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="TBG Landscape Inc.", amount="$65.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="TBG Landscape Inc.", amount="$75.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="TBG Landscape Inc.", amount="$85.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="TBG Landscape Inc.", amount="$115.00", lot="Hydraulic backhoe crawler mounted, long arm"},
+    {name="TBG Landscape Inc.", amount="$95.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="TBG Landscape Inc.", amount="$100.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="TBG Landscape Inc.", amount="$80.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="TBG Landscape Inc.", amount="$67.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="TBG Landscape Inc.", amount="$77.00", lot="Rock trucks, 14,000 KG"},
+    {name="TBG Landscape Inc.", amount="$82.00", lot="Rock trucks, 23,000 KG"},
+    {name="TBG Landscape Inc.", amount="$55.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="TBG Landscape Inc.", amount="$75.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$67.85", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Sartor & Susin Ltd.", amount="$94.50", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Sartor & Susin Ltd.", amount="$109.50", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Sartor & Susin Ltd.", amount="$74.50", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Sartor & Susin Ltd.", amount="$84.55", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$89.95", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Sartor & Susin Ltd.", amount="$122.00", lot="Hydraulic backhoe crawler mounted, long arm"},
+    {name="Sartor & Susin Ltd.", amount="$104.95", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$112.95", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$84.95", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$72.50", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Sartor & Susin Ltd.", amount="$78.50", lot="Rock trucks, 14,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$89.75", lot="Rock trucks, 23,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$58.50", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$77.95", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Four Seasons Site Development", amount="$63.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Four Seasons Site Development", amount="$78.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Four Seasons Site Development", amount="$95.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Four Seasons Site Development", amount="$80.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Four Seasons Site Development", amount="$90.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Four Seasons Site Development", amount="$89.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Four Seasons Site Development", amount="$89.00", lot="Hydraulic backhoe crawler mounted, long arm"},
+    {name="Four Seasons Site Development", amount="$97.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Four Seasons Site Development", amount="$105.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Four Seasons Site Development", amount="$80.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Four Seasons Site Development", amount="$68.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Four Seasons Site Development", amount="$84.00", lot="Rock trucks, 14,000 KG"},
+    {name="Four Seasons Site Development", amount="$84.00", lot="Rock trucks, 23,000 KG"},
+    {name="Four Seasons Site Development", amount="$65.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Four Seasons Site Development", amount="$65.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="TMI Contracting", amount="$77.50", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="TMI Contracting", amount="$85.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="TMI Contracting", amount="$89.50", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="TMI Contracting", amount="$90.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="TMI Contracting", amount="$89.50", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="TMI Contracting", amount="$95.00", lot="Hydraulic backhoe crawler mounted, long arm"},
+    {name="TMI Contracting", amount="$105.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="TMI Contracting", amount="$120.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="TMI Contracting", amount="$85.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="TMI Contracting", amount="$75.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="TMI Contracting", amount="$95.00", lot="Rock trucks, 23,000 KG"},
+    {name="TMI Contracting", amount="$75.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Trisan Construction", amount="$97.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Trisan Construction", amount="$101.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Trisan Construction", amount="$112.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Trisan Construction", amount="$102.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Trisan Construction", amount="$107.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Trisan Construction", amount="$99.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Trisan Construction", amount="$99.00", lot="Hydraulic backhoe crawler mounted, long arm"},
+    {name="Trisan Construction", amount="$107.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Trisan Construction", amount="$112.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Trisan Construction", amount="$92.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Trisan Construction", amount="$92.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Trisan Construction", amount="$112.00", lot="Rock trucks, 14,000 KG"},
+    {name="Trisan Construction", amount="$122.00", lot="Rock trucks, 23,000 KG"},
+    {name="Trisan Construction", amount="$70.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Trisan Construction", amount="$75.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="A&G Road Cleaners", amount="$65.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="A&G Road Cleaners", amount="$75.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Aggmin Equipment", amount="$130.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Aggmin Equipment", amount="$150.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Aggmin Equipment", amount="$165.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Aggmin Equipment", amount="$165.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Aggmin Equipment", amount="$175.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Aggmin Equipment", amount="$165.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Aggmin Equipment", amount="$225.00", lot="Hydraulic backhoe crawler mounted, long arm"},
+    {name="Aggmin Equipment", amount="$195.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Aggmin Equipment", amount="$235.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Aggmin Equipment", amount="$135.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Aggmin Equipment", amount="$92.50", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Aggmin Equipment", amount="$165.00", lot="Rock trucks, 23,000 KG"},
+    {name="Aggmin Equipment", amount="$85.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Aggmin Equipment", amount="$110.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Elirpa Construction", amount="$95.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Elirpa Construction", amount="$110.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Elirpa Construction", amount="$135.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Elirpa Construction", amount="$130.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Elirpa Construction", amount="$140.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Elirpa Construction", amount="$160.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Elirpa Construction", amount="$115.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Elirpa Construction", amount="$95.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Elirpa Construction", amount="$120.00", lot="Rock trucks, 23,000 KG"},
+    {name="Elirpa Construction", amount="$85.00", lot="Tandem dump trucks, 22,000 KG"},
+    {name="Elirpa Construction", amount="$95.00", lot="Triaxle dump trucks, 32,000 KG"},
+    {name="Metric Contracting", amount="$130.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Metric Contracting", amount="$140.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Metric Contracting", amount="$160.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Metric Contracting", amount="$130.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Metric Contracting", amount="$250.00", lot="Hydraulic backhoe crawler mounted, long arm"},
+    {name="Metric Contracting", amount="$150.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Metric Contracting", amount="$160.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Metric Contracting", amount="$140.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Metric Contracting", amount="$120.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Metric Contracting", amount="$140.00", lot="Rock trucks, 14,000 KG"},
+    {name="Metric Contracting", amount="$180.00", lot="Rock trucks, 23,000 KG"},
+    {name="Metric Contracting", amount="$95.00", lot="Triaxle dump trucks, 32,000 KG"},
+]
+
+# A102/13, pp. 268–270. A p. 270 reviewed comparison. T p. 12 lists different totals for all
+# three firms under this same call. Count each once.
+[items.RSD13-080]
+document = "1026074"
+date = "2013-06-21"
+title = "Coatsworth Cut channel maintenance dredging"
+posted = "2013-05-24"
+award = ["Catalina Excavating Inc.", "$138,244.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Catalina Excavating Inc", amount="$138,244.00", status="compliant"},
+    {name="Galcon Marine Ltd.", amount="$179,130.00"},
+    {name="Dean Construction Co. Ltd.", amount="$399,603.00"},
+]
+
+# A142/13, pp. 351–353. Separate procurement after the earlier RSD13-021.
+[items.RSD13-100]
+document = "1026074"
+date = "2013-09-27"
+title = "Frenchman’s Bay Harbour Entrance reconstruction, channel maintenance dredging"
+posted = "2013-08-19"
+award = ["Galcon Marine Ltd.", "$234,300.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Galcon Marine", amount="$234,300.00", status="compliant"},
+    {name="Ontario Construction Company Ltd.", amount="$429,640.00"},
+    {name="Catalina Excavating Inc.", amount="$430,600.00"},
+    {name="Dean Construction Company Ltd.", amount="$454,750.00"},
+]
+
+# A168/13, pp. 415–417. Separate RFQ columns on p. 416. GFL is a subcontractor.
+[items.RSD13-088]
+document = "1026074"
+date = "2013-10-25"
+title = "Lansing Pond, disposal of stormwater management pond dredgeate"
+posted = "2013-09-09"
+award = ["Ground Force Environmental", "$114,700.00"]
+stage = "Quotation submissions"
+header = "Total (plus HST)"
+bids = [
+    {name="Ground Force Environmental", amount="$114,700.00", status="compliant"},
+    {name="Metric Contracting Services Corporation", amount="$ 200,480.00"},
+]
+
+# A168/13, pp. 415–417. Separate RFQ columns on p. 416. GFL is a subcontractor.
+[items.RSD13-111]
+document = "1026074"
+date = "2013-10-25"
+title = "Sisters of St. Joseph Pond, disposal of stormwater management pond dredgeate"
+posted = "2013-09-09"
+award = ["Ground Force Environmental", "$124,204.00"]
+stage = "Quotation submissions"
+header = "Total (plus HST)"
+bids = [
+    {name="Ground Force Environmental", amount="$124,204.00", status="compliant"},
+    {name="Metric Contracting Services Corporation", amount="$216,020.00"},
+]
+
+# A170/13, pp. 421–423.
+[items.RSD13-125]
+document = "1026074"
+date = "2013-10-25"
+title = "Highland Creek downstream of Morningside Avenue, 2,500 tonnes of stackable armourstone"
+posted = "2013-09-11"
+award = ["C.D.R Young’s Aggregates Inc.", "$119,500.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="C.D.R Young’s Aggregates", amount="$119,500.00", status="compliant"},
+    {name="B-Town Group", amount="$124,500.00"},
+    {name="Glenn Windrem Trucking", amount="$130,000.00"},
+    {name="Dufferin Aggregates", amount="$135,800.00"},
+    {name="J.C. Rock Limited", amount="$142,500.00"},
+]
+
+# A189/13, pp. 453–455. Conditional approval. The opening table gives $452,321.00 and both
+# the motion and recommendation give $462,321.00. Two explicit no-bids.
+[items.PMO13-12]
+document = "1026074"
+date = "2013-11-22"
+title = "Claremont Field Centre phase 1 retrofit, entrance and washroom accessibility upgrades"
+closed = "2013-11-08"
+award = ["Brown Daniels Associates", "$462,321.00"]
+header = "Total (plus HST)"
+bids = [
+    {name="Brown Daniels Associates", amount="$452,321.00", status="compliant"},
+    {name="HN Construction Ltd.", amount="$473,000.00"},
+    {name="Struct-Con Construction", amount="$524,000.00"},
+    {name="Berkim Construction Inc.", amount="$565,575.00"},
+    {name="Morosons Construction Ltd.", amount="$705,000.00"},
+]
+
+# A189/13, pp. 454–455. Seven passed. The October 24 distribution preceded the PMO13-12
+# closing.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026074&dbid=0#page=455"]
+document = "1026074"
+title = "RFPQ – Claremont Field Centre phase 1 retrofit, general contractors for PMO13-12"
+posted = "2013-10-15"
+closed = "2013-10-21"
+stage = "Prequalification passed"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Ameresco Canada Inc."},
+    {name="Berkim Construction Inc."},
+    {name="Brown Daniels Associates"},
+    {name="HN Construction Ltd."},
+    {name="Morosons Construction Ltd."},
+    {name="Struct-Con Construction Ltd."},
+    {name="Vema Corporation"},
+]
+
+# A229/13, pp. 534–536. Only two final submissions. The December 19 deadline superseded
+# November 21.
+[items."RSD#13-129"]
+document = "1026074"
+date = "2014-01-31"
+title = "Don Valley Brick Works interpretive program, fabrication and installation of signage and features"
+closed = "2013-12-19"
+award = ["Holman Exhibits", "$398,633.30"]
+header = "Total bid price (plus HST)"
+bids = [
+    {name="Alpeza General Contracting Inc.", amount="$438,250.00"},
+    {name="Holman Exhibits Ltd.", amount="$398,633.30", status="compliant"},
+]
+
+# A229/13, p. 535. Eight applications, six named as prequalified. RSD13-129 in the narrative
+# and RSD#13-129 on the motion identify the later tender.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026074&dbid=0#page=535"]
+document = "1026074"
+title = "RFPQ – Don Valley Brick Works interpretive signage and features for RSD#13-129"
+posted = "2013-09-20"
+stage = "Prequalification passed"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Alpeza General Contracting Inc."},
+    {name="Expographiq"},
+    {name="Holman Exhibits Ltd."},
+    {name="Kubik Inc"},
+    {name="Spectra Advertising"},
+    {name="WSI Sign Systems Ltd."},
+]
+
+# A230/13, pp. 537–538. Three bidders and two no-bids in both columns. Staff removed elements
+# of the work after opening. The approval reflects the reduced scope.
+[items.RSD13-092]
+document = "1026074"
+date = "2014-01-31"
+title = "East Point Park Bird Sanctuary, pavilions and landscape elements"
+posted = "2013-09-23"
+award = ["Hawkins Contracting Services Limited (HCS)", "$576,764.20"]
+stage = "Tender opening"
+header = "Total bid price (plus HST)"
+bids = [
+    {name="Direct Construction Company Ltd.", amount="$1,145,928.00", lot="Original scope"},
+    {name="Hawkins Contracting Services Ltd.", amount="$787,973.60", lot="Original scope"},
+    {name="Joe Pace and Sons Contracting Inc.", amount="$1,044,431.00", lot="Original scope"},
+    {name="Direct Construction Company Ltd.", amount="$867,826.20", lot="Reduced scope", header="Revised bid price (plus HST)", stage="Reduced scope comparison"},
+    {name="Hawkins Contracting Services Ltd.", amount="$576,764.20", status="compliant", lot="Reduced scope", header="Revised bid price (plus HST)", stage="Reduced scope comparison"},
+    {name="Joe Pace and Sons Contracting Inc.", amount="$795,835.80", lot="Reduced scope", header="Revised bid price (plus HST)", stage="Reduced scope comparison"},
+]
+
+# A231/13, pp. 539–541. Two tenders received. The other 21 invitees declined.
+[items.RSD13-131]
+document = "1026074"
+date = "2014-01-31"
+title = "Newtonbrook Creek Bridge, fabrication and delivery of a 30 metre corten steel pedestrian bridge"
+posted = "2013-10-09"
+award = ["Ganawa Company Ltd.", "$93,478.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Ganawa Company Ltd.", amount="$93,478.00", status="compliant"},
+    {name="Iron Bridge Fabrication", amount="$98,000.00"},
+]
+
+# B8/13, pp. 19–21. The published tender reference contains 12. Both advertisement and
+# approval were in 2013.
+[items.RSD12-159]
+document = "1025737"
+date = "2013-03-01"
+title = "Mud Creek Reach 5 restoration, steel culvert extension"
+posted = "2013-01-09"
+award = ["Melfer Construction Inc", "$111,550.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Melfer Construction Inc", amount="$111,550.00", status="compliant"},
+    {name="2220742 Ontario Limited o/a Bronte Landscape Construction", amount="$114,200.00"},
+    {name="Dynex Construction Inc.", amount="$134,935.00"},
+    {name="TBG Landscape Inc.", amount="$166,794.16"},
+    {name="McPherson-Andrews Contracting Limited", amount="$210,488.00"},
+]
+
+# B9/13, pp. 22–24. B10/13 requests additional information on funding and leaves the approval
+# intact.
+# Additional bids from the 2012 Tender Opening book, p. 22.
+[items.RSD13-005]
+document = "1025737"
+date = "2013-03-01"
+title = "Frenchman’s Bay Harbour Entrance, east breakwater, 2,180 tonnes of 4–6 tonne armour stone"
+posted = "2013-01-11"
+award = ["Glenn Windrem Trucking", "$100,062.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Glenn Windrem Trucking", amount="$100,062.00", status="compliant"},
+    {name="C.D.R Young’s Aggregates Inc.", amount="$100,149.20"},
+    {name="Merv Johnston", amount="$108,128.00"},
+    {name="TGB Landscape", amount="115,540.00", document="426415", stage="Tender opening", header="Contract RSD13-005 (plus HST)"},
+]
+
+# B9/13, pp. 22–24. B10/13 requests additional information on funding and leaves the approval
+# intact.
+# Additional bids from the 2012 Tender Opening book, p. 22.
+# Retain the B p. 24 C.D.R price. The corresponding opening prints 98,585.80.
+[items.RSD13-008]
+document = "1025737"
+date = "2013-03-01"
+title = "Frenchman’s Bay Harbour Entrance, east breakwater, 2,020 tonnes of 0.5–2 tonne armour stone"
+posted = "2013-01-11"
+award = ["Glenn Windrem Trucking", "$96,556.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Glenn Windrem Trucking", amount="$96,556.00", status="compliant"},
+    {name="C.D.R Young’s Aggregates Inc.", amount="$98,858.80"},
+    {name="TBG Landscape Inc.", amount="$105,040.00"},
+    {name="Bot Aggregates", amount="141,400.00", document="426415", stage="Tender opening", header="Contract RSD13-008 (plus HST)"},
+    {name="B. Town Group", amount="106,656.00", document="426415", stage="Tender opening", header="Contract RSD13-008 (plus HST)"},
+    {name="Merve Johnston", amount="118,574.00", document="426415", stage="Tender opening", header="Contract RSD13-008 (plus HST)"},
+]
+
+# B11/13, pp. 24–27. CEO approval date on p. 25. Three actual quotes on p. 27. V5000
+# identifies the vessel.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1025737&dbid=0#page=24"]
+document = "1025737"
+date = "2013-02-08"
+title = "Refinishing the research vessel Aqualab, equipment V5000"
+award = ["Bristol Marine", "$12,335.34"]
+stage = "Quotation submissions"
+header = "Total cost (plus HST)"
+bids = [
+    {name="Bristol Marine", amount="$12,335.34"},
+    {name="Heritage Marine", amount="$10,460.00"},
+    {name="Henley Boats", amount="$19,800.00"},
+]
+
+# B31/13, pp. 87–89. Two teams proposed from 14 invited. The motion names the lead of the
+# successful consulting team.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1025737&dbid=0#page=87"]
+document = "1025737"
+date = "2013-04-12"
+title = "Burnhamthorpe Sustainable Neighbourhood Retrofit Action Plan, phases 2 and 3"
+award = ["Dillon Consulting", "$149,844"]
+stage = "Proposal submissions"
+header = "Bid (plus HST)"
+bids = [
+    {name="Dillon Consulting with urbanMetrics", amount="$149,844", status="compliant"},
+    {name="Lura Consulting and Schollen & Company with BRE and TMIG", amount="$149,935"},
+]
+
+# B34/13, pp. 94–96. Five separately assessed offers in column order and “Meets Requirements”
+# results. The approval includes the $4,300 bin. T p. 4 shows only one price per dealer under
+# FM2013-2.
+[items.FM2013-02]
+document = "1025737"
+date = "2013-04-12"
+title = "Acquisition of a medium duty truck"
+closed = "2013-02-22"
+award = ["Tallman Truck Centre", "$121,000.00"]
+header = "Bidding price, multi-purpose bin shown separately"
+hst_unspecified = true
+bids = [
+    {name="Tallman Truck Center (International)", amount="$116,700.00", status="compliant", lot="22,000 lbs lifting capacity, column 1"},
+    {name="Sherway Ford Trucks", amount="$111,089.00", status="compliant", lot="22,000 lbs lifting capacity, column 2"},
+    {name="Tallman Truck Center (International)", amount="$103,390.00", status="non_compliant", lot="16,000 lbs lifting capacity, column 3"},
+    {name="Sherway Ford Trucks", amount="$105,629.00", status="non_compliant", lot="18,000 lbs lifting capacity, column 4"},
+    {name="Woodbine Truck Center (International)", amount="$113,728.00", status="non_compliant", lot="18,000 lbs lifting capacity, column 5"},
+]
+
+# B35/13, pp. 96–98. Reviewed rates and disqualifications on B p. 98. T p. 6 differs on names
+# and prices. No duplicate opening rows or substitution of annual ceiling for rate.
+[items.RSD13-036]
+document = "1025737"
+date = "2013-04-12"
+title = "Rental of an operated hydraulic backhoe with six-way dozing capabilities"
+award = ["Valefield Contracting Incorporated", "$140,000.00"]
+header = "Hourly rates (plus HST)"
+bids = [
+    {name="TMI Contracting and Equipment Rentals", status="disqualified"},
+    {name="TBG Landscape Incorporated", status="disqualified"},
+    {name="Valefield Contracting Incorporated", amount="$89.00", status="compliant"},
+    {name="Elirpa Construction & Materials", amount="$110.00"},
+    {name="Fischer Excavating and Grading", amount="$135.00"},
+    {name="Sierra Excavating Inc.", amount="$140.00"},
+]
+
+# B37/13, pp. 101–104. CEO approval on p. 101. Preserve the decision and table names
+# independently. Two quotes, plus two explicit no-bids.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1025737&dbid=0#page=101"]
+document = "1025737"
+date = "2013-03-21"
+title = "Bob Hunter Memorial Park, production and installation of 15 interpretive signs"
+award = ["Fontasy Sign and Display Inc.", "$16,425.00"]
+stage = "Quotation submissions"
+header = "Sign cost plus installation fee (plus HST)"
+bids = [
+    {name="Fontasy Sign & Design Inc", amount="$16,425.00"},
+    {name="City of Toronto Parks Department", amount="$4,125.00", header="Sign cost only (plus HST), no installation outside Toronto"},
+]
+
+# B61/13, pp. 203–204. Nine passed. PMO13-04 closed May 23. Seven tenders were opened May 24.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1025737&dbid=0#page=204"]
+document = "1025737"
+title = "RFPQ – Swan Lake Residence retrofit and renovation, general contractors for PMO13-04"
+posted = "2013-04-10"
+closed = "2013-04-24"
+stage = "Prequalification passed"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Ameresco Canada Inc."},
+    {name="Berkim Construction Inc."},
+    {name="P&C General Contracting"},
+    {name="Pre-Eng Construction Ltd."},
+    {name="Silver Birch Contracting Ltd."},
+    {name="Steelcore Construction Ltd."},
+    {name="Struct-Con Construction Ltd."},
+    {name="Vema Corp"},
+    {name="W.S. Morgan Construction Ltd."},
+]
+
+# B76/13, pp. 284–287. B p. 286 totals include mobilization, dredging and disposal. T p. 15
+# lists figures before disposal. A131/13, p. 326 records receipt.
+[items.RSD13-084]
+document = "1025737"
+date = "2013-07-05"
+title = "Bluffer’s Park entrance channel maintenance dredging"
+posted = "2013-06-12"
+award = ["Galcon Marine Ltd.", "$151,750.00"]
+header = "Total (plus HST)"
+bids = [
+    {name="Galcon Marine Limited", amount="$151,750.00", status="compliant"},
+    {name="Catalina Excavating Ltd.", amount="$163,400.00"},
+    {name="Dean Construction Ltd.", amount="$276,248.00"},
+]
+
+# B92/13, pp. 334–336. B p. 336 gives the reference and comparison. T p. 18 has different
+# totals in its unnumbered opening. A150/13, p. 381 records receipt.
+[items.RSD13-091]
+document = "1025737"
+date = "2013-08-09"
+title = "Black Creek Pioneer Village Visitor Centre emergency generator installation"
+posted = "2013-06-26"
+award = ["Superior Boiler Works and Welding Ltd.", "$277,967.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Superior Boiler Works & Welding Ltd.", amount="$277,967.00", status="compliant"},
+    {name="Ferguson Electrical", amount="$314,700.00"},
+    {name="Platinum Electrical Contractors", amount="$358,750.00"},
+    {name="Dilisado Enterprises", amount="$489,000.00"},
+    {name="Kenstruct Limited", amount="$815,500.00"},
+]
+
+# B109/13, pp. 395–397. Emergency preferred source. The RFP for the other properties was
+# separate.
+[items.RSD13-116]
+document = "1025737"
+date = "2013-09-13"
+title = "Detailed slope stability and erosion risk assessment for three critical properties, Toronto"
+award = ["Terraprobe Inc.", "$55,570.00"]
+
+# B125/13, pp. 482–483.
+[items.RSD13-117]
+document = "1025737"
+date = "2013-10-04"
+title = "Oak Ridges Corridor Conservation Reserve East Spine Trail phase 1, 5,800 tonnes of 19mm granular A"
+posted = "2013-09-04"
+award = ["Brock Aggregates Inc.", "$100,050.00"]
+stage = "Quotation submissions"
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Brock Aggregates Inc.", amount="$100,050.00", status="compliant"},
+    {name="Glenn Windrem Trucking", amount="$112,346.00"},
+    {name="James Dick", amount="$112,346.00"},
+    {name="Lafarge North America", amount="$102,950.00"},
+    {name="Miller Paving", amount="$114,550.00"},
+    {name="Strada Aggregates", amount="$107,300.00"},
+    {name="Vicdom Sand & Gravel", amount="$130,790.00"},
+]
+
+# B153/13, pp. 596–598.
+[items.RSD13-148]
+document = "1025737"
+date = "2013-12-13"
+title = "Boyd Conservation Area parking lot construction"
+award = ["Four Seasons Site Development", "$94,102.50"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Four Seasons Site Development", amount="$94,102.50", status="compliant"},
+    {name="Appco Paving", amount="$99,369.25"},
+    {name="Pacific Paving", amount="$100,000.00"},
+    {name="Serve Construction", amount="$112,087.50"},
+    {name="Sierra Excavating", amount="$122,421.00"},
+    {name="Loc-pave Construction", amount="$217,000.00"},
+]
+
+# B171/13, pp. 686–687. The carried motion prints $162,472.50.00. The table and
+# recommendation say $162,472.50.
+[items.RSD13-158]
+document = "1025737"
+date = "2014-01-17"
+title = "Black Creek channel maintenance, disposal of 4,000 tonnes of stockpiled soils"
+posted = "2013-12-06"
+award = ["Iron Trio Inc.", "$162,472.50.00"]
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Iron Trio", amount="$162,472.50", status="compliant"},
+    {name="Four Seasons Site Development", amount="$165,000.00"},
+    {name="Edgeway Paving Ltd.", amount="$167,000.00"},
+    {name="Road-Ex Contracting Ltd.", amount="$168,390.00"},
+    {name="Ground Force Environmental Inc.", amount="$170,130.00"},
+    {name="York Excavating", amount="$183,431.00"},
+    {name="Metric", amount="$242,000.00"},
+]
+
+# The 2012 Tender Opening book ends with a February 1, 2013 meeting. Page 22 gives
+# nine east breakwater columns. The 2013 award reports repeat three entries each on
+# five contracts. Use their reviewed figures once, then add only the remaining offers.
+
+# 2012 Tender Opening book, p. 22. A p. 585 reports only three complete bids.
+[items.RSD13-007]
+document = "426415"
+title = "Frenchman’s Bay Harbour Entrance, east breakwater, supply and delivery of aggregates"
+stage = "Tender opening"
+header = "Contract RSD13-007 (plus HST)"
+bids = [
+    {name="CDR Young", amount="34,455.00"},
+    {name="Glenn Windrem", amount="35,212.50"},
+    {name="JC Rock", amount="35,250.00"},
+    {name="Miller Paving", amount="39,300.00"},
+    {name="TGB Landscape", amount="39,000.00"},
+    {name="B. Town Group", amount="36,600.00"},
+    {name="Merve Johnston", amount="37,200.00"},
+]
+
+# 2012 Tender Opening book, p. 22. A p. 585 reports only three complete bids.
+[items.RSD13-009]
+document = "426415"
+title = "Frenchman’s Bay Harbour Entrance, east breakwater, supply and delivery of aggregates"
+stage = "Tender opening"
+header = "Contract RSD13-009 (plus HST)"
+bids = [
+    {name="CDR Young", amount="36,292.60"},
+    {name="Glenn Windrem", amount="36,340.00"},
+    {name="Miller Paving", amount="41,396.00"},
+    {name="TGB Landscape", amount="43,450.00"},
+    {name="Bot Aggregates", amount="67,150.00"},
+    {name="B. Town Group", amount="42,502.00"},
+    {name="Merve Johnston", amount="42,028.00"},
+]
+
+# 2012 Tender Opening book, p. 22.
+[items.RSD13-010]
+document = "426415"
+title = "Frenchman’s Bay Harbour Entrance, east breakwater, supply and delivery of aggregates"
+stage = "Tender opening"
+header = "Contract RSD13-010 (plus HST)"
+bids = [
+    {name="CDR Young", amount="4,350.00"},
+    {name="Glenn Windrem", amount="3,693.75"},
+    {name="TGB Landscape", amount="4,125.00"},
+    {name="Bot Aggregates", amount="5,625.00"},
+    {name="Merve Johnston", amount="4,515.00"},
+]
+
+# 2012 Tender Opening book, p. 22.
+[items.RSD13-013]
+document = "426415"
+title = "Frenchman’s Bay Harbour Entrance, east breakwater, supply and delivery of aggregates"
+stage = "Tender opening"
+header = "Contract RSD13-013 (plus HST)"
+bids = [
+    {name="Brock Aggregates", amount="6,923.00"},
+    {name="CDR Young", amount="7,980.00"},
+    {name="Glenn Windrem", amount="6,400.75"},
+    {name="Miller Paving", amount="10,010.00"},
+    {name="TGB Landscape", amount="6,600.50"},
+    {name="Strada Aggregates", amount="11,235.00"},
+    {name="Bot Aggregates", amount="16,125.00"},
+    {name="Coco Aggregates Inc.", amount="11,109.00"},
+]
+
+# 2012 Tender Opening book, p. 20, February 1, 2013. A p. 585 reports ten quotes for
+# cleaning and washroom supplies and three contracts based on the lowest product bids.
+# Quote totals are for the whole list. The three ceilings exclude 10% contingency.
+[items.TRCA-CS-01]
+document = "1026074"
+bid_document = "426415"
+title = "Supply and delivery of cleaning supplies"
+award_date_unreported = true
+lot_awards = [
+    {lot="Contract #1", name="Quick Maccallum", amount="14,552.55"},
+    {lot="Contract #2", name="Mister Chemical", amount="24,110.52"},
+    {lot="Contract #3", name="Flexo", amount="11,625.00"},
+]
+stage = "Quotation submissions"
+header = "Total quote (plus HST)"
+bids = [
+    {name="Quick MacCallum", amount="81,429.85"},
+    {name="Mr. Chemical", amount="78,435.15"},
+    {name="Rally Distributors", amount="114,001.00"},
+    {name="Staples Advantage", amount="162,520.85"},
+    {name="Swish", amount="106,147.40"},
+    {name="Flexo Products Ltd.", amount="94,638.20"},
+    {name="Apex Sanitation Products Ltd.", amount="69,508.50"},
+    {name="Ergonomical Equipment and Supplies", amount="44,141.25"},
+    {name="Canadian Maintenance and Safety", amount="108,448.25"},
+    {name="Lyreco (Canada) Inc.", amount="228,728.90"},
+]

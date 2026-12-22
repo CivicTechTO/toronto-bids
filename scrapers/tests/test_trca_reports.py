@@ -42,6 +42,210 @@ def test_meeting_detail_urls_from_calendar_json():
     assert any("82fa331c-e7cb-4e9a-87e2-093a1a51899f" in u for u in urls)
 
 
+def test_calendar_minutes_archived_once_without_becoming_another_extraction(conn, monkeypatch, tmp_path):
+    from toronto_bids.extraction import CORPORA
+
+    monkeypatch.setattr(config, "TRCA_ESCRIBE_YEARS", [2026])
+    monkeypatch.setattr(config, "TRCA_REPORTS_DIR", tmp_path)
+    monkeypatch.setattr(trca, "_pdftotext", lambda _: "Signed minutes")
+    minutes = "/FileStream.ashx?DocumentId=21107"
+    held = FILESTREAM_BASE + "18503"
+    conn.execute("INSERT INTO background_pdf(url,kind,sha256) VALUES (?, 'agency_board','held')", (held,))
+    conn.commit()
+    calls = []
+
+    class Http:
+        def post_json(self, *args, **kwargs):
+            return {"d": [
+                {"MeetingDocumentLink": [
+                    {"Type": "PostMinutes", "Format": ".pdf", "Url": minutes},
+                    {"Type": "PostMinutes", "Format": ".pdf", "Url": "/FileStream.ashx?DocumentId=18503"},
+                    {"Type": "PostMinutes", "Format": "HTML", "Url": "/Meeting.aspx?Id=other"},
+                    {"Type": "Agenda", "Format": ".pdf", "Url": "/FileStream.ashx?DocumentId=21068"},
+                    {"Type": "MinutesWithAttachments", "Format": ".pdf", "Url": "/FileStream.ashx?DocumentId=21109"},
+                ]},
+                {"ID": "later", "HasAgenda": True},
+            ]}
+
+        def get_text(self, url):
+            # Subsequent agenda links the earlier minutes using different URL casing.
+            return '<a href="filestream.ashx?DocumentId=21107">Minutes</a>' if calls else ""
+
+        def get_bytes(self, url):
+            calls.append(url)
+            return PDF
+
+    assert trca.download_reports(conn, Http()) == 1
+    assert trca.download_reports(conn, Http()) == 0
+    assert calls == [BASE + minutes.lstrip("/")]
+    rows = conn.execute("SELECT url,kind,text FROM background_pdf ORDER BY id").fetchall()
+    assert [tuple(r) for r in rows] == [(held, "agency_board", None), (calls[0], "trca_minutes", "Signed minutes")]
+    assert [r[0] for r in conn.execute(f"SELECT url FROM background_pdf WHERE {CORPORA['trca']}")] == [held]
+
+
+def test_only_bundled_minutes_are_preserved_outside_extraction(conn, monkeypatch, tmp_path):
+    from toronto_bids.extraction import CORPORA
+
+    monkeypatch.setattr(config, "TRCA_ESCRIBE_YEARS", [2022])
+    monkeypatch.setattr(config, "TRCA_REPORTS_DIR", tmp_path)
+    monkeypatch.setattr(trca, "_pdftotext", lambda _: "Minutes of March 25")
+    downloads = []
+
+    def packet(url):
+        return {"Type": "MinutesWithAttachments", "Format": ".pdf", "Url": url}
+
+    class Http:
+        def post_json(self, url, json):
+            return {"d": [
+                {"MeetingDocumentLink": [
+                    packet("/FileStream.ashx?DocumentId=8700"),
+                    {"Type": "PostMinutes", "Format": "HTML", "Url": "/Meeting.aspx?Id=meeting"},
+                ]},
+                {"MeetingDocumentLink": [packet("/FileStream.ashx?DocumentId=8124")]},
+                {"MeetingDocumentLink": [packet("https://other.example/FileStream.ashx?DocumentId=12")]},
+                {"ID": "next", "HasAgenda": True},
+            ]}
+
+        def get_text(self, url):
+            # The January packet is already linked as an agenda item.
+            return '<a href="filestream.ashx?DocumentId=8124">Previous minutes</a>'
+
+        def get_bytes(self, url):
+            downloads.append(url)
+            return PDF
+
+    failures = []
+    assert trca.download_reports(conn, Http(), failures=failures) == 2
+    assert trca.download_reports(conn, Http()) == 0
+    assert len(failures) == 1 and "invalid minutes link" in failures[0][1]
+    march = BASE + "FileStream.ashx?DocumentId=8700"
+    january = FILESTREAM_BASE + "8124"
+    assert sorted(downloads) == sorted([january, march])
+    assert dict(conn.execute("SELECT url,kind FROM background_pdf")) == {
+        january: "agency_board", march: "trca_minutes",
+    }
+    assert [r[0] for r in conn.execute(f"SELECT url FROM background_pdf WHERE {CORPORA['trca']}")] == [january]
+
+
+def test_minutes_archive_late_attachments_by_meeting_item_and_version(conn, monkeypatch, tmp_path):
+    from toronto_bids.extraction import CORPORA
+
+    assert 2027 in config.TRCA_ESCRIBE_YEARS
+    monkeypatch.setattr(config, "TRCA_ESCRIBE_YEARS", [2027])
+    monkeypatch.setattr(config, "TRCA_REPORTS_DIR", tmp_path)
+    monkeypatch.setattr(trca, "_pdftotext", lambda _: "Public presentation")
+
+    def attachment(doc, item, name="Presentation.pdf"):
+        return (f'<div class="AgendaItemAttachment AgendaItemAttachment{item}">'
+                '<span class="Sequence">1.</span>'
+                f'<a href="filestream.ashx?DocumentId={doc}"><span>{name}</span></a></div>')
+
+    class Http:
+        version = 501
+        pages = 0
+        downloads = []
+
+        def post_json(self, url, json):
+            assert json == {"calendarStartDate": "2027-01-01", "calendarEndDate": "2027-12-31"}
+            return {"d": [{"ID": "meeting", "HasAgenda": True, "MeetingDocumentLink": [
+                {"Type": "PostMinutes", "Format": ".pdf", "Url": f"/FileStream.ashx?DocumentId={self.version}"},
+                {"Type": "PostMinutes", "Format": "HTML",
+                 "Url": "/Meeting.aspx?Id=meeting&Agenda=PostMinutes&lang=English"},
+            ]}]}
+
+        def get_text(self, url):
+            if "Agenda=Agenda" in url:
+                return attachment(100, 5)
+            self.pages += 1
+            return (attachment(101, 5)  # Same item and position, eSCRIBE generated a new ID.
+                    + attachment(102, 6)  # Same filename, different agenda item.
+                    + attachment(103, 7, "Late slides.pdf") * 2  # Repeated for mobile.
+                    + '<a href="filestream.ashx?DocumentId=104">earlier report</a>'
+                    + '<img src="filestream.ashx?DocumentId=105">'
+                    + (attachment(106, 8) if self.version == 502 else ""))
+
+        def get_bytes(self, url):
+            self.downloads.append(int(url.split("=")[-1]))
+            return PDF
+
+    http = Http()
+    assert trca.download_reports(conn, http) == 4
+    assert sorted(http.downloads) == [100, 102, 103, 501]
+    assert trca.download_reports(conn, http) == 0
+    assert http.pages == 1 and len(http.downloads) == 4
+    http.version = 502
+    assert trca.download_reports(conn, http) == 2
+    assert http.pages == 2 and sorted(http.downloads[-2:]) == [106, 502]
+    assert conn.execute("SELECT COUNT(*) FROM background_pdf WHERE kind='trca_minutes_attachment'").fetchone()[0] == 3
+    assert [r[0] for r in conn.execute(f"SELECT url FROM background_pdf WHERE {CORPORA['trca']}")] == [
+        FILESTREAM_BASE + "100",
+    ]
+
+
+def test_unbundled_minutes_retry_bad_pages_without_requesting_off_site_links(conn, monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "TRCA_ESCRIBE_YEARS", [2026])
+    monkeypatch.setattr(config, "TRCA_REPORTS_DIR", tmp_path)
+    monkeypatch.setattr(trca, "_pdftotext", lambda _: "Minutes")
+    responses = iter([
+        "<!-- unavailable -->",
+        "<html>Verifying your browser</html>",
+        '<a href="https://other.example/FileStream.ashx?DocumentId=9999">Other.pdf</a>',
+        '<a href="FileStream.ashx?DocumentId=21119">Presentation.pdf</a>',
+    ])
+
+    class Http:
+        def post_json(self, url, json):
+            return {"d": [{"ID": "alliance", "HasAgenda": False, "MeetingDocumentLink": [
+                {"Type": "PostMinutes", "Format": ".pdf", "Url": "/FileStream.ashx?DocumentId=21126"},
+                {"Type": "PostMinutes", "Format": "HTML",
+                 "Url": "/Meeting.aspx?Id=alliance&Agenda=PostMinutes&lang=English"},
+            ]}]}
+
+        def get_text(self, url):
+            assert url == BASE + "Meeting.aspx?Id=alliance&Agenda=PostMinutes&lang=English"
+            return next(responses)
+
+        def get_bytes(self, url):
+            assert url in {BASE + f"FileStream.ashx?DocumentId={n}" for n in (21119, 21126)}
+            return PDF
+
+    for count in (1, 0, 0):
+        failures = []
+        assert trca.download_reports(conn, Http(), failures=failures) == count
+        assert len(failures) == 1 and "minutes attachments" in failures[0][1]
+        assert not (tmp_path / "post_minutes/21126.html").is_file()
+    assert trca.download_reports(conn, Http()) == 1
+    assert trca.download_reports(conn, Http()) == 0
+
+
+def test_agenda_link_wins_over_calendar_link_on_a_first_download(conn, monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "TRCA_ESCRIBE_YEARS", [2025, 2026])
+    monkeypatch.setattr(config, "TRCA_REPORTS_DIR", tmp_path)
+    monkeypatch.setattr(trca, "_pdftotext", lambda _: "Minutes included in agenda")
+    failures = []
+
+    class Http:
+        def post_json(self, url, json):
+            if json["calendarStartDate"].startswith("2025"):
+                return {"d": [{"MeetingDocumentLink": [
+                    {"Type": "PostMinutes", "Format": ".pdf", "Url": "/FileStream.ashx?DocumentId=18503"},
+                    {"Type": "PostMinutes", "Format": ".pdf",
+                     "Url": "https://other.example/FileStream.ashx?DocumentId=1"},
+                ]}]}
+            return {"d": [{"ID": "later", "HasAgenda": True}]}
+
+        def get_text(self, url):
+            return '<a href="filestream.ashx?DocumentId=18503">Minutes</a>'
+
+        def get_bytes(self, url):
+            assert url == FILESTREAM_BASE + "18503"
+            return PDF
+
+    assert trca.download_reports(conn, Http(), failures=failures) == 1
+    assert len(failures) == 1 and "invalid minutes link" in failures[0][1]
+    assert [r[0] for r in conn.execute("SELECT kind FROM background_pdf")] == ["agency_board"]
+
+
 def test_a_stylesheet_and_logo_served_through_filestream_are_not_documents():
     html = _read("trca_escribe_meeting_assets.html")
     docs = escribe_document_urls(html)

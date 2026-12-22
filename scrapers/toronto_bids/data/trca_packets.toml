@@ -1,0 +1,84 @@
+# PDFs listed as MinutesWithAttachments without a PostMinutes PDF, absent
+# from the 2026-12-18 release. Use the calendar date and meeting ID to
+# distinguish the sitting from previous minutes bound into the same file.
+
+[[packet]]
+id = 5099
+day = "2019-09-06"
+meeting = "7752053a-2c41-4f05-8d7f-1cf4988650ea"
+body = "Executive Committee"
+pages = 135
+size = 14239723
+sha256 = "769de463fcc1fdd8a2a19044ecd118dacc8af7c252b54a4dc08d46a1ab8ba1f9"
+
+[[packet]]
+id = 5978
+day = "2020-01-24"
+meeting = "7ee28ebe-c856-4363-adbe-293c20e58922"
+body = "Board of Directors"
+pages = 132
+size = 20566229
+sha256 = "85c6625e016bc6696fd050f693c9fac36492cd5214c183e7be3d928a5faad033"
+
+[[packet]]
+id = 5556
+day = "2020-02-07"
+meeting = "575434bc-380b-4f7c-88f6-bb7910870e7c"
+body = "Executive Committee"
+pages = 62
+size = 3270361
+sha256 = "a68c039b78fc1f8d886e1d856cfe94d62e24ef60c008c4ff5020b34bd39f7aa8"
+
+[[packet]]
+id = 5979
+day = "2020-05-22"
+meeting = "272d60be-8895-44c8-832f-d9cb7d09b563"
+body = "Board of Directors"
+pages = 66
+size = 8142223
+sha256 = "58e6b2df2b8cd4d92596aea82032234208a1a29e2a0c046ecb6322b8179495db"
+
+[[packet]]
+id = 6402
+day = "2020-09-25"
+meeting = "4da62b3d-22f1-4da0-9ecf-79f28ba6aba4"
+body = "Board of Directors"
+pages = 577
+size = 90993943
+sha256 = "357608ea5f83ed81e89cfc31c535a7bd0f9a9e99d502f975478626c81beca1bf"
+
+[[packet]]
+id = 6637
+day = "2020-11-30"
+meeting = "192ee263-5ff5-443f-a5ac-c0dfa9474c5e"
+body = "Outdoor Education Task Force"
+pages = 25
+size = 2607978
+sha256 = "d965e06e66512b30ad6c9e9cc6f4812777ae784079a4db5a874ecc46546559e7"
+
+[[packet]]
+id = 7328
+day = "2021-04-30"
+meeting = "41440009-6552-44ed-9e77-7b3d02bcac70"
+body = "Toronto and Region Source Protection Authority"
+pages = 17
+size = 3213146
+sha256 = "111451fcc8be679c9a7fe33170594e365068603719b175a9430ee1b104f9c07f"
+
+[[packet]]
+id = 8560
+day = "2021-09-21"
+meeting = "484bf8a5-bf7c-4f40-a7db-819417c598c6"
+body = "Partners in Project Green Executive Management Committee - Leadership Activities"
+pages = 8
+size = 1734282
+sha256 = "1ee521f71991a777bb54ec056a6ab4c068b7bb5711eb6ce1614d240c87be7f07"
+
+[[packet]]
+id = 8700
+day = "2022-03-25"
+meeting = "ba6e6242-f1c0-42e9-b863-60dcc717a0d4"
+body = "Board of Directors"
+pages = 133
+size = 18265499
+sha256 = "7db4f08cf80f833bad450688b476515611d1072790e42f62688add1b73604b85"

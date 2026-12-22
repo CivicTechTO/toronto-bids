@@ -1,0 +1,587 @@
+# TRCA prequalification submissions in printed order. Pages count from the start of each PDF.
+# The first report is the source of the applications. Additional reports repeat the tender.
+# Reports give URL, file SHA-256, one-based contract position, extracted reference, issue and closing dates.
+# Keep the submitted application distinct from invitation, disqualification and pricing at tender.
+
+[[competition]]
+ref = "10021138"
+title = "Construction of the East and Central Breakwaters as part of the Ashbridge’s Bay Treatment Plant Landform Project"
+previous_title = "REQUEST FOR TENDER FOR ASHBRIDGES BAY TREATMENT PLANT LANDFORM PROJECT – CONSTRUCTION OF EAST AND CENTRAL BREAKWATERS RFT No. 10021138"
+pages = [1, 3, 4]
+kind = "RFPQ"
+posted = "2019-03-07"
+tender_posted = "2019-05-22"
+tender_closed = "2019-06-21"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=4890", "67f89c585d5b9d3a92ec5fe26f25c9fe60953229bbf3a4668d5db2a73bac19ec", 1, "RFT No. 10021138", "2019-05-22", "2019-06-21"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4926", "8d216c72616a446eaae48fc1fc30a36ced4e76de23e22816272415d012f8ea70", 1, "RFT No. 10021138", "2019-03-07", "2019-06-21"],
+]
+applicants = [
+    ["Atlantis Marine Construction Canada Inc.", "passed"],
+    ["Clearway Construction Inc.", "not_stated"],
+    ["CSL Group", "not_stated"],
+    ["Dean Construction Company Ltd.", "passed"],
+    ["Doornekamp Construction Ltd.", "passed"],
+    ["EBC Inc.", "not_stated"],
+    ["EllisDon Civil Ltd.", "passed"],
+    ["Galcon Marine Ltd.", "passed"],
+    ["Graham Construction and engineering LP", "passed"],
+    ["McNally Construction Inc.", "passed"],
+    ["Metric Contracting Services Corp.", "passed"],
+]
+
+[[competition]]
+ref = "10009279"
+title = "Supply and installation of three pedestrian bridges and connecting asphalt trail for Phase 1 of the Upper Highland Creek Pan Am Path Connection Project"
+previous_title = "Upper Highland Creek at Ellesmere Road – Pan Am Path Connection Project (Phase 1): supply and installation of three pedestrian bridges and connecting asphalt trail"
+pages = [23, 24, 25]
+kind = "RFPQ"
+posted = "2018-10-17"
+closed = "2018-10-31"
+tender_posted = "2019-05-13"
+tender_closed = "2019-06-05"
+reports = [
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4926", "8d216c72616a446eaae48fc1fc30a36ced4e76de23e22816272415d012f8ea70", 3, "RFT No. 10009279", "2018-10-17", "2019-06-05"],
+]
+applicants = [
+    ["2220742 Ontario Ltd. o/a Bronte Construction", "passed"],
+    ["Brennan Paving & Construction Ltd.", "disqualified"],
+    ["CSL Group Ltd.", "disqualified"],
+    ["Dagmar Construction Inc.", "passed"],
+    ["Dynex Construction Inc.", "disqualified"],
+    ["Grascan Construction Ltd.", "passed"],
+    ["Hawkins Contracting Services", "passed"],
+    ["Marbridge Construction Ltd.", "passed"],
+    ["McPherson-Andrews Contracting Ltd.", "passed"],
+    ["Midome Construction Services Ltd.", "disqualified"],
+    ["TDI International AG Inc. dba Eco Blue Systems", "passed"],
+]
+
+[[competition]]
+ref = "10020533"
+title = "Beaucourt Road (12-30) Major Maintenance Project construction services"
+previous_title = "REQUEST FOR TENDER FOR CONSTRUCTION SERVICES FOR BEAUCOURT ROAD (12-30) MAJOR MAINTENANCE PROJECT RFT No. 10020533"
+pages = [1, 2, 3]
+kind = "RFPQ"
+posted = "2019-05-08"
+closed = "2019-05-24"
+tender_posted = "2019-07-31"
+tender_closed = "2019-08-14"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=4952", "05e35046177fd9984ecc5ea22daa2f270a04dc4601a8677ac60fea3d7e68e5de", 1, "RFT No. 10020533", "2019-05-08", "2019-08-14"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=4996", "9c0f7ca5284788e6dfabd8fbbddbc14ed0ca04b5c01bdaf245a35d3d189c7bd5", 2, "RFT No. 10020533", "2019-07-31", "2019-08-14"],
+]
+applicants = [
+    ["2220742 Ontario Ltd. o/a Bronte Construction", "passed"],
+    ["560789 Ontario Ltd. o/a R&M Construction", "passed"],
+    ["614128 Ontario Ltd. o/a Trisan Construction", "passed"],
+    ["CSL Group Ltd.", "passed"],
+    ["Dynex Construction Inc.", "passed"],
+]
+
+[[competition]]
+ref = "10021850"
+title = "Don Mills Access Trail – Unit Paving and Concrete Works"
+previous_title = "REQUEST FOR TENDER FOR UNIT PAVING AND CONCRETE WORKS AT DON MILLS ACCESS TRAIL RFT No. 10021850"
+pages = [1, 2, 3]
+kind = "RFPQ"
+posted = "2019-08-13"
+closed = "2019-08-21"
+tender_closed = "2019-09-13"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=5063", "7473b52eb39b5271c5485ca4ce25c42e9c04467269a29b9e939d69e3a023f8e6", 1, "10021850", "2019-08-13", "2019-09-13"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5104", "535ecfc913004ff45da5029d45e8dd01e22536eb1e370b8bbf7e24f61b599840", 3, "RFT No. 10021850", "2019-08-13", "2019-09-13"],
+]
+applicants = [
+    ["CSL Group Ltd.", "passed"],
+    ["Dufferin Construction Company", "passed"],
+    ["Forest Ridge Landscaping Inc.", "not_stated"],
+]
+
+[[competition]]
+ref = "10033095"
+title = "Palace Pier Court Headland Maintenance Project"
+previous_title = "REQUEST FOR TENDER FOR CONSTRUCTION SERVICES FOR PALACE PIER COURT HEADLAND MAINTENANCE PROJECT RFT No. 10033095"
+pages = [1, 2, 3]
+kind = "RFPQ"
+posted = "2020-03-05"
+closed = "2020-03-25"
+tender_posted = "2020-04-27"
+tender_closed = "2020-05-12"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=5885", "f9755174d07658ee3c95b374563a81da3f239032249c5ffb7c58590645032610", 1, "RFT No. 10033095", "2020-03-05", "2020-05-12"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5924", "184def7d2af62b39400d4e4a9d9644a80543bf9a79cc05061c753d07c8125906", 4, "10033095", "2020-03-05", "2020-05-12"],
+]
+applicants = [
+    ["1269016 Ontario Ltd. o/a Superior Disposal Excavating and Demolition", "non_compliant"],
+    ["2220742 Ontario Ltd. o/a Bronte Construction", "non_compliant"],
+    ["560789 Ontario Ltd. o/a R&M Construction", "passed"],
+    ["Atlantis Marine Construction Canada Inc.", "non_compliant"],
+    ["Cambridge Landscaping & Construction Ltd.", "non_compliant"],
+    ["CSL Group Ltd.", "non_compliant"],
+    ["Dynex Construction Inc.", "passed"],
+    ["Esposito Bros. Construction Ltd.", "non_compliant"],
+    ["Forest Ridge Landscaping Inc.", "non_compliant"],
+    ["Galcon Marine Ltd.", "passed"],
+    ["Midome Construction Services Ltd.", "non_compliant"],
+]
+
+[[competition]]
+ref = "10035353"
+title = "Lambton Woods Pedestrian Bridge Replacement Project"
+previous_title = "REQUEST FOR TENDER FOR THE LAMBTON WOODS PEDESTRIAN BRIDGE REPACEMENT PROJECT RFT No. 10035353"
+pages = [1, 2, 3, 4]
+kind = "RFPQ"
+posted = "2020-11-25"
+closed = "2020-12-15"
+tender_posted = "2021-02-08"
+tender_closed = "2021-02-22"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6928", "dac3a7d50b3c76fa33f4d9ba5f5a3c7402414e6beb260e8a0f1967c47d507c9e", 1, "RFT No. 10035353", "2020-11-25", "2021-02-22"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7021", "8b8793ac3ad7d576424bf6f28fed40f90fe5cf6930b56587a282829c53e7b196", 3, "10035353", "2020-11-25", "2021-02-22"],
+]
+applicants = [
+    ["Alcan Valley Construction Group Inc.", "not_stated"],
+    ["Arenes Construction Ltd.", "not_stated"],
+    ["Bronte Construction", "passed"],
+    ["Canada Construction Limited", "passed"],
+    ["Clearwater Structures Inc- MSS Inc", "passed"],
+    ["CSL Group Ltd.", "passed"],
+    ["Dagmar Construction Inc.", "passed"],
+    ["Dynex Construction Inc.", "passed"],
+    ["Ferdom Construction", "passed"],
+    ["Hawkins Contracting Services Ltd.", "passed"],
+    ["Loc-Pave Construction", "passed"],
+    ["McPherson-Andrews Contracting Limited", "passed"],
+    ["Melfer Construction Inc.", "not_stated"],
+    ["Metric Contracting Services Corporation", "passed"],
+    ["R & M Construction", "passed"],
+]
+
+[[competition]]
+ref = "10035559"
+title = "Fabrication and installation of two pedestrian bridges, helical pile boardwalk approaches and ramps - Claireville North Multi-Use Trail Project"
+previous_title = "REQUEST FOR TENDER FOR THE FABRICATION AND INSTALLATION OF TWO PEDESTRIAN BRIDGES, HELICAL PILE BOARDWALK APPROACHES AND RAMPS - CLAIREVILLE NORTH MULTI-USE TRAIL PROJECT RFT No. 10035559"
+pages = [1, 3, 4]
+kind = "RFPQ"
+posted = "2021-02-11"
+closed = "2021-02-26"
+tender_posted = "2021-03-25"
+tender_closed = "2021-04-21"
+barred = ["Dynex Construction Inc.", "Loc-Pave Construction"]
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7289", "582f0bb4c0538e1787228016480bb912b8722e811c453269b4ae6e0ec30a06d1", 1, "RFT No. 10035559", "2021-02-11", "2021-04-21"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7329", "fe19ee4a487bdcfd313d5838feb90151c0753a9850bd53484f8151516f083385", 1, "10035559", "2021-02-11", "2021-04-21"],
+]
+applicants = [
+    ["Bronte Construction", "passed"],
+    ["Canada Construction Limited", "passed"],
+    ["CSL Group Ltd.", "passed"],
+    ["Dynex Construction Inc.", "passed"],
+    ["Enscon Ltd.", "disqualified"],
+    ["Ferdom Construction", "disqualified"],
+    ["Loc-Pave Construction", "passed"],
+    ["McPherson-Andrews Contracting Limited", "passed"],
+    ["Metric Contracting Services Corporation", "passed"],
+    ["Urgiles Brothers Excavating Inc.", "disqualified"],
+]
+
+[[competition]]
+ref = "10035673"
+title = "Cudmore Creek Wetland and Trailhead Improvements Project, Phase II construction services"
+pages = [1, 3, 4]
+kind = "RFPQ"
+posted = "2021-02-26"
+closed = "2021-03-11"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=7602", "cf5d758395610b2cdf4c0183558c7dd213062da26d849e98ae9dec1a197305f4", 1, "10035673", "2021-02-26", "2021-03-11"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=7663", "4c83380838c68e1ba6715436589ace015d19641a976aa2410854ce4eb0df791d", 5, "10035673", "2021-02-26", "2021-03-11"],
+]
+applicants = [
+    ["CSL Group Ltd.", "passed"],
+    ["Dynex Construction Inc.", "passed"],
+    ["Metric Contracting Services Corp.", "passed"],
+    ["Orin Contractors Corp.", "disqualified"],
+    ["Pacific Paving Ltd.", "disqualified"],
+    ["R & M Construction", "passed"],
+    ["Urgiles Brothers Excavating Inc.", "passed"],
+]
+
+[[competition]]
+ref = "10036918"
+title = "German Mills Settlers Park Sanitary Infrastructure Protection Project – Sites 2/3"
+previous_title = "REQUEST FOR TENDER FOR GERMAN MILLS SETTLERS PARK SANITARY INFRASTRUCTURE PROTECTION PROJECT – SITES 2/3 RFT No. 10036918"
+pages = [14, 15, 16]
+kind = "RFSQ"
+posted = "2021-11-11"
+closed = "2021-11-23"
+tender_posted = "2022-01-28"
+tender_closed = "2022-02-24"
+reports = [
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8723", "3678a16863a49e3a3bb44b1e9f315a145dbe39a51d62ebf43cf786aa882aab45", 1, "10036918", "2022-01-28", "2022-02-24"],
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8618", "035171f60782ac2019422b9a010cd399a1bb7e8a7353c7f8bfa1d36d781b844b", 1, "RFT No. 10036918", "2022-01-28", "2022-02-24"],
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8724", "750240197b96329618a9053644228f2394d1571b02da6982911414128eec194d", 1, "10036918", "2021-11-11", "2022-02-24"],
+]
+applicants = [
+    ["Bronte Construction", "passed"],
+    ["CSL Group Ltd.", "not_stated"],
+    ["Greenspace Construction", "not_stated"],
+    ["Dynex Construction Inc.", "passed"],
+    ["R & M Construction", "passed"],
+]
+
+[[competition]]
+ref = "10040104"
+title = "The Meadoway Section 6 (Phase 1) multi-use trail construction"
+previous_title = "REQUEST FOR TENDER FOR CONSTRUCTION OF SECTION 6 (PHASE 1) MULTI-USE TRAIL FOR THE MEADOWAY RFT No. 10040104"
+pages = [1, 3, 4]
+kind = "RFPQ"
+posted = "2023-07-28"
+closed = "2023-08-11"
+tender_posted = "2023-09-20"
+tender_closed = "2023-10-11"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=15151", "ecd532beee2ba400463909beb371695d77a327da8188099e6eef4e38cce2121e", 1, "RFT No. 10040104", "2023-07-28", "2023-10-11"],
+]
+applicants = [
+    ["CSL Group", "passed"],
+    ["Dynex Construction Inc.", "passed"],
+    ["Lyncon Construction Inc.", "disqualified"],
+    ["Metric Contracting Services Corporation", "passed"],
+    ["Rutherford Contracting Ltd.", "passed"],
+]
+
+[[competition]]
+ref = "10038326"
+title = "Construction Services for the Ridge Point Crescent Slope Stabilization Project"
+previous_title = "REQUEST FOR TENDER FOR CONSTRUCTION SERVICES FOR THE RIDGE POINT CRESCENT SLOPE STABILIZATION PROJECT RFT No. 10038326"
+pages = [1, 2, 3]
+kind = "RFPQ"
+posted = "2022-08-12"
+closed = "2022-09-12"
+tender_posted = "2024-03-14"
+tender_closed = "2024-04-22"
+barred = ["Metric Contracting Services Corporation"]
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=16656", "7df7d1399ed9e94fcdb31e5837827b757261a53b7a8d767d4f393f03c6e4d6d1", 1, "RFT No. 10038326", "2022-08-12", "2024-04-22"],
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=16707", "fb525e01c40a51d2e4be3609a11889d91404fa91e5e900e4026cdfb8d4a4bece", 1, "10038326", "2024-03-14", "2024-04-22"],
+]
+applicants = [
+    ["2220742 Ontario Ltd. o/a Bronte Construction", "not_stated"],
+    ["Clearway Construction Inc.", "passed"],
+    ["Dynex Construction Inc.", "passed"],
+    ["GeoStabilization International, Inc.", "not_stated"],
+    ["Metric Contracting Services Corporation", "passed"],
+    ["Midome Construction Services Ltd.", "passed"],
+    ["560789 Ontario Limited o/a R&M Construction", "passed"],
+]
+
+[[competition]]
+ref = "10040951"
+title = "Channel Works in Yellow Creek near Heath Street Project"
+previous_title = "VENDOR OF RECORD ARRANGEMENT FOR SUPPLY AND DELIVERY OF CUSTODIAL AND JANITORIAL SUPPLIES, EQUIPMENT AND RELATED SERVICES RFP No. 10042522"
+pages = [1, 2, 3]
+kind = "RFSQ"
+posted = "2024-02-26"
+closed = "2024-03-19"
+tender_posted = "2024-11-22"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=18300", "4615e3e4ed1c5d6b6c3ff9868da5266e6147273f742532fc0c67be24228741bb", 1, "RFT No. 10040951", "2024-02-26", "2024-03-19"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=18386", "9779fe5b69a75ff4245cea9c30fb61ef4f6656d73afc10657c767fff3e9b6a7b", 2, "RFT No. 10040951", "2024-11-22", "2024-12-20"],
+]
+applicants = [
+    ["2220742 Ontario Ltd o/a Bronte Construction", "passed"],
+    ["560789 Ontario Limited o/a R&M Construction", "passed"],
+    ["Buildscapes Construction Ltd.", "not_stated"],
+    ["Dynex Construction Inc.", "passed"],
+    ["Pine Valley Corporation", "not_stated"],
+    ["Shoreline Restoration Ltd.", "not_stated"],
+]
+
+[[competition]]
+ref = "10042488"
+title = "East Humber River Bank Stabilization Project"
+previous_title = "MEMORANDUM OF UNDERSTANDING FOR CYBERSECURITY MANDATE OF THE CITY OF TORONTO"
+pages = [1, 2, 3, 4]
+kind = "RFPQ"
+posted = "2025-01-08"
+closed = "2025-01-31"
+tender_posted = "2025-03-06"
+tender_closed = "2025-04-16"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=18897", "a51b8e84be969a487dc707b0571750bcf205466abfcb680bae334d91e1ab7708", 1, "RFT No. 10042488", "2025-01-08", "2025-04-16"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=18942", "bd9ecbf8bcf7d2b877d14a73ce53c04df1e52d3de5ac6a461dd1e4c51598fd06", 1, "RFT No. 10042488", "2025-01-08", "2025-04-16"],
+]
+applicants = [
+    ["560789 Ontario Limited o/a R&M Construction", "passed"],
+    ["614128 Ontario Limited o/a Trisan Construction", "not_stated"],
+    ["Arenes Construction Ltd.", "disqualified"],
+    ["Buildscapes Construction Ltd.", "not_stated"],
+    ["Cambridge Landscaping & Construction Ltd.", "not_stated"],
+    ["Clearway Construction Inc.", "passed"],
+    ["CMB Excavation", "not_stated"],
+    ["Dynex Construction Inc.", "passed"],
+    ["Esposito Bros. Construction Ltd.", "not_stated"],
+    ["Hawkins Contracting Services Limited", "passed"],
+    ["Kehoe Marine Construction Ltd.", "not_stated"],
+    ["Lancoa Contracting Inc.", "disqualified"],
+    ["Lyncon Construction Inc.", "passed"],
+    ["M & S Architectural Concrete Ltd.", "disqualified"],
+    ["Metric Contracting Services Corporation", "passed"],
+    ["QM Environmental", "disqualified"],
+    ["Rutherford Contracting Ltd.", "not_stated"],
+    ["T.A.A Construction Inc.", "disqualified"],
+    ["Vasq Ltd.", "disqualified"],
+]
+
+[[competition]]
+ref = "10042572"
+title = "Asphalt paving at the Jim Tovey Lakeview Waterfront Conservation Area"
+previous_title = "REQUEST FOR TENDER FOR ASPHALT PAVING AT THE JIM TOVEY LAKEVIEW WATERFRONT CONSERVATION AREA RFT No. 10042572"
+pages = [1, 2, 3, 4]
+kind = "RFPQ"
+posted = "2025-02-14"
+closed = "2025-03-04"
+tender_posted = "2025-03-24"
+tender_closed = "2025-04-16"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=18943", "4d1aff87be8a55d3a16a552cbd7456d03910395d8a073cfc6736467d971011d7", 1, "RFT No. 10042572", "2025-02-14", "2025-04-16"],
+]
+applicants = [
+    ["A. Wesley Paving Ltd.", "passed"],
+    ["Arenes Construction Ltd.", "not_stated"],
+    ["Ashland Construction Group Ltd.", "passed"],
+    ["DIG-CON INTERNATIONAL LIMITED", "not_stated"],
+    ["Forest Contractors Ltd.", "passed"],
+    ["Melrose Paving Co. Ltd.", "passed"],
+    ["Peltar Paving & General Contracting Company Limited", "not_stated"],
+    ["Rima Con Ltd.", "not_stated"],
+    ["Royalcrest Paving & Contracting Ltd.", "not_stated"],
+    ["Springside paving Ltd.", "not_stated"],
+    ["Tri-Capital Construction Inc.", "not_stated"],
+    ["Wyndale Paving Co. Ltd.", "passed"],
+]
+
+[[competition]]
+ref = "10042320"
+title = "Scarborough Waterfront Project West Segment – Brimley Road Multi-Use Trail general contracting services"
+previous_title = "REQUEST FOR TENDER FOR SCARBOROUGH WATERFRONT PROJECT WEST SEGMENT – BRIMLEY ROAD MULTI-USE TRAIL RFT No. 10042320"
+pages = [1, 4, 5]
+kind = "RFPQ"
+posted = "2024-10-31"
+closed = "2024-11-29"
+tender_posted = "2025-04-07"
+tender_closed = "2025-05-12"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19188", "cfe38b18a52ca42116deb32934ee74f7180a3709b95b07140ab1fc05b0aa10c8", 1, "RFT No. 10042320", "2025-04-07", "2025-05-12"],
+]
+applicants = [
+    ["614128 Ontario Ltd o/a Trisan Construction", "passed"],
+    ["Aecon Golden Mile Joint Venture", "not_stated"],
+    ["Brennan Paving & Construction Ltd.", "passed"],
+    ["Clearway Construction Inc.", "passed"],
+    ["Dynex Construction Inc.", "not_stated"],
+    ["Egnatia Paving", "not_stated"],
+    ["Greenspace Construction Inc.", "not_stated"],
+    ["Hawkins Contracting Services Limited", "not_stated"],
+    ["McPherson-Andrews Contracting Limited", "not_stated"],
+    ["Melrose Paving Co. Ltd.", "not_stated"],
+    ["Metric Contracting Services Corporation", "passed"],
+    ["Midome Construction Services Ltd.", "not_stated"],
+    ["Pine Valley Corporation", "not_stated"],
+    ["Sanscon Construction Ltd.", "passed"],
+]
+
+# These reports declare the later submission count. Table membership is checked separately.
+# Only the five qualified applicants are identified for 10021391. Category A1 is the named
+# part of 10043326 referenced by the Canyon, German Mills and Kevi reports.
+
+[[competition]]
+ref = "10020367"
+title = "Detailed design and implementation (design-build) for the 30 – 36 Rose Park Crescent Slope Stabilization Project, City of Toronto"
+previous_title = "REQUEST FOR PROPOSAL FOR DETAILED DESIGN AND IMPLEMENTATION (DESIGN-BUILD) FOR THE 30 – 36 ROSE PARK CRESCENT SLOPE STABILIZATION PROJECT, CITY OF TORONTO RFP No. 10020367"
+pages = [1, 2, 3, 4]
+kind = "RFPQ"
+posted = "2019-03-27"
+closed = "2019-04-29"
+tender_posted = "2019-07-25"
+tender_closed = "2019-08-21"
+tender_submissions = 5
+application_count = 8
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=5178", "c6970b6c5549240651afedc35d180b640ef9278b892b31fad7916b50ab65d7f5", 1, "RFP No. 10020367", "2019-07-25", "2019-08-21"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5240", "73a4a5ea5e7e0cf1e401139cba2a148a4af38daa3694ae36691cb9688fc5c67f", 2, "10020367", "2019-03-27", "2019-08-21"],
+]
+applicants = [
+    ["2220742 Ontario Ltd. o/a Bronte Construction", "passed"],
+    ["Digregorio International Paving & Construction Ltd. o/a Dig-Con International Ltd.", "disqualified"],
+    ["Dynex Construction Inc.", "passed"],
+    ["Enscon Ltd.", "passed"],
+    ["Geostabilization Inernational Inc.", "passed"],
+    ["Hawkins Contracting Services Ltd.", "passed"],
+    ["Metric Contracting Services Corp.", "passed"],
+    ["Midome Construction Services Ltd.", "passed"],
+]
+
+[[competition]]
+ref = "10021137"
+title = "Detail Design for a Tunnel and Pedestrian Overpass within the Metrolinx Bala Subdivision Railway Corridor"
+previous_title = "REQUEST FOR PROPOSAL FOR EAST DON TRAIL DETAILED DESIGN FOR A TUNNEL AND PEDESTRIAN OVERPASS WITHIN THE METROLINX BALA SUBDIVISION RAILWAY CORRIDOR RFP No.10021137"
+pages = [1, 3, 4]
+kind = "RFPQ"
+posted = "2019-02-06"
+tender_posted = "2020-03-13"
+tender_closed = "2020-05-22"
+tender_submissions = 4
+application_count = 9
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=5910", "fcbf3d20e0103d5857f261aabbed1360efa6d65678963c0b3a718fa112d0138b", 1, "RFP No.10021137", "2019-02-06", "2020-05-22"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5924", "184def7d2af62b39400d4e4a9d9644a80543bf9a79cc05061c753d07c8125906", 9, "10021137", "2019-02-06", "2020-05-22"],
+]
+applicants = [
+    ["AECOM", "passed"],
+    ["Brown and Company Engineering Ltd.", "passed"],
+    ["CH2M HILL Canada Limited (Jacobs)", "passed"],
+    ["GHD Limited", "not_stated"],
+    ["Planmac Engineering Inc.", "not_stated"],
+    ["R.J. Burnside & Associates Ltd.", "passed"],
+    ["R.V. Anderson Associates Ltd.", "passed"],
+    ["Wood Environment and Infrastructure Solutions", "passed"],
+    ["WSP Canada Group Limited", "not_stated"],
+]
+
+[[competition]]
+ref = "10022883"
+title = "Home Smith Park Weir Major Maintenance Project"
+previous_title = "REQUEST FOR PROPOSAL FOR DESIGN BUILD CONTRACT AT HOME SMITH PARK, CITY OF TORONTO RFP No. 10022883"
+pages = [1, 2, 3]
+kind = "RFPQ"
+posted = "2020-02-24"
+closed = "2020-03-27"
+tender_posted = "2020-04-27"
+tender_closed = "2020-08-21"
+tender_submissions = 1
+application_count = 3
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=6356", "faddb7c9f91bc216ea47bf4a225bfea1c497c8653c4233e1c36f01c3ba6f6848", 1, "RFP No. 10022883", "2020-04-27", "2020-08-21"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=6383", "57071e8e660e6f87e189b078b729f995619befb6f59216614144aaaa557c941d", 1, "RFP No. 10022883", "2020-02-24", "2020-08-21"],
+]
+applicants = [
+    ["Dynex Construction Inc.", "passed"],
+    ["EBC Inc.", "passed"],
+    ["Esposito Bros. Construction", "passed"],
+]
+
+[[competition]]
+ref = "10040440"
+title = "The Meadoway Multi-Use Trail - Implementation of Section 3, Toronto"
+previous_title = "VENDOR OF RECORD ARRANGEMENT FOR SUPPLY AND DELIVERY OF CUSTODIAL AND JANITORIAL SUPPLIES, EQUIPMENT AND RELATED SERVICES RFP No. 10042522"
+pages = [1, 3, 4, 5]
+kind = "RFSQ"
+posted = "2023-11-20"
+closed = "2023-12-11"
+tender_posted = "2024-10-16"
+tender_closed = "2024-11-26"
+tender_submissions = 4
+application_count = 11
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=18302", "b04a56bb470890966b2acd7c4cf556725d26a5e33ec343682453d56f7b485f8b", 1, "RFT 10040440", "2024-10-16", "2024-11-26"],
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=18386", "9779fe5b69a75ff4245cea9c30fb61ef4f6656d73afc10657c767fff3e9b6a7b", 3, "RFT No. 10040440", "2024-10-16", "2024-11-26"],
+]
+applicants = [
+    ["Ashland Construction Group", "not_stated"],
+    ["Bronte Construction", "passed"],
+    ["CSL Group", "disqualified"],
+    ["Dynex Construction Inc.", "passed"],
+    ["Greenspace Construction", "not_stated"],
+    ["Hawkins Contracting Services Ltd.", "passed"],
+    ["Lyncon Construction Inc.", "not_stated"],
+    ["McPherson-Andrews Contracting Limited", "passed"],
+    ["Melrose Paving Co. Ltd.", "not_stated"],
+    ["Metric Contracting Services Corporation", "passed"],
+    ["Rutherford Contracting Ltd.", "passed"],
+]
+
+[[competition]]
+ref = "10045110"
+title = "East Highland Creek near Ellesmere Road Erosion Control Project - erosion control, slope stabilization, and infrastructure construction works"
+pages = [1, 3, 4, 5]
+kind = "RFPQ"
+posted = "2026-07-14"
+closed = "2026-08-12"
+tender_posted = "2026-09-18"
+tender_closed = "2026-10-06"
+tender_submissions = 3
+application_count = 18
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=21063", "5dd0510d4611b1f2fe9957eada35cc8c6a14a5c71cdd139cbdf22d006fd6ed0f", 1, "RFT#10045110", "2026-09-18", "2026-10-06"],
+]
+applicants = [
+    ["Bronte Construction Ltd.", "passed"],
+    ["Cambridge Landscape & Construction Ltd.", "not_stated"],
+    ["Dynex Construction Inc.", "not_stated"],
+    ["Forest Ridge Landscaping", "not_stated"],
+    ["Hawkins Contracting Services", "passed"],
+    ["Hohol Enterprises One Ltd.", "not_stated"],
+    ["Kapp Infrastructure Inc.", "not_stated"],
+    ["Lancoa Contracting Inc.", "not_stated"],
+    ["LocPave Construction", "not_stated"],
+    ["Lyncon Construction Inc.", "not_stated"],
+    ["McPherson-Andrews contracting Ltd.", "not_stated"],
+    ["Metric Contracting Services Corp.", "passed"],
+    ["R&M Construction", "passed"],
+    ["Rutherford Contracting", "not_stated"],
+    ["Sanscon Construction", "not_stated"],
+    ["QPS Landscape Professionals", "not_stated"],
+    ["Trisan Construction", "passed"],
+    ["York 1 Remediation", "not_stated"],
+]
+
+[[competition]]
+ref = "10021391"
+title = "Interior Renovation of the Boyd Centre Cafeteria"
+previous_title = "Interior Renovation of the Boyd Centre Cafeteria"
+pages = [53, 55, 56]
+kind = "RFPQ"
+posted = "2019-06-07"
+closed = "2019-06-21"
+tender_posted = "2019-09-12"
+tender_closed = "2019-10-03"
+tender_submissions = 5
+application_count = 18
+reports = [
+    ["https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=5240", "73a4a5ea5e7e0cf1e401139cba2a148a4af38daa3694ae36691cb9688fc5c67f", 4, "10021391", "2019-06-07", "2019-10-03"],
+]
+applicants = [
+    ["Fresco Enterprises Inc.", "passed"],
+    ["Koler Constructions Inc.", "passed"],
+    ["Lisgar Construction Company", "passed"],
+    ["M.J. Dixon Construction Limited", "passed"],
+    ["Vema Corp.", "passed"],
+]
+
+[[competition]]
+ref = "10043326"
+title = "Canyon Avenue (DR15.1) Bank Stabilization Project - construction implementation of erosion control structures and bank stabilization of the slope behind 35 Canyon Avenue"
+pages = [1, 2, 3]
+kind = "RFPQ"
+tender_submissions = 6
+master_title = "RFPQ – Erosion control, slope stabilization and infrastructure construction works, Category A1"
+reports = [
+    ["https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=21060", "8e123370af86f6a97b90b30ad0ae03d6fc8c432f7bc0d7fc1f6a1d0b3ffe7632", 1, "RFT No. 10044924", "2026-09-22", "2026-10-23"],
+]
+applicants = [
+    ["560789 Ontario Limited o/a R&M Construction", "passed"],
+    ["614128 Ontario Ltd o/a Trisan Construction", "passed"],
+    ["Cambridge Landscaping & Construction Ltd.", "passed"],
+    ["Canada Construction Limited", "passed"],
+    ["Clearway Construction Inc.", "passed"],
+    ["Dynex Construction Inc.", "passed"],
+    ["Elirpa Construction & Materials Ltd.", "passed"],
+    ["GRASCAN CONSTRUCTION LTD.", "passed"],
+    ["Greenspace Construction Inc.", "passed"],
+    ["Hawkins Contracting Services Limited", "passed"],
+    ["Lyncon Construction Inc.", "passed"],
+    ["Norpac Construction Inc.", "passed"],
+    ["Rutherford Contracting Ltd.", "passed"],
+]
