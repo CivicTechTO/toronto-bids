@@ -324,16 +324,66 @@ def test_decision_conflict_leaves_no_earlier_files_or_new_awards(decisions, monk
     assert not list(config.DATA_DIR.glob("agencies/bonfire/documents/*"))
 
 
-def test_decision_register_matches_the_original_library_sources():
+def test_decision_register_preserves_reviewed_report_and_motion_pairs():
+    from collections import Counter, defaultdict
+
     from toronto_bids.linking.agency_portal import reviewed_links
+    from toronto_bids.sources import bonfire_publishers, tchc_decisions, tpl_review
+
+    staff = set()
+    for board in ("tpl_board", "ep_board", "tchc_board"):
+        for link in reviewed_links(board):
+            staff.add((link["portal_url"], link["sha256"]))
+            if "original_report" in link:
+                staff.add((link["portal_url"], link["original_report"]["sha256"]))
+
+    # Check the actual pairing wherever the earlier decision reviews cover it.
+    minutes = defaultdict(set)
+    for report in tpl_review._REPORTS.values():
+        for claim in report.get("claims", []):
+            if "minutes" in claim:
+                minutes[report["sha256"]].add(tpl_review._CDN + claim["minutes"])
+    housing = tchc_decisions.EVIDENCE
+    for decision in housing["decision"]:
+        date = str(decision.get("date"))
+        if date in housing["minutes"]:
+            for _, digest, *_ in decision["reports"]:
+                minutes[digest].add(tchc_decisions.BASE + housing["minutes"][date][0])
+
+    reports = defaultdict(set)
+    for doc in bonfire_publishers.DECISIONS:
+        for notice in doc["notices"]:
+            portal = notice["opportunity"]
+            assert (portal, notice["report_sha256"]) in staff
+            assert notice["citation"].strip()
+            reports[portal].add(notice["report_sha256"])
+            if doc["collection"] in ("tchc", "tpl"):
+                reports[portal].add(doc["sha256"])
+
+    covered = Counter()
+    pleasant_view = {}
+    for doc in bonfire_publishers.DECISIONS:
+        if doc["collection"] not in ("tpl_minutes", "tchc_votes"):
+            continue
+        for notice in doc["notices"]:
+            portal = notice["opportunity"]
+            matches = {url for digest in reports[portal] for url in minutes[digest]}
+            if matches:
+                assert doc["url"] in matches
+                covered[doc["collection"]] += 1
+            if portal.endswith(("/92209", "/96820")):
+                pleasant_view[portal.rsplit("/", 1)[1]] = notice["citation"]
+    assert covered == {"tpl_minutes": 53, "tchc_votes": 26}
+    assert "Deferral only" in pleasant_view["92209"]
+    assert "25-216" in pleasant_view["96820"] and "Award" in pleasant_view["96820"]
+
+
+def test_decision_register_matches_the_original_library_sources():
     from toronto_bids.sources import bonfire_publishers, tpl_archives, tpl_history
 
     minutes = {url: sha for documents in (tpl_archives.documents, tpl_history.documents,
                                            tpl_archives.tender_documents)
                for url, sha, kind in documents() if kind == "tpl_minutes"}
-    reviewed = {(link["portal_url"], link["sha256"]) for link in reviewed_links("tpl_board")}
-    reviewed.update((link["portal_url"], link["original_report"]["sha256"])
-                    for link in reviewed_links("tpl_board") if "original_report" in link)
     pairs = set()
     for doc in bonfire_publishers.DECISIONS:
         if doc["collection"] not in ("tpl_minutes", "tpl"):
@@ -343,8 +393,6 @@ def test_decision_register_matches_the_original_library_sources():
         for notice in doc["notices"]:
             pair = notice["opportunity"], doc["url"]
             assert pair not in pairs
-            assert (notice["opportunity"], notice["report_sha256"]) in reviewed
-            assert notice["citation"].strip()
             pairs.add(pair)
     assert len(pairs) == 69
     assert len({url for _, url in pairs}) == 50
@@ -362,20 +410,14 @@ def test_decision_register_separates_exhibition_place_letters_from_their_appendi
 
 
 def test_decision_register_pairs_housing_minutes_with_the_correct_report_and_notice():
-    from toronto_bids.linking.agency_portal import reviewed_links
     from toronto_bids.sources.bonfire_publishers import DECISIONS
 
-    staff = {(link["portal_url"], link["sha256"]) for link in reviewed_links("tchc_board")}
-    staff.update((link["portal_url"], link["original_report"]["sha256"])
-                 for link in reviewed_links("tchc_board") if "original_report" in link)
     votes, reports = set(), set()
     for doc in DECISIONS:
         if doc["collection"] not in ("tchc_votes", "tchc"):
             continue
         group = votes if doc["collection"] == "tchc_votes" else reports
         for n in doc["notices"]:
-            assert (n["opportunity"], n["report_sha256"]) in staff
-            assert n["citation"].strip()
             group.add((n["opportunity"].rsplit("/", 1)[1], doc["sha256"]))
     assert len(votes) == 47 and len({digest for _, digest in votes}) == 27
     assert len(reports) == len({digest for _, digest in reports}) == 23
@@ -406,3 +448,27 @@ def test_decision_housing_keeps_a_second_staff_report_and_the_minutes(board_arch
     files = _profiles()["toronto-community-housing"]["bonfire_documents"]
     assert {f["source_url"] for f in files} == {e["url"] for e in entries}
     assert all(f["kind"] == "supporting" and f["portal_url"] == link["portal_url"] for f in files)
+
+
+@pytest.mark.parametrize("role, status, accepted", [
+    ("agency_board", None, True), ("tpl_minutes", None, True),
+    ("agency_board", 404, False), ("tchc_votes", None, False),
+])
+@requires_pdfinfo
+def test_library_decision_respects_the_original_archive_role(decisions, capsys, role, status, accepted):
+    from toronto_bids.models import BackgroundPdf
+
+    with db.connect(config.DB_PATH) as conn:
+        db.upsert_row(conn, BackgroundPdf(decisions["url"], kind=role, sha256=decisions["sha256"]),
+                      overwrite=False)
+        conn.execute("UPDATE background_pdf SET http_status=? WHERE url=?", (status, decisions["url"]))
+    assert cli.main(["import-reviewed", "bonfire-decisions"]) == (0 if accepted else 1)
+    if accepted:
+        assert json.loads(capsys.readouterr().out) == {"bonfire_document": 2}
+    else:
+        assert "Conflicting publisher report" in capsys.readouterr().err
+        assert _profiles() == {}
+    with db.connect(config.DB_PATH) as conn:
+        receipt = conn.execute("SELECT kind, sha256, http_status FROM background_pdf WHERE url=?",
+                               (decisions["url"],)).fetchone()
+        assert tuple(receipt) == (role, decisions["sha256"], status)

@@ -8,6 +8,7 @@ from typing import NamedTuple
 
 from toronto_bids.sources.bonfire import archive_document
 from toronto_bids.sources.reviewed import verify_pdf
+from toronto_bids.sources.tpl_history import MINUTE_ROLES
 
 DATA = resources.files("toronto_bids.data")
 FILES = json.loads(DATA.joinpath("bonfire_publishers.json").read_text())
@@ -42,10 +43,10 @@ def _check_listing(conn, portal, expected):
         raise ValueError(f"Missing or conflicting Bonfire listing for {portal}")
 
 
-def _verify_source(conn, path, url, digest, kind=None):
+def _verify_source(conn, path, url, digest, *roles):
     verify_pdf(path, digest)
     held = conn.execute("SELECT kind, sha256, http_status FROM background_pdf WHERE url=?", (url,)).fetchone()
-    if held and (tuple(held[1:]) != (digest, None) or (kind and held[0] != kind)):
+    if held and (tuple(held[1:]) != (digest, None) or (roles and held[0] not in roles)):
         raise ValueError(f"Conflicting publisher report at {url}")
 
 
@@ -147,14 +148,21 @@ def import_reports(conn, data_dir):
     return _archive(conn, data_dir, sources)
 
 
-# Collection, existing archive folder, Board links and document type.
+class _DecisionSource(NamedTuple):
+    folder: str
+    report_folder: str
+    publisher: str
+    roles: tuple[str, ...] = ("agency_board",)
+
+
 _TPL = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/"
+_HOUSING = "https://torontohousing.ca/"
 _DECISION_SOURCES = {
-    "tpl_minutes": ("tpl", "tpl", "tpl_minutes", _TPL),
-    "tpl": ("tpl", "tpl", "agency_board", _TPL),
-    "ep": ("ep", "ep", "agency_board", "https://www.toronto.ca/legdocs/mmis/"),
-    "tchc": ("tchc", "tchc", "agency_board", "https://torontohousing.ca/"),
-    "tchc_votes": ("tchc_votes", "tchc", "tchc_votes", "https://torontohousing.ca/"),
+    "tpl_minutes": _DecisionSource("tpl", "tpl", _TPL, MINUTE_ROLES),
+    "tpl": _DecisionSource("tpl", "tpl", _TPL),
+    "ep": _DecisionSource("ep", "ep", "https://www.toronto.ca/legdocs/mmis/"),
+    "tchc": _DecisionSource("tchc", "tchc", _HOUSING),
+    "tchc_votes": _DecisionSource("tchc_votes", "tchc", _HOUSING, ("tchc_votes",)),
 }
 
 
@@ -172,21 +180,21 @@ def import_decisions(conn, data_dir):
         if collection not in _DECISION_SOURCES or not doc["notices"] or url in seen:
             raise ValueError(f"Invalid or duplicate Bonfire evidence at {url}")
         seen.add(url)
-        folder, board, kind, publisher = _DECISION_SOURCES[collection]
-        if not url.startswith(publisher):
+        source = _DECISION_SOURCES[collection]
+        if not url.startswith(source.publisher):
             raise ValueError(f"Wrong Bonfire publisher at {url}")
-        path = base / folder / (digest + ".pdf")
-        _verify_source(conn, path, url, digest, kind)
+        path = base / source.folder / (digest + ".pdf")
+        _verify_source(conn, path, url, digest, *source.roles)
         notices = set()
         for vote in doc["notices"]:
             portal, staff = vote["opportunity"], vote["report_sha256"]
             if (portal, staff) not in reports:
                 raise ValueError(f"Missing Bonfire report for {portal}")
-            notice, buyer, report_url = reports[portal, staff]
-            if portal in notices or board != buyer or report_url == url or staff == digest:
+            notice, report_folder, report_url = reports[portal, staff]
+            if portal in notices or source.report_folder != report_folder or report_url == url or staff == digest:
                 raise ValueError(f"Conflicting Bonfire decision for {portal}")
             notices.add(portal)
             _check_listing(conn, portal, notice)
-            _verify_source(conn, base / buyer / (staff + ".pdf"), report_url, staff, "agency_board")
+            _verify_source(conn, base / report_folder / (staff + ".pdf"), report_url, staff, "agency_board")
             sources.append(_File(portal, url, "supporting", path, digest))
     return _archive(conn, data_dir, sources)
