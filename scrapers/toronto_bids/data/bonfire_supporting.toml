@@ -1,36 +1,43 @@
 # References to earlier stages only. These reports do not establish awards for the notices below.
 
 [reports.bifac_2021_106]
+folder = "tchc"
 url = "https://torontohousing.ca/sites/default/files/2023-11/item_7_-_change_order-8month_contract_extensin-appliance_supply-delivery_w_attachment_a.pdf"
 sha256 = "84ac4c8b0458396bd2c2279c2553acebd8410d3393ac4781f13ba99298c07ee5"
 page = 2
 
 [reports.tchc_2021_65]
+folder = "tchc"
 url = "https://torontohousing.ca/sites/default/files/2023-11/item_2d_-_eight_month_contract_extension_for_appliance_supply_and_delivery_-_final_a.pdf"
 sha256 = "9fd3efd6766f3b5dfda9ac09a59ca47b038254945d17c74c0eaaf87a242e6d7c"
 page = 2
 
 [reports.tchc_2022_87]
+folder = "tchc"
 url = "https://torontohousing.ca/sites/default/files/2023-11/item_13_-_change_order_contract_extension_for_the_appliance_program_final1_a.pdf"
 sha256 = "effae39204ed3f8f88714c0c415000a131b8eef0e95003492a89470992f4a4ee"
 page = 2
 
 [reports.bifac_2023_67]
+folder = "tchc"
 url = "https://torontohousing.ca/sites/default/files/2023-06/item_7_-_2023-67_-_change_order_contract_extension_for_the_appliance_supply_program_r.pdf"
 sha256 = "86b1fcedfd4dae1e3cdc773060f93750a1ffccf660892c9163603b3283c2ccbb"
 page = 4
 
 [reports.tchc_2023_39]
+folder = "tchc"
 url = "https://torontohousing.ca/sites/default/files/2023-06/item_7a_-_2023-39_-_change_order_contract_extension_for_the_appliance_supply_program_r.pdf"
 sha256 = "8fbc2638b75b3ee70a4f45dff3ce4f945b6b183b14dfdaaa2b52543d00d9a2d7"
 page = 4
 
 [reports.centennial]
+folder = "tpl"
 url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/13-centennial-branch-award-of-construction-tender.pdf"
 sha256 = "145e7bb9e9f8d63f718f4ab32280d07d61327f6c64f11ae8ddeae213708d2d6b"
 page = 5
 
 [reports.dawes_road]
+folder = "tpl"
 url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/15-dawes-road-reconstruction-and-expansion-project-award-of-construction-contract.pdf"
 sha256 = "475202e6e540b5d19c5e10a2b066ca39f7da356da87e38770ce35d43be57e27d"
 page = 7

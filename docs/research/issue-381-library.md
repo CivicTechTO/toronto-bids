@@ -239,6 +239,8 @@ The 376 observations represent 316 distinct combinations of supplier name and ca
 
 ## December 22 Bonfire follow-up
 
+When a report omits its number, a second notice for the same work on the same closing day blocks the link. A second notice under the Board spelling of a printed number also requires review.
+
 The four additional [reviewed links](../../scrapers/toronto_bids/data/tpl_links.toml) bring the total to **53 of 254 Library calls** on the same copy. A second pass linked zero. The counts stayed at 376 bid observations and 359 awards or changes. Keep the report URL as the Board key for the three calls whose reports omit a number.
 
 | Notice | Board evidence and reason to link |

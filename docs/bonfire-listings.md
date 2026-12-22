@@ -96,3 +96,9 @@ On a copy of the [public release](https://github.com/CivicTechTO/toronto-bids-da
 | Total | 516 | 217 | 541 | 403 |
 
 The remaining 113 of these 516 listings explicitly lack a public award notice. Another 1,090 of the 1,606 archived listings have no file from these imports. The independent portal receipt audit still applies to every listing.
+
+### Visit receipts across all six profiles
+
+On the December 22 copy the verifier found **1,603 listings without a visit receipt and three blocked visits**. The blocked visits were [TAF 25Pr02](https://taf.bonfirehub.ca/opportunities/97473), [Exhibition Place 62685](https://explace.bonfirehub.ca/opportunities/62685) and [TTC 110871](https://ttc.bonfirehub.ca/opportunities/110871). All three stopped before the award table and file list. The receipts cannot show which individual downloads require sign-in.
+
+Across 1,606 listings, 733 carry a public award flag, 840 explicitly lack one and 33 have no recorded flag. The publisher imports left the visit results and flags unchanged. The original TAF award notification still needs an authorized visit.

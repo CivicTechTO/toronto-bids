@@ -324,6 +324,15 @@ def test_library_notices_need_verified_stage_title_and_closing_timestamp(conn, n
         BackgroundPdf(link["report_url"], kind="agency_board", sha256=link["sha256"]),
     ):
         db.upsert_row(conn, row, overwrite=False)
+    # Another listing with the Board's reference or the same subject and
+    # deadline makes an otherwise exact match unsafe.
+    duplicate_ref = key if day is None else "another RFSQ"
+    conn.execute("SAVEPOINT duplicate")
+    db.upsert_row(conn, PortalListing(buyer, url + "-other", duplicate_ref, link["portal_title"],
+                                      closing_date=link["portal_closing_date"], source="bonfire"), overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "tpl_board") == 0
+    conn.execute("ROLLBACK TO duplicate")
+    conn.execute("RELEASE duplicate")
     for statement in (
         "UPDATE portal_listing SET title='different stage'",
         "UPDATE portal_listing SET closing_date=substr(closing_date,1,10)",

@@ -701,7 +701,7 @@ def test_waterfront_qualification_bids_belong_to_the_notices_not_monthly_awards(
         assert row["supplier_id"] and row["bid_price"] is row["bid_price_numeric"] is None
 
 
-@pytest.mark.parametrize("change", ["ref", "url", "date", "title", "source", "multiple", "hash", "name", "report"])
+@pytest.mark.parametrize("change", ["ref", "url", "date", "title", "source", "multiple", "repost", "hash", "name", "report"])
 def test_uncertain_waterfront_rfqs_cannot_create_partial_results(conn, qualifications, change):
     buyer, root = qualifications
     folder = root / "waterfront/design"
@@ -711,6 +711,10 @@ def test_uncertain_waterfront_rfqs_cannot_create_partial_results(conn, qualifica
     elif change == "multiple":
         conn.execute("""INSERT INTO portal_listing(buyer_id, portal_url, native_ref, title, source)
                         VALUES (?, 'other', 'RFQ #2020-14', 'Second call', 'bonfire')""", (buyer,))
+    elif change == "repost":
+        conn.execute("""INSERT INTO portal_listing(buyer_id, portal_url, native_ref, title, source, closing_date)
+                        SELECT buyer_id, 'repost', 'rfq  #2026-10', title, source, closing_date
+                        FROM portal_listing WHERE portal_url LIKE '%/107633'""")
     elif change == "hash":
         (folder / "quayside-rfq.pdf").write_bytes(b"%PDF-1.5 Other competition")
     elif change == "name":

@@ -222,3 +222,28 @@ def test_publisher_report_needs_the_same_digest_as_the_archived_board_copy(archi
     assert cli.main(["import-reviewed", "bonfire-files"]) == 1
     assert "Conflicting" in capsys.readouterr().err
     assert _profiles() == {}
+
+
+@pytest.mark.parametrize("change", ["report_alias", "competing_title", "two_sources", "wrong_department", "foreign_file"])
+def test_conflicting_bonfire_support_prevents_new_archive_rows(board_archive, capsys, monkeypatch, change):
+    from toronto_bids.sources.bonfire_publishers import SUPPORTING
+
+    if change in ("report_alias", "competing_title"):
+        number = "31709" if change == "report_alias" else "28523"
+        ref = "TPL RFP 005-2020" if change == "report_alias" else "Another number"
+        with db.connect(config.DB_PATH) as conn:
+            conn.execute("""INSERT INTO portal_listing(buyer_id, portal_url, native_ref, title, closing_date, source)
+                            SELECT buyer_id, portal_url || '-copy', ?, title, closing_date, source
+                            FROM portal_listing WHERE portal_url LIKE ?""", (ref, "%/" + number))
+    else:
+        entry, = (e for e in SUPPORTING["notices"] if e["opportunity"].endswith("/65196"))
+        if change == "foreign_file":
+            monkeypatch.setitem(entry, "reports", ["tchc_2022_87"])
+        else:
+            monkeypatch.setitem(entry, "year", "2020")
+            if change == "wrong_department":
+                monkeypatch.delitem(entry, "reports")
+    assert cli.main(["import-reviewed", "bonfire-reports"]) == 1
+    assert "Bonfire" in capsys.readouterr().err
+    assert _profiles() == {}
+    assert not list(config.DATA_DIR.glob("agencies/bonfire/documents/*"))

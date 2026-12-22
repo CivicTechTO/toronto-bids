@@ -72,13 +72,23 @@ def import_files(conn, data_dir):
     return _archive(conn, data_dir, sources)
 
 
-def _reports():
+def _annual_schedule(year):
+    from toronto_bids.sources import tchc_awards
+
+    return "tchc_awards", tchc_awards.url(year), tchc_awards.REPORTS[year]["sha256"]
+
+
+def _reports(conn):
     """Use the reviewed portal identities and publisher hashes, including shared schedules."""
-    from toronto_bids.linking.agency_portal import reviewed_links
+    from toronto_bids.linking.agency_portal import _without_reposts, reviewed_links
     from toronto_bids.sources import tchc_awards
 
     for folder, slug in BOARD_BUYERS.items():
-        for link in reviewed_links(folder + "_board"):
+        links = reviewed_links(folder + "_board")
+        buyer = conn.execute("SELECT id FROM buyer WHERE slug=?", (slug,)).fetchone()
+        if not buyer or len(list(_without_reposts(conn, buyer[0], links))) != len(links):
+            raise ValueError(f"Missing or conflicting Bonfire listings for {slug}")
+        for link in links:
             notice = _Listing(slug, link["portal_ref"], link["portal_title"], link["portal_closing_date"],
                               link["portal_buyer_label"])
             yield notice, link["portal_url"], folder, link["report_url"], link["sha256"]
@@ -89,8 +99,7 @@ def _reports():
         notice = _Listing("toronto-community-housing", item["portal_ref"], item["portal_title"],
                           item["closing_date"], "Toronto Community Housing")
         portal = "https://torontohousing.bonfirehub.ca/opportunities/" + item["notice"]
-        year = item["year"]
-        yield notice, portal, "tchc_awards", tchc_awards.url(year), tchc_awards.REPORTS[year]["sha256"]
+        yield notice, portal, *_annual_schedule(item["year"])
 
     # Some reports identify an earlier roster or cancellation. Linking the file
     # to that stage must not carry over a later award or an incumbent's price.
@@ -99,18 +108,24 @@ def _reports():
         notice = _Listing(BOARD_BUYERS[folder], item["reference"], item["title"],
                           item["closing_date"], item.get("buyer_label"))
         portal = item["opportunity"]
-        if year := item.get("year"):
-            yield notice, portal, "tchc_awards", tchc_awards.url(year), tchc_awards.REPORTS[year]["sha256"]
-        else:
-            for key in item["reports"]:
-                report = SUPPORTING["reports"][key]
-                yield notice, portal, folder, report["url"], report["sha256"]
+        if "year" in item:
+            if "reports" in item or folder != "tchc" or notice.label != "Toronto Community Housing":
+                raise ValueError(f"Conflicting Bonfire annual schedule for {portal}")
+            yield notice, portal, *_annual_schedule(item["year"])
+            continue
+        if not item.get("reports"):
+            raise ValueError(f"Missing Bonfire report for {portal}")
+        for key in item["reports"]:
+            report = SUPPORTING["reports"][key]
+            if report["folder"] != folder:
+                raise ValueError(f"Conflicting Bonfire publisher for {portal}")
+            yield notice, portal, folder, report["url"], report["sha256"]
 
 
 def import_reports(conn, data_dir):
     paths = {}
     sources = []
-    for expected, portal, folder, url, digest in _reports():
+    for expected, portal, folder, url, digest in _reports(conn):
         _check_listing(conn, portal, expected)
         path = Path(data_dir) / "agencies" / folder / (digest + ".pdf")
         if url not in paths:

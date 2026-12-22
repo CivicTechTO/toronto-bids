@@ -6,6 +6,7 @@ from pathlib import Path
 
 from lxml import html
 
+from toronto_bids.linking.agency_reference import comparison_reference
 from toronto_bids.models import AgencyBid
 from toronto_bids.sources import waterfront
 from toronto_bids.sources.reviewed import missing_rows, verify_pdf
@@ -367,12 +368,13 @@ def _qualification_submissions(conn, buyer, folder):
             if not (folder / name).is_file():
                 raise ValueError(f"Missing Waterfront RFQ evidence at {folder / name}")
             verify_pdf(folder / name, sha)
-        matches = conn.execute(
-            """SELECT portal_url, native_ref, title, closing_date, source FROM portal_listing
-               WHERE buyer_id=? AND (portal_url=? OR native_ref=? COLLATE NOCASE)""",
-            (buyer, portal, record.ref),
+        rows = conn.execute(
+            """SELECT portal_url, native_ref, title, closing_date, source
+               FROM portal_listing WHERE buyer_id=?""", (buyer,),
         )
-        if list(map(tuple, matches)) != [(portal, record.ref, record.title, record.close, "bonfire")]:
+        key = comparison_reference("waterfront-toronto", record.ref)
+        matches = [tuple(r) for r in rows if r[0] == portal or comparison_reference("waterfront-toronto", r[1]) == key]
+        if matches != [(portal, record.ref, record.title, record.close, "bonfire")]:
             raise ValueError(f"Missing or conflicting Waterfront listing for {record.ref}")
         for team in record.teams:
             yield AgencyBid(buyer, portal, team, report_url=url, source="waterfront_design",
