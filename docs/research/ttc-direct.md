@@ -2,6 +2,8 @@
 
 The [reviewed decisions](../../scrapers/toronto_bids/data/ttc_direct.toml) distinguish the Board’s spending authority from submitted offers. A report is the heading where there is no printed TTC solicitation number. An invitation to a single firm does not establish a public posting or closing day. Provincial vendor-of-record contracts remain with the province. Only the TTC Board’s subsequent purchases appear here.
 
+The [fleet review](ttc-fleet.md) covers the increases tied to the Nova, sedan and Scarborough RT contracts.
+
 ## TTC purchases under City agreements
 
 The Commission approved 22 initial supplier limits under three agreements. The City ran the competitions. There are no TTC bid observations for these purchases. The two 2009 increases stay with the 2003 agreement.
