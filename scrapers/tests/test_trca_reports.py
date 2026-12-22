@@ -22,6 +22,12 @@ PDF = (FIXTURES / "trca_20812.pdf").read_bytes()
 CHALLENGE = b"<html>Verifying your browser - eScribe</html>"
 
 
+def _calendar(year, entries):
+    return {"d": [{"MeetingName": "Executive Committee", "ID": f"meeting-{i}",
+                   "StartDate": f"{year}/01/14 09:30:00", **entry}
+                  for i, entry in enumerate(entries)]}
+
+
 def _read(name):
     return (FIXTURES / name).read_text()
 
@@ -56,7 +62,7 @@ def test_calendar_minutes_archived_once_without_becoming_another_extraction(conn
 
     class Http:
         def post_json(self, *args, **kwargs):
-            return {"d": [
+            return _calendar(2026, [
                 {"MeetingDocumentLink": [
                     {"Type": "PostMinutes", "Format": ".pdf", "Url": minutes},
                     {"Type": "PostMinutes", "Format": ".pdf", "Url": "/FileStream.ashx?DocumentId=18503"},
@@ -65,7 +71,7 @@ def test_calendar_minutes_archived_once_without_becoming_another_extraction(conn
                     {"Type": "MinutesWithAttachments", "Format": ".pdf", "Url": "/FileStream.ashx?DocumentId=21109"},
                 ]},
                 {"ID": "later", "HasAgenda": True},
-            ]}
+            ])
 
         def get_text(self, url):
             # Subsequent agenda links the earlier minutes using different URL casing.
@@ -96,7 +102,7 @@ def test_only_bundled_minutes_are_preserved_outside_extraction(conn, monkeypatch
 
     class Http:
         def post_json(self, url, json):
-            return {"d": [
+            return _calendar(2022, [
                 {"MeetingDocumentLink": [
                     packet("/FileStream.ashx?DocumentId=8700"),
                     {"Type": "PostMinutes", "Format": "HTML", "Url": "/Meeting.aspx?Id=meeting"},
@@ -104,7 +110,7 @@ def test_only_bundled_minutes_are_preserved_outside_extraction(conn, monkeypatch
                 {"MeetingDocumentLink": [packet("/FileStream.ashx?DocumentId=8124")]},
                 {"MeetingDocumentLink": [packet("https://other.example/FileStream.ashx?DocumentId=12")]},
                 {"ID": "next", "HasAgenda": True},
-            ]}
+            ])
 
         def get_text(self, url):
             # The January packet is already linked as an agenda item.
@@ -147,11 +153,11 @@ def test_minutes_archive_late_attachments_by_meeting_item_and_version(conn, monk
 
         def post_json(self, url, json):
             assert json == {"calendarStartDate": "2027-01-01", "calendarEndDate": "2027-12-31"}
-            return {"d": [{"ID": "meeting", "HasAgenda": True, "MeetingDocumentLink": [
+            return _calendar(2027, [{"ID": "meeting", "HasAgenda": True, "MeetingDocumentLink": [
                 {"Type": "PostMinutes", "Format": ".pdf", "Url": f"/FileStream.ashx?DocumentId={self.version}"},
                 {"Type": "PostMinutes", "Format": "HTML",
                  "Url": "/Meeting.aspx?Id=meeting&Agenda=PostMinutes&lang=English"},
-            ]}]}
+            ]}])
 
         def get_text(self, url):
             if "Agenda=Agenda" in url:
@@ -195,11 +201,11 @@ def test_unbundled_minutes_retry_bad_pages_without_requesting_off_site_links(con
 
     class Http:
         def post_json(self, url, json):
-            return {"d": [{"ID": "alliance", "HasAgenda": False, "MeetingDocumentLink": [
+            return _calendar(2026, [{"ID": "alliance", "HasAgenda": False, "MeetingDocumentLink": [
                 {"Type": "PostMinutes", "Format": ".pdf", "Url": "/FileStream.ashx?DocumentId=21126"},
                 {"Type": "PostMinutes", "Format": "HTML",
                  "Url": "/Meeting.aspx?Id=alliance&Agenda=PostMinutes&lang=English"},
-            ]}]}
+            ]}])
 
         def get_text(self, url):
             assert url == BASE + "Meeting.aspx?Id=alliance&Agenda=PostMinutes&lang=English"
@@ -227,12 +233,12 @@ def test_agenda_link_wins_over_calendar_link_on_a_first_download(conn, monkeypat
     class Http:
         def post_json(self, url, json):
             if json["calendarStartDate"].startswith("2025"):
-                return {"d": [{"MeetingDocumentLink": [
+                return _calendar(2025, [{"MeetingDocumentLink": [
                     {"Type": "PostMinutes", "Format": ".pdf", "Url": "/FileStream.ashx?DocumentId=18503"},
                     {"Type": "PostMinutes", "Format": ".pdf",
                      "Url": "https://other.example/FileStream.ashx?DocumentId=1"},
-                ]}]}
-            return {"d": [{"ID": "later", "HasAgenda": True}]}
+                ]}])
+            return _calendar(2026, [{"ID": "later", "HasAgenda": True}])
 
         def get_text(self, url):
             return '<a href="filestream.ashx?DocumentId=18503">Minutes</a>'
@@ -466,7 +472,7 @@ def test_discovery_gaps_are_reported_and_pending_fetch_continues(conn, monkeypat
         def post_json(self, *a, **k):
             if stage == "calendar":
                 raise error
-            return {"d": [{"ID": "public-meeting", "HasAgenda": True}]}
+            return _calendar(2020, [{"ID": "public-meeting", "HasAgenda": True}])
 
         def get_text(self, *a, **k):
             raise error

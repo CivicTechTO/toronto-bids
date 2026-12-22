@@ -101,6 +101,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_bt = sub.add_parser("capture-bids-tenders", help="Snapshot a permitted bids&tenders portal without Board extraction")
     p_bt.add_argument("--only", required=True, choices=[p["slug"] for p in config.BIDS_TENDERS_PORTALS if p["enabled"]])
 
+    p_calendar = sub.add_parser("verify-trca-calendar", help="Check eSCRIBE minutes against local archived PDFs")
+    p_calendar.add_argument("calendars", nargs="+", type=Path, help="Saved GetCalendarMeetings JSON files")
+    p_calendar.add_argument("--database", type=Path, default=config.DB_PATH, help="SQLite archive to read")
+    p_calendar.add_argument("--reports-dir", type=Path, default=config.TRCA_REPORTS_DIR, help="Local TRCA document folder")
+
     p_verify = sub.add_parser("verify-bids-tenders", help="Verify a completed public listing snapshot offline")
     p_verify.add_argument("manifest", type=Path)
     p_verify.add_argument("--compare", type=Path, metavar="EARLIER", help="Compare with an earlier verified capture")
@@ -621,6 +626,19 @@ def _cmd_archive_bonfire_document(args) -> int:
         conn.close()
 
 
+def _cmd_verify_calendar(args) -> int:
+    from toronto_bids.sources.trca_calendar import verify
+
+    try:
+        report = verify(args.calendars, args.database, args.reports_dir)
+    except (OSError, ValueError, TypeError, KeyError, sqlite3.Error) as exc:
+        print(f"TRCA calendar verification failed: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return int(any(not item["meetings"] for item in report["calendars"]) or bool(report["without_minutes"])
+               or any(doc["state"] != "verified" for doc in report["documents"]))
+
+
 def _cmd_verify_snapshot(args) -> int:
     from toronto_bids.sources.bids_tenders import verify_snapshot
 
@@ -859,6 +877,7 @@ def main(argv: list[str] | None = None) -> int:
         "capture-bonfire-details": _cmd_bonfire_details,
         "verify-bonfire-details": _cmd_verify_bonfire_details,
         "capture-bids-tenders": _cmd_capture_listings,
+        "verify-trca-calendar": _cmd_verify_calendar,
         "verify-bids-tenders": _cmd_verify_snapshot,
         "backfill-portal-metadata": _cmd_backfill_portal_metadata,
         "extract": _cmd_extract,

@@ -2,7 +2,9 @@
 
 import base64
 from collections import Counter
+from datetime import datetime
 import hashlib
+import json
 from contextlib import ExitStack, contextmanager
 import pathlib
 import re
@@ -60,6 +62,59 @@ def escribe_asset_urls(html: str) -> list[str]:
     return [
         u for u in _absolute_unique(_ANY_FILESTREAM.findall(html)) if u not in linked
     ]
+
+
+def meeting_start(meeting):
+    if not isinstance(meeting.get("MeetingName"), str) or not meeting["MeetingName"].strip():
+        raise ValueError("Missing eSCRIBE meeting name")
+    if not isinstance(meeting.get("StartDate"), str):
+        raise ValueError("Missing eSCRIBE meeting date")
+    return datetime.strptime(meeting["StartDate"], "%Y/%m/%d %H:%M:%S")
+
+
+def calendar_entries(calendar, *, year=None):
+    """Reject changed endpoint responses before they replace a saved calendar."""
+    if not isinstance(calendar, dict) or not isinstance(calendar.get("d"), list):
+        raise ValueError("Expected an eSCRIBE meeting list")
+    seen = set()
+    for meeting in calendar["d"]:
+        if not isinstance(meeting, dict):
+            raise ValueError("Invalid eSCRIBE meeting")
+        links = meeting.get("MeetingDocumentLink")
+        if links is not None and (not isinstance(links, list) or not all(isinstance(v, dict) for v in links)):
+            raise ValueError("Invalid eSCRIBE meeting links")
+        for link in links or []:
+            if not all(isinstance(link.get(k), str) and link[k] for k in ("Type", "Format")):
+                raise ValueError("Missing eSCRIBE document type or format")
+            if link["Format"] == ".pdf" and not isinstance(link.get("Url"), str):
+                raise ValueError("Invalid eSCRIBE PDF link")
+        mid = meeting.get("ID")
+        if not isinstance(mid, str) or not re.fullmatch(r"[A-Za-z0-9-]+", mid) or mid in seen:
+            raise ValueError("Duplicate or invalid eSCRIBE meeting ID")
+        seen.add(mid)
+        start = meeting_start(meeting)
+        if year is not None and start.year != year:
+            raise ValueError("Meeting date is outside the requested calendar year")
+    return calendar["d"]
+
+
+def _save_calendar(year, calendar):
+    meetings = calendar["d"]
+    folder = config.TRCA_REPORTS_DIR / "calendars"
+    current = folder / f"{year}.json"
+    if not meetings and current.exists() and calendar_entries(json.loads(current.read_bytes())):
+        raise ValueError("Calendar is empty after an earlier response listed meetings")
+    # Keep the decoded public response. Do not replace earlier versions when
+    # the publisher posts minutes, moves attachments or retires a calendar.
+    data = (json.dumps(calendar, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+    history = folder / str(year) / (hashlib.sha256(data).hexdigest() + ".json")
+    history.parent.mkdir(parents=True, exist_ok=True)
+    for target in (history, current):
+        if target.exists() and target.read_bytes() == data:
+            continue
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as tmp:
+            tmp.write(data)
+        pathlib.Path(tmp.name).replace(target)
 
 
 def meeting_detail_urls(calendar_json: dict) -> list[str]:
@@ -156,13 +211,15 @@ def download_reports(conn, http, log=lambda _m: None, *, failures=None) -> int:
                     "calendarEndDate": f"{year}-12-31",
                 },
             )
-        except httpx.HTTPError as exc:
+            entries = calendar_entries(calendar, year=year)
+        except (httpx.HTTPError, ValueError) as exc:
             _download_failure("trca", f"{year}: calendar fetch failed: {exc}", log, failures)
             continue
         # The final meeting need not have a later agenda to carry its minutes.
         # Archive the signed decisions separately from reports sent for extraction.
         pages = {}
-        for meeting in calendar.get("d", []):
+        valid = True
+        for meeting in entries:
             links = meeting.get("MeetingDocumentLink") or []
             minutes_id = None
             # Some meetings publish only a combined set of minutes and reports.
@@ -172,14 +229,17 @@ def download_reports(conn, http, log=lambda _m: None, *, failures=None) -> int:
                        and link.get("Format") == ".pdf"]
             standalone = [link for link in links if link.get("Type") == "PostMinutes"
                           and link.get("Format") == ".pdf"]
-            for link in standalone or packets:
+            extras = [link for link in links if link["Type"] == "AdditionalDocuments" and link["Format"] == ".pdf"]
+            for link in standalone + packets + extras:
                 try:
-                    doc_id = _trca_document_id(_absolute(link.get("Url") or ""))
+                    doc_id = _trca_document_id(_absolute(link["Url"]))
                 except ValueError as exc:
+                    valid = False
                     _download_failure("trca", f"{year}: invalid minutes link: {exc}", log, failures)
                     continue
-                minutes.add(doc_id)
-                minutes_id = doc_id
+                if link in (standalone or packets):
+                    minutes.add(doc_id)
+                    minutes_id = doc_id
             if not minutes_id or packets:
                 continue
             mid = meeting.get("ID") or ""
@@ -189,6 +249,11 @@ def download_reports(conn, http, log=lambda _m: None, *, failures=None) -> int:
             if any(link.get("Type") == "PostMinutes" and link.get("Format") == "HTML"
                    and _absolute(link.get("Url") or "") == url for link in links):
                 pages[url.replace("Agenda=PostMinutes", "Agenda=Agenda")] = (url, minutes_id)
+        if valid:
+            try:
+                _save_calendar(year, calendar)
+            except (OSError, ValueError) as exc:
+                _download_failure("trca", f"{year}: calendar archive failed: {exc}", log, failures)
         detail_urls = meeting_detail_urls(calendar)
         log(f"  trca {year}: {len(detail_urls)} meetings")
         for murl in dict.fromkeys([*detail_urls, *pages]):

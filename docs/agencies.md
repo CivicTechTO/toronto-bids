@@ -117,6 +117,8 @@ uv run --locked --offline tb import-reviewed trca-attachments
 uv run --locked --offline tb import-reviewed trca
 ```
 
+For the [pre-amalgamation calendar check](research/agency-transition-2026-12-22.md#replaying-saved-calendars), run `tb verify-trca-calendar` against the saved eSCRIBE years, the SQLite release and the matching local files. Review missing minutes and supplements before relying on the capture.
+
 ### Historical TRCA minute books
 
 Use the [annual register](research/issue-384-trca.md#historical-import) for the 1979–2018 collections. Each year checks its own original documents. The 30-year batch below covers only 1983–2012.

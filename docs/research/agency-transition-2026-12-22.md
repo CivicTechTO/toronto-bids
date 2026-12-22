@@ -6,7 +6,7 @@ Keep [#318](https://github.com/CivicTechTO/toronto-bids/issues/318) open. After 
 
 [Council item 2025.EX20.4](https://secure.toronto.ca/council/agenda-item.do?item=2025.EX20.4) set December 31, 2026 as the end of the City Manager or designate’s non-voting seat on the Toronto Seniors Housing board. On **November 18–19, 2026**, Council [adopted 2027.CC1.3, decision 1](https://secure.toronto.ca/council/agenda-item.do?item=2027.CC1.3) and extended that seat to December 31, 2027. [Schedule 1, section 6.1.3](https://www.toronto.ca/legdocs/mmis/2027/cc/bgrd/backgroundfile-291098.pdf#page=3) identifies the board role. The amendment leaves the procurement venue unspecified.
 
-The [procurement policy](https://www.torontoseniorshousing.ca/policies/procurement-policy/) assigns procurement and final award notices to Toronto Community Housing. A [separate vote, pages 16–17](https://www.torontoseniorshousing.ca/wp-content/uploads/2026/03/TSHC-Board-of-Directors-Public-Material-Package-April-2-2026.pdf#page=16) extends the service delivery fee through February 2027. The [January 5 budget update](https://www.torontoseniorshousing.ca/about/board-of-directors/board-meetings/) was listed without linked papers on December 22. Recheck the policy and the labels on new listings after year-end. The December 22 release still has 912 Community Housing, 22 Seniors Housing and 35 joint listings. Those counts cover the release only.
+The [February 23 Board package, page 6](https://www.torontoseniorshousing.ca/wp-content/uploads/2026/02/TSHC-Board-of-Directors-Material-Package-February-23-2026.pdf#page=6) gives December 31, 2027 as the expiry of the Service Delivery Agreement and December 31, 2030 for the Relationship Agreement. Neither expiry guarantees a particular portal. The [procurement policy](https://www.torontoseniorshousing.ca/policies/procurement-policy/) assigns procurement and final award notices to Toronto Community Housing. A [separate vote, pages 16–17](https://www.torontoseniorshousing.ca/wp-content/uploads/2026/03/TSHC-Board-of-Directors-Public-Material-Package-April-2-2026.pdf#page=16) extends the service delivery fee through February 2027. The [January 5 budget update](https://www.torontoseniorshousing.ca/about/board-of-directors/board-meetings/) was listed without linked papers on December 22. Recheck the policy and the labels on new listings after year-end. The December 22 release still has 912 Community Housing, 22 Seniors Housing and 35 joint listings. Those counts cover the release only.
 
 ## TRCA schedule and notices
 
@@ -32,3 +32,44 @@ The [November 6](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=988cf12c-8
 Across the 238 calendar entries for 2019–2026, all 123 standalone minutes and 86 of the 95 packet-only records matched archived PDFs. The [nine other packets](https://github.com/CivicTechTO/toronto-bids/blob/2cd267bf9cf8f26e9cf28c6732f3f20b7b0427e5/scrapers/toronto_bids/data/trca_packets.toml) were verified in the offline import and remain absent from the public release.
 
 Twenty entries lacked both standard minutes fields. The 2022 calendar lists [March 11 Executive Committee minutes 8657](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8657) and [March 22 Partners in Project Green minutes 9554](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=9554) as `AdditionalDocuments`. The release includes 9554. A request for 8657 returned HTTP 403. [8617](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8617) already covers March 11. Equivalence remains unverified. The April 22 listing labels [8729](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8729) as a draft for March 25. Retain [8700](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8700#page=7) as the decision evidence.
+
+## Replaying saved calendars
+
+The collector saves each decoded public calendar under `$TB_DATA_DIR/agencies/trca/calendars/YYYY.json` and retains earlier versions in a subdirectory for the year. Each filename there is the SHA-256 of the saved JSON. The file represents the decoded public data and can differ byte-for-byte from the original HTTP body. Calendar preservation makes no extra network requests. An empty response cannot replace a nonempty year. Malformed dates, meeting lists and document links require investigation.
+
+Run from `scrapers/` against a copy of the release and its original local PDFs. Include only the years under review and use one calendar per year.
+
+```sh
+reports="$TB_DATA_DIR/agencies/trca"
+uv run --locked tb verify-trca-calendar "$reports"/calendars/20??.json \
+  --database "$TB_DATA_DIR/bids.sqlite" --reports-dir "$reports" > "$OUT/trca-calendar.json"
+```
+
+The command opens SQLite read-only and reports each expected document by meeting and ID. It prefers standalone minutes over a combined packet. It checks supplementary PDFs separately and skips video files. It requires an unambiguous source URL, an archived PDF whose bytes match the stored SHA-256 and a nonempty transcript. An empty year, a meeting with no identified minutes or a document gap returns status 1. Inspect the JSON alongside stderr. A gap alone does not establish that minutes were withheld. Agenda attachments and changes to a meeting page still require a separate check.
+
+Two offline runs against each copy produced the same results for the 2019–2026 calendars.
+
+| Evidence | December 22 release | After the nine reviewed packet imports |
+| --- | ---: | ---: |
+| Standalone minutes | 123 / 123 | 123 / 123 |
+| Combined packets without standalone minutes | 86 / 95 | 95 / 95 |
+| Additional PDFs | 3 / 8 | 3 / 8 |
+| Verified files | 212 / 226 | 221 / 226 |
+
+The staged check verified 1,550,069,982 bytes. Two of the 20 meetings with no standard minutes field have their own minutes among the additional links. The verifier matches the meeting ID, date, name, document ID and title for 8657 and 9554. That leaves 18 other meetings with no identified minutes link. They comprise four Outdoor Education workshops, seven leadership activities, two Board education sessions, one closed Executive meeting, one hearing and three committee meetings. Neither check returns a clean status.
+
+| Unmatched PDF | Other public evidence |
+| --- | --- |
+| 6982, hearing notice | [A38/21, page 156](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8034#page=156) records the permit decision. |
+| 8657, March 11 minutes | [B13/22, page 1](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=8723#page=1) approves the minutes. Pages 8–13 match the six pages of 8617 after whitespace normalization. |
+| 8729, draft March 25 minutes | [A37/22, page 1](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=9224#page=1) approves the earlier minutes. |
+| 13125, Bill 23 motion | [A163/22, pages 14–16](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=12936#page=15) records the motion and vote. |
+| 18836, link to video | [April 25, 2025 minutes](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=18856#page=1) identify the meeting. |
+
+None of these alternate sources proves the identity of the five missing files.
+
+## Winter decisions
+
+[A114/22, page 5](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=12852#page=5) delegates authority to the CEO in December and requires a report at the next available meeting. Check the [January 22, 2027 AGM](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=20496#page=3) and the successor record for purchases made during the recess, even if no December meetings appear.
+
+The [previous winter report, page 3](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19886#page=3) identifies 560789 Ontario Limited o/a R&M Construction twice for 10043887. The adjacent staff column supplied the extra words “Erosion Risk Management” in the original extraction. Two offline replays of 1,040 reports corrected that one award name while preserving the supplier link, the $215,352 amount before contingency and taxes, and the separate Unique Builders Inc. award. [A12/26, page 12](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=19982#page=12) records receipt of the report. The individual award dates remain unknown.
