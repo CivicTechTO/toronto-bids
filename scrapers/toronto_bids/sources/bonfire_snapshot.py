@@ -1,0 +1,163 @@
+"""Check a saved Bonfire listing capture against the buyer profile and an optional release."""
+
+from collections import Counter
+from contextlib import closing
+from dataclasses import dataclass
+from datetime import UTC, datetime
+import hashlib
+import json
+from pathlib import Path
+import re
+import sqlite3
+
+from toronto_bids import config
+from toronto_bids.sources import bonfire
+
+
+FIELDS = ("native_ref", "title", "status", "posted_date", "closing_date", "buyer_label", "result_notice")
+
+
+@dataclass(frozen=True)
+class Response:
+    manifest: str
+    capture: str | None
+    at: datetime
+    url: str
+    status: int
+    digest: str
+
+    def content(self, folder):
+        data = (folder / (self.digest + ".bin")).read_bytes()
+        if hashlib.sha256(data).hexdigest() != self.digest:
+            raise ValueError(f"Bonfire response hash differs for {self.manifest}")
+        return data
+
+
+def _read(folder):
+    for path in sorted(folder.glob("*.json")):
+        if not re.fullmatch("[0-9a-f]{64}", path.stem):
+            continue
+        raw = path.read_bytes().removesuffix(b"\n")
+        if hashlib.sha256(raw).hexdigest() != path.stem:
+            raise ValueError(f"Invalid Bonfire manifest {path.name}")
+        entry = json.loads(raw, object_pairs_hook=bonfire._unique_object)
+        at = datetime.fromisoformat(entry["captured_at"])
+        if (at.tzinfo is None or type(entry["status"]) is not int or not isinstance(entry["url"], str)
+                or not re.fullmatch("[0-9a-f]{64}", entry["sha256"])
+                or "capture_id" in entry and not re.fullmatch("[0-9a-f]{32}", entry["capture_id"])):
+            raise ValueError(f"Invalid Bonfire observation {path.name}")
+        yield Response(path.stem, entry.get("capture_id"), at.astimezone(UTC), entry["url"],
+                       entry["status"], entry["sha256"])
+
+
+def _database(path, slug, rows):
+    uri = Path(path).resolve().as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(uri, uri=True)) as conn:
+        stored = {url: tuple(fields) for url, *fields in conn.execute("""
+            SELECT portal_url, native_ref, title, status, posted_date, closing_date, buyer_label, result_notice
+            FROM portal_listing p JOIN buyer b ON b.id=p.buyer_id
+            WHERE b.slug=? AND p.source='bonfire'
+        """, (slug,))}
+    for url, row in rows.items():
+        if url not in stored:
+            raise ValueError(f"Database listing missing at {url}")
+        different = [key for key, value in zip(FIELDS, stored[url], strict=True) if getattr(row, key) != value]
+        if different:
+            raise ValueError(f"Database listing differs at {url} ({', '.join(different)})")
+    return len(stored) - len(rows)
+
+
+def _sequence(folder, records, landing, urls):
+    """Older manifests have no run ID. Only accept consecutive observations before the next landing."""
+    if landing.capture:
+        group = [r for r in records if r.capture == landing.capture]
+        completed = [r for r in group if r.status == 200]
+        selected = {r.url: r for r in completed}
+        if len(completed) != len(urls) or set(urls) != set(selected):
+            raise ValueError("Bonfire capture is incomplete or contains duplicate or foreign responses")
+        ordered = [selected[url] for url in urls]
+        if any(a.at > b.at for a, b in zip(ordered, ordered[1:])):
+            raise ValueError("Bonfire capture timestamps are out of sequence")
+        # A failed attempt can precede the successful request only on the collector's retry path.
+        for r in group:
+            if r.status == 200:
+                continue
+            if r.url not in selected or not (r.status == 429 or 500 <= r.status < 600):
+                raise ValueError("Unexpected failure in completed Bonfire capture")
+            r.content(folder)
+            position = urls.index(r.url)
+            if r.at > selected[r.url].at or position and r.at < ordered[position - 1].at:
+                raise ValueError("Bonfire retry timestamps are out of sequence")
+        return ordered
+
+    boundary = min((r.at for r in records if r.url == landing.url and r.at > landing.at), default=None)
+    group = []
+    for r in sorted(records, key=lambda r: r.at):
+        if r.at < landing.at or r.at.date() != landing.at.date():
+            continue
+        if boundary and r.at >= boundary:
+            break
+        if r.capture or r.status != 200 or group and r.at == group[-1].at:
+            raise ValueError("Mixed or ambiguous Bonfire observations")
+        group.append(r)
+    if [r.url for r in group] != urls:
+        raise ValueError("Incomplete or out-of-order Bonfire observation sequence")
+    return group
+
+
+def _snapshot(folder, portal, records, on, database=None):
+    base = portal["portal_url"].rstrip("/")
+    landings = [r for r in records if r.url == base + bonfire.LANDING and r.status == 200
+                and on in (r.manifest, r.at.date().isoformat())]
+    if len(landings) != 1:
+        choices = ", ".join(r.manifest for r in landings)
+        raise ValueError(f"Select one Bonfire landing response by UTC date or manifest hash. Matches: {choices or 'none'}")
+    landing, = landings
+    sections = bonfire.listing_sections(landing.content(folder), portal)
+    urls = [landing.url, *(base + bonfire.SECTIONS[key] for key in sections)]
+    ordered = _sequence(folder, records, landing, urls)
+    batches = [bonfire.parse_section(r.content(folder)) for r in ordered[1:]]
+    at = ordered[-1].at
+    rows = bonfire.listing_rows(portal, batches, 0, at)
+    report = {
+        "buyer": folder.name, "started_utc": landing.at.isoformat(), "captured_utc": at.isoformat(),
+        "grouping": "capture_id" if landing.capture else "legacy_sequence",
+        "manifests": {key: r.manifest for key, r in zip(("landing", *sections), ordered, strict=True)},
+        "sections": list(sections), "listings": len(rows),
+        "references": len({r.native_ref for r in rows.values() if r.native_ref}),
+        "buyer_labels": dict(Counter(r.buyer_label for r in rows.values() if r.buyer_label)),
+        "unlabelled": sum(r.buyer_label is None for r in rows.values()),
+        "statuses": dict(Counter(r.status for r in rows.values())),
+        "result_notices": dict(Counter(r.result_notice or "unspecified" for r in rows.values())),
+    }
+    if database is not None:
+        report["database_only"] = _database(database, folder.name, rows)
+    return report, rows
+
+
+def verify_snapshot(folder, on, database=None, *, compare=None):
+    """Compare verified captures of one profile. Only the later one must agree with the saved release."""
+    folder = Path(folder)
+    portal = next((p for p in config.BONFIRE_PORTALS if p["slug"] == folder.name), None)
+    if portal is None:
+        raise ValueError("Expected the archive directory for one configured Bonfire buyer")
+    records = list(_read(folder))
+    report, current = _snapshot(folder, portal, records, on, database)
+    if compare is None:
+        return report
+    baseline, previous = _snapshot(folder, portal, records, compare)
+    if datetime.fromisoformat(baseline["captured_utc"]) >= datetime.fromisoformat(report["started_utc"]):
+        raise ValueError("The comparison must be an earlier, non-overlapping capture")
+
+    # Printed references can repeat. A different opportunity URL remains a different listing.
+    changed = {}
+    for url in sorted(previous.keys() & current.keys()):
+        if previous[url] == current[url]:
+            continue
+        changed[url] = {}
+        for key in FIELDS:
+            old, new = getattr(previous[url], key), getattr(current[url], key)
+            if old != new:
+                changed[url][key] = {"before": old, "after": new}
+    return {**report, "baseline": baseline, "added": sorted(current.keys() - previous.keys()),
+            "removed": sorted(previous.keys() - current.keys()), "changed": changed}

@@ -12,9 +12,10 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
+from uuid import uuid4
 
 import httpx
-from lxml import html
+from lxml import etree, html
 
 from toronto_bids import config
 from toronto_bids.buyers import seed_buyers
@@ -23,11 +24,12 @@ from toronto_bids.store import db
 
 USER_AGENT = 'toronto-bids (+https://github.com/CivicTechTO/toronto-bids)'
 DOCUMENT_KINDS = ('solicitation', 'award_notice', 'addendum', 'supporting')
+LANDING = '/portal/?tab=openOpportunities'
 SECTIONS = {'open': '/PublicPortal/getOpenPublicOpportunitiesSectionData',
             'past': '/PublicPortal/getPastPublicOpportunitiesSectionData'}
 
 
-def _record(response, root, now):
+def _record(response, root, now, *, capture_id=None):
     """Content-address raw response bytes and write a JSON provenance manifest."""
     root.mkdir(parents=True, exist_ok=True)
     content = response.content
@@ -49,6 +51,8 @@ def _record(response, root, now):
                     content_type=response.headers.get('Content-Type'),
                     retry_after=response.headers.get('Retry-After'), sha256=digest,
                     captured_at=now.isoformat())
+    if capture_id is not None:
+        manifest["capture_id"] = capture_id
     encoded = json.dumps(manifest, sort_keys=True, indent=2)
     key = hashlib.sha256(encoded.encode()).hexdigest()
     (root / (key + '.json')).write_text(encoded + '\n')
@@ -91,7 +95,7 @@ def defer_retry(root, header, now):
             path.write_text(deadline.isoformat() + '\n')
 
 
-def _get(client, url, root, *, sleep, clock, retries=3):
+def _get(client, url, root, *, sleep, clock, capture_id, retries=3):
     check_retry_deadline(root, clock())
     cooldown = root / 'retry-not-before.txt'
     for attempt in range(retries + 1):
@@ -103,7 +107,8 @@ def _get(client, url, root, *, sleep, clock, retries=3):
                 raise
             sleep(2 ** (attempt + 1))
             continue
-        _record(response, root, clock())
+        observed_at = clock()
+        _record(response, root, observed_at, capture_id=capture_id)
         if response.status_code == 429 or 500 <= response.status_code < 600:
             server_wait = _retry_after(response.headers.get('Retry-After'), clock())
             # Persist long Retry-After deadlines across runs.
@@ -118,7 +123,9 @@ def _get(client, url, root, *, sleep, clock, retries=3):
             continue
         # Redirects and non-2xx responses fail rather than looking like empty datasets.
         response.raise_for_status()
-        return response
+        if response.status_code != 200:
+            raise ValueError('Bonfire listing requests require HTTP 200')
+        return response, observed_at
     raise AssertionError('Unreachable retry state')
 
 
@@ -219,6 +226,41 @@ def _listing(record, payload, base, buyer_id, now, *, department_labels=()):
                          buyer_label=buyer_label, result_notice=notice)
 
 
+def listing_sections(landing, portal):
+    """Check the issuer and the public endpoints advertised by its own landing page."""
+    try:
+        doc = html.fromstring(landing)
+    except etree.ParserError as exc:
+        raise ValueError('Bonfire invalid portal landing page') from exc
+    titles = doc.xpath('//title/text()')
+    if len(titles) != 1 or not titles[0].strip().endswith(' - ' + portal['body']):
+        raise ValueError('Bonfire unexpected portal/buyer page')
+    sections = ('open',) if portal.get('open_only') else ('open', 'past')
+    for section in sections:
+        endpoint = SECTIONS[section]
+        if endpoint.encode('ascii') not in landing:
+            raise ValueError('Bonfire public listing endpoint missing from page: ' + section)
+    return sections
+
+
+def listing_rows(portal, batches, buyer_id, observed_at):
+    """Resolve section overlap and compute status at the final response time, including on replay."""
+    base = portal['portal_url'].rstrip('/')
+    by_url = {}
+    for projects, payload in batches:
+        seen = set()
+        for record in projects:
+            listing = _listing(record, payload, base, buyer_id, observed_at,
+                               department_labels=portal.get('department_labels', ()))
+            if listing.portal_url in seen:
+                raise ValueError('Bonfire repeated project within one collection')
+            seen.add(listing.portal_url)
+            if listing.portal_url in by_url and by_url[listing.portal_url] != listing:
+                raise ValueError('Bonfire project changed between Open and Past collections')
+            by_url[listing.portal_url] = listing
+    return by_url
+
+
 def capture_portal(conn, portal, *, client=None, data_dir=None, sleep=time.sleep,
                    clock=lambda: datetime.now(timezone.utc)):
     """Fetch landing page plus Open/Past JSON for one enabled Bonfire portal and upsert listings atomically."""
@@ -234,38 +276,16 @@ def capture_portal(conn, portal, *, client=None, data_dir=None, sleep=time.sleep
     owned = client is None
     client = client or httpx.Client(timeout=config.HTTP_TIMEOUT, follow_redirects=False,
                                    headers={'User-Agent': USER_AGENT, 'X-Requested-With': 'XMLHttpRequest'})
+    capture_id = uuid4().hex
     try:
-        landing = _get(client, base + '/portal/?tab=openOpportunities', root, sleep=sleep, clock=clock)
-        doc = html.fromstring(landing.content)
-        titles = doc.xpath('//title/text()')
-        if len(titles) != 1 or not titles[0].strip().endswith(' - ' + portal['body']):
-            raise ValueError('Bonfire unexpected portal/buyer page')
-        sections = ('open',) if portal.get('open_only') else ('open', 'past')
-        for section in sections:
-            endpoint = SECTIONS[section]
-            if endpoint not in landing.text:
-                raise ValueError('Bonfire public listing endpoint missing from page: ' + section)
+        landing, _ = _get(client, base + LANDING, root, sleep=sleep, clock=clock, capture_id=capture_id)
         batches = []
-        for section in sections:
-            endpoint = SECTIONS[section]
-            response = _get(client, base + endpoint, root, sleep=sleep, clock=clock)
-            projects, payload = parse_section(response.content)
-            batches.append((projects, payload))
-        buyer_ids = seed_buyers(conn)
-        buyer_id = buyer_ids[portal['slug']]
-        observed_at = clock()
-        by_url = {}
-        for projects, payload in batches:
-            seen = set()
-            for record in projects:
-                listing = _listing(record, payload, base, buyer_id, observed_at,
-                                   department_labels=portal.get('department_labels', ()))
-                if listing.portal_url in seen:
-                    raise ValueError('Bonfire repeated project within one collection')
-                seen.add(listing.portal_url)
-                if listing.portal_url in by_url and by_url[listing.portal_url] != listing:
-                    raise ValueError('Bonfire project changed between Open and Past collections')
-                by_url[listing.portal_url] = listing
+        for section in listing_sections(landing.content, portal):
+            response, observed_at = _get(client, base + SECTIONS[section], root, sleep=sleep,
+                                         clock=clock, capture_id=capture_id)
+            batches.append(parse_section(response.content))
+        buyer_id = seed_buyers(conn)[portal['slug']]
+        by_url = listing_rows(portal, batches, buyer_id, observed_at)
         with conn:
             for listing in by_url.values():
                 db.upsert_row(conn, listing, overwrite=True)
