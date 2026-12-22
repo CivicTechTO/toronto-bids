@@ -2029,6 +2029,10 @@ def test_bloor_yonge_links_only_the_unique_ttc_contract_and_merx_number(conn, st
     assert ttc_submissions.import_history(conn, tmp_path)["portal_links"] == 0
     conn.execute("DELETE FROM portal_listing WHERE portal_url='repost'")
     for statement in (
+        "INSERT INTO portal_listing(buyer_id,portal_url,source,title) SELECT buyer_id,'copy','merx',"
+        "'S85‑42_REPOST' FROM portal_listing",
+        "INSERT INTO portal_listing(buyer_id,portal_url,source,title) SELECT buyer_id,'copy','merx',"
+        "'P11‑PZ‑15871_REPOST' FROM portal_listing",
         "UPDATE portal_listing SET title='P11PZ15871 - S85-45 - BLOOR-YONGE STATION CAPACITY ENHANCEMENT'",
         "UPDATE portal_listing SET native_ref='P11PZ15871'",
         "UPDATE portal_listing SET closing_date='2015-11-18'",
@@ -2050,3 +2054,62 @@ def test_bloor_yonge_links_only_the_unique_ttc_contract_and_merx_number(conn, st
     assert rows(conn, """SELECT portal_url,posted_date,closing_date FROM agency_solicitation
                          WHERE native_ref='S85-42'""") == [(url, None, None)]
     assert not any(ttc_submissions.import_history(conn, tmp_path).values())
+
+
+@pytest.mark.parametrize("change", [
+    "original_day", "original_title", "number", "supplier", "increase_and_total",
+    "earlier_day", "committee_day", "final_day", "blank_vote", "wrong_stage",
+])
+def test_bloor_yonge_revised_register_still_requires_the_printed_votes(conn, staged, tmp_path, change):
+    item, = (r for r in ttc_submissions.reports() if "capacity" in r)
+    call, = item["calls"]
+    review = item["capacity"]
+    if change == "original_day":
+        review["history"][0][2] = "2014-04-15"
+    if change == "original_title":
+        call["title"] = "Different station"
+    if change == "number":
+        call["reference"] = "S85-45"
+    if change == "supplier":
+        call["awards"][0][0] = "Another consultant"
+    if change == "increase_and_total":
+        call["awards"][0][1] = "$5,000,000"
+        review["final_limit"] = "$24,696,700.26"
+    if change == "earlier_day":
+        review["history"][2][2] = "2020-03-03"
+    if change == "committee_day":
+        review["history"][3][2] = "2022-02-18"
+    if change == "final_day":
+        item["date"] = "2022-07-15"
+    if change == "blank_vote":
+        review["evidence"][1] = []
+        review["evidence"][3] = []
+    if change == "wrong_stage":
+        review["history"][2][0] = "Amendment 8"
+    item["review"] = ttc_confirmations.fingerprint(item, [])
+    with pytest.raises(ValueError, match="TTC"):
+        ttc_submissions.import_history(conn, tmp_path)
+    assert not rows(conn, "SELECT 1 FROM agency_award")
+
+
+@pytest.mark.parametrize("ref, url", [
+    ("other", "https://www.merx.com/public/supplier/interception/view-notice/879542662"),
+    ("P11PZ15871", "https://example.org/report"),
+    ("P11-PZ-15871", "https://example.org/report"),
+    ("S85‑42", "https://example.org/report"),
+    ("https://www.merx.com/public/supplier/interception/view-notice/879542662", "unrelated"),
+])
+def test_bloor_yonge_blocks_an_existing_result_under_either_identifier(conn, staged, tmp_path, ref, url):
+    db.upsert_row(conn, AgencyAward(staged, ref, "AECOM Canada Ltd.", "$23,696,700.26",
+                                   source="merx", report_url=url), overwrite=False)
+    with pytest.raises(ValueError, match="TTC"):
+        ttc_submissions.import_history(conn, tmp_path)
+    assert not rows(conn, "SELECT 1 FROM agency_award WHERE source='ttc_board'")
+
+
+def test_bloor_yonge_does_not_block_an_independent_equal_limit_in_another_year(conn, staged, tmp_path):
+    db.upsert_row(conn, AgencyAward(staged, "OTHER", "AECOM Canada Ltd.", "$4,000,000",
+                                   source="merx", award_date="2025-05-20"), overwrite=False)
+    ttc_submissions.import_history(conn, tmp_path)
+    assert rows(conn, """SELECT count(*) FROM agency_award WHERE native_ref IN ('OTHER','S85-42')
+                         AND award_amount_numeric=4000000""") == [(3,)]

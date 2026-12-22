@@ -24,7 +24,14 @@ _PORTALS = {
 _TTC_NUMBER = re.compile(r"\b[A-Z]\d{2}[\s–—-]*[A-Z]{2}[\s–—-]*\d{5}\b", re.I)
 
 
-_TTC_PROJECT = re.compile(r"\b([A-Z]\d{2})[\s–—-]*(\d{2})\b", re.I)
+_TTC_PROJECT = re.compile(r"\b([A-Z]\d{2})[\s-]*(\d{2})\b", re.I)
+
+
+def ttc_identifiers(text):
+    """Find potential competing references. Positive links still need the literal notice."""
+    normalized = re.sub(r"[_\u00ad\u2010-\u2015\u2212]", "-", text or "").upper()
+    codes = {re.sub(r"[\s-]", "", code) for code in _TTC_NUMBER.findall(normalized)}
+    return codes | {f"{prefix}-{number}" for prefix, number in _TTC_PROJECT.findall(normalized)}
 
 
 def _ttc_notice_identity(link):
@@ -127,22 +134,19 @@ def _without_reposts(conn, buyer_id, links):
             return raw
 
     notices = defaultdict(set)
-    projects = defaultdict(set)
     for ref, url, title in conn.execute(
         "SELECT native_ref, portal_url, title FROM portal_listing WHERE buyer_id=?", (buyer_id,)
     ):
         notices[key(ref)].add(url)
         if slug == "toronto-transit-commission":
-            for code in _TTC_NUMBER.findall(title or "") + _TTC_NUMBER.findall(ref or ""):
-                notices[re.sub(r"[\s–—-]", "", code).upper()].add(url)
-            for prefix, number in _TTC_PROJECT.findall(title or "") + _TTC_PROJECT.findall(ref or ""):
-                projects[f"{prefix.upper()}-{number}"].add(url)
+            for code in ttc_identifiers(title) | ttc_identifiers(ref):
+                notices[code].add(url)
     for link in links:
         reviewed = {link["portal_url"], link["other_notice_url"]}
         candidates = notices[key(link.get("title_ref", link["portal_ref"]))]
         if link.get("notice_dates_only") and "title_ref" in link:
             # A different purchasing number can be a repost of the same contract.
-            candidates = candidates | projects[link["native_ref"]]
+            candidates = candidates | notices[link["native_ref"]]
         if slug in ("toronto-parking-authority", "toronto-public-library"):
             # Board reports can name a call differently. A competing notice
             # under either spelling needs review before assigning a URL.
