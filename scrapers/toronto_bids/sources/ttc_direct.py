@@ -202,6 +202,33 @@ def _check_city_contracts(conn, item, support, vote):
             raise ValueError(f"Unconfirmed TTC telecommunications order for {lot}")
 
 
+def _wheel_trans(conn, item, vote, support):
+    """The master agreement has two TTC orders. Only the second has its own published ceiling."""
+    statement, minutes = item["related"]
+    accounts = ttc_submissions._passage(conn, statement, item["statement"])
+    resolution = ttc_submissions._passage(conn, minutes, item["minutes"])
+    first, lot = item["wheel_trans"]
+    (name, amount, scope), = item["awards"]
+    motion = vote.partition("as follows: ")[2]
+    if (statement[2] != "ttc_archive_report" or minutes[2] != "ttc_archive_minutes"
+            or len({doc[1] for doc in (item["staff"], item["decision"], statement, minutes)}) != 4
+            or item["bids"] or item["date"] != "2017-09-05" or first != "2017-03-16"
+            or lot != "20 Wheel-Trans mini-buses, 2017 delivery"
+            or scope != "60 Wheel-Trans mini-buses, 2018 delivery including change allowance"
+            or "Metrolinx released RFP-2016-TPI-009" not in support
+            or "Metrolinx signed the master agreement with Creative Carriage Ltd on December 29, 2016" not in support
+            or "currently contracted with Creative Carriage for the procurement of 20" not in support
+            or f"On March 16, 2017, {name} was awarded a contract for the purchase of 20" not in accounts
+            or "On September 5, 2017, the Board authorized the procurement of an additional 60" not in accounts
+            or "the contract was awarded to Creative Carriage" not in accounts
+            or "the Board adopted the recommendations" not in resolution or not resolution.endswith(" Approved")
+            or not motion or motion not in resolution or motion not in support
+            or f"procurement of 60 new low floor Wheel-Trans mini-buses to {name} in the amount of {amount}" not in motion
+            or amount != "$11,400,000.00" or "$11,100,000.00 inclusive" not in motion
+            or "$300,000.00 inclusive" not in motion or "upset limit change allowance" not in motion):
+        raise ValueError("Conflicting TTC and Metrolinx orders for Wheel-Trans")
+
+
 def _check_vote(conn, root, item):
     staff, decision = item["staff"], item["decision"]
     vote_kind = "ttc_archive_document" if "inventory" in item else "ttc_archive_decision"
@@ -225,6 +252,9 @@ def _check_vote(conn, root, item):
     elif f"{day:%B} {day.day}, {day.year}" not in vote:
         raise ValueError(f"Missing dated TTC approval for {staff[0]}")
     action = ("award", "enter into an agreement", "enter into a new contract", "approve a single source order")
+    if "wheel_trans" in item:
+        _wheel_trans(conn, item, vote, support)
+        action = ("Authorize the procurement of",)
     if ("Board" not in vote or not re.search(r"\b(?:adopted|approved) the", vote)
             or not any(text in vote for text in action)):
         raise ValueError(f"Missing TTC approval for {staff[0]}")
@@ -401,6 +431,12 @@ def import_history(conn, data_dir):
         ))
         for bid in item["bids"]:
             groups["agency_bid"].append(ttc_submissions._bid(buyer, ref, ref, item, *bid))
+        if "wheel_trans" in item:
+            first, lot = item["wheel_trans"]
+            groups["agency_award"].append(AgencyAward(
+                buyer, ref, item["awards"][0][0], None, source=SOURCE, report_url=item["related"][0][0],
+                staff_report_url=ref, award_date=first, lot=lot,
+            ))
         limits = [(award, item["date"]) for award in item["awards"]]
         if "prior" in item:
             limits.append((item["prior"], None))
