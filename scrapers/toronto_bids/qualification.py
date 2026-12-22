@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 from toronto_bids.extract import validate_extraction
-from toronto_bids.extraction import check_declared_counts
+from toronto_bids.extraction import _as_count, check_declared_counts
 
 
 FIELDS = ("supplier", "contract", "stage", "role", "amount", "basis", "status")
@@ -68,12 +68,16 @@ def _text(value):
     return " ".join(value.split())
 
 
+def _supplier_key(label):
+    return label.replace("’", "'").casefold()
+
+
 def _key(relation):
     values = [_text(relation[f]) for f in FIELDS]
     # Typography and case do not change a supplier; legal suffixes remain significant.
     if not values[0]:
         raise ValueError("Relationship missing supplier")
-    values[0] = values[0].replace("’", "'").casefold()
+    values[0] = _supplier_key(values[0])
     return tuple(values)
 
 
@@ -795,63 +799,100 @@ def _resolve_shared_counts(contracts, checked):
             checked[i]["resolved"] = True
 
 
-def _table_cited(contract, quotes):
-    """Require the named rows together with their own table reference."""
+def _table_reference(reference):
+    # An introduction can list "RFT No. 101, 102" while the table says "RFT # 102".
+    return re.sub(r"\bNo\.\s*(?=\d)", "", reference, flags=re.I)
+
+
+def _table_cited(contract, quotes, references):
+    """Match one printed price row per firm, using prices only as row boundaries."""
     ref = contract["reference"]
     if not any(_quotes_reference(ref, q) for q in quotes):
         return False
-    # A numbered list in the introduction can use "RFT No. 101, 102"
-    # where the actual tables use "RFT # 101" and "RFT # 102".
-    table_ref = re.sub(r"\bNo\.\s*(?=\d)", "", ref, flags=re.I)
-    return any(_quotes_reference(table_ref, q)
-               and all(_page_contains(q, b["supplier_name"]) for b in contract["bids"]) for q in quotes)
+    table_ref = _table_reference(ref)
+    rows = []
+    for quote in quotes:
+        if "$" not in quote or not _quotes_reference(table_ref, quote):
+            continue
+        # A single passage spanning several references cannot say which firm
+        # bid on which option. Quote each row of a mixed table separately.
+        if any(other != table_ref and _quotes_reference(other, quote) for other in references):
+            return False
+        rows.extend(quote.split("$")[:-1])
+    # A response can order bidders by price even when the publisher did not.
+    names = [bid["supplier_name"] for bid in contract["bids"]]
+    matches = []
+    for row in rows:
+        candidates = [s for s in names if _text(row).endswith(s) and _page_contains(row, s)]
+        if len(candidates) != 1:
+            return False
+        matches.append(candidates[0])
+    return Counter(matches) == Counter(names)
 
 
-def _resolve_combined_submissions(contracts, checked):
+def _combined_declaration(reviews, declared, text):
+    """One unambiguous, page-checked declaration with matching words and digits."""
+    words = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+             "fourteen fifteen sixteen seventeen eighteen nineteen").split()
+    if not 0 < declared < len(words):
+        return False
+    number = f"{words[declared]} ({declared})"
+    forms = {f"{number} submissions were received", f"{number} bids were received",
+             f"submissions were received from the {number} underlined proponents"}
+    quote = reviews[0]["count_quote"]
+    return (isinstance(quote, str) and quote.casefold() in forms
+            and _text(text).casefold().count(quote.casefold()) == 1
+            and all(r["count_quote"] == quote and quote in r["evidence"] for r in reviews))
+
+
+def _resolve_combined_submissions(contracts, checked, text):
     """Count a firm once across separately numbered tables in one report."""
     required = {"flag", "contract_index", "url", "document_sha256", "prompt_version", "response_sha256",
                 "text_sha256", "evidence_pages", "count_quote", "table_indices"}
-    for declared in {contracts[i]["declared_submissions"] for i in checked}:
-        indices = [i for i, c in enumerate(contracts) if c.get("declared_submissions") == declared]
+    for declared in {item["declared"] for item in checked.values()}:
+        indices = [i for i, c in enumerate(contracts) if _as_count(c.get("declared_submissions")) == declared]
         if len(indices) < 2:
             continue
         reviews = [checked[i]["review"] for i in indices if i in checked]
         if any(not required.issubset(r) or identity(r["table_indices"]) != identity(indices)
                or "vendor_column" in r or "url_aliases" in r for r in reviews):
             continue
-        quote = reviews[0]["count_quote"]
-        clause = (rf"\w+ \({declared}\) (?:submissions|bids) were received"
-                  rf"|submissions were received from the \w+ \({declared}\) underlined proponents")
-        if (not isinstance(quote, str) or not re.fullmatch(clause, quote, re.I)
-                or any(r["count_quote"] != quote or quote not in r["evidence"] for r in reviews)):
+        if not _combined_declaration(reviews, declared, text):
             continue
-        tables = [contracts[i] for i in indices]
-        references = {c.get("reference") for c in tables}
-        if (len(references) != len(indices) or not all(references)
-                or any(c.get("stage") != "single_stage" or not c.get("bids") for c in tables)):
+        tables = {i: contracts[i] for i in indices}
+        references = [c.get("reference") for c in tables.values()]
+        if (not all(isinstance(s, str) and s.strip() for s in references)
+                or len({_text(s).casefold() for s in references}) != len(indices)
+                or any(c.get("stage") != "single_stage" or not c.get("bids") for c in tables.values())):
             continue
-        names = set()
-        for i in indices:
-            contract = contracts[i]
-            rows = [b.get("supplier_name") for b in contract["bids"]]
-            if not all(isinstance(s, str) and s.strip() for s in rows):
-                break
-            local = {_text(s) for s in rows}
-            if len(local) != len(rows) or len(rows) > declared:
-                break
-            # Complete tables produce no warning key. Their evidence must
-            # accompany each short table, and no short table may be skipped.
-            if len(rows) < declared and i not in checked:
-                break
-            witnesses = [checked[i]["review"]] if i in checked else reviews
-            if not all(_table_cited(contract, r["evidence"]) for r in witnesses):
-                break
-            names.update(local)
-        else:
-            if len(names) == declared:
-                for i in indices:
-                    if i in checked:
-                        checked[i]["resolved"] = True
+        if _all_rows_match(tables, declared, checked, reviews):
+            for i in indices:
+                if i in checked:
+                    checked[i]["resolved"] = True
+
+
+def _all_rows_match(tables, declared, checked, reviews):
+    table_refs = [_table_reference(c["reference"]) for c in tables.values()]
+    names = set()
+    for i, contract in tables.items():
+        rows = [b.get("supplier_name") for b in contract["bids"]]
+        if not all(isinstance(s, str) and s.strip() for s in rows):
+            return False
+        if any(b.get("status") not in (None, "not_stated", "compliant", "non_compliant",
+                                       "disqualified", "withdrawn") for b in contract["bids"]):
+            return False
+        local = {_supplier_key(_text(s)) for s in rows}
+        if len(local) != len(rows) or len(rows) > declared:
+            return False
+        # Complete tables produce no warning key. Their evidence must
+        # accompany each short table, and no short table may be skipped.
+        if len(rows) < declared and i not in checked:
+            return False
+        witnesses = [checked[i]["review"]] if i in checked else reviews
+        if not all(_table_cited(contract, r["evidence"], table_refs) for r in witnesses):
+            return False
+        names.update(local)
+    return len(names) == declared
 
 
 def load_count_reviews(paths):
@@ -930,7 +971,7 @@ def count_discrepancy_report(conn, *, reviews=None):
                     groups[disposition][index] = finding
                 findings.append(finding)
             _resolve_shared_counts(result["contracts"], groups["shared_declaration"])
-            _resolve_combined_submissions(result["contracts"], groups["combined_submissions"])
+            _resolve_combined_submissions(result["contracts"], groups["combined_submissions"], text)
         except (ValueError, TypeError, KeyError) as exc:
             malformed.append({"url": url, "reason": str(exc)})
     return {"reviewed_cache_documents": len(rows), "findings": findings, "malformed": malformed,

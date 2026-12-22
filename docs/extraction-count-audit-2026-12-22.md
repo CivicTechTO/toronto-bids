@@ -29,7 +29,7 @@ The 30 warnings cover 92 rows. Copies repeat the same procurements. A firm can a
 | [Bluffer’s Headland](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=13795#page=4) | 16 | Five underlined firms among eight downloaders. Each copy has eight tables and 25 prices. A recommendation repeats 10038876, but the tables and [Board resolution A 28/23](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=18472#page=5) distinguish 10038876 from 10038877. |
 | [Ashbridges Bay, 2022](https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=8343#page=3) | 4 | Three firms across three tables with 2, 2 and 3 firms. Each of two copies has two warnings. The third table must also be checked. |
 
-The reviewer identifies the group in the report. The verifier requires a common quoted count, the same ordered table positions across all reviews and a single stage. Each table needs a distinct reference and a passage with its local names. For tables with no warning, each related decision must cite the complete table. A group clears only if the union of the names matches the count. The decision applies to the reported total. It cannot establish that the same number of bids was received on every reference.
+The reviewer identifies the group in the report. The verifier requires a common quoted count, the same ordered table positions across all reviews and a single stage. Each table needs a distinct reference. The verifier checks one printed price row per firm, using the dollar sign to locate each name. It accepts a different order in the cache. A mixed table requires separate quotations tying each row to the corresponding reference. An explicit decline cannot supply a missing firm. For tables with no warning, each related decision must cite the complete table. A group clears only if the union of the names matches the count. The decision applies to the reported total. It cannot establish that the same number of bids was received on every reference.
 
 ## What remains
 
@@ -62,7 +62,7 @@ uv run --locked --offline --project scrapers python docs/research/verify-count-h
   "$TB_DATA_DIR/bids.sqlite" --through 2026-12-22 --csv open.csv --sources originals.json
 ```
 
-The first command returns 1 because review is incomplete. Its report SHA-256 is `886d6916ff44bd655ea2164ce9d31298d9ccdce513c0fc64104c33cdd9e5e8d4`. The second command checks the original register and both report digests before writing new files. It retains each key until every URL clears. The CSV SHA-256 is `4491b2c1b49303fca26ce7a4794d58551543fbc8f93c2822fb023310e9ed5ae7`. Omitting `--through` reproduces the original audit with the December 18 database.
+The first command returns 1 because review is incomplete. Its report SHA-256 is `4a4be7c820050ff91bf812d58d2c1b4a54dd6b59b7661a605b13ef54acabf3bc`. The second command checks the original register and both report digests before writing new files. It retains each key until every URL clears. The CSV SHA-256 is `4491b2c1b49303fca26ce7a4794d58551543fbc8f93c2822fb023310e9ed5ae7`. Omitting `--through` reproduces the original audit with the December 18 database.
 
 For physical evidence, save the originals listed in `originals.json` as `<sha256>.pdf` in one directory. Use the full minutes for Police reports. Set `PDF_DIR` to that directory.
 
@@ -73,4 +73,4 @@ uv run --locked --offline --project scrapers python docs/research/verify-count-p
   "$PDF_DIR" --date 2026-12-22
 ```
 
-With Poppler 26.01.0, the first check matched the original citations and scanned pages in 466 PDFs containing 13,176 pages. The second matched 180 passages in 27 PDFs containing 1,657 pages. Both checks use the existing 657-file inventory. None of these commands contacts an extraction provider.
+With Poppler 26.01.0, the first check matched the original citations and scanned pages in 466 PDFs containing 13,176 pages. The second matched 189 passages in 27 PDFs containing 1,657 pages. Both checks use the existing 657-file inventory. None of these commands contacts an extraction provider.
