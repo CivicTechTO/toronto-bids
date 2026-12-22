@@ -786,3 +786,29 @@ def test_openai_requires_a_campaign_budget_before_network_or_local_changes(campa
             dispatch(path, budget=budget, api_key='test', http=client)
         assert not calls and not budget.path.exists()
         assert path.read_bytes() == saved
+
+
+@pytest.mark.parametrize('change', ['remote', 'upload', 'creation', 'entire_submission'])
+def test_cannot_charge_or_release_another_repeats_batch(campaign, change):
+    paths, budget = campaign
+    calls, client = batch_server(paths[2], issue='invalid_input')
+    _, other = batch_server(paths[3])
+    with client, other:
+        submit_batch(paths[2], budget=budget, api_key='test', http=client)
+        submit_batch(paths[3], budget=budget, api_key='test', http=other)
+        first, second = [json.loads(path.read_text()) for path in paths[2:]]
+        new = second['submission']
+        for key in ('input_file_id', 'receipt', 'remote_id'):
+            new[key] = first['submission'][key]
+        if change != 'remote':
+            new['upload'] = first['submission']['upload']
+        if change in ('creation', 'entire_submission'):
+            second['submission'] = first['submission']
+            if change == 'entire_submission':
+                for doc, attempt in second['attempts'].items():
+                    attempt['custom_id'] = first['attempts'][doc]['custom_id']
+        paths[3].write_text(json.dumps(second))
+        with pytest.raises(ValueError, match='batch|reservation'):
+            collect_batch(paths[3], budget=budget, api_key='test', http=client)
+        assert calls == ['/v1/files', '/v1/batches']
+        assert [row[1:] for row in ledger(budget)] == [('reserved', 104488)] * 4

@@ -91,8 +91,35 @@ class CampaignBudget(_ExistingLedger):
                          (key, self.campaign, attempt))
             return key
 
+    def _batch_keys(self, trial):
+        sub = trial['submission']
+        requests = [(self._attempt(trial, doc), a['reservation'], a['custom_id'], a['provenance']['request_sha256'])
+                    for doc, a in trial['attempts'].items()]
+        receipt = [sub['id'], sub['upload'], sub['receipt'], trial['cohort_sha256'], requests]
+        return identity(sub['remote_id']), identity(sub['input_file_id']), identity(receipt)
+
+    def bind_batch(self, trial):
+        """Record which reservations the creation receipt can settle, without storing provider IDs."""
+        with closing(self._connect()) as conn, conn:
+            conn.execute("""CREATE TABLE IF NOT EXISTS qualification_batch (
+                remote TEXT PRIMARY KEY, input_file TEXT UNIQUE NOT NULL, receipt TEXT NOT NULL
+            )""")
+            try:
+                conn.execute('INSERT INTO qualification_batch (remote,input_file,receipt) VALUES (?,?,?)',
+                             self._batch_keys(trial))
+            except sqlite3.IntegrityError as exc:
+                raise ValueError('Reused OpenAI batch or input file') from exc
+
     def verify_batch(self, trial):
         with closing(self._connect()) as conn:
+            if trial.get('provider') == 'openai':
+                table = conn.execute("""
+                    SELECT 1 FROM sqlite_master WHERE type='table' AND name='qualification_batch'
+                """).fetchone()
+                if not table or not conn.execute("""
+                    SELECT 1 FROM qualification_batch WHERE remote=? AND input_file=? AND receipt=?
+                """, self._batch_keys(trial)).fetchone():
+                    raise ValueError('Unverified OpenAI batch reservation or receipt')
             for doc, a in trial['attempts'].items():
                 row = conn.execute("""SELECT 1 FROM qualification_reservation
                                       WHERE request_id=? AND campaign=? AND attempt=?""",
@@ -415,6 +442,8 @@ def submit_batch(path, *, budget, api_key=None, http=httpx):
         _write(path, trial)
         raise
     _write(path, trial)
+    if openai:
+        budget.bind_batch(trial)
     return submission
 
 
