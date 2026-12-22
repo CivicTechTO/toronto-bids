@@ -378,3 +378,38 @@ def test_retry_response_is_checked_even_when_the_next_attempt_succeeded(conn, tm
     rewrite(retry, sha256=hashlib.sha256(b"missing error page").hexdigest())
     assert check(folder) == 1
     assert not capsys.readouterr().out
+
+
+def extra_attempt(path, seconds, **fields):
+    raw = path.read_bytes()
+    stamp = (NOW - timedelta(seconds=seconds)).isoformat()
+    rewrite(path, captured_at=stamp, **fields)
+    path.write_bytes(raw)
+
+
+@pytest.mark.parametrize("problem", ["exhausted", "deferred", "deadline", "header type", "early"])
+def test_success_cannot_follow_a_stopped_listing_attempt(conn, tmp_path, capsys, problem):
+    folder = capture(conn, tmp_path)
+    landing, = [p for p, r in manifests(folder).items() if bonfire.LANDING in r["url"]]
+    if problem == "exhausted":
+        for n in (45, 30, 20, 10):
+            extra_attempt(landing, n, status=503)
+    else:
+        header = {"deferred": "7200", "deadline": "Fri, 23 Oct 2026 16:32:00 GMT",
+                  "early": "30", "header type": 15}[problem]
+        extra_attempt(landing, 10, status=429, retry_after=header)
+    assert check(folder) == 1
+    assert not capsys.readouterr().out
+
+
+def test_first_landing_failure_starts_the_comparison_interval(conn, tmp_path, capsys):
+    folder = capture(conn, tmp_path, at=NOW - timedelta(seconds=15))
+    first, = [p.stem for p, r in manifests(folder).items() if bonfire.LANDING in r["url"]]
+    capture(conn, tmp_path)
+    second, = [p for p, r in manifests(folder).items() if bonfire.LANDING in r["url"] and p.stem != first]
+    extra_attempt(second, 20, status=503, retry_after="10")
+    args = ["verify-bonfire-listings", str(folder), "--on", second.stem]
+    assert cli.main(args) == 0
+    assert json.loads(capsys.readouterr().out)["started_utc"] == (NOW - timedelta(seconds=20)).isoformat()
+    assert cli.main([*args, "--compare", first]) == 1
+    assert "earlier" in capsys.readouterr().err.lower()

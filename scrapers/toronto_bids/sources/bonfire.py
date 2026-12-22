@@ -24,6 +24,8 @@ from toronto_bids.store import db
 
 USER_AGENT = 'toronto-bids (+https://github.com/CivicTechTO/toronto-bids)'
 DOCUMENT_KINDS = ('solicitation', 'award_notice', 'addendum', 'supporting')
+LISTING_RETRIES = 3
+MAX_RETRY_WAIT = 60
 LANDING = '/portal/?tab=openOpportunities'
 SECTIONS = {'open': '/PublicPortal/getOpenPublicOpportunitiesSectionData',
             'past': '/PublicPortal/getPastPublicOpportunitiesSectionData'}
@@ -95,7 +97,14 @@ def defer_retry(root, header, now):
             path.write_text(deadline.isoformat() + '\n')
 
 
-def _get(client, url, root, *, sleep, clock, capture_id, retries=3):
+def listing_retry_delay(status, header, observed_at):
+    """Return the server's delay on a retryable response, including any stop-length delay."""
+    if status == 429 or 500 <= status < 600:
+        return _retry_after(header, observed_at)
+    return None
+
+
+def _get(client, url, root, *, sleep, clock, capture_id, retries=LISTING_RETRIES):
     check_retry_deadline(root, clock())
     cooldown = root / 'retry-not-before.txt'
     for attempt in range(retries + 1):
@@ -109,15 +118,15 @@ def _get(client, url, root, *, sleep, clock, capture_id, retries=3):
             continue
         observed_at = clock()
         _record(response, root, observed_at, capture_id=capture_id)
-        if response.status_code == 429 or 500 <= response.status_code < 600:
-            server_wait = _retry_after(response.headers.get('Retry-After'), clock())
+        server_wait = listing_retry_delay(response.status_code, response.headers.get('Retry-After'), observed_at)
+        if server_wait is not None:
             # Persist long Retry-After deadlines across runs.
-            if server_wait > 0 and (server_wait > 60 or attempt == retries):
+            if server_wait > 0 and (server_wait > MAX_RETRY_WAIT or attempt == retries):
                 cooldown.write_text((clock() + timedelta(seconds=server_wait)).isoformat() + '\n')
             if attempt == retries:
                 response.raise_for_status()
             pause = max(2 ** (attempt + 1), server_wait)
-            if pause > 60:
+            if pause > MAX_RETRY_WAIT:
                 raise RuntimeError(f'Bonfire {response.status_code}: retry deferred; Retry-After requires {pause:g}s')
             sleep(pause)
             continue

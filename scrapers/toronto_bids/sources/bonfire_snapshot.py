@@ -25,6 +25,7 @@ class Response:
     url: str
     status: int
     digest: str
+    retry_after: str | None
 
     def content(self, folder):
         data = (folder / (self.digest + ".bin")).read_bytes()
@@ -42,12 +43,14 @@ def _read(folder):
             raise ValueError(f"Invalid Bonfire manifest {path.name}")
         entry = json.loads(raw, object_pairs_hook=bonfire._unique_object)
         at = datetime.fromisoformat(entry["captured_at"])
-        if (at.tzinfo is None or type(entry["status"]) is not int or not isinstance(entry["url"], str)
+        retry_after = entry.get("retry_after")
+        if (retry_after is not None and not isinstance(retry_after, str)
+                or at.tzinfo is None or type(entry["status"]) is not int or not isinstance(entry["url"], str)
                 or not re.fullmatch("[0-9a-f]{64}", entry["sha256"])
                 or "capture_id" in entry and not re.fullmatch("[0-9a-f]{32}", entry["capture_id"])):
             raise ValueError(f"Invalid Bonfire observation {path.name}")
         yield Response(path.stem, entry.get("capture_id"), at.astimezone(UTC), entry["url"],
-                       entry["status"], entry["sha256"])
+                       entry["status"], entry["sha256"], retry_after)
 
 
 def _database(path, slug, rows):
@@ -67,28 +70,34 @@ def _database(path, slug, rows):
     return len(stored) - len(rows)
 
 
+def _recorded_run(folder, group, urls):
+    if {r.url for r in group} != set(urls):
+        raise ValueError("Bonfire capture is incomplete or contains foreign responses")
+    ordered = []
+    for url in urls:
+        replies = [r for r in group if r.url == url]
+        successful = [r for r in replies if r.status == 200]
+        if len(successful) != 1 or len(replies) > bonfire.LISTING_RETRIES + 1:
+            raise ValueError("Missing or duplicate success or too many Bonfire retries")
+        completed, = successful
+        failures = sorted((r for r in replies if r.status != 200), key=lambda r: r.at)
+        attempts = [*failures, completed]
+        if ordered and attempts[0].at < ordered[-1].at:
+            raise ValueError("Bonfire capture timestamps are out of sequence")
+        for failure, following in zip(failures, attempts[1:], strict=True):
+            delay = bonfire.listing_retry_delay(failure.status, failure.retry_after, failure.at)
+            if (delay is None or delay > bonfire.MAX_RETRY_WAIT
+                    or (following.at - failure.at).total_seconds() < delay):
+                raise ValueError("Unexpected or deferred Bonfire retry")
+            failure.content(folder)
+        ordered.append(completed)
+    return ordered, min(r.at for r in group)
+
+
 def _sequence(folder, records, landing, urls):
     """Older manifests have no run ID. Only accept consecutive observations before the next landing."""
     if landing.capture:
-        group = [r for r in records if r.capture == landing.capture]
-        completed = [r for r in group if r.status == 200]
-        selected = {r.url: r for r in completed}
-        if len(completed) != len(urls) or set(urls) != set(selected):
-            raise ValueError("Bonfire capture is incomplete or contains duplicate or foreign responses")
-        ordered = [selected[url] for url in urls]
-        if any(a.at > b.at for a, b in zip(ordered, ordered[1:])):
-            raise ValueError("Bonfire capture timestamps are out of sequence")
-        # A failed attempt can precede the successful request only on the collector's retry path.
-        for r in group:
-            if r.status == 200:
-                continue
-            if r.url not in selected or not (r.status == 429 or 500 <= r.status < 600):
-                raise ValueError("Unexpected failure in completed Bonfire capture")
-            r.content(folder)
-            position = urls.index(r.url)
-            if r.at > selected[r.url].at or position and r.at < ordered[position - 1].at:
-                raise ValueError("Bonfire retry timestamps are out of sequence")
-        return ordered
+        return _recorded_run(folder, [r for r in records if r.capture == landing.capture], urls)
 
     boundary = min((r.at for r in records if r.url == landing.url and r.at > landing.at), default=None)
     group = []
@@ -102,7 +111,7 @@ def _sequence(folder, records, landing, urls):
         group.append(r)
     if [r.url for r in group] != urls:
         raise ValueError("Incomplete or out-of-order Bonfire observation sequence")
-    return group
+    return group, landing.at
 
 
 def _snapshot(folder, portal, records, on, database=None):
@@ -115,12 +124,12 @@ def _snapshot(folder, portal, records, on, database=None):
     landing, = landings
     sections = bonfire.listing_sections(landing.content(folder), portal)
     urls = [landing.url, *(base + bonfire.SECTIONS[key] for key in sections)]
-    ordered = _sequence(folder, records, landing, urls)
+    ordered, started = _sequence(folder, records, landing, urls)
     batches = [bonfire.parse_section(r.content(folder)) for r in ordered[1:]]
     at = ordered[-1].at
     rows = bonfire.listing_rows(portal, batches, 0, at)
     report = {
-        "buyer": folder.name, "started_utc": landing.at.isoformat(), "captured_utc": at.isoformat(),
+        "buyer": folder.name, "started_utc": started.isoformat(), "captured_utc": at.isoformat(),
         "grouping": "capture_id" if landing.capture else "legacy_sequence",
         "manifests": {key: r.manifest for key, r in zip(("landing", *sections), ordered, strict=True)},
         "sections": list(sections), "listings": len(rows),
