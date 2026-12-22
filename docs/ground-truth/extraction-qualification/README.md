@@ -1,5 +1,7 @@
 # Extraction qualification cohort (#302)
 
+The [December 18 offline review](../../extraction-source-review-2026-12-18.md) checks the physical sources across all five cohort files and traces the 72 strict discrepancies remaining in the [bid row replay](../../extraction-price-evidence-replay-2026-12-17.md).
+
 The [72-request evidence-backed candidate follow-up](../../extraction-sonnet-evidence-followup-2026-11-22.md) ([artifacts](followups/2026-11-22/)) evaluates a separately versioned prompt (`eval-ba22775bee20`) and 16-union schema (`29ef423d8d1d`, adding `bids[].amount_evidence` as a plain string) across all seven previously absent corpora plus eleven regression/control cases under the settled #302 policy rules. Unpublished-price copying, `prequalified`-only overlaps, and ongoing-procurement stubs dropped to zero across all 72 responses, but over-strict tax/compliance prompt wording and contiguous-substring `amount_evidence` rejections prevent promotion. Reproduce offline without credentials or network access:
 
 ```sh

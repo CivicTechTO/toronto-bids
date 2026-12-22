@@ -1,0 +1,60 @@
+{
+  "id": "2026-11-22-sonnet-evidence",
+  "cohort_sha256": "6024baeb0c81df79ec2a0c19aeeda0fb7ef4d2d7a4f97fe0cd45cbf4ee022638",
+  "prior_cohort_sha256s": {
+    "../../cohort.json": "d9bd8f127d77dbd3c6db9ab38ed5dd665c629c77095f6f106565159b98fffeef",
+    "../../cohort-comparison-2026-11-13.json": "d9bd8f127d77dbd3c6db9ab38ed5dd665c629c77095f6f106565159b98fffeef",
+    "../2026-11-15/cohort.json": "ae7a5d53db7dd92daf03ff19f47f379ebf8ddf1ebe3ba5e59dd24dc1d570fb58"
+  },
+  "base_prompt_version": "v1-b63aa8c835ae",
+  "prompt_version": "eval-ba22775bee20",
+  "clarifications_sha256": "262e2979513a0c9f2ca8438c79841b06a1491afecb4bd2c3fa190ebbde586366",
+  "schema_sha256": "29ef423d8d1d4da3795d25a847646b856351017c938ea973f28748a9981791a2",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "modes": [
+    "sync",
+    "batch"
+  ],
+  "repeats": 2,
+  "partitions": {
+    "held_out_new_corpora": [
+      "held-award-summary",
+      "held-ba-report",
+      "held-bd-report",
+      "held-committee",
+      "held-composite",
+      "held-ttc",
+      "held-waterfront-2017-04"
+    ],
+    "regression": [
+      "award-summary",
+      "bd-report",
+      "ep-bus-duct",
+      "ep-negative",
+      "zoo-fence",
+      "composite",
+      "committee",
+      "trca-D01",
+      "trca-D02",
+      "trca-D04",
+      "held-ep-status"
+    ]
+  },
+  "planned_requests": 72,
+  "run_paths": [
+    "runs/2026-11-22-sonnet-evidence-sync-1.json",
+    "runs/2026-11-22-sonnet-evidence-sync-2.json",
+    "runs/2026-11-22-sonnet-evidence-batch-1.json",
+    "runs/2026-11-22-sonnet-evidence-batch-2.json"
+  ],
+  "settled_policies": {
+    "award_tax_basis": "strictly_local_unknown",
+    "ongoing_procurement_scope": "empty_contracts_array"
+  },
+  "limitations": [
+    "Purposive source-level holdout across the seven previously absent corpora, not a random archive sample.",
+    "Agent-reviewed source labels, not independent human adjudication.",
+    "Experimental candidate prompt and schema cannot confer production qualification without promotion review."
+  ]
+}

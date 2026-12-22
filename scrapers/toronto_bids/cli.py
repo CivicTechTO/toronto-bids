@@ -26,7 +26,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_qualify.add_argument("--out", help="Write JSON report here instead of stdout")
 
     p_counts = sub.add_parser("extraction-counts", help="Review persistent cached extraction shortfalls (#302)")
-    p_counts.add_argument("--reviews", help="JSON mapping of evidence-bound review keys to dispositions")
+    p_counts.add_argument("--reviews", action="append", default=[],
+                          help="JSON mapping of review keys to dispositions (repeat for disjoint supplements)")
     p_counts.add_argument("--out", help="Write JSON report here instead of stdout")
 
     p_coverage = sub.add_parser('agency-coverage', help='Inspect agency identity decisions and coverage as JSON (#257)')
@@ -1839,7 +1840,7 @@ def main(argv: list[str] | None = None) -> int:
         import json
         import sqlite3
         from pathlib import Path
-        from toronto_bids.qualification import qualification_report, count_discrepancy_report
+        from toronto_bids.qualification import qualification_report, count_discrepancy_report, load_count_reviews
 
         try:
             if args.command == "qualify-extraction":
@@ -1849,7 +1850,7 @@ def main(argv: list[str] | None = None) -> int:
                 result = qualification_report(args.cohort, runs)
                 ok = result["qualified"]
             else:
-                reviews = json.loads(Path(args.reviews).read_text()) if args.reviews else None
+                reviews = load_count_reviews(args.reviews)
                 conn = sqlite3.connect(config.DB_PATH.resolve().as_uri() + "?mode=ro", uri=True)
                 try:
                     result = count_discrepancy_report(conn, reviews=reviews)

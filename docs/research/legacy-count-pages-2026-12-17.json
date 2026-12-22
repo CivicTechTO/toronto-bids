@@ -1,0 +1,58 @@
+{
+  "a2e3c59f7870a5fc688f29b02f65793b43ea363e9442267ffbeec992d33d3ec3": {
+    "url": "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=18300",
+    "document_sha256": "4615e3e4ed1c5d6b6c3ff9868da5266e6147273f742532fc0c67be24228741bb",
+    "evidence_pages": [
+      3,
+      3
+    ],
+    "count_page": 3,
+    "count_quote": "six (6) pre- qualification submissions were received"
+  },
+  "05a743b0c3cf72b06c528b80d5c413ec50db6fb785fe122888c88d6dafdf26bc": {
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "evidence_pages": [
+      4,
+      4,
+      5,
+      2
+    ],
+    "count_page": 5,
+    "count_quote": "Number of Bids: Four (4) Formal Bids, Two (2) Informal Bids, Total: Six (6) Bids"
+  },
+  "a095b01d47b500e3567ecc4e271fbe1239835d4ed90b07bf64ee672cd0283531": {
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "evidence_pages": [
+      6,
+      6,
+      7,
+      2
+    ],
+    "count_page": 7,
+    "count_quote": "Number of Bids: Two (2)"
+  },
+  "19734d0aaff51a50621fb5244c16dd2b8986f45de2f0eb3363525cd783d5eaea": {
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52208.pdf",
+    "document_sha256": "f3ab0f9a9140dd2c7e074355469c2e3745808a2779c1dbd3bddb06722eda480e",
+    "evidence_pages": [
+      9,
+      9,
+      9,
+      2
+    ],
+    "count_page": 9,
+    "count_quote": "Number of Bids: Ten (10) Formal Bids, One (1) Informal Bid"
+  },
+  "26bee33cc2c49c257b74aa6b1167e37c97bd8f343e9ca2ac8c2787c3d07e071c": {
+    "url": "https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-260182.pdf",
+    "document_sha256": "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "count_page": 1,
+    "count_quote": "the lowest bid among all four received, on the terms and conditions of RFT-42"
+  }
+}

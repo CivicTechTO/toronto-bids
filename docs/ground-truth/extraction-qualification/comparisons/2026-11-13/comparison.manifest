@@ -1,0 +1,59 @@
+{
+  "id": "2026-11-13-comparison",
+  "base_prompt_version": "v1-b63aa8c835ae",
+  "source_cohort_sha256": "d9bd8f127d77dbd3c6db9ab38ed5dd665c629c77095f6f106565159b98fffeef",
+  "documents": [
+    "award-summary",
+    "bd-report",
+    "ep-bus-duct",
+    "ep-negative",
+    "zoo-fence",
+    "composite",
+    "committee",
+    "trca-D01",
+    "trca-D02",
+    "trca-D04"
+  ],
+  "arms": [
+    {
+      "id": "sonnet-high",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "clarified": false
+    },
+    {
+      "id": "sonnet-xhigh",
+      "model": "claude-sonnet-5-5",
+      "effort": "xhigh",
+      "clarified": false
+    },
+    {
+      "id": "opus-high",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "clarified": false
+    },
+    {
+      "id": "sonnet-clarified",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "clarified": true
+    }
+  ],
+  "mode": "sync",
+  "repeats": 2,
+  "requests": 80,
+  "clarifications": "SOURCE-RELATION CLARIFICATIONS FOR THIS EVALUATION:\n\nRead every contract, table, appendix and procurement narrative. Preserve all\nsource-supported relationships, even when the document has no bidder-price table.\n\n1. Explicit competitive participation belongs in bids even when no submitted price\nis published. A named submitted tenderer, lowest acceptable bidder, or highest\nscoring qualified proponent is a bidder. A recommended winner in a document that\nexplicitly establishes competitive bidding and that firm's submitted participation\nmust have a bid with amount_raw null if its tender price is absent. Merely naming\nan award recipient, historical supplier, consultant or sole-source firm is not\nenough. Do not manufacture the other bidder names to meet a declared count.\n\n2. Keep each amount in its published role. A submitted price is not an award value.\nAn award allocation, combined ceiling, contingency, option-year total, annual\nservice-spending forecast, funding budget or estimated demand is not a submitted\nprice. Unallocated forecasts/shared limits are not individual award values either.\nUse null for an unreported role-specific amount. Choose the stated initial-term\naward rather than an optional-renewal or total-potential figure. Keep explicit\nper-supplier allocations distinct from whole-tender prices and shared limits.\n\n3. Read tax qualifiers in column headings and narrative, not only beside a number.\nUse plus_HST for plus/excluding/excl. HST; net_of_taxes only for explicitly net of\nall applicable taxes; including_HST only when HST inclusion is explicit. A generic\nincluding applicable taxes statement does not establish HST: use unknown. Apply\nthe appropriate source heading to each amount, including an unpriced bidder only\nwhen that heading actually applies. Never infer a basis from another amount.\n\n4. A stated finding that a submitted bidder meets specifications/requirements or\nis acceptable supports compliant. Use not_stated where no status is supported.\nKeep a category-specific disqualification attached to that participation only.\nDo not mark every listed firm compliant just because the contract has a winner.\n\n5. The prequalified array means prequalification-ONLY firms: exclude firms that\nproceeded to invitation/tender participation. invited_to_tender retains every\nexplicitly invited firm, including those that submitted. Their actual submissions\nalso belong in bids. declared_submissions describes the tender/proposal stage for\nthe contract, not a preceding prequalification count or document-download count.\n\n6. Separate service-category participations are separate bid/award entries even\nwhen a supplier, reference and price repeat. Preserve their different statuses\nand unpriced memberships. The schema has no category field: do not add fields or\ninvent modified references to encode a category. Do not collapse genuine repeated\nsource relationships into one supplier entry.\n\n7. Keep names and dollar strings as printed, but exclude an explicitly identified\ntable footnote marker from the supplier name and monetary amount itself. Retain\nthe actual currency spelling, separators and spacing. A footnote is not a new\nsupplier or another amount. Do not normalize legal suffixes or identifiers.\n\nBefore returning the required JSON, check every named supported participant and\neach bid/award amount against its contract, stage, role, tax heading and status.\nPreserve negative documents as contracts: [] and unknown facts as null/unknown;\nnever turn a missing source fact into an invented recipient or submitted price.\n\n",
+  "clarifications_sha256": "339d79d7c6401e2f1eb4f3af12a6679427f3e331993431933a500de0979650c1",
+  "run_paths": [
+    "sonnet-high/2026-11-13-comparison-sonnet-high-sync-1.json",
+    "sonnet-high/2026-11-13-comparison-sonnet-high-sync-2.json",
+    "sonnet-xhigh/2026-11-13-comparison-sonnet-xhigh-sync-1.json",
+    "sonnet-xhigh/2026-11-13-comparison-sonnet-xhigh-sync-2.json",
+    "opus-high/2026-11-13-comparison-opus-high-sync-1.json",
+    "opus-high/2026-11-13-comparison-opus-high-sync-2.json",
+    "sonnet-clarified/2026-11-13-comparison-sonnet-clarified-sync-1.json",
+    "sonnet-clarified/2026-11-13-comparison-sonnet-clarified-sync-2.json"
+  ],
+  "scope": "Known failure cases and two regression controls; no held-out accuracy claim"
+}

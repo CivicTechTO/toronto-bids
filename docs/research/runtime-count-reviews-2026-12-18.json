@@ -1,0 +1,218 @@
+{
+  "f5bc7934de4e5409434eab28bc4f3294e262e76d13390d82df3e35df198f9b10": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Richview Branch renovation",
+    "reason": "The eight tenders followed 25 qualification submissions. TRP is the only named tenderer. Ward 99 held a separate architectural appointment.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/09-33.pdf",
+    "document_sha256": "e620a20fdf3f5907220cdab886f4ba0a02dccd3cf419d36703b4d2a9ccc308bc",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "8363ffd43a8ae256a534e760bc640298b6798a00061a461d63f98d863f92ee03",
+    "flag": {
+      "reference": null,
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "text_sha256": "b91c656b049cbc6733348bba9befbb6dac831958c35f49cfcd149efac42f4e87",
+    "contract_index": 0,
+    "named_bidder": "TRP Construction General Contractors",
+    "evidence_pages": [
+      1,
+      3,
+      4
+    ],
+    "evidence": [
+      "lowest bidder, TRP Construction General Contractors",
+      "A total of 25 submissions were received.",
+      "TPL received tenders from eight of the pre-qualified General Contractors; seven tenders were compliant, one tender was declared non-compliant."
+    ]
+  },
+  "8392cee7af3180083525bbf9bb5c3c123982b5e7caad4f86b695d54b156fa634": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "North York Central Library elevators",
+    "reason": "Cantech is the only contractor named at tender. Vertical Motion submitted at qualification. Six other contractors were recommended before the seven invitations.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/10-70.pdf",
+    "document_sha256": "c6c04037c8ec208706ff9b18a53aa01846bcf9cb44afd2392981cf161e159b0c",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "7a4b27696ec29338cc834ea62fe952bb54302c86cb62e00fe544d45842d9057b",
+    "flag": {
+      "reference": null,
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "text_sha256": "c22e6e9506ffe5306812699c0927622756c24251a18fded567be1dac8e648625",
+    "contract_index": 0,
+    "named_bidder": "Cantech Elevators Inc.",
+    "evidence_pages": [
+      2,
+      2,
+      3,
+      3
+    ],
+    "evidence": [
+      "A total of one submission was received from Vertical Motion Inc.",
+      "A total of seven Elevator Modernization Contractors were asked to participate in the tender process.",
+      "TPL received tenders from two of the pre-qualified Elevator Modernization Contractors.",
+      "The recommended bidder is Cantech Elevators Inc."
+    ]
+  },
+  "dd9178d88cbf9a55d12067ba18946aa05304a502d187a1d8d85c6d2c171e9f30": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "North York Central Library granite cladding",
+    "reason": "The seven tenders include a late bid. Only Maxim is named at tender. The other contracts in this response concern engineering services.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/11-65.pdf",
+    "document_sha256": "33f0807d00deb46e020573f15985a6017026983912fe8b6f7c57f5fcca3792ac",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "1accce3267c685f622c251eb8ed2cf787b1da96fcce9acf11562d3786b311892",
+    "flag": {
+      "reference": "TPL 020-2015",
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "text_sha256": "4e4536b56601276274edec6389d98b6952b15c9f0adea3a4f4c97eda81edf68b",
+    "contract_index": 2,
+    "named_bidder": "Maxim Group General Contracting Ltd.",
+    "evidence_pages": [
+      1,
+      1,
+      3,
+      4
+    ],
+    "evidence": [
+      "Request for Tender TPL 020-2015",
+      "the lowest bidder, Maxim Group General Contracting Ltd.",
+      "A total of 11 submissions were received.",
+      "the Library received tenders from seven of the pre-qualified restoration contractors. One bid of the seven was submitted late and was not accepted."
+    ]
+  },
+  "c1be9fd7ce5937f6a2fe5c39a8c16b25cae3cf91b665008bc15ce1c3ea916d2c": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "HVAC and chiller maintenance",
+    "reason": "The evaluation team interviewed all four proponents. Only Dunlis is named in this competition.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/12-36.pdf",
+    "document_sha256": "440826e9040e777a1e67dd5685675ddd62935080b18a52b48cde7dc43e80e00a",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "ad81ec196195cd9a72c5a763efedfcc765226f3d35e80eb7f1a7049b8eeaf26b",
+    "flag": {
+      "reference": "RFP TPL 043-2013",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "text_sha256": "50a19f656c6452ca405982aea05d1ecfaebf941a9306e0270c7d770f9d7c7d87",
+    "contract_index": 0,
+    "named_bidder": "Dunlis Mechanical Services",
+    "evidence_pages": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "evidence": [
+      "be awarded to Dunlis Mechanical Services",
+      "the Library issued RFP TPL 043-2013",
+      "four vendors submitted proposals.",
+      "The Evaluation Team reviewed the RFP proposals and conducted interviews with the four proponents"
+    ]
+  },
+  "f9240dcb8f1ebc6121233bfd0d3086775e3e130639bb8e45fdb1b53763400643": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "Janitorial services",
+    "reason": "Seven proposals include two incomplete proposals. The report names Topnotch with the highest score and supplies no list of the remaining six.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/14-32.pdf",
+    "document_sha256": "95b216bab322ee9ff73814667342c4f5addbc46dd6d29285eb0fc7ea2d01f75a",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4595fe92b30547ed8d0e2b993f215929e05008b05d5fdb3537fddf43c0a0dd19",
+    "flag": {
+      "reference": null,
+      "declared": 7,
+      "actual": 1,
+      "delta": -6
+    },
+    "text_sha256": "0ec0aca3bfd55733604feeb245d538ad72e401a4c59b5725133f7578b589bddf",
+    "contract_index": 0,
+    "named_bidder": "Topnotch Building Maintenance Ltd.",
+    "evidence_pages": [
+      2,
+      3
+    ],
+    "evidence": [
+      "seven (7) proponents submitted proposals. Two proposals were incomplete and were disqualified.",
+      "The proposal from Topnotch Building Maintenance Ltd. achieved the highest total score"
+    ]
+  },
+  "29d21ae82c706082cfd9dc48cef6dc5e8f169d943653f9f9ae24d8250203f38a": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "North York Central Library architect",
+    "reason": "Thirteen proposals preceded the shortlist of five. Only the recommended architect is named. The report uses two spellings for that firm.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/14-53.pdf",
+    "document_sha256": "aa834c45fcb132f26c4c1ee75ac4d12fadf4d619f2ab8509ee8ba7bab504cd63",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6e17c82bbdbc46b361cccd5cbbbefc157db445757e190fd8f2d03361cc75fa14",
+    "flag": {
+      "reference": "TPL 061-2014",
+      "declared": 13,
+      "actual": 1,
+      "delta": -12
+    },
+    "text_sha256": "dd22f2245a126108d960279697c8f1f0880dbfe225e143a97f154b33322ba5ff",
+    "contract_index": 0,
+    "named_bidder": "Diamond and Schmitt Architects Inc.",
+    "evidence_pages": [
+      1,
+      1,
+      2,
+      3,
+      3
+    ],
+    "evidence": [
+      "TPL 061-2014 for the North York Central Library capital project",
+      "be awarded to Diamond and Schmitt Architects Inc.",
+      "A total of 13 submissions were received.",
+      "A short list of the five (5) highest scoring firms was established",
+      "The recommended architect, Diamond Schmitt Architects Inc., achieved the highest total score"
+    ]
+  },
+  "ac849947e2b87fd566361264f865b992d9c297a8e66509c9dfded82aeb966860": {
+    "disposition": "published_subset",
+    "scope": "Count only. No approval of prices or other fields.",
+    "project": "RFID tags",
+    "reason": "Four proponents each submitted for both types of tag. The two recommended proponents are the only named firms. Incomplete print or audiovisual submissions are not attributed to particular firms.",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15-24.pdf",
+    "document_sha256": "0eb6cdb89d4a203f8003d4940f5069f9aa40d84a3ab3b114b31a7de78a140c70",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "57787e0c930e938a4c180efc8e5d411952811cab6d7f61a54a8ec28591bcfce6",
+    "flag": {
+      "reference": "TPL 020-2014",
+      "declared": 4,
+      "actual": 2,
+      "delta": -2
+    },
+    "text_sha256": "314a68900723641dbe46952047318289a855623778bd372ecd8f397d9e6d2d9f",
+    "contract_index": 0,
+    "named_bidders": [
+      "SirsiDynix/Bibliotecha",
+      "RFID Canada"
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "evidence": [
+      "TPL 020-2014 Request for Proposal for RFID tags",
+      "Four proponents submitted proposals for both types of tags.",
+      "Submissions from three proponents were reviewed",
+      "The two vendors recommended are SirsiDynix/Bibliotecha for print tags and RFID Canada for AV tags."
+    ]
+  }
+}
