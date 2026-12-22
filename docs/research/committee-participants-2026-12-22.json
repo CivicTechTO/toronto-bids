@@ -1,0 +1,418 @@
+{
+  "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-19143.pdf": {
+    "pdf_sha256": "ac2b71c84b937fa74389c4ccd2d08ab4565e86a75139a14528bfe30027d60005",
+    "reviews": {
+      "34c0299d1857ef20f65e88ff83128c102cba9954e52cfe386780c639a50b23db": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 8001-08-3257", "count": [4], "labels": [["Vickery Electric Contracting Ltd.", "bidder", [3]]]},
+      "1fbc9a0d88d052593c425da3955dc99dcd9fbbea405e53af8d221abd91c50095": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 13, "reference": "Tender Call No. 3-2009, Contract No. 09EY-17WS", "count": [7], "labels": [["Sam Rabito Construction Ltd.", "bidder", [6]]]},
+      "af6fb90f4f555130a48d70f8654ec351a20ab462b4278788506db988df09131a": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation No.6806-08-3236", "count": [10], "labels": [["Dixie Fence Limited", "bidder", [9]]]},
+      "8ebe2940610e2110f458d900fe3372b945aa458eb8ae0077fdc29f9ed595fd62": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 9, "reference": "Tender Call No. 2-2009, Contract No. 09EY-19WS", "count": [13], "labels": [["Avertex Utility Solution Inc.", "bidder", [12]]]},
+      "3a4ab5d03aefb4d5db0efa17850ef040731cb28599ff4f43b0b935b7872d6a91": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 4305-08-5248", "count": [16], "labels": [["Cimco Refrigeration div. of Toromont Ind. Ltd.", "bidder", [15]]]},
+      "5793d8d94f68962e6b192f136d485127ac61238f552c91f6ca26d5498fae2ff1": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 7, "reference": "Request For Quotation 6112-08-3286", "count": [19], "labels": [["City Buick Pontiac Cadillac Ltd.", "bidder", [18]]]},
+      "48d31e0c92ed6f581911a61c5591f7dfdbfc747044b0737ee67aa37ab9ff80f3": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 4201-08-5079", "count": [22], "labels": [["Active Mechanical, o/b 1246175 Ontario Ltd.", "bidder", [21]], ["Bomben Plumbing & Heating Ltd.", "bidder", [21]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-19377.pdf": {
+    "pdf_sha256": "3b83384a54274c6a536a4963c7b62063b0514cdc80654a310455ab93897e6413",
+    "reviews": {
+      "4bf57862cfe9bdab94f67fac5fd7d99d536a7b117fa5978e795d18e78b22d64f": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 7, "reference": "Tender Call 220-2008, Contract No. 08FS-84WS", "count": [4], "labels": [["Ainsworth Inc.", "bidder", [3]]]},
+      "8b96ca8b68ce15d83acbb11b965f8ddf677734882140310fc7af2ca64b840b21": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 4, "reference": "Request for Proposal 9117-08-5269", "count": [7], "labels": [["UMA Engineering Ltd. (doing business as AECOM)", "bidder", [6]]]},
+      "5d9e0557c8be7ebb7463bf2665d932f3ed373815f55ffe237e927a410a6cf6c8": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 3, "reference": "Tender Call No. 5-2009, Contract No. 07EY-23WP", "count": [10], "labels": [["McNally Construction Inc.", "bidder", [9]]]},
+      "9250a289b48688597f0cdc799b50ff92fe1c8a54ab03184ef8cc9b463b1f905a": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 7, "reference": "Tender Call No. 4-2009, Contract No. 09EY-15WS", "count": [13], "labels": [["Rymall Construction Inc.", "bidder", [12]]]},
+      "0200cc25f571a6118bf41ce946cc506375a55c3a9259246325247e5a9926b815": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 10, "reference": "Tender Call No. 12-2009, Contract No. 09EY-16WS", "count": [16], "labels": [["Rabcon Contractors Ltd.", "bidder", [15]]]},
+      "e5f5961bddd995c12abfd3a10d078fcc6507133f3f274f367f0f90982f40fa44": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 9, "reference": "Request for Quotation 3407-08-3289", "count": [19], "labels": [["Pitney Bowes of Canada Ltd.", "bidder", [18]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-20471.pdf": {
+    "pdf_sha256": "c9df0d4c9d69f67ded984a9c68be41bff9b05124ea1116a18c17cb8c195dfd0f",
+    "reviews": {
+      "7ae3e3fa2dcefe8eb36644d5ccdac5e7fe00826225400b8a0e89fc714ed1b978": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 5, "reference": "Tender Call 65-2009", "count": [4], "labels": [["Main Rehabilitation Co. Ltd.", "bidder", [3]]]},
+      "196035b066c06df587443fcd7ee208ef53b6b98448a2fc7d59792397dc9aa221": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 2, "reference": "Tender Call 37-2009", "count": [7], "labels": [["Fer-Pal Construction Ltd.", "bidder", [6]]]},
+      "7c6a09171504491dcc215fa73f5d3cb6c041d6c06dfdba96a02e6aca5dedf7ed": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 6, "reference": "Tender Call 64-2009, Contract No. 08TE-23RD", "count": [10], "labels": [["D. Martino Construction Limited", "bidder", [9]]]},
+      "31841a7fb0189f59942f8a0f1e1d4971927debf43756143e2d70673c26107d52": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 8, "reference": "Tender Call 77-2009, Contract No. 09TE-29RD", "count": [13], "labels": [["Kenco Construction Ltd.", "bidder", [12]]]},
+      "aa25ab84b1830c2c36a782b3e307a3d655c40e3ba3a5cb14bd941281797685fa": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 1, "reference": "Request for Quotation 6112-08-3294", "count": [16], "labels": [["Donway Ford Ltd.", "bidder", [15]]]},
+      "4724217c78d606e5a0b1e845fbfdb00fb948f571b4673b201788629111657370": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 78-2009, Contract No. 09TE-110TR", "count": [19], "labels": [["Furfari Paving Co. Ltd.", "bidder", [18]]]},
+      "82753246d788e2de64c6d70bac5bde2517c2b48512438e33ab98f8df644bde4b": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 2, "reference": "Tender Call 61-2009", "count": [22], "labels": [["Fer-Pal Construction Ltd.", "bidder", [21]]]},
+      "90776843fc4a1358d782e3a74ae152c54950c448e8e4dab18a528dfc2a140565": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 5, "reference": "Request For Quotation 3701-09-3007", "count": [25], "labels": [["K. Mulrooney Trucking Limited", "bidder", [24]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-21901.pdf": {
+    "pdf_sha256": "07f76a0f426aa6166fe72aad59d93ea711f48dc04e49e3116f6b1bb585e7f1cd",
+    "reviews": {
+      "7cf944a45afde71e9ca1f81432ec76ca9793cc0fd6b23f1e28ad06a96265c6e7": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation 1205-09-0055", "count": [4], "labels": [["Econolite Canada Inc.", "bidder", [3]]]},
+      "b455be5a68046b0156773761e8e14cbf42e05f0e1018285f101465524d048db3": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 1, "reference": "Request For Quotation 6141-09-3041", "count": [7], "labels": [["Stock Transportation Ltd.", "bidder", [6]]]},
+      "00771d9347c770a4024bdc530b63867e24de5abd7f89747f148a637030e4b56a": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 16, "reference": "Tender Call 86-2009", "count": [10], "labels": [["Mady Contract Division Ltd.", "bidder", [9]]]},
+      "8f480ef886887e089b6d5db1f913e325c5c7682f6cda9c79320e4237f32dd81d": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 11, "reference": "Tender Call 114-2009, Contract No. 09NY-09WS", "count": [13], "labels": [["Rabcon Contractors Ltd.", "bidder", [12]]]},
+      "c34d91678c716b534b454a185f0042c83da9944001265c65903292ce2b7ea58b": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 14, "reference": "Tender Call No. 115-2009, Contract No. 08TE-12WS", "count": [16], "labels": [["Rabcon Contractors Ltd.", "bidder", [15]]]},
+      "4b7f8b986675f9c11f5c6cf099bb2e16a267cc7fdb356502a01d218e2959374b": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 9, "reference": "Request for Quotation 6114-09-3085", "count": [19], "labels": [["Metro Freightliner Hamilton", "bidder", [18]]]},
+      "c4e25716364a41fe04e097bcd6ac45c5677dc251725cc146f77437ee44cc3317": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 4, "reference": "Request for Quotation No.6038-09-3001", "count": [22], "labels": [["A&G The Road Cleaners Ltd.", "bidder", [21]]]},
+      "5c8a39a929d057fec23940938d905795e470c0ff2f60eece04e81871b4463c5e": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 4, "reference": "Tender Call No. 104-2009", "count": [25], "labels": [["Colonial Building Restoration", "bidder", [24]]]},
+      "28fcf69c364dbb459f598a54c3756d0ae08ac479ee0be357ef87b273cb35b05f": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 4, "reference": "Tender Call 85-2009, Contract No. 09SC-117TA", "count": [28], "labels": [["A & F Di Carlo Construction Inc.", "bidder", [27]]]},
+      "57e76d6046bde72dbab67ca2ed2030df160af74362c72b741731855e0c96d5dd": {"position": 10, "appendix": 10, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 119-2009, Contract No. 09NY-109TR", "count": [31], "labels": [["Furfari Construction & Paving Co. Ltd.", "bidder", [30]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-22420.pdf": {
+    "pdf_sha256": "62249a07b3e87aa1201dfb1bd8ee8445bd82bad78a5b1549f0f2649b6f9cdc85",
+    "reviews": {
+      "ed7b4d234d082e0bf894d5d26767dd4f23900c4ff655c1f905c74143203fcf39": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 9, "reference": "Tender Call No. 112-2009, Contract No. 09EY-321WS", "count": [4], "labels": [["Serve Construction Ltd.", "bidder", [3]]]},
+      "640c3b17a8d57c7d9d50a02f6cc2274f1933ab3551e7e35376a12cf38328f86d": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation No. 0406-09-3116", "count": [7], "labels": [["W. Ralston Canada Inc.", "bidder", [6]]]},
+      "57d055badf7f2777e0076db4c457ed3236d8976f22838281babef8e873035654": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation 3414-09-3117", "count": [10], "labels": [["Translogic Limited", "bidder", [9]]]},
+      "d2703a497c7190ccb4243945276f178f4bf6a351752ab38d9cbaf2c00f4f4b39": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 99-2009, Contract No. 09FS-45WS", "count": [13], "labels": [["Memme Excavation Company Limited", "bidder", [12]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-22490.pdf": {
+    "pdf_sha256": "6fc1951fbeb6e57ab87c59fc0585a4e6b40d967b07281879eb4277ea9ddbf421",
+    "reviews": {
+      "d4c0e07be87aaa88d4c51498092db173f33edb5797ecfd0ff9fa8c9f292379fb": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 4, "reference": "Request for Quotation 3907-09-5124", "count": [4], "labels": [["Maystar General Contractors Inc.", "bidder", [3]]]},
+      "9b59dac1395a64e154453fd8e7445aa87bbc9492251e403bdb0d1db5dd78d1e6": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation No. 1201-09-5117", "count": [7], "labels": [["Kudlak-Baird (1982) Limited", "bidder", [6]]]},
+      "e2855c6d5eb4de5cb74a1b5b1d4e772244347518b8114a3c0b048dc578f11720": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation 4305-09-5088", "count": [10], "labels": [["Energy Concepts Inc.", "bidder", [9]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-22637.pdf": {
+    "pdf_sha256": "27062e8d74edd3fba3bde5210f832c875a6253665f7229387dfd875dfb29bb2d",
+    "reviews": {
+      "af0108f0a5373fe2d6e5389d3c3d5bf056cca28886d3bf359724bd4ea892899e": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 4, "reference": "Request for Quotation 1201-09-5136", "count": [4], "labels": [["Stacey Electric Company Limited", "bidder", [3]]]},
+      "7b2322d9d81a6379bd3e602a92fa2ca63a07e004ffe743c1e8b96b3635dcba23": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation No. 0203-09-0075", "count": [7], "labels": [["Topnotch Building Maintenance Ltd.", "bidder", [6]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-23390.pdf": {
+    "pdf_sha256": "84ca37170f931c9228d9e517ad0e64f967444a0fe608835921a1280e6a132aa1",
+    "reviews": {
+      "8728fed9a8bd35b0c85740f59e904dfbb810546c4a7fb3a3cb7a37a8155e2e9a": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 9, "reference": "Tender Call Number 140-2009, Contract No. 09EY-04RD", "count": [4], "labels": [["Il Duca Contracting Inc.", "bidder", [3]]]},
+      "e81ab4f911099e32ccf6afa13f570714f08ae1515cf7c8a62b8e9efff4f1d311": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 5, "reference": "Tender Call Number 147-2009, Contract No. 09EY-08WP", "count": [7], "labels": [["Timbel Limited", "bidder", [6]]]},
+      "23a6b692f0878c1287654155b7e9b1b4bd582c8de17803bdba67b0e1583504f9": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 2, "reference": "Request for Proposals 9155-09-7107", "count": [10], "labels": [["Jewish Vocational Services of Metropolitan Toronto", "proponent", [9]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-24271.pdf": {
+    "pdf_sha256": "60312c99c8b5ec9a902fe6163ec0145f1d4b0a82f4aadb02988f22829fdf38bd",
+    "reviews": {
+      "e640d5dec394db5c6988839987345178beac801dca7c4be2d225fb78f321d5c6": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 3, "reference": "Tender Call 188-2009, Contract No: 09NYSC-331WP", "count": [4], "labels": [["Capital Sewer Services Inc.", "bidder", [3]]]},
+      "18d568cd9eced61b66b0c22ee63f80ee9c8d61637c7418d3eacc47605b604848": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 3, "reference": "Request for Proposal No. 9117-09-7135", "count": [7], "labels": [["Golder Associates Ltd.", "proponent", [6]]]},
+      "40b001372afddd49ec8f7baed0c5fd071c4b25d29a1c81ce989a2e449605de43": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 2, "reference": "Request for Proposal No. 3405-09-3124", "count": [10], "labels": [["Prococious Technology Inc.", "proponent", [9]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-25877.pdf": {
+    "pdf_sha256": "1c2bae963a376d8049bf653236018b9805294bb15c8a01be0f8c78fa86f372ab",
+    "reviews": {
+      "30615ecd206c11da6fd5dccdd2d391e719da79f6cf996e728240f80a1dd90918": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 2, "reference": "Request For Quotation No. 6606-09-7277", "count": [4], "labels": [["General Chemical Performance Products Ltd.", "bidder", [3]]]},
+      "0442c0ed1cc46b63cbbe3a72092fd13c0dd3c0fc325b4677a9c855e538ad6827": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 1, "reference": "Request For Quotation 6610-09-7280", "count": [7], "labels": [["Brenntag Canada Inc.", "bidder", [6]]]},
+      "c9c66c407eee90658012cf92f9dc745c231674c7ffcd3aeefed4cef420a75894": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 4, "reference": "Request for Proposal 9117-09-7257", "count": [10], "labels": [["CH2M HILL Canada Limited", "proponent", [9]]]},
+      "1e997427dafbf75c7d72c9f22f68d17200184ec2884160f49a20e14b5da38add": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 15, "reference": "Tender Call 109-2009, Contract No. MCP-TW-TWOS-09-00305", "count": [13], "labels": [["Ainsworth Inc.", "bidder", [12]]]},
+      "e3051fa55f6cb4bd4d73e62c6f2bb9d012123fe1caa17b027365a87e0b6e8596": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 176-2009, Contract No. WP-MCP-TW-TWOS-09-00832", "count": [16], "labels": [["New Resource General Contracting Inc.", "bidder", [15]]]},
+      "43634a2202cc73f171006aa527dd7dabb0adfebef13aa7d86496733ad5984dfe": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 7, "reference": "Tender Call 183-2009", "count": [19], "labels": [["The Atlas Corporation", "bidder", [18]]]},
+      "e6e401b20679c8bd008f5e0c76abf7161e9bcc89365a47ee24be6d4c2850116c": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 190-2009, Contract No. 09SC-04WS", "count": [22], "labels": [["Comer Group Ltd.", "bidder", [21]]]},
+      "c73bcec2ca23d6b6306f6a5a7383feae0cffe954e870fd7b57d5637d4c205561": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 8, "reference": "Tender Call No. 194-2009, Contract No. 09TE-39WS", "count": [25], "labels": [["Rabcon Contractors Ltd.", "bidder", [24]]]},
+      "7ca3a414b56c32edd131ef21a5f14dd47a46fa18a2cde9eb60a7455858a88ca0": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 9, "reference": "Tender Call 206-2009, Contract No. 09NY-14WP", "count": [28], "labels": [["Direct Underground Inc.", "bidder", [27]]]},
+      "55c6996a63861670eef25a6687441d5c13fc002f4225c75bf034a5a0bec13704": {"position": 10, "appendix": 10, "stage": "single_stage", "declared": 8, "reference": "Request for Proposal No. 9117-09-7114", "count": [31], "labels": [["Davroc Testing Laboratories Inc.", "proponent", [30]]]},
+      "02226b4069f17440309d45558a3f9a6771655a0c13cfc0fbde4be32cb3e68807": {"position": 11, "appendix": 11, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 202-2009, Contract No. 09SC-ISF01-TC", "count": [34], "labels": [["Rafat General Contractors", "bidder", [33]]]},
+      "e5ffe3bc7f12bca8cb4803478296f8d0cbb5908148b68f181feded1a0fb13037": {"position": 12, "appendix": 12, "stage": "single_stage", "declared": 11, "reference": "Request for Quotation No. 6033-09-3168", "count": [37], "labels": [["Sidcon Contracting, Ltd.", "bidder", [36]]]},
+      "8933a43e3d67c0572873039165223ead0af29f78f9e706685bf6d1cf656a0705": {"position": 13, "appendix": 13, "stage": "single_stage", "declared": 4, "reference": "Request for Proposal 9118-09-7066", "count": [40], "labels": [["Patkau Architects Inc. with Kearns Mancini Architects Inc.", "proponent", [39]]]},
+      "aebc0b7701182a828aa79062a8139210c62e4a46209bcd13824e28629475b465": {"position": 14, "appendix": 14, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation 0306-09-0161", "count": [43], "labels": [["Brama Incorporated", "bidder", [42]]]},
+      "3fe73061f9d1572bdffeed287a778d78f49a7cb054f88f16d3f3eb1c8dbc7253": {"position": 15, "appendix": 15, "stage": "single_stage", "declared": 4, "reference": "Request for Proposal No. 2104-09-3051", "count": [46], "labels": [], "conflict": [45, 46, 47, 48]},
+      "ca2982db35d589b5ed65c327281f0cf5dd5ab5c0a5e09f8f84ac454179f35a0c": {"position": 16, "appendix": 16, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 3920-09-0126", "count": [51], "labels": [["Nelson Aggregate Co.", "bidder", [50]], ["Ontario Trucking and Disposal", "bidder", [50]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-28392.pdf": {
+    "pdf_sha256": "30ec449832d0bc77b82a6de2465df6e3f7fc4bc9fb1765d0517296273ebea58a",
+    "reviews": {
+      "69e4402cfdc33a95ebd710a4aa22939caddb7b7a75e55df1cb0a653d966bec74": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 4, "reference": "Request for Quotation 4202-09-0146", "count": [4], "labels": [["Noble Trade 4361814 Canada Inc.", "bidder", [3]]]},
+      "11fa709c0f1698c2bc64ae67a8cde8ebf6f74f2bf5524fd8655782a8d06ef260": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 22-2010, Contract No. 10SC-01RD", "count": [7], "labels": [["Four Seasons Site Development Ltd.", "bidder", [6]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-28844.pdf": {
+    "pdf_sha256": "442f584635e0c5928d35a7136ba180c576f3dcbe88582985e041fd7c69663d2d",
+    "reviews": {
+      "4f432583d365183c8b683b3026d9ed09ff080353bb79d76c1a8b23457d27ecd0": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 11, "reference": "Tender Call 225-2009, Contract No. 09NY-06WS", "count": [4], "labels": [["CG Construction Services Ltd.", "bidder", [3]]]},
+      "f1451333f9154fb7a3ec20531c019adf6836df3068e2a4c99d1ed009920a82d3": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 4, "reference": "Request for Proposal: 3725-09-5212", "count": [7], "labels": [["Pine Valley Enterprises Inc.", "proponent", [6]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-29761.pdf": {
+    "pdf_sha256": "92b2d8c1b6cd3b67435bb73db437f38a5a326775d6af100c55486d29e45eba8c",
+    "reviews": {
+      "773d05c61a67057b7536592346dc7133a4bf8b968a50e6636250c5c7eb4fcf9b": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 7, "reference": "Tender Call: 51-2010, Contract No: 10EY-107TR", "count": [4], "labels": [["Sanscon Construction Ltd.", "bidder", [3]]]},
+      "598553b49604dc3fccd7f6c38c689e906e275dff72b1b3365d6644f68d311ce6": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 3, "reference": "Request For Quotation No. 3414-10-3027", "count": [7], "labels": [["Pitney Bowes of Canada", "proponent", [6]]]},
+      "f308ee28c63ccd0e7db81a39a4a9394a4500a08197baa62014904b12d2d7670f": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 4, "reference": "Request for Proposal 0613-10-0024", "count": [10], "labels": [["Nestle Healthcare Nutrition", "proponent", [9]]]},
+      "044240a4734125ed3c172fef825c2e8d152743dabdf9a7036eb77c0d163fce5b": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 3, "reference": "Request for Proposal 3205-10-7103", "count": [13], "labels": [["Andrews Infrastructure", "bidder", [12]]]},
+      "59b825ff5f1dccdf8b77b151185975270f481e9e523fb3969be962116eaa16df": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 2, "reference": "Tender Call 001-2010, Contract No: WP-TW-TWOS-MCP-10-00140", "count": [16], "labels": [["Torbear Contracting Inc.", "bidder", [15]]]},
+      "1e60b0b8d0188d05f3d2f201b845ffb5abc9b682068d88ecd52df716e3b57125": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 3, "reference": "Tender Call 003-2010, Contract TWDO-TW-TWOS-MCP-06-00005", "count": [19], "labels": [["Torbear Contracting Inc.", "bidder", [18]]]},
+      "eb7a613ad0ca81c8d4fe1816c4d8c81af9ca5a2aaf50adf1bbaf782442686dd2": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 64-2010, Contract No. 10EY-16RD", "count": [22], "labels": [["Midome Construction Services Ltd.", "bidder", [21]]]},
+      "e93dd393151c6eaf6a1815974630ce55d9859bd3a3e5fce8cd4e9b7c5daf6ddf": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 10, "reference": "Tender Call No. 67-2010, Contract No. 10EY-20RD", "count": [25], "labels": [["Gazzola Paving Limited", "bidder", [24]]]},
+      "6b4c0d0f78fc1ce29d52192e5d047d0cabf1b3bef7ec4b16c407bd8a9766faef": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 84-2010, Contract No. 10EY-13WS", "count": [28], "labels": [["Co-X-Co Construction Limited", "bidder", [27]]]},
+      "60674a8c06e53eeb771de749e20745296e3be119769a5def547b023bb535f6c5": {"position": 10, "appendix": 10, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 37-2010, Contract No. 10EY-17WS", "count": [31], "labels": [["1462556 Ontario Inc. o/a Digit Excavating Inc.", "bidder", [30]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-31972.pdf": {
+    "pdf_sha256": "04fa428712085e7edb95893c3647b64659569519ec9d3f7350e20dc6b3b60780",
+    "reviews": {
+      "7b60ebd875973dcfc2fed0082479a7240aace2854bc1a75e91a9f11d1e691609": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation No. 0606-10-0090", "count": [4], "labels": [["Agropur Division Natrel", "bidder", [3]]]},
+      "eed3479d3beb8c8d2ccbe26ac7909a4d76700f382631ef82f5691761fc1072bd": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 2, "reference": "Tender Call No. 119-2010", "count": [7], "labels": [["Ainsworth Inc.", "bidder", [6]]]},
+      "90da3ca6908349e746498071e984f51a2851e99ccb40998ff55ee8e980d14811": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 59-2010, Contract No. 10SC-16WS", "count": [10], "labels": [["Avertex Utility Solutions Inc.", "bidder", [9]]]},
+      "af39190c02c617bf0093dccc9dea3edd2ab34dcb13d0ed71e2bcb885d86c3c1d": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 1, "reference": "Request for Quotation No. 9116-10-7154", "count": [13], "labels": [["Lifelabs LP", "bidder", [12]]]},
+      "256031b624fd9e068c8428c3801138863fd3d9fc1daa4094ba6952c1324624a8": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 7, "reference": "Request for Quotation No. 6026-10-3108", "count": [16], "labels": [["Strongco Equipment", "bidder", [15]]]},
+      "16c99934fe3d1debb7d2c2b0fd6e7071036d6fc6d3d1839c0a33d84abcdd6ade": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 1, "reference": "Request for Quotation No. 6712-10-3080", "count": [19], "labels": [["Ainsworth Inc.", "bidder", [18]]]},
+      "0317ab76ed79510691b03cb7bf4a15c964a95f6f14621a37bae95fc7a3080e15": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 4, "reference": "Tender Call No. 157-2010, Contract No. 10SC-100TR", "count": [22], "labels": [["D. Crupi & Sons Ltd.", "bidder", [21]]]},
+      "123aef85f6c678d15da53ec4e523cb5104d650885839fd94508ede8484eb41de": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 7, "reference": "Tender Call No. 162-2010, Contract No. 10TE-22WS", "count": [25], "labels": [["GIO Contracting Inc.", "bidder", [24]]]},
+      "f07d70710bcafaa555bee0e256ceac663caa7e765509e2ad1ec2f6d1c0a38a3c": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 153-2010", "count": [28], "labels": [["Steelcore Construction Limited", "bidder", [27]]]},
+      "0ff427e9071142c569e802561a1227008e7d53c627bdcc9b72a935e437a60b77": {"position": 10, "appendix": 10, "stage": "single_stage", "declared": 4, "reference": "Tender Call No. 136-2010", "count": [31], "labels": [["Phoenix Restoration Inc.", "bidder", [30]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-32711.pdf": {
+    "pdf_sha256": "4efc043c56b088b7e961b85241982a1fd36d7dd05ebb20b95f211ef2d0da21e6",
+    "reviews": {
+      "1aeb0169b67b054728833026f748c0cda7be02c0d3f5c3f352124ebd237e4398": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 1205-10-0049", "count": [4], "labels": [["Tacel Ltd.", "bidder", [3]]]},
+      "1bbfbe177856cc0fe818efd9f1326bc08b7967db493850654442fafc883c6cab": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 6, "reference": "Request for Proposal 9144-10-7191", "count": [7], "labels": [["Data Direct Group Inc.", "proponent", [6]]]},
+      "fcc16221756fe361667762e37c4270af7554ff236cf5e328a4d48ab151fad152": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 7, "reference": "Request for Quotation No. 4305-10-5050", "count": [10], "labels": [["Tri-Air Systems", "bidder", [9]], ["Continental Air Systems Inc.", "bidder", [9]]]},
+      "f272935ef37be878aed6500a0a419af2a84b9d0c9e8d0f36f207513a3c7aa980": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation 1205-08-0213", "count": [13], "labels": [["Innovative Traffic Solution Inc.", "bidder", [12]]]},
+      "d4e8de21b9a12e939e14b8b7be14cde82f3ca3d1c31a316c884dab2aaa4410a6": {"position": 5, "appendix": 5, "stage": "prequalification_then_tender", "declared": 8, "reference": "Tender Call No. 165-2010, Contract No. 10FS-76WP", "count": [16], "labels": [["Clearway Construction Inc.", "bidder", [15]]]},
+      "b5585bf271698b5af7956e63454f7c9ed6b61fc525579a460f60fd4c3f255701": {"position": 6, "appendix": 6, "stage": "prequalification_then_tender", "declared": 5, "reference": "Tender Call No. 129-2010, Contract No. 10FS-70WP", "count": [20], "labels": [["Grascan Construction Ltd.", "bidder", [19]]]},
+      "3b9cc7513fddeb2f9f7c25cce452d96b8e4d3c7c40ce64b0737492b771ba76b6": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 7, "reference": "Tender Call 175-2010, Contract No. 10EY-308WS", "count": [24], "labels": [["Rabcon Contractors Ltd.", "bidder", [23]]]},
+      "8e00bcbb581114e06b833b375e7076c93827ee2b42c95f98296e0ec1f0d6238e": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 5, "reference": "Request for Proposal No. 9121-10-7030", "count": [27], "labels": [["LEA Consulting Ltd.", "proponent", [26]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-34135.pdf": {
+    "pdf_sha256": "ca2c7f2bd47c7836ee4fc642d80fa44338e4b935bbe1f0d8c6367b37ef72200b",
+    "reviews": {
+      "92e5964831d8649bd00ace7897f8557674d22b6f27f1ee4c9a5200cc346b0e4b": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation 6401-10-0121", "count": [4], "labels": [["Mississauga Steel Mart", "bidder", [3]]]},
+      "26a9434133553444fd23d3589c83ec0f146284136444a2e1fee7d8028aa983fa": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 5, "reference": "Request for Quotation No. 6038-10-3227", "count": [7], "labels": [["Pave-Tar Construction Ltd.", "bidder", [6]]]},
+      "bd738d628083f5570f9534a4f009650f716611aec049abd2e74ba6f6f3b281f0": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 5, "reference": "Request for Quotation No. 6038-10-3226", "count": [10], "labels": [["Lombardi Construction", "bidder", [9]]]},
+      "697040f3f8be6fa3c584b1fb06524706774cd6d3c9d1f64006a47f039a90bbf7": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation 1201-10-5111", "count": [13], "labels": [["Ozz Electric Inc.", "bidder", [12]]]},
+      "923d5579ec2ae0c57bf725eb4ef65a686bcd25a7cc985d0450fc81084464510f": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 4, "reference": "Request for Quotation 3907-10-5147", "count": [16], "labels": [["Martinway Contracting Ltd.", "bidder", [15]]]},
+      "37298373a5601c4191bb989d5f1f0667e76a49823213de87cb55c267faf23100": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 5, "reference": "Request for Quotation 3405-10-3218", "count": [19], "labels": [["Telus Security Solutions", "bidder", [18]]]},
+      "b6596c9fc473f2e2e55b07f903bcabbe7ff00ba65e6922f8f16e681468bba1f9": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 1, "reference": "Request for Quotation 3412-10-3220", "count": [22], "labels": [["ONX Enterprise Solutions Ltd.", "bidder", [21]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-34827.pdf": {
+    "pdf_sha256": "b86740d9fe73e9caca6a1751c9b74a43ca758d7ed8eb47b8372269d5f6adcb9f",
+    "reviews": {
+      "c3314ab037538b50f7d9b70932eed38fa857985179a26a4db40d0a082d3ee4ff": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 3, "reference": "Request for Proposal 9117-10-7106", "count": [4], "labels": [["Delcan Corporation", "proponent", [3]]]},
+      "a15c637dafac2090e247b955e18f8ae1d76b96203c00be2a92091a4b65402f20": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation No. 1201-10-5158", "count": [7], "labels": [["Beacon Utility Contractors Limited", "bidder", [6]]]},
+      "228e4a4fa297bfb8cc90fa2379b1922ce404c8d17ab971aadf25b8c025df4a34": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 7, "reference": "Request for Quotation 0115-10-0005", "count": [10], "labels": [["Five Star Enterprise", "bidder", [9]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-35739.pdf": {
+    "pdf_sha256": "c6b5ea9c14855da40bdfc4bf0104f6e21e8e7a2a4d3e3df5a93e9b5d93eb7cba",
+    "reviews": {
+      "82068b4446346681ee8dee3553fde09bab23d23a9c28395bf3fa609c540df2be": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 2, "reference": "Request For Quotation No. 4001-10-7355", "count": [4], "labels": [["Canadian Phoenix Steel Products", "bidder", [3]]]},
+      "844fcdc653de0eb1cc806760f1c089ae4703731809fd3f49bc1bba75678ec2bd": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 4, "reference": "Request for Quotation No. 3707-10-0191", "count": [7], "labels": [["Municipal Maintenance Inc.", "bidder", [6]]]},
+      "4b0e6da5a6ee31adc0e0dd0b40b480389e1c351ea062a6ff763037ff308ede74": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation No. 6701-10-3176", "count": [10], "labels": [["Gen Rep Ltd.", "bidder", [9]], ["Power Station Standby Generator Services", "bidder", [9]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-36016.pdf": {
+    "pdf_sha256": "f8c80fb99f55a8236bfa1bb38dcb0aa6a0663f569f4d512c8f35b4394cfc38a7",
+    "passages": [[5, 671, 107, "00ace8bb71f6846ad9f79cb631377d2422f72f1ad6b7cfdd74365078a2982ee6"]],
+    "reviews": {
+      "b694c25d8eb4a50df9e8a60a21ad444923acb21de699d7d3db3fcf37d7ade472": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 7, "reference": "Tender Call 348-2010, Contract 10FS-84WP", "count": [4], "labels": [["Pine Valley Enterprises Inc.", "bidder", [3]]]},
+      "0a4a73c2a932f34971b5e0a18d12bf448787ac273cb0dc2800da2feb6531bece": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 1, "reference": "Tender Call 010-2011, Contract 11NY-309WP", "count": [7], "labels": [["Capital Sewer Services Inc.", "bidder", [6]]]},
+      "fbc66d0aff3613497ef66fbfa61f4e9f0241d91d10cf6d6e4a178df8ca61e174": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation 4102-10-0137", "count": [10], "labels": [["Emco Corp.", "bidder", [9]], ["Wamco Supply", "allocation", [11, 13]], ["Wolseley Waterworks Group", "allocation", [12, 13]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-36699.pdf": {
+    "pdf_sha256": "dc1824a2775251ae17593d72bec9532aa1e9e728708f6b05eb05253296c14e66",
+    "reviews": {
+      "bf455727c64e2886602c2b8221baa27ee39fab655e9601cb4d9a34bcd93bb979": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 7, "reference": "Tender Call No. 350-2010, Contract No. 10TE-91WS", "count": [4], "labels": [["Serve Construction Ltd.", "bidder", [3]]]},
+      "58251edd388e862f09beaf4817b28019cbcf01a7023ee1acbbc31bc9d3882833": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 8, "reference": "Tender Call No: 333-2010", "count": [7], "labels": [["Black and McDonald Limited", "bidder", [6]]]},
+      "ff87a27b57122c48c1d54456cf61560bec60d6b0f9a64b70ca32cd9e3d16a66d": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 6112-11-3016", "count": [10], "labels": [["Brian Wood", "bidder", [9]]]},
+      "620b56223e718eaefbfaa2f8c1cecfec2e6ed716d3be7fd6f65e577459927680": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 4, "reference": "Request for Quotation 6112-11-3045", "count": [13], "labels": [["Colombo Motors LP", "bidder", [12]], ["Performance Chrysler Dodge Jeep", "allocation", [14, 15]]]},
+      "34305cf08eae5f6f940bc4d203cba18dcb72a6a4653db9a1eeed5c0bc06ec4f2": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 8, "reference": "Request for Quotation 6102-11-3038", "count": [18], "labels": [["Parente Garage", "bidder", [17]]]},
+      "64b9c4ae000f2bbc558204dd986ad7a21b7e3c5e0f9f4718c922dfb37449d414": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 11-2011", "count": [23], "labels": [["Pegah Construction Ltd..", "bidder", [22]]]},
+      "c0fa3a0f32371dc687d7102812d3b16904e23a8ee95139ffdcd9a36ed0a78958": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 7, "reference": "Tender Call No.17-2011, Contract No. 10EY-23WP", "count": [26], "labels": [["Robert B. Somerville Co. Limited.", "bidder", [25]]]},
+      "a7c253ab9308b7d5ecea8ba2e95e3e153326f506338f0734cb4aed0ef233f6b6": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 338-2010, Contract No. 11FS-02S", "count": [29], "labels": [["Soncin Construction Corporation", "bidder", [28]]]},
+      "94d6889b90999c8ddfca24127ff8d0fd62d3eb50a4e2c40c26af951d8bab4479": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 6, "reference": "Tender Call 43-2011, Contract 11TE-305WS", "count": [32], "labels": [["Rabcon Contractors Ltd.", "bidder", [31]]]},
+      "5800a6a8459d6504bb4167c3d7a2e5abdec6fd3629af6ac20be5fe76743baf76": {"position": 10, "appendix": 10, "stage": "single_stage", "declared": 8, "reference": "Tender Call 44-2011, Contract 11EY-306WS", "count": [35], "labels": [["Utility Force Inc.", "bidder", [34]]]},
+      "5598d2017cafa89e257dba998727e4bf83913ea07dfdf0e3943ed78282ebb62c": {"position": 11, "appendix": 11, "stage": "single_stage", "declared": 8, "reference": "Tender Call 46-2011, Contract 11SC-308WS", "count": [38], "labels": [["Utility Force Inc.", "bidder", [37]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-37364.pdf": {
+    "pdf_sha256": "dbb5d7c37a0aba4c044f8ec3fef75300aa40aa752575ca15c21617d295aa8711",
+    "reviews": {
+      "5eb321274ab59a5bae21d4fb60c057536a50df51aae2698119cb63f7574f0900": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation 3803-11-0012", "count": [4], "labels": [["Advance Fire Control", "bidder", [3]]]},
+      "5b52c223d681e97916a908d40960c37fd1d3576e2b996abacbde0bf44cb39579": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 5, "reference": "Request for Quotation 3707-11-0019", "count": [7], "labels": [["891511 Ontario Limited O/A Erin Mills Gardening & Landscaping.", "bidder", [6]]]},
+      "b218c744d80c0326f465ed205c67d56e3c12039524cac2d82ff08943e928234c": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 56-2011, Contract No. 11SC-111TU", "count": [10], "labels": [["Rafat General Contractor Inc.", "bidder", [9]]]},
+      "1f47a85245361b51a9e98eba39aec2f01de7e6d8b5ab9c1cccae71918c367126": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 7, "reference": "Tender Call No. 57-2011, Contract No. 11SC-112TU", "count": [13], "labels": [["Sunrise Contracting Inc.", "bidder", [12]]]},
+      "9ab9d5e7f5b8161d5f67376af9b448fc0639d9990c8ec21926c4d0426a623fb8": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 4, "reference": "Request for Quotation 3205-11-7065", "count": [16], "labels": [["Veolia Canada Industrial Services", "bidder", [15]]]},
+      "55bef7e095f0cfb184c8bbd9609faa74faae1cae9822c1bf41a1c38326ef8c87": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 3716-11-0026", "count": [19], "labels": [["Salivan Landscape LTD", "bidder", [18]]]},
+      "a347a98bb52df6279d685ea375ebc44a9a7214a64d433081a15e7a3bb046c844": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 4, "reference": "Request for Proposal 0602-11-0007", "count": [22], "labels": [["Sysco Food Services of Toronto", "proponent", [21]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-38917.pdf": {
+    "pdf_sha256": "360694ac5850822d719ed3fac0fa2df9f94bc37ce6eeb3c8b4ef7fbe4fb7467d",
+    "reviews": {
+      "9e79ced1da0f538d279688d2384855955bdb421d7f499df6d31f6167fa80c9df": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 4, "reference": "Request for Proposal 0602-11-0070", "count": [4], "labels": [["Sysco Food Services of Toronto", "proponent", [3]]]},
+      "75f772b334627ca4812f24132915d89cad9f5120093998d19b37d87fe4e04742": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 5, "reference": "Request for Quotation (RFQ) No. 3401-11-3035", "count": [7], "labels": [["InterFleet Inc.", "bidder", [6]]]},
+      "1551ba54daaa964135ddbde8e686facb621338fa87df56f99e666ca24f2cd155": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 1, "reference": "Request for Quotation 6126-11-3113", "count": [10], "labels": [["829851 Ontario Limited o/a Titan Sales", "bidder", [9]]]},
+      "d72658ef5de545fc5adcd1a9c2cd2f61ba80e2a1019ee9b6bae0fa1664ad40f0": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 2, "reference": "Request For Quotation No. 6714-11-3062", "count": [13], "labels": [["Rocwin Sales & Service Ltd.", "bidder", [12]]]},
+      "ea88cc65ed60eb2f59c18f5056424a5d8ec14768a950b519b65a340a46b27da3": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 8, "reference": "Tender Call: 104-2011, Contract No: 11EY-108TR", "count": [16], "labels": [["D. Crupi and Sons Limited", "bidder", [15]]]},
+      "988cac41c444092bd73ec642c4adf620bc648ce3ea2d2eb2fe20b66b13b58877": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 2, "reference": "Tender Call No. 110-2011, Contract No. 11FS-22SW", "count": [19], "labels": [["R.O.M. Contractors Inc. o/a Ross Clair Contractors", "bidder", [18]]]},
+      "850c63e9fbf0ee1482a90148d6bb04ddde27066194efdd54375a841daf274624": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 118-2011, Contract No. 11SC-07RD", "count": [22], "labels": [["Furfari Paving Co. Ltd.", "bidder", [21]]]},
+      "e0a802a8630f76252ab858b7889c33ea9f604742e5fa01c3969efaa9c3cc8e87": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 1, "reference": "Request for Quotation No. 4305-11-5021", "count": [25], "labels": [["Main Air Systems Inc.", "bidder", [24]]]},
+      "12cba0cbb32f101a3ce1e324b7a461eb11cc551d1339e47e04f28e05912d12e4": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 9, "reference": "Tender Call 108-2011, Contract 11TEEYNY-313WS", "count": [28], "labels": [["Rabcon Contractors Ltd.", "bidder", [27]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-39647.pdf": {
+    "pdf_sha256": "3ced680982087e016795502015886c70ee2ec180364fe206b4c872c899a9e441",
+    "reviews": {
+      "f2542ad8b3377776193742b0daca4198f44b337b54d481707ccaeb93fd04774e": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 2, "reference": "Tender Call 137-2011, Contract No. 11FS-23SW", "count": [4], "labels": [["Alpeza General Contracting Inc.", "bidder", [3]]]},
+      "f41bca55415ecfbd33ba8e428a0ecb7c2c9151e816d16f02d58a8bb2b443a17e": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 9, "reference": "Tender Call 146-2011, Contract No. 11EY-03WS", "count": [7], "labels": [["Rabcon Contractors Ltd.", "bidder", [6]]]},
+      "40395bab494e52db2836a535f0fef0b77ccf5061cf210375dcd85ab12132888f": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 16, "reference": "Request for Expression of Interest (REOI) No. 9121-11-7132", "count": [10], "labels": [["Terrapex Environmental Ltd.", "respondent", [9]], ["MMM Group Limited", "respondent", [9]], ["SNC Lavalin", "respondent", [9]]]},
+      "79a847ae0e918c246445897db87feeb3dab99f7f85a7cd018c9aefee49d5f8e9": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 9, "reference": "Request for Proposal 9117-10-7351", "count": [13], "labels": [["GENIVAR Inc.", "proponent", [12]], ["Stantec Consulting Ltd.", "proponent", [12]]]},
+      "900dca22489850b1d96408193749ed4889dd8d14917019432199019ff22383e6": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 1, "reference": "Request for Quotation 6613-11-7195", "count": [16], "labels": [["Air Products Canada Ltd.", "bidder", [15]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-40288.pdf": {
+    "pdf_sha256": "4a725883679453ef08314739de5506a74582f4598df0c5326471c9cc221ea863",
+    "reviews": {
+      "b4c710715ec167705854e7b8c502fceea10c87f0e67dc8ae66e65bba191859b6": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 3911-11-3149", "count": [3], "labels": [["Atcost Soil Drilling Inc.", "bidder", [2]]]},
+      "5a5e8e190d73992c0ebf1a4dab6973725a8281380780697348e89003291de752": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation 6038-11-3092", "count": [6], "labels": [["Stephenson's Rental Services Inc.", "bidder", [5]]]},
+      "2a01bbb0aa26130a10f7b696e26c192f6f4fab9a50766d90588fdc1b8c155dab": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 4205-11-5042", "count": [9], "labels": [["Enviroturf Landscape Irrigation Inc.", "bidder", [8]]]},
+      "bb27de46251cb042be53fc18eb63f9faf96bec3bd5f20870bb783f809aea31aa": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 5, "reference": "Request for Quotation 0710-11-7042", "count": [12], "labels": [["Siva & Associates Inc.", "bidder", [11]]]},
+      "5f483799168475dbdcbb58b3749e06c02903a98544dccf1773c0620bd7563638": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation 1201-11-5055", "count": [15], "labels": [["Electrobauer Systems Limited O/A B&B Electric Co.", "bidder", [14]], ["Kudlak-Baird (1982) Limited", "bidder", [14]]]},
+      "7d56055f52e2a72ff056c03aa69a18c7b197366b566c235e4386e95016629b6d": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 4, "reference": "Tender Call: 182-2011, Contract No: 11SC-115TR", "count": [18], "labels": [["Furfari Paving Co. Ltd.", "bidder", [17]]]},
+      "e80bdde0c00f6c226eb6ee1aa8f0c8a11b3073661d2a0015b5803a0134cba796": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation 6032-11-3150", "count": [21], "labels": [["Grounds Guys Landscape Management Inc.", "bidder", [20]]]},
+      "228b5941476abec957504d25a9744c10695cd508a363f36afa8ae8b8c2d3d494": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 2, "reference": "Tender Call No. 171-2011", "count": [24], "labels": [["M.J. Dixon Construction Limited", "bidder", [23]]]},
+      "29ddf74867a782f6d28acc0f6f308ef45e401e2224099d06cbd385ce4a1c5a82": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 6034-11-3167", "count": [27], "labels": [["Stericycle Inc.", "bidder", [26]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-40468.pdf": {
+    "pdf_sha256": "be355a0e366be00404adaa23c3295bf1423816c6cd842300cc00a7da81468f83",
+    "reviews": {
+      "afa4e6d3ac846c656d37388f2dc8ce698784a7724957279124792fa930523db8": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation No. 6038-11-7061", "count": [4], "labels": [["Terratec Environmental Ltd.", "bidder", [3]]]},
+      "16abfdaea1901dc3ae04acc50386efe2972bd378122877ad8c061aa86a8340a7": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 152-2011, Contract No. 11SC-13RD", "count": [7], "labels": [["D.Martino Construction Limited", "bidder", [6]]]},
+      "ba91c4f714200b424cdfc016cc3acaee2b65864bc1e990e71ae34445c23a2ff0": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 3, "reference": "Tender Call No. 195-2011, Contract No. 11TE-118TR", "count": [10], "labels": [["A & F DiCarlo Construction Inc.", "bidder", [9]]]},
+      "11ec9958c7bc8dc1a57b5e1e5a22a5a5a7747e4dc2f1e48fc0306f2240f7b7de": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 11, "reference": "Request for Quotation No. 0503-11-0126", "count": [15], "labels": [["First Health Care", "bidder", [14]], ["Carecor Health Services Ltd", "allocation", [11, 12]], ["The Health Team", "allocation", [11, 12]], ["All-Care Health and Staffing Services", "allocation", [11, 12]]]},
+      "a07bd57ab6d7e18b47239da39711e12b7976f944c70092b6051b13d73417bbfd": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 209-2011, Contract No: 11EY-105TU", "count": [18], "labels": [["Rafat General Contractor Inc.", "bidder", [17]]]},
+      "a906e4f3a72ae905c313c514469dd28343dfdbd9b57326eff3ee6953e2811641": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 165-2011, Contract No. 11EY-09RD", "count": [21], "labels": [["Domti Engineering & Construction Ltd.", "bidder", [20]]]},
+      "ed9f8ec13d6836d7fccc4022ca4d44864270c353ad72fe12a832466bbc74c7f1": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 200-2011, Contract No. 11TE-17RD", "count": [24], "labels": [["Domti Engineering & Construction Ltd.", "bidder", [23]]]},
+      "247865bd1eb8e10681db7fad5a03f6aea48a60f06c0af5f71897b2af662de4cd": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 8, "reference": "Tender Call 169-2011, Contract No. 11TE-16RD", "count": [27], "labels": [["Domti Engineering & Construction Ltd.", "bidder", [26]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-40697.pdf": {
+    "pdf_sha256": "feecf2b78a443559819f8f584eb787571c4ea23010444c0ba8d2d40cec6d47f1",
+    "passages": [[4, 702, 209, "6e3fcfadbd65abf04bd3fb16c4298d559aba8c6720ce056d9fcbf2e24a3d7f5e"]],
+    "reviews": {
+      "d21371fd35ed807737d3a1eade50a87ae5c6adae15c8cb877216d2a0fc04586c": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 10, "reference": "Request for Quotation 4303-11-0150", "count": [4], "labels": [["Delta M Corporation", "bidder", [3]], ["Norspec Filtration Ltd.", "allocation", [5, 21]]]},
+      "9428fb86fa1c466a63e0ea79bedd750a48764b5621732af5387f3c0529417f64": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 3, "reference": "Tender Call No. 025-2011, Contract No. 11FS-13WS", "count": [8], "labels": [["Bennett Contracting Millgrove Ltd.", "bidder", [7]]]},
+      "4d57e99ddb152c4872dfc19e642f5fd9dc1c70b7148d76f48494d0872c9b2c2c": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 6, "reference": "Tender Call 180-2011, Contract No. 11SC-19WP", "count": [11], "labels": [["Gio Contracting Inc.", "bidder", [10]]]},
+      "cf0ac5befef107ae803498be400901d3f86e5e68f61e44a42c0a97df8a54d1c0": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 8, "reference": "Tender Call No. 190-2011, Contract No.11TE-13WS", "count": [14], "labels": [["Sanscon Construction Ltd.", "bidder", [13]]]},
+      "f12b7dbd0f213c7c7781a83f5b31179137959272888e23ae3b8aee8a0dda2179": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 2, "reference": "Tender Call No. 204-2011, Contract No. 11FS-31S-NW", "count": [17], "labels": [["Clearwater Structures Inc.", "bidder", [16]]]},
+      "b513efd43ccb87dcfa65aed17de88f63096c807eb69a5d242f2dc9c77b1ef81e": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 227-2011, Contract No. MCP11-10WP", "count": [20], "labels": [["Primrose Contracting (Ontario) Inc.", "bidder", [19]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-42016.pdf": {
+    "pdf_sha256": "bb2abfa19f0ba8d49f0b16527bb1387b8d2a65d66efc47fc8feb00a023ef8d6d",
+    "reviews": {
+      "3c26633dc65c7585078cd20e96bad2f1171d89d4ccd4c958354cfd8857a128d0": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 0505-11-0180", "count": [4], "labels": [["ZOLL Medical Canada Inc", "bidder", [3]]]},
+      "e97e2ee249e8b2bc273e9c80d333aab46a48a72ecc979cc0e2c28fb14a5aefd2": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 4, "reference": "Request for Quotation 0102-11-0083", "count": [7], "labels": [["Marv Holland Apparel Ltd.", "bidder", [6]]]},
+      "0fd0dbb2450913e9e81d8f3619d38967170ad607436859bda5f416d719dd1f00": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 2, "reference": "Request for Proposal (RFP) No. 9117-11-3127", "count": [10], "labels": [["Conestoga-Rovers & Associates (CRA)", "proponent", [9]]]},
+      "70682d5e29a82d198e12ef94ddb3aa142f28dc82b14d631ae3e4f337342d9715": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 8, "reference": "Tender Call No. 229-2011, Contract No.11TE-12RD", "count": [13], "labels": [["IL Duca Contracting Inc.", "bidder", [12]]]},
+      "0a4f9c7b7b0b77a59c630ce1f682287760e65e3469c0ae019552db2e79da59b4": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 208-2011", "count": [16], "labels": [["Pegah Constrcution Ltd.", "bidder", [15]]]},
+      "34c5e5e3d1300024fc115a09f60d78d279c27b624090d236ce9223f132c41ca8": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 19, "reference": "Request for Quotation No. 6102-11-3112", "count": [22], "labels": [["North Keele Auto Repair", "bidder", [21]], ["Stellar Fleet Services", "bidder", [21]], ["M&M Auto Service", "bidder", [21]], ["Midas Auto Service", "bidder", [21]], ["Keith's truck & Trailer", "bidder", [21]], ["Status Automotive", "bidder", [21]], ["Midwest Services", "bidder", [21]], ["AJ Truck & Trailer Repairs", "allocation", [18]], ["Right Tech Auto Service", "allocation", [18]], ["Roy Foss Chevrolet GMC Buick Auto Repair", "allocation", [18]], ["Portugal Auto Garage", "allocation", [18]], ["Matmic Investments Inc.", "allocation", [19]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-44489.pdf": {
+    "pdf_sha256": "04465eee88cd46a9c3c75c811b03ded552a3a175cae97a9e1cce73ca625a2ddd",
+    "reviews": {
+      "cf6c728936293e1194be603cd3c65d5addcdf3cb52590f4da8ae8154118a239d": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 3, "reference": "Request for Proposal (RFP) No. 9144-11-7110", "count": [5], "labels": [["IBM Canada Limited", "proponent", [3, 4]]]},
+      "a83c9786423092dfc7350886b81320b5e65eedc62ecb725b8b955490e81e4305": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 1, "reference": "Tender Call 272-2011, Contract 12DCS-302WP", "count": [8], "labels": [["D. M. Robichaud Associates Ltd.", "bidder", [7]]]},
+      "a62782f0fd186fe4da4450e0f3cc0bd05535eae6342a0ceafbe380a72fc80e6f": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 4, "reference": "Tender Call 250-2011", "count": [11], "labels": [["Clifford Restoration Limited", "bidder", [10]]]},
+      "147099a78eefc31d3be9bc8ed9ecf047bc095a7f4d880fb3d5527c60503c48fb": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 2, "reference": "Tender No. 265-2011", "count": [14], "labels": [["Buttcon Limited", "bidder", [13]]]},
+      "9b8d6d3daab0e4fc522c7d047086ea1b4418133c658c42d47738d40fed0ec07a": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation No. 0510-11-0179", "count": [17], "labels": [["ArjoHuntleigh Canada Inc.", "bidder", [16]]]},
+      "733da339b416f20b873ab58299c9bb86d571e59e13afe42ecdbdcb6daca4a45a": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 7, "reference": "Request for Quotation No: 9150-11-3248", "count": [20], "labels": [["Metro Municipal Recycling Services Inc.", "bidder", [19]], ["Modern Landfill Inc.", "bidder", [19]], ["Resource Recovery Systems dba ReCommunity", "bidder", [19]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-46120.pdf": {
+    "pdf_sha256": "9e6bc60589ec8c62b051a89100fa552cbc82e9257b0c18b0aece66bb14ce4172",
+    "reviews": {
+      "21b8d9371f8dbef0498984d6f6a019fbc4ef39acd4f04262a66ea009c306511c": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation 3302-11-3224", "count": [4], "labels": [["Corporate Express, Canada Inc. operating as Staples Advantage Canada", "bidder", [3]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-46271.pdf": {
+    "pdf_sha256": "2368726e60271ce8146587c94637bd5fcd7d33fc45d3db01457f0be37aa418c6",
+    "reviews": {
+      "48dcab3899f1a6146977f20e82e478a61bbb7f861a4bb9f8cad35cec83c2b645": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 5, "reference": "Request for Quotation 9108-11-7298", "count": [4], "labels": [["Guardian Van Lines Limited", "bidder", [3]]]},
+      "a52dc6a186d75ec3134dc5871132e1719b919a818d70d91e96d6e4f4d9193aa9": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 10, "reference": "Tender Call No. 10-2012, Contract No. 12TE-102TU", "count": [7], "labels": [["Maple-Crete Inc.", "bidder", [6]]]},
+      "56f2a8dbe06448aa3dcb6025fa8ad70c9f318c63b618567abd766fe2b7fa53df": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 9, "reference": "Tender Call No. 13-2012, Contract No. 12TE-105TU", "count": [10], "labels": [["Sunrise Contracting Inc.", "bidder", [9]]]},
+      "cb7b040dfc5bb0694d2dfb60ca1a63341c479cfe3287a06c59db4e8f8d92d2e8": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 10, "reference": "Tender Call No. 12-2012, Contract No. 12TE-104TU", "count": [13], "labels": [["Maple-Crete Inc.", "bidder", [12]]]},
+      "6d1f07f9bf64309a2712f24d4842346f89debbe5419e722902691f66ef4c27df": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 7, "reference": "Request for Quotation #0510-11-0215", "count": [16], "labels": [["Centric Health", "bidder", [15]]]},
+      "7e5cd4cc2cb1d0056824b57c1a81c427bf285d58fb4cca82d133a6f7550e7b87": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation No. 3412-11-3196", "count": [19], "labels": [["Pegasie Technologies Inc.", "bidder", [18]]]},
+      "4cc44b400c300aff2d86ff9028d6cfdbdcdd44f03aeda2196279542530266d7b": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 7, "reference": "Tender No. 28-2012", "count": [22], "labels": [["Beta & Associates Inc.", "bidder", [21]]]},
+      "16ca0ffa90a8dff46bf87d65ac6d383595795a3922e42bc1f83f9fdd0e672eb3": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 11, "reference": "Tender 30-2012", "count": [25], "labels": [["Frank Pellegrino General Contracting Ltd.", "bidder", [24]]]},
+      "20c0da81b3e7480ac4fa3f0335e10ad34a31492c3bcdab987c686b7e657227e9": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 9, "reference": "Tender 31-2012", "count": [28], "labels": [["Aplus General Contracting Corp.", "bidder", [27]]]},
+      "58f7a3336f5f70ed08dbf42fc79fd51f1243856b33622d6e31744846a578b772": {"position": 10, "appendix": 10, "stage": "single_stage", "declared": 2, "reference": "Request for Proposal (RFP) No. 9144-12-7073", "count": [31], "labels": [["Atos Inc.", "proponent", [30]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-48039.pdf": {
+    "pdf_sha256": "dfe0b8540aea0cf4faec78d6c4657b58821e03ec95b02c0a652965666547ae21",
+    "reviews": {
+      "3f27bb9ee318e84bcdade795da5cb838d5e66ad4809779a2f6cd34cce2e3f4b7": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 4, "reference": "Tender Call: 96-2012, Contract No. 12TM-01TP", "count": [4], "labels": [["Beacon Utility Contractors Limited", "bidder", [3]]]},
+      "6e13d8f43e98c69e60a9226df0154efc52873a588f7c16966545ba43a7198c6b": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 4, "reference": "Tender Call: 108-2012, Contract No. 12SC-113TR", "count": [7], "labels": [["Furfari Paving Co. Ltd.", "bidder", [6]]]},
+      "9846d0f8dfafd044087c4849d7c20c9e59e015481ad279482de5f1d94a64d285": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 7, "reference": "Tender Call No. 52-2012, Contract No.12TSP-05RD", "count": [10], "labels": [["Midome Construction Services Ltd.", "bidder", [9]]]},
+      "d5fd6fb77bf696d5945a197a24713ec81248f75bcb276ce9e3e9fecd248853c9": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 7, "reference": "Tender Call 57-2012, Contract No. 12SC-14WS", "count": [13], "labels": [["614128 Ontario Ltd O/A Trisan Construction", "bidder", [12]]]},
+      "fb62fba125a5cbfe5ed10df30b34e026a7471e8ef28010efb2fb13dd48cfac3a": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 10, "reference": "Request for Quotation 0102-12-0041", "count": [16], "labels": [["UBA Uniforms Inc.", "bidder", [15]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-48996.pdf": {
+    "pdf_sha256": "e170e0b3fe590f5412b7933266356eb21d0fee204a6f036da7cea18b44a64d1a",
+    "reviews": {
+      "e3f8400265e1c4cae9fabb79638802b3d4b886f39c2590bd6c77e7d94467d952": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 6, "reference": "Tender Call 98-2012, Contract No. 12SC-10RD", "count": [4], "labels": [["614128 Ontario Ltd. O/A Trisan Construction", "bidder", [3]]]},
+      "2d44e9bfd55396035b4b0c4c9794b47df17f398c576f64092e6dda402f7ef1c0": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 6, "reference": "Tender Call No. 137-2012, Contract No. 12EY-06RD", "count": [7], "labels": [["Gazzola Paving Limited", "bidder", [6]]]},
+      "aef7970d83efa0f9070a79428c87e45a7608d9d87110b66f93ab67d63974177f": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 4, "reference": "Tender Call No. 90-2012, Contract No. 12NY-116TM", "count": [10], "labels": [["Rafat General Contractor Inc.", "bidder", [9]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-49154.pdf": {
+    "pdf_sha256": "72d329eef47a679a5dab52b9ad54bdcdad743b5a9ec6586e04723fd7bce022c7",
+    "reviews": {
+      "52742a77b33cb379c07956c484fbcd87ef22350527f9ec95f3fedb32e59cfa36": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 0505-12-0147", "count": [4], "labels": [["Ferno Canada", "bidder", [3]]]},
+      "edfa4b338d0a46cdf275b50ce8664754021ce2a3eec597212cad066749f22ff5": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 8, "reference": "Request for Quotation 1213-12-0032", "count": [7], "labels": [["Powertrade Electric Ltd.", "bidder", [6]]]},
+      "306d61b6f1766513c1179865d3bf03f809edd559b81fed4c4fe5aed5ef7846a7": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 9, "reference": "Request for Proposal 3405-12-3005", "count": [10], "labels": [["Enablon North America Corp.", "proponent", [9]]]},
+      "66f26c9c821c19d056360865c6f6d3a581bba410f3bcb6c4a37a566467559b3f": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 3, "reference": "Request for Proposal 9119-12-7142", "count": [13], "labels": [["Brook McIlroy Inc.", "proponent", [12]]]},
+      "35b8b645538a7e89db88877ba8312e1ba332c4f4157e7bd8c293672342b149c3": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 9, "reference": "Tender Call 24-2012, Contract No. 12SC-07RD", "count": [16], "labels": [["Furfari Paving Co. Ltd.", "bidder", [15]]]},
+      "547ab305c54a42c3a622e6de2547b9c363dcdd25abd55ec5eaea6c9da890c49b": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 5, "reference": "Tender Call 172-2012, Contract No. 12NY-12RD", "count": [19], "labels": [["Sanscon Construction Ltd.", "bidder", [18]]]},
+      "4795f4340e880867a683a5540116da24922b5adf10cc7cc9c9f39770a0f382d3": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 5, "reference": "Tender Call 162-2012, Contract No. 12EY-04RD", "count": [22], "labels": [["Il Duca Contracting Inc.", "bidder", [21]]]},
+      "472646be96fd9909deb23c35ce6be22a7e5138151d339de8e67c1b1c767a7aa4": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 10, "reference": "Tender Call 37-2012, Contract No. 12FS-06WP", "count": [25], "labels": [["Torbear Contracting Inc.", "bidder", [24]]]},
+      "20fe5ddc199d6cf70ffa76f3f53573b524dc0d5c55797db199240b2cf925625a": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 8, "reference": "Tender Call 134 -2012", "count": [28], "labels": [["Joe Pace & Sons Contracting Inc.", "bidder", [27]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-49170.pdf": {
+    "pdf_sha256": "2f95d59a1db5a47576d535b776d50271707a44c6d8f3bc13fa5250872aa24b78",
+    "reviews": {
+      "bd9bf08f383775a6ef222dc3bf102d3e5cbec4f76d6fd0a84928ca58da300bd4": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation 3901-12-3108", "count": [4], "labels": [["Duron Ontario Limited", "bidder", [3]]]},
+      "8cdd7923aec3918d0a7f412da3e6537c30acd725ba263bd7a41dd59cba873bb9": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation 3901-12-3109", "count": [7], "labels": [["Structural Contracting Limited", "bidder", [6]]]},
+      "a4724ee8ca7ea13d9bf6206ca5e07bf6e8762933109549653fd100d43f02bebc": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 7, "reference": "Tender Call 177-2012, Contract 12NY-315WS", "count": [10], "labels": [["Aurostar Inc.", "bidder", [9]]]},
+      "d326baf25f7e7a76cae084cf481e6b0011e971b6df9411b05ae3e1ba7546a2e2": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 4, "reference": "Tender Call 150-2012, Contract No. 12NY-118TR", "count": [13], "labels": [["Bevcon Construction and Paving Limited", "bidder", [12]]]},
+      "a0171770249d27327b956be1f9a8b4928e7e55d911986e1c3c400ab9161202b0": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 8, "reference": "Tender Call No. 127-2012, Contract No. 12FS-04WS", "count": [16], "labels": [["Sam Rabito Construction Ltd.", "bidder", [15]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-51496.pdf": {
+    "pdf_sha256": "63b16f1b2fb3fcd733027580d31b2a998f95f3722d50db5021a9a0f06856a279",
+    "reviews": {
+      "6c877068d8c751adb47969771cf9542c70b98c21f17532f5c5356c969a796c0f": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 3202-12-7174", "count": [4], "labels": [["Peregrine Protection Inc.", "bidder", [3]]]},
+      "bd547d8e2f605f9d446d5cd186e807c6997bd99f265851ee871a63094b85b911": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 10, "reference": "Request for Quotation No. 6102-12-3166", "count": [7], "labels": [["Sherway Collision", "bidder", [6]]]},
+      "695379882e548abd5248d27cdbfea31befe30d046453e7fea74b55d60109e169": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 3, "reference": "RFP No. 3907-12-5041", "count": [10], "labels": [["Aveiro Constructors Ltd.", "proponent", [9]]]},
+      "25e507eabc8e5f81f7a939b366abbfad23bb2f152f03a8f0064f145bc9f310d0": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 0307-12-0116", "count": [13], "labels": [["Olympic Dust Control", "bidder", [12]]]},
+      "c4c1b288b380c77a110083ab53ce793fed0a32582d049688901dada7bf7dc5b4": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation No. 6907-12-3164", "count": [16], "labels": [["Canada Clean Fuels Inc.", "bidder", [15]]]},
+      "ff11d81a4890433d2727f5e6a82944fc4dfe9fe222c0b4457a8951bbe7b93a8c": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 5, "reference": "Tender #171-2012", "count": [19], "labels": [["Kudlak-Baird (1982) Limited", "bidder", [18]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52719.pdf": {
+    "pdf_sha256": "7fcbb6b4c8fbdfe7b4470a42b5a67a9556a78efa7b6dc43dd261dcd2683608b0",
+    "reviews": {
+      "1428e3db26efe2a6f02ca1497ee30fc26942adc5169bda8a3ba986485761e2d5": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation No. 6606-12-7207", "count": [4], "labels": [["Flowchem Ltd.", "bidder", [3]]]},
+      "b62ecd61aca788f5f40b3fb164654acbf7ed253a9f223981657679358d135b9a": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation # 0306-12-0203", "count": [7], "labels": [["Francis Restaurant Industry Equipment Services Inc. (F.R.I.E.S.)", "bidder", [6]]]},
+      "cc692cbcfa2b400ed90a5dcd7f696703b7877f2816fc634a590450e2e51ae4d3": {"position": 3, "appendix": 4, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation 6112-12-3199", "count": [10], "labels": [["Maranello Sports Cars Inc.", "bidder", [9]]]},
+      "fce40ec70327d7a5967d898c1f42ed30a56b804017a63049df8e6c73e99a7f11": {"position": 4, "appendix": 3, "stage": "single_stage", "declared": 2, "reference": "Request for Quotation 6626-12-3222", "count": [13, 14], "labels": [["Aquatech Logistics Inc", "bidder", [12]]]}
+    }
+  },
+  "https://www.toronto.ca/legdocs/mmis/2013/bd/bgrd/backgroundfile-54055.pdf": {
+    "pdf_sha256": "094b67f8493a20ffc18f8a1a8d6f68161a01b5325e89e962392c72a910f090e9",
+    "reviews": {
+      "ca6931d9bc99c20433cc8b0a2f00e2edece8544585c967ccc87d0a2283255c10": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 3, "reference": "RFQ 0903-12-0014", "count": [4], "labels": [["Lifesaving Society", "bidder", [3]]]},
+      "db6536906c7a0f9659bd2c027c684f954238074dee85ff7c3ae54fb0ffc8a8e8": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 1, "reference": "Request for Quotation 6401-12-0180", "count": [7], "labels": [["Mississauga Steel Mart", "bidder", [6]]]},
+      "9549711a239ae90efc693558ab10f62fc600de208c67116ff29c6ef13de80270": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 1, "reference": "Request for Quotation 3919-12-0074", "count": [10], "labels": [["Ontario Redimix, Division of Holcim Canada", "bidder", [9]]]},
+      "fa893f113223705fcfa165ca7185a39508ce9ca2aee72df469bd8eb2d680074f": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 4, "reference": "Tender Call 254-2012; Contract 13TE-301WS", "count": [13], "labels": [["OJCR Construction Ltd.", "bidder", [12]]]},
+      "79f109143ad51b604db468eb11bd320a97c6117f9d72c6f6a2170432d60ca161": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 2, "reference": "Tender Call 255-2012; Contract 13EY-302WS", "count": [16], "labels": [["OJCR Construction Ltd.", "bidder", [15]]]},
+      "5184fa5327c29195d12a61f72e639e90ae3af4b814c46d0845b4b6c8ca903873": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 3, "reference": "Request for Quotation No. 6038-12-3213", "count": [19], "labels": [["Lombardi Construction Company Ltd.", "bidder", [18]]]},
+      "f4b18d1abe54ec6fa7cd84c197ca6bdfdb768bbc090ddcd59a7487caad602c95": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 3, "reference": "Tender Call No. 199-2012, Contract No.12TE-03WS", "count": [22], "labels": [["Tectonic Infrastructure Inc.", "bidder", [21]]]},
+      "3c3ab33432b72003a2aec1fc80af579d6b9dc1c0506fe61b0b5751f086cd1227": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 3, "reference": "Tender Call 256-2012; Contract 13NY-303WS", "count": [25], "labels": [["Finch Paving (1993) Inc.", "bidder", [24]]]},
+      "0fcb4fcd8ce11279c9e7a07b45362823f558c21ed7c4d9159d349fc7c7cfc405": {"position": 9, "appendix": 9, "stage": "single_stage", "declared": 3, "reference": "Tender Call 257-2012; Contract 13SC-304WS", "count": [28], "labels": [["614128 Ontario Ltd. o/a Trisan Construction", "bidder", [27]]]}
+    }
+  }
+}
