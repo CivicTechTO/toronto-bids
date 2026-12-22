@@ -610,18 +610,25 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
             charged_microdollars=sum(r.get('charged_microdollars') or 0 for r in selected),
         )
 
+    def with_modes(selected):
+        return dict(aggregate(selected), by_mode={
+            mode: aggregate([r for r in selected if r['mode'] == mode]) for mode in manifest['modes']
+        })
+
     def summarize_view(rows):
-        partitions = {}
-        for part_name, doc_ids in manifest['partitions'].items():
-            selected = [r for r in rows if r['document'] in doc_ids]
-            partitions[part_name] = dict(
-                aggregate(selected),
-                by_mode={mode: aggregate([r for r in selected if r['mode'] == mode]) for mode in manifest['modes']},
-            )
+        partitions = {
+            name: with_modes([r for r in rows if r['document'] in doc_ids])
+            for name, doc_ids in manifest['partitions'].items()
+        }
         view = {'total': aggregate(rows), 'partitions': partitions}
-        if price_rule == BID_ROW:
+        # Preserve the published format of earlier campaigns.
+        paired = manifest.get('provider') == 'openai'
+        if paired:
+            view['by_run'] = {run: aggregate([r for r in rows if r['run'] == run]) for run in by_run}
+        if price_rule == BID_ROW or paired:
+            summarize_corpus = with_modes if paired else aggregate
             view['by_corpus'] = {
-                corpus: aggregate([r for r in rows if r['corpus'] == corpus])
+                corpus: summarize_corpus([r for r in rows if r['corpus'] == corpus])
                 for corpus in sorted({d['corpus'] for d in docs.values()})
             }
         return view

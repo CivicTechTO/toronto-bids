@@ -98,6 +98,14 @@ def test_pilot_stops_after_one_and_replay_accounts_for_it_once(campaign, tmp_pat
         summary = summarize_candidate_campaign(tmp_path)
         assert summary['prompt_only']['total']['states'] == {'success': 1, 'pending': 7}
         assert summary['unique_response_ids'] == 1
+        for view in ('prompt_only', 'evidence_validated'):
+            modes = summary[view]['by_corpus']['ep']['by_mode']
+            assert modes['sync']['states'] == {'success': 1, 'pending': 3}
+            assert modes['batch']['states'] == {'pending': 4}
+            runs = summary[view]['by_run']
+            assert runs['offline-sync-1']['states'] == {'success': 1, 'pending': 1}
+            assert runs['offline-sync-2']['states'] == {'pending': 2}
+            assert runs['offline-batch-1']['exact_documents'] == 0
         run_sync(paths[0], **options)
         run_sync(paths[0], **options)
         assert len(sent) == 2
@@ -423,6 +431,11 @@ def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_me
     summary, report = replay(tmp_path / 'cohort.json', public)
     assert summary['unique_response_ids'] == 8
     assert summary['prompt_only']['total']['charged_microdollars'] == 68
+    modes = summary['prompt_only']['by_corpus']['ep']['by_mode']
+    assert modes['sync']['charged_microdollars'] == 44
+    assert modes['batch']['charged_microdollars'] == 24
+    assert all(m['exact_documents'] == 4 for m in modes.values())
+    assert [r['exact_documents'] for r in summary['prompt_only']['by_run'].values()] == [2] * 4
     assert not summary['production_qualified']
     assert all(d['covered'] for d in report['corpora']['ep']['comparisons'])
     assert json.dumps(public) == before
