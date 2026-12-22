@@ -274,3 +274,111 @@ def test_ttc_pending_legacy_recap_retired_only_with_confirmed_purchase(conn, rep
             assert conn.execute(f"SELECT COUNT(*) FROM {table} WHERE native_ref=?", (url,)).fetchone()[0] == int(
                 not retire
             )
+
+
+def _sap(conn):
+    seed_buyers(conn)
+    return _cache(conn, 254393, change=lambda contracts: contracts[0].update(
+        posted_date="2023-11-03", closed_date="2024-01-29",
+        title="SAP Procurement, Materials/Warehouse, and Finance Implementation and Support Services",
+    ))
+
+
+_SAP_URL = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254394.pdf"
+_SAP_SHA = "5fcc43ba88be599718100eee1199991c245a3d553b3c671f90fd8e6f4828a88b"
+
+
+@pytest.mark.parametrize("change", ["sha256='new'", "http_status=403", "kind='other'"])
+def test_sap_reference_tracks_verified_fairness_report(conn, change):
+    url = _sap(conn)
+    raw = _get(conn, "extraction_cache")
+
+    def check(ref):
+        _replay(conn)
+        assert [r[0] for r in conn.execute("SELECT native_ref FROM agency_solicitation")] == [ref]
+        rows = conn.execute("SELECT native_ref, bid_price FROM agency_bid").fetchall()
+        assert list(map(tuple, rows)) == [(ref, None)] * 4
+        assert list(map(tuple, conn.execute(
+            "SELECT native_ref, staff_report_url, award_amount_numeric FROM agency_award"
+        ))) == [(ref, url, 20256000)]
+        assert _get(conn, "extraction_cache") == raw
+
+    check(url)
+    db.upsert_row(conn, BackgroundPdf(_SAP_URL, kind="agency_board", sha256=_SAP_SHA), overwrite=False)
+    check("P25SY23276")
+    check("P25SY23276")
+    conn.execute(f"UPDATE background_pdf SET {change} WHERE url=?", (_SAP_URL,))
+    check(url)
+
+
+def test_sap_preserves_edited_heading_and_rejects_conflicting_reference(conn):
+    url = _sap(conn)
+    _replay(conn)
+    conn.execute("UPDATE agency_solicitation SET title='Curated title' WHERE native_ref=?", (url,))
+    db.upsert_row(conn, BackgroundPdf(_SAP_URL, kind="agency_board", sha256=_SAP_SHA), overwrite=False)
+    _replay(conn)
+    assert conn.execute("SELECT title FROM agency_solicitation WHERE native_ref=?", (url,)).fetchone()[0] == "Curated title"
+    assert {r[0] for r in conn.execute("SELECT native_ref FROM agency_bid")} == {"P25SY23276"}
+    conn.execute("UPDATE agency_solicitation SET closing_date='2030-01-01' WHERE native_ref='P25SY23276'")
+    with pytest.raises(RuntimeError, match="P25SY23276"):
+        _replay(conn)
+    assert len(_get(conn, "agency_bid")) == 4
+
+
+def test_sap_key_changes_keep_existing_supplier_links_and_row_identity(conn):
+    from toronto_bids.linking.supplier import build_supplier_dimension
+
+    url = _sap(conn)
+    _replay(conn)
+    build_supplier_dimension(conn)
+    conn.commit()
+
+    def retained():
+        return [
+            rows
+            for table in ("agency_bid", "agency_award")
+            for rows in map(tuple, conn.execute(f"SELECT id, supplier_id, first_seen FROM {table} ORDER BY id"))
+        ]
+
+    before = retained()
+    assert len(before) == 5 and all(supplier for _, supplier, _ in before)
+    db.upsert_row(conn, BackgroundPdf(_SAP_URL, kind="agency_board", sha256=_SAP_SHA), overwrite=False)
+    for ref in ("P25SY23276", url):
+        for _ in range(2):
+            _replay(conn)
+            assert {r[0] for r in conn.execute("SELECT native_ref FROM agency_award")} == {ref}
+            assert retained() == before
+        conn.execute("UPDATE background_pdf SET http_status=403 WHERE url=?", (_SAP_URL,))
+
+
+def test_sap_reference_conflict_rolls_back_all_key_changes(conn):
+    url = _sap(conn)
+    _replay(conn)
+    db.upsert_row(conn, BackgroundPdf(_SAP_URL, kind="agency_board", sha256=_SAP_SHA), overwrite=False)
+    conn.execute("""INSERT INTO agency_award(buyer_id,native_ref,source,supplier_name_raw,report_url)
+                    SELECT buyer_id, 'P25SY23276', source, 'Unrelated supplier', 'unrelated'
+                    FROM agency_award WHERE native_ref=?""", (url,))
+    conn.commit()
+    before = [_get(conn, t) for t in ("agency_solicitation", "agency_bid", "agency_award")]
+    with pytest.raises(RuntimeError, match="P25SY23276"):
+        _replay(conn)
+    assert [_get(conn, t) for t in ("agency_solicitation", "agency_bid", "agency_award")] == before
+
+
+@pytest.mark.parametrize("modified", ["title='Bus garage work'", "portal_url='unverified'"])
+def test_sap_does_not_adopt_an_unrelated_heading_with_coincident_dates(conn, modified):
+    url = _sap(conn)
+    _replay(conn)
+    db.upsert_row(conn, BackgroundPdf(_SAP_URL, kind="agency_board", sha256=_SAP_SHA), overwrite=False)
+    conn.execute("""
+        INSERT INTO agency_solicitation(buyer_id,native_ref,source,title,posted_date,closing_date)
+        SELECT buyer_id, 'P25SY23276', source, title, posted_date, closing_date
+        FROM agency_solicitation WHERE native_ref=?
+    """, (url,))
+    conn.execute(f"UPDATE agency_solicitation SET {modified} WHERE native_ref='P25SY23276'")
+    conn.commit()
+    prior = _get(conn, "agency_solicitation")
+    with pytest.raises(RuntimeError, match="P25SY23276"):
+        _replay(conn)
+    assert _get(conn, "agency_solicitation") == prior
+    assert {r[0] for r in conn.execute("SELECT native_ref FROM agency_award")} == {url}

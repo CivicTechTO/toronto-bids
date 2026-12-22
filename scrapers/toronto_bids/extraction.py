@@ -496,7 +496,7 @@ def _agency_review(corpus, conn, rows, solicitations, buyer_id):
         "tpsb": (partial(tpsb_review.review_contracts, conn=conn), tpsb_review.clean_solicitations),
         "tpa": (partial(tpa_review.review_contracts, conn=conn), tpa_review.clean_solicitations),
         "ep": (partial(ep_review.review_contracts, available=available), ep_review.cleanup_solicitations),
-        "ttc_tmmis": (partial(ttc_tmmis_review.review_contracts, conn=conn, available=available),
+        "ttc_tmmis": (partial(ttc_tmmis_review.review_contracts, conn=conn, buyer_id=buyer_id, available=available),
                       partial(ttc_tmmis_review.cleanup_solicitations, rows=rows)),
     }
     if corpus in reviews:
@@ -728,6 +728,10 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
                 from toronto_bids.sources.tpl_history import upgrade_extensions
 
                 upgrade_extensions(conn, buyer_id, rows)
+            elif corpus == "ttc_tmmis":
+                from toronto_bids.sources.ttc_tmmis_review import align_sap_reference
+
+                align_sap_reference(conn, buyer_id, bids, awards)
         for table, derived in rebuilt:
             if derived:
                 scope, params = _sweep_scope(corpus, source, table)

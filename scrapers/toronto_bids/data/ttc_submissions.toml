@@ -5044,6 +5044,15 @@ staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-
 decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2023/April-13/2071_6_TTC_Enterprise_Asset_Management_EAM_Program_Contract_Award_for_Pr.pdf?rev=6a995490e7b54a1894c6364892efdd51&hash=54744728B23E7F302570144CDAA87E5C", "3b7f10a3aaa1cd6b4ce39ce4f497113878fa0622e5269b550b62a0ac08700594", "ttc_archive_decision"]
 date = "2023-04-13"
 
+[reports.qualification]
+evidence = [6, "The TTC issued Request for Supplier Qualifications (RFSQ) No. P25PU22310 on June 30, 2022. A total of six responses were received out of which four companies listed below achieved the minimum threshold of 70% and thus were considered pre-qualified to participate in the subsequent RFP process: • WSP Canada Inc. (WSP) • Jacobs Consulting Canada Inc. (Jacobs) • KPMG LLP (KPMG) • SNC-Lavalin Operations and Maintenance Inc. (SNC)"]
+names = [
+  "WSP Canada Inc. (WSP)",
+  "Jacobs Consulting Canada Inc. (Jacobs)",
+  "KPMG LLP (KPMG)",
+  "SNC-Lavalin Operations and Maintenance Inc. (SNC)",
+]
+
 [[reports.calls]]
 # Staff pp. 6–8, 12. Two final proposals from four pre-qualified firms. KPMG omitted ten mandatory prices.
 reference = "P25PU22310"
@@ -5900,4 +5909,219 @@ awards = [
   ["Ian Martin Limited", "$5,100,000"],
   ["Procom (Procom Consultants Group Limited)", "$5,100,000"],
   ["TES Contract Services inc. O/S The Employment Solution", "$5,100,000"],
+]
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/December-9/Reports/BR_17122_Procurement_Authorization_Tunnel_Design_Contract_FE.pdf?rev=289fae5c671943989e8d4c5ca53186ac&hash=DB7F51EBDB5B7EF1054DEFAC1C64E79D", "b59d41aba8d09c8fd6368b6e3e8a95a0463a3a3bbf2cdaea2a5d8139d4b296cc", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/December-9/Decisions/4c_PA_Scarborough_Subway_Extension_Tunnel_Dsign_Services_Con.pdf?rev=9be1777b9bea46c19fa52fe8cfd7740d&hash=C486F04D49C8F08C0DD1A025E9A02148", "106d7026b2f3003edfa2b9e0d5908bf1387ad5e5855ca83da0f3bdd28adb569a", "ttc_archive_decision"]
+related = [["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/April_11/Reports/10_Line_2-East_Extension_Purchase_Order_Authorization_Amendm.pdf?rev=9c8d544d5b0143f8a219a3541e1915aa&hash=334F3433C3BCCCF24CF7C243E2BEB2CC", "d0b95c98bfbabbfacd65e3d550ac71ad8bb9675613207d79f5c6439ed8752a66", "ttc_archive_report"], ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/April_11/Reports/Decisions/10_Line_2_East_Extension_Purchase_Order_Authorization_Amendm.pdf?rev=b2fc49bba2d441438b0fada23a6c6349&hash=416EB2A51E85E9E675557108E5872BE6", "7ff90888ee6efacc9427826e8a833f32a408214a03733133554157648eb4c826", "ttc_archive_decision"]]
+review = "b6719338c4dda23c64dfb12c48246672c10f05441d72e4161813c1d751ab7a0c"
+date = "2014-12-09"
+
+[reports.tunnel_changes]
+# April 11 staff pp. 1–2 identify Hatch and changes 4–6. The subsequent vote adds $7.5M.
+supplier = "Hatch Corporation"
+history = [
+  ["Contract Amendment no.4", "$ 477,388.35"],
+  ["Contract Amendment no.5", "$ 118,650.00"],
+  ["Contract Amendment no.6", "$ 2,000,000.00"],
+]
+date = "2019-04-11"
+increase = "$ 7,500,000.00"
+
+[[reports.calls]]
+# Page 2 lists three proposals. Only AECOM and Hatch reached the pricing step. No rates are printed.
+reference = "FE85-2"
+title = "Tunnel Design Services for the Scarborough Subway Extension"
+posted_date = "2014-09-23"
+closing_date = "2014-10-28"
+stage = "Tunnel design proposals"
+bids = [
+  ["AECOM Canada Limited", "compliant"],
+  ["Hatch Mott MacDonald Limited", "compliant"],
+  ["MMM Group – Jacobs Associates Joint Venture", "not_stated"],
+]
+awards = [
+  ["Hatch Mott MacDonald Limited", "$30 million", "Five-year upset limit"],
+]
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/October-27/Reports/6_Deferred_PA_Project_Controls_Services_Contract_FE85-7.pdf?rev=93a5fe81679c4719adc239ca0539f31d&hash=6B91B2522215D06F3D06235F55E75661", "3eb1e820f096e9a1e7725a545ce7085a0c8b7ce4bcde03e9790c5b873f9fb9e6", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/October-27/Decisions/PA_SSE_Project_Controls_Services.pdf?rev=7ae6604f6cc546af8174604ca587832e&hash=D0AE3C9EC969AA9F8C80951EBE8B4289", "3a9495be913d0d6a1a9933f027fbe68c6776e3a3baa383cfc8c2f40853758125", "ttc_archive_decision"]
+related = [["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/July-11/Decisions/PA_SSE_Project_Controls_Services.pdf?rev=7d6ef779617747b387a31e2d3140bc4c&hash=56BC5DDCB6E82EA02293789AE805B2D0", "46ab181d6e897c2eda50aefba062c629c5f45f62a00089a76201c83597f4e5a2", "ttc_archive_decision"]]
+date = "2016-10-27"
+
+[[reports.calls]]
+# The July deferral preceded the October decision. Page 6 lists four proposals. No price entered this evaluation.
+reference = "FE85-7"
+title = "Project Controls Services for the Scarborough Subway Extension"
+posted_date = "2015-10-05"
+closing_date = "2015-10-29"
+stage = "Qualitative evaluation only"
+bids = [
+  ["Comtech Group Inc.", "compliant"],
+  ["RCM Technologies Canada Corp.", "not_stated"],
+  ["Stantec Consulting Ltd.", "compliant"],
+  ["Turner & Townsend cm2r Inc., operating as Turner & Townsend", "compliant"],
+]
+awards = [
+  ["Comtech Group Inc.", "$10 Million", "Ten-year upset limit including taxes"],
+  ["Stantec Consulting Ltd.", "$10 Million", "Ten-year upset limit including taxes"],
+  ["Turner & Townsend cm2r Inc., operating as Turner & Townsend", "$10 Million", "Ten-year upset limit including taxes"],
+]
+
+[[reports]]
+# The 2016 systems integration paper and the 2015 program management report
+# independently confirm two earlier contracts. The later budgets belong to neither.
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/March-23/Reports/PA-_System_Integrator_Services_for_SAP_ERP_Implementation_Pr.pdf?rev=e528e1ccec0742f4ad39857c599e79d5&hash=0095F0857023B92346D013027141B0E1", "7ea5ebd5cab03bc431007c83844b2b8fba6eb9431be68fc51188c6f3901e6dab", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/June-22/Reports/Procurement_Authorization_Program_Management_Services_for_SA.pdf?rev=34902b9e18bc4121a68dd39a2bd742d8&hash=4F9C22BE8D6849733F8EA321DB458B09", "4464a29634b10f4a84fc1023ad9b083bb0fe664da71e38693a08a6eb964836c0", "ttc_board"]
+review = "04c69aab490bb6123326b4cc4ac1104296f0ffc3d75fa6ff6958bf62351dee31"
+
+[[reports.calls]]
+reference = "P25PW12844"
+title = "Readiness assessment and Enterprise Resource Planning strategy"
+bids = []
+awards = [["Software AG (Canada) Inc.", ""]]
+earlier_contract = [[3, "In 2013 a contract was awarded by TTC to Software AG (Canada) Inc. (Proposal No. P25PW12844)"], [3, "In 2013 a contract was awarded by TTC to Software AG (Canada) Inc. later acquired by itelligence Business Solutions Canada, Inc. (Proposal No. P25PW12844)"]]
+
+[[reports.calls]]
+reference = "P25PL14793"
+title = "Consultant Advisor to the SAP-ERP Implementation program"
+bids = []
+awards = [["itelligence Business Solutions Canada, Inc.", ""]]
+earlier_contract = [[5, "In 2014 a contract was awarded to ‘itelligence Group’ (Proposal No. P25PL14793)"], [4, "In 2014 a second contract was awarded to itelligence Business Solutions Canada, Inc. (Proposal No. P25PL14793)"]]
+
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/September_15/Reports/7_McNicoll_Bus_Garage_Facility_Maintenance.pdf?rev=ad9c22a1d3f647dba2e8ad60d77b2db3&hash=9E77A10F04C6764D3D68E025A6703B14", "ac3201c7f3af0a6131477c2775a20b0da87c235e00eafe8dce0a540498e16f93", "ttc_board"]
+reissued_as = "P31ZA20258"
+cancellation = [6, "After only receiving one bid, the TTC decided to cancel the NRFP"]
+original_round = [14, "P31PE19964 McNicoll Bus Garage – Facility Maintenance and Operations Services, the RFP process did not result in a Contract Award. Accordingly, TTC reviewed and refined the scope and its requirements to issue a new RFP P31ZA20258"]
+review = "2da024610359807415c194470f5e32ced68ce491e4dfc8048fc12b147db64edd"
+
+[[reports.calls]]
+# The report gives November 2019. MERX says December 12. Keep the two records separate.
+reference = "P31PE19964"
+title = "McNicoll Bus Garage – Facility Maintenance and Operations Services"
+cancelled = true
+stage = "Cancelled request for proposals"
+bids = [["[unnamed bidder]", "not_stated"]]
+
+
+[[reports]]
+# December 2022, p. 5 and Appendices 1–2. Line ranges refer to the saved layout text.
+# Snow clearing repeats MERX totals. The card program sets a spending limit on purchases.
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/December-8/8_Delegation_of_Authority_Exercised_during_the_Board_Recess.pdf?rev=ba40fb386be844f29feb4b64e5709255&hash=C7E498701FC8E7504063EC31F29D9144", "7a4cd9515bf795a499bb0369e38d77a154f191c40262a4bf7f1f5e805a46dfff", "ttc_archive_report"]
+recess = true
+review = "35b5e1a500e3b7e75cfccd7160110d24e5de5c88f30445a121c2e8e092b76854"
+
+[[reports.calls]]
+reference = "T06AE22241"
+title = "35 replacement HVAC units for streetcars"
+approved = "2022-10-19"
+lines = [7, 7, 14]
+total = "$6,380,902.48"
+bids = [["Bombardier", "compliant"]]
+awards = [
+  ["Bombardier", "$6,380,902.48"],
+]
+
+[[reports.calls]]
+reference = "P76SG20934"
+title = "Professional services to support new subway train procurement"
+approved = "2022-11-24"
+lines = [7, 24, 33]
+total = "$5,221,983.39"
+bids = []
+awards = [
+  ["Hatch Ltd.", "$5,221,983.39", "Assignment under master service agreement"],
+]
+
+[[reports.calls]]
+reference = "M06BF22330"
+title = "Supply of bus brake parts"
+approved = "2022-11-11"
+lines = [7, 35, 43]
+total = "$8,325,000"
+bids = []
+awards = [
+  ["CBM NA INC", "$5,164,000"],
+  ["Neopart Transit LLC", "$1,180,000"],
+  ["Fraser Tool & Gauge LLC", "$1,028,000"],
+  ["Performance Equipment Ltd. O/A Vision Truck Group", "$666,000"],
+  ["Prevost, a division of Volvo Group Canada Inc.", "$246,000"],
+  ["Ashcon International Inc.", "$36,000"],
+  ["Brandt Tractor Ltd. Truck & Trailer", "$5,000"],
+]
+
+[[reports.calls]]
+reference = "P81AD22504"
+title = "Security guard services"
+approved = "2022-11-29"
+lines = [7, 48, 50]
+total = "$15,100,000"
+bids = []
+awards = [
+  ["Neptune Security Services Inc.", "$15,100,000"],
+]
+
+[[reports.calls]]
+reference = "M06BL22332"
+title = "Supply of genuine OEM Cummins parts"
+approved = "2022-11-30"
+lines = [7, 51, 62]
+total = "$21,027,000"
+bids = []
+awards = [
+  ["Brandt Tractor Ltd. - Truck & Trailer", "$11,350,000"],
+  ["Rush Truck Centres of Canada Limited", "$4,158,000"],
+  ["Mississauga Bus Coach and Truck Repairs Inc.", "$2,754,000"],
+  ["CBM NA. Inc.", "$1,577,000"],
+  ["City View Bus Sales and Service Ltd.", "$1,030,000"],
+  ["Neopart Transit LLC", "$104,000 CAD", "Printed equivalent of $76,000 USD"],
+  ["North American Transit Supply Corporation", "$54,000"],
+]
+
+[[reports.calls]]
+reference = "C25PZ21472"
+title = "Personal computing devices and services"
+approved = "2022-09-20"
+lines = [8, 8, 19]
+total = "$3,585,000"
+bids = []
+awards = [
+  ["CompuCom Canada Co.", "$3,585,000", "PU528342 extension"],
+]
+
+[[reports.calls]]
+reference = "T03CB18255"
+title = "Supply of uniform suits"
+approved = "2022-11-30"
+lines = [8, 29, 35]
+total = "$564,498.26"
+bids = []
+awards = [
+  ["The Uniform Experts North America", "$564,498.26", "PU405841 extension"],
+]
+
+[[reports.calls]]
+reference = "P08BK17389"
+title = "Supply of work clothing"
+approved = "2022-11-30"
+lines = [8, 37, 44]
+total = "$1,010,000"
+bids = []
+awards = [
+  ["Mark's Commercial", "$1,010,000", "PU341603 extension"],
+]
+
+[[reports.calls]]
+reference = "P01PA18856"
+title = "Marketing and communications services"
+approved = "2022-11-30"
+lines = [8, 45, 51]
+total = "$1,524,993"
+bids = []
+awards = [
+  ["Publicis Canada Inc.", "$1,524,993", "PU396655 increase"],
 ]

@@ -979,3 +979,104 @@ closing_date = "2024-05-08"
 missing_board_date = true
 report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/July-17/10_Procurement_Authorization_Supply_of_Graham_White_Parts.pdf?rev=1637e07faf804c4ca0d37af2581ab1b4&hash=B830062A205EF103A4E5945ABC6E3895"
 sha256 = "28d5be461bfd76f7b430b29eb8a8348b906f9e6e6fa43cc3cf825e6a7cdbcbf9"
+
+[[links]]
+native_ref = "FE85-2"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703465"
+title_ref = "P11PT14862"
+portal_title = "P11PT14862 - FE85-2 - SCARBOROUGH SUBWAY EXTENSION TUNNEL DESIGN"
+title = "Tunnel Design Services for the Scarborough Subway Extension"
+posted_date = "2014-09-23"
+portal_posted_date = "2014-09-23"
+closing_date = "2014-10-28"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/December-9/Reports/BR_17122_Procurement_Authorization_Tunnel_Design_Contract_FE.pdf?rev=289fae5c671943989e8d4c5ca53186ac&hash=DB7F51EBDB5B7EF1054DEFAC1C64E79D"
+sha256 = "b59d41aba8d09c8fd6368b6e3e8a95a0463a3a3bbf2cdaea2a5d8139d4b296cc"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "FE85-7"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879555137"
+title_ref = "P11PN15883"
+portal_title = "P11PN15883 - FE85-7 - Scarborough Subway Extension - Project Controls"
+title = "Project Controls Services for the Scarborough Subway Extension"
+posted_date = "2015-10-05"
+portal_posted_date = "2015-10-05"
+closing_date = "2015-10-29"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/October-27/Reports/6_Deferred_PA_Project_Controls_Services_Contract_FE85-7.pdf?rev=93a5fe81679c4719adc239ca0539f31d&hash=6B91B2522215D06F3D06235F55E75661"
+sha256 = "3eb1e820f096e9a1e7725a545ce7085a0c8b7ce4bcde03e9790c5b873f9fb9e6"
+kind = "ttc_archive_report"
+
+[[links]]
+# The archived notice supplies both dates. Two separate Board reports
+# confirm the exact proposal number and award, but only give the year.
+native_ref = "P25PL14793"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879549598"
+title_ref = "P25PL14793"
+portal_title = "P25PL14793 - CONSULTANT ADVISOR - SAP PROGRAM"
+title = "Consultant Advisor to the SAP-ERP Implementation program"
+posted_date = "2014-06-12"
+portal_posted_date = "2014-06-12"
+closing_date = "2014-07-29"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/March-23/Reports/PA-_System_Integrator_Services_for_SAP_ERP_Implementation_Pr.pdf?rev=e528e1ccec0742f4ad39857c599e79d5&hash=0095F0857023B92346D013027141B0E1"
+sha256 = "7ea5ebd5cab03bc431007c83844b2b8fba6eb9431be68fc51188c6f3901e6dab"
+kind = "ttc_archive_report"
+confirmation_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/June-22/Reports/Procurement_Authorization_Program_Management_Services_for_SA.pdf?rev=34902b9e18bc4121a68dd39a2bd742d8&hash=4F9C22BE8D6849733F8EA321DB458B09"
+confirmation_sha256 = "4464a29634b10f4a84fc1023ad9b083bb0fe664da71e38693a08a6eb964836c0"
+confirmation_supplier = "itelligence Business Solutions Canada, Inc."
+
+# Exact printed references. Only the notices give precise procurement dates.
+[[links]]
+native_ref = "P31PE19964"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P31PE19964-MCNICOLL-BUS-GARAGE-FACILITY-MAINTENANCE-AND-OPERATIONS-SERVICES/0000166617"
+portal_ref = "P31PE19964"
+portal_title = "P31PE19964 - MCNICOLL BUS GARAGE – FACILITY MAINTENANCE AND OPERATIONS SERVICES"
+title = "McNicoll Bus Garage – Facility Maintenance and Operations Services"
+notice_dates_only = true
+portal_posted_date = "2019-12-12"
+closing_date = "2020-04-20"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/September_15/Reports/7_McNicoll_Bus_Garage_Facility_Maintenance.pdf?rev=ad9c22a1d3f647dba2e8ad60d77b2db3&hash=9E77A10F04C6764D3D68E025A6703B14"
+sha256 = "ac3201c7f3af0a6131477c2775a20b0da87c235e00eafe8dce0a540498e16f93"
+
+[[links]]
+native_ref = "T03CB18255"
+portal_url = "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/SUPPLY-OF-UNIFORM-SUITS-FOR-UP-TO-A-3-YEAR-TERM-BID-NO-T03CB18255/0000102139"
+portal_ref = "T03CB18255"
+portal_title = "SUPPLY OF UNIFORM SUITS FOR UP TO A 3 YEAR TERM BID NO. T03CB18255"
+title = "Supply of uniform suits"
+notice_dates_only = true
+portal_posted_date = "2018-06-26"
+closing_date = "2018-08-10"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/December-8/8_Delegation_of_Authority_Exercised_during_the_Board_Recess.pdf?rev=ba40fb386be844f29feb4b64e5709255&hash=C7E498701FC8E7504063EC31F29D9144"
+sha256 = "7a4cd9515bf795a499bb0369e38d77a154f191c40262a4bf7f1f5e805a46dfff"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "P08BK17389"
+portal_url = "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/SUPPLY-OF-CLOTHING-FOR-UP-TO-A-THREE-YEAR-TERM-BID-NO-P08BK17389/0000069413"
+portal_ref = "P08BK17389"
+portal_title = "SUPPLY OF CLOTHING FOR UP TO A THREE YEAR TERM BID NO. P08BK17389"
+title = "Supply of work clothing"
+notice_dates_only = true
+portal_posted_date = "2017-10-23"
+closing_date = "2017-11-06"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/December-8/8_Delegation_of_Authority_Exercised_during_the_Board_Recess.pdf?rev=ba40fb386be844f29feb4b64e5709255&hash=C7E498701FC8E7504063EC31F29D9144"
+sha256 = "7a4cd9515bf795a499bb0369e38d77a154f191c40262a4bf7f1f5e805a46dfff"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "P01PA18856"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P01PA18856-PROVISION-OF-A-MARKETING-COMMUNICATIONS-SERVICES-AGENCY/0000103297"
+portal_ref = "P01PA18856"
+portal_title = "P01PA18856 - PROVISION OF A MARKETING COMMUNICATIONS SERVICES AGENCY"
+title = "Marketing and communications services"
+notice_dates_only = true
+portal_posted_date = "2018-07-10"
+closing_date = "2018-08-21"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/December-8/8_Delegation_of_Authority_Exercised_during_the_Board_Recess.pdf?rev=ba40fb386be844f29feb4b64e5709255&hash=C7E498701FC8E7504063EC31F29D9144"
+sha256 = "7a4cd9515bf795a499bb0369e38d77a154f191c40262a4bf7f1f5e805a46dfff"
+kind = "ttc_archive_report"
