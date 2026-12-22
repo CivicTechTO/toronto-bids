@@ -848,3 +848,61 @@ def test_terminal_receipts_have_to_reconcile_before_any_settlement(campaign, iss
     assert trial['submission']['state'] == 'unverified'
     assert all(a['state'] == 'failed' and 'reserved' in a['reason'] and 'charged_microdollars' not in a
                for a in trial['attempts'].values())
+
+
+def test_reconcile_charged_tokens_including_nonscorable_attempts(campaign, tmp_path):
+    paths, budget = campaign
+    def sync(request):
+        raw = response()
+        raw['status'] = 'incomplete'
+        return httpx.Response(200, json=raw)
+    with httpx.Client(transport=httpx.MockTransport(sync)) as http:
+        run_sync(paths[0], budget=budget, http=http, api_key='test', limit=1)
+    summary = summarize_candidate_campaign(tmp_path)
+    assert summary['unique_response_ids'] == summary['tokens_by_mode']['sync']['responses'] == 0
+    assert summary['prompt_only']['total']['charged_microdollars'] == 11
+    assert summary['billed_tokens_by_mode']['batch']['responses'] == 0
+    assert summary['billed_tokens_by_mode']['sync'] == dict(
+        responses=1, input_tokens=51, output_tokens=10, reasoning_tokens=7, total_tokens=61,
+        cached_tokens=0, cache_write_tokens=0, reasoning_reports=1,
+    )
+    trial = json.loads(paths[0].read_text())
+    trial['attempts']['a']['usage']['input_tokens'] = 100
+    paths[0].write_text(json.dumps(trial))
+    with pytest.raises(ValueError, match='usage'):
+        summarize_candidate_campaign(tmp_path)
+
+
+def test_review_required_preserves_execution_and_receipts_without_scoring(campaign, tmp_path, monkeypatch):
+    from toronto_bids.qualification import QualificationEvidenceError
+    from toronto_bids.qualification_receipts import public_receipts, replay
+
+    def unavailable(*args):
+        raise QualificationEvidenceError('source changed')
+
+    monkeypatch.setattr('toronto_bids.qualification.relationships', unavailable)
+    paths, budget = campaign
+    ids = iter('1234')
+    with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=response(next(ids))))) as http:
+        for path in paths[:2]:
+            run_sync(path, budget=budget, http=http, api_key='test')
+    for path in paths[2:]:
+        _, client = batch_server(path)
+        with client:
+            submit_batch(path, budget=budget, http=client, api_key='test')
+            collect_batch(path, budget=budget, http=client, api_key='test')
+    summary = summarize_candidate_campaign(tmp_path)
+    assert summary['unique_response_ids'] == 8
+    assert summary['prompt_only']['total']['states'] == {'source_review_required': 8}
+    assert summary['prompt_only']['total']['exact_documents'] == 0
+    assert not summary['production_qualified']
+    assert summary['tokens_by_mode'] == summary['billed_tokens_by_mode']
+    assert summary['tokens_by_mode']['batch']['responses'] == 4
+    assert all(d['covered'] and not d['relationship_evaluation_complete'] for d in summary['comparisons']['ep'])
+    rebuilt, _ = replay(tmp_path / 'cohort.json', public_receipts(tmp_path))
+    assert rebuilt == summary
+    trial = json.loads(paths[0].read_text())
+    trial['attempts']['a']['provenance']['response_id'] = 'other'
+    paths[0].write_text(json.dumps(trial))
+    with pytest.raises(ValueError, match='provenance'):
+        public_receipts(tmp_path)

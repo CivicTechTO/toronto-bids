@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import re
 
+from toronto_bids import openai_responses
 from toronto_bids.claude import DEFAULT_MODEL, EXTRACTION_SCHEMA, extraction_request
 from toronto_bids.extract import EXTRACTOR_VERSION, build_prompt, validate_extraction
 from toronto_bids.qualification import (
@@ -149,8 +150,6 @@ submitted price.
 
 def candidate_request(text, *, model=None, effort='high', provider='anthropic'):
     """Build an isolated, separately versioned candidate request with bid price evidence."""
-    from toronto_bids import openai_responses
-
     marker = 'DOCUMENT TEXT:\n\n'
     original = build_prompt('')
     assert original.endswith(marker)
@@ -495,8 +494,8 @@ def _review_counts(row, doc, attempt, root, reviews):
 
 
 def _token_usage(rows):
-    """Count tokens on verified responses only. Reasoning is part of output."""
-    usage = [row['usage'] for row in rows if row['state'] == 'success']
+    """Sum verified usage. Reasoning is part of output."""
+    usage = [row['usage'] for row in rows]
     details = [u.get('output_tokens_details', {}) for u in usage]
     reasoning = [d['reasoning_tokens'] for d in details if 'reasoning_tokens' in d]
     return {
@@ -583,9 +582,15 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
             request_hash = p.get('request_sha256')
             if request_hash and request_hashes.setdefault(doc_id, request_hash) != request_hash:
                 raise ValueError(f'Inconsistent candidate request identity for {doc_id}')
+            if row['state'] in ('success', 'source_review_required') and row.get('provenance_issues'):
+                raise ValueError(f'Unverified candidate response provenance for {doc_id}: {row["provenance_issues"]}')
+            if manifest.get('provider') == 'openai' and (row.get('usage') is not None or row.get('charged_microdollars')):
+                raw = attempt.get('raw_response')
+                measured = openai_responses.charge(raw, batch=mode == 'batch')
+                if (identity(raw['usage']) != identity(row.get('usage')) or attempt.get('dispatch') != 'received'
+                        or type(row.get('charged_microdollars')) is not int or measured != row['charged_microdollars']):
+                    raise ValueError(f'Unverified billed usage for {doc_id}')
             if row['state'] == 'success':
-                if row.get('provenance_issues'):
-                    raise ValueError(f'Unverified candidate response provenance for {doc_id}: {row["provenance_issues"]}')
                 if count_reviews is not None:
                     _review_counts(observation, docs[doc_id], attempt, root, count_reviews)
                 priced_bids += sum(b.get('amount_raw') is not None
@@ -655,7 +660,8 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
             }
         return view
 
-    ids = [r['provenance'].get('response_id') for r in raw_rows if r['state'] == 'success']
+    executed = [r for r in raw_rows if r['state'] in ('success', 'source_review_required')]
+    ids = [r['provenance'].get('response_id') for r in executed]
     if len(ids) != len(set(ids)):
         raise ValueError('Every successful trial requires an independent response ID')
     summary = {
@@ -684,8 +690,14 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
         ]
         summary['thresholds'] = report['thresholds']
         summary['usage'] = report['usage']
+        # A valid execution can still await source review. An incomplete
+        # generation can incur charges without yielding a scorable extraction.
         summary['tokens_by_mode'] = {
-            mode: _token_usage(r for r in raw_rows if r['mode'] == mode) for mode in manifest['modes']
+            mode: _token_usage(r for r in executed if r['mode'] == mode) for mode in manifest['modes']
+        }
+        summary['billed_tokens_by_mode'] = {
+            mode: _token_usage(r for r in raw_rows if r['mode'] == mode and r.get('usage') is not None)
+            for mode in manifest['modes']
         }
         summary['comparisons'] = {name: data['comparisons'] for name, data in report['corpora'].items()}
     if price_rule == BID_ROW:
