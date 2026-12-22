@@ -1,0 +1,341 @@
+# Toronto Police staff reports with explicit submission evidence. See docs/research/tpsb-submissions.md.
+# Notice URLs and their differing references only guard against duplicate bids.
+# Portal links are reviewed independently. Call types match the cache.
+
+[packages]
+"download-manager-files/5epublic_minutes_dec12.pdf" = "fa0446bc4c0eb5eed7b5f3a8751fd8a76e5c502dfe2cd527a58de5c5c805ea32"
+"2026/04/PUBLIC_MINUTES_APRIL28.pdf" = "34d9173ae894d9a94375973ae331e45b9666cc5a09b8318e752a7b7d869d2fd0"
+"2026/04/PUBLIC_MINUTES_JUNE22.pdf" = "d874cd07b39a1fa5b0f4e560afaf501bf9c904e280c5ea55dd608d601a325069"
+"2026/04/PUBLIC_MINUTES_MARCH-02.pdf" = "7672e1f65b6bcfdc93ba1f4ff6168debbdb7d09b595ef7c7298cfd3a15ed9d46"
+"2026/09/Public-Board-Minutes-April-13-2026.pdf" = "ec553fe542b028f018c254d8c191ad90f23b3fa519b48c4d46246914e59fca6d"
+"2026/10/Public-Minutes-July-23-2026_.pdf" = "146c1df53356b55ac122e8240fffe919cf5816688b04600e77e1a67d1a55b951"
+"download-manager-files/20public_meeting_minutes_july27.pdf" = "e9e277330ec5dd940b8bd4a3650860993b641897c9c7aaae5a3ba791221430e6"
+"download-manager-files/23public_minutes_may2.pdf" = "54f29940b57dcef863231a4bc3a8169d0302c0dac74368aa712df7cb1422a380"
+"download-manager-files/34public_minutes_-_july_17_2025.pdf" = "8bab0fd44b929c9f713c80a8ff1dfd15a3c10d26fe425fd3dc75d2a09de7b249"
+"download-manager-files/36public_minutes_feb25.pdf" = "be6491c6aa125ab3ae34dbfb5217c947869c898b11598bab3194a8c48450b621"
+"download-manager-files/5cpublic_minutes_oct22.pdf" = "d8a2780cd658cb26e2839b6d36d045ed6136baae9d1aba94234e7bc6117c7ed1"
+"download-manager-files/aeminutes_feb24_public.pdf" = "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada"
+"download-manager-files/b5public_minutes_march_4_2025.pdf" = "3f87bfb84785f3b600a279c4a5a20c9d529ebe5fdd00621d148d8c386569d0f8"
+"download-manager-files/f4public_minutes_may31.pdf" = "50350387602be1fad5169daa28cf0f180252640e2f389517a0951e1782fde53c"
+
+[reports."1159509"]
+path = "download-manager-files/aeminutes_feb24_public.pdf#page=158"
+sha256 = "7c9a9ad6c22db97a539b40179fb2c7ad373f1c1f34bc5f31fe347de9e4cd1b4f"
+minute = "P36"
+vote = 159
+date = "2016-02-24"
+reference = "RFQ #1159509"
+call_type = "RFQ"
+title = "Fabrication/installation of ten prisoner wagon compartments (chassis provided by Toronto Police Service)"
+closed = "2015-11-06"
+notice = "https://www.merx.com/public/supplier/interception/view-notice/879621178"
+notice_reference = "1159509-15"
+submissions = 4
+downloads = 8
+names = ["Weldexperts"]
+amount = "$582,515"
+status = "compliant"
+stage = "Lowest bid meeting all specifications"
+evidence = [158, 159]
+
+[reports."1293307-19"]
+path = "download-manager-files/36public_minutes_feb25.pdf#page=48"
+sha256 = "0a95afac943c892348474f79753c4a0c4f5cc90fbccfc7b636433fadb268d917"
+minute = "P26"
+vote = 8
+date = "2020-02-25"
+reference = "R.F.P. #1293307-19"
+call_type = "RFP"
+title = "Closed Circuit Television (C.C.T.V.) System Equipment Supply, Installation and Maintenance"
+posted = "2019-09-04"
+closed = "2019-10-07"
+notice = "https://www.merx.com/torontopolice/solicitations/Enterprise-Closed-Circuit-Television-CCTV-Management-Services/0000159239"
+submissions = 5
+names = ["Paladin Technologies"]
+amount = "$8 million (M)"
+status = "not_stated"
+stage = "Highest scoring proponent"
+evidence = [48, 50, 51]
+
+[reports."1387630-20"]
+path = "download-manager-files/5cpublic_minutes_oct22.pdf#page=104"
+sha256 = "ab52c5fbeb31bc0651beb11ba2e594c2299f074848fb6938f6195a9e391dea01"
+minute = "P166"
+vote = 9
+date = "2020-10-22"
+call_type = "RFQ"
+title = "Supply of Havis mounting equipment for vehicle electronics systems"
+posted = "2020-07-29"
+closed = "2020-08-26"
+notice = "https://www.merx.com/torontopolice/solicitations/Authorized-Havis-Resellers/0000180593"
+submissions = 5
+names = ["Mega Technical Holdings Ltd."]
+amount = "$3,003,720"
+approved_amount = "$3,003,720 (excluding taxes) over the five-year period"
+lot = "Estimate includes four optional years after the initial year"
+status = "compliant"
+stage = "Lowest price meeting all requirements"
+evidence = [105]
+
+[reports."1391553-20"]
+path = "download-manager-files/5cpublic_minutes_oct22.pdf#page=101"
+sha256 = "ef3757b8404e559154fd179634752956436af4b94965306eaed33d31ab6a4c52"
+minute = "P165"
+vote = 8
+date = "2020-10-22"
+reference = "R.F.Q. #1391553-20"
+call_type = "RFQ"
+title = "Supply of Vehicle Equipment Installation Services"
+posted = "2020-07-31"
+closed = "2020-09-03"
+notice = "https://www.merx.com/torontopolice/solicitations/Vehicle-Equipment-Installation-Services/0000180754"
+submissions = 3
+names = ["Kerr Industries Limited"]
+amount = "$2,039,000"
+status = "compliant"
+stage = "Lowest bid meeting all specifications and requirements"
+evidence = [103]
+
+[reports."1468901-21"]
+path = "download-manager-files/23public_minutes_may2.pdf#page=253"
+sha256 = "4148f22e43660fb946323a6c6fb7e5d14ab2c110e8797696bc5d74bbd54a6f8f"
+minute = "P2022-0502-11.0"
+vote = 13
+date = "2022-05-02"
+missing_date = true
+reference = "R.F.S. # 1468901-21"
+call_type = "VOR"
+title = "Testing Strategy and Missing/Missed Persons Portal"
+posted = "2021-10-12"
+closed = "2021-11-02"
+submissions = 2
+downloads = 5
+names = ["Slalom Consulting"]
+amount = "$1,258,290"
+contingency = "$300,000"
+lot = "Initial year excluding the provisional $300,000"
+status = "not_stated"
+stage = "Highest scoring proponent"
+evidence = [253, 254]
+
+[reports."2022-01"]
+path = "download-manager-files/20public_meeting_minutes_july27.pdf#page=236"
+sha256 = "24bad7c3f9c8fec217b1368bb068207fe381d6829402199c436deb93f1d98c29"
+minute = "P2022-0727-9.0"
+vote = 13
+date = "2022-07-27"
+cached_date = "2022-06-29"
+reference = "R.F.P. # 2022-01"
+call_type = "RFP"
+title = "Vendor of Record - Audio Visual (A.V.) Hardware, Software, Installation, Maintenance and Services"
+posted = "2022-01-14"
+closed = "2022-03-02"
+notice = "https://www.merx.com/torontopolice/solicitations/Vendor-of-Record-for-Audio-Video-Services/0000215456"
+submissions = 6
+downloads = "Thirty-eight"
+names = ["Paladin Technologies Inc."]
+amount = "$4.07 Million (M)"
+approved_amount = "$4.07 Million (M) excluding taxes, over the five year period"
+lot = "Estimate includes four optional years after the initial year"
+status = "not_stated"
+stage = "Highest scoring proponent"
+evidence = [236, 237, 238]
+
+[reports."1360105-21"]
+path = "2026/04/PUBLIC_MINUTES_MARCH-02.pdf#page=104"
+sha256 = "55d61164cac583459c1d6bddc7f7a7b401e4f3e505c42de2bbe8c73f71f2364f"
+minute = "P2023-0302-10.0"
+vote = 9
+date = "2023-03-02"
+reference = "R.F.P. # 1360105-21"
+call_type = "RFP"
+title = "Online Police Reference Checks"
+posted = "2021-10-27"
+closed = "2021-12-20"
+notice = "https://www.merx.com/torontopolice/solicitations/Police-Reference-Check-Online-Solution/0000211023"
+notice_reference = "136905-21"
+submissions = 3
+compliant = 3
+downloads = "42"
+names = ["Forrest Green Solutions Ltd."]
+amount = "$5.95 (plus HST) vendor fee charged to the public during initial term; $7.50 (plus HST) during option periods"
+approved_amount = "$5.95 per check (excluding HST)"
+lot = "Public fee for the initial five years. The $7.50 rate requires an extension"
+status = "compliant"
+stage = "Highest score after all three proponents passed mandatory requirements"
+evidence = [104, 106]
+
+[reports."1515373-22"]
+path = "2026/04/PUBLIC_MINUTES_APRIL28.pdf#page=202"
+sha256 = "c4ff224c7fddd833fe88779525f915c79929fb61367e59258e77046f44c763d7"
+minute = "P2023-0428-6.0"
+vote = 11
+date = "2023-04-28"
+call_type = "RFP"
+title = "Supply, Delivery and Installation of System Furniture, Case Goods, Seating and Ancillary Furniture"
+posted = "2022-06-29"
+closed = "2022-08-19"
+notice = "https://www.merx.com/torontopolice/solicitations/S-D-and-Install-of-System-Furniture-Case-Goods-Seating-Ancillary-Furniture/0000227153"
+submissions = 5
+compliant = 2
+downloads = 20
+names = ["POI Business Interiors L.P."]
+amount = "$10 Million (M) over the ten-year term"
+lot = "Estimate includes five optional years after the initial five years"
+status = "not_stated"
+stage = "Submitted pricing and recommended for award"
+evidence = [203, 204, 205]
+
+[reports."1565172-22"]
+path = "2026/04/PUBLIC_MINUTES_JUNE22.pdf#page=39"
+sha256 = "b6b5ff3aa8b1d4204d3d715c15b6e058150d4472cf97759df282910060a90358"
+minute = "P2023-0622-6.0"
+vote = 7
+date = "2023-06-22"
+call_type = "RFP"
+title = "Benefits administration and retiree solution"
+posted = "2022-10-07"
+closed = "2022-11-03"
+notice = "https://www.merx.com/torontopolice/solicitations/Benefits-Administration-and-Retiree-Solution/0000233843"
+submissions = 4
+downloads = 33
+names = ["SEB Administrative Services Inc."]
+amount = "$2.6M over the five year term"
+approved_amount = "$1.7 million (M)"
+lot = "Initial three-year term for both service areas"
+status = "not_stated"
+stage = "Highest score in both service areas"
+evidence = [42, 43]
+
+[reports."1591155-23"]
+path = "download-manager-files/f4public_minutes_may31.pdf#page=124"
+sha256 = "645fd385933fc5321ff4bd95b44011cabcdf728511f46f9a0e3c38237045ca49"
+minute = "P2024-0531-6.0"
+vote = 7
+date = "2024-05-31"
+call_type = "RFP"
+title = "Enterprise Closed Circuit Television Management Services (equipment supply, installation, maintenance and professional services)"
+posted = "2023-11-08"
+closed = "2023-12-11"
+notice = "https://www.merx.com/torontopolice/solicitations/Enterprise-Closed-Circuit-Television-CCTV-Management-Services/0000259059"
+submissions = 3
+compliant = 3
+downloads = 34
+names = ["Paladin Technologies Inc."]
+amount = "$8.3 Million (M)"
+approved_amount = "$8.3 Million (M) over the five-year term"
+lot = "Estimate includes two optional years after the initial three years"
+status = "not_stated"
+stage = "Highest overall score after pricing"
+evidence = [125]
+
+[reports."1697431-24"]
+path = "download-manager-files/b5public_minutes_march_4_2025.pdf#page=121"
+sha256 = "6e2101c2db9e1f2dfb1c80cfe2f97865fdb13c4407c0ca1479439535d8d292be"
+minute = "P2025-0304-9.0"
+vote = 9
+date = "2025-03-04"
+call_type = "RFQ"
+title = "Supply, delivery, maintenance and warranty of security and access control systems (supply, design, installation and maintenance of security equipment and access control systems)"
+posted = "2024-09-19"
+closed = "2024-11-15"
+notice = "https://www.merx.com/torontopolice/solicitations/Non-exclusive-Supply-Delivery-Maint-Warranty-of-Security-Access-Control/0000278293"
+submissions = 5
+compliant = 5
+downloads = 44
+names = ["Vipond Inc."]
+amount = "$10.1 Million (M)"
+approved_amount = "$10.1 Million (M) over the five-year term"
+lot = "Estimate includes three optional years after the initial two years"
+status = "compliant"
+stage = "Lowest compliant bidder"
+evidence = [123]
+
+[reports."1701164-24"]
+path = "download-manager-files/34public_minutes_-_july_17_2025.pdf#page=162"
+sha256 = "6fba7a6004c6b42beb8bca876706016b3203542c17ac3472a1aebc4dd78ca4de"
+minute = "P2025-0717-7.0"
+vote = 7
+date = "2025-07-17"
+reference = "R.F.P. #1701164-24"
+call_type = "RFP"
+title = "Facial Recognition Solution"
+posted = "2024-12-18"
+closed = "2025-02-14"
+notice = "https://www.merx.com/torontopolice/solicitations/Facial-Recognition-Solution/0000284217"
+submissions = 5
+compliant = 4
+downloads = "48"
+names = ["NEC Corporation of America"]
+amount = "$3.5 million (M) over the nine-year term"
+lot = "Estimate includes four optional years after the initial five years"
+status = "compliant"
+stage = "Highest overall score after demonstration and pricing"
+evidence = [165]
+
+[reports."1838982-25"]
+path = "2026/09/Public-Board-Minutes-April-13-2026.pdf#page=219"
+sha256 = "e32b4679431b0bee124844236e582b7633b97d69115079cc4c37187eea28441f"
+minute = "P2026-0413-16.0"
+vote = 14
+date = "2026-04-13"
+call_type = "RFQ"
+title = "Architectural consulting services for the 54 Division temporary and new facility"
+posted = "2025-09-29"
+closed = "2025-11-03"
+submissions = 4
+downloads = 5
+names = ["Ventin Group Ltd."]
+amount = "$3.4 Million (M) over the five-year term"
+lot = "Estimate includes two optional years after the initial three years"
+status = "compliant"
+stage = "Met mandatory and lowest pricing requirements"
+evidence = [219, 220, 221]
+
+[reports."10000519-26"]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=129"
+sha256 = "7663fdfffa72b3e9359ed22b3d04346f2814739484f63c1415ffe53d25eefe0d"
+minute = "P2026-0723-3.0"
+vote = 5
+date = "2026-07-23"
+missing_date = true
+call_type = "RFSQ"
+title = "Pre-qualification of vendors for minor building repairs (small scale interior renovations, construction fit-up, and interior/exterior maintenance) at various Service facilities"
+posted = "2026-02-13"
+closed = "2026-03-16"
+notice = "https://www.merx.com/torontopolice/solicitations/Contractor-Services-for-Small-Capital-and-State-of-Good-Repair-Projects/0000314507"
+submissions = 15
+compliant = 11
+downloads = 131
+prequalified = true
+names = ["H.N. Construction Limited", "PAC Building Group", "BDA Inc."]
+lot = "Prequalification for minor building repairs, July 27, 2026 to July 26, 2029"
+status = "compliant"
+stage = "Prequalification, among the three highest scores"
+evidence = [131, 132]
+
+# 198 gives 12 bids for Part 1 and eight for Part 2. Only Part 1 went to the Board.
+# The MERX result names the firm once, without a lot. Keep that original observation.
+[reports."1702810-24"]
+path = "download-manager-files/5epublic_minutes_dec12.pdf#page=197"
+sha256 = "0fed812c13643f9c29beb0e9ff3eb71a331860a04ff8855f4c2ad27b432b1ceb"
+minute = "P2024-1212-7.0"
+vote = 12
+date = "2024-12-12"
+reference = "1702810 – 24"
+call_type = "RFQ"
+title = "Supply and delivery of uniform cargo pants (Part 1) and alternative cargo pants (Part 2)"
+posted = "2024-06-20"
+closed = "2024-08-07"
+notice = "https://www.merx.com/torontopolice/solicitations/Uniform-Cargo-Pants-and-Alternative-Cargo-Pants/0000272807"
+notice_reference = "1702810 - 24"
+notice_result = "https://www.merx.com/public/solicitations/2967091066/abstract/bid-results"
+notice_bidder = "THE UNIFORM EXPERTS NORTH AMERICA INC"
+downloads = 48
+submissions = 12
+names = ["The Uniform Experts North America Inc."]
+status = "compliant"
+stage = "Lowest compliant bid"
+amount = "$1.46 Million (M) over the four-year term"
+lot = "Part 1 – Uniform cargo pants (two years plus two optional years)"
+second_lot = "Part 2 – Alternative cargo pants"

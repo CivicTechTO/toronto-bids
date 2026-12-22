@@ -57,6 +57,27 @@ def test_existing_claim_to_a_notice_blocks_a_second_automatic_link(conn, buyer, 
     ))) == [("OTHER", _PORTAL)]
 
 
+def test_police_minutes_slice_requires_its_original_public_meeting_package(conn):
+    buyer = seed_buyers(conn)["toronto-police-service"]
+    notice = next(d for d in reviewed_links("tpsb_board") if d["native_ref"] == "#1398675-20")
+    parent = notice["report_url"].split("#")[0]
+    for row in (
+        PortalListing(buyer, notice["portal_url"], notice["portal_ref"], notice["portal_title"],
+                      closing_date=notice["portal_closing_date"], source="merx"),
+        AgencySolicitation(buyer, notice["native_ref"], notice["title"], source="tpsb_board"),
+        BackgroundPdf(notice["report_url"], kind="agency_board", sha256=notice["sha256"]),
+        AgencyAward(buyer, notice["native_ref"], "Firm", source="tpsb_board", report_url=notice["report_url"]),
+    ):
+        db.upsert_row(conn, row, overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "tpsb_board") == 0
+    db.upsert_row(conn, BackgroundPdf(parent, kind="agency_board", sha256="pending"), overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "tpsb_board") == 0
+    conn.execute("UPDATE background_pdf SET sha256=?,http_status=404 WHERE url=?", (notice["parent_sha256"], parent))
+    assert apply_reviewed_links(conn, buyer, "tpsb_board") == 0
+    conn.execute("UPDATE background_pdf SET http_status=NULL WHERE url=?", (parent,))
+    assert apply_reviewed_links(conn, buyer, "tpsb_board") == 1
+
+
 def test_reposted_competition_with_different_rfx_prefix_blocks_new_links_only(conn, buyer):
     url = "https://example.org/reposted"
     db.upsert_row(conn, PortalListing(buyer, url, "EP102-2023", source="bonfire"), overwrite=False)
@@ -144,6 +165,31 @@ def test_reused_zoo_number_needs_the_right_project_and_both_reviewed_urls(conn):
     ))
     assert "ROOF REPLACEMENT" in titles["RFT-56"]
     assert "PARKING LOT 2" in titles["RFT 56"]
+
+
+@pytest.mark.parametrize("older_heading", [True, False])
+def test_north_york_architect_original_requires_its_own_verified_evidence(conn, older_heading):
+    buyer = seed_buyers(conn)["toronto-public-library"]
+    ref = "TPL 061-2014"
+    link, = (item for item in reviewed_links("tpl_board") if item["native_ref"] == ref)
+    original = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/14-53.pdf"
+    title = "Architectural services for the North York Central Library capital project"
+    for row in (
+        PortalListing(buyer, link["portal_url"], ref, link["portal_title"],
+                      closing_date=link["portal_closing_date"], source="bonfire"),
+        AgencySolicitation(buyer, ref, link["title"] if older_heading else title, source="tpl_board"),
+        BackgroundPdf(original, kind="agency_board", sha256="changed"),
+        BackgroundPdf(link["report_url"], kind="agency_board", sha256=link["sha256"]),
+        AgencyAward(buyer, ref, "Diamond and Schmitt Architects Inc.", source="tpl_board",
+                    report_url="https://example.org/minutes", staff_report_url=original),
+    ):
+        db.upsert_row(conn, row, overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "tpl_board") == 0
+    conn.execute("UPDATE background_pdf SET sha256=? WHERE url=?",
+                 ("aa834c45fcb132f26c4c1ee75ac4d12fadf4d619f2ab8509ee8ba7bab504cd63", original))
+    assert apply_reviewed_links(conn, buyer, "tpl_board") == 1
+    assert conn.execute("SELECT portal_url FROM agency_solicitation").fetchone()[0] == link["portal_url"]
+    assert apply_reviewed_links(conn, buyer, "tpl_board") == 0
 
 
 @pytest.mark.parametrize("number", ["0000248205", "0000208196", "0000296147", "0000269703", "879565045"])

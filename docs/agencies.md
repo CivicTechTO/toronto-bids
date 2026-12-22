@@ -43,6 +43,32 @@ The [Parking Authority review](research/issue-379-tpa.md) uses those records alo
 
 The bid tables preserve separately priced lots, phases, options and explicit no-bids. Count distinct suppliers within each call and exclude no-bids when measuring participation.
 
+## Toronto Police Service Board
+
+The [Police review](research/issue-380-tpsb.md#replay-totals) distinguishes procurement records from annual summaries and the separate MERX results. Start from an archive copy with the cached reports, then stage the [earlier decisions](research/issue-380-tpsb.md#reproduce-the-historical-import) and [complete meeting packages](research/tpsb-complete-minutes.md#rehearse-on-a-copy).
+
+```sh
+uv run --locked tb extract --corpus tpsb --limit 0 --backfill
+uv run --locked tb import-reviewed tpsb
+uv run --locked tb import-reviewed tpsb-minutes
+```
+
+A page extracted from a meeting package can support a new portal link only when the archived parent and page both match the reviewed digests.
+
+## Toronto Public Library
+
+Use a copy of the archive with the [staff reports and minutes](research/issue-381-library.md), [tender schedules](research/tpl-tenders.md) and [Board highlights](research/tpl-highlights.md). From `scrapers/`, set `TB_DATA_DIR` to the copy and run these steps in order.
+
+```sh
+uv run tb extract --corpus tpl --limit 0 --backfill
+uv run tb import-reviewed tpl
+uv run tb import-reviewed tpl-history
+uv run tb import-reviewed tpl-tenders
+uv run tb import-reviewed tpl-highlights
+```
+
+These commands read local evidence. A recommendation alone cannot establish an award. The [decision review](research/tpl-decisions.md) and [contract histories](research/tpl-commitments.md) explain how to distinguish a renewal, a change in scope and the original selection. Separate lots can give multiple prices for a single bidder.
+
 ## Historical TRCA minute books
 
 The [1983–2012 review](research/trca-minute-books.md) links each year to the original opening tables and resolutions. Use `tb import-reviewed trca-YYYY` for one reviewed year, or `tb import-reviewed trca-1983-2012` for all 100 archived PDFs. Both commands require local files with matching hashes.

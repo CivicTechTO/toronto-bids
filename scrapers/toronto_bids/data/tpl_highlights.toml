@@ -1,0 +1,68 @@
+# Original HTML and reviewed passages in the Library Board's Meeting Highlights.
+
+[[meetings]]
+url = "https://tpl.ca/about-the-library/board/meetings/1998-nov-23/"
+date = "1998-11-23"
+sha256 = "bb95169a51bf98b43514aea34f234ebe92483e561896b20e9f8e31c0deff5179"
+review = "7bbdfb20f1fabac6a8bd36dd225394a54e3a24e0f182f1c5f97e835bc220ed98"
+[[meetings.calls]]
+paragraph = 6
+title = "281 Front Street East renovations, Bibliographic Services Centre"
+supplier = "Struct Con Construction"
+kind = "award"
+amount = "$384,000"
+terms = "Excluding GST"
+[[meetings.calls]]
+paragraph = 7
+title = "Parkdale Neighbourhood Branch renovations"
+supplier = "Alpeza General Contracting Inc."
+kind = "award"
+amount = "$594,750.89"
+terms = "Including GST"
+
+[[meetings]]
+url = "https://tpl.ca/about-the-library/board/meetings/1999-mar-22/"
+date = "1999-03-22"
+sha256 = "b981a19300dfb23bca0dbcd7c19d70c4070e98bf02b4b6901d4b4fa5112c1296"
+review = "1e67055f93ae12da2bfd1101ca71e65b195cabc62b8aab1b397d3a3551ebc474"
+[[meetings.calls]]
+paragraph = 13
+title = "Eatonville Neighbourhood Branch, working drawings and costing"
+supplier = "Stephen Teeple Architect Inc."
+kind = "award"
+[[meetings.calls]]
+paragraph = 14
+title = "Bendale Neighbourhood Branch renovations"
+supplier = "Derbtile Construction Inc."
+kind = "lowest"
+amount = "$419,520"
+terms = "Including GST"
+
+[[meetings]]
+url = "https://tpl.ca/about-the-library/board/meetings/1999-may-03/"
+date = "1999-05-03"
+sha256 = "531f1e9a072d3879e2195aeaee66c4c580fe8a98785c2b526bf6935d9a00728a"
+review = "f0ee84e8756e8502c96a7904a9d3121f84fa9e810943accd6a0abc8da378509b"
+[[meetings.calls]]
+paragraph = 7
+title = "Bulk Building Study, Building Asset Management Inventory"
+supplier = "Norr Limited Architects & Engineers"
+kind = "engagement"
+amount = "$200,000"
+terms = "Engagement ceiling"
+
+[[meetings]]
+url = "https://tpl.ca/about-the-library/board/meetings/1999-dec-06/"
+date = "1999-12-06"
+sha256 = "68c3c9654289e952d36a1b212d75c8d7ba6157b9e33fcbabf0863123c2584e5e"
+review = "5423a37914e3fb3a7a8b0070b22ea416fd351c33c02e2eeee00da9cdb3781166"
+[[meetings.calls]]
+paragraph = 10
+title = "System-wide photocopier supply and maintenance"
+supplier = "Xerox Canada Limited"
+kind = "negotiation"
+[[meetings.calls]]
+paragraph = 11
+title = "Janitorial cleaning for all Toronto Public Library locations"
+supplier = "National Cleaning Contractors Ltd."
+kind = "award"

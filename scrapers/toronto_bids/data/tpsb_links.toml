@@ -1,0 +1,260 @@
+# Reviewed Board records and the corresponding archived portal notices.
+# September RFS 2016-21 and November RFP 2016-21 are separate competitions. See issue-380-tpsb.md.
+
+[[links]]
+native_ref = "#1398675-20"
+portal_url = "https://www.merx.com/torontopolice/solicitations/ADOBE-SOFTWARE-MAINTENANCE-AND-APPLICABLE-SUPPORT/0000179903"
+portal_ref = "1398675 - 20"
+portal_title = "ADOBE SOFTWARE MAINTENANCE AND APPLICABLE SUPPORT"
+title = "Adobe software support, professional services and maintenance (V.O.R. for support and maintenance of the Service's Adobe licenses)"
+closing_date = "2020-08-18"
+missing_board_date = true
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/5cpublic_minutes_oct22.pdf#page=92"
+parent_sha256 = "d8a2780cd658cb26e2839b6d36d045ed6136baae9d1aba94234e7bc6117c7ed1"
+sha256 = "2c829b7899a33b373dc3cb40813cc22c769f80273b3fd30dbf66c7e8b9432e9b"
+
+[[links]]
+native_ref = "10000109-26"
+portal_url = "https://www.merx.com/torontopolice/solicitations/EPS-Hardware-Lifecycle-Replacement/0000311328"
+portal_ref = "10000109-26"
+portal_title = "EPS Hardware Lifecycle Replacement"
+title = "Lifecycle Replacement of Electronic Parking System (E.P.S.) Hardware"
+closing_date = "2026-02-03"
+report_url = "https://tpsb.ca/wp-content/uploads/2026/07/Public-Meeting-Minutes-May-14-2026.pdf#page=498"
+parent_sha256 = "6d2abc8754df5caab06703dd2474ec639811b8b1a366f537f2a0be750982184b"
+sha256 = "23a0a3820ec23b722305b76fd54f6199c342653b29cd48a990dce917ff3d8b59"
+
+[[links]]
+native_ref = "10000519-26"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Contractor-Services-for-Small-Capital-and-State-of-Good-Repair-Projects/0000314507"
+portal_ref = "10000519-26"
+portal_title = "Contractor Services for Small Capital and State of Good Repair Projects"
+title = "Pre-qualification of vendors for minor building repairs (small scale interior renovations, construction fit-up, and interior/exterior maintenance) at various Service facilities"
+closing_date = "2026-03-16"
+report_url = "https://tpsb.ca/wp-content/uploads/2026/10/Public-Minutes-July-23-2026_.pdf#page=129"
+parent_sha256 = "146c1df53356b55ac122e8240fffe919cf5816688b04600e77e1a67d1a55b951"
+sha256 = "7663fdfffa72b3e9359ed22b3d04346f2814739484f63c1415ffe53d25eefe0d"
+
+[[links]]
+native_ref = "1307112-19"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Automated-Fingerprint-Identification-System-Live-Scan-and-Disaster-Recovery/0000158972"
+portal_ref = "1307112-19"
+portal_title = "Automated Fingerprint Identification System, Live Scan and Disaster Recovery"
+title = "Automated Fingerprint Identification System, Live Scan and Disaster Recovery"
+closing_date = "2019-10-25"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/a3public_minutes_may21.pdf#page=94"
+parent_sha256 = "07a8ea604474d40d3c283a0d8aa1dd76ed45ad5f9ca70299c3cc45a7499df311"
+sha256 = "4da651c2167a51b08e5dba7610b4b34497a40f20b98340f080b009fe9ca27130"
+
+[[links]]
+native_ref = "1332661-20"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Isilon-Storage/0000173817"
+portal_ref = "1332661-20"
+portal_title = "Isilon Storage"
+title = "Network Attached Isilon Storage - contract increase for Isilon Storage hardware, software, professional services and maintenance"
+closing_date = "2020-05-12"
+missing_board_date = true
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/84public_minutes_sep27.pdf#page=43"
+parent_sha256 = "4f3494bafa82ff60305b55dd92d7a1a6f1c2e650f6e87b0fa530d9324b7b1261"
+sha256 = "d6852fe2f18f3049d8dcf37caa0fad3def183c568c018fb8bb48bda29928ceba"
+
+[[links]]
+native_ref = "1387630-20"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Authorized-Havis-Resellers/0000180593"
+portal_ref = "1387630-20"
+portal_title = "Authorized Havis Resellers"
+title = "Supply of Havis mounting equipment for vehicle electronics systems"
+closing_date = "2020-08-26"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/5cpublic_minutes_oct22.pdf#page=104"
+parent_sha256 = "d8a2780cd658cb26e2839b6d36d045ed6136baae9d1aba94234e7bc6117c7ed1"
+sha256 = "ab52c5fbeb31bc0651beb11ba2e594c2299f074848fb6938f6195a9e391dea01"
+
+[[links]]
+native_ref = "1423030-20"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Metadata-Management-Tool/0000188841"
+portal_ref = "1423030-20"
+portal_title = "Metadata Management Tool"
+title = "Contract extension and increase for Metadata Management software licensing and support (three-year period March 12, 2026 to March 11, 2029)"
+closing_date = "2021-01-15"
+missing_board_date = true
+report_url = "https://tpsb.ca/wp-content/uploads/2026/04/Public-Minutes-December-10-2025.pdf#page=53"
+parent_sha256 = "206c78f83fc492f76ccc1b3619b7e28bce6a6de721bb48792b7333d401998495"
+sha256 = "86554ee1c4e1f60bcabec2c90b1199eb1b6c9101dac6945d1fe2b28032015fcb"
+
+[[links]]
+native_ref = "1475314-22"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Supply-Delivery-of-Various-Tools-and-Testing-Equipment-for-TPS/0000230254"
+portal_ref = "1475314-22"
+portal_title = "Supply & Delivery of Various Tools and Testing Equipment for TPS"
+title = "Supply and delivery of test equipment for Information Technology infrastructure services"
+closing_date = "2022-09-13"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/b9public_minutes_december_16.pdf#page=95"
+parent_sha256 = "5e53e63022143972944412d5fff6c36ba06ccab80ce3199c835ed121c550bc75"
+sha256 = "2de6f74df06cc5c748b6a3a6b76a926a74c43933ba9ac85f86012c5570caef4b"
+
+[[links]]
+native_ref = "1500742-22"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Supply-and-Delivery-of-Miscellaneous-Automotive-Parts-and-Supplies/0000221413"
+portal_ref = "1500742-22"
+portal_title = "Supply and Delivery of Miscellaneous Automotive Parts and Supplies"
+title = "Miscellaneous automotive parts and supplies"
+closing_date = "2022-05-11"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/54public_minutes_june22.pdf#page=790"
+parent_sha256 = "1611edf6b4eb50caee5884fb2107710a867a39d76ffde0d3df6f2e2b266a79a7"
+sha256 = "e341965b81379dbb93c232428b24664470848f68a0f3f0cad8ada9360ec716ce"
+
+[[links]]
+native_ref = "1515373-22"
+portal_url = "https://www.merx.com/torontopolice/solicitations/S-D-and-Install-of-System-Furniture-Case-Goods-Seating-Ancillary-Furniture/0000227153"
+portal_ref = "1515373-22"
+portal_title = "S & D and Install of System Furniture, Case Goods Seating & Ancillary Furniture"
+title = "Supply, Delivery and Installation of System Furniture, Case Goods, Seating and Ancillary Furniture"
+closing_date = "2022-08-19"
+report_url = "https://tpsb.ca/wp-content/uploads/2026/04/PUBLIC_MINUTES_APRIL28.pdf#page=202"
+parent_sha256 = "34d9173ae894d9a94375973ae331e45b9666cc5a09b8318e752a7b7d869d2fd0"
+sha256 = "c4ff224c7fddd833fe88779525f915c79929fb61367e59258e77046f44c763d7"
+
+[[links]]
+native_ref = "1520158-22"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Supply-and-Delivery-of-Assorted-OEM-Genuine-Ford-Automotive-Parts/0000225404"
+portal_ref = "1520158-22"
+portal_title = "Supply and Delivery of Assorted OEM Genuine Ford Automotive Parts"
+title = "Ford automotive parts and supplies"
+closing_date = "2022-06-30"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/10public_minutes_sep13.pdf#page=44"
+parent_sha256 = "51df85bb4bcf1a3616bc1bed9e9e44c3e167bdc5d8cd57e9cb077625fd386de1"
+sha256 = "975604b2994e96856d446416626b6cc80d10114fae67f08c68c1f34b7e4f1418"
+
+[[links]]
+native_ref = "1565172-22"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Benefits-Administration-and-Retiree-Solution/0000233843"
+portal_ref = "1565172-22"
+portal_title = "Benefits Administration and Retiree Solution"
+title = "Benefits administration and retiree solution"
+closing_date = "2022-11-03"
+report_url = "https://tpsb.ca/wp-content/uploads/2026/04/PUBLIC_MINUTES_JUNE22.pdf#page=39"
+parent_sha256 = "d874cd07b39a1fa5b0f4e560afaf501bf9c904e280c5ea55dd608d601a325069"
+sha256 = "b6b5ff3aa8b1d4204d3d715c15b6e058150d4472cf97759df282910060a90358"
+
+[[links]]
+native_ref = "1591155-23"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Enterprise-Closed-Circuit-Television-CCTV-Management-Services/0000259059"
+portal_ref = "1591155-23"
+portal_title = "Enterprise Closed Circuit Television (CCTV) Management Services"
+title = "Enterprise Closed Circuit Television Management Services (equipment supply, installation, maintenance and professional services)"
+closing_date = "2023-12-11"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/f4public_minutes_may31.pdf#page=124"
+parent_sha256 = "50350387602be1fad5169daa28cf0f180252640e2f389517a0951e1782fde53c"
+sha256 = "645fd385933fc5321ff4bd95b44011cabcdf728511f46f9a0e3c38237045ca49"
+
+[[links]]
+native_ref = "1648083-23"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Preventative-Maintenance-Repair-Replacement-of-Overhead-Doors-Gates-Parking-Arms/0000256588"
+portal_ref = "1648083-23"
+portal_title = "Preventative Maintenance/Repair/Replacement of Overhead Doors/Gates/Parking Arms"
+title = "Preventative maintenance, repair and replacement of overhead doors, gates and parking arms"
+closing_date = "2023-10-25"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/19public_minutes_march18.pdf#page=63"
+parent_sha256 = "1ad69fd84590b4f7f2d8c27d9c073cf7d36a3c71e6dae0b0b50238c3358f6074"
+sha256 = "1b3865a882ae7037d362afb30f0b6114c7119f92cccd2f13c3c617cee05c8f58"
+
+[[links]]
+native_ref = "1661121–24"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Supply-and-Delivery-of-Various-Footwear/0000265901"
+portal_ref = "1661121 - 24"
+portal_title = "Supply and Delivery of Various Footwear"
+title = "Supply and delivery of various footwear"
+closing_date = "2024-04-04"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/17public_minutes_july31.pdf#page=30"
+parent_sha256 = "a30036e2977bca20f72c392cb7c6cd9761daf5290de98c610088a3a371201597"
+sha256 = "55487a8761b80bc5e2a4ba9990238490124f51197a19281fe4c073d6e52b142b"
+
+[[links]]
+native_ref = "1695091–24"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Supply-and-Delivery-of-A-Electronic-Ticket-Paper-Rolls-And-B-Manual-Parking/0000266332"
+portal_ref = "1695091 - 24"
+portal_title = "Supply and Delivery of (A) Electronic Ticket Paper Rolls And (B) Manual Parking"
+title = "Supply and Delivery of Electronic Parking Ticket Paper Rolls (Part A)"
+closing_date = "2024-04-10"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/17public_minutes_july31.pdf#page=34"
+parent_sha256 = "a30036e2977bca20f72c392cb7c6cd9761daf5290de98c610088a3a371201597"
+sha256 = "63b8eefa20f6d8eb18ce63a89708d289a9183bb2d0e61b86ec2cf96b18acf3aa"
+
+[[links]]
+native_ref = "1697431-24"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Non-exclusive-Supply-Delivery-Maint-Warranty-of-Security-Access-Control/0000278293"
+portal_ref = "1697431-24"
+portal_title = "Non-exclusive Supply, Delivery, Maint., Warranty of Security & Access Control"
+title = "Supply, delivery, maintenance and warranty of security and access control systems (supply, design, installation and maintenance of security equipment and access control systems)"
+closing_date = "2024-11-15"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/b5public_minutes_march_4_2025.pdf#page=121"
+parent_sha256 = "3f87bfb84785f3b600a279c4a5a20c9d529ebe5fdd00621d148d8c386569d0f8"
+sha256 = "6e2101c2db9e1f2dfb1c80cfe2f97865fdb13c4407c0ca1479439535d8d292be"
+
+[[links]]
+native_ref = "1702810 – 24"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Uniform-Cargo-Pants-and-Alternative-Cargo-Pants/0000272807"
+portal_ref = "1702810 - 24"
+portal_title = "Uniform Cargo Pants and Alternative Cargo Pants"
+title = "Supply and delivery of uniform cargo pants (Part 1) and alternative cargo pants (Part 2)"
+closing_date = "2024-08-07"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/5epublic_minutes_dec12.pdf#page=197"
+parent_sha256 = "fa0446bc4c0eb5eed7b5f3a8751fd8a76e5c502dfe2cd527a58de5c5c805ea32"
+sha256 = "0fed812c13643f9c29beb0e9ff3eb71a331860a04ff8855f4c2ad27b432b1ceb"
+
+[[links]]
+native_ref = "1722072-24"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Painting-Services/0000276830"
+portal_ref = "1722072-24"
+portal_title = "Painting Services"
+title = "Interior and Exterior Painting Services (labour, materials, supplies, equipment, and warranties for indoor and outdoor painting at various Toronto Police Service facilities)"
+closing_date = "2024-09-18"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/5epublic_minutes_dec12.pdf#page=193"
+parent_sha256 = "fa0446bc4c0eb5eed7b5f3a8751fd8a76e5c502dfe2cd527a58de5c5c805ea32"
+sha256 = "efe1b259fd690f70243186e070cdcfab3ba1e1572b29e85bd1d17b77efa1a707"
+
+[[links]]
+native_ref = "1726775-25"
+portal_url = "https://www.merx.com/torontopolice/solicitations/Electrical-Repair-Renovation-and-Modification-Services/0000288474"
+portal_ref = "1726775-25"
+portal_title = "Electrical Repair, Renovation and Modification Services"
+title = "Provision of Electrical Services for Repairs, Renovations and Modifications (electrical and communications cabling repairs, installations, renovations and modifications)"
+closing_date = "2025-04-01"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/34public_minutes_-_july_17_2025.pdf#page=167"
+parent_sha256 = "8bab0fd44b929c9f713c80a8ff1dfd15a3c10d26fe425fd3dc75d2a09de7b249"
+sha256 = "d641e343a9764ff6ef217e6dc78049489258659adca8188637165fdf1e2c7f49"
+
+[[links]]
+native_ref = "R.F.P. #1444316-21"
+portal_url = "https://www.merx.com/torontopolice/solicitations/The-Provision-of-Supplementary-Legal-Services-in-Employment-and-Labour-Law/0000205509"
+portal_ref = "RFP #1444316-21"
+portal_title = "The Provision of Supplementary Legal Services in Employment and Labour Law"
+title = "Supplementary Legal Services in Employment and Labour Law"
+closing_date = "2021-08-23"
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/07public_minutes_nov23.pdf#page=26"
+parent_sha256 = "f2ee4603d5b41aa4f201b37dddcc0704de7ce2ba4a2aeeec78ccfa74c02616e2"
+sha256 = "69e087cfb383cd34be750a14bdc888b3d575ce6435eb366c84641eb64da67246"
+
+[[links]]
+native_ref = "RFP #2016-21"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879460948"
+portal_ref = "RFP 2016-21"
+portal_title = "REQUEST FOR PROPOSAL #2016-21;Professional Services For:Organizational Competency Framework"
+title = "Professional services for the development of an Organizational Competency Framework"
+closing_date = "2016-11-30"
+missing_board_date = true
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/61minutes_public_august24.pdf#page=247"
+parent_sha256 = "0ec2b337dbf5385d56f7be166629776244d8ffddb96feccb024c972c46a56f73"
+sha256 = "756f20f63c2d7b2fdf5fc0f6efae91a72258fa084104a38bce63edf612ce45f8"
+
+[[links]]
+native_ref = "RFS #2016-21"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879459090"
+portal_ref = "2016-21"
+portal_title = "REQUEST FOR SERVICES (RFS) 2016-21;One (1) Strategic Communication Advisor"
+title = "Strategic communications advisory services for the Transformational Task Force change initiative"
+closing_date = "2016-09-26"
+missing_board_date = true
+report_url = "https://tpsb.ca/wp-content/uploads/download-manager-files/51minutes_nov17_public_web.pdf#page=114"
+parent_sha256 = "7a3a14db6789c0c4db1accb7b0f184a2c681b16bbb4a102388990c2ae9ce0712"
+sha256 = "77c1c519933faed34a17d03c2014bff25049de31600e08b34cf4565e2463c9a3"

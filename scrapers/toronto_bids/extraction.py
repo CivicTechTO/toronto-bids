@@ -458,7 +458,7 @@ def _report_check(conn, corpus, rows, buyer_id):
 
 def _agency_review(corpus, conn, rows, buyer_id):
     """Pair each document review with its post-rebuild solicitation corrections."""
-    from toronto_bids.sources import ep_review, tpa_review, zoo_review
+    from toronto_bids.sources import ep_review, tpa_review, tpl_review, tpsb_review, zoo_review
 
     if corpus == "trca":
         from toronto_bids.sources.trca_black_creek import Review
@@ -474,6 +474,9 @@ def _agency_review(corpus, conn, rows, buyer_id):
     available = _report_check(conn, corpus, rows, buyer_id) if corpus in ("zoo", "ep") else None
     return {
         "zoo": (partial(zoo_review.review_contracts, available=available, conn=conn), zoo_review.cleanup_solicitations),
+        "tpl": (partial(tpl_review.review_contracts, rows=rows, conn=conn),
+                partial(tpl_review.cleanup_solicitations, rows=rows)),
+        "tpsb": (partial(tpsb_review.review_contracts, conn=conn), tpsb_review.clean_solicitations),
         "tpa": (partial(tpa_review.review_contracts, conn=conn), tpa_review.clean_solicitations),
         "ep": (partial(ep_review.review_contracts, available=available), ep_review.cleanup_solicitations),
     }.get(corpus, (None, None))
@@ -511,7 +514,11 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
             f"are cached at {EXTRACTOR_VERSION}; refusing partial rebuild"
         )
 
-    if corpus == "zoo":
+    if corpus == "tpl":
+        from toronto_bids.sources.tpl_history import supplemental_rows
+
+        rows.extend(supplemental_rows(conn))
+    elif corpus == "zoo":
         from toronto_bids.sources.zoo_review import supplemental_rows
 
         rows.extend(supplemental_rows(conn))
@@ -560,7 +567,7 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
         buyer_slug = _CORPUS_BUYER_SLUG[corpus]
         review, cleanup = _agency_review(corpus, conn, rows, buyer_id)
         for row in rows:
-            supplemental = isinstance(row, dict) and row.get("_zoo_history")
+            supplemental = isinstance(row, dict) and (row.get("_tpl_history") or row.get("_zoo_history"))
             contracts = [] if supplemental else cached_contracts(row)
             # Only a source review can point a result at a different document.
             for contract in contracts:
@@ -678,6 +685,10 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
             from toronto_bids.linking.agency_reference import normalize_stored_references
 
             aliases = normalize_stored_references(conn, _CORPUS_BUYER_SLUG[corpus], buyer_id, source)
+            if corpus == "tpl":
+                from toronto_bids.sources.tpl_history import upgrade_extensions
+
+                upgrade_extensions(conn, buyer_id, rows)
         for table, derived in rebuilt:
             if derived:
                 scope, params = _sweep_scope(corpus, source, table)
@@ -698,7 +709,8 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
             upsert_row(conn, r, overwrite=False)
         # A completed TPA summary can withdraw a previously reviewed scan.
         if (cleanup and buyer_id is not None
-                and (solicitations or any(removed.values()) or (corpus in ("trca", "tpa") and rows))):
+                and (solicitations or any(removed.values()) or corpus == "tpl"
+                     or (corpus in ("trca", "tpa") and rows))):
             cleanup(conn, buyer_id)
         if solicitations:
             from toronto_bids.linking.agency_portal import apply_reviewed_links
