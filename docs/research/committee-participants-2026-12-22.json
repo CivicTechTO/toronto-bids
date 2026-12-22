@@ -32,7 +32,7 @@
       "aa25ab84b1830c2c36a782b3e307a3d655c40e3ba3a5cb14bd941281797685fa": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 1, "reference": "Request for Quotation 6112-08-3294", "count": [16], "labels": [["Donway Ford Ltd.", "bidder", [15]]]},
       "4724217c78d606e5a0b1e845fbfdb00fb948f571b4673b201788629111657370": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 78-2009, Contract No. 09TE-110TR", "count": [19], "labels": [["Furfari Paving Co. Ltd.", "bidder", [18]]]},
       "82753246d788e2de64c6d70bac5bde2517c2b48512438e33ab98f8df644bde4b": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 2, "reference": "Tender Call 61-2009", "count": [22], "labels": [["Fer-Pal Construction Ltd.", "bidder", [21]]]},
-      "90776843fc4a1358d782e3a74ae152c54950c448e8e4dab18a528dfc2a140565": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 5, "reference": "Request For Quotation 3701-09-3007", "count": [25], "labels": [["K. Mulrooney Trucking Limited", "bidder", [24]]]}
+      "90776843fc4a1358d782e3a74ae152c54950c448e8e4dab18a528dfc2a140565": {"position": 8, "appendix": 8, "stage": "single_stage", "declared": 5, "reference": "Request For Quotation 3701-09-3007", "count": [25], "labels": [["K. Mulrooney Trucking Limited", "bidder/proponent", [24]]]}
     }
   },
   "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-21901.pdf": {
@@ -131,7 +131,7 @@
       "773d05c61a67057b7536592346dc7133a4bf8b968a50e6636250c5c7eb4fcf9b": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 7, "reference": "Tender Call: 51-2010, Contract No: 10EY-107TR", "count": [4], "labels": [["Sanscon Construction Ltd.", "bidder", [3]]]},
       "598553b49604dc3fccd7f6c38c689e906e275dff72b1b3365d6644f68d311ce6": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 3, "reference": "Request For Quotation No. 3414-10-3027", "count": [7], "labels": [["Pitney Bowes of Canada", "proponent", [6]]]},
       "f308ee28c63ccd0e7db81a39a4a9394a4500a08197baa62014904b12d2d7670f": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 4, "reference": "Request for Proposal 0613-10-0024", "count": [10], "labels": [["Nestle Healthcare Nutrition", "proponent", [9]]]},
-      "044240a4734125ed3c172fef825c2e8d152743dabdf9a7036eb77c0d163fce5b": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 3, "reference": "Request for Proposal 3205-10-7103", "count": [13], "labels": [["Andrews Infrastructure", "bidder", [12]]]},
+      "044240a4734125ed3c172fef825c2e8d152743dabdf9a7036eb77c0d163fce5b": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 3, "reference": "Request for Proposal 3205-10-7103", "count": [13], "labels": [["Andrews Infrastructure", "bidder/proponent", [12]]]},
       "59b825ff5f1dccdf8b77b151185975270f481e9e523fb3969be962116eaa16df": {"position": 5, "appendix": 5, "stage": "single_stage", "declared": 2, "reference": "Tender Call 001-2010, Contract No: WP-TW-TWOS-MCP-10-00140", "count": [16], "labels": [["Torbear Contracting Inc.", "bidder", [15]]]},
       "1e60b0b8d0188d05f3d2f201b845ffb5abc9b682068d88ecd52df716e3b57125": {"position": 6, "appendix": 6, "stage": "single_stage", "declared": 3, "reference": "Tender Call 003-2010, Contract TWDO-TW-TWOS-MCP-06-00005", "count": [19], "labels": [["Torbear Contracting Inc.", "bidder", [18]]]},
       "eb7a613ad0ca81c8d4fe1816c4d8c81af9ca5a2aaf50adf1bbaf782442686dd2": {"position": 7, "appendix": 7, "stage": "single_stage", "declared": 5, "reference": "Tender Call No. 64-2010, Contract No. 10EY-16RD", "count": [22], "labels": [["Midome Construction Services Ltd.", "bidder", [21]]]},
@@ -198,11 +198,10 @@
   },
   "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-36016.pdf": {
     "pdf_sha256": "f8c80fb99f55a8236bfa1bb38dcb0aa6a0663f569f4d512c8f35b4394cfc38a7",
-    "passages": [[5, 671, 107, "00ace8bb71f6846ad9f79cb631377d2422f72f1ad6b7cfdd74365078a2982ee6"]],
     "reviews": {
       "b694c25d8eb4a50df9e8a60a21ad444923acb21de699d7d3db3fcf37d7ade472": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 7, "reference": "Tender Call 348-2010, Contract 10FS-84WP", "count": [4], "labels": [["Pine Valley Enterprises Inc.", "bidder", [3]]]},
       "0a4a73c2a932f34971b5e0a18d12bf448787ac273cb0dc2800da2feb6531bece": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 1, "reference": "Tender Call 010-2011, Contract 11NY-309WP", "count": [7], "labels": [["Capital Sewer Services Inc.", "bidder", [6]]]},
-      "fbc66d0aff3613497ef66fbfa61f4e9f0241d91d10cf6d6e4a178df8ca61e174": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation 4102-10-0137", "count": [10], "labels": [["Emco Corp.", "bidder", [9]], ["Wamco Supply", "allocation", [11, 13]], ["Wolseley Waterworks Group", "allocation", [12, 13]]]}
+      "fbc66d0aff3613497ef66fbfa61f4e9f0241d91d10cf6d6e4a178df8ca61e174": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 6, "reference": "Request for Quotation 4102-10-0137", "count": [10], "labels": [["Emco Corp.", "bidder", [9]], ["Wamco Supply", "allocation", [11, 13]], ["Wolseley Waterworks Group", "allocation", [12, 13]]], "passages": [[5, 671, 107, "00ace8bb71f6846ad9f79cb631377d2422f72f1ad6b7cfdd74365078a2982ee6"]]}
     }
   },
   "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-36699.pdf": {
@@ -286,9 +285,8 @@
   },
   "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-40697.pdf": {
     "pdf_sha256": "feecf2b78a443559819f8f584eb787571c4ea23010444c0ba8d2d40cec6d47f1",
-    "passages": [[4, 702, 209, "6e3fcfadbd65abf04bd3fb16c4298d559aba8c6720ce056d9fcbf2e24a3d7f5e"]],
     "reviews": {
-      "d21371fd35ed807737d3a1eade50a87ae5c6adae15c8cb877216d2a0fc04586c": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 10, "reference": "Request for Quotation 4303-11-0150", "count": [4], "labels": [["Delta M Corporation", "bidder", [3]], ["Norspec Filtration Ltd.", "allocation", [5, 21]]]},
+      "d21371fd35ed807737d3a1eade50a87ae5c6adae15c8cb877216d2a0fc04586c": {"position": 1, "appendix": 1, "stage": "single_stage", "declared": 10, "reference": "Request for Quotation 4303-11-0150", "count": [4], "labels": [["Delta M Corporation", "bidder", [3]], ["Norspec Filtration Ltd.", "allocation", [5, 21]]], "passages": [[4, 702, 209, "6e3fcfadbd65abf04bd3fb16c4298d559aba8c6720ce056d9fcbf2e24a3d7f5e"]]},
       "9428fb86fa1c466a63e0ea79bedd750a48764b5621732af5387f3c0529417f64": {"position": 2, "appendix": 2, "stage": "single_stage", "declared": 3, "reference": "Tender Call No. 025-2011, Contract No. 11FS-13WS", "count": [8], "labels": [["Bennett Contracting Millgrove Ltd.", "bidder", [7]]]},
       "4d57e99ddb152c4872dfc19e642f5fd9dc1c70b7148d76f48494d0872c9b2c2c": {"position": 3, "appendix": 3, "stage": "single_stage", "declared": 6, "reference": "Tender Call 180-2011, Contract No. 11SC-19WP", "count": [11], "labels": [["Gio Contracting Inc.", "bidder", [10]]]},
       "cf0ac5befef107ae803498be400901d3f86e5e68f61e44a42c0a97df8a54d1c0": {"position": 4, "appendix": 4, "stage": "single_stage", "declared": 8, "reference": "Tender Call No. 190-2011, Contract No.11TE-13WS", "count": [14], "labels": [["Sanscon Construction Ltd.", "bidder", [13]]]},

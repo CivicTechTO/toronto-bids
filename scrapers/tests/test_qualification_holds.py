@@ -326,12 +326,14 @@ def test_supplemental_allocation_rule_must_be_verified_on_its_page(conn, committ
     group = notes[URL]
     item = group["reviews"][rows[0]["review_key"]]
     item["labels"][0] = ["@Example Ltd.", "allocation", [2, 4]]
-    group["passages"] = [[4, 0, len(rule), digest(rule.encode())]]
+    item["passages"] = [[4, 0, len(rule), digest(rule.encode())]]
     record, = audit.committee_rows(conn, book, rows, proofs, notes)
     assert record["participant_pages"] == "2, 4" and record["participant_passages"] == "2, 4"
     assert proofs["a"*64]["passages"][-1] == (4, rule)
-    group["passages"][0][0] = 3
-    with pytest.raises(ValueError):
+    assert audit.committee_rows(conn, book, rows, proofs, notes) == [record]
+    assert len(proofs["a"*64]["passages"]) == 4
+    item["passages"][0][0] = 3
+    with pytest.raises(ValueError, match="Changed passage"):
         audit.committee_rows(conn, book, rows, proofs, notes)
 
 
@@ -355,7 +357,7 @@ def test_pinned_committee_notes_cover_only_existing_empty_calls():
     assert len(notes) == 37 and found == expected and len(found) == 229
     assert sum(len(r["labels"]) for g in notes.values() for r in g["reviews"].values()) == 256
     assert not found.intersection(audit.supplement())
-    assert sum(len(g.get("passages", [])) for g in notes.values()) == 2
+    assert sum(len(r.get("passages", [])) for g in notes.values() for r in g["reviews"].values()) == 2
 
 
 def test_committee_export_needs_the_correct_release(monkeypatch, tmp_path, capsys):
@@ -377,3 +379,52 @@ def test_committee_proof_cannot_use_the_generic_selection_statement(conn, commit
     item["labels"] = [["@Example Ltd.", "allocation", [2, 4]]]
     with pytest.raises(ValueError, match="selection"):
         audit.committee_rows(conn, book, rows, proofs, notes)
+
+
+@pytest.mark.parametrize("problem", ["overflow", "mixed heading", "empty count", "false continuation"])
+def test_avoid_promoting_overflow_recipients_or_interpreting_incomplete_headings(conn, committee, problem):
+    book, rows, proofs, notes = committee
+    item = notes[URL]["reviews"][rows[0]["review_key"]]
+    spans = proofs["a"*64]["passages"]
+    if problem == "overflow":
+        spans[1] = (2, "Recommended Bidder: Parente Garage")
+        spans[2] = (3, "Number of Bids: Two (2) Overflow work goes to @Example Ltd.")
+        item["labels"][0][2] = [2, 3]
+    elif problem == "mixed heading":
+        spans[1] = (2, "Recommended Bidder/Proponent: @Example Ltd.")
+    elif problem == "empty count":
+        spans[2] = (3, "Number of Bids:")
+    else:
+        spans[1] = (2, "Recommended Bidder:")
+        spans[2] = (3, "Number of Bids: Two (2) @Example Ltd. APPENDIX #5")
+        item["labels"][0][2] = [2, 3]
+    with pytest.raises(ValueError):
+        audit.committee_rows(conn, book, rows, proofs, notes)
+
+
+def test_split_heading_preserves_the_printed_mixed_role_and_appendix(conn, committee):
+    book, rows, proofs, notes = committee
+    item = notes[URL]["reviews"][rows[0]["review_key"]]
+    proofs["a"*64]["passages"][1:] = [
+        (2, "Recommended Bidder/Proponent:"), (3, "@Example Ltd. APPENDIX #4"),
+        (4, "Number of Bids:"), (5, "Two (2) Compliant Bids APPENDIX #4"),
+    ]
+    book[URL]["passages"].extend([[4], [5]])
+    book[URL]["holds"][0]["source"].extend([4, 5])
+    item["labels"][0] = ["@Example Ltd.", "bidder/proponent", [2, 3]]
+    item["count"] = [4, 5]
+    record, = audit.committee_rows(conn, book, rows, proofs, notes)
+    assert record["role"] == "bidder/proponent" and record["participant_pages"] == "2, 3"
+    assert record["count_pages"] == "4, 5" and "Two (2)" in record["printed_count"]
+
+
+def test_wireless_proposals_stay_unallocated_and_the_rules_belong_to_specific_calls():
+    notes = audit.committee_notes()
+    wireless = notes["https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-25877.pdf"]
+    record = wireless["reviews"]["3fe73061f9d1572bdffeed287a778d78f49a7cb054f88f16d3f3eb1c8dbc7253"]
+    assert record["labels"] == [] and record["conflict"] == [45, 46, 47, 48]
+    assert record["declared"] == 4 and record["position"] == 15
+    assert all("passages" not in group for group in notes.values())
+    allocation_rules = {record["reference"] for group in notes.values()
+                        for record in group["reviews"].values() if "passages" in record}
+    assert allocation_rules == {"Request for Quotation 4102-10-0137", "Request for Quotation 4303-11-0150"}

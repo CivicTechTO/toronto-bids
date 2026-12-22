@@ -40,7 +40,7 @@ def check_file(path, expected):
 
 def committee_notes():
     path = BASE / "committee-participants-2026-12-22.json"
-    check_file(path, "48761e12317e55a2f952197a9b41755fc62ffdc6e86ffa9a6a7723eb070eb44e")
+    check_file(path, "7501602dbf4da55779cb27f9003b597ceab9777fbdb28e277184dc4e935779cb")
     return load_count_reviews([path])
 
 
@@ -192,7 +192,8 @@ def committee_labels(row, review, allowed, passages, extra):
 
     labels = review["labels"]
     count_pages, printed = cite(review["count"])
-    require(printed.casefold().startswith("number of "), f"Unconfirmed Committee count for {key}")
+    require(printed.casefold().startswith("number of ") and any(c.isdigit() for c in printed),
+            f"Unconfirmed Committee count for {key}")
     common = dict(row, cache_stage=cell(review["stage"]), printed_count=cell(printed), count_pages=count_pages,
                   count_passages=", ".join(map(str, review["count"])))
     if "conflict" in review:
@@ -219,8 +220,17 @@ def committee_labels(row, review, allowed, passages, extra):
                     and re.search(r"\blow(?:est)? (?:bidder|price|grand total)", quote, re.I),
                     f"Missing selection rule for {key}")
         else:
-            require(role in ("bidder", "proponent", "respondent")
-                    and re.match(rf"Recommended {role}s?\b", quote, re.I), f"Unverified Committee role for {key}")
+            page, text = passages[indices[0]-1]
+            heading = re.match(r"Recommended (bidder/proponent|bidder|proponent|respondent)(?:s|\(s\))?(?=[: ])",
+                               text, re.I)
+            require(heading and heading[1].casefold() == role, f"Unverified Committee role for {key}")
+            # IBM's heading and name straddle a page break. A later mention
+            # elsewhere on the call (such as an overflow contract) cannot substitute.
+            if len(indices) != 1:
+                tail = passages[indices[1]-1]
+                require(len(indices) == 2 and indices[1] == indices[0] + 1 and text[heading.end():].strip() == ":"
+                        and tail == (page + 1, f"{name} APPENDIX #{review['appendix']}"),
+                        f"Unconfirmed Committee continuation for {key}")
         yield dict(common, review="expression of interest" if role == "respondent" else scope,
                    names_in_call=str(len(labels)), participant=cell(name), role=role, participant_pages=pages,
                    participant_passages=", ".join(map(str, indices)))
@@ -237,12 +247,10 @@ def committee_rows(conn, book, rows, proofs, notes):
         contracts = cached_response(conn, sha)["contracts"]
         holds = {h["review_key"]: h for h in book[url]["holds"]}
         # Supplemental allocation rules follow the original one-based passage numbers.
-        passages = proofs[sha]["passages"]
+        held = proofs[sha]["passages"]
         n = len(book[url]["passages"])
-        require(len(passages) == n and group["reviews"], f"Ambiguous Committee source {url}")
-        excerpts(conn, url, group, proofs[sha])
-        extra = set(range(n+1, len(passages)+1))
-        used = set()
+        require(len(held) >= n and group["reviews"], f"Ambiguous Committee source {url}")
+        passages = held[:n]
         for key, review in group["reviews"].items():
             require(key in pending and key in holds, f"Unknown or repeated Committee hold {key}")
             row = pending.pop(key)
@@ -258,11 +266,17 @@ def committee_rows(conn, book, rows, proofs, notes):
                     and int(row["declared"]) == contract["declared_submissions"] == review["declared"]
                     and any(review["reference"] in passages[i-1][1] for i in hold["source"]),
                     f"Changed Committee call {key}")
+            start = len(passages)
+            if "passages" in review:
+                supplement = dict(pdf_sha256=sha, passages=review["passages"])
+                excerpts(conn, url, supplement, {"passages": passages})
+            extra = set(range(start + 1, len(passages) + 1))
             records.extend(committee_labels(dict(row, pdf_sha256=sha), review, set(hold["source"]) | extra,
                                             passages, extra))
-            for _, _, indices in review["labels"]:
-                used.update(indices)
-        require(extra <= used, f"Unused Committee selection rule for {url}")
+            used = {i for _, _, indices in review["labels"] for i in indices}
+            require(extra <= used, f"Unused Committee selection rule for {key}")
+        require(len(held) == n or held == passages, f"Changed Committee citations for {url}")
+        proofs[sha]["passages"] = passages
     require(not pending, "Missing Committee holds")
     return records
 
