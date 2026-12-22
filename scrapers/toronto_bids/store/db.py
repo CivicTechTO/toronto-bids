@@ -166,6 +166,19 @@ def _backfill_agency_amounts(conn) -> None:
             )
 
 
+def _has_pre_lot_key(conn, table):
+    """A prior ADD COLUMN can leave the old UNIQUE constraint or expression index in force."""
+    indexes = conn.execute('SELECT name FROM pragma_index_list(?) WHERE "unique"', (table,))
+    for (name,) in indexes:
+        cols = tuple(r[0] for r in conn.execute("SELECT name FROM pragma_index_info(?) ORDER BY seqno", (name,)))
+        if table == "agency_bid" and cols == ("buyer_id", "native_ref", "bidder_name_raw", "source"):
+            return True
+        # SQLite reports a NULL column name for each COALESCE expression.
+        if name == "agency_award_line_key" and cols == ("buyer_id", "native_ref", None, None, "source"):
+            return True
+    return False
+
+
 def _retire_legacy_schema(conn, schema: str) -> None:
     """Drop retired tables and rebuild any kept table that still holds retired columns or FKs.
 
@@ -200,9 +213,9 @@ def _retire_legacy_schema(conn, schema: str) -> None:
                 fk[2] in retired_set
                 for fk in conn.execute(f"PRAGMA foreign_key_list({table})")
             )
-            # The old bidder UNIQUE constraint remains in force after ADD COLUMN.
-            # Rebuild both tables before creating indexes that reference lot.
-            old_lot_key = table in ("agency_bid", "agency_award") and "lot" not in have_cols
+            old_lot_key = table in ("agency_bid", "agency_award") and (
+                "lot" not in have_cols or _has_pre_lot_key(conn, table)
+            )
             if (have_cols - want_cols) or retired_fk or old_lot_key:
                 to_rebuild.append(table)
 

@@ -728,7 +728,8 @@ def test_numeric_price_always_matches_the_selected_raw_bid(conn):
     assert tuple(conn.execute("SELECT bid_price,bid_price_numeric FROM agency_bid").fetchone()) == ("No Bid", None)
 
 
-def test_lot_migration_preserves_existing_ids_and_key_for_unspecified_lots(tmp_path):
+@pytest.mark.parametrize("lot_added", [None, "agency_bid", "agency_award"])
+def test_lot_migration_preserves_existing_ids_and_key_for_unspecified_lots(tmp_path, lot_added):
     conn = db.connect(tmp_path / "prior.sqlite")
     conn.executescript("""
         CREATE TABLE agency_bid (
@@ -746,6 +747,9 @@ def test_lot_migration_preserves_existing_ids_and_key_for_unspecified_lots(tmp_p
         INSERT INTO agency_award VALUES (42, 1, 'A', 'Firm', '$5', 'board', '2019-01-01');
         UPDATE sqlite_sequence SET seq=100;
     """)
+    if lot_added:
+        conn.execute(f"ALTER TABLE {lot_added} ADD COLUMN lot TEXT")
+        conn.execute(f"ALTER TABLE {lot_added} ADD COLUMN last_seen TEXT DEFAULT '2019-01-01'")
     for _ in range(2):
         db.init_db(conn)
         for lot in (None, "A", "B"):
@@ -760,6 +764,39 @@ def test_lot_migration_preserves_existing_ids_and_key_for_unspecified_lots(tmp_p
         assert not list(conn.execute("PRAGMA foreign_key_check"))
         assert conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1
     conn.close()
+
+
+@pytest.mark.parametrize("model,table,party", [
+    (AgencyBid, "agency_bid", "bidder_name_raw"),
+    (AgencyAward, "agency_award", "supplier_name_raw"),
+])
+@pytest.mark.parametrize("empty,missing", [("", None), (None, "")])
+def test_rekeying_an_unspecified_lot_uses_the_database_key(conn, model, table, party, empty, missing):
+    from toronto_bids.linking.agency_reference import normalize_stored_references
+
+    canonical = model(1, "10043380", "Firm", "$5", source="s", lot=empty)
+    alias = model(1, "10043380-A", "Firm", "$5", source="s", lot=missing, report_url="report")
+    for row in (canonical, alias):
+        db.upsert_row(conn, row, overwrite=False)
+    before = conn.execute(f"SELECT id FROM {table} WHERE native_ref='10043380'").fetchone()[0]
+    assert normalize_stored_references(conn, "trca", 1, "s") == {"normalized": 1, "merged": 1}
+    assert [tuple(r) for r in conn.execute(f"SELECT id,native_ref,{party},lot,report_url FROM {table}")] == [
+        (before, "10043380", "Firm", empty, "report"),
+    ]
+    assert normalize_stored_references(conn, "trca", 1, "s") == {"normalized": 0, "merged": 0}
+
+
+@pytest.mark.parametrize("field", ["supplier_name_raw", "award_amount"])
+def test_rekeying_award_matches_null_and_blank_key_fields(conn, field):
+    from toronto_bids.linking.agency_reference import normalize_stored_references
+
+    for ref, value in (("10043380", None), ("10043380-A", "")):
+        line = {"supplier_name_raw": "Firm", "award_amount": "$5", field: value}
+        db.upsert_row(conn, AgencyAward(1, ref, **line, source="s", lot="North"), overwrite=False)
+    assert normalize_stored_references(conn, "trca", 1, "s") == {"normalized": 1, "merged": 1}
+    assert [tuple(r) for r in conn.execute(f"SELECT native_ref,lot,{field} FROM agency_award")] == [
+        ("10043380", "North", None),
+    ]
 
 
 def test_rekeying_a_call_keeps_other_lots_and_preserves_the_matching_review(conn):
