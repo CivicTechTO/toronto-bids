@@ -1,0 +1,202 @@
+# Public TPSB meeting packages for #380. SHA-256 covers each complete PDF.
+# The notice is the public MERX listing ID. Pages are one-based PDF pages.
+
+[documents]
+2015-03-19 = ["a42015-03-19.pdf", "4840b9e688d3254e84c4ba4eef30c1c3bb082481c00f74a53d4b573c4ae71e24"]
+2015-04-16 = ["ec2015-04-16.pdf", "9a3bc026c97ba8012ff58a1177e079f5ff07566215f29105a4687b5e57e94cdc"]
+2015-05-14 = ["f52015-05-14.pdf", "b86f703e491402f4dc6263d0e9f357d91958cfe4852e138011d6c4287aae92d4"]
+2015-07-16 = ["682015-07-16.pdf", "23d008b6e4020750b15c19d8be9935a40d098104c2f61a8f627352ffb8516e2d"]
+2015-10-19 = ["70minutes_oct19_public.pdf", "d5d2d969895bba758cf2f521d28bf8fd010099e5417694c2268eda028a89ad4a"]
+2016-04-20 = ["baminutes_apr20_public.pdf", "8b6c01d0a06d6f04b5c7b064a5e075c8fc772766b73b806371b64a60ab4a6785"]
+2016-05-19 = ["36minutes_may19_public.pdf", "bade3ead656a995caaccedfc58ffe7fff9fc4477c302604498ef1d682f69976f"]
+2016-07-21 = ["f7minutes_july21_public.pdf", "20ca757f28dd9c2efe111339fd6da0be07a08f0d0ce4332eddea4cd41fee51f7"]
+2016-10-20 = ["3fminutes_oct20_public.pdf", "ae2a003a26be8507dc3ad895f96526e90ce1e440513dca1583360303edd4d840"]
+2016-11-17 = ["51minutes_nov17_public_web.pdf", "7a3a14db6789c0c4db1accb7b0f184a2c681b16bbb4a102388990c2ae9ce0712"]
+2016-12-19 = ["3aminutes_dec19_public.pdf", "1065a1bcd1653552a25cca72ed5cc093afd8fe8c72427a326f53c0db5c7b81e8"]
+
+# P70, pp. 121–126. OnX declined. The $15M figure is a lifecycle budget estimate.
+[items.1147646-15]
+date = "2015-03-19"
+page = 121
+notice = "879619015"
+title = "Vendor of record for desktop equipment, software, related hardware and professional services"
+closed = "2015-02-03"
+bids = [{name="Softchoice LP"}, {name="Microcad Computer Corporation"}]
+awards = [{name="Softchoice LP"}]
+
+# P99, pp. 86–88. The Board approved Part A. Part B fell below its threshold.
+# Part C was cancelled. The preliminary expenditure includes options.
+[items.1148127-15]
+date = "2015-04-16"
+page = 86
+notice = "879615382"
+title = "Supply and delivery of toner cartridges"
+closed = "2015-02-09"
+bids = [
+    {name="ASCA Office Solutions Inc.", stage="Part A – Lexmark", status="compliant"},
+    {name="Corporate Express Canada Inc.", stage="Part B – Brother", status="compliant"},
+]
+awards = [{name="ASCA Office Solutions Inc."}]
+
+# P129, pp. 122–123. Preserve Ltd. in the responses and Inc. in the motion.
+# The two-year estimates include taxes.
+[items.1149033-15]
+date = "2015-05-14"
+page = 122
+notice = "879456677"
+title = "Supply and delivery of parking tickets"
+closed = "2015-02-06"
+bids = [
+    {name="Canada Ticket Inc.", stage="Part A – Electronic ticket paper rolls"},
+    {name="The Data Group Ltd.", stage="Part B – Manual parking ticket books"},
+]
+awards = [{name="Canada Ticket Inc.", amount="$410,000"}, {name="The Data Group Inc.", amount="$134,000"}]
+
+# P191, pp. 82–85. The report counts 66 downloads, 51 attendees and 13 submissions.
+# Use the May 19 closing in the decision. The MERX listing retains May 14.
+[items.1151563-15]
+date = "2015-07-16"
+page = 82
+notice = "879454571"
+title = "Architectural design and consulting services for the Peer to Peer Data Centre"
+closed = "2015-05-19"
+bids = [
+    {name="AECOM Canada Ltd."},
+    {name="Cannon Design"},
+    {name="CS&P Architects Inc."},
+    {name="Computer Room Services Corporation"},
+    {name="Dialog Design"},
+    {name="HDR Architects Associated Inc."},
+    {name="Mallen Gowing Berzins Architecture"},
+    {name="MMM Group Ltd."},
+    {name="Rebanks Pepper Littlewood Architects"},
+    {name="Telstorm Corporation"},
+    {name="Turner Fleischer Architects Inc."},
+    {name="WZMH Architects"},
+    {name="ZAS Architects & Interiors Inc."},
+]
+awards = [{name="MMM Group Limited", amount="$765,858"}]
+
+# P264, pp. 71–76. Separate mandates, with annual estimates only.
+[items.1154446-15]
+date = "2015-10-19"
+page = 71
+notice = "879455696"
+title = "Vendor of record for server hardware, software, maintenance and technical services"
+bids = [{name="IBM Canada Ltd"}, {name="OnX Enterprise Solutions"}]
+awards = [{name="OnX Enterprise Solutions"}, {name="IBM Canada Ltd."}]
+
+# P85, pp. 244–248. IBM submitted one of four proposals. OnX was a possible
+# subcontractor. A later data integration award was outside this RFP.
+[items.1159144-15]
+date = "2016-04-20"
+page = 244
+notice = "879619221"
+title = "Enterprise Business Intelligence Solution"
+bids = [{name="IBM Canada Ltd."}]
+awards = [{name="IBM Canada Ltd.", amount="$4.15M"}]
+
+# P117, pp. 112–113. The total in the report includes an option year.
+[items.1170436-16]
+date = "2016-05-19"
+page = 112
+notice = "879460828"
+title = "Supply and delivery of generic automotive parts and supplies"
+bids = [{name="Avenue Motor Works Inc."}]
+awards = [{name="Avenue Motor Works Inc."}]
+
+# P118, pp. 114–115. MERX's reference matches this RFQ despite a title typo.
+[items.1170438-16]
+date = "2016-05-19"
+page = 114
+notice = "879456766"
+title = "Supply and delivery of genuine GM/AC Delco automotive parts and supplies"
+bids = [{name="Avenue Motor Works Inc.", status="compliant"}]
+awards = [{name="Avenue Motor Works Inc."}]
+
+# P119, pp. 116–118. The Board identifies 12 lowest compliant suppliers across
+# the 44 divisional submissions. Count each supplier once, using the Part A name.
+# Part B repeats Parkview Hills and Jane Car Wash (printed as Ltd. in that part).
+[items.1161012-16]
+date = "2016-05-19"
+page = 116
+notice = "879465348"
+title = "Police vehicle washing services"
+closed = "2016-03-22"
+bids = [
+    {name="1398862 Ontario Inc. (Jane Car Wash)", status="compliant"},
+    {name="Kipling Kar Wash", status="compliant"},
+    {name="1181525 Ontario Inc. (Esso)", status="compliant"},
+    {name="2450699 Ontario Inc. (New Rose Car Wash)", status="compliant"},
+    {name="Avenue Car Wash", status="compliant"},
+    {name="Don Mills Car Wash", status="compliant"},
+    {name="New Colonial Car Wash", status="compliant"},
+    {name="1872493 Ontario Inc. (Royal Progress Car Wash)", status="compliant"},
+    {name="Big Wax Inc.", status="compliant"},
+    {name="Bayview Car Wash", status="compliant"},
+    {name="Parkview Hills Car Spa", status="compliant"},
+    {name="Eastern Leslie Wash & Detail Centre", status="compliant"},
+]
+awards = [
+    {name="1398862 Ontario Inc. (Jane Car Wash)"},
+    {name="Kipling Kar Wash"},
+    {name="1181525 Ontario Inc. (Esso)"},
+    {name="2450699 Ontario Inc. (New Rose Car Wash)"},
+    {name="Avenue Car Wash"},
+    {name="Don Mills Car Wash"},
+    {name="New Colonial Car Wash"},
+    {name="1872493 Ontario Inc. (Royal Progress Car Wash)"},
+    {name="Big Wax Inc."},
+    {name="Bayview Car Wash"},
+    {name="Parkview Hills Car Spa"},
+    {name="Eastern Leslie Wash & Detail Centre"},
+]
+
+# P182, pp. 101–105. The two approved awards cover management and construction.
+# The management price includes taxes and estimated general conditions.
+[items.1163976-16]
+date = "2016-07-21"
+page = 101
+notice = "879623302"
+title = "Construction management and construction services for the Peer to Peer Data Centre"
+closed = "2016-05-16"
+bids = [
+    {name="Mettko Construction Limited"},
+    {name="The Atlas Corporation"},
+    {name="EllisDon Corporation"},
+    {name="Eastern Construction Company Limited", amount="$1,659,581", basis="including", header="Construction management fee including taxes"},
+    {name="Canadian Turner Construction Company Limited"},
+]
+awards = [
+    {name="Eastern Construction Company Limited", amount="$1,659,581"},
+    {name="Eastern Construction Company Limited", amount="$12.9M"},
+]
+
+# P246, pp. 101–103. The incumbent was replaced in a new competition.
+[items.1175040-16]
+date = "2016-10-20"
+page = 101
+notice = "879459692"
+title = "Online auctioneering services"
+bids = [{name="Police Auctions Canada", status="compliant"}]
+awards = [{name="Police Auctions Canada"}]
+
+# P262, pp. 99–103. The same unit price applied to adult and youth meals.
+# The printed annual estimate and two-year total do not reconcile.
+[items.1184592-16]
+date = "2016-11-17"
+page = 99
+notice = "879619320"
+title = "Supply and delivery of prisoner meals to court locations"
+bids = [{name="Pegasus Lunchbreak", amount="$4.75", basis="excluding", header="Unit price per meal, 2017–18, excluding taxes"}]
+awards = [{name="Pegasus Lunchbreak"}]
+
+# P283, pp. 66–69. The recommendations name one vendor for multiple services.
+[items.1182802-16]
+date = "2016-12-19"
+page = 66
+notice = "879617169"
+title = "Vendor of record for networking hardware, software and professional services"
+closed = "2016-08-18"
+bids = [{name="OnX Enterprise Solutions Ltd."}, {name="Bell Canada"}]
+awards = [{name="OnX Enterprise Solutions Ltd."}]

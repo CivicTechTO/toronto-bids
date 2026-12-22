@@ -1,0 +1,33 @@
+# Reviewed City receipt lists from #164. Each alias applies only to this panel report.
+
+["2020.BA71.3"]
+report_url = "https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-146746.pdf"
+document_number = "3405190301"
+panel_document_number = "2115727879"
+odata_id = "c8dc3c5a-9112-4c04-b601-aa29f98ea472"
+report_sha256 = "48263855e4cfe78943bc31db158acf6041fed0c74e1617b9a5fc53c408ff5d56"
+bidders = ["Acumen Solutions Inc", "Deloitte Inc", "Catalyst Consulting Group Inc"]
+
+["2020.BA64.5"]
+report_url = "https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-145213.pdf"
+document_number = "8720190000"
+panel_document_number = "1844251415"
+odata_id = "7fa0d8d6-038b-4bb8-9631-25a93e3dd80a"
+report_sha256 = "277289081a8f8b5d2db4628dc6a1717afbb8ce7224138f1f0969a2808e8bae86"
+bidders = ["Alberici Constructors, Ltd.", "Black & McDonald Limited", "E.S. Fox Limited", "Bennett Mechanical Installations (2001) Ltd."]
+
+["2020.BA65.4"]
+report_url = "https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-145732.pdf"
+document_number = "3412190273"
+panel_document_number = "2036198510"
+odata_id = "b5059cd9-be8f-4152-98fe-454fb8d0959b"
+report_sha256 = "cd48351b3ffe7f25cabec53d54ea09d331ec811e8cd1ac90adf9ef9c9975adf2"
+bidders = ["OnX Enterprise Solutions Ltd", "The Streaming Tech Inc."]
+
+["2021.BA124.1"]
+report_url = "https://www.toronto.ca/legdocs/mmis/2021/ba/bgrd/backgroundfile-164441.pdf"
+document_number = "2678413650"
+panel_document_number = "2678423650"
+odata_id = "9e65376b-86d1-4379-a9b5-f3f5160fe344"
+report_sha256 = "bc959efa6c26cef62405bd5e18b48e47bf9ea919de40d72fa7b1a62ac90e7e63"
+bidders = ["Jacobs (CH2M HILL Canada Ltd)", "Morrison Hershfield", "Parsons Inc.", "WSP Canada"]

@@ -1,0 +1,938 @@
+# TRCA 1991 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Sub-Committee.
+# G is the Executive Committee appendices.
+# N is the 1992 Authority book.
+# E is the 1992 Executive Committee book.
+
+[documents]
+211762 = {sha256="4ae5e149af77d4049f0f80d1630d07f075cf8a53fe382828bee5c2e5c1d2cac9"}
+211753 = {sha256="86687a0033cf0a77f103b6732352656145be19070f2407293d0db88bd114b79f"}
+211754 = {sha256="85a8b00617a28c1e001615eeb06d9cf22fe32c2755b6661312d65e59ee0391b4"}
+211760 = {sha256="c74c35240721bf75134316eeb1e6d21a0823a46bb37529198b09f50a93105f51"}
+212502 = {sha256="07bc2c6c6710b4d7077dd04ea3bef94b1450617b85159ca3215a2a931d32946f"}
+212499 = {sha256="6263801d8f67c7f4a43d429b5bebb32c9b41daa1db4cf7d73496e8674b8b74c5"}
+
+# Resolution 14, pp. 16–17. Report 10A/90, T p. 2 lists four two-year prices on February 8,
+# 1991. Preserve the different Intercept names in the annual breakdown and readout. Golden Creek
+# did not bid. Resolution 91, B p. 87 supports the same contract.
+[items.RMS91-02]
+document = "211754"
+date = "1991-03-08"
+title = "Tommy Thompson Park – Ring-billed Gull Control Program"
+closed = "1991-02-07"
+lot_awards = [
+    {lot="1991, up to two and a half months", name="Intercept Bird Control", amount="$25,466.00"},
+    {lot="1992, pending budget approval and satisfactory completion of 1991", name="Intercept Bird Control"},
+]
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="African Lion Safari", amount="$73,009.52", lot="1991 and 1992", stage="Tender opening", document="211762"},
+    {name="Bird Control International", amount="$64,456.80", lot="1991 and 1992", stage="Tender opening", document="211762"},
+    {name="Intercept Wildlife Control", amount="$53,232.50", lot="1991 and 1992", stage="Tender opening", document="211762"},
+    {name="P.S. Enterprises", amount="$53,483.95", lot="1991 and 1992", stage="Tender opening", document="211762"},
+    {name="African Lion Safari", amount="$34,766.44", lot="1991"},
+    {name="Bird Control International", amount="31,431.25", lot="1991"},
+    {name="P.S. Enterprises", amount="25,680.00", lot="1991"},
+    {name="Intercept Bird Control", amount="25,466.00", lot="1991"},
+    {name="African Lion Safari", amount="$38,243.08", lot="1992"},
+    {name="Bird Control International", amount="33,025.55", lot="1992"},
+    {name="P.S. Enterprises", amount="27,803.95", lot="1992"},
+    {name="Intercept Bird Control", amount="27,766.50", lot="1992"},
+]
+
+# Resolution 40, pp. 40–42. T p. 3 preserves three ranges including the punctuation. Multicare
+# failed specifications. G p. 2 prices the selected model before $500 trade-in. Other rows
+# identify products without a full vendor mapping.
+[items."F&A 91-01"]
+document = "211754"
+bid_document = "211762"
+date = "1991-04-05"
+title = "Administration printing operations – two colour head 11 × 17 press"
+award = ["Magnum Graphic Equipment", "$42,050"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="A.B. Dick Printing Co. of Canada", amount="$38,433 to $32,191."},
+    {name="AM International", amount="$77,038.25 to $45,994.25."},
+    {name="CMS Graphics Equipment Inc.", amount="$51,750."},
+    {name="Heidelburg Canada", amount="$206,425."},
+    {name="Magnum Graphic Equipment", amount="$62,094.25 to $31,107.50"},
+    {name="Multicare", amount="$25,242.50", status="non_compliant"},
+    {name="Protech Offset Services", amount="$44,470.50"},
+    {name="Magnum Graphic Equipment", amount="$42,550", lot="Ryobi 3300MR", stage="Tender submissions", header="Price", document="211760"},
+]
+
+# Resolution 70, p. 38. T p. 5 gives four bids. Staff verified that the recommended equipment
+# met requirements.
+[items.FOD91-08]
+document = "211753"
+bid_document = "211762"
+date = "1991-03-22"
+title = "One 55 hp 4 × 4 tractor with cab and loader, replacing J1003"
+award = ["Nobleton Farm Service", "$35,073.85"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Country Mart Limited", amount="$37,882.15"},
+    {name="Hutchinson Farm Supply Limited", amount="$36,110.00"},
+    {name="Nobleton Farm Service", amount="$35,073.85", status="compliant"},
+    {name="VQuip Inc.", amount="$38,116.75"},
+]
+
+# Resolution 70, p. 38. T p. 6 gives seven bids. The second approved purchase in the same
+# motion.
+[items.FOD91-16]
+document = "211753"
+bid_document = "211762"
+date = "1991-03-22"
+title = "One 45 hp 4 × 4 tractor with cab, replacing G1004"
+award = ["Westmetro Ford Equipment", "$26,200.45"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Country Mart Limited", amount="$32,177.00"},
+    {name="Don Vallance Equipment Limited", amount="$32,545.00"},
+    {name="Edwards Equipment", amount="$32,300.05"},
+    {name="Hutchinson Farm Supply Limited", amount="$28,732.75"},
+    {name="Nobleton Farm Service", amount="$29,323.85"},
+    {name="VQuip Inc.", amount="$30,630.25"},
+    {name="Westmetro Ford Equipment", amount="$26,200.45", status="compliant"},
+]
+
+# Resolution 39, pp. 38–39. T p. 8 has Beak at $200 and $160.80. The committee names BAS at $200
+# and $160.00. Keep the nine opening records per analysis without inferring an alias. En Tech
+# failed requirements.
+[items.ED91-02]
+document = "211754"
+bid_document = "211762"
+date = "1991-04-05"
+title = "Improved Lakefill Quality Control Program – laboratory analytical services"
+lot_awards = [
+    {lot="Bulk chemical $200.00 and leach $160.00 per sample", name="BAS Laboratories Ltd.", amount="$90,000"},
+]
+stage = "Tender opening"
+header = "Per sample"
+hst_unspecified = true
+bids = [
+    {name="Barringer Laboratories", amount="$385.00", lot="Bulk chemical analysis"},
+    {name="Beak Environmental", amount="$200.00", lot="Bulk chemical analysis"},
+    {name="EAG Analytical Services", amount="$325.00", lot="Bulk chemical analysis"},
+    {name="Enviroclean", amount="$320.00", lot="Bulk chemical analysis"},
+    {name="Environmental Protection Lab.", amount="$305.00", lot="Bulk chemical analysis"},
+    {name="En Tech", amount="$200.00", status="non_compliant", lot="Bulk chemical analysis"},
+    {name="Ortech International", amount="$470.00", lot="Bulk chemical analysis"},
+    {name="TSL Environmental Labs. Inc.", amount="$223.00", lot="Bulk chemical analysis"},
+    {name="XRAL Environmental", amount="$365.00", lot="Bulk chemical analysis"},
+    {name="Barringer Laboratories", amount="$330.00", lot="Leachate analysis"},
+    {name="Beak Environmental", amount="$160.80", lot="Leachate analysis"},
+    {name="EAG Analytical Services", amount="$267.00", lot="Leachate analysis"},
+    {name="Enviroclean", amount="$265.00", lot="Leachate analysis"},
+    {name="Environmental Protection Lab.", amount="$290.00", lot="Leachate analysis"},
+    {name="En Tech", amount="$260.00", status="non_compliant", lot="Leachate analysis"},
+    {name="Ortech International", amount="$417.00", lot="Leachate analysis"},
+    {name="TSL Environmental Labs. Inc.", amount="$196.00", lot="Leachate analysis"},
+    {name="XRAL Environmental", amount="$330.00", lot="Leachate analysis"},
+    {name="Barringer Laboratories", amount="$577.50", lot="Bulk chemical analysis, rush"},
+    {name="Beak Environmental", amount="$400.00", lot="Bulk chemical analysis, rush"},
+    {name="EAG Analytical Services", amount="$500.00", lot="Bulk chemical analysis, rush"},
+    {name="Enviroclean", amount="$480.00", lot="Bulk chemical analysis, rush"},
+    {name="Environmental Protection Lab.", amount="$450.00", lot="Bulk chemical analysis, rush"},
+    {name="En Tech", amount="$300.00", status="non_compliant", lot="Bulk chemical analysis, rush"},
+    {name="Ortech International", amount="$600.00", lot="Bulk chemical analysis, rush"},
+    {name="TSL Environmental Labs. Inc.", amount="$312.00", lot="Bulk chemical analysis, rush"},
+    {name="XRAL Environmental", amount="$450.00", lot="Bulk chemical analysis, rush"},
+]
+
+# Resolution 61, p. 59. Six offers from eleven invitations. Beak met conditions. Preserve the
+# forty-cent difference between T p. 9 and the approved amount. Only Barringer quoted before
+# GST.
+[items.RMS91-03]
+document = "211754"
+bid_document = "211762"
+date = "1991-04-19"
+title = "Waterfront Monitoring Program – laboratory analytical services"
+award = ["Beak Environmental Ltd.", "$37,814.00"]
+stage = "Tender opening"
+header = "Tender (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Barringer Laboratories", amount="$58,200.00", header="Tender (plus GST)"},
+    {name="Beak Environmental", amount="$37,814.40", status="compliant"},
+    {name="EAG Analytical Services", amount="$61,392.60"},
+    {name="Enviroclean", amount="$37,948.80"},
+    {name="Environmental Protection Laboratories", amount="$53,300.00"},
+    {name="Ortech International", amount="$69,867.00"},
+]
+
+# Resolution 67, p. 67 reports seven replies. Report 2/91, T pp. 10–15 identifies six firms.
+# Keep the printed ED90-03 and each Ambler-Courtney model once with its fuller description. The
+# motion names only Sartor and Susin.
+[items.ED90-03]
+document = "211754"
+bid_document = "211762"
+date = "1991-04-19"
+title = "Heavy construction equipment and operator rental for 1991"
+roster = ["Sartor and Susin Limited"]
+stage = "Tender opening"
+header = "Hourly rate"
+hst_unspecified = true
+bids = [
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="$50.00", lot="Rubber tire backhoe – Case 580 (2-wheel drive)"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="54.00", lot="Rubber tire backhoe – Case 580 (4-wheel drive)"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="11.00", lot="Rubber tire backhoe attachment – Horam Compactor"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="46.00", lot="Rubber tire backhoe attachment – Hydraulic Breaker"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="80.00", lot="Track backhoe – Komatsu 220"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="80.00", lot="Track backhoe – Hitachi VH09"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="45.00", lot="Track backhoe attachment – 5″ Air Hammer"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="55.00", lot="Dozer – Dresser TD7G"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="55.00", lot="Dozer – Case 450B"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="75.00", lot="Dozer – CAT D6"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="65.00", lot="Dozer – Case 850"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="75.00", lot="Track loader – Case 1455"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="75.00", lot="Rubber-tire loader – Volvo 4400"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="70.00", lot="Rubber-tire loader – Case 1150B"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="55.00", lot="Compactor – Case 602B"},
+    {name="MARK O’CONNOR DISPOSAL DEMOLITION LTD.", amount="47.00", lot="Tandem truck – Mack DM 6885"},
+    {name="AURALD ENTERPRISES LIMITED", amount="$56.00", lot="Rubber tire backhoe – JD310C-4WD"},
+    {name="AURALD ENTERPRISES LIMITED", amount="54.00", lot="Rubber tire backhoe – JD310A"},
+    {name="AURALD ENTERPRISES LIMITED", amount="56.00", lot="Crawler/loader – JD455G"},
+    {name="AURALD ENTERPRISES LIMITED", amount="80.00", lot="Crawler/loader – JD755G"},
+    {name="AURALD ENTERPRISES LIMITED", amount="90.00", lot="Crawler/loader – JD855B"},
+    {name="AURALD ENTERPRISES LIMITED", amount="56.00", lot="Crawler blade – JD455G (6 way)"},
+    {name="AURALD ENTERPRISES LIMITED", amount="105.00", lot="Crawler blade – JD850B (6 way)"},
+    {name="AURALD ENTERPRISES LIMITED", amount="95.00", lot="Crawler blade – JD850B (4 way)"},
+    {name="AURALD ENTERPRISES LIMITED", amount="85.00", lot="Excavator – JD690B"},
+    {name="AURALD ENTERPRISES LIMITED", amount="95.00", lot="Excavator – JD790D"},
+    {name="AURALD ENTERPRISES LIMITED", amount="105.00", lot="Excavator – JD792"},
+    {name="AURALD ENTERPRISES LIMITED", amount="45.00", lot="Tandem dump truck – International 18 cu. yd."},
+    {name="AURALD ENTERPRISES LIMITED", amount="45.00", lot="Tandem dump truck – International 16 cu. yd."},
+    {name="AURALD ENTERPRISES LIMITED", amount="65.00", lot="Compactor – Dynopack 66″ sheepfoot"},
+    {name="AURALD ENTERPRISES LIMITED", amount="85.00", lot="Compactor – Dynopack 85″ sheepfoot"},
+    {name="AURALD ENTERPRISES LIMITED", amount="65.00", lot="Compactor – Bomag"},
+    {name="AMBLER-COURTNEY LIMITED", amount="60.00", lot="Backhoe – JD310 RT loader/hoe"},
+    {name="AMBLER-COURTNEY LIMITED", amount="65.00", lot="Backhoe – JD510 RT loader/hoe"},
+    {name="AMBLER-COURTNEY LIMITED", amount="85.00", lot="CAT 225 Backhoe, 1¼ c.y."},
+    {name="AMBLER-COURTNEY LIMITED", amount="100.00", lot="CAT 235 Backhoe, 2–2½ c.y."},
+    {name="AMBLER-COURTNEY LIMITED", amount="$58.00", lot="Dozer – D3 (6 way blade)"},
+    {name="AMBLER-COURTNEY LIMITED", amount="61.00", lot="Dozer – D4 (6 way blade)"},
+    {name="AMBLER-COURTNEY LIMITED", amount="72.00", lot="Dozer – D6 (angle blade)"},
+    {name="AMBLER-COURTNEY LIMITED", amount="85.00", lot="Dozer – D6 LGP (s.t. blade)"},
+    {name="AMBLER-COURTNEY LIMITED", amount="78.00", lot="Dozer – D6H 165 (h.p. s.t. blade)"},
+    {name="AMBLER-COURTNEY LIMITED", amount="100.00", lot="Dozer – D7 s.t."},
+    {name="AMBLER-COURTNEY LIMITED", amount="125.00", lot="Dozer – D8 s.t."},
+    {name="AMBLER-COURTNEY LIMITED", amount="58.00", lot="Loader – CAT 1T18 bucket/forks, 2 yd."},
+    {name="AMBLER-COURTNEY LIMITED", amount="75.00", lot="Loader – CAT 950 RT, 3½ yd."},
+    {name="AMBLER-COURTNEY LIMITED", amount="80.00", lot="Loader – CAT 966 RT, 4½ yd."},
+    {name="AMBLER-COURTNEY LIMITED", amount="90.00", lot="Loader – Trojan 5500 RT, 5½ yd."},
+    {name="AMBLER-COURTNEY LIMITED", amount="65.00", lot="Loader – CAT 953 Crawler, 3 yd."},
+    {name="AMBLER-COURTNEY LIMITED", amount="80.00", lot="Loader – CAT 977 Crawler, 4 yd."},
+    {name="KAY EQUIPMENT (440630 ONT. INC.)", amount="95.00", lot="CAT D8H"},
+    {name="KAY EQUIPMENT (440630 ONT. INC.)", amount="48.00", lot="INT. 500C"},
+    {name="KAY EQUIPMENT (440630 ONT. INC.)", amount="56.00", lot="JD 555"},
+    {name="KAY EQUIPMENT (440630 ONT. INC.)", amount="56.00", lot="Case 580B"},
+    {name="KAY EQUIPMENT (440630 ONT. INC.)", amount="75.00", lot="CAT 963"},
+    {name="SARTOR AND SUSIN LIMITED", amount="43.00", lot="580E Ext."},
+    {name="SARTOR AND SUSIN LIMITED", amount="48.50", lot="Loader – 955H CAT"},
+    {name="SARTOR AND SUSIN LIMITED", amount="57.50", lot="Loader – 955L CAT"},
+    {name="SARTOR AND SUSIN LIMITED", amount="67.50", lot="Loader – Fiat FR15"},
+    {name="SARTOR AND SUSIN LIMITED", amount="68.50", lot="Loader – 977L CAT"},
+    {name="SARTOR AND SUSIN LIMITED", amount="56.00", lot="Dozer – D5J CAT"},
+    {name="SARTOR AND SUSIN LIMITED", amount="67.00", lot="Dozer – D6D CAT"},
+    {name="SARTOR AND SUSIN LIMITED", amount="74.00", lot="Dozer – D7G CAT"},
+    {name="SARTOR AND SUSIN LIMITED", amount="74.00", lot="Excavator – 225 CAT"},
+    {name="SARTOR AND SUSIN LIMITED", amount="108.00", lot="Excavator – 6644 Koehring"},
+    {name="SARTOR AND SUSIN LIMITED", amount="108.00", lot="Excavator – 235 CAT"},
+    {name="SARTOR AND SUSIN LIMITED", amount="40.00", lot="Tandem Truck"},
+    {name="SARTOR AND SUSIN LIMITED", amount="43.50", lot="Tandem Truck (outside firms – sublease)"},
+    {name="SARTOR AND SUSIN LIMITED", amount="78.00", lot="Truck – Volvo 861"},
+    {name="SARTOR AND SUSIN LIMITED", amount="89.00", lot="Truck – Moxy 6227B"},
+    {name="MICHAEL BROS. EXCAVATING", amount="115.00", lot="CAT 235C"},
+    {name="MICHAEL BROS. EXCAVATING", amount="115.00", lot="CAT 235B"},
+    {name="MICHAEL BROS. EXCAVATING", amount="98.00", lot="CAT D7H"},
+    {name="MICHAEL BROS. EXCAVATING", amount="90.00", lot="CAT D7G"},
+    {name="MICHAEL BROS. EXCAVATING", amount="80.00", lot="CAT D6"},
+    {name="MICHAEL BROS. EXCAVATING", amount="95.00", lot="CAT 973"},
+    {name="MICHAEL BROS. EXCAVATING", amount="85.00", lot="CAT 963"},
+    {name="MICHAEL BROS. EXCAVATING", amount="70.00", lot="CAT 955"},
+    {name="MICHAEL BROS. EXCAVATING", amount="60.00", lot="CAT D4C"},
+    {name="MICHAEL BROS. EXCAVATING", amount="55.00", lot="CASE 580K 4x4"},
+    {name="MICHAEL BROS. EXCAVATING", amount="60.00", lot="INT. TD7G 65 H.P."},
+    {name="MICHAEL BROS. EXCAVATING", amount="60.00", lot="INT. TD7G 60 H.P."},
+    {name="MICHAEL BROS. EXCAVATING", amount="75.00", lot="DYNAPAC CA 25 PD"},
+    {name="MICHAEL BROS. EXCAVATING", amount="45.00", lot="MACK TANDEMS (16)"},
+]
+
+# Resolution 112, p. 69. T p. 17 lists three armour, four tandem and six trailer prices. B p. 56
+# specifies one total including GST for both contracts.
+[items.ED91-05]
+document = "211753"
+bid_document = "211762"
+date = "1991-05-03"
+title = "Kingsbury Crescent erosion control – supply and delivery of quarry stone"
+lot_awards = [
+    {lot="Quarry stone – combined ED91-05 and ED91-06", name="Wiles Transport Company Limited", amount="$165,882"},
+]
+stage = "Tender opening"
+header = "Price/ton"
+hst_unspecified = true
+bids = [
+    {name="Canada Crushed Stone (Steetley Industries)", amount="$33.75", lot="Armour"},
+    {name="Dufferin Aggregates", amount="$25.50", lot="Armour"},
+    {name="Wiles Transport Co. Ltd.", amount="$22.50", lot="Armour"},
+    {name="Dufferin Aggregates", amount="$19.50", lot="RipRap, Tdm", header="Price/Tn/Tdm"},
+    {name="Nelson Aggregate Co.", amount="$21.50", lot="RipRap, Tdm", header="Price/Tn/Tdm"},
+    {name="Standard Aggregate Inc.", amount="$24.25", lot="RipRap, Tdm", header="Price/Tn/Tdm"},
+    {name="United Aggregates", amount="$22.10", lot="RipRap, Tdm", header="Price/Tn/Tdm"},
+    {name="Canada Crushed Stone (Steetley Industries)", amount="$20.50", lot="RipRap, Trail", header="Price/Tn/Trail"},
+    {name="Dufferin Aggregates", amount="$19.33", lot="RipRap, Trail", header="Price/Tn/Trail"},
+    {name="Nelson Aggregate Co.", amount="$17.00", lot="RipRap, Trail", header="Price/Tn/Trail"},
+    {name="Standard Aggregate Inc.", amount="$22.25", lot="RipRap, Trail", header="Price/Tn/Trail"},
+    {name="United Aggregates", amount="$20.10", lot="RipRap, Trail", header="Price/Tn/Trail"},
+    {name="Wiles Transport Co. Ltd.", amount="$15.40", lot="RipRap, Trail", header="Price/Tn/Trail"},
+]
+
+# Report 3B/91, p. 18. Canada Crushed Stone’s armour price differs from the Kingsbury rate.
+# Combined decision under ED91-05.
+[items.ED91-06]
+document = "211762"
+title = "Guildwood Parkway erosion control – quarry stone, joint approval with ED91-05"
+stage = "Tender opening"
+header = "Price/ton"
+hst_unspecified = true
+bids = [
+    {name="Canada Crushed Stone (Steetley Industries)", amount="$34.75", lot="Armour"},
+    {name="Dufferin Aggregates", amount="$25.50", lot="Armour"},
+    {name="Wiles Transport Co. Ltd.", amount="$22.50", lot="Armour"},
+    {name="Dufferin Aggregates", amount="$19.50", lot="RipRap, Tdm", header="Price/Tn/Tdm"},
+    {name="Nelson Aggregate Co.", amount="$21.50", lot="RipRap, Tdm", header="Price/Tn/Tdm"},
+    {name="Standard Aggregate Inc.", amount="$24.25", lot="RipRap, Tdm", header="Price/Tn/Tdm"},
+    {name="United Aggregates", amount="$22.10", lot="RipRap, Tdm", header="Price/Tn/Tdm"},
+    {name="Canada Crushed Stone (Steetley Industries)", amount="$20.50", lot="RipRap, Trail", header="Price/Tn/Trail"},
+    {name="Dufferin Aggregates", amount="$19.33", lot="RipRap, Trail", header="Price/Tn/Trail"},
+    {name="Nelson Aggregate Co.", amount="$17.00", lot="RipRap, Trail", header="Price/Tn/Trail"},
+    {name="Standard Aggregate Inc.", amount="$22.25", lot="RipRap, Trail", header="Price/Tn/Trail"},
+    {name="United Aggregates", amount="$20.10", lot="RipRap, Trail", header="Price/Tn/Trail"},
+    {name="Wiles Transport Co. Ltd.", amount="$15.40", lot="RipRap, Trail", header="Price/Tn/Trail"},
+]
+
+# Resolution 60, p. 58. T p. 19 lists eleven prices. The consultant proposed rejecting Rhucon
+# because of the missing allowance. The motion accepted the original total including it.
+[items.ED91-01]
+document = "211754"
+bid_document = "211762"
+date = "1991-04-19"
+title = "Bluffers Park – concrete encased duct bank construction and cabling, Phase 2"
+lot_awards = [
+    {lot="Including $25,000 contingency", name="Rhucon (1988) Inc.", amount="$94,023.80"},
+]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="B.G. High Voltage", amount="$104,784.25"},
+    {name="Black & McDonald", amount="$124,908.50"},
+    {name="Blackburn Utility", amount="$99,224.84"},
+    {name="Con-Elco Underground Utility Cont.", amount="$116,700.07"},
+    {name="Kelmar Utility Cont.", amount="$120,601.90"},
+    {name="Leslie & Palmer", amount="$132,910.00"},
+    {name="Pearl & Russell Ltd.", amount="$150,540.30"},
+    {name="Pipe-On Constrn. Ltd.", amount="$123,215.70"},
+    {name="Ron Robinson Ltd.", amount="$111,760.34"},
+    {name="Rhucon (1988)", amount="$94,023.80"},
+    {name="Trans Power Utility Inc.", amount="$98,325.38"},
+]
+
+# Resolution 81, p. 81. T p. 21 lists one compliant offer and three firms unable to quote.
+[items.FOD91-09]
+document = "211754"
+bid_document = "211762"
+date = "1991-05-10"
+title = "Tractor mounted hydraulic gang reel mower"
+award = ["G.C. Duke Equipment Ltd.", "$40,135"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="G.C. Duke Equipment Ltd.", amount="$40,135.00", status="compliant"},
+]
+
+# Resolution 165, pp. 99–100. T p. 23 lists two options. T p. 24 adds itemized prices. Exclude
+# the starred Authority estimates and totals incorporating them, explained at B p. 126. Preserve
+# the different spellings of Vern and Verne. The approval covers construction including taxes.
+[items.PS91-1]
+document = "211753"
+bid_document = "211762"
+date = "1991-07-26"
+title = "Claireville Conservation Field Centre – construction"
+award = ["Verne Leonard Company (1987) Limited", "$256,604"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Central Ontario Inc.", amount="$159,558.53", lot="Option A"},
+    {name="Confederation Log Homes", amount="$238,131.95", lot="Option A"},
+    {name="Four Seasons Log Homes", amount="$253,300.00", lot="Option A"},
+    {name="Lindal Cedar Homes", amount="$438,550.00", lot="Option A"},
+    {name="Linwood Homes", amount="$198,217.00", lot="Option A"},
+    {name="Ron Wilson Construction", amount="$154,294.00", lot="Option A"},
+    {name="Rutherford Contracting", amount="$157,612.00", lot="Option A"},
+    {name="Upper Canada Post & Beam", amount="$222,500.00", lot="Option A"},
+    {name="Vern Leonard", amount="$182,880.00", lot="Option A"},
+    {name="Confederation Log Homes", amount="$160,249.25", lot="Option B"},
+    {name="Four Seasons Log Homes", amount="$196,500.00", lot="Option B"},
+    {name="Lindal Cedar Homes", amount="$374,395.00", lot="Option B"},
+    {name="Linwood Homes", amount="$158,270.00", lot="Option B"},
+    {name="Ron Wilson Construction", amount="$106,871.60", lot="Option B"},
+    {name="Rutherford Contracting", amount="$121,380.00", lot="Option B"},
+    {name="Upper Canada Post & Beam", amount="$165,800.00", lot="Option B"},
+    {name="Vern Leonard", amount="$155,173.00", lot="Option B"},
+    {name="Verne Leonard", amount="$30,250.", lot="Foundation", stage="Tender submissions", header="Additional component"},
+    {name="Verne Leonard", amount="$23,144.", lot="Interior services", stage="Tender submissions", header="Additional component"},
+    {name="Verne Leonard", amount="$20,330.", lot="Interior finish", stage="Tender submissions", header="Additional component"},
+    {name="Rutherford Contr.", amount="$81,860.", lot="Foundation", stage="Tender submissions", header="Additional component"},
+    {name="Ron Wilson Constr.", amount="$58,261.", lot="Foundation", stage="Tender submissions", header="Additional component"},
+    {name="Ron Wilson Constr.", amount="$56,132.", lot="Interior finish", stage="Tender submissions", header="Additional component"},
+    {name="Central Ont. Inc.", amount="$44,976.", lot="Foundation", stage="Tender submissions", header="Additional component"},
+    {name="Central Ont. Inc.", amount="$18,682.", lot="Interior services", stage="Tender submissions", header="Additional component"},
+    {name="Central Ont. Inc.", amount="$68,940.", lot="Interior finish", stage="Tender submissions", header="Additional component"},
+    {name="Lindal Cedar Homes", amount="$10,379.", lot="Interior finish", stage="Tender submissions", header="Additional component"},
+]
+
+# Resolution 160, p. 151. T p. 26 lists only B for Wilson’s flat roof sections despite the
+# reference to A in the rationale. Use the opening labels. Keep a single approval for all work
+# including taxes.
+[items.FOD91-36]
+document = "211754"
+bid_document = "211762"
+date = "1991-08-02"
+title = "Kortright Centre for Conservation – Visitor’s Centre roofing renovations"
+award = ["Ron Wilson Construction", "$52,350.85"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="John Seeback & Sons Ltd.", amount="$25,298.00", lot="Flat roof A (i)"},
+    {name="John Seeback & Sons Ltd.", amount="35,200.00", lot="Flat roof B (i)"},
+    {name="John Seeback & Sons Ltd.", amount="33,680.00", lot="Sloped roof west and north B"},
+    {name="Orillia Steel Roofing", amount="8,640.25", lot="Flat roof A (i) and (ii)"},
+    {name="Orillia Steel Roofing", amount="12,127.38", lot="Flat roof A (iii)"},
+    {name="Orillia Steel Roofing", amount="11,071.29", lot="Flat roof B (i) and (ii)"},
+    {name="Orillia Steel Roofing", amount="16,014.69", lot="Flat roof B (iii)"},
+    {name="Orillia Steel Roofing", amount="13,649.52", lot="Sloped roof west A"},
+    {name="Orillia Steel Roofing", amount="19,516.72", lot="Sloped roof west B"},
+    {name="Orillia Steel Roofing", amount="13,649.52", lot="Sloped roof north A"},
+    {name="Orillia Steel Roofing", amount="19,516.72", lot="Sloped roof north B"},
+    {name="Ron Wilson Construction", amount="4,254.25", status="compliant", lot="Flat roof B (i)"},
+    {name="Ron Wilson Construction", amount="4,254.25", status="compliant", lot="Flat roof B (ii)"},
+    {name="Ron Wilson Construction", amount="26,442.75", status="compliant", lot="Flat roof B (iii)"},
+    {name="Ron Wilson Construction", amount="7,316.75", status="compliant", lot="Sloped roof west A"},
+    {name="Ron Wilson Construction", amount="8,699.80", status="compliant", lot="Sloped roof west B"},
+    {name="Ron Wilson Construction", amount="7,316.75", status="compliant", lot="Sloped roof north A"},
+    {name="Ron Wilson Construction", amount="8,699.80", status="compliant", lot="Sloped roof north B"},
+    {name="Rutherford Contracting", amount="23,106.28", lot="Flat roof A (i)"},
+    {name="Rutherford Contracting", amount="23,106.28", lot="Flat roof A (ii)"},
+    {name="Rutherford Contracting", amount="39,944.34", lot="Flat roof A (iii)"},
+    {name="Rutherford Contracting", amount="22,980.80", lot="Flat roof B (i)"},
+    {name="Rutherford Contracting", amount="22,982.80", lot="Flat roof B (ii)"},
+    {name="Rutherford Contracting", amount="38,270.44", lot="Flat roof B (iii)"},
+    {name="Rutherford Contracting", amount="16,270.46", lot="Sloped roof west A"},
+    {name="Rutherford Contracting", amount="17,951.40", lot="Sloped roof west B"},
+    {name="Rutherford Contracting", amount="16,266.00", lot="Sloped roof north A"},
+    {name="Rutherford Contracting", amount="17,947.00", lot="Sloped roof north B"},
+]
+
+# Resolution 161, p. 152. T p. 27 gives rates. A quarry inspection informed the choice for
+# armour. The approval covers both stone types excluding GST.
+[items.ED91-10]
+document = "211754"
+bid_document = "211762"
+date = "1991-08-02"
+title = "Colonel Samuel Smith Park – quarry stone"
+award = ["Nelson Aggregate Co.", "$63,380"]
+stage = "Tender opening"
+header = "Per metric tonne"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="17.50", lot="Rip rap, tandem"},
+    {name="United Aggregates", amount="17.40", lot="Rip rap, tandem"},
+    {name="Nelson Aggregates", amount="14.50", lot="Rip rap, tandem"},
+    {name="Steetley Ind.", amount="$19.00", lot="Rip rap, trailer"},
+    {name="Dufferin Aggregates", amount="15.36", lot="Rip rap, trailer"},
+    {name="United Aggregates", amount="15.45", lot="Rip rap, trailer"},
+    {name="Nelson Aggregates", amount="12.85", lot="Rip rap, trailer"},
+    {name="Wiles Transport", amount="15.20", lot="Rip rap, trailer"},
+    {name="Steetley Ind.", amount="$32.00", lot="Armour"},
+    {name="Dufferin Aggregates", amount="20.00", lot="Armour"},
+    {name="Nelson Aggregates", amount="18.95", lot="Armour"},
+    {name="Wiles Transport", amount="17.50", lot="Armour"},
+]
+
+# Resolution 164, p. 161. Report 7/91 is absent between T pp. 27 and 28. This is the only named
+# quote in the Executive’s account of a prior staff award.
+[items.FOD91-37]
+document = "211754"
+award_date_unreported = true
+title = "Case 265 offset tractor and cultivator"
+award = ["Chas. Richards & Sons Ltd.", "$20,412.50"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Chas. Richards & Sons Ltd.", amount="$20,412.50", status="compliant"},
+]
+
+# Resolution 202, p. 117. Use the identifier in the motion. T pp. 28–29 use a slash. The
+# consultant found all three submissions in order.
+[items.ED91-11]
+document = "211753"
+bid_document = "211762"
+date = "1991-09-06"
+title = "Tyndall Nursing Home flood control structure, Mississauga"
+award = ["Emico Contracting Inc.", "$126,432.00"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="EMICO Contracting", amount="$126,432.00", status="compliant"},
+    {name="Rocky River Construction", amount="$161,017.95", status="compliant"},
+    {name="G.C. Romano", amount="$130,501.48", status="compliant"},
+]
+
+# Report 9/91, pp. 30–31. Internorth could not quote. All prices exceeded the available budget.
+# The revised scope is PS91-5A.
+[items.PS91-5]
+document = "211762"
+title = "Black Creek Pioneer Village – proposed workshop"
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Braunstein Construction", amount="$84,500.00"},
+    {name="Vern Leonard Co.", amount="$105,103.00"},
+    {name="John Wheelwright Ltd.", amount="$199,191.00"},
+    {name="Ron Wilson Construction", amount="$119,800.00"},
+]
+
+# Resolution 257, p. 264. Report 11/91, T pp. 32–33. Retender without the floor and services,
+# insulation and interior cladding. Roxson offered two designs.
+[items.PS91-5A]
+document = "211754"
+bid_document = "211762"
+date = "1991-11-15"
+title = "Black Creek Pioneer Village – basic shell of the workshop, retender of PS91-5"
+award = ["Braunstein Construction", "$61,601.17"]
+stage = "Tender opening"
+header = "Tender (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Braunstein Construction", amount="$61,601.17"},
+    {name="Verne Leonard Co.", amount="73,918.00"},
+    {name="Roxson Contractors", amount="74,098.00", lot="Wood frame, metal clad"},
+    {name="Roxson Contractors", amount="84,000.00", lot="Steel frame, metal clad"},
+    {name="Ron Wilson Construction", amount="83,600.00"},
+]
+
+# Report 10A/91 on T p. 35. Resolution 243, A p. 144 authorizes the original amount. Resolution
+# 42, E pp. 32–33 increases the contract total. No explicit net change. Resolution 76, E p. 58
+# reverses smokestack retention without stating another amount.
+[items."DEMOLITION 7/91"]
+document = "212499"
+bid_document = "211762"
+award_document = "211753"
+date = "1991-11-29"
+title = "Demolition of the former Domtar plant, East York"
+award = ["Vic Priestly Contracting Ltd.", "$198,806.00"]
+change = {date="1992-04-10", lot="Additional asbestos removal and smokestack work, revised total $240,469.66", name="Vic Priestly Contracting Limited"}
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Delsan Demolition Limited", amount="$209,195.00"},
+    {name="Vic Priestly Contracting Ltd.", amount="$198,806.00"},
+    {name="Greenspoon Bros. Limited", amount="$206,510.00"},
+    {name="Teperman & Sons Inc.", amount="$341,998.75"},
+]
+
+# Resolution 244, pp. 145–146. T p. 36 lists five bids and a decline from Dell. Unit costs
+# unreported. The $40,000 divisional spending estimate includes possible software purchases.
+[items."LAN-01/91"]
+document = "211753"
+bid_document = "211762"
+date = "1991-11-29"
+title = "Micro computer hardware and local area networking system"
+roster = ["Dynasty Computers"]
+stage = "Tender opening"
+header = "Unit costs, prices unreported"
+hst_unspecified = true
+bids = [
+    {name="Hamilton Computer Sales and Rentals"},
+    {name="Architech Micro Systems"},
+    {name="Compugen Systems Ltd."},
+    {name="Dynasty Computers and Supplies", status="compliant"},
+    {name="Business World/Primax"},
+]
+
+# Resolution 312, pp. 310–311 (printed B311–312). T p. 39. Prior staff award including trade-in,
+# after correction of tax calculations.
+[items.FOD92-01]
+document = "211754"
+bid_document = "211762"
+award_date_unreported = true
+title = "One-ton stake truck, replacing vehicle 15"
+award = ["King City Motor Products Ltd.", "$22,705.18"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="GMC Truck Centre", amount="$25,794.40"},
+    {name="King City Motors", amount="$22,702.73", status="compliant"},
+    {name="Northtown Ford", amount="$26,356.70"},
+    {name="Wilson Niblett", amount="$26,003.05"},
+]
+
+# Resolution 312, pp. 310–311 (printed B311–312). T p. 39. Prior staff award including trade-in,
+# after correction of tax calculations.
+[items.FOD92-02]
+document = "211754"
+bid_document = "211762"
+award_date_unreported = true
+title = "Four-door sedan, replacing vehicle 28"
+award = ["Northtown Ford Sales", "$14,271.72"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="King City Motors", amount="$14,752.45"},
+    {name="Northtown Ford Sales", amount="$13,844.47", status="compliant"},
+]
+
+# Resolution 312, pp. 310–311 (printed B311–312). T p. 39. Prior staff award including trade-in,
+# after correction of tax calculations.
+[items.FOD92-03]
+document = "211754"
+bid_document = "211762"
+award_date_unreported = true
+title = "Half-ton 4 × 4 pickup, replacing vehicle 33"
+award = ["Northtown Ford Sales", "$18,995.83"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Airport Chev City", amount="$21,648.75"},
+    {name="GMC Truck Centre", amount="$20,309.00"},
+    {name="King City Motors", amount="$19,898.95"},
+    {name="Northtown Ford Sales", amount="$18,831.93", status="compliant"},
+    {name="Wilson-Niblett", amount="$20,227.75"},
+]
+
+# Resolution 312, pp. 310–311 (printed B311–312). T p. 40. Prior staff award including trade-in,
+# after correction of tax calculations.
+[items.FOD92-04]
+document = "211754"
+bid_document = "211762"
+award_date_unreported = true
+title = "Service van, replacing vehicle 38"
+award = ["Airport Chev City", "$11,907.50"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Airport Chev City", amount="$11,902.50", status="compliant"},
+    {name="GMC Truck Centre", amount="$15,009.80"},
+    {name="King City Motors", amount="$11,963.82"},
+    {name="Northtown Ford", amount="$16,545.63"},
+    {name="Wilson-Niblett", amount="$12,710.20"},
+]
+
+# Resolution 312, pp. 310–311 (printed B311–312). T p. 40. Committee award. GMC failed on tires
+# and King City on rear weight and stabilizer bar.
+[items.FOD92-05]
+document = "211754"
+bid_document = "211762"
+date = "1992-02-07"
+title = "Three-quarter-ton pickup, replacing vehicle 21"
+award = ["Wilson-Niblett Motors Ltd.", "$20,518.70"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Airport Chev City", amount="$21,303.75"},
+    {name="GMC Truck Centre", amount="$20,154.90", status="non_compliant"},
+    {name="King City Motors", amount="$19,533.96", status="non_compliant"},
+    {name="Northtown Ford Sales", amount="$21,520.35"},
+    {name="Wilson-Niblett", amount="$20,518.70", status="compliant"},
+]
+
+# Resolution 312, pp. 310–311 (printed B311–312). T p. 40. Prior staff award including trade-in,
+# after correction of tax calculations.
+[items.FOD92-06]
+document = "211754"
+bid_document = "211762"
+award_date_unreported = true
+title = "Four-door sedan, replacing vehicle 50"
+award = ["King City Motor Products Ltd.", "$11,578.00"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="King City Motors", amount="$11,576.25", status="compliant"},
+    {name="Northtown Ford", amount="$14,009.04"},
+    {name="Wilson-Niblett", amount="$13,280.60"},
+]
+
+# Resolution 17, N p. 7. Report 13/91 absent from T. Only the winning quotation is identified.
+[items.FOD92-08]
+document = "212502"
+date = "1992-02-21"
+title = "Two agricultural tractors with snowploughs"
+award = ["Schomberg Ford Equipment Sales Ltd.", "$57,891.00"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Schomberg Ford Equipment Sales Ltd.", amount="$57,891.00", status="compliant"},
+]
+
+# Resolution 17, N p. 7. Report 13/91 absent from T. Only the winning quotation is identified.
+[items.FOD92-09]
+document = "212502"
+date = "1992-02-21"
+title = "One agricultural tractor"
+award = ["Charles Richards & Sons Ltd.", "$26,248.75"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Charles Richards & Sons Ltd.", amount="$26,248.75", status="compliant"},
+]
+
+# Resolution 17, N p. 7. Report 13/91 absent from T. A second, lower, price from the same vendor
+# is unreported.
+[items.FOD92-10]
+document = "212502"
+date = "1992-02-21"
+title = "Compact tractor with loader and rear blade"
+award = ["Edwards Equipment Sales Ltd.", "$24,668.00"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Edwards Equipment Sales Ltd.", lot="Former rental unit"},
+    {name="Edwards Equipment Sales Ltd.", amount="$24,668.00", status="compliant", lot="Selected unit"},
+]
+
+# Resolution 17, N p. 7. Report 13/91 absent from T. The Authority reports a prior staff award.
+[items.FOD92-11]
+document = "212502"
+award_date_unreported = true
+title = "Four-wheel drive rider tractor with outfront mower"
+award = ["Nobleton Farm Service", "$20,240.00"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Nobleton Farm Service", amount="$20,240.00", status="compliant"},
+]
+
+# Resolution 63, pp. 61–62. Status report confirms quotations for demolition and equipment sale,
+# and an existing arrangement with Greenspoon. No dates, separate quoted figures or other
+# respondents reported.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211754&dbid=0#page=61"]
+document = "211754"
+award_date_unreported = true
+title = "Polyresins Inc. property – demolition and sale of equipment"
+award = ["Greenspoon Bros. Limited", "no cost to the Authority"]
+
+# Resolution 98, pp. 92–94. Three proposals excluding meter rentals. Resolution 142, A p. 84
+# approves the estimate for 1991 only. The 1992 phase requires separate provincial funding.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211754&dbid=0#page=92"]
+document = "211754"
+award_document = "211753"
+date = "1991-06-14"
+title = "East Point Park – circulation and water quality study"
+lot_awards = [
+    {lot="Phase I, 1991 field investigation", name="Gore and Storrie Limited", amount="$107,974"},
+]
+stage = "Proposal submissions"
+header = "Proposal excluding current and flow meter rentals"
+hst_unspecified = true
+bids = [
+    {name="Gore and Storrie Limited", amount="$96,107", status="compliant"},
+    {name="Marshall Macklin Monaghan", amount="113,027"},
+    {name="Geomatics International", amount="134,950"},
+]
+
+# Resolution 105, pp. 98–99. Lowest quotations by location including recycling. Separate Albion
+# Hills C.A. and F.C. The $81,000 estimate is for all eighteen sites.
+[items.FOD91-26]
+document = "211754"
+date = "1991-05-31"
+title = "Waste management contracts, June 1, 1991 to May 31, 1992"
+lot_awards = [
+    {lot="Albion Hills C.A.", name="Sanderson & Sons Ltd."},
+    {lot="Albion Hills F.C.", name="Sanderson & Sons Ltd."},
+    {lot="Glen Haffy C.A.", name="Sanderson & Sons Ltd."},
+    {lot="Boyd F.C.", name="Sanderson & Sons Ltd."},
+    {lot="Central Services", name="Sanderson & Sons Ltd."},
+    {lot="Conservation Services", name="Sanderson & Sons Ltd."},
+    {lot="Kortright Centre", name="Sanderson & Sons Ltd."},
+    {lot="Lake St. George F.C.", name="Sanderson & Sons Ltd."},
+    {lot="Bruce’s Mill C.A.", name="Sanderson & Sons Ltd."},
+    {lot="Greenwood C.A.", name="Sanderson & Sons Ltd."},
+    {lot="Claremont F.C.", name="Sanderson & Sons Ltd."},
+    {lot="Boyd C.A.", name="Laidlaw Waste Systems"},
+    {lot="Heart Lake C.A.", name="Laidlaw Waste Systems"},
+    {lot="Indian Line Campground", name="Laidlaw Waste Systems"},
+    {lot="BCPV Food Services", name="Laidlaw Waste Systems"},
+    {lot="BCPV Maintenance", name="Laidlaw Waste Systems"},
+    {lot="Head Office", name="Laidlaw Waste Systems"},
+    {lot="Petticoat Creek C.A.", name="Browning-Ferris Industries"},
+]
+stage = "Quotation submissions"
+header = "Quotation by site, cost per lift and applicable landfill charges"
+hst_unspecified = true
+bids = [
+    {name="Sanderson & Sons Ltd.", lot="Albion Hills C.A."},
+    {name="Sanderson & Sons Ltd.", lot="Albion Hills F.C."},
+    {name="Sanderson & Sons Ltd.", lot="Glen Haffy C.A."},
+    {name="Sanderson & Sons Ltd.", lot="Boyd F.C."},
+    {name="Sanderson & Sons Ltd.", lot="Central Services"},
+    {name="Sanderson & Sons Ltd.", lot="Conservation Services"},
+    {name="Sanderson & Sons Ltd.", lot="Kortright Centre"},
+    {name="Sanderson & Sons Ltd.", lot="Lake St. George F.C."},
+    {name="Sanderson & Sons Ltd.", lot="Bruce’s Mill C.A."},
+    {name="Sanderson & Sons Ltd.", lot="Greenwood C.A."},
+    {name="Sanderson & Sons Ltd.", lot="Claremont F.C."},
+    {name="Laidlaw Waste Systems", lot="Boyd C.A."},
+    {name="Laidlaw Waste Systems", lot="Heart Lake C.A."},
+    {name="Laidlaw Waste Systems", lot="Indian Line Campground"},
+    {name="Laidlaw Waste Systems", lot="BCPV Food Services"},
+    {name="Laidlaw Waste Systems", lot="BCPV Maintenance"},
+    {name="Laidlaw Waste Systems", lot="Head Office"},
+    {name="Browning-Ferris Industries", lot="Petticoat Creek C.A."},
+]
+
+# Resolutions 214–215, pp. 208–209. August 28 is the submission date. The first two proposals
+# charge extra for sampling. The motion names only Natural Environmental Recovery and covers the
+# study.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211754&dbid=0#page=208"]
+document = "211754"
+date = "1991-10-04"
+title = "Domtar and Polyresins site – treatability study"
+award = ["Natural Environmental Recovery Inc.", "$35,000.00"]
+stage = "Proposal submissions"
+header = "Fee including GST, additional sampling extra"
+hst_unspecified = true
+bids = [
+    {name="Intera Kenting", amount="$32,040.35"},
+    {name="Raven Beck Environmental Ltd. and Beak Consultants Ltd.", amount="$33,095.00"},
+    {name="Natural Environmental Recovery Inc. and Trow, Dames and Moore", amount="$35,000.00", header="Upset limit excluding GST"},
+]
+
+# Resolution 216, p. 210. The quotation table and motion both give $6,259.50 despite $6,259.00
+# in the narrative.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211754&dbid=0#page=210"]
+document = "211754"
+date = "1991-10-04"
+title = "Waterfront Monitoring Program – diving reconnaissance surveys"
+award = ["Integrated Explorations Limited", "$6,259.50"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Tarandus Associates Ltd.", amount="$7,784.60"},
+    {name="Integrated Explorations Ltd.", amount="$6,259.50"},
+    {name="Aquatic Sciences", amount="$9,426.00"},
+    {name="Gore & Storrie", amount="$7,757.50"},
+]
+
+# Resolution 217, p. 211. MacLaren Plansearch and Benthic Taxonomic Services made no
+# submissions. The review names BII Consulting, the motion BII Consultants Limited.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211754&dbid=0#page=211"]
+document = "211754"
+date = "1991-10-04"
+title = "Waterfront Monitoring Program – benthic invertebrate taxonomic identification"
+award = ["BII Consultants Limited", "$11,692.43"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Tarandus Associates Ltd.", amount="$14,766.00"},
+    {name="Integrated Explorations Ltd.", amount="$16,852.50"},
+    {name="Beak Consultants", amount="$22,470.50"},
+    {name="BII Consulting", amount="$11,692.43"},
+]
+
+# Resolution 235, pp. 234–235. Three of six firms quoted. Exclude the $55,000 budget and
+# nonresponses. The approval specifies the road and parking lot.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211754&dbid=0#page=234"]
+document = "211754"
+date = "1991-10-25"
+title = "Boyd Conservation Area, William T. Foster Woods – paving the road, parking lot and foot path"
+lot_awards = [
+    {lot="Entrance road and parking lot, subject to approval of the City of Vaughan", name="Mopal Construction", amount="$40,365"},
+]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Mopal Construction", amount="$40,365.00"},
+    {name="Sartor & Susin", amount="$52,068.80"},
+    {name="Cedar Hill Paving", amount="$56,943.81"},
+]
+
+# Resolution 254, pp. 260–261. Both lower proposals are $24,000. The motion names Marshall
+# Macklin Monaghan at a ceiling before taxes.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211754&dbid=0#page=260"]
+document = "211754"
+date = "1991-11-15"
+title = "Don River Watershed Study, Phase I – hydrology and hydraulics update"
+award = ["Marshall Macklin Monaghan Limited", "$24,875.00"]
+stage = "Proposal submissions"
+header = "Fee"
+hst_unspecified = true
+bids = [
+    {name="Paragon Engineering Ltd.", amount="$24,000"},
+    {name="Totten Sims Hubicki Ltd.", amount="$24,000"},
+    {name="Marshall Macklin Monaghan Ltd.", amount="$24,875"},
+]
+
+# Resolution 255, pp. 261–262. Seven proposals including two teams. Phase funding of $20,000 and
+# $29,600 supports one contract covering both phases.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211754&dbid=0#page=261"]
+document = "211754"
+date = "1991-11-15"
+title = "Don Watershed Strategy – State of the Ecosystem Report"
+award = ["Ecologistics Limited, in association with Paragon Engineering Limited", "$49,600.00"]
+stage = "Proposal submissions"
+header = "Project cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Beak Consultants Limited in association with Aqua Four Engineering Ltd., Geomatics International Inc., Don Weatherbe Associates", amount="$50,000.00"},
+    {name="Cumming Cockburn Limited", amount="$49,500.00"},
+    {name="Gartner Lee Limited", amount="$57,370.00"},
+    {name="Gore and Storrie Limited", amount="$99,425.00"},
+    {name="M.M. Dillon Limited", amount="$50,000.00"},
+    {name="Ecologistics Limited in association with Paragon Engineering Limited", amount="$49,600.00"},
+    {name="Proctor and Redfern Limited", amount="$142,900.00"},
+]
+
+# Resolution 159, pp. 149–150. Five firms invited and four responses. Only Gartner Lee is
+# identified as a bidder. Resolution 272, p. 278 approves another $6,000 excluding GST. Do not
+# add the $23,500 revised total.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211754&dbid=0#page=149"]
+document = "211754"
+date = "1991-08-02"
+title = "Guidance document for the preparation of sub-watershed master plans"
+award = ["Gartner Lee Limited", "$17,500.00"]
+change = {date="1991-12-13", lot="Additional payment for preparation of the guidance document", amount="$6,000.00"}
+stage = "Letters of interest"
+header = "Letter of interest, price unreported"
+hst_unspecified = true
+bids = [
+    {name="Gartner Lee Limited"},
+]

@@ -1,0 +1,525 @@
+# City bid prices. Only update suppliers with one reported outcome. Pages count from one.
+
+# Use the rightmost printed total across four districts. Province and Gerrie’s totals reflect arithmetic corrections. The four displayed amounts for Gerrie sum to one cent less.
+[[reports]]
+document = "1202190133"
+odata_id = "14f2c363-082e-4935-8c2b-35d69f1a5609"
+url = "https://www.toronto.ca/legdocs/mmis/2020/gl/bgrd/backgroundfile-146372.pdf"
+sha256 = "babbde07a54438b89e85598ce74f552a19d396875250b744e9205c1359577e7f"
+page = 3
+header = "Evaluated Bid Price Per District After Volume Rebate Discount and Net of Taxes"
+basis = "excluding"
+rows = [
+    ["POWERTRADE ELECTRIC LTD", "$3,965,917.54", "compliant"],
+    ["ROBERTSON ELECTRIC WHOLESALE", "$3,991,345.10", "not_stated"],
+    ["PROVINCE ELECTRIC SUPPLY", "$4,097,390.22", "not_stated"],
+    ["GERRIE ELECTRIC WHOLESALE LIMITED", "$4,371,589.91", "not_stated"],
+]
+
+# The first two prices include arithmetic corrections. The fourth bid failed mandatory requirements.
+[[reports]]
+document = "2492019000"
+odata_id = "e0f06fd1-a50c-4de2-810d-196975eb2314"
+url = "https://www.toronto.ca/legdocs/mmis/2020/ie/bgrd/backgroundfile-141319.pdf"
+sha256 = "3f344425de4ed17bcecfe72f80aa850b52f2a57b101a1debaee299e8ffb0bf99"
+page = 3
+header = "Price including HST and all applicable charges"
+basis = "including"
+rows = [
+    ["Capital Sewer Services Inc.", "$26,272,599", "compliant"],
+    ["Drainstar Contracting Ltd.", "$30,166,317", "compliant"],
+    ["Southland Mole of Canada", "$32,830,800", "compliant"],
+    ["Clean Water Works Inc.", "", "non_compliant"],
+]
+
+# Use the five submissions in Table 3. Page 5 confirms conformance and separately considers 2155392775.
+[[reports]]
+document = "2155284733"
+odata_id = "5a1efc3c-8f79-4016-96f8-4c98e54f114c"
+url = "https://www.toronto.ca/legdocs/mmis/2020/ie/bgrd/backgroundfile-146571.pdf"
+sha256 = "25808012359f8434a9e42962d73afb4200dbfeaf44109cc3b8b472f8342c08b2"
+page = 4
+header = "Price including HST and all applicable charges"
+basis = "including"
+rows = [
+    ["D. Crupi & Sons Limited", "$31,793,940", "compliant"],
+    ["Sanscon Construction Ltd.", "$34,973,512", "compliant"],
+    ["Gazzola Paving Limited", "$37,330,885", "compliant"],
+    ["Brennan Paving & Construction Ltd.", "$39,150,012", "compliant"],
+    ["Coco Paving Inc.", "$40,367,280", "compliant"],
+]
+
+# Table 4 is a separate tender for 20ECS-TI-14LR. All five bids conform.
+# Page 6 explains why Crupi could only win the first tender.
+[[reports.tables]]
+document = "2155392775"
+odata_id = "fe9df2e4-391c-4966-a9ac-a47b69b9b4ec"
+page = 5
+header = "Price including HST and all applicable charges"
+basis = "including"
+rows = [
+    ["D. Crupi & Sons Limited", "$34,365,426", "compliant"],
+    ["Sanscon Construction Ltd.", "$37,179,485", "compliant"],
+    ["A & F Di Carlo Construction Inc.", "$37,817,776", "compliant"],
+    ["Brennan Paving & Construction Ltd.", "$39,861,981", "compliant"],
+    ["Coco Paving Inc.", "$41,983,467", "compliant"],
+]
+
+# Page 6 identifies tender 16-2020. The bid prices exclude contingency. Preserve the four submissions under 2401515363.
+[[reports]]
+document = "2401515363"
+odata_id = "2078fae8-8281-4580-8e91-4b6f4828f8a9"
+url = "https://www.toronto.ca/legdocs/mmis/2020/ie/bgrd/backgroundfile-148333.pdf"
+sha256 = "e85eab8fcd57481ed236a7f6f094f3ac0905bcc29060c9beb23c25df99c25c3e"
+page = 7
+header = "Bid Price including HST *"
+basis = "including"
+rows = [
+    ["Sanscon Construction Ltd.", "$24,583,124", "compliant"],
+    ["CRCE Construction Ltd.", "$32,277,758", "compliant"],
+    ["Midome Construction Services Ltd.", "$37,290,000", "compliant"],
+    ["CRH Canada Group Inc. C.O.B. as Dufferin Construction Company", "$39,816,356", "compliant"],
+]
+
+# Magil’s non-compliant price is printed. Keep Century’s original bid alongside the later discussion of rising commodity costs.
+[[reports]]
+document = "2616795118"
+odata_id = "494f097b-3679-422f-887c-22bc138a968e"
+url = "https://www.toronto.ca/legdocs/mmis/2021/gl/bgrd/backgroundfile-164945.pdf"
+sha256 = "9e528b8f5c15967d99b4160df18bacf67f724a7047bb59afec4e30527095810b"
+page = 4
+header = "Bid Price (Including Contingency, Cash Allowance and Harmonized Sales Tax)"
+basis = "including"
+rows = [
+    ["Century Group Inc.", "$39,146,720.12", "compliant"],
+    ["Magil Construction Ontario Inc.", "$42,532,532.17", "non_compliant"],
+]
+
+# Atlas failed a mandatory requirement. Page 7 describes the evaluation of Aquicon.
+[[reports]]
+document = "3032617265"
+odata_id = "92a265b5-12b5-4dfd-827f-af8551472e0b"
+url = "https://www.toronto.ca/legdocs/mmis/2021/gl/bgrd/backgroundfile-173256.pdf"
+sha256 = "312d276209b1a8bda0003b84ebf458d2b17a71978ef0953ea55b2cddcbc86dd9"
+page = 6
+header = "Bid Price (excluding HST)"
+basis = "excluding"
+rows = [
+    ["Aquicon Construction Co. Ltd.", "$67,228,600*", "compliant"],
+    ["Atlas Constructors Inc.", "$68,880,600**", "non_compliant"],
+    ["Pomerleau Inc.", "$77,529,800", "not_stated"],
+    ["Buttcon Ltd.", "$81,727,028", "not_stated"],
+]
+
+# The two bid prices exclude contingency.
+[[reports]]
+document = "2611519655"
+odata_id = "2652059f-6b22-404d-890f-f31eda6fef72"
+url = "https://www.toronto.ca/legdocs/mmis/2021/ie/bgrd/backgroundfile-159600.pdf"
+sha256 = "e49ebe399b545944a5577eb1d9f93cb3f3c92c047fc836f4f24c42eef447255c"
+page = 6
+header = "Bid Price (including H.S.T.)*"
+basis = "including"
+rows = [
+    ["Alberici Constructors Limited", "$23,740,508", "compliant"],
+    ["Bennett Mechanical Installations (2001) Limited", "$37,382,829", "compliant"],
+]
+
+# Page 7 excludes the contingency allowance from both submissions.
+[[reports]]
+document = "2736063782"
+odata_id = "7c2eb19f-8f55-4629-b13f-32a93867181f"
+url = "https://www.toronto.ca/legdocs/mmis/2021/ie/bgrd/backgroundfile-168619.pdf"
+sha256 = "8e16517a062354e1c1c1a5608fbf5ef8d14e441fff2c89dc6df0dc04ed790f0e"
+page = 6
+header = "Bid Price excluding HST *"
+basis = "excluding"
+rows = [
+    ["Maple Reinders Constructors Limited", "$131,267,530", "compliant"],
+    ["Kenaidan Contracting Limited", "$116,129,607", "compliant"],
+]
+
+# Use all six prices in Table 2. The recommended award includes contingency.
+[[reports]]
+document = "3403799980"
+odata_id = "c47d364c-0034-4890-99e1-f61e0bb0a704"
+url = "https://www.toronto.ca/legdocs/mmis/2022/ie/bgrd/backgroundfile-227904.pdf"
+sha256 = "76ddd65e41525c5dd6b5c0f1a96dbea15c49d0a2f088fe4a79493f3bb1046503"
+page = 10
+header = "Bid Price including HST"
+basis = "including"
+rows = [
+    ["GFL Infrastructure Group Inc.", "$23,278,147.89", "compliant"],
+    ["614128 Ontario Ltd, O/A Trisan", "$24,362,883.50", "compliant"],
+    ["Varcon Construction Corporation", "$25,863,727.81", "compliant"],
+    ["Clearway Construction Inc.", "$29,928,737.04", "compliant"],
+    ["Comer Group Ltd.", "$32,725,178.55", "compliant"],
+    ["Drainstar Contracting Ltd.", "$39,088,993.90", "compliant"],
+]
+
+# All four submissions conformed. The award includes contingency.
+[[reports]]
+document = "3740576765"
+odata_id = "0a2aaebf-6af6-4877-9e02-e4f3eb986dc1"
+url = "https://www.toronto.ca/legdocs/mmis/2023/gg/bgrd/backgroundfile-230803.pdf"
+sha256 = "01ef18ba44b40df0c8301d4b94b85795400bab74f57fc6efa70a9fdb196be530"
+page = 4
+header = "Bid Price Excluding HST and Contingency"
+basis = "excluding"
+rows = [
+    ["D. Crupi and Sons Limited", "$49,370,313.66*", "compliant"],
+    ["1000235737 Ontario Inc.", "$58,176,105.40", "compliant"],
+    ["Four Season Site Development Ltd.", "$58,765,393.40", "compliant"],
+    ["GIP Paving Inc.", "$68,924,848.06", "compliant"],
+]
+
+# The report confirms Dependable met the requirements.
+[[reports]]
+document = "3775384972"
+odata_id = "22918431-2a4c-43ca-ab89-732df89f7619"
+url = "https://www.toronto.ca/legdocs/mmis/2023/gg/bgrd/backgroundfile-235539.pdf"
+sha256 = "3e262601fc29da1cf84dbf1d883c55f71217121b5d86bf4573cb8d9b64295fc5"
+page = 3
+header = "Bid Price (excluding HST)"
+basis = "excluding"
+rows = [
+    ["Dependable Truck and Tank Ltd.", "$33,590,760.00", "compliant"],
+    ["City View Speciality Vehicles", "$34,094,700.00", "not_stated"],
+]
+
+# The three base prices exclude tax. The contract includes contingency.
+[[reports]]
+document = "3754640010"
+odata_id = "279cde13-2131-43ce-b90f-ad559a790813"
+url = "https://www.toronto.ca/legdocs/mmis/2023/gg/bgrd/backgroundfile-235632.pdf"
+sha256 = "adb4a4b07bd148999fdcf230c4f3805a1655874e859bce2f52e92fa099e7a496"
+page = 3
+header = "Bid Price Excluding Harmonized Sales Tax"
+basis = "excluding"
+rows = [
+    ["Bennett Mechanical Installations (2001) Ltd.", "$69,704,700*", "compliant"],
+    ["Alberici Constructors Ltd.", "$75,543,631", "compliant"],
+    ["North America Construction (1993) Ltd.", "$99,900,965", "compliant"],
+]
+
+# Table 2 continues onto page 5. Brennan’s lower price failed mandatory requirements.
+[[reports]]
+document = "3846791801"
+odata_id = "b7bfd7e2-1d85-477d-aecd-6758dfc067d1"
+url = "https://www.toronto.ca/legdocs/mmis/2023/gg/bgrd/backgroundfile-236578.pdf"
+sha256 = "e5488c1aa39ea3f8148267f5475e0da08f938056d6c6b8c831a99450e6b65083"
+page = 4
+header = "Bid Price Excluding Harmonized Sales Tax and Contingency*"
+basis = "excluding"
+rows = [
+    ["Brennan Paving & Construction Limited**", "$24,274,046.53**", "non_compliant"],
+    ["Grascan Construction Limited", "$25,000,000.00", "compliant"],
+    ["Four Seasons Site Development Limited", "$25,690,874.00", "compliant"],
+    ["CRH Canada Group Incorporated C.O.B. as Dufferin Construction Company", "$31,974,581.80", "compliant"],
+    ["Aqua Tech Solutions Incorporated", "$36,457,709.76", "compliant"],
+    ["Sanscon Construction Limited", "$39,744,206.00", "compliant"],
+    ["Frontier Group of Companies Incorporated", "$49,194,002.80", "compliant"],
+]
+
+# Retain the report’s spelling of Four Seasons Sit Development Limited.
+[[reports]]
+document = "3850138283"
+odata_id = "e647d91c-d498-4394-b3f7-14a72e39b378"
+url = "https://www.toronto.ca/legdocs/mmis/2023/gg/bgrd/backgroundfile-236580.pdf"
+sha256 = "26e65bb1ee50c066c7bc45c79dddf649c8b5a61c9d9f57e1ed44e230a5e7a286"
+page = 4
+header = "Bid Price Excluding Harmonized Sales Tax and Contingency"
+basis = "excluding"
+rows = [
+    ["Viola Management Incorporated", "$26,827,325.15", "compliant"],
+    ["D Crupi & Sons", "$29,214,829.80", "compliant"],
+    ["Four Seasons Sit Development Limited", "$32,844,621.40", "compliant"],
+]
+
+# The prices cover eight units before options. The table prints zero for Avery and explicitly finds its bid non-compliant.
+[[reports]]
+document = "4098225992"
+odata_id = "67db5512-86c3-49a1-add2-1559a34f0a6a"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-241679.pdf"
+sha256 = "f1dc65d106e34a41a4f9c1776d5bbb8d940dee8c15d2d03f8587427e52c02a94"
+page = 4
+header = "Bid Price (excluding H.S.T.)*"
+basis = "excluding"
+rows = [
+    ["Avery Weigh-Tronix operating as ITW", "$0**", "non_compliant"],
+    ["Mid-Ontario Truck Centre", "$5,839,528", "compliant"],
+    ["City View Specialty Vehicles Inc. operating as CityView Bus Sales and Services Limited", "$6,006,392", "not_stated"],
+    ["Metro Truck Group Inc. operating as Metro Freightliner Hamilton Inc.", "$6,175,341", "not_stated"],
+]
+
+# The two suppliers marked with double asterisks failed mandatory requirements. UBA’s award includes contingency.
+[[reports]]
+document = "4230041922"
+odata_id = "515727e2-8049-464c-acb1-de09ff441547"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-241687.pdf"
+sha256 = "35b8c6afd427c8ecd5103d9acba2e3b7c2de29f4b00cf2cb4998f67af791cc2c"
+page = 3
+header = "Bid Price (excluding H.S.T.)"
+basis = "excluding"
+rows = [
+    ["UBA Inc.", "$4,368,480.00 CAD", "not_stated"],
+    ["Sodrox Chemicals Ltd.", "$10,846,500.00 CAD", "non_compliant"],
+    ["Lavo (KIK Holdco Company Inc.)", "$15,600,600.00 CAD", "non_compliant"],
+]
+
+# The submission table continues from page 3. The recommendation identifies Gorbern as the lowest compliant bidder.
+[[reports]]
+document = "4273922673"
+odata_id = "dd134169-e478-467f-a322-c00f4e800963"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-242692.pdf"
+sha256 = "b6d89ba2dc4f32a05f448704e7e9214fb9580a468c522e7a8319a0373d4c2847"
+page = 4
+header = "Bid Price (excluding Harmonized Sales Tax)"
+basis = "excluding"
+rows = [
+    ["Gorbern Mechanical Contractors Limited", "$22,853,736", "compliant"],
+    ["Active Mechanical Services", "$27,187,048", "not_stated"],
+]
+
+# Use Table 4 for this call. The sole base price excludes contingency.
+[[reports]]
+document = "4279568020"
+odata_id = "5fcfe3a2-f722-4dd7-859b-4f41e8d371e2"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-242716.pdf"
+sha256 = "15ec3787362d129cd10074cfe657761fe457bb1ee01c554f8485fcdc5e2feb7f"
+page = 7
+header = "Bid Price excluding HST *"
+basis = "excluding"
+rows = [
+    ["Alberici Constructors Limited", "$45,910,736.00", "compliant"],
+]
+
+# Page 5 confirms conformance for all four submissions.
+[[reports]]
+document = "4332801004"
+odata_id = "13ffa333-f5d5-4391-96b7-e9476d93b999"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-243953.pdf"
+sha256 = "300d9db5b51deb0b69a6e966dd2bd20897db3cb4d3362bdd7875ca1c2cca0357"
+page = 4
+header = "Bid Price (excluding H.S.T.)"
+basis = "excluding"
+rows = [
+    ["Viola Management Incorporated", "$21,444,193.95*", "compliant"],
+    ["D. Crupi and Sons Limited", "$21,990,940.20", "compliant"],
+    ["Four Seasons Site Development Ltd.", "$25,065,939.50", "compliant"],
+    ["Fermar Paving Limited", "$35,572,941.88", "compliant"],
+]
+
+# Use the fixed price in Table 3. The contract includes contingency.
+[[reports]]
+document = "4328129808"
+odata_id = "b1261b8d-3945-4062-9f3a-187aa643dc6a"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-244995.pdf"
+sha256 = "596de1e006547f3c90e68f4e0ac1482382da976f1f7e2d6e4c9c2b66f311ba82"
+page = 6
+header = "Bid Price excluding HST*"
+basis = "excluding"
+rows = [
+    ["ASCO Construction (Toronto) Ltd.", "$35,886,951.48", "compliant"],
+]
+
+# The prequalified list precedes the two responses in Table 2.
+[[reports]]
+document = "4254143011"
+odata_id = "d111ea68-5601-48d4-805c-9598e453d867"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-245070.pdf"
+sha256 = "4bc79111aac60462e241df019fced000d5a7b49c568a3be1b993c8ad6063d5af"
+page = 4
+header = "Bid Price( Excluding HST)"
+basis = "excluding"
+rows = [
+    ["Aquicon Construction Co. Ltd.", "$59,418,568", "not_stated"],
+    ["Atlas Constructors Inc.", "$62,060,568", "not_stated"],
+]
+
+# The two starred notes distinguish Alliance Verdi’s non-compliant bid and Soncin’s award contingency. Page 6 confirms the other four bids conformed.
+[[reports]]
+document = "4430179988"
+odata_id = "369609f9-c6f6-4beb-9d81-ae09d6028082"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-245800.pdf"
+sha256 = "801a45f14c02567c142193bc0b4e683f24ce9fd2829ec925e47e5140125c198c"
+page = 5
+header = "Bid Price (excluding H.S.T.)"
+basis = "excluding"
+rows = [
+    ["Alliance Verdi Civil Inc.", "$40,798,910.05**", "non_compliant"],
+    ["Soncin Construction", "$50,971,739.59*", "compliant"],
+    ["EllisDon Civil Ltd.", "$64,103,570.96", "compliant"],
+    ["Graham Bros. Construction Limited", "$66,939,948.69", "compliant"],
+    ["Grascan Construction Ltd./ Torbridge Construction Ltd.", "$72,300,000.00", "compliant"],
+]
+
+# The report describes a base term plus a single option in Table 2. The maximum award spans a different term.
+[[reports]]
+document = "3979622294"
+odata_id = "855650ee-575a-40a2-99c1-5a801d30a667"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-246651.pdf"
+sha256 = "58c71c8065e119b8d761b25f0cd9b3d084a6aa27af131c75defe0f43ca587d5b"
+page = 5
+header = "Bid Amount (excluding HST)"
+basis = "excluding"
+rows = [
+    ["Roma Fence Limited", "$4,130,313*", "compliant"],
+]
+
+# Both bids met requirements. The contract price includes contingency.
+[[reports]]
+document = "4618961713"
+odata_id = "eb5e3f9f-6f2c-4e98-8c04-d327b57f0b03"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-249131.pdf"
+sha256 = "47d82cd01dd821d392e12670b205bd7cda89808e8c3dfe7d6e5832754b0b4cba"
+page = 4
+header = "Bid Price (excluding HST)"
+basis = "excluding"
+rows = [
+    ["Torbear Contracting Inc.", "$24,486,658*", "compliant"],
+    ["Asco Construction Toronto Ltd.", "$30,357,026", "compliant"],
+]
+
+# Toronto Water confirmed the sole bid met technical requirements. Keep the extended term separate.
+[[reports]]
+document = "4534714002"
+odata_id = "674cbfb4-1d83-4bd2-a7aa-483828ebdef8"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-250086.pdf"
+sha256 = "24b77b7d715faacbc211b4c202856ffb2e943be67344717bb85030e17acff7b7"
+page = 5
+header = "Bid Price (excluding HST)"
+basis = "excluding"
+rows = [
+    ["J.C. Rock Ltd.", "$4,892,487.00", "compliant"],
+]
+
+# Environment 360 failed a mandatory requirement. Page 5 identifies GFL as the lowest supplier meeting requirements.
+[[reports]]
+document = "4863856516"
+odata_id = "4cbc78bc-b27d-434c-b8df-28c44da83349"
+url = "https://www.toronto.ca/legdocs/mmis/2025/gg/bgrd/backgroundfile-253192.pdf"
+sha256 = "5695f8b0c9bb1c354b78a85a073088049afb10c606f91110a97f06fa0bce8592"
+page = 4
+header = "Bid Price Excluding HST and Contingency"
+basis = "excluding"
+rows = [
+    ["*Environment 360 Solutions Ltd.", "$16,195,333.83", "non_compliant"],
+    ["GFL Environmental Inc.", "$16,949,364.56**", "compliant"],
+]
+
+# All four suppliers met tender requirements. The contract award includes allowances.
+[[reports]]
+document = "4932357916"
+odata_id = "63d17c1e-5678-4f25-8e1b-f80ca98432d3"
+url = "https://www.toronto.ca/legdocs/mmis/2025/gg/bgrd/backgroundfile-253260.pdf"
+sha256 = "8c6a90abdff22d5a4d8494843fb694d57087bc2502f23c09517d45cf3b046171"
+page = 9
+header = "Bid Price (excluding H.S.T.)"
+basis = "excluding"
+rows = [
+    ["EllisDon Civil Ltd.", "$44,530,786.00*", "compliant"],
+    ["Alliance Verdi Civil Inc.", "$65,130,311.80", "compliant"],
+    ["Amico Infrastructures Inc.", "$68,933,842.50", "compliant"],
+    ["Brennan Paving & Construction Ltd.", "$69,281,839.30", "compliant"],
+]
+
+# Wamco failed mandatory requirements. Neptune met the requirements.
+[[reports]]
+document = "4607851677"
+odata_id = "4892f7c7-71b4-49b6-b31d-57644a3ca08f"
+url = "https://www.toronto.ca/legdocs/mmis/2025/gg/bgrd/backgroundfile-255004.pdf"
+sha256 = "d3036f252e2bfb02f2128bcaa7d15b61d481f08f2d5881983d91bac4a007f4dd"
+page = 4
+header = "Bid Price (excluding HST)"
+basis = "excluding"
+rows = [
+    ["Wamco Water Works A Division of Emco Corrp.*", "$3,850,285.00", "non_compliant"],
+    ["Neptune Technology Group Canada Co.", "$4,127,603.44", "compliant"],
+]
+
+# All four suppliers met the mandatory requirements.
+[[reports]]
+document = "5029771372"
+odata_id = "07399d47-e34d-4b68-9856-30bd89e6d69f"
+url = "https://www.toronto.ca/legdocs/mmis/2025/gg/bgrd/backgroundfile-256874.pdf"
+sha256 = "67bef671a84da78f8077d71b34e5a9c37a207f12187c8d2dfbcfceff37d94229"
+page = 3
+header = "Bid Price (excluding HST)"
+basis = "excluding"
+rows = [
+    ["Bennett Mechanical Installations (2001) Ltd.", "$39,959,700.00*", "compliant"],
+    ["Torbear Contracting Inc.", "$42,029,646.00", "compliant"],
+    ["Black & McDonald Limited", "$43,317,735.00", "compliant"],
+    ["Maple Reinders Constructors Limited", "$49,011,100.09", "compliant"],
+]
+
+# All four suppliers met the tender requirements.
+[[reports]]
+document = "5074487243"
+odata_id = "165ebca6-62d0-4450-badd-0b8d0cb7c108"
+url = "https://www.toronto.ca/legdocs/mmis/2025/gg/bgrd/backgroundfile-256922.pdf"
+sha256 = "50a0975fccfcc0810bf05d0024c3865e50ac38c59e9945add3de7d6452d59cf1"
+page = 8
+header = "Bid Price Excluding HST"
+basis = "excluding"
+rows = [
+    ["614128 Ontario Ltd. O/A Trisan Construction", "$25,294,032.65", "compliant"],
+    ["GIP Paving Inc.", "$26,553,235.28", "compliant"],
+    ["Drainstar Contracting Ltd.", "$27,607,972.95", "compliant"],
+    ["Clearway Construction Inc.", "$28,864,998.85", "compliant"],
+]
+
+# Table 2 and the compliance paragraph repeat Four Seasons for $25,384,755.00
+# and $25,692,230.00. Both other names occur once. The star denotes contingency
+# in the eventual award, not in the bid.
+[[reports]]
+document = "4495674420"
+odata_id = "87c4b04d-72d6-4ba5-923f-bb64df3bd364"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-245815.pdf"
+sha256 = "4802502cf691a495528c65c8679df52497e557336e935a2dc924e9e2836cb383"
+page = 4
+header = "Bid Price Excluding HST and Contingency"
+basis = "excluding"
+held = ["Four Seasons Site Development Ltd."]
+rows = [
+    ["D. Crupi & Sons Limited", "$22,474,531.75*", "compliant"],
+    ["Viola Management Inc.", "$24,147,175.57", "compliant"],
+]
+
+# Table 2. Walker bid $1,693,600.00** for yard waste and $2,557,500.00 **
+# for digester solids. Miller's quoted price is adjusted for haul distance.
+[[reports]]
+document = "4747531748"
+odata_id = "47500548-4215-4aed-899e-2ff2901b3bd0"
+url = "https://www.toronto.ca/legdocs/mmis/2025/gg/bgrd/backgroundfile-252956.pdf"
+sha256 = "9b66432b294b8750a282e777c572bbf069a9c0a1f2c80a794926e2930f2d3c22"
+page = 5
+header = "Bid Price Excluding HST"
+basis = "excluding"
+held = ["Walker Environmental Group Inc."]
+rows = [
+    ["Miller Waste System Inc.", "$1,915,520.00 *", "not_stated"],
+    ["Biogenie Canada Inc.", "$2,140,000.00", "not_stated"],
+    ["GFL Environmental Inc.", "$2,810,000.00", "not_stated"],
+]
+[reports.columns]
+"Miller Waste System Inc." = "Annual 40,000 Tonnes of Yard Waste Material with or without Haulage"
+"Biogenie Canada Inc." = "Annual 40,000 Tonnes of Yard Waste Material with or without Haulage"
+"GFL Environmental Inc." = "Annual 25,000 Tonnes of Digester Solids Material with or without Haulage Services"
+
+# Page 4 names both suppliers but only one reached cost evaluation. Its text
+# describes the initial bid. The option-inclusive ceiling is on page 1.
+# Page 5 confirms that M.E. Andrews met the RFP requirements.
+[[reports]]
+document = "4241423110"
+odata_id = "e593f5af-906d-49d0-841e-06ec5ed45d06"
+url = "https://www.toronto.ca/legdocs/mmis/2024/gg/bgrd/backgroundfile-245633.pdf"
+sha256 = "94b7212dd3f97ec4a771e19c7ccdbed52ead76e3f1c76b668f021efe904d1778"
+page = 4
+header = "Bid for the first two-year period, net of all applicable taxes and charges"
+basis = "excluding"
+held = ["Capital Sewer Services Inc."]
+rows = [
+    ["M. E. Andrews and Associates Limited", "$31,068,041", "compliant"],
+]

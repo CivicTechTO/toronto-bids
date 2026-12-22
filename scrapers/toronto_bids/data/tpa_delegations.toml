@@ -1,0 +1,169 @@
+# Reviewed delegation reports and companion memoranda (#379). Indices are one-based.
+# The summary and the memo record a single authorization. Keep the detailed memo.
+# An empty amount means no individual price was published.
+
+[[delegations]]
+year = 2023
+summary = [235749, "3e9d83f492f74fe65c51d45890d04f923b3ec48346dc4250d1a597ca2a4ca2ef"]
+memo = [235750, "4f6a596d241e118d92f7ca955c1e4d17ee136455639ca97dc5952931d69829c9"]
+items = [
+    {index=1, name="Xtra Mechanical Limited.", total="$364,509", memo_name="Xtra Mechanical Limited", memo_amount="$450,000", memo_ref="2022-CS-CP68-D30.1", approved="$364,509"},
+    {index=2, name="The Restorers Group", total="$ 309,490", memo_amount="$220,095", memo_ref="2022-CON-CP11-B10"},
+    {index=3, name="Schouten Excavating Inc", total="$480,750", memo_ref="5673-11"},
+    {index=4, name="Our Cool Blue Architects Inc.", total="$266,650", memo_amount="$330,000", memo_ref="2022-CS-VAR-2030.20.2", approved="$266,650"},
+    {index=5, name="Sense Engineering (GTA) Ltd.", total="309,300.00", memo_amount="$309,300.00", memo_ref="2023-CS-CP68-B10"},
+    {index=6, name="IBI Group Professional Services (Canada) Inc", total="$475,000.00", memo_name="IBI Group Professional Services (Canada) Inc.", memo_ref="2022-CS-VAR-D5010.10"},
+    {index=7, name="Read Jones Christoffersen Ltd.", total="$ 458,110.00", memo_name="Read Jones Christofferson Ltd.", memo_amount="$499,000.00", memo_ref="2023-CS-CP43-B10", approved="$458,110.00", date="2023-02-22"},
+    {index=8, summary_roster=[["Morrison Hershfield", ""], ["C.E.S. Engineering Ltd.", ""], ["Isotherm Engineering Ltd.", ""]], memo_roster=[["Morrison Hershfield", ""], ["C.E.S. Engineering Ltd.", ""], ["Isotherm Engineering Ltd.", ""]], memo_ref="TPA20221129"},
+    # Page 5 of 235749 states the changes. The underlying EV tenders identify the same car parks, suppliers and base prices (228697 and 225889).
+    {index=9, summary_roster=[["Kudlak Baird Ltd", "$ 751,160.00"]], memo_roster=[], memo_ref="4500003710", amendment="$208,608.05", original_ref="2022-CON-VAR-D50.2"},
+    {index=10, name="Energy Network Services", total="$ 1,049,921.79", memo_name="ENS Energy Network Services", memo_amount="$1,049,921.79", memo_ref="4500003357", amendment="$402,409.88", original_ref="2022-CON-VAR-D50.1"},
+    {index=11, name="Kleenway Building Maintenance Inc.", total="$230,000.00", memo_name="Kleenway Building Maintenance Services Inc.", memo_amount="$230,000", memo_ref="BD-20221109", date="2022-05-26", amendment="$260,000.00", amendment_date="2023-03-13"},
+]
+
+[[delegations]]
+year = 2024
+summary = [245732, "a035e5868b595d5ab1798866f755af2d211e3d89d6e4c60fbb82c1a6eca58f25"]
+memo = [245733, "ac3042f851b51f04425c35ceaf57c42efadb5dec6a0a047c5a32686d434cb303"]
+items = [
+    {index=1, name="Maxim Group", total="$307,050", memo_amount="$247,050.00", memo_ref="2023-CS-CP26-B10.1", date="2023-09-25"},
+    {index=2, name="Heritage Restoration Inc.", total="$498,728", memo_amount="$498,728.00", memo_ref="2023-CON-CP36-B10.1", date="2023-10-16"},
+    {index=3, name="Almon Equipment Ltd.", total="$450,000", memo_name="Almon Equipment Ltd", memo_amount="$450,000.00", memo_ref="2023-CS-VAR-C010.70", date="2024-03-07"},
+]
+
+[[delegations]]
+year = 2025
+summary = [255157, "3e48a530f1e87c90ce92c06eba53d62f2ce82a8037f26d7b026ab2035cccfe28"]
+memo = [255158, "ea72caa068cfec03fa4bacb2c6d7c37bebdebefeef2a5dad4c9f00302799854e"]
+items = [
+    # The 532-sensor contract update explicitly cites the October 15 memo. Its bid remains in that memo.
+    {index=1, name="Eleven X", total="$385,490.68", memo_name="Eleven-x", memo_amount="$454,795.85", memo_ref="RFP-PD-202408-01", date="2024-11-14", summary_award=true},
+    {index=2, name="Robert B. Somerville Co. Limited", total="$337,941.71", memo_ref="2023-CON-CP36-G4010", date="2024-11-25"},
+    {index=3, name="Sense Engineering", total="$262,200", memo_name="Sense Engineering (GTA) Ltd.", memo_amount="$262,200.00", memo_ref="2025-CS-CP43-B10", date="2025-04-01"},
+    {index=4, name="Astral Media Inc.", total="$70,200", date="2024-11-15"},
+    {index=5, name="Rogers Media Inc.", total="$25,600", date="2024-10-25"},
+    {index=6, name="Bell Media Inc.", total="$32,000", date="2024-11-04"},
+    {index=7, name="Michael Woodward", total="$160,000", memo_amount="$141,000", date="2024-11-04"},
+    {index=8, name="Vena Solutions Inc.", total="$241,687", date="2024-10-08"},
+    {index=9, reviewed_pair=true},  # Award confirmation in tpa_decisions.toml
+]
+
+[[delegations]]
+year = 2025
+summary = [257136, "deb803b80bcb2c7f85162493ff27ca9a867287945dd257cdf8403b4a91e068f0"]
+memo = [257137, "ca0c20ba4f6c184cd2ed3af311673294de3dd620d2fe26d3b89458e6476b3b91"]
+items = [
+    {index=1, name="Maxim Group General Contracting Limited", total="$462,700.00", memo_name="Maxim Group General Contracting Ltd.", memo_amount="$382,700", memo_ref="2025-CON-CP286-B10"},
+    {index=2, name="Eurotech Safety Inc.", total="$188,817.35"},
+]
+
+[[delegations]]
+year = 2025
+summary = [259261, "1afae6cbe1a56d2098d6cb498a6e39ea9a4736cd008a2c10db837a79d4b8b226"]
+memo = [259262, "40a35b1f2c3c308c1bbe1f9d00822e61755c437ec2969064a04d460e0357ef38"]
+items = [
+    {index=2, name="RV Anderson Associates Limited", total="$450,000.00", memo_ref="2025-CS-VAR-2030.3"},
+    {index=3, reviewed_pair=true},  # Original approval and extension in tpa_decisions.toml
+    {index=4, name="WSP Canada Inc.", total="$154,060.00", memo_amount="$133,965.00", memo_ref="RFP SAFETY 2024-01-SMS"},
+    {index=5, name="EPAM Systems Inc.", total="$99,200.00"},
+    {index=6, name="AECOM Canada ULC", total="$69,290.93", memo_amount="$57,724.44"},
+    {index=7, name="Rogers Communications Inc.", total="$60,000.00"},
+    {index=8, reviewed_pair=true},  # CP36 revised scope in tpa_decisions.toml
+]
+
+[[delegations]]
+year = 2025
+summary = [260699, "b84f6028dbccfde7554449e07138319fc705e77e3d0256a04f27ef1b3cbae8d7"]
+memo = [260688, "d6b8bb8ebd97ab3398d7a89578c1ad7c86c3ee98e69e051578f46517460f79c6"]
+items = [
+    {index=1, name="Sense Engineering", total="$450,000.00", memo_ref="2025-CS-VAR-2030.2"},
+    {index=2, reviewed_pair=true},  # Steer Davies Gleave North America Inc. in tpa_decisions.toml
+    {index=3, name="Ritestart Limited", total="$483,100.00", memo_amount="$403,100.00", memo_ref="2025-CON-VAR-2030.20.2"},
+    {index=4, name="Eleven-x", total="$490,451.75", memo_name="Eleven-X"},
+    {index=5, summary_roster=[["Multiple vendors", "$475,000.00"]], memo_roster=[["WSP Canada Inc.", ""], ["181 Group Inc. (now Arcadis)", ""], ["CIMA Canada Inc.", ""], ["Alta Planning + Design Canada Inc.", ""], ["Mott MacDonald Canada Inc.", ""], ["CPCS Transcom . Ltd.", ""], ["Access Planning Ltd.", ""]], planning_roster={"181 Group Inc. (now Arcadis)"="IBI Group Inc. (now Arcadis)", "CPCS Transcom . Ltd."="CPCS Transcom. Ltd."}},
+    {index=6, reviewed_pair=true},  # Award confirmation in tpa_decisions.toml
+    {index=7, reviewed_pair=true},  # Original approval and extension in tpa_decisions.toml
+]
+
+# 260688 pp. 13–15 gives the seven vendors' original categories.
+# Only 260699 p. 4 confirms the extension and withheld pricing.
+[delegations.planning]
+date = "2025-09-19"
+memo_scope = "Planning Services Vendor of Record Agreement – one-year extension to September 30, 2026"
+summary_scope = "Planning Services Contract 1-Year Extension (Planning Services Vendor of Record Agreement, awarded in 2022)"
+categories = [
+    {lot="Category 1 - Development Planning", selected=["WSP Canada Inc.", "IBI Group Inc. (now Arcadis)"]},
+    {lot="Category 2 - Transportation Planning and Demand Modelling", selected=["WSP Canada Inc.", "IBI Group Inc. (now Arcadis)", "CIMA Canada Inc.", "Alta Planning + Design Canada Inc.", "Mott MacDonald Canada Inc."]},
+    {lot="Category 3 - Pricing Analysis and Rate Setting", selected=["IBI Group Inc. (now Arcadis)", "CPCS Transcom. Ltd."]},
+    {lot="Category 4 - Governance and Strategic Planning", selected=["Mott MacDonald Canada Inc.", "Access Planning Ltd."]},
+]
+
+[[delegations]]
+year = 2026
+summary = [284795, "96c83d9c165903e803b2958e37670e7562ebc9a95e4add46fd617fdde1c32249"]
+memo = [284796, "16c0592ac1be6ae5a916861b47a9017cc4504145964b705fbae9ee475da7b150"]
+items = [
+    {index=1, reviewed_pair=true},  # D & Y Consulting in tpa_decisions.toml
+    {index=2, name="Softchoice", total="$140,695.31"},
+    {index=3, name="FLO Inc. and ChargePoint Inc.", total="$ 122,000.00", memo_name="ChargePoint Canada Inc.", memo_amount="$122,000.00"},
+    {index=4, name="Garda Canada Security Corporation", total="$ 4,441,640.00", memo_amount="$4,441,640", memo_ref="PS 2021-02", approved="$184,999", tender="PS2021-02"},
+]
+
+[[delegations]]
+year = 2026
+summary = [287044, "9d2ab0f968e6b2eb881ba123f0fef005cbecb09fdc4d8d9c3af9ae123adbdbe5"]
+memo = [287045, "c0e4c112145e26bc8afb1f0ab3462a9e0b3852391d6a9fa969efdc518aab41ed"]
+items = [
+    {index=1, name="Macdero Construction (Ontario) Ltd.", total="$484,470.00", memo_name="Macdero Construction (Ontario) Ltd", memo_amount="$434,470", memo_ref="2025-CON-CP52-B3010.90"},
+    {index=2, name="Smith and Anderson Consulting Engineering", total="$400,000.00", memo_ref="2026-CS-VAR-E1032"},
+    # Page 7 projects spending through the optional 2027 and 2028 terms.
+    {index=3, name="Smith & Long", total="$314,805.97", memo_amount="$160,340.44", memo_ref="FM2023-05"},
+    {index=4, name="Complete Concrete Restoration", total="$339,775.00", memo_name="Complete Concrete Restoration Ltd", memo_amount="$239,775", memo_ref="2026-CON-CP36-B10"},
+    {index=5, name="Arcadis Professional Services (Canada) Inc.", total="$272,701.00", memo_amount="$247,910", memo_ref="RFP-TPAOBPC-202602-01"},
+    {index=6, name="Eurotech Safety Inc.", total="$241,505.89", memo_amount="$201,254.91"},
+    {index=7, reviewed_pair=true},  # EPI-USE in tpa_decisions.toml
+    {index=8, name="Pemberton Group Inc.", total="$158,972.86"},
+    {index=9, name="Passport Parking Inc.", total="$248,756.90"},
+    {index=10, name="DocuSign", total="$21,455.00", memo_name="DocuSign Inc.", memo_amount="$21,455", date="2026-04-07"},
+]
+
+[[delegations]]
+year = 2026
+summary = [289572, "e4254cd04a6982136b40ee3b286b8d128b76ec091cb4533b05ccbacd615e8c57"]
+memo = [289573, "556a6d7f8416004ba1fc7cadd91998a6da545ad66d8598b2d4a106b409a14034"]
+items = [
+    {index=1, name="PwC LLP", total="$419,627.00", memo_amount="$419,627", memo_ref="RFP-IT-202508-01"},
+    {index=2, name="Sense Engineering Ltd.", total="$400,000", memo_amount="$400,000.00", memo_ref="2026-CS-VAR-2030.1"},
+    {index=3, name="Brinks Canada Limited", total="$222,729.22", memo_name="Brink’s Canada Limited"},
+    {index=4, name="Black & McDonald Limited", total="$160,411.73 excluding HST", memo_amount="$160,411.73", memo_ref="2026-CON-VAR-D50.3"},
+    {index=5, name="WSP Canada Inc.", total="$ 110,888.00", memo_amount="$244,853.00", memo_ref="2024CA276860 / Proposal No.2026CA569576"},
+    {index=6, reviewed_pair=true},  # One-year support term in tpa_decisions.toml
+    {index=7, name="Bevcon Construction & Paving Ltd.", total="$240,000.00 excluding HST", memo_amount="$240,000.00", memo_ref="2026-CON-CP58-F3030", approved="$144,000.00", date="2026-05-21", summary_scope="CP58 Surface Lot Reconfiguration", memo_scope="CP58 Surface Lot Reconfiguration", contingency="$96,000.00", memo_day=true, offers=[["Bevcon Construction & Paving Ltd.", "$144,000.00", "compliant"], ["Ritestart Limited", "$291,100.00", "not_stated"], ["Macdero Construction", "$313,164.00", "not_stated"], ["Complete Concrete Restoration Ltd.", "$372,745.00", "not_stated"], ["Heritage Restoration Inc.", "$394,146.00", "not_stated"]], header="Base Bid (Excluding HST)"},
+    {index=8, name="ARI Financial Services Inc. (Holman)", total="$210,000"},
+    {index=9, name="Precise ParkLink Inc.", total="$ 200,374.58", memo_amount="$200,374.58"},
+]
+
+[[delegations]]
+year = 2026
+summary = [290560, "0bd7e26b707986a48c53ca5f4200d12b43f8b1e630df13f4ebe95f6cef05aad5"]
+memo = [290561, "44602d1a7b94ac08e3ddb8343f4dc4ceaf30702f0d2779883746d83a1f79330a"]
+items = [
+    {index=1, name="Michael Woodward", total="$230,000.00", memo_amount="$230,000", approved="$70,000", date="2026-06-22", summary_scope="GreenP Website Related Services (amendment to continue engagement through December 2026)", memo_scope="GreenP Website Related Services (contract amendment)", contingency="$6,000", memo_day=true, summary_increase="$70,000.00"},
+    {index=2, name="CyberTwice", total="$179,056.00", memo_amount="$179,056.00 CAD"},
+    {index=3, name="Statements Media Inc.", total="$25,000", memo_name="STATEMENTS MEDIA INC.", memo_ref="BD20231103"},
+    {index=4, name="Hub Parking Technology Canada Ltd.", total="$ 199,956.92", memo_amount="$199,956.92"},
+    {index=5, name="Gallagher Benefit Services", total="$37,000.00", memo_amount="$37,000", approved="$31,350", date="2026-08-21", summary_scope="Compensation Market Review for Executives and Directors", memo_scope="Executive Compensation Market Review", contingency="$5,650", memo_day=true},
+    {index=6, reviewed_pair=true},  # Mr. Adam Li (Dezhi Consulting) in tpa_decisions.toml
+]
+
+[[delegations]]
+year = 2027
+summary = [291203, "ddfe4d00dba533470aec9928e0d8482687e8bfb90a88d62e2f4539b6c3558432"]
+memo = [291204, "a94897f4f46d9f1d3e632fedc16536e5649056a32f63d7e2fdc2a816c4b69999"]
+items = [
+    {index=1, name="KPMG LLP", total="$285,390", memo_ref="RFP-TPALP-202607-01", approved="$248,165", date="2026-09-21", summary_scope="TPA Loyalty Program (Phase 2) - Program Design and Operational Model", memo_scope="TPA Loyalty Program (Phase 2) - Program Design and Operational Model", contingency="Contingency (15%) $37,225", offers=[["KPMG LLP", "", "compliant"]]},
+    {index=2, name="GEF Consulting Inc.", total="$441,892", memo_ref="RFP-TPAPC-202607-01"},
+    {index=3, name="Intertek Canada", total="$86,523.56"},
+    {index=4, name="Research Strategy Group Inc.", total="$111,900.00", memo_name="Research Strategy Group Inc", memo_amount="$111,900"},
+    {index=5, name="Gallagher Benefit Services", total="$37,800", approved="$30,800", date="2026-09-29", summary_scope="Non-Union Compensation Review", memo_scope="Non-Union Compensation Market Review", contingency="$7,000"},
+]

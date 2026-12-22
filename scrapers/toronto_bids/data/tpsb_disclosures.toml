@@ -1,0 +1,748 @@
+[annual_packages]
+"download-manager-files/25public_minutes_nov14.pdf" = "b002097412266e28a6ad324a439950dea8a0b8f392a5fa272f8e9a35348e5b2b"
+"download-manager-files/fbminutes_apr20_public.pdf" = "e0e2796bf46f5c1cae55a40378337755f502322cb423341a1bd40bebf7de0719"
+"download-manager-files/23public_minutes_may2.pdf" = "54f29940b57dcef863231a4bc3a8169d0302c0dac74368aa712df7cb1422a380"
+"2026/04/PUBLIC_MINUTES_MAY18-1.pdf" = "020378c851afbb86446e87b32521c5569f6474d45733bb35c14820c44f14c585"
+"2026/04/PUBLIC_MINUTES_MARCH-02.pdf" = "7672e1f65b6bcfdc93ba1f4ff6168debbdb7d09b595ef7c7298cfd3a15ed9d46"
+"2026/10/Public-Minutes-July-23-2026_.pdf" = "146c1df53356b55ac122e8240fffe919cf5816688b04600e77e1a67d1a55b951"
+"download-manager-files/a0minutes_public_mar26.pdf" = "0891d0b3170002e1580c1dbfa5de48aae34d4acdea9f3c7112eb6c4678924231"
+"download-manager-files/aapublic_minutes_june19.pdf" = "811421e5669c00d6ace5e90edd084e392e062cca19b4070236411a8c568642d7"
+"download-manager-files/f4public_minutes_may31.pdf" = "50350387602be1fad5169daa28cf0f180252640e2f389517a0951e1782fde53c"
+
+[[reviews]]
+# Microsoft licensing. The table on p. 294 totals P190/20 and P2021-0624-6.0.
+[[reviews.reports]]
+path = "download-manager-files/bfpublic_minutes_nov24.pdf#page=517"
+sha256 = "162b698dde326c92435742755fca149e19d7d6a500c58f485b5bfda6d61f7292"
+date = "2020-11-24"
+title = "Microsoft Licensing Solutions Provider for Microsoft Enterprise Agreement software volume licensing and professional services (April 1, 2021 to March 31, 2024)"
+supplier = "Softchoice Canada Incorporated"
+amount = "$13 Million (M)"
+initial = "$13,000,000"
+ref = "P190/20"
+scope = "Microsoft Enterprise Agreement licensing and professional services"
+minutes = ["download-manager-files/bfpublic_minutes_nov24.pdf#page=14", "b7e8d4c8d238e8146e39c0588c94e4cc7ffedd04bea5d2252da2c77aca3bb7c4"]
+
+[[reviews.reports]]
+path = "download-manager-files/b6public_minutes_june24.pdf#page=228"
+sha256 = "fd43c02b6d471d209de6139c9a40d9bfb8dd349a6106b7c457a62647f08608ae"
+date = "2021-06-24"
+title = "Contract Extension – Softchoice Canada as the Microsoft Licensing Solutions Provider for Microsoft Enterprise Agreement (software volume licensing and professional services), April 1, 2024 to March 31, 2026"
+supplier = "Softchoice Canada Incorporated"
+amount = "$8.76 Million"
+initial = "$8,760,000"
+ref = "P190/20"
+scope = "Microsoft Enterprise Agreement licensing and professional services"
+minutes = ["download-manager-files/b6public_minutes_june24.pdf#page=9", "0db5ea2071064c2b5a1905d167cb53eaeb3ed4edd53374bf702d8e6d58d18567"]
+
+[[reviews.reports]]
+path = "download-manager-files/23public_minutes_may2.pdf#page=293"
+sha256 = "c0c3708915b192309928f66ffe61a4583ac99d02b5a7ce7093d2c7adfea372c3"
+count = 2
+position = 1
+title = "Microsoft Licenses (co-operative procurement, lead agency O.E.C.M.)"
+supplier = "Softchoice Canada Incorporated (Softchoice)"
+amount = "$21,760,000"
+omit = true
+
+[[reviews]]
+# Time and resource management. Both reports print the same RFP. The 2024 report cites P2021-0927-7.0.
+[[reviews.reports]]
+path = "download-manager-files/84public_minutes_sep27.pdf#page=49"
+sha256 = "1ec0df002746a462b1ebd07e71716e178059d7242b5f06cb7ffe19e45df8845d"
+reference = "9144-01-7589"
+date = "2021-09-27"
+title = "Contract Extension - Time and Resource Management System (T.R.M.S.) - Software Licensing, Maintenance and Support"
+supplier = "Infor Canada Ltd."
+amount = "$1.1 Million (M)"
+minutes = ["download-manager-files/84public_minutes_sep27.pdf#page=6", "4f3494bafa82ff60305b55dd92d7a1a6f1c2e650f6e87b0fa530d9324b7b1261"]
+initial = "$1,096,500"
+
+[[reviews.reports]]
+path = "download-manager-files/2cpublic_minutes_nov12.pdf#page=79"
+sha256 = "290927b9c1c74412c6b93baa9a4d727bd0a34efd7e8dd60b775283981f65b1ad"
+date = "2024-11-12"
+title = "Contract extension and increase for Time and Resource Management System (T.R.M.S.) software licensing, maintenance and support"
+supplier = "Infor Canada Ltd"
+amount = "$1,265,200"
+minutes = ["download-manager-files/2cpublic_minutes_nov12.pdf#page=9", "37a9a9ff132c4863074c0b04f9ee93274f651107c5eed284d55a06bf584961e8"]
+ref = "9144-01-7589"
+
+[[reviews]]
+# CopLogic. Keep only the first year approved at each vote. Both identify the December 2009 system.
+[[reviews.reports]]
+path = "download-manager-files/07public_minutes_nov23.pdf#page=36"
+sha256 = "bac56ab0e0c1326450c9a1d06e4d3d3c4f0b1047b9cccdd903fd553442ffd084"
+date = "2021-11-23"
+title = "Contract Extension - CopLogic Incident Reporting System - Software Licensing, Support and Maintenance"
+supplier = "LexisNexis Claims Solutions Inc."
+amount = "$103,800"
+minutes = ["download-manager-files/07public_minutes_nov23.pdf#page=7", "f2ee4603d5b41aa4f201b37dddcc0704de7ce2ba4a2aeeec78ccfa74c02616e2"]
+ref = "1109645-09"
+initial = "$32,900"
+
+[[reviews.reports]]
+path = "download-manager-files/2cpublic_minutes_nov12.pdf#page=75"
+sha256 = "3d7d7578b88ffb8264ec88749071268e9dae78499a192687cf6ef279e337850e"
+reference = "1109645-09"
+title = "Contract extension and increase for Coplogic Incident Reporting System software licensing, support and maintenance"
+supplier = "LexisNexis Claims Solutions Inc."
+amount = "$122,550"
+minutes = ["download-manager-files/2cpublic_minutes_nov12.pdf#page=8", "37a9a9ff132c4863074c0b04f9ee93274f651107c5eed284d55a06bf584961e8"]
+initial = "$38,850"
+approved = "2024-11-12"
+
+[[reviews]]
+# eJust. P201/18 and P2023-1019-5.0 cite P149/12. The earlier report prints the RFP on p. 41.
+[[reviews.reports]]
+path = "download-manager-files/43minutes_public_october25.pdf#page=39"
+sha256 = "59d223bdd9c3317a5344bf41da9cf83683840c7937a3298fc60bda2217464920"
+date = "2018-10-25"
+title = "eJust-Case Management System (eJust-C.M.S.) software support and maintenance agreement"
+supplier = "eJust Systems Inc."
+amount = "$697,843 annually (first three years); $740,303 for the two additional option years; approximately $3.6 Million total over five years"
+minutes = ["download-manager-files/43minutes_public_october25.pdf#page=4", "ff7b358e5f0767cdf04a24e309095d69a8f0a30e5eccb1e4fa13847ca01a5670"]
+ref = "11266853-12"
+initial = "approximately $697,843 annually (first three years including taxes)"
+
+[[reviews.reports]]
+path = "2026/04/MINUTES_PUBLIC_MEETING_OCTOBER_19.pdf#page=130"
+sha256 = "a5aaf5285d8fc6dd6268c8a999d4279d96386719f7c4d60b0f274a16a3bc19cd"
+title = "Contract extension and increase for eJust Case Management System software support and maintenance"
+supplier = "eJust Systems Inc."
+amount = "$2,253,627"
+minutes = ["2026/04/MINUTES_PUBLIC_MEETING_OCTOBER_19.pdf#page=9", "08f674b0341b693ead7dccde93dbdb362f074cdb269ae670e2d622dfe82a4dcb"]
+ref = "11266853-12"
+initial = "$1,451,058"
+approved = "2023-10-19"
+
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=326"
+sha256 = "72a9c1fa8c607f56efbcb0f9662aede57095f5df5cbcd7f02c59bab3d2d8ecbf"
+count = 81
+position = 67
+title = "eJust Case Management System Support and Maintenance"
+supplier = "Versaterm Public Safety Inc."
+amount = "$802,569"
+ref = "11266853-12"
+option = "P2023-1019-5.0"
+
+[[reviews]]
+# Leo-Pisces. P114 extends the professional services contract from RFS 1161250-15B, p. 395.
+[[reviews.reports]]
+path = "download-manager-files/6dminutes_public_may30.pdf#page=394"
+sha256 = "481b3786a4608aef61c7bcf46257794761c406c2e7f12bc7f339d78d4ee341c5"
+title = "Single source one-year professional services contract extension for Public Safety Data Portal (P.S.D.P) maintenance and development"
+supplier = "Leo-Pisces Services Group Incorporated"
+amount = "$160,000"
+minutes = ["download-manager-files/6dminutes_public_may30.pdf#page=16", "018a355a6589bdf14fcb4017b7a58a5089209e8d027ada6136fe543901cc0ae2"]
+ref = "1161250-15B"
+approved = "2019-05-30"
+
+[[reviews]]
+# P2024-0624-7.0. Versadex support, p. 187. The last two years require a separate exercise of options.
+[[reviews.reports]]
+path = "download-manager-files/91public_minutes_june24.pdf#page=186"
+sha256 = "9680ee41c590fb38d5cd778b8a30b8e691bbaf591197302d0596470b490913fe"
+date = "2024-06-24"
+title = "Contract extension and increase for software support and maintenance for the Versadex Records Management System (R.M.S.), Nov 5, 2024 to Nov 4, 2026 with option to extend two additional one-year terms"
+supplier = "Versaterm Public Safety Inc."
+amount = "approximately $4.45 Million (M) excluding taxes"
+minutes = ["download-manager-files/91public_minutes_june24.pdf#page=7", "fd79d0b02a502a4800b105d935d877253f8dcbf85ccbe99f8ad1d5bf86b65182"]
+initial = "estimated $1,016,173 and $1,077,144 for years one and two (excluding taxes)"
+
+[[reviews]]
+# One provincial mobile procurement. P2025-0304-10.0 approves the first year only. The annual table on p. 324 names both suppliers.
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=321"
+sha256 = "35031a01e243008ab86076a2292794d8d64cee4b537e406d8abbb93c308da6b0"
+count = 11
+position = 9
+title = "Mobile Devices and Services (lead agency: Province of Ontario; term 2025.03.04 to 2034.07.31)"
+supplier = "Bell Mobility Inc."
+amount = "$2,700,000**"
+minutes = ["download-manager-files/b5public_minutes_march_4_2025.pdf#page=10", "3f87bfb84785f3b600a279c4a5a20c9d529ebe5fdd00621d148d8c386569d0f8"]
+ref = "P2025-0304-10.0"
+initial = "$2,700,000"
+approved = "2025-03-04"
+scope = "Mobile devices and services under Ontario’s vendor of record arrangement"
+
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=321"
+sha256 = "35031a01e243008ab86076a2292794d8d64cee4b537e406d8abbb93c308da6b0"
+count = 11
+position = 10
+title = "Mobile Devices and Services (lead agency: Province of Ontario; term 2025.03.04 to 2034.07.31)"
+supplier = "Rogers Communications Canada Inc."
+amount = "$5,500,000**"
+minutes = ["download-manager-files/b5public_minutes_march_4_2025.pdf#page=10", "3f87bfb84785f3b600a279c4a5a20c9d529ebe5fdd00621d148d8c386569d0f8"]
+ref = "P2025-0304-10.0"
+initial = "$5,500,000"
+approved = "2025-03-04"
+scope = "Mobile devices and services under Ontario’s vendor of record arrangement"
+
+[[reviews]]
+# Reported 2025 spend under P2023-0302-11.0. The source purchase remains in this disclosure.
+[[reviews.reports]]
+path = "2026/04/PUBLIC_MINUTES_MARCH-02.pdf#page=111"
+sha256 = "e5561d02cb7fe833fd84fe341010b57959e605ea2003514c7beede62e75d4e6f"
+date = "2023-03-02"
+title = "Contract extension and increase for supply of police vehicle lights, sirens, weapon mounts and brackets"
+supplier = "D&R Electronics"
+amount = "$2.0M"
+minutes = ["2026/04/PUBLIC_MINUTES_MARCH-02.pdf#page=10", "7672e1f65b6bcfdc93ba1f4ff6168debbdb7d09b595ef7c7298cfd3a15ed9d46"]
+
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=326"
+sha256 = "72a9c1fa8c607f56efbcb0f9662aede57095f5df5cbcd7f02c59bab3d2d8ecbf"
+count = 81
+position = 16
+title = "Police Vehicle Lights, Sirens and Weapon Mounts"
+supplier = "D&R Electronics. Co. Ltd."
+amount = "$286,154"
+expenditure = "P2023-0302-11.0"
+
+[[reviews]]
+# Reported 2025 spend under P2024-1112-8.0. The source purchase remains in this disclosure.
+[[reviews.reports]]
+path = "download-manager-files/2cpublic_minutes_nov12.pdf#page=79"
+sha256 = "290927b9c1c74412c6b93baa9a4d727bd0a34efd7e8dd60b775283981f65b1ad"
+date = "2024-11-12"
+title = "Contract extension and increase for Time and Resource Management System (T.R.M.S.) software licensing, maintenance and support"
+supplier = "Infor Canada Ltd"
+amount = "$1,265,200"
+minutes = ["download-manager-files/2cpublic_minutes_nov12.pdf#page=9", "37a9a9ff132c4863074c0b04f9ee93274f651107c5eed284d55a06bf584961e8"]
+
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=326"
+sha256 = "72a9c1fa8c607f56efbcb0f9662aede57095f5df5cbcd7f02c59bab3d2d8ecbf"
+count = 81
+position = 29
+title = "Time & Resource Management System Software Maintenance & Support"
+supplier = "Infor (Canada) Ltd."
+amount = "$421,339"
+expenditure = "P2024-1112-8.0"
+
+[[reviews]]
+# Reported 2025 spend under P2024-1112-7.0. The source purchase remains in this disclosure.
+[[reviews.reports]]
+path = "download-manager-files/2cpublic_minutes_nov12.pdf#page=75"
+sha256 = "3d7d7578b88ffb8264ec88749071268e9dae78499a192687cf6ef279e337850e"
+reference = "1109645-09"
+title = "Contract extension and increase for Coplogic Incident Reporting System software licensing, support and maintenance"
+supplier = "LexisNexis Claims Solutions Inc."
+amount = "$122,550"
+minutes = ["download-manager-files/2cpublic_minutes_nov12.pdf#page=8", "37a9a9ff132c4863074c0b04f9ee93274f651107c5eed284d55a06bf584961e8"]
+
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=326"
+sha256 = "72a9c1fa8c607f56efbcb0f9662aede57095f5df5cbcd7f02c59bab3d2d8ecbf"
+count = 81
+position = 35
+title = "Desk Officer Reporting System/Coplogic - Software Support and Maintenance"
+supplier = "LexisNexis Claims Solutions"
+amount = "$36,646"
+expenditure = "P2024-1112-7.0"
+
+[[reviews]]
+# Reported 2025 spend under P2024-1112-9.0. The source purchase remains in this disclosure.
+[[reviews.reports]]
+path = "download-manager-files/2cpublic_minutes_nov12.pdf#page=83"
+sha256 = "50925c6add9e17cc7fa9a3367fc28ad11a72e7b895098469eac0813b5c7b196a"
+date = "2024-11-12"
+title = "Contract extension and increase for PeopleSoft Human Resources Management System software licensing, maintenance and support"
+supplier = "Oracle Corporation Canada Inc."
+amount = "$2,203,000"
+minutes = ["download-manager-files/2cpublic_minutes_nov12.pdf#page=9", "37a9a9ff132c4863074c0b04f9ee93274f651107c5eed284d55a06bf584961e8"]
+
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=326"
+sha256 = "72a9c1fa8c607f56efbcb0f9662aede57095f5df5cbcd7f02c59bab3d2d8ecbf"
+count = 81
+position = 50
+title = "PeopleSoft Human Resource Management System Software Licensing, Maintenance & Support"
+supplier = "Oracle Canada U.L.C."
+amount = "$1,384,094"
+expenditure = "P2024-1112-9.0"
+
+[[reviews]]
+# Reported 2025 spend under P2024-0624-7.0. The source purchase remains in this disclosure.
+[[reviews.reports]]
+path = "download-manager-files/91public_minutes_june24.pdf#page=186"
+sha256 = "9680ee41c590fb38d5cd778b8a30b8e691bbaf591197302d0596470b490913fe"
+date = "2024-06-24"
+title = "Contract extension and increase for software support and maintenance for the Versadex Records Management System (R.M.S.), Nov 5, 2024 to Nov 4, 2026 with option to extend two additional one-year terms"
+supplier = "Versaterm Public Safety Inc."
+amount = "approximately $4.45 Million (M) excluding taxes"
+minutes = ["download-manager-files/91public_minutes_june24.pdf#page=7", "fd79d0b02a502a4800b105d935d877253f8dcbf85ccbe99f8ad1d5bf86b65182"]
+
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=326"
+sha256 = "72a9c1fa8c607f56efbcb0f9662aede57095f5df5cbcd7f02c59bab3d2d8ecbf"
+count = 81
+position = 66
+title = "Versadex Records Management System"
+supplier = "Versaterm Public Safety Inc."
+amount = "$1,054,855"
+expenditure = "P2024-0624-7.0"
+
+[[reviews]]
+# The 2022 table on p. 209 reports one vendor through 2023. P122/17 approved two suppliers.
+# The initial estimates including taxes on pp. 355–356 run through March 31, 2020.
+[[reviews.reports]]
+path = "2026/04/PUBLIC_MINUTES_MAY18-1.pdf#page=208"
+sha256 = "bd4db1ff2fb8af5d907071d79c1621f3f34c44c6df1d557a99686740a5dcfb87"
+count = 3
+position = 3
+title = "Supply and Delivery of Footwear (Ministry of the Solicitor General lead agency; contract term 2017.05.24 to 2023.03.31)"
+supplier = "The Shoe Network Incorporated"
+amount = "$3.015M"
+minutes = ["download-manager-files/a3minutes_may23_public.pdf#page=11", "49223b01ca1bd6321fc6971417f887847c57263c55cc77707e450998c6fd9856"]
+ref = "P122/17"
+approved = "2017-05-23"
+scope = "Supply and delivery of footwear under the provincial contracts through March 31, 2020"
+awards = [
+    {supplier_name = "The Shoe Network Inc.", amount_raw = "$1 Million (M)", lot = "Items 4 and 7"},
+    {supplier_name = "Universal Safety Inc.", amount_raw = "$140,000", lot = "Item 5"},
+]
+
+[[reviews]]
+# The 2016 purchase total on p. 72 cites P53/16 on p. 74. Neither the spend nor the budget is an award price.
+[[reviews.reports]]
+path = "download-manager-files/fbminutes_apr20_public.pdf#page=69"
+sha256 = "b7435e3b6970eadf86ca603cf06be90056a8b98cd8ebc071634bd8c7d6164927"
+count = 90
+position = 12
+title = "Emergency Equipment and Repairs"
+supplier = "D&R Electronics Co. Ltd."
+amount = "$634,746"
+minutes = ["download-manager-files/19minutes_mar17_public.pdf#page=66", "bae4319fef1cd1bd69058bb9568b1c8e36db884fefe16e2a69e732226aef16e8"]
+ref = "P53/16"
+approved = "2016-03-17"
+scope = "Mobile workstation mounting hardware and power supply systems, March 1, 2016 to January 31, 2019"
+awards = [{supplier_name = "D&R Electronics"}]
+
+[[reviews]]
+# P168/18 extends P53/16. The 2023 history on p. 112 cites both and also supports its own later decision.
+[[reviews.reports]]
+path = "2026/04/PUBLIC_MINUTES_MARCH-02.pdf#page=111"
+sha256 = "e5561d02cb7fe833fd84fe341010b57959e605ea2003514c7beede62e75d4e6f"
+date = "2023-03-02"
+title = "Contract extension and increase for supply of police vehicle lights, sirens, weapon mounts and brackets"
+supplier = "D&R Electronics"
+amount = "$2.0M"
+minutes = ["download-manager-files/78minutes_public_august23.pdf#page=9", "e23fa4201b14139ce48ead96082903c02ece8f7a1da6c4b575c6747f0d3c855a"]
+ref = "P168/18"
+approved = "2018-08-23"
+scope = "Extension of P53/16 for equipment mounting hardware, February 1, 2019 to January 31, 2020"
+supplement = true
+awards = [{supplier_name = "D&R Electronics"}]
+
+[[reviews]]
+# P164/20 covers Bell network services. The 2025 table cites this decision on pp. 323–324.
+[[reviews.reports]]
+path = "download-manager-files/5cpublic_minutes_oct22.pdf#page=98"
+sha256 = "452137db4a4c8dd0937368b6ddf79614b3e61ad609ca2ed5d588ed7ae5047f40"
+reference = "RFP #2104-09-3006"
+date = "2020-10-22"
+title = "Integrated Telecommunications Infrastructure (I.T.I.) - telephone and data carrier services and related hardware, software and professional services (piggyback on existing City of Toronto agreement)"
+supplier = "Bell Canada"
+amount = "approximately $1.3 Million annually"
+minutes = ["download-manager-files/5cpublic_minutes_oct22.pdf#page=8", "d8a2780cd658cb26e2839b6d36d045ed6136baae9d1aba94234e7bc6117c7ed1"]
+
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=321"
+sha256 = "35031a01e243008ab86076a2292794d8d64cee4b537e406d8abbb93c308da6b0"
+count = 11
+position = 8
+title = "Wide Area Network (W.A.N.) Services (lead agency: City of Toronto; term 2020.10.23 to 2025.12.31)"
+supplier = "Bell Canada"
+amount = "$1,512,931*"
+expenditure = "P164/20"
+
+[[reviews]]
+# 2025 footnote 5, p. 332. The March 2023 motion p. 8 covers two agreements. The service limit applies each year.
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=326"
+sha256 = "72a9c1fa8c607f56efbcb0f9662aede57095f5df5cbcd7f02c59bab3d2d8ecbf"
+count = 81
+position = 18
+title = "Geographic Information System"
+supplier = "Esri Canada Ltd."
+amount = "$345,650"
+minutes = ["2026/04/PUBLIC_MINUTES_MARCH-02.pdf#page=8", "7672e1f65b6bcfdc93ba1f4ff6168debbdb7d09b595ef7c7298cfd3a15ed9d46"]
+ref = "P2023-0302-9.0"
+approved = "2023-03-02"
+scope = "Geographic Information System licensing and professional services"
+awards = [
+  { supplier_name = "Esri Canada Ltd.", amount_raw = "$1.081 million (M)", lot = "Enterprise License Agreement, 2023–26" },
+  { supplier_name = "Esri Canada Ltd.", amount_raw = "$200,000 per year", lot = "Master Services Agreement, 2023–26" },
+]
+
+[[reviews]]
+# 2025 footnote 21, p. 337. The June 2023 motion p. 8 rounds the five-year lease to $2.609 million. Page 45 gives the exact total and annual rent.
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=326"
+sha256 = "72a9c1fa8c607f56efbcb0f9662aede57095f5df5cbcd7f02c59bab3d2d8ecbf"
+count = 81
+position = 78
+title = "970 Lawrence Ave. W. - Rent (for Parking Enforcement Unit)"
+supplier = "Pinedale Properties Ltd."
+amount = "$521,760"
+minutes = ["2026/04/PUBLIC_MINUTES_JUNE22.pdf#page=8", "d874cd07b39a1fa5b0f4e560afaf501bf9c904e280c5ea55dd608d601a325069"]
+ref = "P2023-0622-7.0"
+approved = "2023-06-22"
+scope = "Parking Enforcement West lease renewal, 970 Lawrence Avenue West"
+awards = [
+  { supplier_name = "Pinedale Properties Limited", amount_raw = "$2,608,800", lot = "Office and parking space, January 2023 to December 2027" },
+]
+
+[[reviews]]
+# P275, pp. 44–47. Intergraph explains the new Hexagon trade name on p. 46. This earlier maintenance agreement ended in 2021.
+[[reviews.reports]]
+path = "download-manager-files/3aminutes_dec19_public.pdf#page=44"
+sha256 = "b1b042bf8039403558589c2ea9859945f09d606eb965069cf4188849d7638a84"
+date = "2016-12-19"
+title = "Computer Aided Dispatch System Maintenance Agreement – software support and maintenance for the Computer Aided Dispatch system, January 1, 2017 to December 31, 2021"
+supplier = "Intergraph Canada Ltd."
+amount = "approximately $3.7 Million"
+minutes = ["download-manager-files/3aminutes_dec19_public.pdf#page=47", "1065a1bcd1653552a25cca72ed5cc093afd8fe8c72427a326f53c0db5c7b81e8"]
+ref = "P275/16"
+scope = "Computer Aided Dispatch software support and maintenance, 2017–21"
+initial = "$3.7 Million"
+
+[[reviews]]
+# July 2021 p. 9 and p. 109 give the approval and three-year estimate. December 2023 pp. 12–13, 159–161 cite that agreement and approve an increase.
+[[reviews.reports]]
+path = "download-manager-files/ccpublic_minutes_july29.pdf#page=109"
+sha256 = "00e001b4bc73aeb9775635afededaabecb837aeffd4055cd12cd5b5c8e25905e"
+title = "Computer Aided Dispatch System – Software Support and Maintenance (three year contract extension, January 1, 2022 to December 31, 2024)"
+supplier = "Hexagon Safety and Infrastructure (Hexagon)"
+amount = "approximately $2.6 Million (excluding taxes); $2,586,900 total"
+minutes = ["download-manager-files/ccpublic_minutes_july29.pdf#page=9", "92d7432e60fe08dde1ea5fd9bd081731b4be65bd2532a01cd2c4398c4001c120"]
+ref = "P2021-0729-8.0"
+approved = "2021-07-29"
+scope = "Computer Aided Dispatch software, maintenance and professional services, 2022–26"
+awards = [
+  { supplier_name = "Hexagon Safety and Infrastructure (Hexagon)", amount_raw = "$2,586,900", lot = "2022–24 estimated support and maintenance" },
+]
+
+[[reviews.reports]]
+path = "2026/04/PUBLIC_MINUTES_DECEMBER19.pdf#page=159"
+sha256 = "0b4208564a1d1bc7d0248697496c9d1e126b40121aa84309479e67422edfa948"
+date = "2023-12-19"
+title = "Contract extension and increase for software, support and maintenance and professional services for the Computer Aided Dispatch (C.A.D.) system"
+supplier = "Hexagon Safety and Infrastructure"
+amount = "$7 million (M) excluding taxes"
+minutes = ["2026/04/PUBLIC_MINUTES_DECEMBER19.pdf#page=12", "fc36af13651b947a6bb5c7a1ac053ebbb2a0b9ae6a5468ae445ed92fc3780274"]
+ref = "P2021-0729-8.0"
+scope = "Computer Aided Dispatch software, maintenance and professional services, 2022–26"
+awards = [
+  { supplier_name = "Hexagon Safety and Infrastructure", amount_raw = "$7 million (M)", lot = "2024–26 increase including the provisional allowance" },
+]
+
+[[reviews]]
+# 2025 footnote 7, p. 333. Intergraph invoices under Hexagon’s trade name. Require the earlier trade-name evidence and both current contract reports.
+[[reviews.reports]]
+path = "download-manager-files/3aminutes_dec19_public.pdf#page=44"
+sha256 = "b1b042bf8039403558589c2ea9859945f09d606eb965069cf4188849d7638a84"
+date = "2016-12-19"
+title = "Computer Aided Dispatch System Maintenance Agreement – software support and maintenance for the Computer Aided Dispatch system, January 1, 2017 to December 31, 2021"
+supplier = "Intergraph Canada Ltd."
+amount = "approximately $3.7 Million"
+minutes = ["download-manager-files/3aminutes_dec19_public.pdf#page=47", "1065a1bcd1653552a25cca72ed5cc093afd8fe8c72427a326f53c0db5c7b81e8"]
+
+[[reviews.reports]]
+path = "download-manager-files/ccpublic_minutes_july29.pdf#page=109"
+sha256 = "00e001b4bc73aeb9775635afededaabecb837aeffd4055cd12cd5b5c8e25905e"
+title = "Computer Aided Dispatch System – Software Support and Maintenance (three year contract extension, January 1, 2022 to December 31, 2024)"
+supplier = "Hexagon Safety and Infrastructure (Hexagon)"
+amount = "approximately $2.6 Million (excluding taxes); $2,586,900 total"
+minutes = ["download-manager-files/ccpublic_minutes_july29.pdf#page=9", "92d7432e60fe08dde1ea5fd9bd081731b4be65bd2532a01cd2c4398c4001c120"]
+
+[[reviews.reports]]
+path = "2026/04/PUBLIC_MINUTES_DECEMBER19.pdf#page=159"
+sha256 = "0b4208564a1d1bc7d0248697496c9d1e126b40121aa84309479e67422edfa948"
+date = "2023-12-19"
+title = "Contract extension and increase for software, support and maintenance and professional services for the Computer Aided Dispatch (C.A.D.) system"
+supplier = "Hexagon Safety and Infrastructure"
+amount = "$7 million (M) excluding taxes"
+minutes = ["2026/04/PUBLIC_MINUTES_DECEMBER19.pdf#page=12", "fc36af13651b947a6bb5c7a1ac053ebbb2a0b9ae6a5468ae445ed92fc3780274"]
+
+[[reviews.reports]]
+path = "2026/10/Public-Minutes-July-23-2026_.pdf#page=326"
+sha256 = "72a9c1fa8c607f56efbcb0f9662aede57095f5df5cbcd7f02c59bab3d2d8ecbf"
+count = 81
+position = 31
+title = "Computer Aided Dispatch System Professional Services, Software Support & Maintenance"
+supplier = "Intergraph Canada Ltd."
+amount = "$1,347,597"
+expenditure = "P2023-1219-3.0"
+
+[[reviews]]
+# P2025-0514-6.0 pp. 6–7 and P2026-0514-12.0 pp. 17–18. Page 493 explicitly cites the first extension and distinguishes the earlier Randstad competition.
+[[reviews.reports]]
+path = "download-manager-files/c2public_minutes_may_14_2025.pdf#page=110"
+sha256 = "c10779bcbb96dce868043359966c2ca4039586a19831391e42c0184e8bda4906"
+title = "Contract extension and increase for Geographic Information System (G.I.S.) services (one-year extension July 1, 2025 to June 30, 2026)"
+supplier = "G2S Pickin’ Patch Inc."
+amount = "$125,000"
+minutes = ["download-manager-files/c2public_minutes_may_14_2025.pdf#page=7", "1693a03330168a2a5771ea4ead57b4316f665e8c7e84c86d037b426ffcf4f840"]
+ref = "P2025-0514-6.0"
+scope = "Geographic Information System services, G2S extensions for July 2025 to June 2028"
+awards = [
+  { supplier_name = "G2S Pickin’ Patch Inc.", amount_raw = "$125,000", lot = "Increase, July 2025 to June 2026" },
+]
+approved = "2025-05-14"
+
+[[reviews.reports]]
+path = "2026/07/Public-Meeting-Minutes-May-14-2026.pdf#page=493"
+sha256 = "381bd221b6e856c62169c1f4d8d4aba66fd814577d0cc2cb34b460e138c3cba1"
+title = "Contract extension and increase for Geographic Information System (G.I.S.) services, July 1, 2026 to June 30, 2028"
+supplier = "G2S Pickin’ Patch Inc."
+amount = "$250,000"
+minutes = ["2026/07/Public-Meeting-Minutes-May-14-2026.pdf#page=18", "6d2abc8754df5caab06703dd2474ec639811b8b1a366f537f2a0be750982184b"]
+ref = "P2025-0514-6.0"
+scope = "Geographic Information System services, G2S extensions for July 2025 to June 2028"
+awards = [
+  { supplier_name = "G2S Pickin’ Patch Inc.", amount_raw = "$250,000", lot = "Increase, July 2026 to June 2028" },
+]
+approved = "2026-05-14"
+
+[[reviews]]
+# November 2022 pp. 6–7, 19 and September 2023 pp. 7–8, 25–27 identify the same agreement. Exclude optional 2026–27 costs in both votes.
+[[reviews.reports]]
+path = "download-manager-files/25public_minutes_nov14.pdf#page=18"
+sha256 = "47300addcc4d530d9c0d58e7ec58c0157cba3ef312eedb9a3e30d607164ac598"
+date = "2022-11-14"
+title = "Extension of existing contract for Environics Analytics professional services and data licensing (3 years Jan 1, 2023 to Dec 31, 2025, plus 2-year option to Dec 31, 2027)"
+supplier = "Environics Analytics Group Ltd."
+amount = "$837,508"
+minutes = ["download-manager-files/25public_minutes_nov14.pdf#page=7", "b002097412266e28a6ad324a439950dea8a0b8f392a5fa272f8e9a35348e5b2b"]
+ref = "P2022-1114-3.0"
+scope = "Environics Analytics professional services and licensing, 2023–25"
+awards = [
+  { supplier_name = "Environics Analytics Group Ltd.", amount_raw = "$499,460", lot = "Initial three-year term" },
+]
+
+[[reviews.reports]]
+path = "2026/04/PUBLIC_MINUTES_SEP-14.pdf#page=25"
+sha256 = "95aaacfc63904a5d40d917aeebe2d9e3ee7834a114afd0c50b1c3ed57c4e5434"
+title = "Environics Analytics contract increase for professional services and software licensing (Shift Schedule Analysis and Modelling Project, additional Alteryx licenses)"
+supplier = "Environics Analytics Group Ltd."
+amount = "$662,556"
+minutes = ["2026/04/PUBLIC_MINUTES_SEP-14.pdf#page=8", "157a31013dab570c5a778c565a1e10605d16bd173a0f78ad2a085e6605b8c3a6"]
+ref = "P2022-1114-3.0"
+scope = "Environics Analytics professional services and licensing, 2023–25"
+awards = [
+  { supplier_name = "Environics Analytics Group Ltd.", amount_raw = "$590,500", lot = "Increase for professional services and licences" },
+]
+approved = "2023-09-14"
+
+[[reviews]]
+# September 2023 pp. 6–7. The software award allows a three-month option. Do not combine it with the separate 2025 disclosure.
+[[reviews.reports]]
+path = "2026/04/PUBLIC_MINUTES_SEP-14.pdf#page=21"
+sha256 = "7214ef65fb8fe7553015a6e600d8a021623233c2c9c3d55ba95b1521c115c44b"
+title = "Modernization of the Major Case Management (M.C.M.) and Violent Crime Linkage Analysis System (Vi.C.L.A.S.) tracking software"
+supplier = "Covalence Consulting Inc."
+amount = "up to $700K"
+minutes = ["2026/04/PUBLIC_MINUTES_SEP-14.pdf#page=7", "157a31013dab570c5a778c565a1e10605d16bd173a0f78ad2a085e6605b8c3a6"]
+ref = "P2023-0914-5.0"
+approved = "2023-09-14"
+
+[[reviews]]
+# May 2026 pp. 503–504 describe the separately awarded initial term. Page 19 increases the contract by $300,000. Keep the initial approval day unknown.
+[[reviews.reports]]
+path = "2026/07/Public-Meeting-Minutes-May-14-2026.pdf#page=503"
+sha256 = "28eaebc6b2f808807a96ffa6de191b504385a36202d21d80f962cac6b64f5a72"
+title = "Contract Extension and Increase for Interim Executive Services"
+supplier = "Lee Hecht Harrison Knightsbridge Corp."
+amount = "$300,000"
+minutes = ["2026/07/Public-Meeting-Minutes-May-14-2026.pdf#page=504", "6d2abc8754df5caab06703dd2474ec639811b8b1a366f537f2a0be750982184b"]
+ref = "P2026-0514-14.0"
+scope = "Interim executive services, April 2025 to October 2026"
+awards = [
+  { supplier_name = "Lee Hecht Harrison Knightsbridge Corp.", amount_raw = "$470,180", lot = "Initial term, April 22, 2025 to April 17, 2026" },
+]
+supplement = true
+
+[[reviews.reports]]
+path = "2026/07/Public-Meeting-Minutes-May-14-2026.pdf#page=503"
+sha256 = "28eaebc6b2f808807a96ffa6de191b504385a36202d21d80f962cac6b64f5a72"
+title = "Contract Extension and Increase for Interim Executive Services"
+supplier = "Lee Hecht Harrison Knightsbridge Corp."
+amount = "$300,000"
+minutes = ["2026/07/Public-Meeting-Minutes-May-14-2026.pdf#page=19", "6d2abc8754df5caab06703dd2474ec639811b8b1a366f537f2a0be750982184b"]
+ref = "P2026-0514-14.0"
+scope = "Interim executive services, April 2025 to October 2026"
+awards = [
+  { supplier_name = "Lee Hecht Harrison Knightsbridge Corp.", amount_raw = "$300,000", lot = "Extension, April 18 to October 23, 2026" },
+]
+approved = "2026-05-14"
+
+[[reviews]]
+# December 2025 pp. 3–4, 42–43 cite the earlier audio visual approval. Require the original RFP and add the increment only.
+[[reviews.reports]]
+path = "2026/04/Public-Minutes-December-10-2025.pdf#page=42"
+sha256 = "6f5b949ea81c91037254198fdd893eb86d856db750f28c021c1c91b0f11741d3"
+title = "Contract increase for audio visual (A/V) hardware, software, installation, maintenance and services"
+supplier = "Paladin Technologies Inc."
+amount = "$5.83 Million (M), from $4.07M to $9.9M"
+minutes = ["2026/04/Public-Minutes-December-10-2025.pdf#page=4", "206c78f83fc492f76ccc1b3619b7e28bce6a6de721bb48792b7333d401998495"]
+ref = "R.F.P. # 2022-01"
+scope = "Vendor of Record - Audio Visual (A.V.) Hardware, Software, Installation, Maintenance and Services"
+awards = [
+  { supplier_name = "Paladin Technologies Inc.", amount_raw = "$5.83 Million (M)", lot = "Increase to the five-year estimate, excluding taxes" },
+]
+submission = "P2022-0727-9.0"
+approved = "2025-12-10"
+
+[[reviews]]
+# Consulting schedules give the order number and annual expenditure, without an award price or vote date.
+# The 2016 single-source appendix on p. 75 lists two distinct tasks for the Transformational Task Force.
+[[reviews.reports]]
+path = "download-manager-files/fbminutes_apr20_public.pdf#page=69"
+sha256 = "b7435e3b6970eadf86ca603cf06be90056a8b98cd8ebc071634bd8c7d6164927"
+count = 90
+position = 63
+title = "Professional Services"
+supplier = "Edelman P.R. Worldwide Canada Inc."
+amount = "$13,133"
+minutes = ["download-manager-files/fbminutes_apr20_public.pdf#page=87", "e0e2796bf46f5c1cae55a40378337755f502322cb423341a1bd40bebf7de0719"]
+ref = "PO 6043920"
+scope = "Strategic communications advice for the Transformational Task Force"
+awards = [{supplier_name = "Edelman P.R. Worldwide Canada Inc."}]
+
+[[reviews]]
+# 2016 p. 75 and capital schedule p. 88. This assignment preceded the 2018 vendor-of-record decision.
+[[reviews.reports]]
+path = "download-manager-files/fbminutes_apr20_public.pdf#page=69"
+sha256 = "b7435e3b6970eadf86ca603cf06be90056a8b98cd8ebc071634bd8c7d6164927"
+count = 90
+position = 64
+title = "Model Demand"
+supplier = "Environics Analytics Group Ltd."
+amount = "$448,070"
+minutes = ["download-manager-files/fbminutes_apr20_public.pdf#page=88", "e0e2796bf46f5c1cae55a40378337755f502322cb423341a1bd40bebf7de0719"]
+ref = "PO 6043387"
+scope = "Demand modelling for the Facilities Realignment project"
+awards = [{supplier_name = "Environics Analytics Group Ltd."}]
+
+[[reviews]]
+# 2018 p. 185 and schedule p. 248. The Organizational Culture Report is a separate Edelman assignment.
+[[reviews.reports]]
+path = "download-manager-files/a0minutes_public_mar26.pdf#page=180"
+sha256 = "cb925c07ac1c17857464057f00ee2993acb6f98238dd9001451667104d52da10"
+count = 89
+position = 59
+title = "Specialized Services"
+supplier = "Edelman P.R. Worldwide Canada Incorporated"
+amount = "$26,488"
+minutes = ["download-manager-files/f7minutes_public_april25.pdf#page=248", "ed649976355c3916b479993b47ca61d5d6d1eccf8908244e7677eb7f769e823c"]
+ref = "PO 6048023"
+scope = "Communications plan for the release of the Organizational Culture Report"
+awards = [{supplier_name = "Edelman P.R. Worldwide Canada Incorporated"}]
+
+[[reviews]]
+# The 2019 schedule p. 184 lists both years of expenditure for 6046593 on one line.
+# The matching single-source totals are on pp. 185 and 195 of the 2018 and 2019 purchase reports.
+[[reviews.reports]]
+path = "download-manager-files/a0minutes_public_mar26.pdf#page=180"
+sha256 = "cb925c07ac1c17857464057f00ee2993acb6f98238dd9001451667104d52da10"
+count = 89
+position = 52
+title = "Specialized Services"
+supplier = "400525 Ontario Limited"
+amount = "$106,192"
+minutes = ["download-manager-files/a3public_minutes_may21.pdf#page=184", "07a8ea604474d40d3c283a0d8aa1dd76ed45ad5f9ca70299c3cc45a7499df311"]
+ref = "PO 6046593"
+scope = "Long-term plan for the 700 MHz public safety broadband spectrum"
+awards = [{supplier_name = "400525 Ontario Limited"}]
+
+[[reviews.reports]]
+path = "download-manager-files/aapublic_minutes_june19.pdf#page=189"
+sha256 = "b82d5a753d859430ded0c1260e7bf9aede4fbb2b490bd7f858d1cd3f6ba791ea"
+count = 56
+position = 38
+title = "Specialized Services"
+supplier = "400525 Ontario Limited"
+amount = "$91,080"
+expenditure = "PO 6046593"
+
+[[reviews]]
+# 2021 p. 316 and schedule p. 300. Keep the two printed numbers together on one assessment.
+[[reviews.reports]]
+path = "download-manager-files/23public_minutes_may2.pdf#page=308"
+sha256 = "2650257a5dc81ed69730a931b86145977d83c8c8cad0bce465947a40ad1e539f"
+count = 61
+position = 51
+title = "Anti-Oppression Training Curriculum Review"
+supplier = "FRF Analytics"
+amount = "$99,725"
+minutes = ["download-manager-files/23public_minutes_may2.pdf#page=300", "54f29940b57dcef863231a4bc3a8169d0302c0dac74368aa712df7cb1422a380"]
+ref = "PO 47023436 / 9369875"
+scope = "Anti-oppression review of Toronto Police College courses and curriculum"
+awards = [{supplier_name = "FRF Analytics"}]
+
+[[reviews]]
+# 2021 p. 316 and schedule p. 301. The Social Impact Audit has its own order number.
+[[reviews.reports]]
+path = "download-manager-files/23public_minutes_may2.pdf#page=308"
+sha256 = "2650257a5dc81ed69730a931b86145977d83c8c8cad0bce465947a40ad1e539f"
+count = 61
+position = 53
+title = "Social Impact Audit"
+supplier = "HelpSeeker"
+amount = "$145,059"
+minutes = ["download-manager-files/23public_minutes_may2.pdf#page=301", "54f29940b57dcef863231a4bc3a8169d0302c0dac74368aa712df7cb1422a380"]
+ref = "PO 6052433"
+scope = "Research and analysis for the Social Impact Audit"
+awards = [{supplier_name = "HelpSeeker"}]
+
+[[reviews]]
+# P30/2018 p. 12 adopted the original five years. The extension report p. 19 identifies that vote and
+# the $560,000 approved amount, separately from the $794,770 spent and the later extension.
+[[reviews.reports]]
+path = "download-manager-files/25public_minutes_nov14.pdf#page=18"
+sha256 = "47300addcc4d530d9c0d58e7ec58c0157cba3ef312eedb9a3e30d607164ac598"
+date = "2022-11-14"
+title = "Extension of existing contract for Environics Analytics professional services and data licensing (3 years Jan 1, 2023 to Dec 31, 2025, plus 2-year option to Dec 31, 2027)"
+supplier = "Environics Analytics Group Ltd."
+amount = "$837,508"
+minutes = ["download-manager-files/8fminutes_public_february22.pdf#page=12", "397f554d821ad0b07bf5948ef84e9199ba1b4674a40d11965ba65371587012a7"]
+ref = "P30/2018"
+approved = "2018-02-22"
+scope = "Environics Analytics territorial optimization, licensing and support, April 2018 to March 2023"
+supplement = true
+awards = [{supplier_name = "Environics Analytics", amount_raw = "$560,000"}]
+
+[[reviews]]
+# The 2023 Alteryx purchase on p. 195 is the first year of the additional licences on September 14 p. 26.
+# Check the original and the increase independently of the annual report.
+[[reviews.reports]]
+path = "download-manager-files/25public_minutes_nov14.pdf#page=18"
+sha256 = "47300addcc4d530d9c0d58e7ec58c0157cba3ef312eedb9a3e30d607164ac598"
+date = "2022-11-14"
+title = "Extension of existing contract for Environics Analytics professional services and data licensing (3 years Jan 1, 2023 to Dec 31, 2025, plus 2-year option to Dec 31, 2027)"
+supplier = "Environics Analytics Group Ltd."
+amount = "$837,508"
+minutes = ["download-manager-files/25public_minutes_nov14.pdf#page=7", "b002097412266e28a6ad324a439950dea8a0b8f392a5fa272f8e9a35348e5b2b"]
+
+[[reviews.reports]]
+path = "2026/04/PUBLIC_MINUTES_SEP-14.pdf#page=25"
+sha256 = "95aaacfc63904a5d40d917aeebe2d9e3ee7834a114afd0c50b1c3ed57c4e5434"
+title = "Environics Analytics contract increase for professional services and software licensing (Shift Schedule Analysis and Modelling Project, additional Alteryx licenses)"
+supplier = "Environics Analytics Group Ltd."
+amount = "$662,556"
+minutes = ["2026/04/PUBLIC_MINUTES_SEP-14.pdf#page=8", "157a31013dab570c5a778c565a1e10605d16bd173a0f78ad2a085e6605b8c3a6"]
+
+[[reviews.reports]]
+path = "download-manager-files/f4public_minutes_may31.pdf#page=189"
+sha256 = "e3191e2289e35ba0d56af81fe391cb0a94cfed2b119fd32e27d6060bb1127c44"
+count = 72
+position = 15
+title = "Alteryx Software Licenses - For Information Management Data Management Program"
+supplier = "Environics Analytics Group Ltd."
+amount = "$38,975"
+expenditure = "P2022-1114-3.0"

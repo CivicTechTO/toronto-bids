@@ -1,0 +1,1835 @@
+# Historic Library staff schedules. Dates belong to carried motions.
+# Bid entries are supplier, price, status and optionally lot and result stage.
+# Keep GST columns as printed. HST only applies when explicitly identified.
+
+# pp. 1–2. Motion 01-70, p. 2. The agenda transposes the links to this and the HVAC report.
+[[reports]]
+path = "2025/05/05-1.pdf"
+sha256 = "114bf64f7a20ce3a7fc8944b3001cab5764053059540dc839959608472a4172a"
+minutes = "2025/05/minutes-38.pdf"
+minutes_sha256 = "a5558ac6e1cf756a712ecc9a249fec703cfd0a2f62203968d520a424cb864007"
+decision = "2001-05-14"
+[[reports.calls]]
+title = "Toronto Reference Library Toronto Star Newspaper Centre construction"
+issued = "2001-04-05"
+stage = "Tender submissions"
+price_header = "Price (Excluding GST)"
+bids = [
+    ["M/2 Group Inc.", "$313,377", "compliant"],
+    ["Derbtile Construction Inc.", "$355,000", "not_stated"],
+    ["Inter-All General Contracting Inc.", "$369,000", "not_stated"],
+    ["Struct-Con Construction Ltd.", "$377,000", "not_stated"],
+    ["Cortrad Construction (1999) Inc.", "$394,500", "not_stated"],
+    ["BCC Interiors Inc.", "$397,000", "not_stated"],
+    ["HN Construction Ltd.", "$397,680", "not_stated"],
+    ["Builtron Ltd.", "$448,000", "not_stated"],
+    ["M.J. Dixon Construction Limited", "$449,000", "not_stated"],
+    ["Morocas General Contractors Limited", "$487,717", "not_stated"],
+    ["Centrum Renovation", "$511,121", "not_stated"],
+]
+awards = [
+    ["M/2 Group Inc.", "$313,377"],
+]
+
+# p. 2. Motion 01-71, p. 2, names the contractor but gives no commitment amount.
+[[reports]]
+path = "2025/05/04-9.pdf"
+sha256 = "a9430b2d8ec58e0c99f77698533fa9da22545a904f1ee559f39cd031fcd0ebaf"
+minutes = "2025/05/minutes-38.pdf"
+minutes_sha256 = "a5558ac6e1cf756a712ecc9a249fec703cfd0a2f62203968d520a424cb864007"
+decision = "2001-05-14"
+[[reports.calls]]
+title = "Comprehensive HVAC maintenance services for 83 Library locations"
+issued = "2001-01-19"
+stage = "RFP quotations"
+price_header = "Price (Excluding GST)"
+bids = [
+    ["Dunlis Mechanical Services Ltd.", "$391,052.28", "not_stated"],
+    ["Ainsworth Ltd.", "$400,567.00", "not_stated"],
+    ["Comstock Canada", "$485,000.00", "not_stated"],
+    ["Ontario Air Systems Limited", "$803,799.00", "not_stated"],
+    ["Stannair Conditioning", "$974,869.00", "not_stated"],
+    ["Servocraft Ltd.", "", "no_bid"],
+    ["Tri-Air Systems", "", "no_bid"],
+]
+awards = [
+    ["Dunlis Mechanical Services Ltd.", ""],
+]
+
+# pp. 1–2. Motion 01-192, p. 6. Re-tender after the May budget overrun. The award includes GST.
+[[reports]]
+path = "2025/05/12-24.pdf"
+sha256 = "dadfe2aef09f9f45bec72cd727060b54e6fcc1df82237212d9495fb515fa54f0"
+minutes = "2025/05/minutes-35.pdf"
+minutes_sha256 = "c87231882c597c80321e9f141c1cab38c11fe3aec8181119854bf6bb3b1cb10a"
+decision = "2001-11-19"
+[[reports.calls]]
+title = "Maria A. Shchuka District Library reconstruction, re-tender"
+issued = "2001-08-16"
+stage = "Re-tender submissions"
+price_header = "Price (Exluding GST)"
+bids = [
+    ["Van Horne Construction", "$5,583,277", "not_stated"],
+    ["M. J. Dixon Construction Limited", "$5,600,000", "not_stated"],
+    ["Aquicon Construction Co. Ltd.", "$5,746,000", "not_stated"],
+    ["Canning Contracting Limited", "$5,878,500", "not_stated"],
+    ["The Atlas Corporation", "$5,885,000", "not_stated"],
+    ["Richard and B.A. Ryan Limited", "", "no_bid"],
+    ["Van Horne Construction", "$5,042,777", "compliant", "Negotiated redesign", "Negotiated redesign"],
+]
+awards = [
+    ["Van Horne Construction", "$5,395,771"],
+]
+
+# pp. 1–2. Motion 01-150, p. 8, authorized negotiations only.
+[[reports]]
+path = "2025/05/18-17.pdf"
+sha256 = "4faeb46400deef49dc0c37ed7f464938496b5445f18fd326d4e8efec5fdf6c1e"
+[[reports.calls]]
+title = "Bookmobile replacement"
+closed = "2001-04-26"
+stage = "RFP evaluation"
+bids = [
+    ["McNabb Bus Sales", "$278,875.00", "compliant"],
+    ["Orion Bus Industries", "", "no_bid"],
+    ["Overland Custom Coach", "$236,568.44", "non_compliant"],
+    ["Pearson Bus Sales Ltd", "$199,020.00", "non_compliant"],
+]
+
+# p. 1. Motion 02-52, pp. 7–8, authorized negotiations. Staff confirmed the annual contract in 2005, p. 1.
+[[reports]]
+path = "2025/05/14_1-22.pdf"
+confirmed_by = "2025/05/16-84.pdf"
+sha256 = "3ef0a9af44ac071d5739f6a415dca9e79748ebbea667189dedfc3c589e9762ae"
+minutes = "2025/05/minutes-57.pdf"
+minutes_sha256 = "fcb3c05ccaa17056d7f38fad3c0dac6ebc06674a28088839bd76ccdd1a985ad8"
+decision = "2002-03-04"
+[[reports.calls]]
+ref = "TPL RFP 002/2002"
+title = "Janitorial services by region"
+stage = "Quotation following prequalification"
+awards = [["National Cleaning Contractors", "$1,257,303.25", "Annual price after all-region discount"]]
+bids = [
+    ["National", "$131,622.00", "not_stated", "West, year 1"],
+    ["Queensway", "$182,071.00", "not_stated", "West, year 1"],
+    ["Colossal", "$201,548.00", "not_stated", "West, year 1"],
+    ["Pro-Clean", "$235,067.00", "not_stated", "West, year 1"],
+    ["National", "$632,004.00", "not_stated", "South, year 1"],
+    ["Colossal", "$790,643.00", "not_stated", "South, year 1"],
+    ["Pro-Clean", "$928,099.00", "not_stated", "South, year 1"],
+    ["National", "$300,362.00", "not_stated", "North, year 1"],
+    ["Pentagon", "$670,449.00", "not_stated", "North, year 1"],
+    ["Colossal", "$403,135.00", "not_stated", "North, year 1"],
+    ["Pro-Clean", "$474,575.00", "not_stated", "North, year 1"],
+    ["National", "$212,462.00", "not_stated", "East, year 1"],
+    ["Colossal", "$239,845.00", "not_stated", "East, year 1"],
+    ["Pro-Clean", "$346,450.00", "not_stated", "East, year 1"],
+    ["National", "$1,257,303.00", "not_stated", "All four regions after discount, year 1"],
+    ["Colossal", "$1,438,950.00", "not_stated", "All four regions after discount, year 1"],
+    ["Pro-Clean", "$1,924,665.00", "not_stated", "All four regions after discount, year 1"],
+    ["National", "$131,622.00", "not_stated", "West, year 2"],
+    ["Queensway", "$182,071.00", "not_stated", "West, year 2"],
+    ["Colossal", "$226,741.60", "not_stated", "West, year 2"],
+    ["Pro-Clean", "$239,768.57", "not_stated", "West, year 2"],
+    ["National", "$632,004.00", "not_stated", "South, year 2"],
+    ["Colossal", "$889,473.88", "not_stated", "South, year 2"],
+    ["Pro-Clean", "$946,660.71", "not_stated", "South, year 2"],
+    ["National", "$300,362.00", "not_stated", "North, year 2"],
+    ["Pentagon", "$670,449.00", "not_stated", "North, year 2"],
+    ["Colossal", "$453,527.16", "not_stated", "North, year 2"],
+    ["Pro-Clean", "$484,066.45", "not_stated", "North, year 2"],
+    ["National", "$212,462.00", "not_stated", "East, year 2"],
+    ["Colossal", "$269,825.53", "not_stated", "East, year 2"],
+    ["Pro-Clean", "$353,378.95", "not_stated", "East, year 2"],
+    ["National", "$1,257,303.00", "not_stated", "All four regions after discount, year 2"],
+    ["Colossal", "$1,618,820.00", "not_stated", "All four regions after discount, year 2"],
+    ["Pro-Clean", "$1,963,158.00", "not_stated", "All four regions after discount, year 2"],
+]
+
+# p. 2. First-year total including taxes. Motion 01-124, p. 6, authorizes negotiations with an adjusted ceiling.
+[[reports]]
+path = "2025/05/15-20.pdf"
+sha256 = "eaab3500e82cd73e282a1b83435c91e0fb08895d90ca4681683176a7db42d6e8"
+[[reports.calls]]
+title = "Internet service provider"
+issued = "2001-05-31"
+stage = "RFP evaluation"
+price_header = "Total"
+bids = [
+    ["Bell Canada", "$342,264", "compliant"],
+    ["PSINet", "$359,973", "not_stated"],
+    ["WORLDCOM", "", "non_compliant"],
+]
+
+# pp. 1–2. Four submissions, two named suppliers. Motion 02-171, p. 7, approves two-year totals.
+[[reports]]
+path = "2025/05/16-33.pdf"
+sha256 = "e1e58639f5a7ed57c45372af9730ba119bb3835dc670b2b2036b7d31dc5c5fa8"
+minutes = "2025/05/minutes-53.pdf"
+minutes_sha256 = "bca564911a1e83b7f4143550a998128157487d5e73ff30df5da0668365a7432a"
+decision = "2002-10-28"
+[[reports.calls]]
+title = "Snow removal services, 2002 to 2004"
+issued = "2002-09-27"
+stage = "Lowest annual quotation by district"
+bids = [
+    ["Jimrick’s Property Services", "$38,316.00", "compliant", "East"],
+    ["Jimrick’s Property Services", "$51,500.00", "compliant", "North"],
+    ["Jimrick’s Property Services", "$113,042.50", "compliant", "South"],
+    ["L. & J. Landscaping", "$31,064.80", "compliant", "West"],
+]
+awards = [
+    ["Jimrick’s Property Services", "$405,717.00", "East, North and South"],
+    ["L. & J. Landscaping", "$62,129.60", "West"],
+]
+
+# pp. 1–2. The City Librarian awarded the November tender. December 15 is the report date.
+[[reports]]
+path = "2025/05/11-103.pdf"
+sha256 = "28c08d2d45e65645512e3c481de529e15915c14655727f6a064aea64c1b8263a"
+[[reports.calls]]
+title = "Runnymede Branch renovation"
+issued = "2003-09-18"
+stage = "Tender submissions"
+bids = [
+    ["The Atlas Corporation", "$2,840,919", "compliant"],
+    ["Cloke-Kirby Construction Limited", "", "not_stated"],
+    ["Finspan Construction Limited", "", "not_stated"],
+    ["Jasper Construction Corporation", "", "not_stated"],
+    ["M. J. Dixon Construction Limited", "", "not_stated"],
+    ["Ross Clair Contractors & Construction Management", "", "not_stated"],
+    ["Steelcase Construction Inc.", "", "not_stated"],
+    ["Struct-Con Construction Limited", "", "not_stated"],
+    ["Tasis Contractors Inc.", "", "not_stated"],
+    ["Torcom Construction Inc.", "", "not_stated"],
+]
+awards = [
+    ["The Atlas Corporation", "$2,840,919"],
+]
+
+# pp. 1–2. Eight of 13 qualifiers submitted. Motion 05-59, p. 7, approves the GST-inclusive award.
+[[reports]]
+path = "2025/05/14-110.pdf"
+sha256 = "24080bf60ab3edfea1d6b6b3657410bad06852cb181249328be1d95d5e722e37"
+minutes = "2025/05/minutes-159.pdf"
+minutes_sha256 = "1bfe6739ec13c04929ceed0dfaf24baaf27d4742becda1b61a9db33d378755a7"
+decision = "2005-03-07"
+[[reports.calls]]
+title = "Pape/Danforth Branch renovation"
+issued = "2005-02-04"
+stage = "Tender submissions"
+bids = [
+    ["Atlas Corporation", "", "not_stated"],
+    ["Dineen", "", "not_stated"],
+    ["Harbridge & Cross", "", "not_stated"],
+    ["Jasper Construction", "", "not_stated"],
+    ["J.D. Strachan Construction", "", "compliant"],
+    ["M.J. Dixon Construction", "", "not_stated"],
+    ["Struct-Con Construction", "", "not_stated"],
+    ["Tasis Contractors", "", "not_stated"],
+]
+awards = [
+    ["J. D. Strachan Construction Limited", "$1,616,021"],
+]
+
+# pp. 1–2. The two-year totals disagree. The annual bid and motion 05-61, p. 7, agree.
+[[reports]]
+path = "2025/05/16-84.pdf"
+sha256 = "8b2ecec12a086f726a74631f17b5e41053fb59e5593632e4549967844007e4ba"
+minutes = "2025/05/minutes-159.pdf"
+minutes_sha256 = "1bfe6739ec13c04929ceed0dfaf24baaf27d4742becda1b61a9db33d378755a7"
+decision = "2005-03-07"
+[[reports.calls]]
+title = "Janitorial services at 94 locations"
+issued = "2005-01-06"
+stage = "Annual RFQ submissions"
+bids = [
+    ["Arsenal Cleaning Services Ltd.", "", "not_stated"],
+    ["C.G. Maintenance & Sanitary Products", "", "not_stated"],
+    ["Gaillind Corporation", "", "not_stated"],
+    ["J&A Building Services Ltd.", "", "not_stated"],
+    ["Kaptain Janitorial", "", "not_stated"],
+    ["National Cleaning Contractors", "$1,297,652.91", "compliant"],
+]
+awards = [
+    ["National Cleaning Contractors", "$1,297,652.91", "Annual commitment, two-year contract"],
+]
+
+# pp. 1–2. Eight of nine qualifiers submitted. Motion 05-129, p. 5.
+[[reports]]
+path = "2025/05/15-94.pdf"
+sha256 = "d6bba0c5facb24a67e5795c18073664bbb4158d0e47a49b8c83ec8a6c5700b27"
+minutes = "2025/05/minutes-153.pdf"
+minutes_sha256 = "470fef72ce4237c7486f1c963b7bf3b5bdb77c173fccc7b699b3cd803956430c"
+decision = "2005-06-06"
+[[reports.calls]]
+title = "Morningside Branch construction"
+issued = "2005-05-04"
+stage = "Tender submissions"
+bids = [
+    ["Atlas Corporation", "", "not_stated"],
+    ["M.J. Dixon Construction Ltd.", "", "not_stated"],
+    ["Pre-Eng Contracting Ltd.", "", "compliant"],
+    ["Rutherford Contracting Ltd.", "", "not_stated"],
+    ["Snyder Construction (784437 Ontario Inc.)", "", "not_stated"],
+    ["Steelcase Construction Inc.", "", "not_stated"],
+    ["Struct-Con Construction Ltd.", "", "not_stated"],
+    ["Torbear Contracting Inc.", "", "not_stated"],
+]
+awards = [
+    ["Pre-Eng Contracting Ltd.", "$1,799,000"],
+]
+
+# p. 2. Three interviews. Annual offer including GST and two-year award in motion 05-174, p. 7.
+[[reports]]
+path = "2025/05/14-103.pdf"
+sha256 = "cb3929c316d84964be44ab9bacec1fd11278a92e957f2231882069eaf0e64be2"
+minutes = "2025/05/minutes-151.pdf"
+minutes_sha256 = "2b2e68f8e8e42d56d5e97cfb809351d41345f4cdea15f2af16daa030449c0537"
+decision = "2005-10-24"
+[[reports.calls]]
+title = "Security services, December 2005 to November 2007"
+issued = "2005-09-02"
+stage = "RFP evaluation and interview, annual price"
+bids = [
+    ["Initial Security", "", "not_stated"],
+    ["Intercon Security", "", "not_stated"],
+    ["Primary Response Inc.", "$1,336,013.01", "compliant"],
+]
+awards = [
+    ["Primary Response Inc.", "$2,672,026.02"],
+]
+
+# pp. 1–2. Motion 05-175, p. 7, carries the prior security heading but awards snow services.
+[[reports]]
+path = "2025/05/15-90.pdf"
+sha256 = "00830ad7ade890431e4cbc6abf3d1a5ca1274d457ed32a612452749c008fb339"
+minutes = "2025/05/minutes-151.pdf"
+minutes_sha256 = "2b2e68f8e8e42d56d5e97cfb809351d41345f4cdea15f2af16daa030449c0537"
+decision = "2005-10-24"
+[[reports.calls]]
+title = "Snow removal services, 2005 to 2007"
+issued = "2005-09-22"
+stage = "Lowest two-season quotation by region"
+bids = [
+    ["Jimrick’s Property Services", "$108,177.00", "compliant", "North"],
+    ["Jimrick’s Property Services", "$237,347.40", "compliant", "South"],
+    ["The Beach Gardener Inc.", "$63,130.00", "compliant", "East"],
+    ["L. & J. Landscaping", "$92,442.30", "compliant", "West"],
+]
+awards = [
+    ["Jimrick’s Property Services", "$345,524.40", "North and South"],
+    ["The Beach Gardener Inc.", "$63,130.00", "East"],
+    ["L. & J. Landscaping", "$92,442.30", "West"],
+]
+
+# pp. 1–2. Four of six qualified firms tendered. Motion 06-068, p. 8.
+[[reports]]
+path = "2025/05/23-1.pdf"
+sha256 = "75b65252831e24fcdc3151399587e683538a9b0f8c994ea823cd9acc47e604d1"
+minutes = "2025/05/minutes-31.pdf"
+minutes_sha256 = "76a556c0972410aaeb97dea2a684d73d2b9929f1e76fde9fdb658666c0ebebe4"
+decision = "2006-04-18"
+[[reports.calls]]
+title = "Richview Branch HVAC replacement"
+issued = "2006-02-09"
+stage = "Tender submissions"
+bids = [
+    ["Dunford-Liscio Ontario Inc.", "", "not_stated"],
+    ["Prestige Mechanical Ltd.", "", "compliant"],
+    ["Vicor Mechanical Ltd.", "", "not_stated"],
+    ["Sanet Mechanical Ltd.", "", "not_stated"],
+]
+awards = [
+    ["Prestige Mechanical Ltd.", "$561,750"],
+]
+
+# p. 2. One unnamed invalid response. Motion 01-195, p. 6. The December 2002 report p. 2 confirms the selection.
+[[reports]]
+path = "2025/05/15-16.pdf"
+confirmed_by = "2025/05/14-44.pdf"
+sha256 = "d4d7ca66e98d70aabc7cd8e4b207a05ecee668899d5f5517e95e414775010f1d"
+minutes = "2025/05/minutes-35.pdf"
+minutes_sha256 = "c87231882c597c80321e9f141c1cab38c11fe3aec8181119854bf6bb3b1cb10a"
+decision = "2001-11-19"
+[[reports.calls]]
+title = "Technical environment review of Library web services"
+closed = "2001-09-27"
+stage = "RFP submissions"
+bids = [
+    ["DMR", "$209,200", "compliant"],
+    ["DMR", "$173,900", "compliant", "Revised cost after clarification", "Revised cost after clarification"],
+]
+awards = [
+    ["DMR", ""],
+]
+
+# pp. 4–5. Six responses passed the mandatory submission checks. The report gives only a range.
+[[reports]]
+path = "2025/05/15-37.pdf"
+sha256 = "1295916355b9b3d93a68043176e91b07c92f2348c80c732b3e12819c61b55c1b"
+[[reports.calls]]
+title = "Digital data storage and enterprise tape library backup solution"
+closed = "2001-12-13"
+stage = "Mandatory RFP submission requirements"
+bids = [
+    ["Compugen Services Ltd", "", "compliant"],
+    ["Kanatek Technologies", "", "compliant"],
+    ["Open Storage Solutions Inc.", "", "compliant"],
+    ["Storage Tek Canada", "", "compliant"],
+    ["The Ram Group", "", "compliant"],
+    ["Telus National Systems", "", "compliant"],
+]
+
+# p. 3. All four met mandatory requirements. The report gives only a range.
+[[reports]]
+path = "2025/05/11-48.pdf"
+sha256 = "22535303fd7b775e227291c4c8c4133af6d140d3b3cd1dc469bdd06c87330c89"
+[[reports.calls]]
+title = "Voice based application"
+closed = "2001-10-11"
+stage = "Mandatory RFP submission requirements"
+bids = [
+    ["Bell Canada", "", "compliant"],
+    ["epixtech, Inc.", "", "compliant"],
+    ["SynreVoice Technologies Inc.", "", "compliant"],
+    ["Talkingtech.com Ltd.", "", "compliant"],
+]
+
+# pp. 2–3. All six met mandatory requirements. Two advanced to the final evaluation.
+[[reports]]
+path = "2025/05/16-30.pdf"
+sha256 = "8a5885b4163784984e0f512526f9aeb9d1e6b6d12d6cfd32bd227cca793a9bf8"
+[[reports.calls]]
+title = "Time and attendance system"
+stage = "Mandatory RFP submission requirements"
+bids = [
+    ["CyberShift, Inc", "", "compliant"],
+    ["Konetix", "", "compliant"],
+    ["Kronos Incorporated", "", "compliant"],
+    ["MediSolution", "", "compliant"],
+    ["NTG Clarity Networks Inc.", "", "compliant"],
+    ["Workforce Software Inc/N2End Connectivity Inc.", "", "compliant"],
+]
+
+# pp. 2–3. Highest evaluated proponent. Motion 02-130, p. 4, conditional on negotiations.
+[[reports]]
+path = "2025/05/12-42.pdf"
+sha256 = "1e154b2d37157398a32a92cd62c4f89f021e246f9956c1559b55431f8880bc0a"
+[[reports.calls]]
+title = "Public access PC booking system"
+issued = "2002-04-18"
+closed = "2002-05-09"
+stage = "RFP evaluation"
+bids = [
+    ["Telus Enterprise Solutions", "", "not_stated"],
+]
+
+# pp. 2–3. IBM supplies the hardware. The RAM Group submitted the proposal. Motion 02-131, p. 4.
+[[reports]]
+path = "2025/05/13-39.pdf"
+sha256 = "b4996360e2a966ee65b21c75d304a1d0bdf55c2a86825ab15e2db1401137f139"
+[[reports.calls]]
+title = "Desktop computers and monitors"
+stage = "RFP evaluation"
+bids = [
+    ["The RAM Group", "", "not_stated"],
+]
+
+# pp. 2–3. Highest evaluated proponent. Motion 02-132, p. 4, conditional on negotiations.
+[[reports]]
+path = "2025/05/14-38.pdf"
+sha256 = "242fd6c38c096404ad4497ee9e8483974a54c9cb3e14d541d4d5b0696d943a8a"
+[[reports.calls]]
+title = "Library servers"
+stage = "RFP evaluation"
+bids = [
+    ["Dell Computer Corporation", "", "not_stated"],
+]
+
+# p. 3. Motion 02-133, p. 4. The December 2002 report p. 2 confirms the selection.
+[[reports]]
+path = "2025/05/15-32.pdf"
+confirmed_by = "2025/05/14-44.pdf"
+sha256 = "4e380a0fca1a2207d348ff4d8274e0cb6937bc44efb6172937b0f7363b3eeb2a"
+minutes = "2025/05/minutes-47.pdf"
+minutes_sha256 = "c788e636d7b4d7e7664e2b2815e04720bbb53db20d1dc056d15720e978adad09"
+decision = "2002-07-15"
+[[reports.calls]]
+title = "Web migration hardware and software"
+stage = "RFP evaluation"
+bids = [
+    ["Burntsand", "", "not_stated"],
+]
+awards = [
+    ["Burntsand", ""],
+]
+
+# pp. 3–4. Nine responses. One named proponent met the technical and functional requirements.
+[[reports]]
+path = "2025/05/16-29.pdf"
+sha256 = "853060d77df1e503c96106faa9ad346e86e6de30b223e4c20266ae1da9a0d5da"
+[[reports.calls]]
+title = "Single search interface and remote customer authentication and authorization"
+stage = "RFP technical and functional evaluation"
+bids = [
+    ["A-G Canada", "", "compliant"],
+]
+
+# p. 2. Seven submissions. One named successful proponent. Motion 02-170, p. 7, conditional on negotiations.
+[[reports]]
+path = "2025/05/15-36.pdf"
+sha256 = "1220ae073b6cde11afaebafea7f9cf9bd920f8ffc8c8774110eb38122c8aa74a"
+[[reports.calls]]
+title = "Security guard services"
+issued = "2002-08-19"
+stage = "RFP cost per point evaluation"
+bids = [
+    ["The Inner-Tec Group", "", "not_stated"],
+]
+
+# pp. 2–3. Three proposals after four expressions of interest. The evaluated cost is an estimate.
+[[reports]]
+path = "2025/05/14-44.pdf"
+sha256 = "ec986db8dd4026ef959eb700db29d62ac1b9fd4cfd3551c51b7196eef468eb84"
+[[reports.calls]]
+title = "Migration and rebuilding of web-based services"
+stage = "RFP evaluation"
+bids = [
+    ["CGI Group Inc.", "", "not_stated"],
+    ["Devlin Applied Design", "", "not_stated"],
+    ["ExtendMedia Inc.", "", "not_stated"],
+]
+
+# p. 2. The later report confirms competitive selection for the management
+# contract awarded in motion 09-068, p. 3. The separate trades are subcontracted.
+[[reports]]
+path = "2025/05/15-43.pdf"
+sha256 = "f537a0c70ffd7c1230abc2d179ae39811e5848370a1047be78be9675ed2e6eee"
+minutes = "2025/05/minutes-133.pdf"
+minutes_sha256 = "1c31d3137f061562de5e2ed34fd7e8aca439287399577d07de3259c305879ff3"
+decision = "2009-04-20"
+[[reports.calls]]
+title = "Toronto Reference Library capital project construction management"
+stage = "Competitive selection of construction manager"
+bids = [["Eastern Construction", "", "not_stated"]]
+awards = [["Eastern Construction", "approximately $2,120,627"]]
+
+# pp. 1–2. Motion 02-129, p. 3.
+[[reports]]
+path = "2025/05/11-44.pdf"
+sha256 = "e11d27215bbb08d0c04a1e906449d8acecbe94657ef122fd3adba9926608eff4"
+minutes = "2025/05/minutes-47.pdf"
+minutes_sha256 = "c788e636d7b4d7e7664e2b2815e04720bbb53db20d1dc056d15720e978adad09"
+decision = "2002-07-15"
+[[reports.calls]]
+title = "Toronto Reference Library ground floor renovation, phase 1"
+stage = "Tender submissions"
+bids = [
+    ["Derbtile Construction Inc.", "", "compliant"],
+]
+awards = [
+    ["Derbtile Construction Inc.", "$408,910"],
+]
+
+# pp. 1–2. Motion 02-136, p. 5.
+[[reports]]
+path = "2025/05/18-25.pdf"
+sha256 = "e1c4587215f805e2fc9760584e2eaf39a84bdfc3f325f68db8f8bc9f5d994cd4"
+minutes = "2025/05/minutes-47.pdf"
+minutes_sha256 = "c788e636d7b4d7e7664e2b2815e04720bbb53db20d1dc056d15720e978adad09"
+decision = "2002-07-15"
+[[reports.calls]]
+title = "Dawes Road Branch retrofit"
+stage = "Tender submissions"
+bids = [
+    ["Urbancon Ltd.", "", "compliant"],
+]
+awards = [
+    ["Urbancon Ltd.", "$377,795.76"],
+]
+
+# pp. 1–2. Motion 03-71, p. 2.
+[[reports]]
+path = "2025/05/20-36.pdf"
+sha256 = "46770a626fbea7320ff3febf4b7ce51d97d2e295b4e9c818145223ca8cf8e3d4"
+minutes = "2025/05/minutes-123.pdf"
+minutes_sha256 = "453b5c8cdfe4379007eb524a25c7d751aecd6322462084fce9434fdedf3d13b2"
+decision = "2003-05-12"
+[[reports.calls]]
+title = "Malvern District Library renovation and expansion"
+stage = "Tender submissions"
+bids = [
+    ["Struct-Con Construction Ltd.", "", "compliant"],
+]
+awards = [
+    ["Struct-Con Construction Ltd.", "$3,689,024.30"],
+]
+
+# pp. 1–2. Motion 03-115, p. 8.
+[[reports]]
+path = "2025/05/20-37.pdf"
+sha256 = "0588e29c4e8ce22d54f9bcc2e95b683a1045473b984be7af64841d20cd84e270"
+minutes = "2025/05/minutes-125.pdf"
+minutes_sha256 = "27b6b2718218a5a97fdf135f5bd64a9a3d72762f90e063ee6f473df1fba4f3ee"
+decision = "2003-06-09"
+[[reports.calls]]
+title = "McGregor Park Branch reconstruction"
+stage = "Tender submissions"
+bids = [
+    ["The Atlas Corporation", "", "compliant"],
+]
+awards = [
+    ["The Atlas Corporation", "$1,596,397"],
+]
+
+# pp. 1–2. Motion 03-116, p. 9.
+[[reports]]
+path = "2025/05/21-23.pdf"
+sha256 = "4702fc4ab9096ebb3bad84601e72040eaf392cbff29405580dbff8a5a84c108f"
+minutes = "2025/05/minutes-125.pdf"
+minutes_sha256 = "27b6b2718218a5a97fdf135f5bd64a9a3d72762f90e063ee6f473df1fba4f3ee"
+decision = "2003-06-09"
+[[reports.calls]]
+title = "Toronto Reference Library Learning Centre renovation"
+stage = "Tender submissions"
+bids = [
+    ["Steelcase Construction Inc.", "", "compliant"],
+]
+awards = [
+    ["Steelcase Construction Inc.", "$437,716"],
+]
+
+# pp. 1–2. Motion 04-37, p. 2.
+[[reports]]
+path = "2025/05/15-83.pdf"
+sha256 = "4a2c7435c3d78f4e27748cc1a6d9ff177d49c1ffe8ae26555675bdccff7ca8c3"
+minutes = "2025/05/minutes-142.pdf"
+minutes_sha256 = "30cfc88515b38f392b56fe5cbe29788e22ec33e3691a38650c0d1580182b26a3"
+decision = "2004-03-29"
+[[reports.calls]]
+title = "Beaches Branch renovation"
+issued = "2004-02-04"
+stage = "Tender submissions"
+bids = [
+    ["Struct-Con Construction Ltd.", "", "compliant"],
+]
+awards = [
+    ["Struct-Con Construction Ltd.", "$1,289,548"],
+]
+
+# pp. 1–2. Staff confirm an award under extended authority.
+[[reports]]
+path = "2025/05/13-98.pdf"
+sha256 = "aa4747d39e59d8f3fd3484c7d93c739019458ba4a983d7f10ee9970972f1c8b8"
+[[reports.calls]]
+title = "Toronto Reference Library ground floor renovation, phase 4"
+stage = "Tender submissions"
+bids = [
+    ["Newgen Construction Corporation", "$969,420", "compliant"],
+]
+awards = [
+    ["Newgen Construction Corporation", "$969,420"],
+]
+
+# pp. 1–2. Motion 04-179, p. 9.
+[[reports]]
+path = "2025/05/21-26.pdf"
+sha256 = "f590ed2d090a45c069eea904a8688c03f35e29cfd2333bf0f181b6c3443be948"
+minutes = "2025/05/minutes-148.pdf"
+minutes_sha256 = "6a91b8ded114a48540f434dbab15785d93663b2bc648e12dbfce92013b41a87a"
+decision = "2004-12-13"
+[[reports.calls]]
+title = "Long Branch renovation"
+issued = "2004-10-28"
+stage = "Tender submissions"
+bids = [
+    ["M/2 Group Inc.", "", "compliant"],
+]
+awards = [
+    ["M/2 Group Inc.", "$787,777.00"],
+]
+
+# pp. 1–2. Motion 06-121, p. 5.
+[[reports]]
+path = "2025/05/13-22.pdf"
+sha256 = "9f2e54fef7cce1da19b56564003313ac97f2f3339e67031ea7befc12ac25b2bf"
+minutes = "2025/05/minutes-34.pdf"
+minutes_sha256 = "586e5b4372167aad7ee7ac122b6c05a867b66a3fae843c5f4f18df14f158d0b9"
+decision = "2006-09-18"
+[[reports.calls]]
+title = "S. Walter Stewart Branch renovation"
+issued = "2006-06-09"
+stage = "Tender submissions"
+bids = [
+    ["Ross Clair (R.O.M.) Contractors Inc.", "", "compliant"],
+]
+awards = [
+    ["Ross Clair (R.O.M.) Contractors Inc.", "$3,623,080"],
+]
+
+# pp. 1–2. Motion 06-147, p. 5.
+[[reports]]
+path = "2025/05/14-20.pdf"
+sha256 = "9c937e61bb50ca9b22f94ba523c3c98e4827e69aa9777f5c6373f7a73b97e88c"
+minutes = "2025/05/minutes-28.pdf"
+minutes_sha256 = "91248e52e272faccf8afc02e5d85473b1f48c2058674f076b9d6393e61f66335"
+decision = "2006-10-16"
+[[reports.calls]]
+title = "Integrated Library System servers, racks and switches"
+issued = "2006-09-26"
+stage = "Tender submissions"
+bids = [
+    ["ONX Enterprise Solutions Inc.", "$733,848", "compliant"],
+]
+awards = [
+    ["ONX Enterprise Solutions Inc.", "$733,848"],
+]
+
+# pp. 1–2. Motion 06-164, p. 6.
+[[reports]]
+path = "2025/05/13-16.pdf"
+sha256 = "bfe1e3598888b82e34f49101232fd1ad22ceefad61a46506c3066ba4805f9053"
+minutes = "2025/05/minutes-27.pdf"
+minutes_sha256 = "3ed1a5a4225e884803a81e6fb426bf9fbfc8e2a1cfe011398855e3c4171c893e"
+decision = "2006-11-20"
+[[reports.calls]]
+title = "Bloor/Gladstone Branch renovation and expansion"
+stage = "Tender submissions"
+bids = [
+    ["Pre-Eng Contracting Ltd.", "$7,049,000", "compliant"],
+]
+awards = [
+    ["Pre-Eng Contracting Ltd.", "$7,049,000"],
+]
+
+# pp. 1–2. Motion 07-111, p. 5.
+[[reports]]
+path = "2025/05/10-77.pdf"
+sha256 = "8631bef5b5129ab5ae20fa038845da2db7606796df48b7874341348d60303a9e"
+minutes = "2025/05/minutes-69.pdf"
+minutes_sha256 = "51c4d84d741d56a4622bbb5489ed95410eb5b1d08368886d4ceb0c8662e995f7"
+decision = "2007-06-11"
+[[reports.calls]]
+title = "Dufferin / St. Clair Branch renovation"
+stage = "Tender submissions"
+bids = [
+    ["M.J. Dixon Construction Limited", "$2,635,160", "compliant"],
+]
+awards = [
+    ["M. J. Dixon Construction Limited", "$2,635,160"],
+]
+
+# pp. 1–2. Motion 07-154, p. 5.
+[[reports]]
+path = "2025/05/14-57.pdf"
+sha256 = "ddc79ae4f9c6233dcce4700f7f39a61bfffb08e476943a34279ccca277efed5f"
+minutes = "2025/05/minutes-68.pdf"
+minutes_sha256 = "6275cb5b0a95ccbf45d1354232f88eaf781d41e6b50b272b3ae2335bb124d821"
+decision = "2007-09-17"
+[[reports.calls]]
+title = "Toronto Reference Library event space construction"
+stage = "Tender submissions"
+bids = [
+    ["Ross Clair Contractors Inc.", "$4,737,140", "compliant"],
+]
+awards = [
+    ["Ross Clair Contractors Inc.", "$4,737,140"],
+]
+
+# pp. 1–2. Motion 07-177, p. 8.
+[[reports]]
+path = "2025/05/13-60.pdf"
+sha256 = "dbccff7c688cded65553bde9b368f0737f011f5bd7d84183f562505fa7da8868"
+minutes = "2025/05/minutes-72.pdf"
+minutes_sha256 = "42a29fc35960428d55124b53c8b8d981fe485ccea6c72af6120cc02da3cbc8c3"
+decision = "2007-10-15"
+[[reports.calls]]
+title = "Cliffcrest Branch construction"
+stage = "Tender submissions"
+bids = [
+    ["Brown Daniels Associates Inc.", "$603,165.00", "compliant"],
+]
+awards = [
+    ["Brown Daniels Associates Inc.", "not to exceed $639,354.90"],
+]
+
+# pp. 1–2. Motion 08-015, p. 7.
+[[reports]]
+path = "2025/05/15-64.pdf"
+sha256 = "2d817dbc64587308e54f8b0b2afbc30d68b3027b6cead15c3738ae3e5904863d"
+minutes = "2025/05/minutes-102.pdf"
+minutes_sha256 = "66913da03dbfa746261d2695cfa1b4c649836de99cff8969996d4deb1655a9c3"
+decision = "2008-01-21"
+[[reports.calls]]
+title = "Toronto Reference Library fire alarm replacement"
+stage = "Tender submissions"
+bids = [
+    ["Manning Electric Co. Limited", "$593,889.68", "compliant"],
+]
+awards = [
+    ["Manning Electric Co. Limited", "$593,889.68"],
+]
+
+# pp. 1–2. Motion 08-143, p. 6.
+[[reports]]
+path = "2025/05/14-76.pdf"
+sha256 = "e8f588a479a3f52d68b4a2f2ffed8764a5301229a1f47be7a306094d93ac3b4c"
+minutes = "2025/05/minutes-104.pdf"
+minutes_sha256 = "acd905657b4dea5e488011e1120db072acfdc6d90cd2505d8eb79e7da39958ab"
+decision = "2008-09-15"
+[[reports.calls]]
+title = "Cedarbrae Branch renovation and expansion"
+stage = "Tender submissions"
+bids = [
+    ["M.J. Dixon Construction Limited", "$5,893,000", "compliant"],
+]
+awards = [
+    ["M. J. Dixon Construction Limited", "$5,893,000"],
+]
+
+# p. 1 names the architect selected in 2006, independently of the construction award.
+[[reports.calls]]
+entry = 2
+title = "Cedarbrae Branch architectural services"
+continues = "2025/05/16-36.pdf"
+staff_award = true
+awards = [
+    ["Makrimichalos Cugini Architects", "", "Cedarbrae"],
+]
+
+# pp. 1–2. Motion 08-144, p. 6.
+[[reports]]
+path = "2025/05/14a-1.pdf"
+sha256 = "f55cb0d26608f902f35a18495c6ee065471467b2e3a69ad6b54213a419d17326"
+minutes = "2025/05/minutes-104.pdf"
+minutes_sha256 = "acd905657b4dea5e488011e1120db072acfdc6d90cd2505d8eb79e7da39958ab"
+decision = "2008-09-15"
+[[reports.calls]]
+title = "Kennedy / Eglinton Branch renovation and expansion"
+issued = "2008-07-16"
+stage = "Tender submissions"
+bids = [
+    ["Brown Daniels Associates", "$980,147.96", "compliant"],
+]
+awards = [
+    ["Brown Daniels Associates", "$980,147.96"],
+]
+
+# pp. 1–2. The bid discussion states price differences. Only the award gives absolute amounts.
+[[reports]]
+path = "2025/05/20-33.pdf"
+sha256 = "fe60ebc7bac6f043f3956cb20a6c414176d921cb9d84495ca9d091f7e3d7525f"
+[[reports.calls]]
+title = "Comprehensive HVAC maintenance services, 2008"
+issued = "2008-05-29"
+stage = "RFQ evaluation"
+bids = [
+    ["Ainsworth Inc.", "", "compliant"],
+]
+awards = [
+    ["Ainsworth Inc.", "$524,177.06"],
+]
+
+# pp. 1–2. Motion 10-108, p. 6.
+[[reports]]
+path = "2025/05/15-11.pdf"
+sha256 = "cd93431112e012121cfe87a170065419b9d6933c7f989b93345b1d75211084cd"
+minutes = "2025/05/minutes-13.pdf"
+minutes_sha256 = "6964d39a5f07a425928369be6735e1eee8c482cb1d6366c39dde8ef0cfbac5d0"
+decision = "2010-06-21"
+[[reports.calls]]
+entry = 1
+title = "Northern District Branch renovation"
+stage = "Tender submissions"
+bids = [
+    ["Pegah Construction Limited", "$1,228,000", "compliant"],
+]
+awards = [
+    ["Pegah Construction Limited", "$1,228,000"],
+]
+
+# p. 2. Staff confirm a competitive selection in 2009.
+[[reports.calls]]
+entry = 2
+title = "Northern District Branch architectural services"
+stage = "Competitive selection"
+staff_award = true
+bids = [
+    ["Ken Fukushima Architecture", "", "not_stated"],
+]
+awards = [
+    ["Ken Fukushima Architecture", ""],
+]
+
+# pp. 1–2. Motion 10-129, p. 6.
+[[reports]]
+path = "2025/05/13-8.pdf"
+sha256 = "61d925c86c553b7a7f5fdf8e4438400b9507d4427dde2575fbddc0fdf90691f3"
+minutes = "2025/05/minutes-12.pdf"
+minutes_sha256 = "13a43162d33df5309a38356d71133e83d2898452f85e0ea339ce574ad2cf859d"
+decision = "2010-09-20"
+[[reports.calls]]
+entry = 1
+title = "Richview Branch renovation, subject to 2010 capital budget adjustments"
+stage = "Tender submissions"
+excluding_hst = ["$977,000"]
+bids = [
+    ["Strut-Con Construction Limited", "$977,000", "compliant"],
+]
+awards = [
+    ["Strut-Con Construction Limited", "$977,000"],
+]
+
+# p. 2. Separate 2009 competitive selection.
+[[reports.calls]]
+entry = 2
+title = "Richview Branch architectural services"
+stage = "Competitive selection"
+staff_award = true
+bids = [
+    ["Makrimichalos Cugini Architects", "", "not_stated"],
+]
+awards = [
+    ["Makrimichalos Cugini Architects", ""],
+]
+
+# pp. 1–2. Two invitations and two awards made during the Board recess.
+[[reports]]
+path = "2025/05/20-5.pdf"
+sha256 = "6520b34a20e3845c466450d685466878ab0edf3c38b907cf16dda70af9f065ea"
+[[reports.calls]]
+entry = 1
+title = "Riverdale Branch renovation"
+issued = "2010-06-15"
+stage = "Tender submissions"
+excluding_hst = ["$517,432"]
+bids = [
+    ["Morosons Construction Limited", "$517,432", "compliant"],
+]
+awards = [
+    ["Morosons Construction Limited", "$517,432"],
+]
+[[reports.calls]]
+entry = 2
+title = "Brentwood Branch renovation"
+issued = "2010-07-20"
+stage = "Tender submissions"
+excluding_hst = ["$5,645,000"]
+bids = [
+    ["Torcom Construction Inc.", "$5,645,000", "compliant"],
+]
+awards = [
+    ["Torcom Construction Inc.", "$5,645,000"],
+]
+
+# pp. 1–2. Two prices from one bidder. Motion 11-054, p. 4, includes $108,592 contingency.
+[[reports]]
+path = "2025/05/11-57.pdf"
+sha256 = "93f41a28647e9e9cd5d8ee2b5ac943fe90ad0160723e63dad10718d82f0d1340"
+minutes = "2025/05/minutes-58.pdf"
+minutes_sha256 = "8030fd7a02888d8ad9bfc815fd3c5cab213c635e0de936204febd613ac1a84bd"
+decision = "2011-04-04"
+[[reports.calls]]
+title = "Malvern Branch outdoor plaza and youth space"
+stage = "Tender submissions"
+excluding_hst = ["$1,794,760"]
+bids = [
+    ["J.D. Strachan Construction Limited", "$1,942,300", "compliant"],
+    ["J.D. Strachan Construction Limited", "$1,794,760", "compliant", "Negotiated reduction", "Post-bid negotiations"],
+]
+awards = [
+    ["J.D. Strachan Construction Limited", "$1,903,352"],
+]
+
+# pp. 1–2. Staff confirm an award under extended authority.
+[[reports]]
+path = "2025/05/28.pdf"
+sha256 = "3c9cd8aadc6068e8502a208f73af262b56ff63223cae1e953f157934f1ea5ee1"
+[[reports.calls]]
+title = "North York Central Library Teen Zone construction"
+stage = "Tender submissions"
+excluding_hst = ["$488,595.00"]
+bids = [
+    ["Brown Daniels Associates", "$488,595.00", "compliant"],
+]
+awards = [
+    ["Brown Daniels Associates", "$537,454.50"],
+]
+
+# pp. 1–2. Motion 11-124, p. 10.
+[[reports]]
+path = "2025/05/13-51.pdf"
+sha256 = "a65753a8cedbcab73aeb2848c9f2af43a293578e0900fbc88f461f2e209e8a3f"
+minutes = "2025/05/minutes-60.pdf"
+minutes_sha256 = "21209d8801d4db3385ba1545d329447669d5aedf28e95e96b3c9981b0fb6ab97"
+decision = "2011-10-17"
+[[reports.calls]]
+entry = 1
+title = "Mount Dennis Branch renovation"
+stage = "Tender submissions"
+excluding_hst = ["$2,528,000.00"]
+bids = [
+    ["Steelcore Construction Ltd.", "$2,528,000.00", "compliant"],
+]
+awards = [
+    ["Steelcore Construction Ltd.", "$2,780,800.00"],
+]
+
+# p. 1. Separate February 2010 competitive selection.
+[[reports.calls]]
+entry = 2
+title = "Mount Dennis Branch architectural services"
+stage = "Competitive selection"
+staff_award = true
+bids = [
+    ["G. Bruce Stratton Architects", "", "not_stated"],
+]
+awards = [
+    ["G. Bruce Stratton Architects", ""],
+]
+
+# pp. 1–2. Motion 12-122, p. 6.
+[[reports]]
+path = "2025/05/12-78.pdf"
+sha256 = "ce3b2e8a01f9052c55296f320e3ab8fbdbaa6bf5aa672e338d57315d4105da94"
+minutes = "2025/05/minutes-84.pdf"
+minutes_sha256 = "4dd3f4198f6139b73466bcd2269e9b90bfb356e7dcb981acbc220bebcdf75452"
+decision = "2012-06-25"
+[[reports.calls]]
+title = "Railway Lands Branch construction"
+stage = "Tender submissions"
+excluding_hst = ["$5,579,000.00"]
+bids = [
+    ["Bondfield Construction Company Limited", "$5,579,000.00", "compliant"],
+]
+awards = [
+    ["Bondfield Construction Company Limited", "$6,136,900.00"],
+]
+
+# pp. 1 and 4. Motion 12-157, p. 5, approves construction and an architect change.
+[[reports]]
+path = "2025/05/12-75.pdf"
+sha256 = "e5c43de86198cf112b125540a5217e20b060ee90504b7f659fc4ae6f8033ed93"
+minutes = "2025/05/minutes-97.pdf"
+minutes_sha256 = "0a62bfe546896a6519e627dd9e2c0be830d167da2224f6ed8153d31e52a160e9"
+decision = "2012-09-24"
+[[reports.calls]]
+entry = 1
+title = "Fairview Branch renovation and expansion"
+issued = "2012-07-18"
+stage = "Tender submissions"
+excluding_hst = ["$3,935,000"]
+bids = [
+    ["The Atlas Corporation", "$3,935,000", "compliant"],
+]
+awards = [
+    ["The Atlas Corporation", "$4,328,500"],
+]
+
+# p. 2. November 2010 award and later increase use different spellings.
+[[reports.calls]]
+entry = 2
+title = "Fairview Branch architectural services"
+stage = "RFP evaluation"
+staff_award = true
+bids = [
+    ["Makrimicholas-Cugini Architects", "", "not_stated"],
+]
+awards = [
+    ["Makrimicholas-Cugini Architects", "$241,800", "Original architectural services"],
+]
+[[reports.calls]]
+entry = 2
+title = "Fairview Branch architectural services"
+awards = [
+    ["Makrimichalos-Cugini Architects", "$95,823", "Architectural fee increase"],
+]
+
+# pp. 1 and 4. Motion 13-121, p. 8, includes $72,330 contingency.
+[[reports]]
+path = "2025/05/15-3.pdf"
+sha256 = "72fe0bbdd44ffc884673c72488b3269f0a24bfa419c87b21f973a4647179db96"
+minutes = "2025/05/minutes-7.pdf"
+minutes_sha256 = "ffe4d8100422cf60b388c33fa018439a1a767c8b79217f369aecfcb30f6a9289"
+decision = "2013-06-24"
+[[reports.calls]]
+entry = 1
+title = "Don Mills Branch renovation"
+issued = "2013-05-17"
+stage = "Tender submissions"
+excluding_hst = ["$723,300"]
+bids = [
+    ["J.D. Strachan Construction Ltd", "$723,300", "compliant"],
+]
+awards = [
+    ["J.D. Strachan Construction Ltd", "$795,630"],
+]
+
+# p. 2. Separate competitive RFQ in June 2012.
+[[reports.calls]]
+entry = 2
+title = "Don Mills Branch architectural services"
+stage = "RFQ evaluation"
+staff_award = true
+bids = [
+    ["Ken Fukushima Architecture", "", "not_stated"],
+]
+awards = [
+    ["Ken Fukushima Architecture", ""],
+]
+
+# pp. 1–2. Sixteen responses, eight interviews. Motion 01-210, p. 4.
+[[reports]]
+path = "2025/05/12-31.pdf"
+sha256 = "69cf852884e47386c7fc0800d8e088080c033fd3a61bde059a44730f82cfc143"
+minutes = "2025/05/minutes-46.pdf"
+minutes_sha256 = "db5b8f9b52a5354e0cac4caa5db10db6116b028c2c88c867e91fb45259b56960"
+decision = "2001-12-03"
+[[reports.calls]]
+title = "Malvern District Library capital project architectural services"
+stage = "RFP evaluation and interview"
+bids = [
+    ["Phillip H. Carter Architect and Kingsland & Architects Inc., (in joint venture)", "", "not_stated"],
+]
+awards = [
+    ["Phillip H. Carter Architect and Kingsland & Architects Inc., (in joint venture)", "$272,315"],
+]
+
+# pp. 1–2. Deferral failed. Motion 07-013, pp. 5–6, approved one year including GST.
+[[reports]]
+path = "2025/05/16-43.pdf"
+sha256 = "bdb3331c4b6d33a20526696d8fc974116a5a6d3f8e3b6bc915cce0c889d964ea"
+minutes = "2025/05/minutes-67.pdf"
+minutes_sha256 = "eec96067d1e0c8dfc30e3d5d6d2a66c819c380fba65ee80a61bef75bc6d324c4"
+decision = "2007-01-29"
+[[reports.calls]]
+title = "Janitorial services renewal, 2007"
+continues = "2025/05/16-84.pdf"
+awards = [
+    ["National Cleaning Contractors", "$1,295,308.73", "One-year renewal, 2007"],
+]
+
+# pp. 1 and 3–4. The figures on p. 4 are estimates. Motion 07-155, p. 5, approves separate limits.
+[[reports]]
+path = "2025/05/15-50.pdf"
+sha256 = "14a6eac7cfc1a2a0ed13b2d4e257211a49e819048586fb43716bb0f4e9917e6a"
+minutes = "2025/05/minutes-68.pdf"
+minutes_sha256 = "6275cb5b0a95ccbf45d1354232f88eaf781d41e6b50b272b3ae2335bb124d821"
+decision = "2007-09-17"
+[[reports.calls]]
+title = "Wireless service for public internet access"
+issued = "2007-08-16"
+stage = "RFP evaluation"
+bids = [
+    ["Spyders Inc.", "", "not_stated"],
+]
+awards = [
+    ["Spyders Inc.", "not to exceed $230,000", "First-year service"],
+    ["Spyders Inc.", "not to exceed $475,000", "One-time installation"],
+]
+
+# pp. 1–2. Motion 08-070, p. 6. Limit six months.
+[[reports]]
+path = "2025/05/10-95.pdf"
+sha256 = "0cd70bd7d788362f15ff83b53e662f594465539552f02d44517a1870bbf0a032"
+minutes = "2025/05/minutes-109.pdf"
+minutes_sha256 = "07fc60983d5316399d1598bde0438da52d5c1775d148d1275664565773d5a9bf"
+decision = "2008-04-21"
+[[reports.calls]]
+title = "Janitorial services month-to-month extension, April 2008"
+continues = "2025/05/16-84.pdf"
+awards = [
+    ["National Cleaning Contractor", "$101,832.45", "Monthly rate, first extension of up to six months"],
+]
+
+# pp. 1–2. Motion 08-142, p. 6. Limit three further months.
+[[reports]]
+path = "2025/05/13-78.pdf"
+sha256 = "4802fc891956b247bb60cd7b403e48eee1dd313182ee998b2aab2337f2613bcf"
+minutes = "2025/05/minutes-104.pdf"
+minutes_sha256 = "acd905657b4dea5e488011e1120db072acfdc6d90cd2505d8eb79e7da39958ab"
+decision = "2008-09-15"
+[[reports.calls]]
+title = "Janitorial services month-to-month extension, September 2008"
+continues = "2025/05/16-84.pdf"
+awards = [
+    ["National Cleaning Contractor", "$101,832.45", "Monthly rate, further extension of up to three months"],
+]
+
+# pp. 2–3. Three annual rates submitted. Motion 08-187, p. 5, approves year one.
+[[reports]]
+path = "2025/05/12-90.pdf"
+sha256 = "0d803be1abe7d70a00725f92ee3bf27813cf99dc5e7978e1b011b340bd36a3aa"
+minutes = "2025/05/minutes-106.pdf"
+minutes_sha256 = "2eacc2b10f4d488ab83d7b6baddf7fc93be0ec0ed7554cebd94a1a835ee61f5f"
+decision = "2008-11-24"
+[[reports.calls]]
+title = "Janitorial services, 2009 to 2011"
+issued = "2008-10-07"
+stage = "RFP annual rates"
+bids = [
+    ["National Cleaning Contractors", "$1,471,230.54", "not_stated", "2009"],
+    ["National Cleaning Contractors", "$1,505,194.65", "not_stated", "2010"],
+    ["National Cleaning Contractors", "$1,538,609.58", "not_stated", "2011"],
+]
+awards = [
+    ["National Cleaning Contractors", "$1,471,230.54", "2009"],
+]
+
+# pp. 1–2. Thirteen proposals. Motion 09-032, p. 5, approves two years and a further option.
+[[reports]]
+path = "2025/05/12-105.pdf"
+sha256 = "0710141748fbe88df2c896a0c9da84214c525e0b07c93946f38501330993b0ab"
+minutes = "2025/05/minutes-130.pdf"
+minutes_sha256 = "0f3a2055d8c197c588a6a60c3449766ca16c091eeac5fb425a45aabf5ff5156d"
+decision = "2009-02-09"
+[[reports.calls]]
+title = "Security services, March 2009 to February 2011"
+issued = "2008-12-18"
+stage = "RFP evaluation"
+bids = [
+    ["Federal Security Agency", "", "not_stated"],
+]
+awards = [
+    ["Federal Security Agency", "$1,259,849.26", "March 2009 to February 2010"],
+    ["Federal Security Agency", "$1,316,568.20", "March 2010 to February 2011"],
+]
+
+# p. 2. Five proposals. Motion 09-098, p. 8. The two additional years are optional.
+[[reports]]
+path = "2025/05/17-54.pdf"
+sha256 = "bf634e979026cb0586042b1b9a93fee276cce1ceba148304d1edc2ef706287e7"
+minutes = "2025/05/minutes-132.pdf"
+minutes_sha256 = "3b808b54f8678099a7f67d9da4dc9fc56f48051c4a61910b4dcc65cd384499ff"
+decision = "2009-06-15"
+[[reports.calls]]
+title = "Internet service provider, 500 Mbps"
+issued = "2009-05-04"
+stage = "RFP evaluation"
+bids = [
+    ["Bell Canada", "", "not_stated"],
+]
+awards = [
+    ["Bell Canada", "$152,700", "August 2009 to July 2010"],
+]
+
+# p. 2 cites the November 2008 award. Motion 09-125, p. 5.
+[[reports]]
+path = "2025/05/12-110.pdf"
+sha256 = "fec6934b389b7ff9cf911e9303da01afc58c327eb4b46578e9ec5abdea13a896"
+minutes = "2025/05/minutes-138.pdf"
+minutes_sha256 = "019b5879eb88461d977ffc111bd89297312f7f04760014b7091afa664c151c77"
+decision = "2009-09-21"
+[[reports.calls]]
+title = "Janitorial services renewal, 2010"
+continues = "2025/05/12-90.pdf"
+awards = [
+    ["National Cleaning Contractors", "$1,505,194.65", "2010"],
+]
+
+# pp. 1–3. The 2009 pilot preceded motion 10-014, p. 5. No firm price for the extension.
+[[reports]]
+path = "2025/05/13-13.pdf"
+sha256 = "e5b02e33926e07d3bb60a64b17a3b7a2a065d394897b31a439e3ab62b019202b"
+minutes = "2025/05/minutes-22.pdf"
+minutes_sha256 = "e0b071cedcc73a5b7504fdfa3ef0f230483fbc3dfdd68b4d3f0712d426fbfe1b"
+decision = "2010-01-18"
+[[reports.calls]]
+ref = "TPL 24/2009"
+title = "Cedarbrae automated materials handling system"
+stage = "RFP evaluation"
+staff_award = true
+bids = [
+    ["P.V. Supa Inc.", "", "not_stated"],
+]
+awards = [
+    ["P.V. Supa Inc.", "", "Cedarbrae pilot"],
+]
+[[reports.calls]]
+ref = "TPL 24/2009"
+title = "Cedarbrae automated materials handling system"
+awards = [
+    ["P. V. Supa Inc.", "", "Three-year extension subject to successful pilot"],
+]
+
+# p. 2 cites the November 2008 award. Motion 10-130, p. 6.
+[[reports]]
+path = "2025/05/14-9.pdf"
+sha256 = "b8f281e768fc23c771655de5045531463529cc8061cf7fba2e368da89d656f31"
+minutes = "2025/05/minutes-12.pdf"
+minutes_sha256 = "13a43162d33df5309a38356d71133e83d2898452f85e0ea339ce574ad2cf859d"
+decision = "2010-09-20"
+[[reports.calls]]
+title = "Janitorial services renewal, 2011"
+continues = "2025/05/12-90.pdf"
+awards = [
+    ["National Cleaning Contractors", "$1,538,609.58", "2011"],
+]
+
+# p. 2 cites the September 2007 award. Motion 10-131, p. 7.
+[[reports]]
+path = "2025/05/15-8.pdf"
+sha256 = "f105c2c1298f4728d8b89124895f4bc3ce8ff81cfdf203bb9019b3a0ba171532"
+minutes = "2025/05/minutes-12.pdf"
+minutes_sha256 = "13a43162d33df5309a38356d71133e83d2898452f85e0ea339ce574ad2cf859d"
+decision = "2010-09-20"
+[[reports.calls]]
+title = "Wireless service for public internet access, 2010 extension"
+continues = "2025/05/15-50.pdf"
+awards = [
+    ["Spyders Inc.", "$1,241,000", "Three-year extension, 2010"],
+]
+
+# p. 2. Six proponents. Motion 11-098, p. 4. Product performance tests identify the two winning scopes.
+[[reports]]
+path = "2025/05/08-40.pdf"
+sha256 = "a4005a778a6709355c6aec644acd5650b443c8d34581e4d05048b606b8e3cd74"
+minutes = "2025/05/minutes-66.pdf"
+minutes_sha256 = "56f61ff5fc5bd707b980d17502dfbc112cb6e3a2076fda1c9bbb99089c3e2a1f"
+decision = "2011-07-26"
+[[reports.calls]]
+title = "Radio frequency identification tags for audio-visual and print materials"
+issued = "2011-03-21"
+stage = "RFP product evaluation"
+bids = [
+    ["RFID Canada", "", "not_stated", "Audio-visual tags"],
+    ["Smartag", "", "not_stated", "Book tags"],
+]
+awards = [
+    ["RFID Canada", "$439,800", "Audio-visual tags"],
+    ["Smartag", "$696,300", "Book tags"],
+]
+
+# pp. 1–2. Four proposals. Motion 11-099, p. 5, approves the annual commitments.
+[[reports]]
+path = "2025/05/09-55.pdf"
+sha256 = "0d46b008bc097bc49863333ed37da401b22bb5ac70f1d97e72b56a7a3568893c"
+minutes = "2025/05/minutes-66.pdf"
+minutes_sha256 = "56f61ff5fc5bd707b980d17502dfbc112cb6e3a2076fda1c9bbb99089c3e2a1f"
+decision = "2011-07-26"
+[[reports.calls]]
+ref = "TPL 14/2011"
+title = "Comprehensive HVAC maintenance, 2011 to 2013"
+issued = "2011-04-26"
+stage = "RFP evaluation"
+bids = [
+    ["Ainsworth Inc.", "", "compliant"],
+]
+awards = [
+    ["Ainsworth Incorporated", "$367,879.00", "August 2011 to July 2012"],
+    ["Ainsworth Incorporated", "$372,011.00", "August 2012 to July 2013"],
+]
+
+# pp. 2–3. Seven proposals, three interviews. Motion 11-125, p. 10, approves one year with options.
+[[reports]]
+path = "2025/05/14-51.pdf"
+sha256 = "8fd088a199a1122e71b2b59c0edcedd75a0414575684461a65b362c5e47efe33"
+minutes = "2025/05/minutes-60.pdf"
+minutes_sha256 = "21209d8801d4db3385ba1545d329447669d5aedf28e95e96b3c9981b0fb6ab97"
+decision = "2011-10-17"
+[[reports.calls]]
+title = "Janitorial services, 2012 to 2014"
+issued = "2011-07-29"
+stage = "RFP annual rates"
+excluding_hst = ["$1,370,676.02", "$1,398,089.53", "$1,411,796.30"]
+bids = [
+    ["Topnotch Building Maintenance Ltd.", "$1,370,676.02", "not_stated", "2012"],
+    ["Topnotch Building Maintenance Ltd.", "$1,398,089.53", "not_stated", "2013"],
+    ["Topnotch Building Maintenance Ltd.", "$1,411,796.30", "not_stated", "2014"],
+]
+awards = [
+    ["Topnotch Building Maintenance Ltd.", "$1,370,676.02", "2012"],
+]
+
+# pp. 2–3. Two proposals. Motion 11-150, p. 9. Only the initial period is firm.
+[[reports]]
+path = "2025/05/15-41.pdf"
+sha256 = "c6e39b3b3fd036f2c5d12044d44c979a61002eb1b0d1210f7d17c700805eff65"
+minutes = "2025/05/minutes-59.pdf"
+minutes_sha256 = "e2ecf0f8e36a8d0e4a3043130088bf073cf6ab3ff6a7d269e082c9a42b6dc23f"
+decision = "2011-11-21"
+[[reports.calls]]
+title = "Landscaping and snow removal, December 2011 to November 2012"
+issued = "2011-10-17"
+stage = "RFP evaluation"
+bids = [
+    ["Jimricks Property Services", "", "not_stated"],
+]
+awards = [
+    ["Jimricks Property Services", "$538,802.26"],
+]
+
+# pp. 1 and 3. Proposal schedule. Motion 12-143, p. 14, approves two amounts after discussion at 12-130.
+[[reports]]
+path = "2025/05/18-42.pdf"
+sha256 = "1342ff1acd25735538c884d50878107106bb84c9191b4d8ebf8d41802141bfa3"
+minutes = "2025/05/minutes-84.pdf"
+minutes_sha256 = "4dd3f4198f6139b73466bcd2269e9b90bfb356e7dcb981acbc220bebcdf75452"
+decision = "2012-06-25"
+[[reports.calls]]
+title = "Automated materials handling at 1076 Ellesmere Road"
+issued = "2012-05-03"
+stage = "RFP proposed costs"
+excluding_hst = ["$1,806,750"]
+bids = [
+    ["P.V. Supa Inc.", "$1,806,750", "not_stated", "System and installation"],
+    ["P.V. Supa Inc.", "0", "not_stated", "Maintenance, year 1"],
+    ["P.V. Supa Inc.", "$61,448", "not_stated", "Maintenance, year 2"],
+    ["P.V. Supa Inc.", "$62,984", "not_stated", "Maintenance, year 3"],
+]
+awards = [
+    ["P.V. Supa Inc.", "$1,806,750", "System and installation"],
+    ["P.V. Supa Inc.", "$124,432", "Maintenance, years 1 to 3"],
+]
+
+# p. 2. Five compliant bids. Motion 12-144, p. 14, conditions the award on resolution of a confidential matter.
+[[reports]]
+path = "2025/05/19-34.pdf"
+sha256 = "4aeba9de5eaf9ac3b404fc17f7773f90357e96d9918c520b70320209b3fdfe70"
+minutes = "2025/05/minutes-84.pdf"
+minutes_sha256 = "4dd3f4198f6139b73466bcd2269e9b90bfb356e7dcb981acbc220bebcdf75452"
+decision = "2012-06-25"
+[[reports.calls]]
+title = "Security guard services, conditional award"
+issued = "2012-06-07"
+stage = "RFQ evaluation"
+bids = [
+    ["FEDSEC Corporation", "", "compliant"],
+]
+awards = [
+    ["FEDSEC Corporation", "$1,555,640", "Conditional first year, August 2012 to July 2013"],
+]
+
+# pp. 2–3. Two compliant proposals. Motion 13-117, p. 6. The award includes estimated carrier costs.
+[[reports]]
+path = "2025/05/11-5.pdf"
+sha256 = "b09ae12573bea6af5759054cbdcb3a23e616b896ceb9bce3483715d2258af0ea"
+minutes = "2025/05/minutes-7.pdf"
+minutes_sha256 = "ffe4d8100422cf60b388c33fa018439a1a767c8b79217f369aecfcb30f6a9289"
+decision = "2013-06-24"
+[[reports.calls]]
+title = "Wireless service solution, including authentication and carrier transition"
+issued = "2013-05-08"
+closed = "2013-05-30"
+stage = "RFP evaluation and interview"
+bids = [
+    ["Spyders Inc.", "", "compliant"],
+]
+awards = [
+    ["Spyders Inc.", "$706,704"],
+]
+
+# pp. 1–3. Twenty-two submissions, six shortlisted firms. Motion 13-120, p. 8, awards a percentage fee.
+[[reports]]
+path = "2025/05/14-4.pdf"
+sha256 = "08917731e518b90411b4eadb4310aec79ba3d0e35b7c19c77d47beb294f220d6"
+minutes = "2025/05/minutes-7.pdf"
+minutes_sha256 = "ffe4d8100422cf60b388c33fa018439a1a767c8b79217f369aecfcb30f6a9289"
+decision = "2013-06-24"
+[[reports.calls]]
+title = "Albion Branch architectural services"
+issued = "2013-04-05"
+stage = "RFEOI evaluation, second phase"
+bids = [
+    ["Perkins + Will Canada Inc.", "", "not_stated"],
+]
+awards = [
+    ["Perkins + Will Canada Inc.", "estimated at $0.868 million", "7.0% of construction cost"],
+]
+
+# pp. 1–2. Motion 10-075, p. 2. TCHC ran the original selection on adjacent Block 32.
+[[reports]]
+path = "2025/05/09-17.pdf"
+sha256 = "bc9297a649930e22ed1acad5a19dd28c77b8c7197dde57643bf2d22fbcc215f7"
+minutes = "2025/05/minutes-23.pdf"
+minutes_sha256 = "bef06e365a967051c08f1f5b9b2de2c7a03f531f8ad9df5f63f2ca57bded6488"
+decision = "2010-05-10"
+[[reports.calls]]
+title = "Waterfront Branch in the Railway Lands (Fort York/Bathurst) architectural services"
+awards = [
+    ["Kuwabara Payne McKenna Blumberg Architects", "", "Architectural appointment"],
+]
+
+# pp. 1–2 explicitly identify the May 2010 appointment. Motion 11-101, p. 6.
+[[reports]]
+path = "2025/05/13-52.pdf"
+sha256 = "fcc9e01aaf7b90d3da96a03ce96ecde9c7b8e4be708ed9d3be571c5a15238c75"
+minutes = "2025/05/minutes-64.pdf"
+minutes_sha256 = "50794d52b9b42b1378330897250641ab420e05428519b120fb738ef3cd2db029"
+decision = "2011-09-13"
+[[reports.calls]]
+title = "Fort York/Bathurst Branch architectural fee increase"
+continues = "2025/05/09-17.pdf"
+awards = [
+    ["Kuwabara Payne McKenna Blumberg Architects", "$232,070", "Interior work and design contingency"],
+]
+
+# p. 2. The 2006 selection covered both branches. The 2011 current value is not the original fee.
+[[reports]]
+path = "2025/05/16-36.pdf"
+sha256 = "c9b3e201a442c098899c84940d476e2a31ebd679e3aeb7a691a8aef30352ce23"
+[[reports.calls]]
+title = "Brentwood and Cedarbrae branch architectural services"
+stage = "Architect selection"
+bids = [
+    ["Diamond Schmitt Architects", "", "not_stated", "Brentwood"],
+]
+awards = [
+    ["Diamond Schmitt Architects", "", "Brentwood"],
+]
+
+# pp. 1–2. Motion 06-042, p. 5. The RFP respondents also made demonstrations.
+[[reports]]
+path = "2025/05/13-19.pdf"
+sha256 = "917476e3be4fe8ec2018459f8994c8e59555893877fdb698bf794ad05287a18a"
+minutes = "2025/05/minutes-32.pdf"
+minutes_sha256 = "9ebcb9145975083ee7ce3b8ff7c212eeb29a83553a193f234b0a15bcfe8098a3"
+decision = "2006-02-20"
+[[reports.calls]]
+entry = 1
+title = "Integrated Library System expressions of interest"
+stage = "Expression of interest"
+bids = [
+    ["Innovative Interfaces Inc.", "", "not_stated"],
+    ["SirsiDynix", "", "not_stated"],
+    ["The Library Corporation", "", "not_stated"],
+]
+[[reports.calls]]
+entry = 2
+title = "Integrated Library System software licence"
+issued = "2005-10-21"
+stage = "RFP evaluation"
+bids = [
+    ["Innovative Interfaces Inc.", "", "not_stated"],
+    ["SirsiDynix", "", "not_stated"],
+    ["The Library Corporation", "", "not_stated"],
+]
+awards = [
+    ["SirsiDynix", "$705,390", "Initial capital purchase"],
+    ["SirsiDynix", "$362,753", "Annual support and licensing from year two, subject to inflation"],
+]
+
+# pp. 1–2. Delegated December 2009 selection. Motion 11-076, p. 8, for the fee increase only.
+[[reports]]
+path = "2025/05/15-40.pdf"
+sha256 = "a2a0f36e57bf7976d25692a18d3616e99f5be4ece95b286b209793ea540e7513"
+minutes = "2025/05/minutes-65.pdf"
+minutes_sha256 = "631fbf88671167578f8ed09071a958e461ecb5be449e06f3e7fb0b33db0fd237"
+decision = "2011-06-07"
+[[reports.calls]]
+agreement = 1
+title = "Architectural services for the Scarborough Civic Centre Branch"
+stage = "Architect selection"
+staff_award = true
+bids = [
+    ["Levitt Goodman and Philip H. Carter Architects (in joint venture)", "", "not_stated"],
+]
+awards = [
+    ["Levitt Goodman and Philip H. Carter Architects (in joint venture)", "$376,000", "Initial appointment"],
+]
+[[reports.calls]]
+agreement = 1
+title = "Architectural services for the Scarborough Civic Centre Branch"
+awards = [
+    ["Levitt Goodman and Phillip H. Carter Architects (in joint venture)", "$124,500", "Additional design and contingency"],
+]
+
+# pp. 1, 3–4. Motion 13-035, p. 5. December 5 is the receipt day.
+[[reports]]
+path = "2025/05/10-8.pdf"
+sha256 = "450c86bb8c464530a8891ea4a351ee81d9cc20238961c98fce3bb23c6b23d6ad"
+minutes = "2025/05/minutes-2.pdf"
+minutes_sha256 = "c455d2f3f31bd235f2d382f9ab4b71c3e1bc4ea3257736a9036016788566d635"
+decision = "2013-02-25"
+[[reports.calls]]
+agreement = 2
+title = "Construction work for the Scarborough Civic Centre Branch"
+issued = "2012-10-25"
+stage = "Tender submissions"
+excluding_hst = ["$6,776,000"]
+bids = [
+    ["Aquicon Construction Co. Ltd.", "$6,776,000", "compliant"],
+]
+awards = [
+    ["Aquicon Construction Co. Ltd.", "$7,386,000", "Initial award including contingency"],
+]
+
+# p. 1. Bid Committee awards during the 2001 summer recess. Motion 01-143 received the report only.
+[[reports]]
+path = "2025/05/11-30.pdf"
+sha256 = "a914714aaf18bca2ca12b2ffcf0c24548fd07c799aed0d720bb1f21980901aa9"
+[[reports.calls]]
+title = "Roofing and flashing replacement at five branches, summer 2001"
+stage = "Low bids by branch"
+staff_award = true
+bids = [
+    ["Sempler-Gooder Roofing Ltd", "$158,933.52", "not_stated", "Albion"],
+    ["Atlas Apex Roofing Ltd", "$90,682.50", "not_stated", "Evelyn Gregory"],
+    ["York Roffing Ltd", "$59,577.60", "not_stated", "Jane Dundas"],
+    ["Bothwell- Accurate Company Ltd", "$28,388.17", "not_stated", "Jones"],
+    ["Triple R Roofing Ltd", "$45,956.50", "not_stated", "Mount Dennis"],
+]
+awards = [
+    ["Sempler-Gooder Roofing Ltd", "$158,933.52", "Albion"],
+    ["Atlas Apex Roofing Ltd", "$90,682.50", "Evelyn Gregory"],
+    ["York Roffing Ltd", "$59,577.60", "Jane Dundas"],
+    ["Bothwell- Accurate Company Ltd", "$28,388.17", "Jones"],
+    ["Triple R Roofing Ltd", "$45,956.50", "Mount Dennis"],
+]
+
+# pp. 1–2. Motion 02-72, p. 5. Current annual use is not a two-year award value.
+[[reports]]
+path = "2025/05/17-26.pdf"
+sha256 = "d5c40d72ee592d9dd73da371c5598c93126d35fc636c192d8ce501bf69a89e23"
+minutes = "2025/05/minutes-48.pdf"
+minutes_sha256 = "a7b8c7525620b2fba5874f2c9a225616b3489d1a16f6cfe1f6440bce65272da7"
+decision = "2002-04-08"
+[[reports.calls]]
+title = "Metnet Federation Centrex service, extension of previous contract"
+awards = [
+    ["Bell Canada", "", "Centrex extension to January 13, 2004"],
+]
+
+# pp. 1–2. Motion 04-12, p. 5 ratifies the signed five-year agreement at the reported total cost.
+[[reports]]
+path = "2025/05/11a-1.pdf"
+sha256 = "81740b6200a36166aa7d8f04fcfafe7bee80f08ddb05b97009b74acd59fce21f"
+minutes = "2025/05/minutes-144.pdf"
+minutes_sha256 = "f64ca858a6ffb6eb0886b471cebc3305726b2731ca0f0eeeebf457acec54c8f0"
+decision = "2004-01-19"
+[[reports.calls]]
+title = "Metnet Federation Centrex service under the 2004 City agreement"
+awards = [
+    ["Bell Canada", "$2,499,950.80", "Five-year Centrex agreement"],
+]
+
+# pp. 1–3. Motion 04-80, p. 5. Projected cost includes estimated long-distance usage.
+[[reports]]
+path = "2025/05/16-74.pdf"
+sha256 = "67a49c5942e672292a5224da6712a2e4b744b3060a33548ea679324481b8238b"
+minutes = "2025/05/minutes-145.pdf"
+minutes_sha256 = "6ce8f23f480347a26720c88a1688a2a8cad2763dfa103da002aacb8429406d80"
+decision = "2004-05-10"
+[[reports.calls]]
+title = "Master Telecommunications Services Agreement for eTornet, long distance and Internet dial service"
+awards = [
+    ["Bell Canada", "", "Five-year data agreement"],
+]
+
+# pp. 1–2. Motion 10-173, p. 3 extends both current agreements, with no new amount.
+[[reports]]
+path = "2025/05/12-13.pdf"
+sha256 = "5f3eba383c911ae66a865038e1f1be2643b95d06c4729d1ef0b4debc4d5bd7ea"
+minutes = "2025/05/minutes-24.pdf"
+minutes_sha256 = "bf829b6051dc73cba65e8c00c71dd7ecf1f50e015b497bc583360f159c44ab03"
+decision = "2010-12-13"
+[[reports.calls]]
+entry = 1
+continues = "2025/05/11a-1.pdf"
+title = "Voice service, month-by-month extension to March 31, 2011"
+awards = [
+    ["Bell Canada", "", "Voice extension to March 31, 2011"],
+]
+[[reports.calls]]
+entry = 2
+continues = "2025/05/16-74.pdf"
+title = "Data service, month-by-month extension to March 31, 2011"
+awards = [
+    ["Bell Canada", "", "Data extension to March 31, 2011"],
+]
+
+# pp. 1–3. Motion 11-039, p. 7 approves an approximate annual cost excluding HST.
+[[reports]]
+path = "2025/05/12-56.pdf"
+sha256 = "24ec90a87b7c2d6ecac68ed9ca8b8f5ef2c25a5bf94d54b856df469e9d5cd800"
+minutes = "2025/05/minutes-61.pdf"
+minutes_sha256 = "1ecac184c48d26d5765011b51dec61d03ca7592e00ed457dbc2ebae1bc7cfcda"
+decision = "2011-03-01"
+[[reports.calls]]
+ref = "#1-61-671731"
+title = "Integrated Telecommunications Infrastructure Agreement (ITI)"
+related = [
+    ["2025/05/15-integrated-telecommunications-infrastructure-agreement-extension-of-contract.pdf", "4413eb26192c4cab8bbe71bfc83404e0d2877133e0d8477467efb02a8afdf9a5"],
+]
+awards = [
+    ["Bell Canada", "approximately $1,261,783", "Annual cost, five years from April 2011"],
+]
+
+# pp. 1–2. Six quotations received June 5. Motion 02-112, p. 5 includes GST.
+[[reports]]
+path = "2025/05/13-46.pdf"
+sha256 = "2d71c99c6dc490bb4182143c42d97f39e0d83292c56233291fba1a02639ed177"
+minutes = "2025/05/minutes-56.pdf"
+minutes_sha256 = "2e5d62b76f80dbaa7f20f3e06893d921956e19fdc0eeaf99020c76a95bd94f0b"
+decision = "2002-06-10"
+[[reports.calls]]
+title = "Black Creek relocation to Unit 63 at North York Sheridan Mall, leasehold improvements"
+stage = "RFQ submissions"
+bids = [
+    ["Finspan Construction Limited", "", "compliant"],
+]
+awards = [
+    ["Finspan Construction Limited", "$468,236"],
+]
+
+# pp. 1–2. Six quotes received October 12. Motion 06-146, p. 5. The architect was selected earlier.
+[[reports]]
+path = "2025/05/13-20.pdf"
+sha256 = "dd48c11aaba5fdcb34fc7b0b45f4cd66e3b4ae937c3a4e04237b3a7c3a06f5d8"
+minutes = "2025/05/minutes-28.pdf"
+minutes_sha256 = "91248e52e272faccf8afc02e5d85473b1f48c2058674f076b9d6393e61f66335"
+decision = "2006-10-16"
+[[reports.calls]]
+entry = 1
+title = "Woodside Square Branch relocation, general contractor"
+stage = "Tender submissions"
+price_header = "Including applicable taxes"
+bids = [
+    ["Brown Daniels Associates Inc.", "$958,949.67", "compliant"],
+]
+awards = [
+    ["Brown Daniels Associates Inc.", "$958,949.67"],
+]
+[[reports.calls]]
+entry = 2
+title = "Woodside Square Branch relocation, architectural services"
+staff_award = true
+awards = [
+    ["G. Bruce Stratton Architects", ""],
+]
+
+# pp. 1–2. Only the re-tender names the low bidder. Motion 07-220, p. 5. Separate architect engagement.
+[[reports]]
+path = "2025/05/11-76.pdf"
+sha256 = "9ada1b2d533d9aaa1f041d868d4929cc4159438354e3817ceccb370a5017624b"
+minutes = "2025/05/minutes-79.pdf"
+minutes_sha256 = "ed5699cc0433823f7d4880bf9edb6bf6b2dcd46eba713421aaf5e97a3eb363a0"
+decision = "2007-12-10"
+[[reports.calls]]
+entry = 1
+title = "Jane / Sheppard Branch construction, revised scope"
+issued = "2007-11-20"
+stage = "Re-tender submissions"
+price_header = "Excluding GST"
+bids = [
+    ["Ross Clair Contractors Inc.", "$2,423,800", "compliant"],
+]
+awards = [
+    ["Ross Clair Contractors Inc.", "not to exceed $2,423,800"],
+]
+[[reports.calls]]
+entry = 2
+title = "Jane / Sheppard Branch, architectural services"
+staff_award = true
+awards = [
+    ["Cannon Design", ""],
+]
+
+# p. 1. Six contractors selected after prequalification submissions. Only five quoted on p. 2.
+[[reports]]
+path = "2025/05/04-10.pdf"
+sha256 = "087f446cd8fb17c1f672d7846118293a6276c9055fd2798bfa48b57e59a278fb"
+minutes = "2025/05/minutes-43.pdf"
+minutes_sha256 = "19d3e9e365b5e19370d59d8a71de1e15efec0183ed3f296619255a47570ad318"
+decision = "2001-03-05"
+[[reports.calls]]
+entry = 1
+title = "Leaside Branch reconstruction, general contractor prequalification"
+issued = "2000-02-24"
+stage = "Prequalification application"
+bids = [
+    ["The Atlas Corporation", "", "not_stated"],
+    ["Cairn Construction Ltd.", "", "not_stated"],
+    ["Jasper Construction Corp.", "", "not_stated"],
+    ["Richard & B.A. Ryan Limited", "", "not_stated"],
+    ["Struct-Con Construction Ltd.", "", "not_stated"],
+    ["Tasis Contractors Ltd.", "", "not_stated"],
+]
+# Motion 01-50, p. 2. February 27 is a receipt date. Tasis has no reported quote.
+[[reports.calls]]
+entry = 2
+title = "Leaside Branch demolition and reconstruction"
+stage = "Tender submissions"
+price_header = "Price (Excluding GST)"
+bids = [
+    ["Struct-Con Construction Ltd.", "$2,500,000", "compliant"],
+    ["The Atlas Corporation", "$2,650,000", "not_stated"],
+    ["Richard & B.A. Ryan Limited", "$2,715,000", "not_stated"],
+    ["Jasper Construction Corp.", "$3,100,000", "not_stated"],
+    ["Cairn Construction Ltd.", "$3,580,000", "not_stated"],
+]
+awards = [
+    ["Struct-Con Construction Ltd.", "$2,500,000"],
+]
+# p. 1. The Library engaged the architect in December 1999.
+[[reports.calls]]
+entry = 3
+title = "Leaside Branch reconstruction, architectural consulting"
+staff_award = true
+awards = [
+    ["Moffat Kinoshita Architects Inc.", ""],
+]
+
+# p. 2. The budget includes planning for both floors. No agreed fee is stated.
+[[reports]]
+path = "2025/05/09-26.pdf"
+sha256 = "0af762de11871c5a6f7e29775b17956cd2f6f56a1b8048c7ca42607954c4c394"
+[[reports.calls]]
+title = "Toronto Reference Library, redesign of the main and lower floors"
+staff_award = true
+awards = [
+    ["Moriyama and Teshima Architects", ""],
+]
+
+# p. 5. Separate agreements for the advertising-backed paper pilot and the media consultant.
+[[reports]]
+path = "2025/05/12-79.pdf"
+sha256 = "233d207eda91e6ecda1c85e70ffa69c85024812236620e58f81fede0e2261057"
+[[reports.calls]]
+entry = 1
+title = "Advertising-backed date due slips and receipt paper, 2012 RFP"
+staff_award = true
+awards = [
+    ["Receipt Media", "", "Original pilot"],
+]
+[[reports.calls]]
+entry = 2
+title = "Advertising and media consulting services"
+stage = "Competitive solicitation"
+staff_award = true
+bids = [
+    ["Quinton Media", "", "not_stated"],
+]
+awards = [
+    ["Quinton Media", ""],
+]
+
+# pp. 1–2. The Library identifies the 2012 RFP’s sole respondent. Motion 13-167, p. 4.
+[[reports]]
+path = "2025/05/11-3.pdf"
+sha256 = "9059824b6005c771ebd40b09bd3afdb9438a9456b4003e7963e0b81ad114c480"
+minutes = "2025/05/04-2.pdf"
+minutes_sha256 = "aaf3ecba0994b5208434d39aa567d73431fbfae8757f708bad0de97484c43e15"
+decision = "2013-10-21"
+[[reports.calls]]
+continues = "2025/05/12-79.pdf#1"
+title = "Receipt paper advertising program, 2014 renewal"
+stage = "2012 RFP submission"
+bids = [
+    ["Receipt Media", "", "not_stated"],
+]
+awards = [
+    ["Receipt Media", "", "2014 renewal"],
+]
+
+# p. 1. Confirms Library accounts were covered by the City's existing THESI agreement since May 2002.
+[[reports]]
+path = "2025/05/19-12.pdf"
+sha256 = "7471b1f926c760187c65599e7b5f977315e9e9027777071f90d90184db413584"
+[[reports.calls]]
+title = "Library participation in the City of Toronto electricity purchase agreement, 2002 to 2006"
+staff_award = true
+awards = [
+    ["Toronto Hydro Energy Services Inc.", "", "May 2002 to December 2006"],
+]

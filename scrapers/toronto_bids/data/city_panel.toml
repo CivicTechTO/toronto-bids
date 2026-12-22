@@ -1,0 +1,50 @@
+# The original price text is part of the identity of a City bid.
+# Keep the stars, spaces and the literal unpriced entry.
+
+# Table 2, pp. 2–3. The star on NexGen's price refers to the note below Durham.
+[[calls]]
+reference = "2021.BA167.5"
+document = "3130864459"
+odata_id = "deb28e6d-9682-49bf-9b20-cae6d8bc349c"
+issued = "2021-09-02"
+closed = "2021-10-08"
+title = "Award of Ariba Document Number 3130864459 to FST Canada Inc. O/A Joe Johnson Equipment of Canada for the Supply and Delivery of Four (4) Latest Model Mack LR Cab-over Truck Chassis for Fleet Services"
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2021/ba/bgrd/backgroundfile-174002.pdf", "23be513fc6ebee2129b093f4a332f8d09359fd44cabaacc92b26cf43378dc2aa"],
+]
+header = "Bid Price (including HST)"
+basis = "including"
+remove = ["supplier found non-compliant with mandatory requirements"]
+non_compliant = "NexGen Municipal Inc"
+bids = [
+    ["NexGen Municipal Inc", "$ 2,116,384.28*"],
+    ["FST Canada Inc. O/A Joe Johnson Equipment", "$ 2,272,744.82"],
+    ["Durham Truck And Equipment", "$ 2,279,101.52"],
+]
+
+# Table 2, pp. 4–5. The joint requirement includes Toronto Police Services.
+# The staff report says January 9, 2023. Keep OData's January 9, 2024 issue date.
+# 247846 is an accompanying financial impact schedule.
+[[calls]]
+reference = "2024.BA89.1"
+document = "4239852944"
+odata_id = "a4942847-680b-4c65-9039-cb6cbe7fc8c2"
+issued = "2024-01-09"
+closed = "2024-02-13"
+title = "Award of Doc4239852944 to Arthur L Weaver Flooring Ltd and Butler Contracting Group Inc. for the Supply, Maintenance and Repair of Soft and Hard Flooring for Select City of Toronto Locations for the Corporate Real Estate Management Division"
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2024/ba/bgrd/backgroundfile-247843.pdf", "a9116f734eda0a86032003173397e5035dcf67e6d21d74cf790454f77495a6e4"],
+    ["https://www.toronto.ca/legdocs/mmis/2024/ba/bgrd/backgroundfile-247846.pdf", "ac8542d14ca9a0d1519f612967d3d6ee9bb9e6b078ecb90f4d0338839eb5ea21"],
+]
+header = "*Bid Amount"
+remove = ["Category A", "Category B"]
+non_compliant = "SHAW INDUSTRIES INC."
+bids = [
+    ["ARTHUR L WEAVER FLOORING LTD.", "$1,069,585.33", "Category A"],
+    ["BUTLER CONTRACTING GROUP INC.", "$1,170,093.25", "Category A"],
+    ["FLOOR MASTER INC.", "$1,401,707.93", "Category A"],
+    ["SHAW INDUSTRIES INC.", "NA", "Categories A and B"],
+    ["ARTHUR L WEAVER FLOORING LTD.", "$1,079,838.00", "Category B"],
+    ["BUTLER CONTRACTING GROUP INC.", "$1,685,508.88", "Category B"],
+    ["FLOOR MASTER INC.", "$1,503,165.71", "Category B"],
+]

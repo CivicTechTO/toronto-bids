@@ -30,7 +30,7 @@ def refresh(queue, archive, *, export, manifest_path, log=print):
             result["errors"].append(f"apply:{doc['id']}: no cached result in this archive")
             continue
         try:
-            validate_extraction(json.loads(raw))
+            validate_extraction(json.loads(raw), from_cache=True)
         except (TypeError, ValueError) as exc:
             result["errors"].append(f"apply:{doc['id']}: invalid cached result: {exc}")
             continue
@@ -41,7 +41,7 @@ def refresh(queue, archive, *, export, manifest_path, log=print):
         return result
 
     pdf_shas = {d["sha256"] for d in documents if d["source"] == "pdf"}
-    applied, failed, recognized = set(), set(), set()
+    applied, failed, recognized, deferred = set(), set(), set(), set()
     for corpus, where in CORPORA.items():
         matches = pdf_shas & {
             r[0] for r in archive.execute(f"SELECT sha256 FROM background_pdf WHERE {where}")
@@ -50,7 +50,10 @@ def refresh(queue, archive, *, export, manifest_path, log=print):
             continue
         recognized.update(matches)
         try:
-            backfill_from_extraction(archive, corpus, log=log)
+            replay = backfill_from_extraction(archive, corpus, log=log)
+            # A related PDF can still be pending. Keep this document cached
+            # for replay, even if another corpus shares the digest.
+            deferred.update(replay["deferred_sha256"])
             applied.update(matches)
         except Exception as exc:
             failed.update(matches)
@@ -72,7 +75,8 @@ def refresh(queue, archive, *, export, manifest_path, log=print):
             failed.update(waterfront)
             result["errors"].append(f"apply:waterfront: {exc}")
 
-    ready = [d["id"] for d in documents if d["sha256"] in applied - failed]
+    publishable = applied - failed - deferred
+    ready = [d["id"] for d in documents if d["sha256"] in publishable]
     ignored = [d["id"] for d in documents if d["sha256"] not in recognized | failed]
     if ignored:
         queue.acknowledge(ignored, status="superseded")

@@ -1,0 +1,1112 @@
+# TRCA 2004 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Sub-Committee.
+# C is the Business Excellence Advisory Board.
+# P is the 2003 Executive Committee book.
+# N is the 2005 Authority book.
+
+[documents]
+214575 = {sha256="d2556b09b683ba177bae0031be76e4f4cf3712f124f3de2e3735ae9c9a0ab78b"}
+214557 = {sha256="ffa6c66698271aa9d6dbbea640ddfd9d7013a64c5d3a500bd3e0e0ef56814aa8"}
+214566 = {sha256="66f7f46c590887f207e4592661afa42c7e5ff34386768bacbc8aa0ad12bfc89e"}
+214593 = {sha256="e55b96bdfa5beec20d9aa341652c14eb6cb9e2e1ba66f0b6aa41a091d32ffd84"}
+213179 = {sha256="2891e292639efba23468d862519001e06941661a3a16da60bbcf7a78c176aa9f"}
+214627 = {sha256="8338630ee7705bab09a825b3096789ad5553ed77467cdc59e1c94756c5df2e4e"}
+
+# A161/04, p. 211 and B90/04, pp. 281–282. Lafarge’s reviewed rate is $28.20. T pp. 4–5.
+[items.ES04-05]
+document = "214557"
+bid_document = "214566"
+date = "2004-05-28"
+title = "Port Union – 6,000 tonnes of 300–600 mm rip rap"
+award = ["J.C. Rock Ltd.", "$128,760"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$27.96"},
+    {name="J.C. Rock Ltd.", amount="$21.46"},
+    {name="Lafarge Construction Materials", amount="$28.20"},
+    {name="Nelson Aggregates", amount="$24.27"},
+    {name="Dig-Con International", amount="$46.00"},
+]
+
+# A161/04, p. 211 and B90/04, pp. 281–282. T pp. 4–5.
+[items.ES04-06]
+document = "214557"
+bid_document = "214566"
+date = "2004-05-28"
+title = "Port Union – 10,000 tonnes of 4–6 tonne armour stone"
+award = ["J.C. Rock Ltd.", "$400,800"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$41.60"},
+    {name="J.C. Rock Ltd.", amount="$40.08"},
+    {name="Lafarge Construction Materials", amount="$49.00"},
+    {name="Nelson Aggregates", amount="$65.16"},
+    {name="Dig-Con International", amount="$50.00"},
+]
+
+# B99/04, pp. 362–363. Vicdom gave no quote. Lafarge’s reviewed rate is $28.20. T pp. 4–5.
+[items.ES04-07]
+document = "214566"
+date = "2004-05-07"
+title = "Fishleigh Drive – 2,000 tonnes of 300–600 mm rip rap"
+award = ["J.C. Rock Ltd.", "$42,920"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregate", amount="$27.96"},
+    {name="J.C. Rock Ltd.", amount="$21.46"},
+    {name="Lafarge Construction Materials", amount="$28.20"},
+    {name="Nelson Aggregate Co.", amount="$23.77"},
+    {name="Dig-Con International", amount="$46.00"},
+]
+
+# A160/04, p. 211 and B89/04, pp. 280–281. T pp. 4–5.
+[items.ES04-08]
+document = "214557"
+bid_document = "214566"
+date = "2004-05-28"
+title = "Fishleigh Drive – 2,500 tonnes of 4–6 tonne armour stone"
+award = ["J.C. Rock Ltd.", "$100,200"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregate", amount="$41.60"},
+    {name="J.C. Rock Ltd.", amount="$40.08"},
+    {name="Lafarge Construction Materials", amount="$49.00"},
+    {name="Nelson Aggregate Co.", amount="$65.16"},
+    {name="Dig-Con International", amount="$50.00"},
+]
+
+# B99/04, pp. 362–363. Dufferin gave no quote. T pp. 4–5.
+[items.ES04-10]
+document = "214566"
+date = "2004-05-07"
+title = "Fishleigh Drive – 2,500 tonnes of 75–200 mm cobbles"
+award = ["Nelson Aggregate Co.", "$67,250"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Ltd.", amount="$31.60"},
+    {name="Lafarge Construction Materials", amount="$35.00"},
+    {name="Nelson Aggregate Co.", amount="$26.90"},
+    {name="Vicdom Sand & Gravel", amount="$43.00"},
+    {name="Dig-Con International", amount="$45.00"},
+]
+
+# A238/04, pp. 271–273. T p. 15.
+[items.ES04-23]
+document = "214557"
+date = "2004-09-24"
+title = "Port Union Waterfront – 6,000 tonnes of 300–600 mm rip rap"
+award = ["J.C. Rock Ltd.", "$143,760"]
+header = "Unit price per tonne (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$33.93", lot="Trailers"},
+    {name="J.C. Rock Limited", amount="$23.96", lot="Trailers"},
+    {name="Nelson Aggregate Co.", amount="$25.85", lot="Trailers"},
+    {name="Nelson Aggregate Co.", amount="$27.10", lot="Triaxle"},
+    {name="Dig-Con International", amount="$40.00", lot="Trailers"},
+    {name="Dig-Con International", amount="$42.00", lot="Triaxle"},
+]
+
+# A238/04, pp. 271–273. T p. 15. A276/04, p. 301 replaces the suspended September 24 award to
+# Cut Above Natural Stone Ltd. ($190,400) with J.C. Rock. No amount accepted under the earlier
+# contract is stated.
+[items.ES04-24]
+document = "214557"
+date = "2004-10-29"
+title = "Port Union Waterfront – 5,000 tonnes of 4–6 tonne armour stone"
+award = ["J.C. Rock Ltd.", "$198,750"]
+header = "Unit price per tonne (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Limited", amount="$39.75"},
+    {name="Nelson Aggregate Co.", amount="$76.96"},
+    {name="Dig-Con International", amount="$54.00"},
+    {name="Cut Above Natural Stone", amount="$38.08"},
+]
+
+# A238/04, pp. 271–273. T p. 15.
+[items.ES04-25]
+document = "214557"
+date = "2004-09-24"
+title = "Port Union Waterfront – 11,000 tonnes of 25–50 mm round stone"
+award = ["Dufferin Aggregates", "$181,940"]
+header = "Unit price per tonne (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$16.54", lot="Trailers"},
+    {name="J.C. Rock Limited", amount="$34.52", lot="Trailers"},
+    {name="J.C. Rock Limited", amount="$34.52", lot="Triaxle"},
+    {name="Nelson Aggregate Co.", amount="$24.33", lot="Trailers"},
+    {name="Dig-Con International", amount="$48.00", lot="Trailers"},
+    {name="Dig-Con International", amount="$50.00", lot="Triaxle"},
+]
+
+# A238/04, pp. 271–273. T p. 15. Reviewed Nelson rate $24.41. T shows $25.41.
+[items.ES04-26]
+document = "214557"
+date = "2004-09-24"
+title = "Port Union Waterfront – 15,000 tonnes of 50–150 mm round stone"
+award = ["Dufferin Aggregates", "$264,600"]
+header = "Unit price per tonne (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$17.64", lot="Trailers"},
+    {name="J.C. Rock Limited", amount="$30.20", lot="Trailers"},
+    {name="J.C. Rock Limited", amount="$30.20", lot="Triaxle"},
+    {name="Nelson Aggregate Co.", amount="$24.41", lot="Trailers"},
+    {name="Dig-Con International", amount="$55.00", lot="Trailers"},
+    {name="Dig-Con International", amount="$57.00", lot="Triaxle"},
+]
+
+# T #1/04, p. 2. B202/03, P pp. 897–898 and A p. 24. Four received of six invited.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214575&dbid=0#page=2"]
+document = "214575"
+award_document = "213179"
+date = "2004-01-16"
+title = "Lake St. George Field Centre – Dorm 2 washroom renovations"
+award = ["Sandgate Construction Inc.", "$29,750.00"]
+stage = "Tender opening"
+header = "Quote (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Sandgate Construction Inc.", amount="$29,750.00"},
+    {name="Rutherford Contracting Ltd.", amount="$42,100.00"},
+    {name="Deciantis Construction Ltd.", amount="$31,360.00"},
+    {name="Lou Lombardi Contracting and Renovations", amount="$36,253.00"},
+]
+
+# A165/04, pp. 213–214 and B94/04, pp. 292–293. T p. 7 calls this ESS-03-04. Philip’s Item D
+# lacked full pricing.
+[items.ES04-02]
+document = "214557"
+bid_document = "214566"
+date = "2004-05-28"
+title = "2004 laboratory analytical services – items A–E"
+award = ["Entech Laboratories", "$123,697.35"]
+stage = "Quotation submissions"
+header = "Total (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Entech Laboratories", amount="$123,697.35", status="compliant"},
+    {name="AMEC Earth & Environmental", amount="$147,649.30"},
+    {name="Philip Environmental", amount="$127,035.75"},
+    {name="Maxxam Analytics Inc.", amount="$182,553.77"},
+]
+
+# B121/04, pp. 476–477 and T p. 9. Four sealed quotations from five invitations.
+[items.ESS-01-04]
+document = "214566"
+date = "2004-06-04"
+title = "Granger Greenway – East Humber pedestrian bridge and abutments"
+award = ["Rutherford Contracting (in partnership with Eagle Bridge)", "$59,149.60"]
+stage = "Quotation submissions"
+header = "Quote (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Somerville Construction", amount="$83,460.00"},
+    {name="RomNeg Construction Inc.", amount="$84,316.00"},
+    {name="Civil Underground", amount="$69,550.00"},
+    {name="Rutherford Contracting in partnership with Eagle Bridge", amount="$59,149.60"},
+]
+
+# A151/04, pp. 200–201. First of two ads, April 6–7. Total includes additional items where
+# quoted. Approval subject to review of those items and a satisfactory contract. T p. 11.
+[items.ES04-01]
+document = "214557"
+date = "2004-05-28"
+title = "Black Creek Pioneer Village – events pavilion and washroom facility"
+posted = "2004-04-06"
+closed = "2004-05-06"
+award = ["Euro Group Limited", "$1,277,125.06"]
+header = "Total bid price (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Euro Group Limited", amount="$1,277,125.06"},
+    {name="MRP Builders-Engineer Ltd.", amount="$1,332,337.00"},
+    {name="Grenwitch General Contracting", amount="$1,370,620.00"},
+    {name="J.D. Strachan Construction", amount="$1,342,300.00"},
+    {name="Frank Pelligrino General Contracting", amount="$1,414,015.00"},
+    {name="Pegah Construction Limited", amount="$1,445,000.00"},
+    {name="The Conarch Group", amount="$1,483,000.00"},
+    {name="M.J. Dixon Construction", amount="$1,488,000.00"},
+    {name="BWK Construction Company Limited", amount="$1,538,320.00"},
+    {name="Somerville Construction", amount="$1,585,000.00"},
+    {name="Land Construction Company Ltd.", amount="$1,600,000.00"},
+    {name="Consolidated Canadian Contractor", amount="$1,660,000.00"},
+]
+
+# A249/04, p. 280 and B178/04, pp. 758–759. T p. 13. McKeil Marine did not bid.
+[items.ES04-15]
+document = "214557"
+bid_document = "214566"
+date = "2004-09-24"
+title = "Ashbridge’s Bay Park – Coatsworth Cut maintenance dredging"
+award = ["Ontario Construction Company Ltd.", "$115,200"]
+header = "Subtotal (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Ontario Construction Company", amount="$115,200.00"},
+    {name="Somerville Construction", amount="$188,900.00"},
+]
+
+# B165/04, pp. 719–720. Four sealed bids opened July 15.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=719"]
+document = "214566"
+date = "2004-08-06"
+title = "Albion Hills Field Centre – boiler replacement"
+award = ["Best -Aurora Mechanical Services Inc.", "$25,443.76"]
+header = "Cost to replace boiler (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="KM Combustion Services", amount="$28,500.00"},
+    {name="Best Aurora Mechanical Services Inc.", amount="$25,443.76"},
+    {name="Johnston and Damery Limited", amount="$33,900.00"},
+    {name="Niagara Mechanical Services", amount="$28,562.00"},
+]
+
+# B222/04, pp. 954–956. T pp. 18–19.
+[items.FM2004-01]
+document = "214566"
+date = "2004-11-05"
+title = "4×4 chassis crew cab with hydraulic dump box"
+award = ["Dixie Ford Sales Ltd.", "$62,220.75"]
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="Dixie Ford Sales Ltd.", amount="$62,220.75", status="compliant"},
+    {name="Northtown Ford Sales Ltd.", amount="$62,777.35"},
+    {name="Summitt Ford", amount="$63,239.65"},
+]
+
+# B222/04, pp. 954–956. T pp. 18–19.
+[items.FM2004-02]
+document = "214566"
+date = "2004-11-05"
+title = "4×4 chassis cab truck with hydraulic dump box"
+award = ["Humberview GMC Truck Centre", "$39,309.30"]
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="Alex Irvine Motors Ltd.", amount="$39,366.80"},
+    {name="Foster Pontiac Buick GMC Inc.", amount="$39,797.15"},
+    {name="Golden Mile", amount="$39,886.60"},
+    {name="Humberview GMC Truck Centre", amount="$39,309.30", status="compliant"},
+    {name="King City Motors", amount="$39,481.80"},
+]
+
+# B222/04, pp. 954–956. T pp. 18–19. Award as printed without a decimal point. The comparison
+# gives $33,298.25 and omits Humberview and King City, both on T p. 19.
+[items.FM2004-03]
+document = "214566"
+date = "2004-11-05"
+title = "4×4 extended cab pickup"
+award = ["Alex Irvine Motors Ltd.", "$33,29825"]
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="Alex Irvine Motors Ltd.", amount="$33,298.25", status="compliant"},
+    {name="Foster Pontiac Buick GMC Inc.", amount="$34,305.65"},
+    {name="Golden Mile", amount="$33,327.00"},
+    {name="Humberview GMC Truck Centre", amount="$33,327.00", stage="Tender opening", document="214575"},
+    {name="King City Motors", amount="$33,528.25", stage="Tender opening", document="214575"},
+]
+
+# B252/04, pp. 1034–1035. T p. 25.
+[items.FM2004-04]
+document = "214566"
+date = "2004-12-03"
+title = "Two 4×4 extended cab pickups"
+award = ["King City Motors", "$66,658.60"]
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="King City Motors", amount="$66,658.60", status="compliant"},
+    {name="Golden Mile Motors Limited", amount="$67,500.40"},
+    {name="Humberview GMC Truck Centre", amount="$67,672.90"},
+    {name="Alex Irvine Motors Ltd.", amount="$67,902.90"},
+    {name="Ernie Dean Pontiac Buick GMC", amount="$67,960.40"},
+    {name="Foster Pontiac Buick GMC Inc.", amount="$68,144.40"},
+]
+
+# B252/04, pp. 1034–1035. T p. 25. Golden Mile disqualified on this tender only.
+[items.FM2004-05]
+document = "214566"
+date = "2004-12-03"
+title = "4×4 crew cab pickup"
+award = ["King City Motors", "$36,005.35"]
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="Golden Mile Motors Limited", amount="$35,207.25", status="disqualified"},
+    {name="King City Motors", amount="$36,005.35", status="compliant"},
+    {name="Alex Irvine Motors Ltd.", amount="$36,630.95"},
+    {name="Foster Pontiac Buick GMC Inc.", amount="$36,752.85"},
+    {name="Humberview GMC Truck Centre", amount="$37,040.35"},
+    {name="Ernie Dean Pontiac Buick GMC", amount="$37,184.10"},
+]
+
+# T #9/04, p. 21. Referred to staff for review.
+[items.CA04-002]
+document = "214575"
+title = "Albion Hills Conservation Area – Class A swimming pool"
+stage = "Tender opening"
+header = "Amount (including taxes)"
+hst_unspecified = true
+bids = [
+    {name="Pool People Limited", amount="$89,118.10"},
+    {name="Joe Lynch Pools Limited", amount="$58,850.00"},
+    {name="Solda Pools", amount="$61895.22"},
+]
+
+# T #9/04, p. 21. Referred to staff for review.
+[items.CA04-003]
+document = "214575"
+title = "Albion Hills Conservation Area – 32 ft × 34 ft change room enclosure"
+stage = "Tender opening"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Habitat Contracting Limited", amount="$123,643.85"},
+    {name="Philarco Enterprises Limited", amount="$113,434.00"},
+    {name="R. Thompson and Sons", amount="$125,425.40"},
+]
+
+# T #9/04, p. 21. Referred to staff for review.
+[items.CA04-004]
+document = "214575"
+title = "Albion Hills Conservation Area – electrical services and equipment for RV pedestals and light standards"
+stage = "Tender opening"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Caledon Easton Electric", amount="$28,355.00 (plus hydro fees)"},
+    {name="Bolton Electric", amount="$42,425.50"},
+    {name="Stable Technical Service Inc.", amount="$53,505.00"},
+    {name="Nu-Tek Electrics Inc.", amount="$26,750.00"},
+]
+
+# T #9/04, p. 22. Referred to staff for review.
+[items.CA04-005]
+document = "214575"
+title = "Albion Hills Conservation Area – Waterloo Biofilter wastewater treatment and disposal system"
+stage = "Tender opening"
+header = "Amount (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Allto Construction", amount="$23486.50"},
+    {name="Bill Robinson 1549078 Ont. Inc.", amount="$33563.64"},
+]
+
+# B255/04, pp. 1038–1039. T p. 27. Sealed tenders received November 8 and opened November 26.
+[items.CA04-006]
+document = "214566"
+date = "2004-12-03"
+title = "Bulk maple syrup"
+award = ["Smokey Kettle Maple Company Limited", "$7,500.00"]
+header = "Total cost"
+hst_unspecified = true
+bids = [
+    {name="Robinson Maple Products", amount="$7,761.60"},
+    {name="Smokey Kettle Maple Company Limited", amount="$7,500.00", status="compliant"},
+]
+
+# B255/04, pp. 1038–1039. T p. 27. Sealed tenders received November 8 and opened November 26.
+[items.CA04-007]
+document = "214566"
+date = "2004-12-03"
+title = "Maple syrup confectionery"
+award = ["Smokey Kettle Maple Company Limited", "$16,900.75"]
+header = "Total cost (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Smokey Kettle Maple Company Limited", amount="$16,900.75", status="compliant"},
+]
+
+# B255/04, pp. 1038–1039. T p. 27. Sealed tenders received November 8 and opened November 26.
+[items.CA04-008]
+document = "214566"
+date = "2004-12-03"
+title = "Prepackaged maple syrup"
+award = ["Voison's Maple Products Limited", "$45,730.00"]
+header = "Total cost"
+hst_unspecified = true
+bids = [
+    {name="Voison's Maple Products Ltd.", amount="$45,730.00", status="compliant"},
+    {name="Robinson Maple Products", amount="$49,150.00"},
+    {name="Smokey Kettle Maple Company Limited", amount="$50,977.50"},
+    {name="Trillium Ridge Sugarworks", amount="$50,975.00"},
+    {name="Thompsons Maple Products", amount="$57,614.00"},
+]
+
+# A37/04, p. 33. September 4 BidNavigator notice. Five teams responded September 26.
+# Conestoga-Rovers arrived late.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=33"]
+document = "214557"
+title = "Don Mouth Naturalization and Port Lands Flood Protection Project – expressions of interest"
+posted = "2003-09-04"
+stage = "Expressions of interest"
+header = "Team leads, no prices"
+hst_unspecified = true
+bids = [
+    {name="Conestoga-Rovers and Associates", status="disqualified"},
+    {name="Golder Associates Limited"},
+    {name="Gartner Lee Limited"},
+    {name="Dillon Consulting Limited"},
+    {name="MacViro"},
+]
+
+# A37/04, pp. 30–36. Invited October 10, submissions November 11. Negotiated stage ceilings
+# subject to written TWRC approval and funding. Stage Two requires further direction.
+# Contingencies and the separate design workshop excluded.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=30"]
+document = "214557"
+date = "2004-02-27"
+title = "Don Mouth Naturalization and Port Lands Flood Protection Project – consultant team"
+lot_awards = [
+    {lot="Stage One", name="Gartner Lee Limited", amount="$228,000"},
+    {lot="Stage Two", name="Gartner Lee Limited", amount="$921,400"},
+]
+stage = "Proposal submissions"
+header = "Project costs (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Golder Associates Limited", amount="$861,930.00"},
+    {name="Gartner Lee Limited", amount="$1,399,566.00"},
+    {name="MacViro - Brown & Storey", amount="$1,501,464.00"},
+    {name="Dillon Consulting Limited", amount="$1,800,586.00"},
+]
+
+# A275/04, pp. 298–300. Second addendum refined the scope. Dillon declined.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=298"]
+document = "214557"
+date = "2004-10-29"
+title = "Etobicoke Creek Headwaters Subwatershed Planning Study – synthesis report"
+award = ["CH2M Hill Canada Limited", "$35,025"]
+stage = "Proposal submissions"
+header = "Fee proposal for refined scope (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Gartner Lee Limited", amount="$34,998"},
+    {name="Totten Sims Hubicki Associates", amount="$49,475"},
+    {name="CH2M Hill Canada Limited", amount="$35,025"},
+]
+
+# A308/04, pp. 335–337. Four submissions. Keewatin-Aski incomplete against terms of reference,
+# the other three met requirements. Excludes the 15% contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=335"]
+document = "214557"
+date = "2004-11-26"
+title = "Resource Management Services Workshop and ancillary buildings – design services"
+closed = "2004-11-12"
+award = ["MontgomerySisam Architects Inc.", "$196,000"]
+stage = "Proposal submissions"
+header = "Bid price (upset limit before GST)"
+hst_unspecified = true
+bids = [
+    {name="McCallum Sather Architects Inc", amount="$230,500", status="compliant"},
+    {name="Keewatin-Aski Ltd. Consulting Engineers, Architect", amount="$144,000", status="non_compliant"},
+    {name="architectsAlliance", amount="$216,400", status="compliant"},
+    {name="MontgomerySisam Architects Inc.", amount="$196,000", status="compliant"},
+]
+
+# A333/04, p. 386 and B239/04, pp. 988–990. Intertec did not submit. Group 4 Falck declined.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=386"]
+document = "214557"
+bid_document = "214566"
+date = "2005-01-07"
+title = "Head Office and Black Creek Pioneer Village – three years of security services"
+award = ["Reilly's Security Services", "$338,972.16"]
+stage = "Proposal submissions"
+header = "Term of service fees (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Reilly's Security Services", amount="$338,972.16", status="compliant"},
+    {name="Knights on Guard Protective Services", amount="$378,940.51"},
+    {name="Intercon Security Limited", amount="$381,683.52"},
+]
+
+# A252/04, pp. 281–282 and C36/04, pp. 184–188. Five bank proposals received. Prices
+# confidential. Merchant and purchasing card services conditional on product details. Investment
+# account instructions excluded.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=281"]
+document = "214557"
+bid_document = "214593"
+date = "2004-09-24"
+title = "Banking and related services"
+closed = "2004-07-30"
+lot_awards = [
+    {lot="Basic banking", name="RBC Royal Bank"},
+    {lot="Merchant services", name="TD Canada Trust"},
+    {lot="Purchasing cards", name="Bank of Montreal"},
+]
+stage = "Proposal submissions"
+header = "Bank proposals, fees withheld"
+hst_unspecified = true
+bids = [
+    {name="RBC Royal Bank"},
+    {name="BMO Bank of Montreal"},
+    {name="CIBC"},
+    {name="TD"},
+    {name="HSBC Bank Canada"},
+]
+
+# A291/04, p. 312 and C49/04, pp. 242–243. Six invited, two responses. Only the winner’s annual
+# schedule published, described alongside combined fees. No separate TRCA award value stated.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=312"]
+document = "214557"
+bid_document = "214593"
+date = "2004-10-29"
+title = "Audit services – five years from 2004 subject to satisfactory performance"
+roster = ["Grant Thornton LLP"]
+stage = "Proposal submissions"
+header = "Annual fee, TRCA and Foundation (excluding taxes and incidentals)"
+hst_unspecified = true
+bids = [
+    {name="KPMG LLP", header="Audit proposal, fees withheld"},
+    {name="Grant Thornton LLP", amount="$28,000", lot="2004"},
+    {name="Grant Thornton LLP", amount="$28,500", lot="2005"},
+    {name="Grant Thornton LLP", amount="$29,500", lot="2006"},
+    {name="Grant Thornton LLP", amount="$30,000", lot="2007"},
+    {name="Grant Thornton LLP", amount="$31,500", lot="2008"},
+]
+
+# A118/04, p. 182 replaces A75/04, pp. 81–83. C12/04, pp. 40–41 confirms a submitted budget of
+# $125,000. C21/04, pp. 132–133 spells Applebe as Appelbe and describes failed negotiations.
+# Replacement subject to funding and satisfactory contract.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=182"]
+document = "214557"
+date = "2004-04-30"
+title = "Hurricane Hazel 50th anniversary documentary"
+award = ["Harvest Television", "$95,125"]
+stage = "Proposal submissions"
+header = "Proposal (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Robert Appelbe Productions Inc.", amount="$125,000", header="Submitted budget", document="214593"},
+    {name="Harvest Television International", amount="$95,125", status="compliant", document="214593"},
+]
+
+# B38/04, pp. 143–144. The other four firms declined.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=143"]
+document = "214566"
+date = "2004-03-05"
+title = "Claireville and G. Ross Lord Dam reservoirs – subsurface investigation"
+award = ["Jacques Whitford Environment Limited", "$24,140.00"]
+stage = "Proposal submissions"
+header = "Proposal cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Jacques Whitford Environment Ltd.", amount="$24,140.00", status="compliant"},
+]
+
+# B40/04, pp. 145–146. Con-Tank excluded for missing Phase 2 environmental report.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=145"]
+document = "214566"
+date = "2004-03-05"
+title = "G. Ross Lord Dam – remove and replace fuel storage tank"
+award = ["Cannington Construction Ltd.", "$10,220"]
+stage = "Quotation submissions"
+header = "Quote (excluding applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Cannington Construction Ltd.", amount="$10,220.00", status="compliant"},
+    {name="Con-Tank Installations Ltd.", amount="$8,152.00", status="disqualified"},
+    {name="Claybar Contracting Inc.", amount="$10,890.00"},
+]
+
+# B41/04, pp. 147–148.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=147"]
+document = "214566"
+date = "2004-03-05"
+title = "Claireville Dam – control room repairs"
+award = ["Facio Corporation", "$30,000"]
+stage = "Quotation submissions"
+header = "Quote (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Facio Corporation", amount="$30,000", status="compliant"},
+    {name="Summa Engineering", amount="$48,300"},
+    {name="Phoenix Electrical", amount="$36,300"},
+]
+
+# B46/04, pp. 159–161. XCG declined.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=159"]
+document = "214566"
+date = "2004-03-05"
+title = "Stormwater Assessment Monitoring and Performance – synthesis report"
+award = ["Marshall Macklin Monaghan", "$22,000"]
+stage = "Proposal submissions"
+header = "Cost (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Marshall, Macklin, Monaghan", amount="$22,000"},
+    {name="Aquafor Beech Limited", amount="$22,000"},
+]
+
+# B64/04, pp. 233–234. Four proposals including one joint submission. Gartner Lee and Macaulay
+# declined.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=233"]
+document = "214566"
+date = "2004-04-02"
+title = "Incorporation of watershed recommendations into municipal policy"
+award = ["Ogilvie, Ogilvie & Company and Anthony Usher Planning Consultant", "$48,057.50"]
+stage = "Proposal submissions"
+header = "Cost"
+hst_unspecified = true
+bids = [
+    {name="Hardy Stevenson & Associates", amount="$55,918.75"},
+    {name="Dillon Consulting", amount="$42,256.00"},
+    {name="Marshall Macklin Monaghan", amount="$34,953.00"},
+    {name="Ogilvie, Ogilvie & Company joint submission with Anthony Usher Planning Consultant", amount="$48,057.50"},
+]
+
+# B100/04, pp. 363–365. Jacques Whitford did not bid.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=363"]
+document = "214566"
+date = "2004-05-07"
+title = "Guildwood Parkway erosion control – Phase 2 engineering study and final design"
+award = ["Shoreplan Engineering Limited", "$32,000"]
+stage = "Proposal submissions"
+header = "Cost estimates (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Marshall Macklin Monaghan Ltd.", amount="$129,690.00"},
+    {name="W.F. Baird & Associates Coastal Engineers Ltd.", amount="$87,366.00"},
+    {name="Cumming Cockburn Ltd.", amount="$65,965.50"},
+    {name="Shoreplan Engineering Ltd.", amount="$32,000.00", status="compliant"},
+]
+
+# B101/04, pp. 365–367. Aquafor and Schollen submitted jointly.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=365"]
+document = "214566"
+date = "2004-05-07"
+title = "Summerlea Park erosion control – review of stream realignment alternatives"
+award = ["Greck and Associates Limited", "$21,945"]
+stage = "Proposal submissions"
+header = "Cost estimates (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Aquafor Beech Ltd./Schollen & Co. Inc.", amount="$49,645.00"},
+    {name="Golder Associates Ltd.", amount="$39,149.00"},
+    {name="Jacques Whitford Environment Ltd.", amount="$23,900.00"},
+    {name="Greck and Associates Ltd.", amount="$21,945.00", status="compliant"},
+]
+
+# B103/04, pp. 371–372. The approved maximum includes GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=371"]
+document = "214566"
+date = "2004-05-07"
+title = "Wetland Identification Project – Regions of Peel and York"
+award = ["Gartner Lee Ltd.", "$30,000"]
+stage = "Proposal submissions"
+header = "Projected costs"
+hst_unspecified = true
+bids = [
+    {name="Azimuth Environmental Consulting Inc.", amount="29,699.00"},
+    {name="Ecoplans Ltd.", amount="29,860.00"},
+    {name="Dillon Consulting", amount="28,023.30"},
+    {name="Gartner Lee Ltd.", amount="29,633.00"},
+    {name="LGL Environmental Research Associates", amount="29,171.00"},
+    {name="North South Environmental Inc.", amount="29,968.56"},
+    {name="Stantec", amount="27,900.00"},
+]
+
+# B66/04, p. 236. Four responses after a withdrawal. A67/05, N p. 62 renews subject to
+# performance. Record the stated 2005 maximum only. The 2006 term depends on funding and
+# includes unspecified inflation.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=236"]
+document = "214627"
+bid_document = "214566"
+award_document = "214566"
+date = "2004-04-02"
+title = "Black Creek Pioneer Village – communications and media relations"
+award = ["Holmes Creative Communications", "$40,000"]
+change = {date="2005-04-29", lot="2005 season renewal", amount="$40,000"}
+stage = "Proposal submissions"
+header = "Amount (before GST)"
+hst_unspecified = true
+bids = [
+    {name="Applause! Communications Inc.", amount="$37,800.00"},
+    {name="Coaston Group", amount="$28,800.00"},
+    {name="Dara Rowland & Associates", amount="$30,600.00"},
+    {name="Holmes Creative Communications", amount="$40,000.00"},
+]
+
+# B164/04, pp. 718–719. The motion uses Public Affairs and excludes GST. The comparison uses
+# Public Relations.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=718"]
+document = "214566"
+date = "2004-08-06"
+title = "Corporate communications and media relations – September 2004 to July 2005"
+award = ["Brown and Cohen Communications and Public Affairs", "$82,000"]
+stage = "Proposal submissions"
+header = "Total (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Applause! Communications", amount="$96,728.00"},
+    {name="Holmes Communications", amount="$87,579.50"},
+    {name="The Coaston Group", amount="$81,320.00"},
+    {name="GCI Group", amount="$516,810.00"},
+    {name="Brown and Cohen Communications and Public Relations", amount="$87,740.00", status="compliant"},
+]
+
+# B120/04, pp. 474–476. Two requested parts, one award. BII unable to submit.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=474"]
+document = "214566"
+date = "2004-06-04"
+title = "Bioindicator database of benthic invertebrates – watershed and waterfront sites"
+award = ["Golder and Associates", "$13,375.00"]
+stage = "Proposal submissions"
+header = "Cost by part (including GST)"
+hst_unspecified = true
+bids = [
+    {name="William B. Morton", amount="$10,914", lot="Part one – watershed"},
+    {name="Zaranko Environmental Assessment Services", amount="$11,984", lot="Part one – watershed"},
+    {name="Golder and Associates", amount="$9,202", lot="Part one – watershed"},
+    {name="William B. Morton", amount="$4,280", lot="Part two – waterfront"},
+    {name="Zaranko Environmental Assessment Services", amount="$2,996", lot="Part two – waterfront"},
+    {name="Golder and Associates", amount="$4,173", lot="Part two – waterfront"},
+]
+
+# B122/04, pp. 477–478. Pit Haulage disqualified for an incomplete bid. Approved cost includes
+# taxes.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=477"]
+document = "214566"
+date = "2004-06-04"
+title = "Pomona Mills Park – precast steps and railing"
+award = ["Griffith Property Services", "$25,145.00"]
+stage = "Quotation submissions"
+header = "Price (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Griffith Property Services", amount="$23,500"},
+    {name="Rutherford Contracting", amount="$36,180"},
+    {name="Pit Haulage Ltd.", status="disqualified"},
+]
+
+# B123/04, pp. 479–480.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=479"]
+document = "214566"
+date = "2004-06-04"
+title = "Etobicoke Creek watershed – digital floodline mapping"
+award = ["Greck and Associates Limited", "$55,000"]
+stage = "Proposal submissions"
+header = "Cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Golder and Associates Ltd.", amount="$54,825"},
+    {name="Greck and Associates Limited", amount="$55,000"},
+    {name="MacViro Consultants Inc.", amount="$54,985"},
+]
+
+# B148/04, pp. 636–637. Environmental Water Resources Group did not submit. Approved maximum
+# includes a $5,000 contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=636"]
+document = "214566"
+date = "2004-07-09"
+title = "West Don River watershed – floodline mapping update"
+award = ["MacViro Consultants Inc.", "$39,995"]
+stage = "Proposal submissions"
+header = "Cost (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="MacViro Consultants Inc.", amount="$34,995"},
+    {name="Marshall Macklin Monaghan", amount="$35,000"},
+    {name="Earth Tech Canada Inc.", amount="$34,435"},
+    {name="Planning & Engineering Initiatives Ltd.", amount="$30,420"},
+]
+
+# B149/04, pp. 638–639. Environmental Water Resources Group did not submit. Approved maximum
+# includes a $5,000 contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=638"]
+document = "214566"
+date = "2004-07-09"
+title = "Highland Creek watershed – floodline mapping update"
+award = ["Earth Tech Canada Inc.", "$44,275"]
+stage = "Proposal submissions"
+header = "Cost (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="MacViro Consultants Inc.", amount="$39,985"},
+    {name="Marshall Macklin Monaghan", amount="$40,000"},
+    {name="Earth Tech Canada Inc.", amount="$39,275"},
+    {name="Planning & Engineering Initiatives Ltd.", amount="$34,260"},
+]
+
+# B150/04, pp. 639–641. XCG and Earth Tech declined. Maximum approved exceeds the winning
+# quotation.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=639"]
+document = "214566"
+date = "2004-07-09"
+title = "Petticoat Creek watershed – hydrology update"
+award = ["Greenland International Consulting Ltd.", "$14,000"]
+stage = "Proposal submissions"
+header = "Cost (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Marshall Macklin Monaghan", amount="$14,000"},
+    {name="Stantec Consulting Ltd.", amount="$13,980"},
+    {name="Greenland International Consulting Ltd.", amount="$11,000", status="compliant"},
+    {name="Schaeffers Consulting Engineers", amount="$12,522"},
+]
+
+# B151/04, pp. 641–642.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=641"]
+document = "214566"
+date = "2004-07-09"
+title = "Mimico Creek watershed – hydrology update"
+award = ["Marshall Macklin Monaghan Ltd.", "$30,000"]
+stage = "Proposal submissions"
+header = "Cost"
+hst_unspecified = true
+bids = [
+    {name="Marshall Macklin Monaghan Ltd.", amount="$30,000"},
+    {name="Sernas Associates", amount="$27,288"},
+    {name="Philips Engineering", amount="$29,810"},
+]
+
+# B161/04, pp. 713–715. Enemodal in the comparison, Enermodal in the motion. Separate 15%
+# contingency excluded.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=713"]
+document = "214566"
+date = "2004-08-06"
+title = "Living City Centre at Kortright – LEED building commissioning"
+award = ["Enermodal Engineering Inc.", "$36,000"]
+stage = "Proposal submissions"
+header = "Cost estimates (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Enemodal Engineering Inc.", amount="$36,000.00", status="compliant"},
+    {name="Keen Engineering Co. Inc.", amount="$66,500.00"},
+    {name="Gerald R. Genge Consultants Inc.", amount="$132,500.00"},
+    {name="The Mitchell Partnership Inc.", amount="$79,700.00"},
+    {name="CFMS Consultants Inc.", amount="$38,000.00"},
+]
+
+# B162/04, pp. 715–717.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=715"]
+document = "214566"
+date = "2004-08-06"
+title = "Petticoat Creek watershed – floodline mapping update"
+award = ["Planning and Engineering Initiatives Ltd.", "$18,190"]
+stage = "Proposal submissions"
+header = "Cost (including GST)"
+hst_unspecified = true
+bids = [
+    {name="MacViro Consultants Inc.", amount="$19,250"},
+    {name="Planning and Engineering Initiatives Ltd.", amount="$18,190", status="compliant"},
+    {name="Acres and Associates Inc.", amount="$19,260"},
+    {name="Burnside and Associates Ltd.", amount="$19,250"},
+]
+
+# B182/04, pp. 811–813. Cumming Cockburn declined. Two proposals tied for lowest.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=811"]
+document = "214566"
+date = "2004-09-10"
+title = "Gibraltar Point shoreline stability, sedimentation and erosion control design"
+award = ["Shoreplan Engineering Limited", "$35,000.00"]
+stage = "Proposal submissions"
+header = "Cost estimate (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="W.F. Baird and Associates Limited", amount="$75,619.00"},
+    {name="Shoreplan Engineering Limited", amount="$35,000.00", status="compliant"},
+    {name="Marshall Macklin Monaghan Limited (in association with HCCL)", amount="$35,000.00"},
+]
+
+# B183/04, pp. 814–815.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=814"]
+document = "214566"
+date = "2004-09-10"
+title = "1220 Sheppard Avenue East – erosion control and slope stabilization design"
+award = ["Jacques Whitford Environment Limited", "$15,900.00"]
+stage = "Proposal submissions"
+header = "Cost estimate (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Jacques Whitford Environment Limited", amount="$15,900.00", status="compliant"},
+    {name="Aquafor Beech Limited (with Terraprobe Limited)", amount="$18,158.00"},
+    {name="Greck and Associates (with Terraprobe Limited)", amount="$23,504.00"},
+]
+
+# B184/04, pp. 816–817.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=816"]
+document = "214566"
+date = "2004-09-10"
+title = "Manitoba Street to Beaverdale Road – erosion control and slope stabilization design"
+award = ["Aquafor Beech Limited, in association with Terraprobe Limited and Schollen & Company", "$42,884.00"]
+stage = "Proposal submissions"
+header = "Cost estimate (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Aquafor Beech (with Terraprobe and Schollen & Company)", amount="$42,884.00", status="compliant"},
+    {name="Greck and Associates (with Terraprobe, Parish Geomorphic and Roth & Associates)", amount="$44,988.00"},
+    {name="Jacques Whitford Environment Ltd.", amount="$50,240.00"},
+]
+
+# B187/04, pp. 819–822. Only Terrapex met all terms. Golder’s submitted budget excludes two
+# angled boreholes. The review gives $44,450.00 with those added.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=819"]
+document = "214566"
+date = "2004-09-10"
+title = "Lower Don River – Kingston and Bala rail line borehole investigations"
+award = ["Terrapex Environmental Ltd.", "$36,405.00"]
+stage = "Proposal submissions"
+header = "Cost estimate (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Terrapex Environmental Limited", amount="$36,405.00", status="compliant"},
+    {name="Golder Associates Limited", amount="$34,450.00", status="non_compliant", header="Cost estimate, partial proposal (plus GST)"},
+    {name="Shaheen & Peaker Limited", amount="$19,300.00", status="non_compliant"},
+]
+
+# A313/04, p. 343 and B213/04, pp. 895–896. One team in both records.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=343"]
+document = "214557"
+bid_document = "214566"
+date = "2004-11-26"
+title = "Rouge River watershed – HSP-F model update and future scenarios"
+award = ["EBNFLow Environmental and Aquafor Beech Limited", "$114,880"]
+stage = "Proposal submissions"
+header = "Cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Marshall Macklin Monaghan Limited", amount="$111,642"},
+    {name="EBNFlow Environmental and Aquafor Beech Limited", amount="$114,880"},
+    {name="HCCL", amount="$134,490"},
+]
+
+# B221/04, pp. 953–954. One joint response to five invitations. Only the approval gives an
+# amount.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=953"]
+document = "214566"
+date = "2004-11-05"
+title = "Etobicoke and Mimico Creek watersheds – land use study for 2005 report card"
+award = ["Macaulay Shiomi Howson Limited (MSH) in association with Totten Sims Hubicki Associates (TSH)", "$25,000.00"]
+stage = "Proposal submissions"
+header = "Proposal, price not stated"
+hst_unspecified = true
+bids = [
+    {name="Macaulay Shiomi Howson Ltd., in association with Totten Sims Hubicki Associates"},
+]
+
+# B248/04, pp. 1026–1029. Twenty-eight firms invited to submit letters of interest. Only the
+# four proposals identify participants.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=1026"]
+document = "214566"
+date = "2004-12-03"
+title = "Duffins and Carruthers Creek watersheds – source protection plan"
+award = ["Dillon Consulting Limited", "$92,710"]
+stage = "Proposal submissions"
+header = "Bid (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Dillon Consulting Limited", amount="$92,710", status="compliant"},
+    {name="Golder Associates", amount="$92,955"},
+    {name="W.B. Beatty & Associates", amount="$93,450"},
+    {name="Waterloo Hydrogeologic", amount="$93,570"},
+]
+
+# B249/04, pp. 1029–1030. The $20,544 estimate in the approval differs from the $20,554.00
+# quotation.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=1029"]
+document = "214566"
+date = "2004-12-03"
+title = "Former Ontario Realty Corporation lands – building inspections"
+award = ["Guardian Home Inspectors' Inc.", "$20,544"]
+stage = "Quotation submissions"
+header = "Estimated quotation (including applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="These 4 Walls Inspections", amount="$17,334.00"},
+    {name="All Maintenance Contractors", amount="$17,467.75"},
+    {name="Guardian Home Inspectors", amount="$20,554.00"},
+]
+
+# B44/04, pp. 154–156. Wagner Andrews Kovacs gave no quotation.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=154"]
+document = "214566"
+date = "2004-03-05"
+title = "Mimico Waterfront Linear Park – property appraisals, CFN 29644"
+award = ["Larry Bedford & Associates Ltd.", "$26,450"]
+stage = "Quotation submissions"
+header = "Quotation (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Larry Bedford & Associates Ltd.", amount="$26,450"},
+    {name="Cornwall Property Consultants Ltd.", amount="$49,975"},
+]
+
+# A162/04, pp. 211–212 and B91/04, pp. 282–285. Marshall Macklin Monaghan declined. Approved
+# budget allows possible scope expansion.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=211"]
+document = "214557"
+bid_document = "214566"
+date = "2004-05-28"
+title = "Humber River watershed – develop and calibrate HSPF model"
+award = ["HCCL", "$135,000"]
+stage = "Proposal submissions"
+header = "Proposal"
+hst_unspecified = true
+bids = [
+    {name="XCG", amount="$98,950"},
+    {name="HCCL", amount="$90,800"},
+    {name="EBNFLO", amount="$113,900"},
+]
+
+# A203/04, p. 242 and B117/04, pp. 468–470. Seven proposal vendors, four unnamed solutions
+# shortlisted. Preserve the distinct IKON spellings and malformed approval. Subject to
+# satisfactory terms.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214557&dbid=0#page=242"]
+document = "214557"
+bid_document = "214566"
+date = "2004-07-23"
+title = "Electronic Document and Records Management System"
+award = ["IKON Office Solutions, Inc.", "$280;000"]
+stage = "Proposal submissions"
+header = "Proposal responses, prices not stated"
+hst_unspecified = true
+bids = [
+    {name="Adapsys L.P."},
+    {name="Stellent Incorporated"},
+    {name="Townsend, Merkis and Associates"},
+    {name="Advanced Solutions Group"},
+    {name="Microdea Incorporated"},
+    {name="Ikon Office Systems"},
+    {name="SixDion Information Management"},
+]
+
+# B152/04, pp. 642–643. July 9 confirms an earlier, undated staff award. June 18 was a
+# delivery-related deadline. The separate Telus arrangement was direct.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=642"]
+document = "214566"
+award_date_unreported = true
+title = "Downsview Park office equipment"
+roster = ["Blair's At Work Office Equipment"]
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="A & D Enterprises", amount="$76,122"},
+    {name="Blair's At Work Office Equipment", amount="61,401", status="compliant"},
+    {name="Addmore Office Furniture", amount="72,105"},
+]
+
+# B289/04, pp. 1210–1211. Issued December 2004. Separate from A308/04 and B161/04.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=214566&dbid=0#page=1210"]
+document = "214566"
+date = "2005-01-14"
+title = "Resource Management Services Workshop at Boyd North – LEED Fundamental Commissioning"
+award = ["Enermodal Engineering Limited", "$15,000"]
+stage = "Proposal submissions"
+header = "Proposal (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Keen Engineering", amount="$35,000"},
+    {name="Enermodal Engineering Limited", amount="$15,000"},
+    {name="TMP Consulting Engineers", amount="$43,000"},
+]
