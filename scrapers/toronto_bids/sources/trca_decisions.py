@@ -83,6 +83,7 @@ class Review:
                 for bid in contract.get("bids", []):
                     bid.pop("result_stage", None)
                     bid.pop("lot", None)
+        self._winter_award()
         for arrangement in data["access"]:
             self._provincial_access(arrangement)
         for decision in data["decision"]:
@@ -107,6 +108,21 @@ class Review:
     def _change(self, doc, index, **fields):
         changes = self.changes[self.held[doc]].setdefault(index - 1, {})
         changes.update(fields)
+
+    def _winter_award(self):
+        # Winter delegation report, p. 3. The description and value columns
+        # both give the company name. "Erosion Risk Management" is staff's unit.
+        if 19886 not in self.contracts:
+            return
+        entry = self._slot(19886, 1, "#10043887")
+        awards = (entry or {}).get("awards", [])
+        supplier = "560789 Ontario Limited o/a R&M Construction"
+        if (len(awards) != 1 or awards[0].get("amount_raw") != "$215,352"
+                or awards[0].get("supplier_name") not in (
+                    supplier, "560789 Ontario Limited o/a R&M Erosion Risk Management Construction",
+                )):
+            raise RuntimeError("Reviewed TRCA winter award changed in 19886")
+        self._change(19886, 1, awards=[dict(awards[0], supplier_name=supplier)])
 
     def _provincial_access(self, arrangement):
         # These reports list Ontario's eligible firms. The TRCA motions

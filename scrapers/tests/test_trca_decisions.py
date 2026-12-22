@@ -1561,3 +1561,65 @@ def test_lakeview_price_correction_requires_the_specific_bidder_and_observation(
     with pytest.raises(RuntimeError, match="TRCA bid table"):
         backfill_from_extraction(conn, "trca")
     assert not conn.execute("SELECT 1 FROM agency_bid").fetchone()
+
+
+def _winter_report(conn):
+    seed_buyers(conn)
+    url = "https://pub-trca.escribemeetings.com/filestream.ashx?DocumentId=19886"
+    digest = "b98eb112594dec97b1f15347db349ee5926bdd745dcf37313481208a63b82e7d"
+    contracts = [
+        {"reference": "#10043887", "title": "Humber River", "awards": [
+            {"supplier_name": "560789 Ontario Limited o/a R&M Erosion Risk Management Construction",
+             "amount_raw": "$215,352", "amount_basis": "plus_HST", "contingency_raw": "20%"},
+        ]},
+        {"reference": "RFT #10043813", "title": "Bruce’s Mill", "awards": [
+            {"supplier_name": "Unique Builders Inc.", "amount_raw": "$291,313",
+             "amount_basis": "plus_HST", "contingency_raw": "20%"},
+        ]},
+    ]
+    db.upsert_row(conn, BackgroundPdf(url, kind="agency_board", sha256=digest), overwrite=False)
+    db.mark_extracted(conn, digest, EXTRACTOR_VERSION, json.dumps({"contracts": contracts}))
+    return url, digest, contracts
+
+
+def test_winter_report_keeps_the_staff_title_out_of_the_winning_company_name(conn):
+    from toronto_bids.linking.supplier import build_supplier_dimension
+
+    url, _, contracts = _winter_report(conn)
+    for _ in range(2):
+        backfill_from_extraction(conn, "trca")
+        build_supplier_dimension(conn)
+        assert list(map(tuple, conn.execute("""
+            SELECT native_ref,supplier_name_raw,award_amount,award_date,report_url
+            FROM agency_award ORDER BY native_ref
+        """))) == [
+            ("10043813", "Unique Builders Inc.", "$291,313", None, url),
+            ("10043887", "560789 Ontario Limited o/a R&M Construction", "$215,352", None, url),
+        ]
+        assert conn.execute("""
+            SELECT supplier_key FROM supplier JOIN agency_award USING (supplier_id) WHERE native_ref='10043887'
+        """).fetchone()[0] == "#560789"
+        assert not conn.execute("SELECT 1 FROM agency_bid").fetchone()
+    assert json.loads(conn.execute("SELECT result_json FROM extraction_cache").fetchone()[0])["contracts"] == contracts
+
+
+@pytest.mark.parametrize("change", ["pdf", "reference", "supplier", "amount", "second_award"])
+def test_winter_report_change_requires_review_before_rebuilding_either_contract(conn, change):
+    url, digest, contracts = _winter_report(conn)
+    backfill_from_extraction(conn, "trca")
+    prior = list(conn.execute("SELECT * FROM agency_award"))
+    if change == "pdf":
+        digest = "f" * 64
+        conn.execute("UPDATE background_pdf SET sha256=? WHERE url=?", (digest, url))
+    elif change == "reference":
+        contracts[0]["reference"] = "different"
+    elif change == "supplier":
+        contracts[0]["awards"][0]["supplier_name"] = "Different contractor"
+    elif change == "amount":
+        contracts[0]["awards"][0]["amount_raw"] = "$215,353"
+    else:
+        contracts[0]["awards"].append({"supplier_name": "Unknown"})
+    db.mark_extracted(conn, digest, EXTRACTOR_VERSION, json.dumps({"contracts": contracts}))
+    with pytest.raises(RuntimeError, match="19886"):
+        backfill_from_extraction(conn, "trca")
+    assert prior == list(conn.execute("SELECT * FROM agency_award"))
