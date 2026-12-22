@@ -130,14 +130,19 @@ def normalize_stored_references(conn, buyer_slug, buyer_id, source):
             if not ref or ref == old["native_ref"]:
                 continue
             new = old | {"native_ref": ref}
-            where = " AND ".join(f"{column} IS ?" for column in key)
+            # Match the expression indexes in schema.sql, including a missing lot.
+            where = " AND ".join(
+                f"COALESCE({column}, '') = COALESCE(?, '')"
+                if column in ("lot", "supplier_name_raw", "award_amount") else f"{column} IS ?"
+                for column in key
+            )
             found = conn.execute(f"SELECT * FROM {table} WHERE {where}",
                                  tuple(new[column] for column in key)).fetchone()
             if found is None:
                 conn.execute(f"UPDATE {table} SET native_ref=? WHERE id=?", (ref, row_id))
             else:
                 canonical = dict(found)
-                merged = {column: value if value is not None else old[column]
+                merged = {column: value if column in key or value is not None else old[column]
                           for column, value in canonical.items() if column != "id"}
                 if table == "agency_bid" and canonical["bid_price"] is not None:
                     merged["bid_price_numeric"] = canonical["bid_price_numeric"]
