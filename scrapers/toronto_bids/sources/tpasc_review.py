@@ -1,4 +1,4 @@
-"""External auditor RFQs disclosed in TPASC's annual shareholder reports."""
+"""TPASC awards disclosed in shareholder reports and Board minutes."""
 
 from pathlib import Path
 
@@ -11,7 +11,9 @@ _FIRST = _CITY + "2015/ex/bgrd/backgroundfile-81552.pdf"
 _OPTION = _CITY + "2019/ex/bgrd/backgroundfile-134809.pdf"
 _LATER = _CITY + "2025/ex/bgrd/backgroundfile-257050.pdf"
 _CONFIRMATION = _CITY + "2026/ex/bgrd/backgroundfile-289440.pdf"
+_PARKING = _CITY + "2026/ex/bgrd/backgroundfile-289439.pdf"
 REPORTS = {
+    _PARKING: "c374bffe8b0abcbf3de246c964f916b480a7558b4dea3e76b6e033e89e301a82",
     _FIRST: "fda66ebbce98b9257a5ca4b7d53785f25518f96ee8ad99326244220fba8a2b14",
     _OPTION: "73199ae298181f4405e9d4c6229c42aecad3b1b7511546ec739ae21aff294376",
     _LATER: "c8cf8e3fa3521aeb0449abc0cf7cfe77b06185bfbc63a12397ffe80c82748984",
@@ -43,9 +45,9 @@ def _check_aliases(conn, buyer, refs):
             f"SELECT native_ref, source, {links} FROM {table} WHERE buyer_id=?", (buyer,)
         ):
             if ref in refs:
-                continue  # import_agency_rows checks all fields on the two reviewed keys.
+                continue  # import_agency_rows checks all fields on the reviewed keys.
             if source == _SOURCE or any(url and url.strip().partition("#")[0] in REPORTS for url in (ref, *urls)):
-                raise ValueError(f"Conflicting TPASC audit reference {ref} in {table}")
+                raise ValueError(f"Conflicting TPASC reference {ref} in {table}")
 
 
 def import_history(conn, data_dir):
@@ -54,12 +56,14 @@ def import_history(conn, data_dir):
     if not row:
         raise ValueError("The Toronto Pan Am Sports Centre buyer is missing")
     buyer = row[0]
-    # The reports identify RFQs by year and scope, without printed call numbers.
+    # The reports identify procurements by year and scope, without printed call numbers.
     first = _FIRST + "#page=4"
     later = _LATER + "#page=2"
+    parking = _PARKING + "#page=6"
     calls = [
         AgencySolicitation(buyer, first, "External auditor RFQ, 2014", "awarded", source=_SOURCE),
         AgencySolicitation(buyer, later, "External auditor RFQ, 2024", "awarded", source=_SOURCE),
+        AgencySolicitation(buyer, parking, "Parking Management System, 2023", "awarded", source=_SOURCE),
     ]
     awards = [
         AgencyAward(buyer, first, "Welch LLP", award_date="2014-11-10", report_url=first,
@@ -69,8 +73,11 @@ def import_history(conn, data_dir):
         # Both subsequent overviews confirm a new RFQ and the extension, without a Board day.
         AgencyAward(buyer, later, "Welch LLP", report_url=later, source=_SOURCE,
                     lot="Extension after 2024 RFQ, fiscal years 2024–2028"),
+        # The 2026 minutes give the original term and a proposed termination penalty only.
+        AgencyAward(buyer, parking, "LocoMobi World", report_url=parking, source=_SOURCE,
+                    lot="Original term, November 1, 2023 to October 31, 2028"),
     ]
-    _check_aliases(conn, buyer, {first, later})
+    _check_aliases(conn, buyer, {first, later, parking})
     counts = import_agency_rows(
         conn, buyer, _documents(conn, Path(data_dir) / "agencies/tpasc"),
         {"agency_solicitation": calls, "agency_award": awards, "agency_bid": []}, str.strip,
