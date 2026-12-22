@@ -150,7 +150,7 @@ def board_archive(tmp_path, monkeypatch):
 def test_board_reports_are_publisher_files_and_one_schedule_can_support_many_notices(board_archive, capsys):
     args = ["import-reviewed", "bonfire-reports"]
     assert cli.main(args) == 0
-    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 499}
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 589}
     profiles = _profiles()
     files = [f for buyer in profiles.values() for f in buyer["bonfire_documents"]]
     assert len({f["portal_url"] for f in files}) == 490
@@ -166,6 +166,9 @@ def test_board_reports_are_publisher_files_and_one_schedule_can_support_many_not
     for file in files:
         number = file["portal_url"].rsplit("/", 1)[1]
         by_notice.setdefault(number, set()).add(file["sha256"])
+    # These notices have a Board report plus one or three annual schedules.
+    assert len(by_notice["23725"]) == 2
+    assert len(by_notice["27841"]) == 4
     # The three later histories explicitly mention both cancelled calls.
     assert len(by_notice["43028"]) == 5
     assert len(by_notice["53695"]) == 3
@@ -179,6 +182,30 @@ def test_board_reports_are_publisher_files_and_one_schedule_can_support_many_not
     assert cli.main(args) == 0
     assert json.loads(capsys.readouterr().out) == {"bonfire_document": 0}
     assert _profiles() == profiles
+
+
+def test_annual_references_reuse_the_exact_housing_listing_and_keep_repeated_years():
+    from collections import Counter, defaultdict
+    from toronto_bids.linking.agency_portal import reviewed_links
+    from toronto_bids.sources.bonfire_publishers import SUPPORTING
+
+    links = {n["portal_url"]: n for n in reviewed_links("tchc_board")}
+    schedules = [n for n in SUPPORTING["notices"] if "year" in n and n["opportunity"] in links]
+    assert Counter(n["year"] for n in schedules) == {"2019": 2, "2020": 13, "2021": 40, "2022": 35}
+    pages = defaultdict(dict)
+    for entry in schedules:
+        link = links[entry["opportunity"]]
+        assert entry["reference"] == link["portal_ref"]
+        assert entry["title"] == link["portal_title"]
+        assert entry["buyer_label"] == link["portal_buyer_label"] == "Toronto Community Housing"
+        assert entry["closing_date"] == link["portal_closing_date"]
+        number = entry["opportunity"].rsplit("/", 1)[1]
+        assert entry["page"] > 0 and entry["year"] not in pages[number]
+        pages[number][entry["year"]] = entry["page"]
+    assert len(pages) == 85
+    # Page 4 has a different procurement under VAC 19207. The elevator RFQ is on page 7.
+    assert pages["23725"] == {"2019": 7}
+    assert pages["27841"] == {"2020": 3, "2021": 1, "2022": 3}
 
 
 def test_board_report_replacement_invalidates_review_before_registering_any_files(board_archive, capsys):

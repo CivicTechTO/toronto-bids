@@ -1,4 +1,4 @@
-# References to earlier stages only. These reports do not establish awards for the notices below.
+# Supporting documents only. A document link never creates a bid or an award.
 
 [reports.bifac_2021_106]
 folder = "tchc"
@@ -185,3 +185,996 @@ reference = "139-23-TPL-RFSQ"
 title = "PREQUALIFICATION OF GENERAL CONTRACTORS FOR DAWES ROAD LIBRARY"
 closing_date = "2023-09-20T15:00:00+00:00"
 reports = ["dawes_road"]
+
+# Housing annual disclosures for calls already linked to a separate Board report.
+# Pages refer to the physical PDF. Repetitions across years can be later changes.
+
+# RFQ-19207
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/23725"
+reference = "RFQ 19207"
+title = "RFQ 19207 Maintenance and Parts Replacement for 69 Elevators Located in 32 TCHC Bldgs"
+closing_date = "2019-06-10T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2019"
+page = 7
+
+# RFP-19303
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/25474"
+reference = "RFP 19303"
+title = "RFP 19303 - Construction – Envelope Repairs and Structural Rehabilitation at 110 Mornelle Crt."
+closing_date = "2019-08-23T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2019"
+page = 5
+
+# RFP-19066
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/24392"
+reference = "RFP 19066"
+title = "RFP 19066 – Design – Envelope Repairs – 10 Humberline Drive"
+closing_date = "2019-07-25T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 2
+
+# RFP-19267
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/24910"
+reference = "RFP 19267"
+title = "RFP 19267 Demand Maintenance Services - Plumbing"
+closing_date = "2019-08-14T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 2
+
+# RFP-19390
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/26718"
+reference = "RFP 19390 - Preventive Maintenance Services/Demand Repairs for Fire Alarm/Suppression Systems for Operating Units F, L and M"
+title = "RFP 19390 - Preventive Maintenance Services/Demand Repairs for Fire Alarm/Suppression Systems for Operating Units F, L and M."
+closing_date = "2019-10-23T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 3
+
+# RFP-19439
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/27841"
+reference = "RFP 19439"
+title = "Design Consultant Services For The Creation of New Service Hub Spaces"
+closing_date = "2019-11-29T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 3
+
+# RFP-20023
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/29588"
+reference = "RFP 20023"
+title = "RFP 20023-Architectural Design-Interior Lobby and Ground Level Upgrades"
+closing_date = "2020-03-03T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 3
+
+# RFP-20131
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/31880"
+reference = "RFP 20131"
+title = "RFP 20131 Pressure Vessels Inspection and Relining of Storage Tanks"
+closing_date = "2020-06-18T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 4
+
+# RFP-20142
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/32795"
+reference = "RFP 20142"
+title = "RFP 20142 - Integrated Service Delivery Training "
+closing_date = "2020-07-08T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 4
+
+# RFP-20173-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/33121"
+reference = "RFP 20173-PP"
+title = "Construction- Accessibility Common Area Upgrades at 75 Tandridge Crescent"
+closing_date = "2020-08-05T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 4
+
+# RFP-20184-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/33265"
+reference = "RFP 20184 PP"
+title = "RFP 20184 PP - Heating and Chiller Plant Retrofit Services - 140 The Esplanade"
+closing_date = "2020-08-07T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 4
+
+# RFP-20215
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/33762"
+reference = "RFP 20215"
+title = "RFP 20215 Sump Pump and Cold Water Booster Pumps - Preventive Maintenance and Service"
+closing_date = "2020-09-01T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 4
+
+# RFP-20229-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/34214"
+reference = "RFP 20229 PP"
+title = "RFP 20229 PP - Supply and Install of In-Suite Electrical Sub-metering System at Various TCHC Locations "
+closing_date = "2020-09-16T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 4
+
+# RFQ-20240-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/34399"
+reference = "RFQ PP 20240 – Replacement of Fire Pump Packaged Assembly to Enable Sustained Occupancy at Various TCHC Locations"
+title = "RFQ PP 20240 – Replacement of Fire Pump Packaged Assembly to Enable Sustained Occupancy at Various TCHC Locations"
+closing_date = "2020-09-28T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 6
+
+# RFQ-20277
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/35609"
+reference = "RFQ 20277"
+title = "Supply of Portable AC Units at Multiple TCHC Locations – Phase #2                      "
+closing_date = "2020-11-23T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2020"
+page = 6
+
+# RFP 19439
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/27841"
+reference = "RFP 19439"
+title = "Design Consultant Services For The Creation of New Service Hub Spaces"
+closing_date = "2019-11-29T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 1
+
+# RFP-20027
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/30408"
+reference = "RFP 20027"
+title = "RFP 20027 Patrol Uniforms for Community Safety Unit Officers"
+closing_date = "2020-06-10T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 1
+
+# RFP-20118
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/36493"
+reference = "RFP 20118"
+title = "Toronto Community Housing Corporation - Uniforms and Apparel"
+closing_date = "2021-01-11T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 1
+
+# RFP-20170
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/34911"
+reference = "RFP 20170 – Health and Safety Construction Site Inspections Program"
+title = "RFP 20170 – Health and Safety Construction Site Inspections Program"
+closing_date = "2020-10-16T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20236-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/34448"
+reference = "RFP 20236-PP"
+title = "Construction - Fencing, Gates and Security Upgrades - 249-285 Sherbourne St."
+closing_date = "2020-10-27T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20242
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/34989"
+reference = "RFP 20242"
+title = "Design - Wellesley Open Space - 200 Wellesley St. E"
+closing_date = "2020-11-10T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20256
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/34870"
+reference = "RFP 20256"
+title = "RFP 20256  Water Treatment for Close Loop, Glycol and Water System"
+closing_date = "2020-10-21T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20269-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/35608"
+reference = "RFP 20269 PP"
+title = "Generator Replacement at 10 Glen Everest"
+closing_date = "2020-11-27T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20272-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/35571"
+reference = "RFP 20272-PP"
+title = "Building Envelope (Windows Replacement and Envelope Repairs) – Pelham Park Block 3"
+closing_date = "2020-12-04T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20279
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37172"
+reference = "RFP 20279"
+title = "Design – Façade and Site Redesign – 300 Dufferin Street"
+closing_date = "2021-03-08T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20299
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/36632"
+reference = "RFP 20299"
+title = "RFP 20299 Emergency Property Containment and Restoration Services"
+closing_date = "2021-01-11T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20312-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37054"
+reference = "RFP 20312-PP"
+title = "Construction-Interior and Exterior Accessibility Common Area Upgrades-17 Brimley Road"
+closing_date = "2021-01-19T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20314
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37654"
+reference = "RFP 20314 - Supply, Delivery, and Installation of New Appliances at Various TCHC Locations"
+title = "RFP 20314 - Supply, Delivery, and Installation of New Appliances at Various TCHC Locations"
+closing_date = "2021-03-19T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20316-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37322"
+reference = "RFP 20316-PP"
+title = "Construction-Common Area Accessibility Upgrades-140 Adanac Drive"
+closing_date = "2021-02-05T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-20318
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37324"
+reference = "RFP 20318 - CCTV Upgrade Project at Jane Falstaff"
+title = "RFP 20318 - CCTV Upgrade Project at Jane Falstaff "
+closing_date = "2021-02-18T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-21006
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38404"
+reference = "RFP 21006"
+title = "Annual Grounds Maintenance and Snow Clearing Services for 24 Developments (OUW)"
+closing_date = "2021-03-05T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-21008
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38776"
+reference = "RFP 21008"
+title = "RFP 21008 Move Out Unit Turnover"
+closing_date = "2021-03-22T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-21010
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38833"
+reference = "RFP 21010"
+title = "RFP 21010 Commercial Laundry Appliances"
+closing_date = "2021-05-10T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-21023-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/39295"
+reference = "PP RFP 21023 - Building Plumbing System Retrofit at 3171 Eglinton Ave E"
+title = "PP RFP 21023 - Building Plumbing System Retrofit at 3171 Eglinton Ave E"
+closing_date = "2021-04-07T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-21027-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/39740"
+reference = "RFP 21027 PP"
+title = "RFP 21027 PP - Mechanical Retrofit (BAS, Secondary Pump, In-Suite Control Valves & DHW) – 3101 Weston Rd."
+closing_date = "2021-04-12T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-21032
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38832"
+reference = "RFP 21032"
+title = "RFP 21032 Demand General Repairs"
+closing_date = "2021-03-25T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-21060-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/40476"
+reference = "RFP 21060 PP"
+title = "RFP 21060 PP - Mechanical Retrofit at 250 Davenport"
+closing_date = "2021-05-04T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 2
+
+# RFP-21084-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41273"
+reference = "RFP 21084-PP"
+title = "Decommissioning, Abatement, Demolition and Site Grading Services-Firgrove Crescent"
+closing_date = "2021-06-08T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21085
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41940"
+reference = "RFP 21085"
+title = "RFP 21085 - End-User Workstation Hardware and Services"
+closing_date = "2021-06-22T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21086
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41465"
+reference = "RFP 21086"
+title = " Design-Building Envelope, Mechanical and Accessibility-Simcoe and Saint Patrick"
+closing_date = "2021-06-04T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21094
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41636"
+reference = "RFP 21094"
+title = "Replacement of Residential Furnaces and Domestic Hot Water Heaters on as needed basis"
+closing_date = "2021-06-17T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21096
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41637"
+reference = "RFP 21096"
+title = "All Inclusive Preventive Maintenance Services, Demand Repairs for Residential Furnaces and Domestic Hot Water (DHW) Heaters/Tankless/combo water heaters."
+closing_date = "2021-06-17T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21102-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/42164"
+reference = "RFP 21102 PP"
+title = "PTAC Replacement and In-Suite Ventilation Upgrade – 145 Mutual St."
+closing_date = "2021-06-23T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21106-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/42176"
+reference = "RFP 21106 PP"
+title = "Chiller Plant Retrofit - 25-49 Henry Lane Terrace"
+closing_date = "2021-06-29T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21116-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/40107"
+reference = "RFP 21116 PP"
+title = "Site Services Retrofit at East Mall, Edgeley Village Driftwood, Sheppard Birchmount 1"
+closing_date = "2021-07-27T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21139-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/43006"
+reference = "RFP 21139 PP"
+title = "Garage Dry Sprinkler System Replacement at Various TCHC Locations"
+closing_date = "2021-07-16T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21141-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/43328"
+reference = "RFP 21141-PP"
+title = "Construction-Interior and Exterior Retrofit (Phase 3)-410 McCowan Rd"
+closing_date = "2021-08-26T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21145-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/43629"
+reference = "RFP 21145 PP"
+title = "Construction-Accessibility Common Area Upgrades-3174 Bathurst St."
+closing_date = "2021-08-10T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21196
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/45856"
+reference = "RFP 21196"
+title = "Residential PTAC (Packaged Terminal Air Conditioning) Replacement Program"
+closing_date = "2021-10-25T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFP-21291
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/46521"
+reference = "RFP 21291"
+title = "Integrated Pest Management Services (OUX and OUY)"
+closing_date = "2021-11-17T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 3
+
+# RFQ-21046
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/39933"
+reference = "RFQ 21046"
+title = "Maintenance and Modernization for 42 Elevators Located in 20 TCHC Buildings"
+closing_date = "2021-04-13T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 4
+
+# RFQ-21087
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41447"
+reference = "RFQ 21087"
+title = "Maintenance and Parts Replacement for 89 Elevators Located in 37 TCHC Bldgs"
+closing_date = "2021-05-19T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 4
+
+# RFQ-21147
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/43526"
+reference = "RFQ 21147"
+title = "  RFQ 21147 - VMWare Enterprise License Agreement (ELA)"
+closing_date = "2021-07-15T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 4
+
+# RFQ-21195
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/44484"
+reference = "RFQ 21195"
+title = "Security Hardware for 2021 Capital Projects – March Networks NVR’s, Axis Cameras, Group 2 & 3 IP Cameras, Access Control Hardware (Device Controllers, Power Supplies, Door Furniture), Alarm Intrusion Hardware (Intrusion Kit), Accessories"
+closing_date = "2021-09-15T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 4
+
+# RFQ-21202
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/44348"
+reference = "RFQ 21202"
+title = "RFQ 21202 - Cisco SMARTnet Support Renewal"
+closing_date = "2021-08-13T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2021"
+page = 4
+
+# RFP-21325
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/48544"
+reference = "RFP 21325"
+title = "RFP 21325 - Fire Alarm Monitoring Services"
+closing_date = "2022-02-08T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFP-22023
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/49878"
+reference = "RFP 22023"
+title = "Demand Electrical Maintenance Services"
+closing_date = "2022-03-11T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFP-22007
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/51091"
+reference = "RFP 22007"
+title = "All Inclusive Preventative Maintenance Services, Demand Repairs for Fan Coil and PTAC Unit"
+closing_date = "2022-04-13T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFP-21312
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/48209"
+reference = "RFP 21312"
+title = "Kitchen Sanitary Drain Treatment and Cleaning Program"
+closing_date = "2022-01-27T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFP-21317
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/48390"
+reference = "RFP 21317"
+title = "Design-Townhouse Retrofit for 4 Locations"
+closing_date = "2022-02-03T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFQ-22128
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/52563"
+reference = "RFQ 22128"
+title = "Security Hardware for 2022 Capital Projects – March Networks NVR’s, Axis IP Cameras, Access Control Hardware (Device Controllers, Power Supplies, Door Furniture), Alarm Intrusion Hardware, Hard Drives, Accessories and tools"
+closing_date = "2022-05-20T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFP-21127
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/50027"
+reference = "RFP 21127"
+title = "RFP 21127 - Preventative Maintenance Services and Demand Repairs for Life Safety Generators"
+closing_date = "2022-03-15T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFP-22050-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/50644"
+reference = "RFP 22050-PP"
+title = "Construction - Common Area Accessibility Upgrades - 25 Elm St. "
+closing_date = "2022-04-11T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFP-22018
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/49701"
+reference = "RFP 22018"
+title = "RFP 22018 - Swimming Pool Life Guards and Chemical Supply"
+closing_date = "2022-03-04T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFP-21293
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/47978"
+reference = "RFP 21293"
+title = "Design-Townhouse Renewal-Morningside Coronation (101-159, 160-230 Danzig St.)"
+closing_date = "2022-01-14T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFQ-22096
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/51514"
+reference = "RFQ 22096"
+title = "Supply of Cisco Network Switches for 2022 Capital Projects"
+closing_date = "2022-04-21T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 1
+
+# RFP-21279
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/46394"
+reference = "RFP 21279"
+title = "Grounds Maintenance and Snow Clearing Services - 32 Developments (OUX and OUY)"
+closing_date = "2021-11-08T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-22016-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/49592"
+reference = "RFP 22016-PP"
+title = "Construction - Common Area Accessibility Upgrades-828 Kingston Road"
+closing_date = "2022-03-07T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21316-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/48511"
+reference = "RFP 21316-PP"
+title = "Construction-Roof Replacement at 7 and 11 Arleta Ave."
+closing_date = "2022-01-26T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFQ-22020
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/49621"
+reference = "RFQ 22020"
+title = "Maintenance and Modernization for 17 Elevators Located in 7 TCHC Buildings"
+closing_date = "2022-02-28T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21129-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/43109"
+reference = "RFP 21129 PP"
+title = "Construction-Site Building Repairs and Retrofit-3943 to 3945 Lawrence Orton "
+closing_date = "2021-07-20T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21298-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/47094"
+reference = "RFP 21298 PP"
+title = "Fire Alarm Upgrades – 200 Wellesley St E "
+closing_date = "2021-12-22T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21277-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/47386"
+reference = "RFP 21277-PP"
+title = "Construction-Swimming Pool Replacement-5 Brahms Ave."
+closing_date = "2021-12-13T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21233-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/45602"
+reference = "RFP 21233-PP"
+title = "Construction-Common Area Accessibility Upgrades-2195 Jane St."
+closing_date = "2021-10-26T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21210-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/45392"
+reference = "RFP 21210-PP"
+title = "Construction - Interior Renovations - 250 Davenport Road"
+closing_date = "2021-10-07T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21196
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/45856"
+reference = "RFP 21196"
+title = "Residential PTAC (Packaged Terminal Air Conditioning) Replacement Program"
+closing_date = "2021-10-25T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21094
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41636"
+reference = "RFP 21094"
+title = "Replacement of Residential Furnaces and Domestic Hot Water Heaters on as needed basis"
+closing_date = "2021-06-17T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21169-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/44139"
+reference = "RFP 21169-PP"
+title = "Construction- Accessibility Common Area Upgrades-4400 Jane St."
+closing_date = "2021-08-24T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21174
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/44086"
+reference = "RFP 21174"
+title = "Design - Comprehensive Retrofit - Building Envelope, Structural, Mechanical and Electrical, Accessibility and Landscaping- 3181 Eglinton Avenue East"
+closing_date = "2021-09-02T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFQ-21319-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/47796"
+reference = "RFQ 21319-PP"
+title = "Boiler Purchase, Delivery and Commissioning at 900-910 Queen’s Plate Drive"
+closing_date = "2021-12-22T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21160-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/43623"
+reference = "RFP 21160 PP"
+title = "Construction-Landscape Repairs- Empringham Mews Townhouses – Phase 2"
+closing_date = "2021-08-06T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21230-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/45334"
+reference = "RFP 21230 PP"
+title = "Construction - Generator Replacement at 310 Dundas St. E"
+closing_date = "2021-10-07T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21238
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/45594"
+reference = "RFP 21238"
+title = "RFP 21238 - Networking and Server Integration of Digital Thermostats and Sensors at 9 TCHC Buildings"
+closing_date = "2021-10-14T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21151-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/44083"
+reference = "RFP 21151-PP"
+title = "Construction-Common Area Accessibility Upgrades-400 McCowan Rd"
+closing_date = "2021-08-20T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFQ-21255
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/45764"
+reference = "RFQ 21255"
+title = "RFQ 21255 – Hitachi Content Platform Hardware Maintenance Renewal"
+closing_date = "2021-11-02T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21146-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/43437"
+reference = "RFP 21146 PP"
+title = "Supply and Install of In-Suite Electrical Sub-metering System at Various TCHC Locations"
+closing_date = "2021-08-06T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21213-PP
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/45108"
+reference = "RFP 21213-PP"
+title = "Construction - Ground Floor Renovation - 3947 Lawrence Ave. E"
+closing_date = "2021-09-29T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 2
+
+# RFP-21096
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/41637"
+reference = "RFP 21096"
+title = "All Inclusive Preventive Maintenance Services, Demand Repairs for Residential Furnaces and Domestic Hot Water (DHW) Heaters/Tankless/combo water heaters."
+closing_date = "2021-06-17T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 3
+
+# RFPQ-21215
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/45804"
+reference = "RFPQ 21215"
+title = "Tenant Service Hub Spaces Signage and Branding – Various Locations"
+closing_date = "2021-10-22T18:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 3
+
+# RFP 19439
+[[notices]]
+folder = "tchc"
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/27841"
+reference = "RFP 19439"
+title = "Design Consultant Services For The Creation of New Service Hub Spaces"
+closing_date = "2019-11-29T19:00:00+00:00"
+buyer_label = "Toronto Community Housing"
+year = "2022"
+page = 3
