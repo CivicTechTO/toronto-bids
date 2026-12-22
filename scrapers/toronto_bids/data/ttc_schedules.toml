@@ -1,0 +1,266 @@
+# Complete original TTC bid tables and their separately identified components.
+# A blank price cell is absent. Only the literal "No Bid" records a non-submission.
+# The previous price pins the original public projection and is never added to the components.
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2000/November-22/Other/Transit_Control_Cent.pdf?rev=41661ffcc2ff462797252f3892a5b93d&hash=B5087EF109DAE37E9334D44E3D270F06"
+sha256 = "5721ff22191e7dfe02fdbe475ec6a411b33110f55476ddb4f450bb21d78cde27"
+pages = [2]
+title = "Transit Control Centre Project Supply and Installation of Console Equipment"
+reference = "N70-7"
+# Salix submitted an incomplete proposal. The other two adjusted prices already include the first credit.
+lots = ["Base proposal", "Credit for two future consoles", "Credit for console locks"]
+headers = ["Base Proposal Price", "Credit - Two Future Consoles (1)", "Option (2)"]
+bids = [
+    { name = "Salix Group", status = "not_stated" },
+    { name = "Tresco Industries Ltd.", status = "compliant", old = "$785,455.70", prices = ["$843,764.00", "(41,619.30)", "($16,689.00)"] },
+    { name = "Evans Consoles Inc.", status = "not_stated", old = "$848,079.00", prices = ["$889,396.20", "($41,317.20)", ""] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2001/May-14/Other/Sheppard_Subway_Supp.pdf?rev=e663b21e2dbd465696ce6035c7e862fc&hash=BEFEF1834032F55858E9CFAC7BB73799"
+sha256 = "b7ce17ea2d1f7a85ee5706e17716c99129ccc43fbe2bf5812ae50439ed1f08e5"
+pages = [3]
+title = "Sheppard Subway Supply/Installation of Fare Collection Equipment"
+reference = "SH-00-Z01"
+lots = ["Fare collection equipment", "Easier access gates"]
+headers = ["Fare Collection Equipment", "Easier Access Gates"]
+bids = [
+    { name = "Royal Laser", status = "compliant", old = "$4,370,000", prices = ["$3,740,030", "$629,970"] },
+    { name = "Ellis-Don", status = "compliant", old = "$4,413,000", prices = ["$3,790,000", "$623,800"] },
+    { name = "Ross-Clair/R.O.M.", status = "not_stated", old = "$5,128,000", prices = ["$4,509,000", "$619,000"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2001/October-31/Other/Divisional_Operation.pdf?rev=3b8392f6511b4f19beb3b2d615ae8233&hash=BF6315E1100D3722258F348A204F9AC5"
+sha256 = "6efd2e6397fe52def723c4c63170f073874aaf70a5b771cf3234399741883ab0"
+pages = [4]
+title = "Divisional Operations Support System (DOSS) - Comprehensive Systems Design"
+# Trapeze quotes a single combined price.
+lots = ["Phase 1", "Phase 2 (maximum)"]
+headers = ["TOTAL PROPOSAL PRICE", "TOTAL PROPOSAL PRICE"]
+bids = [
+    { name = "Multisystems, Inc.", status = "not_stated", old = "Phase 1 $ 600,000 CDN; Phase 2 $3,655,554 CDN (maximum)", prices = ["$ 600,000 CDN", "$3,655,554 CDN"] },
+    { name = "Trapeze", status = "not_stated", old = "$5,541,464 CDN" },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2001/October-31/Other/Rental_Of_Cranes_Wit.pdf?rev=5f27e6f807224be2beee8598596e63bb&hash=2AB0182067B7647316CF5E69491BBE72"
+sha256 = "0770b4a18e28b8d5ed5c848708a6b093ac5ec459429bad1812e1a876cf5c636b"
+pages = [3]
+title = "Rental of Cranes with Operators"
+lots = ["10 ton crane", "20 ton crane", "40 ton crane"]
+headers = ["TOTAL COST (Three Years)", "TOTAL COST (Three Years)", "TOTAL COST (Three Years)"]
+bids = [
+    { name = "Heavy Lifting Crane Service Ltd.", status = "compliant", old = "$404,460.00", prices = ["$100,152.00", "$111,708.00", "$192,600.00"] },
+    { name = "Cooper Crane Rental", status = "not_stated", old = "$416,658.00", prices = ["$111,708.00", "$118,128.00", "$186,822.00"] },
+    { name = "C.W. Smith Crane Canada", status = "not_stated", old = "$510,390.00", prices = ["$134,820.00", "$134,820.00", "$240,750.00"] },
+    { name = "Superior Crane Canada", status = "not_stated", old = "$551,906.00", prices = ["$124,976.00", "$139,956.00", "$286,974.00"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2003/January-24/Other/Eglinton_Bus_Termina.pdf?rev=f7966e9ca6fc4b01b5148af962d5dfc5&hash=78D72C92BE24E1BC42EE79AC433F098E"
+sha256 = "07f38082ccbd2532473cb83464df3ff282477cbdbdd07f4c7cd7a8c200875d63"
+pages = [3, 4]
+title = "Eglinton Bus Terminal Temporary Bus Facility and Easier Access Improvements"
+reference = "S6-19"
+# Omit the clipped column at the right edge, the engineer’s estimate and cells marked Not priced.
+lots = ["Base tender", "Option 1 – Upgrade tunnel finishes", "Option 2 – Delete gypsum board ceiling"]
+headers = ["BASE TENDER PRICE", "SPECIFIED OPTION 1", "SPECIFIED OPTION 2"]
+bids = [
+    { name = "Ross Clair/Division of R.O.M. Contractors Inc.", status = "non_compliant", old = "$7,968,000.00", prices = ["$7,968,000.00", "$110,550.00", ""] },
+    { name = "Struct-Con Construction Ltd.", status = "compliant", old = "$8,045,000.00", prices = ["$8,045,000.00", "$180,000.00", "($130,000.00)"] },
+    { name = "Consolidated Canadian Contractors", status = "non_compliant", old = "$8,485,000.00", prices = ["$8,485,000.00", "$120,000.00", "($30,000.00)"] },
+    { name = "Torcom Construction Inc.", status = "not_stated", old = "$9,200,000.00", prices = ["$9,200,000.00", "", ""] },
+    { name = "Derbtile Construction Inc.", status = "not_stated", old = "$9,384,000.00", prices = ["$9,384,000.00", "", ""] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2004/February-25/Other/Procurement_Of_Six_R.pdf?rev=02209d74cb7c43f8a57112f1da97e475&hash=AA5AF869497D1036C2D84984EA9D427C"
+sha256 = "d57e562c66f6771bd420b8592fe0448673b9b8e198326543adbd429cd69fc397"
+pages = [3]
+title = "Procurement Of Six (6) Replacement Sedans For Transit Control"
+# Donway’s submission is incomplete. McAlpine did not offer the option.
+lots = ["Base cost", "Option – Parts and service manuals"]
+headers = ["Base Cost", "Chosen Option"]
+bids = [
+    { name = "Golden Mile Motors Limited", status = "compliant", old = "$202,541.40", prices = ["$201,257.40", "$1,284.00"] },
+    { name = "Donway Ford", status = "non_compliant", old = "$208,247.10", prices = ["$208,247.10", ""] },
+    { name = "McAlpine Ford Lincoln Sales Limited", status = "compliant", old = "$208,254.00", prices = ["$208,254.00", ""] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2004/October-20/Other/Procurement_Authoriz1.pdf?rev=ab776b3605ef4f59afa8d6ea9aa87348&hash=F57D3BBE339D2933A69F027FE6574738"
+sha256 = "684a788cc8c1889d7346fb1ad9e9c670c13eeb87725fdbecc8d4f875b7365ac3"
+pages = [3]
+title = "Supply of five (5) dump trucks, and supply and installation of snow plows on two (2) of these trucks"
+lots = ["Base cost", "Chosen options – Two further trucks and suspension"]
+headers = ["BASE COST", "TOTAL COST OF CHOSEN OPTIONS"]
+bids = [
+    { name = "Humberview Trucks", status = "compliant", old = "$505,055.85", prices = ["$275,144.40", "$229,911.45"] },
+    { name = "Alex Irvine Motors", status = "compliant", old = "$557,760.55", prices = ["$299,275.05", "$258,485.50"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2004/December-15/Other/Supply_Of_Crew_Cab_P.pdf"
+sha256 = "1c2a55aee3b81c3e82d269e3d520ed27b619c4870d780d836fc712074526b73b"
+pages = [3]
+title = "Supply of five (5) Crew Cab Pickup Trucks"
+# Donway quotes a base price but omits the snowplow. No total is printed.
+lots = ["Base cost", "Chosen options"]
+headers = ["BASE COST", "TOTAL COST OF CHOSEN OPTIONS"]
+bids = [
+    { name = "Golden Mile Motors", status = "non_compliant", old = "$224,333.05", prices = ["$171,739.90", "$52,593.15"] },
+    { name = "Humberview Trucks", status = "compliant", old = "$230,687.15", prices = ["$182,495.85", "$48,191.30"] },
+    { name = "Donway Ford", status = "non_compliant", prices = ["$214,704.00", ""] },
+    { name = "Downsview Chrysler", status = "non_compliant", old = "$261,707.42", prices = ["$220,908.15", "$40,799.27"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2005/January-12/Other/Procurement_Authoriz.pdf?rev=e615139f9e5246fbbd87f347c4d671be&hash=6C0972ACBABA52CFD10333F10F9FBF4D"
+sha256 = "95c33e3944dda7f811dda872b3bc1b37896654969b77e1ef10fb614885d8baa1"
+pages = [3]
+title = "Replacement of Turbine Generators - Glenayr, Church & Birchmount Emergency Service Buildings (ESBs) and Casa Loma Substation"
+reference = "G35-27"
+lots = ["Base price", "Specified options 1–3"]
+headers = ["BASE PRICE", "SPECIFIED OPTIONS (1 through 3)"]
+bids = [
+    { name = "The State Group Inc.", status = "compliant", old = "$868,100", prices = ["$428,000", "$440,100"] },
+    { name = "Quantech Electrical Contractors Limited", status = "compliant", old = "$1,170,000", prices = ["$563,000", "$607,000"] },
+    { name = "Black & McDonald Limited", status = "compliant", old = "$1,180,000", prices = ["$599,000", "$581,000"] },
+    { name = "Consolidated Canadian Contractors", status = "not_stated", old = "$1,645,000", prices = ["$797,000", "$848,000"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2005/April-6/Other/Notice_Of_Award_-_Da.pdf?rev=634a66d6f3484b8c8101c97490978f21&hash=1D54DE919E54BB6E115BD9567949128A"
+sha256 = "f3fa6adece799a6509a9f45799b915a08650c7ecd4e5a6b85b1a325395ab7ed5"
+pages = [3]
+title = "Data Entry Services (Section A: Recruitment Services; Section B: Data Entry and Courier Services)"
+# Neither section has a published price for ATS or Focus.
+lots = ["Section A – Recruitment services", "Section B – Data entry and courier services"]
+headers = ["TOTAL PROPOSAL PRICE", "TOTAL PROPOSAL PRICE"]
+bids = [
+    { name = "The People Bank", status = "compliant", old = "Section A: $371,275.02; Section B: No Bid", prices = ["$371,275.02", "No Bid"] },
+    { name = "Uptown Data Services Inc.", status = "compliant", old = "Section A: No Bid; Section B: $388,367.64", prices = ["No Bid", "$388,367.64"] },
+    { name = "Reliable Data Inc.", status = "compliant", old = "Section A: $558,956.25; Section B: $495,937.26", prices = ["$558,956.25", "$495,937.26"] },
+    { name = "Ontario Traffic Inc.", status = "compliant", old = "Section A: $376,292.25; Section B: $588,457.20", prices = ["$376,292.25", "$588,457.20"] },
+    { name = "ATS Reliance Technical Group", status = "non_compliant" },
+    { name = "Focus Personnel", status = "non_compliant" },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2007/June-13/Supply_Of_Srt_Splice.pdf?rev=1ca856159253480180dfbe1267f203ba&hash=F0508E5C349E82E29685902083DEA24F"
+sha256 = "027ff913a7b97a684024e7f240a0c8702a86082b1fcbb0c2a0b0df053aa9bbc7"
+pages = [4]
+title = "Supply of SRT Splice Plate Kits and Conductors"
+# The four original submissions precede the negotiations with Conductix. The dash in item 1 is blank.
+lots = ["Item 1", "Item 2"]
+headers = ["Item # 1", "Item # 2"]
+bids = [
+    { name = "American Diesel Incorporated", status = "non_compliant", old = "$247,076.37", prices = ["$106,088.40", "$140,987.97"] },
+    { name = "Transtech of SC Incorporated", status = "non_compliant", old = "$1,672,397.10", prices = ["$1,579,663.80", "$92,733.30"] },
+    { name = "Conductix Incorporated", status = "non_compliant", old = "$1,961,484.00", prices = ["$1,827,192.00", "$134,292.00"] },
+    { name = "H.J. Skelton Canada Limited", status = "non_compliant", old = "$103,141.50", prices = ["", "$103,141.50"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2009/July-9/Reports/Supply_of_Office_Sup.pdf"
+sha256 = "59ef9fe8a81c82bddaada934d9a169167d465f7f06d4cce8d3cc53c7a5bc1645"
+pages = [5]
+title = "Supply of office supplies, toner and copier paper for a 5 year period"
+# The first three old totals include a $1,044,000 allowance. Grand & Toy also includes a $200,000 rebate.
+lots = ["Office supplies", "Toner", "Copier paper"]
+headers = ["5 YEAR EVALUATED TOTALS", "5 YEAR EVALUATED TOTALS", "5 YEAR EVALUATED TOTALS"]
+bids = [
+    { name = "Staples Advantage", status = "compliant", old = "$7,204,503.66", prices = ["$2,089,749.40", "$2,592,615.75", "$1,478,138.51"] },
+    { name = "Grand & Toy Ltd.", status = "compliant", old = "$8,059,803.45", prices = ["$2,625,862.25", "$3,031,016.29", "$1,558,924.91"] },
+    { name = "Lyreco Office Products", status = "compliant", old = "$9,155,505.58", prices = ["$3,219,366.09", "$3,348,932.23", "$1,543,207.26"] },
+    { name = "QRX Technology Group", status = "compliant", old = "$2,950,045.40", prices = ["No Bid", "$2,950,045.40", "No Bid"] },
+    { name = "ASCA Office Solutions", status = "compliant", old = "$3,085,716.03", prices = ["No Bid", "$3,085,716.03", "No Bid"] },
+    { name = "The Computer Media Group", status = "compliant", old = "$3,285,413.26", prices = ["No Bid", "$3,285,413.26", "No Bid"] },
+    { name = "Printer Solutions", status = "non_compliant", old = "$3,344,460.14", prices = ["No Bid", "$3,344,460.14", "No Bid"] },
+    { name = "Ederick Associates Inc.", status = "non_compliant", old = "$3,217,414.55", prices = ["No Bid", "$3,217,414.55", "No Bid"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/March-20/13_Wilson_Bus_Garage_Upgrades.pdf?rev=89afc5d937fa42c7a1718ad677c76225&hash=D3E929DA86A6E402E7D4C29DCE8A4746"
+sha256 = "35e14b791f761767081d0aa2ba6972ec4c394c5fd0e70e41df372e915fea200d"
+pages = [12]
+title = "Wilson Bus Garage Ventilation Upgrades, Anti-slip Flooring in Fuelling Lanes Area, Bus Washracks Upgrade and Overhead Door Replacement"
+reference = "C1-51"
+lots = ["Total bid", "Option 1 – Credit for TTC insurance"]
+headers = ["TOTAL BID PRICE (inclusive of HST)", "SPECIFIED OPTION NO. 1 PRICE (Credit)"]
+bids = [
+    { name = "Black and McDonald Limited", status = "compliant", old = "$35,685,400.00", basis = "including", prices = ["$35,685,400.00", "($80,000.00)"] },
+    { name = "The State Group Inc.", status = "compliant", old = "$41,097,711.28", basis = "including", prices = ["$41,097,711.28", "($86,000.00)"] },
+    { name = "Buttcon Limited", status = "compliant", old = "$48,364,000.00", basis = "including", prices = ["$48,364,000.00", "($150,000.00)"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/September_15/Reports/10_Wilson_Yard_-Infrastructure_Work_for_Signals_and_Miscella.pdf?rev=bfce1bc0a7754e47826aeea3bf4feb64&hash=92D986F3F10826315D32E24979A9F8A9"
+sha256 = "1de9cebd8000c5b9c150d93a74ea5f1e1d3bd6c910896e6f28e059f69d93ee62"
+pages = [6, 7]
+title = "Wilson Yard Infrastructure Work for Signals and Miscellaneous Site Services"
+reference = "AW60-2"
+# The footnote specifies additional amounts for Sanscon and credits for Black & McDonald and Corebuild.
+lots = ["Base bid", "Option 1 – Forklift rental", "Option 2 – Double-wide construction trailer", "Option 3 – Installation facilities trailer", "Option 4 – Sprung structure", "Option 5 – Two construction management trailers"]
+headers = ["Total Bid Price", "Specified Option 1", "Specified Option 2", "Specified Option 3", "Specified Option 4", "Specified Option 5"]
+bids = [
+    { name = "Sanscon Construction Ltd.", status = "compliant", old = "$11,973,145.92", basis = "including", prices = ["$11,973,145.92", "$96,050.00", "$90,400.00", "$169,500.00", "$169,500.00", "$90,400.00"] },
+    { name = "Black & McDonald Ltd.", status = "compliant", old = "$12,664,565.40", prices = ["$12,664,565.40", "$67,800.00 credit", "$107,350.00 credit", "$62,150.00 credit", "$42,940.00 credit", "$81,360.00 credit"] },
+    { name = "Corebuild Construction", status = "compliant", old = "$13,718,822.00", prices = ["$13,718,822.00", "$135,600.00 credit", "$282,500.00 credit", "$28,250.00 credit", "$28,250.00 credit", "$113,000.00 credit"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/July-14/14_PA_Russell_Carhouse_Track_and_Yard_Overhaul.pdf?rev=494408ba889e4db4a19944f49503113a&hash=A67BF554A9CB0A2B7B6671F9D2AF7838"
+sha256 = "c45fdcd72db1d273550f4b0f88b37faf2594b73518f51755f3ade4ce3ffd2e9f"
+pages = [5]
+title = "Russell Carhouse – Track and Yard Overhaul"
+reference = "D60-23"
+lots = ["Base bid", "Specified option – Interior tracks overhead conversion"]
+headers = ["Bid Price (inclusive of taxes)", "Specified Option (inclusive of taxes)"]
+bids = [
+    { name = "Duron Ontario Ltd.", status = "compliant", old = "$42,691,400.00", basis = "including", prices = ["$39,808,781.30", "$2,882,618.70"] },
+    { name = "Sanscon Construction Ltd.", status = "compliant", old = "$44,873,413.11", basis = "including", prices = ["$41,224,078.11", "$3,649,335.00"] },
+    { name = "EllisDon Civil Ltd.", status = "compliant", old = "$51,087,413.00", basis = "including", prices = ["$46,658,378.00", "$4,429,035.00"] },
+    { name = "Maystar General Contractors Inc.", status = "not_stated", old = "$55,093,150.00", basis = "including", prices = ["$48,539,150.00", "$6,554,000.00"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/February-10/Reports/16_Procurement_Authorization_Supply_of_Special_Trackwork_for_up_to_a_Five_Year_Term.pdf?rev=8845bea4137a4b5385fe4deecfc477c0&hash=6817380C402BCA2668B16079133CAF61"
+sha256 = "77a1d29c984d1396e9f4081ecc1a612978ddd89679d97bca71e029a212cc61c8"
+pages = [8]
+title = "Supply of Special Trackwork for up to a Five-Year Term"
+# Both offers are USD. The negotiated offer supersedes the original.
+lots = ["Original offer – Subway full turnout supply", "Original offer – Maintenance and operations manual", "Original offer – Subway retrofit switch kit supply", "Original offer – Frog refurbishment", "Negotiated offer – Subway full turnout supply", "Negotiated offer – Maintenance and operations manual", "Negotiated offer – Subway retrofit switch kit supply", "Negotiated offer – Frog refurbishment"]
+headers = ["Bid Price (USD) (Original offer)", "Bid Price (USD) (Original offer)", "Bid Price (USD) (Original offer)", "Bid Price (USD) (Original offer)", "Bid Price (USD) (Negotiated offer)", "Bid Price (USD) (Negotiated offer)", "Bid Price (USD) (Negotiated offer)", "Bid Price (USD) (Negotiated offer)"]
+stages = ["Original offer", "Original offer", "Original offer", "Original offer", "Negotiated offer", "Negotiated offer", "Negotiated offer", "Negotiated offer"]
+bids = [
+    { name = "London Trackwork Inc.", status = "non_compliant" },
+    { name = "Nortrak", status = "compliant", old = "$24,926,508.41 USD", prices = ["$19,412,592.05 USD", "$96,153.96 USD", "$4,720,730.94 USD", "$1,601,736.58 USD", "$18,622,197.73 USD", "$96,153.96 USD", "$4,616,450.02 USD", "$1,591,706.70 USD"] },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2023/July-12/13_PA_Supply_of_Cummins_Factory_Remanufactured_Engines.pdf?rev=54acddd49d8d435d861b7faf911472a9&hash=81A203B5A3FB62BCEE7C3782CC12805A"
+sha256 = "4ef40489825da6dbebd4bafd444fe66c661eaaa1199dc010397e5b63851d1925"
+pages = [7]
+title = "Supply of 153 Cummins factory-remanufactured engines for TTC Nova 12-metre (40-foot) buses"
+lots = ["153 engines", "Refundable core charges for 153 engines"]
+headers = ["Total Quoted Value for 153 Engines (including HST) (A)", "Core Charges for 153 Engines (including HST) (B)"]
+bids = [
+    { name = "City View Bus Sales and Service Ltd.", status = "compliant", old = "$10,833,102.41", basis = "including", prices = ["$9,589,418.19", "$1,243,684.22"] },
+    { name = "Tokmakjian Inc. dba TOK Performance", status = "compliant", old = "$11,185,006.17", basis = "including", prices = ["$9,941,321.96", "$1,243,684.22"] },
+    { name = "Mississauga Bus, Coach & Truck Repairs Inc.", status = "non_compliant" },
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2023/February-28/12_Procurement_Authorization_Supply_of_88_Cargo_Vans_for_Non_Revenue_Fle.pdf?rev=49478f765bff4a40a8735be037cb47ae&hash=AD53303CCEBED9178AF21A81894EE1BC"
+sha256 = "819a1680d32ec02975b8286a61556a21f29e1ad7d70f30dac044afb98ba3e8fb"
+pages = [7]
+title = "Supply of 88 Cargo Vans for Non-Revenue Fleet"
+lots = ["Configuration 1 (11 vans)", "Configuration 2 (20 vans)", "Configuration 3 (15 vans)", "Configuration 4 (39 vans)", "Configuration 5 (3 vans)"]
+headers = ["Total evaluated bid price (including HST)", "Total evaluated bid price (including HST)", "Total evaluated bid price (including HST)", "Total evaluated bid price (including HST)", "Total evaluated bid price (including HST)"]
+bids = [
+    { name = "2281610 ONT INC O/A Ford Downtown/Lincoln Downtown (Downtown Automotive)", status = "compliant", old = "$7,017,997.15", basis = "including", prices = ["$817,694.69", "$1,564,186.21", "$1,179,130.50", "$3,199,637.60", "$257,348.15"] },
+    { name = "East Court Metro Ford Lincoln Sales Ltd. (East Court)", status = "compliant", old = "$8,026,962.60", basis = "including", prices = ["$944,079.43", "$1,789,600.96", "$1,356,969.82", "$3,646,863.27", "$289,449.12"] },
+]

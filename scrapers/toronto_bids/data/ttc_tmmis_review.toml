@@ -1,0 +1,210 @@
+# Staff report and cached claims checked against TTC decisions and supporting tables.
+# Awards give one-based contract slot, supplier and amount. Bids belong to the first slot.
+# Empty strings denote absent references or amounts. Recap handling is in ttc_tmmis_review.py.
+
+[252205]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-252205.pdf"
+sha256 = "d9c1dd8583e3fd57a39d4c50c10614db05338a5768faa891c1c07feba3cb41e3"
+item = "2025.TTC1.8"
+date = "2025-01-27"
+references = ["GR1-59"]
+awards = [[1, "Maystar General Contractors Inc.", "$15,029,000.00"]]
+bids = [
+    ["Maystar General Contractors Inc.", "$15,029,000.00", "compliant"],
+    ["Struct-Con Construction Limited", "$16,935,942.80", "compliant"],
+    ["Sanscon Construction Limited", "$32,205,000.00", "compliant"],
+]
+
+[252232]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-252232.pdf"
+sha256 = "c321f6be7866b3ae0e9dcb3327887073d4218ef38fe16038cd83df9912007d69"
+item = "2025.TTC1.7"
+date = "2025-01-27"
+references = ["W45-8"]
+awards = [[1, "Maystar General Contractors Inc.", "$25,690,748.88"]]
+bids = [
+    ["Maystar General Contractors Inc.", "$25,690,748.88", "compliant"],
+    ["J.J. McGuire General Contractors Inc.", "$26,236,146.32", "compliant"],
+    ["EllisDon Civil Ltd.", "$36,710.407.18", "compliant"],
+    ["2220742 Ontario Ltd o/a Bronte Construction", "$23,481,180.30", "non_compliant"],
+]
+
+[253276]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-253276.pdf"
+sha256 = "b2c7df99e72ade53c409481f27ff552f1c3e3c0442ed489c8326d15b7cd0d809"
+item = "2025.TTC2.3"
+date = "2025-02-24"
+references = [""]
+awards = [[1, "Damera Bus Sales Canada Corporation", "$5,550,252.50"]]
+bids = [
+    ["Damera Bus Sales Canada Corp (Damera)", "", "compliant"],
+    ["City View Bus Sales & Service Limited (CityView)", "", "non_compliant"],
+    ["Overland Custom Coach (2007) Inc. / Woodall Nicholson Group (Overland)", "", "withdrawn"],
+]
+
+[253278]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-253278.pdf"
+sha256 = "885eb97f0b3d0d232483b946f8c90d95c470daa41e1d1ecff733c681d579a4f8"
+item = "2025.TTC2.4"
+date = "2025-02-24"
+references = ["C82PB24097", ""]
+awards = [
+    [1, "Kenaidan Murphy Joint Venture", "$154,600,000.00"],
+    [2, "Blake, Cassels & Graydon LLP", "$1,695,000"],
+]
+bids = [
+    ["EllisDon-Barnard Joint Venture (EBJV)", "", "not_stated"],
+    ["Kenaidan Murphy Joint Venture (KMJV)", "", "not_stated"],
+]
+
+[253379]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-253379.pdf"
+sha256 = "907cb9ec6283b1033e747b7d014181e534a073c4b0b42a9eb3e47a3dfba89fa3"
+references = [""]
+awards = [[1, "Kenaidan Murphy Joint Venture", ""]]
+
+[254393]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254393.pdf"
+sha256 = "81e5d409fa34c9a548b0e62736c0347ac4d97eb471bde9c23fb47fe44ed32136"
+item = "2025.TTC3.16"
+date = "2025-04-16"
+references = [""]
+awards = [[1, "Deloitte Inc.", "$20.256 million"]]
+bids = [
+    ["Birlasoft", "", "non_compliant"],
+    ["Deloitte Inc.", "", "compliant"],
+    ["Infosys Public Services", "", "non_compliant"],
+    ["PricewaterhouseCoopers LLP", "", "non_compliant"],
+]
+
+[254395]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254395.pdf"
+sha256 = "157a419d17d668c29af42b8df888e5e43dbafa5dc0edfdfcd2520fb2d443316e"
+item = "2025.TTC3.17"
+date = "2025-04-16"
+references = [""]
+awards = [
+    [1, "Petro-Canada Lubricants Inc.", "$4,135,195"],
+    [1, "Brenntag Canada Inc.", "$116,166"],
+    [1, "Falcon Eyes Logistics Inc.", "$234,166"],
+]
+bids = [
+    ["Petro-Canada Lubricants Inc.", "$4,135,195", "compliant"],
+    ["Brenntag Canada Inc.", "$116,166", "compliant"],
+    ["Falcon Eyes Logistics Inc.", "$234,166", "compliant"],
+    ["Ashcon International Inc.", "", "not_stated"],
+    ["MacEwen Petroleum Inc.", "", "not_stated"],
+    ["Safety-Kleen Canada Inc.", "", "not_stated"],
+    ["Sentinel Lubricants Inc.", "", "not_stated"],
+    ["Canadian Tire Corporation Limited (PartSource)", "", "not_stated"],
+    ["Catalys Lubricants (9104941 Canada Inc.)", "", "not_stated"],
+    ["Forsythe Lubrication Associates Ltd.", "", "not_stated"],
+    ["City View Bus Sales & Service Ltd.", "", "not_stated"],
+    ["WestPier Marine & Industrial Supply Incorporated", "", "not_stated"],
+    ["Hamilton Discount Auto Parts & Supplies Inc.", "", "not_stated"],
+]
+
+[254414]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254414.pdf"
+sha256 = "92f9313a3f87fcac6e1069db0928d4d5f39d41884fbe8f06c296a7ebe1091412"
+item = "2025.TTC3.18"
+date = "2025-04-16"
+references = [""]
+awards = [[1, "Ultra Clear Engine Fluids Inc.", "$2,657,000"]]
+bids = [
+    ["Ultra Clear Engine Fluids Inc.", "$2,657,000", "compliant"],
+    ["Safety-Kleen Canada Inc.", "", "not_stated"],
+    ["Univar Solutions Canada", "", "non_compliant"],
+]
+
+[254419]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254419.pdf"
+sha256 = "815539aa198148218e129f47c9fd4be85b6d2c457b9fadb9c3d8fe338d699241"
+item = "2025.TTC3.8"
+date = "2025-04-16"
+references = [""]
+awards = [[1, "AtkinsRéalis Operations & Maintenance Inc.", "$4,365,384.70"]]
+
+[254422]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254422.pdf"
+sha256 = "8fdf1b62ecd4dbd0c5acff9a0eb0414f7b0fd3b3ab5a041beb35af844b581ffe"
+references = ["GR1-59"]
+awards = [[1, "Maystar General Contractors Inc.", "$15.029M"]]
+
+[254430]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254430.pdf"
+sha256 = "785b1c52b5ca9eddbce35abf99d8171b2ae51fa106f01c3a26653179bcd39e58"
+references = [""]
+awards = [[1, "Kenaidan Murphy Joint Venture (KMJV)", ""]]
+
+[256387]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-256387.pdf"
+sha256 = "65f890ae075392185014229ff396c98ed002a8059c1211398530ace5b07b1417"
+references = [""]
+awards = [[1, "Kenaidan Murphy Joint Venture (KMJV)", ""]]
+
+[257192]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-257192.pdf"
+sha256 = "d2b4e54bc2894fd4280eac89c0e7151381c19b674f5c89f41dcbd5552dbe10fe"
+references = ["J35-13"]
+awards = [[1, "Clearway Construction Inc.", "$28,667,286.40"]]
+
+[257222]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-257222.pdf"
+sha256 = "68764d3c41e1ce502ad8e5205f4d92e3578a643c7e3689274014f99220eea9a7"
+references = [""]
+awards = [[1, "Creative Carriage", "$27,911,335"]]
+
+[258222]
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-258222.pdf"
+sha256 = "6627c6f5b16d34578d1132b439a8ef9953a485ed0979da3e821aa6709066d173"
+item = "2025.TTC8.8"
+date = "2025-09-10"
+references = ["", "", "", "", "", ""]
+awards = [
+    [1, "The Uniform Experts", "$1,345,000"],
+    [2, "The Uniform Experts", "$9,978,000"],
+    [3, "Mark’s Work Warehouse", "$228,000"],
+    [4, "Mark’s Work Warehouse", "$4,854,000"],
+    [5, "Seven remaining companies", "$163,000"],
+    [6, "Seven remaining companies", "$2,554,000"],
+]
+
+[260684]
+confidential = true
+url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-260684.pdf"
+sha256 = "d9f4e01d6bdf73c2ee2e1bc716bbfd193add91cb63d4d81afc09ab52726758d9"
+references = ["R01AD25638"]
+awards = [[1, "adtrackmedia Canada LP", ""]]
+bids = [["adtrackmedia Canada LP", "", "not_stated"]]
+
+[264670]
+url = "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-264670.pdf"
+sha256 = "81bf9dda368556ab37f2ca70c6e3344850542b774e82157430e04a73e8a32453"
+references = ["J35-13"]
+awards = [[1, "Clearway Construction Inc.", ""]]
+
+[285843]
+url = "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-285843.pdf"
+sha256 = "f7101f58cef26516ac3cbf632ef307534365185866984071df6a19cc82983a5b"
+item = "2026.TTC14.11"
+date = "2026-04-16"
+references = [""]
+awards = [[1, "Innovations in Transportation (INIT) Inc.", "$10,599,874.60"]]
+bids = [
+    ["Element Fleet Management.", "", "not_stated"],
+    ["Innovations in Transportation (INIT) Inc.", "", "compliant"],
+    ["Left Turn Advancement (LTA).", "", "not_stated"],
+]
+
+[287280]
+url = "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-287280.pdf"
+sha256 = "203a65674cc7b17035b5220b944369d9aea8d8bb36d643575483bf47f1353594"
+references = ["", "S85-45", "S40-14", "", ""]
+awards = [
+    [1, "Blake, Cassels & Graydon LLP (Blakes)", "$1.695 million"],
+    [2, "AECOM Canada Ltd.", ""],
+    [3, "Clearway Construction Inc.", ""],
+    [4, "Toronto Hydro Electric System Limited", ""],
+    [5, "Kenaidan Murphy Joint Venture (KMJV)", "$154,600,000.00"],
+]

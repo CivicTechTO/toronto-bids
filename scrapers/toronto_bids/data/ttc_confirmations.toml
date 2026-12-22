@@ -1,0 +1,1078 @@
+# Reviewed TTC decisions and contract histories. Unqualified dollar amounts are Canadian.
+# The first evidence entry identifies the approval or independent confirmation used as the award source.
+# When no exact decision day was established, award_date stays empty. Bidder aliases follow award order.
+
+# A blank award amount leaves both stored amounts null. An optional third field identifies the approved lot.
+# Mixed-currency amounts retain both printed figures together, with no numeric CAD amount.
+
+[[items]]
+# The resolution excludes a $375,000 amendment allowance from the base award. The subsequent directive confirms the base amount.
+reference = "SH-00-Z01"
+report = "2001/May-14/Other/Sheppard_Subway_Supp.pdf?rev=e663b21e2dbd465696ce6035c7e862fc&hash=BEFEF1834032F55858E9CFAC7BB73799"
+sha256 = "b7ce17ea2d1f7a85ee5706e17716c99129ccc43fbe2bf5812ae50439ed1f08e5"
+award_date = "2001-05-14"
+awards = [["Royal Laser Tech Corporation", "$4,370,000"]]
+bidders = ["Royal Laser"]
+review = "17a42c1826845393a441b05a2007535c9e1f7e921763aab334c43da4ab05e2ad"
+
+[[items.evidence]]
+page = "2001/board-meetings-may-14"
+archive = "0df066e4786eb4c826dadfe84e7bbe5cffbc805e0787551adfa63a19694b9fc2"
+meeting_date = "2001-05-14"
+heading = "3. Procurement Authorization Sheppard Subway Supply/Installation of Fare Collection Equipment Contract SH-00-Z01"
+paragraphs = 5
+
+[[items.evidence]]
+pdf = "2001/August-29/Other/Easier_Access_Phase_1.pdf?rev=c01b4b769ebe4930afead90c206c8c3c&hash=F084800F5B1CA1042BF4B0ED78DFD2A2"
+kind = "ttc_archive_document"
+sha256 = "916c6866d256ea2e90b66c51323efab625632451cd77fe04b34aa0a4fee246fa"
+pages = "3"
+
+[[items]]
+# The $694,000 pre-authorized allowance covers later changes and claims.
+reference = "SH-00-C6"
+report = "2001/July-18/Other/Sheppard_Subway_Stru.pdf?rev=3c4deccdf80146509754c8f86a2bd0dc&hash=7584E0273498424D230ABDF4CAAFF988"
+sha256 = "3ad53f41e4c9722aca7e79a38fdeee3a1679e56c995668ba0c694576ba997772"
+award_date = "2001-07-18"
+awards = [["Grascan Construction Ltd.", "$3,470,000"]]
+review = "f646b07858da7ef357f187c1ffab6f4723a7cf7c1c5aab9fdd47a9fac1ecb7a8"
+
+[[items.evidence]]
+page = "2001/board-meetings-jul-18"
+archive = "1d04a2cf59d4f593739aeae1d8de0a0e7d56ed20c6ac0caf2a8b0cc03606214a"
+meeting_date = "2001-07-18"
+heading = "6. Procurement Authorization Sheppard Subway Structure Finishing - Contract SH-00-C6"
+paragraphs = 4
+
+[[items]]
+# The Commission approved an increase to change B3-9-3 for AIM. Keep the original award amount and leave the approval day unset.
+reference = "B3-9"
+report = "2002/August-28/Other/Notice_Of_Award_Of_P.pdf?rev=aa0f8a99d2344a2d9c719ec6bf03ae75&hash=F33990B7B8A6478FBCE9112C35EE116B"
+sha256 = "7db0482c32a7d2041cb8808f97034f0cf3ce93b4af12129312c38d04650b2af9"
+awards = [["Aim Waste Management Inc.", "$1,094,999.92"]]
+review = "65e78d5e0354e6d037e2081ac4088497c78c5f127e96e3cd777f445482edf02a"
+
+[[items.evidence]]
+page = "2003/board-meetings-jan-24"
+archive = "728d7d3ad3685417ddb912db6ab0cc79f94a9eb17eff3d184addd53992857e0e"
+meeting_date = "2003-01-24"
+heading = "5. Procurement Authorization Soil Remediation at Cangel and Lansdowne Garage Contract B3-9 Contract Change B3-9-3"
+paragraphs = 3
+change = true
+
+[[items.evidence]]
+page = "2002/board-meetings-aug-28"
+archive = "fe011b15acebd445aa90fc65192942cee9d66e5eabdf2c703c6b97015588445e"
+meeting_date = "2002-08-28"
+heading = "18. Notice of Award of Procurement Authorization Soil Remediation at Cangel and Lansdowne Garage Contract B3-9"
+paragraphs = 3
+
+[[items]]
+# Two approved changes identify the contractor and executed contract. Only the original delegated notice gives the base amount.
+reference = "X1-4"
+report = "2005/July-13/Other/Notice_Of_Award_Of_P.pdf?rev=b36dcaa7828e4983b59051a379e1b104&sc_lang=en&hash=711D20867B118718B648E4226A6884EB"
+sha256 = "2cc8cf401a86e7f30d7280d267589f4c4b8bb56e1b157589f138bee77a337ab2"
+awards = [["Torcom Construction Inc.", "$3,751,000.00"]]
+review = "8b53fec5092516682011ee8a6a745e2f33479297d5c335e3fdc8824fb99dd7db"
+
+[[items.evidence]]
+page = "2005/board-meetings-dec-16"
+archive = "3eb12c9faeef21d2f7bd20a1092c4572df25908d049b613b518618653ed17429"
+meeting_date = "2005-12-16"
+heading = "4. Procurement Authorization Mount Dennis Bus Garage Contract X1-4 – Site Services and Building Foundations Change Directive X1-4-25"
+paragraphs = 2
+change = true
+
+[[items.evidence]]
+page = "2006/board-meetings-apr-19"
+archive = "5e3be115899fa9f230798b245dc4717fbbe1076a6277427ca71fa51e9c006ba7"
+meeting_date = "2006-04-19"
+heading = "5. Procurement Authorization Mount Dennis Bus Garage Contract X1-4 – Site Services and Building Foundations Change Directive X1-4-26"
+paragraphs = 3
+change = true
+
+[[items.evidence]]
+page = "2005/board-meetings-jul-13"
+archive = "5d5dd999b9fb9af35088b4306cfe70acd553d2f78feb7ef22e8d0aef928512c1"
+meeting_date = "2005-07-13"
+heading = "26. Notice of Award of Procurement Authorization Mount Dennis Bus Garage Site Services and Foundations Contract X1-4"
+paragraphs = 3
+
+[[items]]
+# The first $7M release sits within the five-year ceiling confirmed by both subsequent work plans.
+reference = "G85-211"
+report = "2006/January-25/Other/Procurement_Authoriz.pdf?rev=03bb60895fba4c30a50fc55d64236773&hash=C50973B4F87EBDBBA2FC08173D1B76F2"
+sha256 = "c7c0c4961504040126e7902a6c5b924b6c49b0ec47453910943e6748acbe8e11"
+award_date = "2006-01-25"
+awards = [["Delcan Corporation, Hatch Mott MacDonald Ltd. and UMA Engineering Ltd. Joint Venture", "$35,000,000"]]
+review = "672460cdf15b8cdc93cd033b6b6e9a382c60e6bf165e15345ea09dde47306f8a"
+
+[[items.evidence]]
+page = "2006/board-meetings-jan-25"
+archive = "f3face9347b370c619b8fdec1f98d7b57e9e558f65951614d7408289eb60a3a2"
+meeting_date = "2006-01-25"
+heading = "9. Procurement Authorization Project Management Contract G85-211"
+paragraphs = 5
+
+[[items.evidence]]
+pdf = "2008/January-23/Other/Project_Management_G.pdf"
+kind = "ttc_archive_document"
+sha256 = "022ebf459c314985bad6f5946e7bcdb0a40f88241bc62b5ea26665b9347976ae"
+pages = "2"
+
+[[items.evidence]]
+pdf = "2009/February-18/Reports/Project_Management_C.pdf"
+kind = "ttc_archive_document"
+sha256 = "2bbc2897c7f34bbbe07403a1c1720ff288fad7ca18854d734d709ea4588908de"
+pages = "2"
+
+[[items]]
+# Keep the Midwest USD order and its approximate conversion together as text.
+report = "2006/May-17/Other/Purchase_Of_Lift-U_P.pdf?rev=63ff406df9914db6ad078d4ef2ea039e&hash=6E81B493C41E9B471CD0C1C2F1C49B7C"
+sha256 = "5541ebdb615b346e0427d757ba4ffb742c5d66177acf8ac24da24a263e73fb14"
+award_date = "2006-05-17"
+awards = [
+    ["Midwest Bus Corporation", "$202,000 USD (approximately $235,000 CAD)"],
+    ["Orion Bus Industries Limited", "$147,000"],
+]
+review = "52dd6fbbf8b48ef0b151c1d6c5e11586b87ab8e154b2262749b823a7551766e2"
+
+[[items.evidence]]
+page = "2006/board-meetings-may-17"
+archive = "4c756aecf5d68201995b77c12e25eacbb0feca203cc453df7c457dd0d833880c"
+meeting_date = "2006-05-17"
+heading = "20. Purchase of Lift-U Parts"
+paragraphs = 5
+
+[[items]]
+# Only the new contract. Thorncrest received an increase on its existing order.
+report = "2006/June-21/Other/Purchase_Of_Ford_Par.pdf?rev=4d34f6c7b0094101bc23752efe7cd586&hash=3F8AA8B17D3F7A4D24EC0E616EC95B22"
+sha256 = "d171b1c1fc533f173ca0b0b0f571abb1c090f2bafee85c1bb4c13971a96c4443"
+award_date = "2006-06-21"
+awards = [["Donway Ford Sales Limited", "$286,000"]]
+review = "bb50b611a4a89dae9c7924ed8ad3f4c31162ce64825817218c789a7f9e9de027"
+
+[[items.evidence]]
+page = "2006/board-meetings-jun-21"
+archive = "85874026c2169ace40765433f8719c2fe87057ab79d0b30bd32fdef975cec622"
+meeting_date = "2006-06-21"
+heading = "23. Purchase of Ford Parts"
+paragraphs = 5
+
+[[items]]
+# Only the new contract. Orion and Fort Garry received increases on existing orders.
+report = "2006/July-19/Other/Purchase_Of_Rockwell.pdf?rev=1dbbf50c19e749b88d3e3d4d15e8f15b&hash=5EB6A067B39E1F5B9AB62608D412240B"
+sha256 = "f84fa1487f2e253889edf477b0c911207afb0456e49425468ea9c9b86661e577"
+award_date = "2006-07-19"
+awards = [["New Flyer Industries Canada ULC", "$17,000"]]
+review = "9ec7088b060259254190f0a92952c14655df359994eb0dfd272f38a058819d57"
+
+[[items.evidence]]
+page = "2006/board-meetings-jul-19"
+archive = "70bf3bf305e405b5de83b336bccda46d2f4a129435a005073d7df20def37dae7"
+meeting_date = "2006-07-19"
+heading = "21. Purchase of Rockwell Meritor Brake Parts"
+paragraphs = 6
+
+[[items]]
+# The renewal confirms all five recipients. The original notice gives separate initial limits subject to later reallocation.
+report = "2006/December-13/Other/Notice_of_Award_Supp.pdf?rev=cdedaf0b29784256a105d2bacd5c02ba&hash=B1CEF189561E82660DFFEBBF2E0E5C17"
+sha256 = "e9432e24e4b56380c53f8cc811581ee036fc3c077068197c77906776163495c3"
+awards = [
+    ["Mark’s Work Wearhouse", "$600,000"],
+    ["HBC Custom Solutions", "$500,000"],
+    ["Mister Safety Shoes Inc.", "$400,000"],
+    ["Work Authority By ISECO", "$300,000"],
+    ["Gordon Contract", "$200,000"],
+]
+review = "f13b4ab926478daf229508e6af5f653526adb287534f7f8cf8536a47f59f5474"
+
+[[items.evidence]]
+pdf = "2008/November-26/Reports/Supply_of_Maintenanc.pdf?rev=a84821c6d2534c839970f81dce5cfc64&hash=2DFDC3CD0A2719D631A169E0B8CCEB80"
+kind = "ttc_archive_document"
+sha256 = "8d283111e9d5668d91be504c259531fed307a8a1fd62d15e95b1ee117829ce11"
+pages = "2"
+
+[[items.evidence]]
+page = "2006/board-meetings-dec-13"
+archive = "46f7c6af5b5c049e117e18e61717bffa9aedff06da6183bb2d252ae813c4930e"
+meeting_date = "2006-12-13"
+heading = "24. Notice of Award – Procurement: Authorization - Supply of Maintenance Work Clothing"
+paragraphs = 7
+
+[[items]]
+# Penn’s order includes a USD amount and a CAD equivalent. The approval shares a paragraph with the next heading.
+report = "2007/April-18/Other/Supply_Of_Steel_Whee.pdf?rev=4e223bea69e5412d89f860cf0a3dba96&hash=B2CC3F65721D938DAA1C1475597DBCD7"
+sha256 = "8d2beb9a4802497b8c0cb55ce1a50a8b94133555832818327617216f0dfe47bd"
+award_date = "2007-04-18"
+awards = [
+    ["TSS Incorporated", "$4,992,000"],
+    ["Penn Machine Company", "$504,000 USD ($598,000 CAD)"],
+    ["ORX", "$305,000"],
+]
+review = "67f469b4f16f85254439e1cc94d7df6b2709d772a097ae0bb1050e5ee4300ff7"
+
+[[items.evidence]]
+page = "2007/board-meetings-apr-18"
+archive = "2fc9a2ec33441f748d597f7d7ad5e7cabb04a49823cbeb8c9300c98f0355dc67"
+meeting_date = "2007-04-18"
+heading = "h) Procurement Authorization – Supply of Steel Wheels"
+paragraphs = 4
+
+[[items]]
+# ZF is printed as AF. The minutes spell DaimlerChrysler’s name with “North American” and the report has “North America”.
+report = "2007/April-18/Other/Supply_Of_Bearings_A.pdf?rev=1563de29371a4afcadac8a637c9e635b&hash=BC915E9DE6C3BCFFEEC85A398CB8DCA1"
+sha256 = "c881664d32d9d771c87bb696f9d9d9bdf88fa9f813de9b009efdbe6ca8ba1ee2"
+award_date = "2007-04-18"
+awards = [
+    ["Canadian Bearings Limited", "$3,950,000"],
+    ["Reliable Bearings Company Limited", "$2,608,000"],
+    ["Motion Industries (Canada) Incorporated", "$549,000"],
+    ["ZF Friedrichshafen AF", "€218,000 (EURO) or $334,000 (CAD)"],
+    ["British Auto Supply Company Limited", "$294,000"],
+    ["DaimlerChrysler Commercial Buses North America Limited", "$293,000"],
+    ["Fort Garry Industries Limited", "$235,000"],
+    ["Elreg Distributors Limited", "$75,000"],
+    ["Mohawk Manufacturing & Supply Company", "$33,000"],
+]
+bidders = [
+    "CANADIAN BEARINGS LTD.",
+    "RELIABLE BEARING COMPANY LTD.",
+    "MOTION INDUSTRIES CANADA INC.",
+    "ZF FRIEDRICHSHAFEN AF",
+    "BRITISH AUTO SUPPLY COMPANY LTD.",
+    "DAIMLERCHRYSLER COMMERCIAL BUSES NORTH AMERICA LTD.",
+    "FORT GARRY INDUSTRIES",
+    "ELREG DISTRIBUTORS LTD.",
+    "MOHAWK MFG. & SUPPLY COMPANY",
+]
+review = "3d85b367d9b8db46403a0cf8594c45224c533e00becf2835b0fa015ae3c36487"
+
+[[items.evidence]]
+page = "2007/board-meetings-apr-18"
+archive = "2fc9a2ec33441f748d597f7d7ad5e7cabb04a49823cbeb8c9300c98f0355dc67"
+meeting_date = "2007-04-18"
+heading = "j) Procurement Authorization – Supply of Bearings and Seals"
+paragraphs = 4
+
+[[items]]
+# Only the approved Guillevin amount in the December ledger. The reporting month supplies no precise award date.
+report = "2007/December-6/Other/Supply_of_Electric_J.pdf?rev=561c3af5090044f2b3d3d37e738663a7&hash=5E0C28330CE04DD9BB9E8F5547FB5825"
+sha256 = "28f66d92c343712cd27ba48ac1d2a71dfaba57ab542e649631f90bc0dfab7417"
+awards = [["Guillevin International Company", "$272,000"]]
+review = "7a87514368044884ad74250957d1b67e3d612bd01a244f9cb9d8ce71862fd197"
+
+[[items.evidence]]
+pdf = "2008/February-27/Other/Summary_of_Authorize.pdf?rev=fd94a5c5d8dd451882aff4cd61dcfc4c&hash=3AB722014FCBC632F924F821CD2AA953"
+kind = "ttc_archive_document"
+sha256 = "8558ff95924c61d76d4b861538790151e3962c62680642b84a7e2f6be1e3d044"
+pages = "1-2"
+
+[[items]]
+# Only the approved MCI amount in the December ledger. The reporting month supplies no precise award date.
+report = "2007/December-6/Other/Supply_of_Various_Bu.pdf?rev=5a18ca3baa4845d18c02693c2303f6ef&hash=F85DC7E52FDC3D816E6C8A3A2AAE0148"
+sha256 = "42913c0e5b080619f9058f288deee5256c2c57fc245b3127961f2fc0cdb8cd8a"
+awards = [["MCI Service Parts, Incorporated", "$247,000"]]
+review = "dac583d365f32b9533e6c309d2364ec2f243c5960bdce437c668e5375f5bc6ce"
+
+[[items.evidence]]
+pdf = "2008/February-27/Other/Summary_of_Authorize.pdf?rev=fd94a5c5d8dd451882aff4cd61dcfc4c&hash=3AB722014FCBC632F924F821CD2AA953"
+kind = "ttc_archive_document"
+sha256 = "8558ff95924c61d76d4b861538790151e3962c62680642b84a7e2f6be1e3d044"
+pages = "1-2"
+
+[[items]]
+# The July 2009 change notice and April 2011 contract table give the actual original amount. April 27 delegated authority.
+reference = "P31PV08752"
+report = "2009/April-27/Reports/Radio_Based_ATC_for_.pdf"
+sha256 = "f1af1ebb5898893ebb08bcdd152f9b46221a901e4928782e1591da9d3eb30553"
+award_date = "2009-05-01"
+awards = [["Alstom Transportation Information and Security Inc.", "$52,056,498.59"]]
+review = "2de26cc072e5478bc81844f152907ec6959cc5b097e27553ab9586be28586b37"
+
+[[items.evidence]]
+pdf = "2009/July-9/Other/Notice_of_Award_-_PA.pdf"
+kind = "ttc_archive_document"
+sha256 = "9100277e231f512b9eaac49fc72118fbf06c527c14a2ccf3284db1e6a32237a7"
+pages = "1-2"
+
+[[items.evidence]]
+pdf = "2011/April-6/Reports/Procurement_Auth_Ame.pdf?rev=0c28025dc5994aba9feb0d4ef2a3e999&hash=EA7923ED41D4CA650FA6D107E9FFB764"
+kind = "ttc_archive_document"
+sha256 = "959029df538f8317a84b1133f79cf034e27dd9e6233d85b367c989e1cf4ce0cb"
+pages = "1-2"
+
+[[items.evidence]]
+pdf = "2021/December-8/5_Automatic_Train_Control_Lessons_Learned_and_Program_Update.pdf?rev=fc5521def78c419292db3148979f4529&hash=26924FAD58B28A31143E75435D2D2360"
+kind = "ttc_archive_report"
+sha256 = "94307cf936e394810460ae345693d6383e2fb9ff91f141ab87b6e2bc5d5ff7d6"
+pages = "3"
+
+[[items.evidence]]
+page = "2009/board-meetings-apr-27"
+archive = "2b7705174be3d31c44c3cef844231a222e5706b693b121c23d9b148ff35d98a6"
+meeting_date = "2009-04-27"
+heading = "c) Procurement Authorization - Design & Supply Radio Based Automatic Train Control for YUS Subway"
+paragraphs = 2
+
+[[items]]
+# Five bids for the Keele Trestle Bridge retrofit. The October summary confirms only the $1,644,000 purchase.
+reference = "BC5-2"
+report = "2009/October-29/Reports/Keele_Trestle_Bridge.pdf"
+sha256 = "f46ea5c557194b50e4366f1e9961f4431f5da83a181d7d003a6edd0407d275c0"
+awards = [["Torbridge Construction Ltd.", "$1,644,000.00"]]
+review = "d458888fa27771457c05dbabc697d0432c9dcd0fe33c1b9466306f4119b5c6f3"
+
+[[items.evidence]]
+pdf = "2009/December-16/Reports/Summary_of_Authorize.pdf?rev=32510ea964c04ad2bcf2236520c3b744&hash=1C6D17C12B683F5107244AAB1497B3E3"
+kind = "ttc_archive_document"
+sha256 = "71b69b610f113936f4c656afbd90d1944f50d4b123e420daba4d8de2bd02804a"
+pages = "1, 3"
+
+[[items]]
+# The two contract histories agree on the original award and differ on the day. Exclude later changes.
+reference = "A35-25"
+report = "2010/December-15/Reports/Notice_of_Award_TYSS.pdf?rev=dec138be0cea4322bfa63cdfd456a400&hash=07FD39F47984F2E671C8296E1649B8B0"
+sha256 = "a6c16083a39071fffa6c443134db8ffa5da24d70978a744202039d1f32124f00"
+awards = [["Aecon Buildings, a Division of Aecon Construction Group Inc.", "$279,078,688.00"]]
+review = "776bf672326ef866f8853b08a3d8cbacd5014cec063612f1d3d0c33a648ae6af"
+
+[[items.evidence]]
+pdf = "2019/December_12/Reports/5_Toronto-York_Spadina_Subway_Downsview_Park_Station.pdf?rev=a8d684b8de4c49a1971c7d3466a26971&hash=3B4C3BE2F57DEA859D3318796F19B0E5"
+kind = "ttc_archive_report"
+sha256 = "d49f4be39a14b53ab12c59a1b408200dd443926a1f8b23de51279dced8a9506d"
+pages = "1-2"
+
+[[items.evidence]]
+pdf = "2015/July-29/Reports/Notice-Claim_Settlement-Contract_A35-25.pdf?rev=b9a34192df7146f1ad29b9e49bcc8e26&hash=EB27A7626801806ED63D7A89CAD42E1E"
+kind = "ttc_archive_report"
+sha256 = "827908c75ed1f8c7572f3fec0d5345cff04e8f385bc7ea1b49fd2d83526d1ae9"
+pages = "1-2"
+
+[[items]]
+# The contract history confirms the award after the condition in the December vote. HST included.
+reference = "U2-7"
+report = "2010/December-15/Reports/Union_Station_New_Pl.pdf?rev=e97df93eb3484f9393002383c834402a&hash=577F2B21D5692B37EAB6E917CF2CDA17"
+sha256 = "b45755b32000e3fd00e3ffb3fd46f654f139b3a50919e8313917d610209532cb"
+award_date = "2011-01-16"
+awards = [["EllisDon Corporation", "$161,550,000"]]
+review = "470254ec802688e1e674814901836d949395d15724ed510e919c94805fa4b31a"
+
+[[items.evidence]]
+pdf = "2017/September-5/6_Contract_U2-7_Union_Station_Second_Platform_Claim.pdf?rev=fe81110282fd4aba959238487d3822e0&hash=9B2893FFD58B154B0AED4EE8350B7FEE"
+kind = "ttc_archive_report"
+sha256 = "a10939ffad175acbfb45591bda8bdf3240a5089bb9b6fa7367e2333caf5027d9"
+pages = "1-2"
+
+[[items.evidence]]
+pdf = "2013/September-25/Reports/Notice_of_Award_Unio.pdf?rev=8f2fe7689b1c49ba8fbd24e4d58adf62&hash=BC9B6BF42B4EFD5CC671380D9864E8B3"
+kind = "ttc_archive_document"
+sha256 = "e58b3de5ebe0cbf90c53210fe1141e8b97857644565ec81fbc48f25b055fffbf"
+pages = "1"
+
+[[items]]
+# The amendment separates the original amount from prior changes and proposed change 57.
+reference = "A27-1"
+report = "2011/May-11/Reports/Toronto-York_Spadina.pdf?rev=10be2443c00345d9b7517f88141cab76&hash=FD036A6ED8FEAB6F854BF78FBE16CEB7"
+sha256 = "b0e633b4fcb840658eb9884383604e60b1bf2105588ec5bc5c8fd74f2f3ca2d6"
+awards = [["BONDFIELD CONSTRUCTION COMPANY LIMITED", "$125,630,118.00"]]
+review = "63ea773532d4a11b59538912f382cfac89a8b3edbe2b6bd1d78a2582513d46d4"
+
+[[items.evidence]]
+pdf = "2012/December-19/Reports/Notice_of_Award_-_Pr.pdf?rev=928f947bb86c4a0cb11e6b31d9a79190&hash=CC3DF040955841E2FDF972DCC9F48957"
+kind = "ttc_archive_document"
+sha256 = "56263bed3dd3fad3d05b2dddd9de6b478802723ddcf929c042d64c68b09f3852"
+pages = "2-3"
+
+[[items.evidence]]
+pdf = "2017/June-15/3_Additional_Mitigation_Measures_at_Finch_West_Station_A27_1.pdf?rev=514ab7444d9e42bea7dcce28fa8e1e3b&hash=85952050B42804BB79EE44506F8E4138"
+kind = "ttc_archive_report"
+sha256 = "8c19d990cf70bcad7806b09d8cd2a8cba9e922b34fa2f30e24867555144632d0"
+pages = "1-2"
+
+[[items.evidence]]
+pdf = "2012/October-24/Supplementary_Reports/TYSSE_Schedule_Statu.pdf?rev=85bd5d19641d4c44983b2449f755f218&hash=56AA99BB55AE95269997006BC5231639"
+kind = "ttc_archive_document"
+sha256 = "072b0d7f23765ea9364c8610bdc5c8e5cebe59f526248be9c8a95d74b7e0f076"
+pages = "3"
+
+[[items]]
+# The original amount in the notice and later settlement history agree. Preserve the malformed bid separately.
+reference = "A31-1"
+report = "2011/October-19/Reports/TYSSE_Steeles_West_S.pdf?rev=540f96e0527b4c488b46d7c215e387a4&hash=1405332DEB505F517011EBCF34AD3D8E"
+sha256 = "5fb268dc8507e538f0c5cc31bd32406b5d9c315c70d761f218eb3668d591ca2f"
+awards = [["Walsh Construction Company Canada", "$165,925,000.00"]]
+review = "5ded19b81c9db8632b36db23d75c5114e7861e21a6b43d2659f642a030f9530a"
+
+[[items.evidence]]
+pdf = "2016/April-27/Reports/5_TYSSE_PAA-_Contract_A31-1_Steeles_West_Station_Settlement_.pdf?rev=d47a5c0a62464ef0a49f5dde776c8127&hash=14412B85AF7CA929312CEAF80EE068E6"
+kind = "ttc_archive_report"
+sha256 = "aaae8fd437f9a6d1d962025aa47e1b625f1bc27d87c61a5206ca224051b3a354"
+pages = "1-2"
+
+[[items.evidence]]
+pdf = "2012/October-24/Supplementary_Reports/TYSSE_Schedule_Statu.pdf?rev=85bd5d19641d4c44983b2449f755f218&hash=56AA99BB55AE95269997006BC5231639"
+kind = "ttc_archive_document"
+sha256 = "072b0d7f23765ea9364c8610bdc5c8e5cebe59f526248be9c8a95d74b7e0f076"
+pages = "3"
+
+[[items]]
+# C32PM12729 covered 27 buses at first. Exclude the $677,255 allowance and later 126 buses.
+report = "2012/September-27/Reports/Notice_of_Award_-_Pr5.pdf?rev=06ad1d01db574432a261ef0d85222948&hash=EB96243A2F3D13410DF542C4F7336164"
+sha256 = "7758c72bda2e4723a14d631e524fe913e6b371d8eb1fbb588badff2a860f02ca"
+awards = [["Nova Bus, a Division of Volvo Group Canada Inc.", "$24,392,745.00"]]
+review = "f363f93e463a9451078e2b810b717b2add3e0f709ef115cbfc74d30d4d773c77"
+
+[[items.evidence]]
+pdf = "2013/March-27/Reports/Procurement_Authoriz2.pdf?rev=195dc809883f428889fc63c148ab5fa7&hash=2FCBE392930845723F4F839258707FD1"
+kind = "ttc_archive_document"
+sha256 = "53b2cfc5ed351da3de55bd2efbb9e3109a45f8afba3c8cfa8bf31a231e1d6be8"
+pages = "1-2"
+
+[[items.evidence]]
+pdf = "2012/October-24/Minutes/Minutes_-_September_.pdf?rev=231274f65778465bb171254c08aaf873"
+kind = "ttc_archive_minutes"
+sha256 = "0456158061d629bb2358bf6f7dddafd8d357245abd780c915a583770d1018a51"
+pages = "10"
+
+[[items.evidence]]
+pdf = "2013/May-24/Reports/DRAFT_CONSOLIDATED_F.pdf?rev=8295c9abed244bc5be6ec1a9630dab4f&hash=710F46418CA2FE4CC462F368BDFF3330"
+kind = "ttc_archive_document"
+sha256 = "5dae4133625f35567aa3ab0cc30ea519a93c5099658423e1035fe7d71cbe107b"
+pages = "39"
+
+[[items.evidence]]
+pdf = "2017/June-15/14_Draft_Consolidated_Financial_Statements_of_TTC_for_Year_E.pdf?rev=2157ac7bc3a54174b2c589ab4aac921f&hash=6789963E471AED997F69086952F48089"
+kind = "ttc_archive_report"
+sha256 = "8738b15b27758455d7264cb37a6501717cacb3672791fc1d55e93ffb72b04e14"
+pages = "43"
+
+[[items]]
+# The notice explicitly gives the delegated date and amount including taxes. The July review confirms work on this contract.
+reference = "W45-11"
+report = "2019/January_10/12_Notice_of_Award_Making_Runnymede_Station_Accessible.pdf?rev=af777609633e464c9f9b800f1adf60c6&hash=C502D4DF2B0F0980CBBEDAFB184D3634"
+sha256 = "11a546fddba2288a3019613eeea386c9c2eb9e578230f238c25c5f2c5857dde4"
+award_date = "2018-09-27"
+awards = [["Duron Ontario Ltd.", "$13,991,660.00"]]
+bidders = ["Duron Ontario Ltd.*"]
+review = "374644119fd69f16a77a1e6edcde6d8b447aa7f81de224f63ca0fedd0d3f5277"
+
+[[items.evidence]]
+pdf = "2019/July_10/Reports/6_Russell_Carhouse_LFLRV_Sand_Silo_and_Delivery_System.pdf?rev=8b85e167457b43fda213dd424c3e25e2&hash=57E30FCDE96FCB93FE6A30A78B34B8BE"
+kind = "ttc_board"
+sha256 = "5d5f234f94772d55e91d0601c9c7b0088608b77227a312acb93f844a83e71bb4"
+pages = "3"
+
+[[items]]
+# The vote names both recipients but approves one combined $261,000.00 limit.
+report = "2000/December-13/Procurement-Matters/Purchase_Of_Brake_Drums.pdf?rev=c0b80cf59e6f48b6a9e549f7c6a8a22f&hash=A3DBD60FBFA79523D67D307671A03528"
+sha256 = "2fdcf5ef04dacba8186ba6f1bd9861f29c7b0060f660f5f93f86afa287ab2086"
+award_date = "2000-12-13"
+awards = [["Neopart", ""], ["MCI Service Parts Co.", ""]]
+bidders = ["Neopart", "MCI Service Parts"]
+review = "e6a167859323858727b7e93c47512c65ecb509ca6d171e4cae4e01bd5a9cf278"
+
+[[items.evidence]]
+page = "2000/board-meetings-dec-13"
+archive = "ce88a1619d9104e51906a83b2257fdceeee6e3618ad0559e8d1f611213a5a417"
+meeting_date = "2000-12-13"
+heading = "11. Purchase of Brake Drums"
+paragraphs = 3
+
+[[items]]
+# The equipment price excludes taxes, freight and brokerage. The full spending authorization was higher.
+report = "2007/February-27/Other/Supply_Of_Operator_K.pdf?rev=a08746e54a684289a8afadec912f195d&hash=F96318274DD4461E96A509C75DEECEAC"
+sha256 = "47f406a10e1f04334d1b65e777da483e46ae31cb3417fcbc231f063092d65481"
+award_date = "2007-02-27"
+awards = [["Electronic Keyboards Inc.", "$255,600 U.S. ($295,729 CAD) excluding applicable taxes"]]
+review = "1496903e3e080060cbcb571741e8594a8c830e93e954db024791cb2bc21bb021"
+
+[[items.evidence]]
+page = "2007/board-meetings-feb-27"
+archive = "e70a9df8d7fac8b6c38e71a453eaa96ff601da064ea08f08f45b6e8bd29ea480"
+meeting_date = "2007-02-27"
+heading = "q) Procurement Authorization – Supply of Operator Keypads for the Surface Vehicle Automated Stop Announcement System"
+paragraphs = 6
+
+[[items]]
+# The expenditure report confirms the prior art contract. Its $498,104 glass order belongs to NGI.
+report = "2008/February-27/Other/Union_Subway_Station.pdf?rev=9c79afa09de6489ea740785a3aba466f&hash=8B0069087644CE1FD4E360D67B37E302"
+sha256 = "96c70f2f115a4b5e79d6d16661b4beff9461c9b9f030955cb249323140035a5c"
+awards = [["Stuart M. Reid", ""]]
+review = "a190022180d4261cf878a33f23179057ffc3c6d59faa8e60684f3cab568b5848"
+
+[[items.evidence]]
+pdf = "2011/July-6/Reports/Summary_of_AE_100000.pdf?rev=7b9eb2b5506d40bdb1efd3ae547d7d10&hash=EB6CAFA294E1501849D0D4352A1ACFC0"
+kind = "ttc_archive_document"
+sha256 = "634194e3dd0959ac647acf1844dec6b13891c9ed11b0c7cacfc57ee3a70eb1db"
+pages = "5–6"
+
+[[items.evidence]]
+pdf = "2008/March-26/Minutes/MinutesFebruary27.pdf?rev=d8943afa1e6b4ef5b7652c1afad480b2"
+kind = "ttc_archive_minutes"
+sha256 = "a8323451d55d7fc6268c20bdabe025483e47ab93f73f81281734a46762ae9481"
+pages = "8"
+
+[[items]]
+# Clause A authorizes the base contract. Clause B authorizes a separate $4,000,000 amendment.
+reference = "U85-12"
+report = "2009/August-26/Supplementary_Reports/Consultant_Design_Se.pdf?rev=12ee0fe641fc41e19e94a937e482a449&hash=C99B80881973F48A675986B9E8E65522"
+sha256 = "90c0fa8a1d763bf75a015ee4115db00bcf41f9674a19f58f2d4d9f1116c1eef7"
+award_date = "2009-08-26"
+awards = [["Hatch Mott MacDonald Ltd.", "$7,000,000"]]
+review = "a6a30cc24eb1951a12b0e9bfa5e0dcee082cd21595f5788efb84ae9c3b1264c7"
+
+[[items.evidence]]
+page = "2009/board-meetings-aug-26"
+archive = "8762512f91e87fd4493bc7a34c1da18611c40700ad03d22a8cc29f6786e90be1"
+meeting_date = "2009-08-26"
+heading = "A. The award of a contract in the upset limit amount of $7,000,000 to Hatch Mott MacDonald Ltd. for the Contract U85-12"
+paragraphs = 6
+
+[[items]]
+# The 2016 history confirms all three participants awarded contracts. TTC expenses were estimates.
+reference = "9105-10-7033"
+report = "2011/June-8/Reports/PA_Benefit_Plan_Carr.pdf?rev=4de3df2c2e36467294937f6a4f7e0562&hash=DCBCEAF1CBB14911E5095CBB1F119569"
+sha256 = "23bc07e32bed78c2ced902665cec6b3e9bb49d93fc44bce5caa2bacd81836303"
+award_date = "2011-06-08"
+awards = [["The Manufacturers Life Assurance Company (Manulife)", ""]]
+bidders = ["Manulife"]
+review = "6c2d54a683cee60b183dee5cb8432970bf7d2a08f279a456879eac6702898339"
+
+[[items.evidence]]
+page = "2011/board-meetings-jun-8"
+archive = "debe1c6d19b5cd82600342a44200c76e468e3aceff049ad522aa7f58a8406675"
+meeting_date = "2011-06-08"
+heading = "a) Procurement Authorization – Benefit Plan Carrier for Provision of Employee and Pensioner Benefits"
+paragraphs = 7
+
+[[items.evidence]]
+pdf = "2016/July-11/Reports/14_PA_Benefit-_Plan_Carrier_-for_Provision_of_Employee_and_P.pdf?rev=cdc0cb564d644241860bc9affa1a3410&hash=C6A8374911B33F2A68F9B0DA56026CA1"
+kind = "ttc_archive_report"
+sha256 = "3988708b94fe42ec94519c4954dc61a78ade70852f50be73179b724e0f171217"
+pages = "3–4"
+
+[[items]]
+# The Board voted for 325 buses. The original price covered 440. Use the vote date, before contract award.
+reference = "P32PL17757"
+report = "2017/September-5/9_PA_Purchase_440_Low_Floor_Clean_Diesel_Buses.pdf?rev=5c0f757b610c493399d1aa0eeedbfe86&hash=2DDEF8F2B6764280399B5F7C14D11234"
+sha256 = "b3f192ade7100b74c361902dafe9fe28ed2a77214ff80c2afed3227f161a564e"
+award_date = "2017-09-05"
+awards = [["Nova Bus, a Division of Volvo Group Canada Inc.", "", "325 low floor clean diesel buses"]]
+review = "5967bc20b75bee8efe63efbdc138c74270c47cb65b0bfc8275cb9527b8ad483a"
+
+[[items.evidence]]
+pdf = "2017/September-5/9_PA_440_Low_Floor_Clean_Diesel_Buses_Decision.pdf?rev=e3e5805a16074ab2810ed59ec9cd356b&hash=EFCAEE3E7267F18EE1FB8123C37164F2"
+kind = "ttc_archive_decision"
+sha256 = "f2dc2dd136c5359b6f1cc787825a7b6fe9dd0bdf69cf1fad2063015866fcb7a3"
+pages = "1"
+
+[[items.evidence]]
+pdf = "2020/February_25/Reports/7_TTC_Green_Bus_Program_Update.pdf?rev=0009ff98db8f44e6b0b5ec6c6bf14218&hash=6FF40BB255ADBA2C26AD05138AAEAC5D"
+kind = "ttc_archive_report"
+sha256 = "28f5ca78e3bc9585061e3acd4eb6a41a1e9595d1e9c5dd3a8cd583effc1e98e5"
+pages = "3"
+
+[[items.evidence]]
+pdf = "2018/June-12/11_Draft_Consolidated_Financial_Statements_of_TTC_for_Year_E.pdf?rev=104e52e027ae49b5bbee96415f2876e5&hash=50F1F141AD716FC9F09DC3688B2A4595"
+kind = "ttc_archive_report"
+sha256 = "2f111de57666abb87b0406353f5dcb0589273f5fc830e85277d6433b0fc6798c"
+pages = "44"
+
+[[items]]
+# The prototype had already been awarded. Both proposed production orders remained conditional.
+report = "2006/October-25/Other/Supply_Of_GPS_Units_.pdf?rev=9b6e6db5821747d88e60a3f4f3554ea0&hash=04446A2BA1081662DDBD018449206B62"
+sha256 = "1d7cb893e7f79aeecf54a825d1822d092b8d3a09091e0a7e91179880a9cec64a"
+awards = [["Strategic Mapping Inc.", "", "one prototype GPS unit"]]
+review = "01ee82c711bac2856a3289f4dc6b0c235a4a0e62072e15b53396c552a9046d13"
+
+[[items.evidence]]
+page = "2006/board-meetings-dec-13"
+archive = "46f7c6af5b5c049e117e18e61717bffa9aedff06da6183bb2d252ae813c4930e"
+meeting_date = "2006-12-13"
+heading = "14. Purchase Order Amendment – Supply of GPS Units for the Surface Vehicle Automated Stop Announcement System"
+paragraphs = 3
+change = true
+
+[[items.evidence]]
+page = "2006/board-meetings-oct-25"
+archive = "cebdfc9b0fc22e3ba9bfa8958e557190174f54e1ad5c11dc44939ff2899f6823"
+meeting_date = "2006-10-25"
+heading = "It is recommended that the Commission approve the issuance of a purchase order to Strategic Mapping Inc."
+paragraphs = 2
+
+[[items]]
+# February's bidding strategy gives no price. Meeting 1957 approved the March
+# negotiated amount. The later Leslie Barns history separates WM1-1 from ABYS1-1.
+reference = "ABYS1-1"
+report = "2013/February-25/Reports/Leslie_Barnes__Lesli.pdf?rev=6c6adb9fe0ff4218ae89802ada0bd37c&hash=6F63E62756602CE08703983F4FB7C692"
+sha256 = "8d3f7b80846f4bc79156c280750f9778a5d5f1e21e30a085ff4dcd568e252164"
+award_date = "2013-03-27"
+awards = [["Pomerleau Inc.", "$104,727,250.54"]]
+bidders = ["Pomerleau"]
+review = "2f15bf545238e71b4df9d826a37f025d73ec3844d87fc28f8a780c729770bcc5"
+
+[[items.evidence]]
+pdf = "2013/March-27/Minutes/1956M-February_25__2.pdf?rev=def528eb9eec4494b743f2127c641a1e"
+kind = "ttc_archive_minutes"
+sha256 = "12eb37274879d6d4ccf663f3b2dba9f786813b9b4a2af20516c53e0eac169370"
+pages = "1, 6"
+
+[[items.evidence]]
+pdf = "2013/March-27/Reports/Procurement_Authoriz3.pdf?rev=eceb4c1707094933be2eadd6e0603e49&hash=16B0DF04D14D1FFC3E243D170822FCEB"
+kind = "ttc_archive_document"
+sha256 = "416d78f88a776c2079d3748e88dfcc38ac6b625c55e7e6ade20fe3fa4caf5b45"
+pages = "1–2"
+
+[[items.evidence]]
+pdf = "2018/February-15/18_Leslie_Barns_Project_Update.pdf?rev=18606c677026405d80391b9372f3547f&hash=FC5EB8A3B26A0CD96803EE7F99EF4599"
+kind = "ttc_archive_report"
+sha256 = "1c338d5edfa9cd6ae31963f8feb5de7e7807db5be69845977a2522cefd32b1b7"
+pages = "2–3"
+
+[[items]]
+# A45-10 already has a MERX award. Preserve both raw names and dates and update only the existing TTC heading.
+report = "2019/January_10/13_Notice_of_Award_Making_Wilson_Station_Accessible.pdf?rev=79d207c53dbb42d08605e709ecd4f023&hash=F4CA2A41DBE58A57DD7F4CBDE277E882"
+sha256 = "507da259c3af9ab907c5a19e43ffec67e3ce92c472e497d9680ebdd0c12e01b9"
+reference = "A45-10"
+award_date = "2018-09-27"
+awards = [["EllisDon Civil Ltd.", "$13,413,896.65"]]
+review = "2e49dd4848f738275da8cd2203ea3c0c3c697cf109bf3c736275a56af3dcff58"
+
+[[items.evidence]]
+# TTC Form 9 confirms the contractor and performance, not the amount or approval date.
+certificate = "https://canada.constructconnect.com/dcn/certificate-attachments/19308--2021-02-16_20-47-48A45-10-Certificate-of-Substantial-Performance-Form-9-Construction-Act.pdf"
+sha256 = "40b187e3567e57a88e4d631b23d4ab5011ef022fa91cf38685b18438256c4a79"
+contractor = "EllisDon Civil Ltd."
+performance = "2020-12-18"
+signed = "2021-02-16"
+
+[items.linked]
+portal = "https://www.merx.com/ttc/torontotransitcommission/solicitations/T11PF18870-A45-10-EASIER-ACCESS-PHASE-III-WILSON-STATION/0000123180"
+award = "https://www.merx.com/public/solicitations/817801567/abstract/award"
+bids = "https://www.merx.com/public/solicitations/817801567/abstract/bid-results"
+supplier = "EllisDon Corporation"
+date = "2018-09-28"
+notice = [1, "The purpose of this report is to inform the Board of the award of contract A45-10, Wilson Station Easier Access Phase III to EllisDon Civil Ltd. in the amount of $13,413,896.65 inclusive of all taxes, on the basis of lowest total bid price. The subject contract award was approved on September 27, 2018 by way of delegated authority to the Chair, Vice-Chair and CEO in accordance with the provisions set out in the TTC’s Authorization for Expenditures and Other Commitments Policy."]
+# TTC name, MERX name and common price, in ascending order.
+offers = [
+  ["EllisDon Civil Ltd.*", "EllisDon Corporation", "$13,413,896.65"],
+  ["J.J. McGuire General Contractors Inc.", "J.J. McGuire General Contractors Inc.", "$13,769,717.83"],
+  ["Maystar General Contractors Inc.", "Maystar General Contractors Inc.", "$14,464,000.00"],
+]
+
+[[items]]
+# M1-89. The TTC notice records delegated approval, with no exact day.
+# The public completion certificate prints M189. Its dates describe performance and publication.
+report = "2008/September-18/Reports/Notice_of_Award_of_P.pdf"
+sha256 = "56ad2f26bb46353d0677fa8ba839f6bc2b3232d9df87de279bf52976377e5775"
+reference = "M1-89"
+awards = [["Aplus General Contractors Corp.", "$778,000.00"]]
+review = "d4ce1942ec5545ce4fb6cc3de6ec61014e0280b359665299ab7f8381a5b00df1"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/230AAC46-EF06-4FDA-A250-763F590C6917"
+sha256 = "f011e587e6c60274190690c97319e2b6e3c5dc661d020f31e079ae2cfd83073f"
+title = "Patten Building Structural Rehabilitation"
+description = "Contract M189: Patten Building - Structural Rehabilitation"
+performance = "2010-03-31"
+signed = "2010-04-26"
+published = "2010-05-05"
+notice = [1, "It is recommended that the Commission receive the notice of award of Chair Giambrone, Vice-Chair Mihevc and the Chief General Manager authorizing the award of the tender submitted by Aplus General Contractors Corp. (Aplus) in the amount of $778,000.00 for Contract M1-89, Patten Building – Structural Rehabilitation."]
+
+# Nine delegated awards. Each completion certificate names the contract number
+# in its description or the identification of premises. No approval date is supplied.
+
+[[items]]
+report = "2001/July-18/Other/Notice_Of_Award__Law.pdf?rev=db5d1427592a4350a11860d508035182&hash=5817C4FF52A1B978FC675C8E528AA29F"
+sha256 = "ee8e9cd193ba119ab974e1cf4da8c0bd3a78b67e87b405156b0a7517f0be30f6"
+reference = "A13-4"
+awards = [["Land Construction Company Ltd.", "$594,400.00"]]
+review = "81057420c3ca2bc8b8b6e41b1553665543130c4ff383686304542b18ee1db0ec"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/E3924E96-526B-46C7-AB92-3967B29B2D57"
+sha256 = "022b884a7ecf4e8d67cd03ded4bc86fa8c833333a8256a51db9cf505410f226f"
+title = "Lawrence West Bus Transfer Facility - Structure Rehabilitation"
+description = "Contract A13-4 Lawrence West Structural Pavement Rehabilitation"
+performance = "2002-02-08"
+published = "2002-02-18"
+notice = [1, "It is recommended that the Commission receive the notice of award of the Chair, Vice- Chair and Chief General Manager to authorize acceptance of the tender submitted by Land Construction Company Ltd. in the amount of $594,400.00, for Contract A13-4 – Lawrence West Bus Transfer Facility – Structure Rehabilitation."]
+
+[[items]]
+report = "2001/November-28/Other/Notice_Of_Award__Tra.pdf?rev=efcc9c1c176f4b98b061248f1049468f&hash=2F9389F938D6BB84FE2D71DE7F2EC845"
+sha256 = "fb85c6b8812c9d6d61561b5726356333c0a2c89d63ef4ddcd046e4482a7d6df5"
+reference = "A17-14"
+awards = [["G.C. Romano Sons (Toronto) Limited", "$577,000.00"]]
+review = "02bac7d7ba868ef2c210ba37f56e60c6756ca7c08edc06894e97474548bd4f60"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/F2944965-56B9-49C0-A640-4A7E12FBCC05"
+sha256 = "9645f7d275fd3594efaeef1f646dff1e98cbc30eac736d8789bf8b8fbad90c2b"
+title = "Transit Road Retaining Walls - Structure Repairs"
+description = "Contract A17-14 Transit Road Retaining Wall - Structure Repair"
+contractor = "G.C. Romano Sons (Toronto) Limited."
+performance = "2002-07-19"
+signed = "2002-07-26"
+published = "2002-08-02"
+notice = [1, "It is recommended that the Commission receive the notice of award of the Chair, Commissioner Moscoe and the Chief General Manager to authorize acceptance of the tender submitted by G.C. Romano Sons (Toronto) Limited (Romano) in the amount of $577,000.00, for Contract A17-14 – Transit Road Retaining Walls – Structure Repairs."]
+
+[[items]]
+report = "2002/August-28/Other/Notice_Of_Award_Of_P2.pdf?rev=322b176ce38c43fda8b6d8d986f2ee43&hash=7A681296F1F8400424A4BD9B9CC34C88"
+sha256 = "433d359a6eb04137a1299ea816ef723e3a129ef21be0fd9ee819246d8a925806"
+reference = "S5-30"
+awards = [["Jeviso Contracting Ltd.", "$1,198,910.80"]]
+review = "4ba8c9ffa61b3777c21aeaec016ec55400903c37ccb570733dbe598b3d8d2d83"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/07E7F443-0138-4BCC-ABCB-F422B7F566B4"
+sha256 = "b6392a3775239eace803c9c96b9a73e710ea5a4489beb9d18b261e0259b2f7f7"
+title = "Davisville Station - Carhouse Side Platform Slab Rehabilitation"
+description = "Contract S5-30 - Davisville Station - Carhouse Side The Contract consisted of platform rehabilitation"
+performance = "2004-01-09"
+signed = "2004-01-09"
+published = "2004-01-14"
+notice = [1, "It is recommended that the Commission receive the notice of award of Chair Disero, Commissioner Kelly and the Chief General Manager to authorize acceptance of the tender submitted by Jeviso Contracting Ltd. (Jeviso) in the amount of $1,198,910.80, for Contract S5-30 – Davisville Station – Carhouse Side Platform Slab Rehabilitation."]
+
+[[items]]
+report = "2002/August-28/Other/Notice_Of_Award_Srt_.pdf?rev=358572e36a844534aaf3827d5f74a318&hash=8624554BA0D5CA5CEA3451EDAF28BF23"
+sha256 = "af9cc523934583913524882bd16d0c1e340acae100cbefe31f29916692d04455"
+reference = "J35-7"
+awards = [["Bridgecon Construction Ltd.", "$4,398,562.03"]]
+review = "42f09b41e808a68b9380b414788a0fc57b17ea7a85e4e258f3d17568a5ddc9c1"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/1C4F40AE-096A-400B-A9D1-2372E7073D83"
+sha256 = "947ec95a2497056378dede08806da4530f09d00c8789093b462391705d329d48"
+title = "SRT Elevated Structures - Superstructure Rehabilitation Contract J35-7"
+description = "Contract J35-7 SRT Elevated Structures - Superstructure Rehabilitation"
+performance = "2004-10-15"
+signed = "2004-10-27"
+published = "2004-11-01"
+notice = [1, "It is recommended that the Commission receive the notice of award of Chair Disero, Commissioner Moscoe and the Chief General Manager to authorize acceptance of the tender submitted by Bridgecon Construction Ltd. in the amount of $4,398,562.03 for Contract J35-7 – SRT Elevated Structures - Superstructure Rehabilitation."]
+
+[[items]]
+report = "2002/September-30/Other/Notice_Of_Award_Of_P1.pdf?rev=e0bd969d139f4a2aacb1ec144411633e&hash=2D08BBC7D83EACBB79E47C4280AE21A0"
+sha256 = "5b6cd018e5c39efe1d2f946f327951fbb7b9ecdc16fd8d478cd5b0ab0b4de75f"
+reference = "D8-13"
+awards = [["Torbridge Construction Ltd.", "$339,500.00"]]
+review = "79fd5a7ab5ea07fd9eba5e09c54ad8d4c01edcb9f280a46e6010257b2f0532e5"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/8B853140-69E8-4D54-965E-939B1C505E06"
+sha256 = "cd6cdfc5c01e247c73ef58e20e7890a278f1d901635ab0e9213621f7d91780a8"
+title = "Coxwell Station – Structural Paving Rehabilitation"
+description = "Coxwell Station - Structure Paving Rehabilitation"
+premises = "Contract D8-13: Structure Paving Rehabilitation @ Coxwell Station"
+contractor = "Torbridge Construction Limited"
+performance = "2002-12-20"
+signed = "2002-12-20"
+published = "2002-12-30"
+notice = [1, "It is recommended that the Commission receive the notice of award of Chair Disero, Commissioner Ashton and the Chief General Manager to authorize acceptance of the tender submitted by Torbridge Construction Ltd. in the amount of $339,500.00, for Contract D8-13 – Coxwell Station – Structural Paving Rehabilitation."]
+
+[[items]]
+report = "2003/August-27/Other/Notice_Of_Award_Of_P.pdf?rev=ffd3c674074947769bfe94739f212304&hash=A839FDEC0446FA05877DC2646AF1E125"
+sha256 = "138552cb5ac1e3c420a113fd69a11f30061c214803f0c85a77480ebf496b9e58"
+reference = "B3-10"
+awards = [["Ross Clair a Division of R.O.M. Contractors Inc.", "$323,800.00"]]
+bidders = ["Ross Clair/Division of R.O.M. Contractors Inc."]
+review = "89f83b925ccbb86cb225ab0a6fff9471fbc8d8ccb532086d2d66b044d7550960"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/5D357D12-ABA8-4849-BE05-76883C869088"
+sha256 = "f2d5c8ba015abb5d5b9a9776ffb519c22bedca75a2ba49b5c5dd1e85c80e05f0"
+title = "Lansdowne Garage Demolition"
+description = "Lansdowne Bus Garage Demolition"
+premises = "Contract B3-10, Lansdowne Garage Demolition:"
+contractor = "Ross Clair"
+performance = "2003-11-25"
+signed = "2003-12-03"
+published = "2003-12-09"
+notice = [1, "It is recommended that the Commission receive the notice of award of Commissioners Kelly and Li Preti and the Chief General Manager to authorize acceptance of the tender submitted by Ross Clair a Division of R.O.M. Contractors Inc. (Ross Clair) in the amount of $323,800.00, for Contract B3-10 – Lansdowne Garage Demolition."]
+
+[[items]]
+report = "2004/November-17/Other/Notice_Of_Award_Of__.pdf?rev=ba8c6b24f6254c79b449e8accf763868&hash=DE51AE67E55D33B1289E16DE4FFCBD7F"
+sha256 = "4ce7f15277fb1568ab9d35506cd44bcfaeacd405447fe09ce1e345dd212ddedf"
+reference = "CONTRACT DC9-2"
+awards = [["Warren Bitulithic Limited", "$495,020.11"]]
+review = "be5effdd39b92ebcaf97f49c1c2934bd4e68bdf486537fdf716d92650d9cd0cd"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/9B23E375-B0CA-44EC-9F0A-483BAF6840E3"
+sha256 = "901e511cff73480cc5adf47d787a1303595d363e4884624a9a92969cd8902876"
+title = "Woodbine Beach Bus Loop - Lake Shore Blvd. East & Northern Dancer Blvd."
+description = "Contract DC9-2: Woodbine Beach Bus Loop"
+performance = "2005-06-28"
+signed = "2005-06-28"
+published = "2005-07-04"
+notice = [1, "It is recommended that the Commission receive the notice of award of the Chair, Vice-Chair and the Chief General Manager to authorize acceptance of the tender submitted by Warren Bitulithic Limited (Warren) in the amount of $495,020.11 for Contract DC9-2 – Woodbine Beach Bus Loop – Lake Shore Blvd. East & Northern Dancer Blvd."]
+
+[[items]]
+report = "2009/August-26/Reports/Pape_Station_Moderni.pdf"
+sha256 = "55223e74cc8cce228708fd394eddc5b1994c45804fdfb9332aa47e650cbfb39e"
+reference = "D5-18"
+awards = [["Struct-Con Construction Ltd.", "$19,704,314.00"]]
+review = "08ce398fb305cfee3cfcb9a9a42518abb35e1b35b3043bbae2bbd0a44443339a"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/CFFAB86B-CD6C-4773-84AD-000841AD667C"
+sha256 = "df7c9c0825535cd7df3c5b569858641b80946e56bc16ffccc3b513764d663248"
+title = "Pape Station Modernization"
+description = "D5-18, Pape Station Modernization"
+performance = "2014-04-30"
+signed = "2014-05-30"
+published = "2014-06-04"
+notice = [1, "It is recommended that the Commission receive the notice of award of Chair Giambrone, Vice-Chair Mihevc and the Chief General Manager awarding Contract D5-18, Pape Station Modernization, to Struct-Con Construction Ltd. in the amount of $19,704,314.00."]
+
+[[items]]
+report = "2012/January-31/Reports/TYSSE_Supply_Substat.pdf?rev=db8f1e61e7da44cab0becfa243d5c449&hash=F9918B258707E2625CABA00E420DF09A"
+sha256 = "74bf20555419e3572c8630d4ea929e20eef08be7f3119d8c668d129509e54d68"
+reference = "A75-22"
+awards = [["Powell Canada Inc.", "$23,243,097.00"]]
+review = "43f61732049824c40749a82fdd406b9d2a206efa417b6e342067e20f605beaf8"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/FBA02F35-1877-4402-8B6A-BA8128126B04"
+sha256 = "17708881b719212659be17a57ffc076141eeeed7c5d40da3a2a8caa5055c354a"
+title = "Toronto-York Spadina Subway Extension - Supply of Substation Traction Power Equipment, AC/DC Switchgear and Power Transformers"
+description = "Contract A7522: Supply of electrical power equipment for Stations and traction power equipment for Substations of TYSSE Project"
+heading = "Certificates and Notices"
+performance = "2016-07-15"
+signed = "2016-07-27"
+published = "2016-08-03"
+notice = [1, "It is recommended that the Commission receive the notice of award of Chair Stintz, Vice- Chair Milczyn and the Chief General Manager authorizing the award of a contract to Powell Canada Inc. in the amount of $23,243,097.00 for Contract A75-22, Supply of Substation Traction Power Equipment, AC/DC Switchgear and Power Transformers."]
+
+# Y60-6 was approved as amended, with an explicit bid review. A later
+# construction report identifies the winning contractor. The certificate
+# spells the name differently, so keep the two sources and names distinct.
+
+[[items]]
+report = "2012/June-29/Reports/Procurement_Authoriz.pdf?rev=6262a23daa46430d88601960fb463f46&hash=207DEC1D60A7CAE449D4E847D45F0104"
+sha256 = "81a4a140a58c19654752d2216dbfe27f8c658142be9624dea3afd2c1c7901398"
+reference = "Y60-6"
+awards = [["Walsh Construction Company Canada", "$24,364,691.62"]]
+review = "69191b1e368928d441f383ec22976488ccb78bf01cb8c1121867a08fc6b76c8f"
+
+[[items.evidence]]
+page = "2012/board-meetings-jun-29"
+archive = "ea3b733d14bc8fae25f177fe8448400c0878c980c86ea949c8f3be59e4e817c4"
+meeting_date = "2012-06-29"
+heading = "a) Procurement Authorization Fire Ventilation Upgrade – Lawrence Station Contract Y60-6"
+paragraphs = 5
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/4DE84769-5627-4D49-B084-70D541853BB3"
+sha256 = "b96668db8df379478c415c9dadb25c712b3d9099734cc9159a053594ebaee37f"
+title = "Fire Ventilation Upgrade – Lawrence Station"
+description = "Contract Y606: Lawrence Station - Fire Ventilation Upgrade"
+heading = "Certificates and Notices"
+contractor = "Walsh Canada Company Canada"
+performance = "2015-11-18"
+signed = "2015-11-27"
+published = "2015-12-03"
+notice = [1, "It is recommended that the Commission authorize the award of Contract Y60-6, Fire Ventilation Upgrade – Lawrence Station to Walsh Construction Company Canada in the amount of $24,364,691.62 inclusive of all taxes."]
+
+[[items.evidence]]
+article = "https://canada.constructconnect.com/dcn/news/infrastructure/2013/02/close-quarters-for-ttcs-lawrence-station-major-upgrades-dcn053963w"
+sha256 = "60c8e3f0cdf6f9404cff4a5369afcbf285ec240f6ffad1e6aed2622491d1ce21"
+published = "2013-02-11"
+subject = "Lawrence Station"
+work = "fire ventilation"
+
+# A35-26. The two histories and completion certificate establish the Canadian
+# contractor independently. The original three offers are a separate schedule.
+# No inference of common identity, assignment or precise day of award.
+
+[[items]]
+report = "2011/February-2/Reports/TYSSE_Highway_407_St.pdf?rev=efab224290444888b606809a03488e7a&hash=E596BB173C291225699B0908D012CEE7"
+sha256 = "ec03042f74b264c679f9119f612787fa0288b8186bcdfdfc77e9e1f9398963c1"
+reference = "A35-26"
+awards = [["OHL Construction Canada and Fomento de Construcciones y Contratas Canada Limited Partnership", "$404,387,479.00"]]
+review = "04211c86902b4f8d2adfb8751ab26159e61218c6ae03a68948f4e42a235818a6"
+
+[items.execution]
+posted_date = "2010-09-10"
+offers = [
+  ["Obrascon Huarte Lain, S.A. (OHL, SA) and FCC Construccion, S.A. Joint Venture", "$404,387,479.00"],
+  ["Dragados Canada Inc. and Ellis Don Civil Ltd., Joint Venture", "$409,870,000.00"],
+  ["Toronto Spadina Constructors", "$459,721,977.00"],
+]
+notice = [1, "It is recommended that the Commission receive the notice of award of Chair Stintz, Vice- Chair Milczyn and the Chief General Manager authorizing the award of a contract to Obrascon Huarte Lain, S.A. (OHL,SA) and FCC Construccion, S.A. Joint Venture, in the amount of $404,387,479.00 for Contract A35-26, Highway 407 Station and the Northern Tunnels."]
+
+[[items.evidence]]
+pdf = "2017/May-18/20_Toronto_York_Spadiana_Extension_Settlement_of_Claim_Highw.pdf?rev=5a3a7939808b45cc9c70f46b1dda35b8&hash=595D2731A088C20E7313B11A9C645EF2"
+kind = "ttc_archive_report"
+sha256 = "c1253cdf313004ccce8f703be1be46955a40ca0aac59a1b77967c080bd16f1f2"
+contractor = "OHL Construction Canada and Fomento de Construcciones y Contratas Canada Limited Partnership"
+notice = [1, "On February 02, 2011, OHL Construction Canada and Fomento de Construcciones y Contratas Canada Limited Partnership (OHL-FCC LP) was awarded the contract for the Toronto-York Spadina Subway Extension Highway 407 Station and The Northern Tunnels – Contract A35-26 in the amount of $404,387,479.00."]
+
+[[items.evidence]]
+pdf = "2017/December-11/22_TYSSE_Settlement_of_Claim_Hwy_407_Stn_and_North_Tunnels_A.pdf?rev=74a944afbe114943aabb610ce5f0339b&hash=8B365019F91C5F0BBE2DEB64487A19D1"
+kind = "ttc_archive_report"
+sha256 = "92420dd6511f6a29b711dcdaee0ab34b804508b6708baa05a5d3bd0536d935fe"
+contractor = "OHL Construction Canada, Inc. and Fomento de Construcciones y Contratas Canada Ltd Limited Partnership"
+notice = [1, "On February 2, 2011 OHL Construction Canada, Inc. and Fomento de Construcciones y Contratas Canada Ltd Limited Partnership (OHL/FCC) was awarded the contract for the Toronto-York Spadina Subway Extension Highway 407 Station and the Northern Tunnels – Contract A35-26, in the amount of $404,387,479.00."]
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/BA8D4C2F-01FF-42BE-A793-D255C4D4D373"
+sha256 = "a6d5edad3658d16623e4da181c64718ffd373b91d4a32cfb71e93def1d78db45"
+title = "Toronto-York Spadina Subway Extension Highway 407 Station and the Northern Tunnels"
+description = "Toronto York Spadina Subway Extension A35-26 Highway 407 Station and Northern Tunnels"
+heading = "Certificates and Notices"
+contractor = "OHL Construction Canada and Fomento de Construcciones y Contratas Canada Limited Partnership"
+performance = "2017-08-15"
+signed = "2017-08-22"
+published = "2017-09-06"
+
+# The next five records are explicit notices of delegated awards. The public
+# certificates omit the contract numbers. Check the sites, scope, contractor,
+# posting and meeting dates and competing calls before applying any of them.
+
+[[items]]
+report = "2001/October-31/Other/Notice_Of_Award_Isli.pdf?rev=3142de590ca340f39ce602854fd4798a&hash=AEC357AA1BE540D79E4265B4F7796BDA"
+sha256 = "790c366ed81cf9bb9b80041258c024b50252ad7eca6cf133d467e069751fdfd2"
+reference = "W4-9"
+awards = [["Bob Hendricksen Construction Ltd.", "$1,068,380.00"]]
+review = "0f53c46cc33583164208ff46281f28ae78dd8ad6b486cd9cd955f2ef8052af78"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/731AD606-38D6-487B-8E78-0BB36BB19587"
+sha256 = "f16d415db4185a0efaf63135c8541b4b38601995916f21ed5f8c82d902f208f7"
+title = "Islington & Eglinton West Bus Transfer Facility – Structure Repairs"
+description = "Bus transfer facility structural repairs"
+contractor = "Bob Hendricksen Construction Limited"
+performance = "2002-03-27"
+signed = "2002-04-04"
+published = "2002-04-10"
+notice = [1, "MEETING DATE: October 31, 2001 SUBJECT: Notice Of Award Of Procurement Authorization Islington & Eglinton West Bus Transfer Facility - Structure Repairs - Contract W4-9 RECOMMENDATION It is recommended that the Commission receive the notice of award of the Chair, Vice- Chair and Chief General Manager to authorize the acceptance of the tender including the specified option submitted by Bob Hendricksen Construction Ltd. in the amount of $1,068,380.00, for Contract W4-9 – Islington & Eglinton West Bus Transfer Facility – Structure Repairs."]
+
+[items.evidence.site]
+posted_date = "2001-08-14"
+meeting_date = "2001-10-31"
+terms = ["islington", "eglinton west", "bus transfer", "repairs"]
+premises = ["Islington Station", "Eglinton West Station"]
+
+[[items]]
+report = "2002/March-20/Other/Notice_Of_Award__Que.pdf?rev=ceca94e8603c44b5a345de17cd68a1f3&hash=931234FAE2FDED5105E82DF444CA5A9D"
+sha256 = "ec3f02353a1bae7d6be4a8772f7597e194cde100a8e7d7779c975fe70f976379"
+reference = "F35-3"
+awards = [["Torbridge Construction Ltd.", "$644,000.00"]]
+review = "745d019b8064817c1e5cf723f14a3dc44fd310dc4de967edd888b4a5f9f78ee4"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/A754AAD4-A3BB-48B3-93EF-DFD5D2F14C6A"
+sha256 = "a413801365e7334d2f32cf4f83b8290e76ca1b691ef4116bde3816db2ab980ef"
+title = "Queensway LRT - Rehabilitation of Bridge at Parkside Drive"
+description = "Queensway LRT Bridge - Structure Rehabilitation"
+contractor = "Torbridge Construction Limited"
+performance = "2002-08-12"
+signed = "2002-09-06"
+published = "2002-09-11"
+notice = [1, "MEETING DATE: March 20, 2002 SUBJECT: Notice Of Award Of Procurement Authorization Queensway Lrt - Rehabilitation Of Bridge At Parkside Drive – Contract F35-3 RECOMMENDATION It is recommended that the Commission receive the notice of award of the Chair, Vice- Chair and the Chief General Manager to authorize the acceptance of the tender submitted by Torbridge Construction Ltd. in the amount of $644,000.00, for Contract F35-3 – Queensway LRT Rehabilitation of Bridge at Parkside Drive."]
+
+[items.evidence.site]
+posted_date = "2002-01-09"
+meeting_date = "2002-03-20"
+terms = ["queensway", "lrt", "bridge", "parkside drive", "rehabilitation"]
+address = "Queensway LRT Bridge at Parkside Drive"
+
+[[items]]
+report = "2002/September-30/Other/Notice_Of_Award_Of_P.pdf?rev=9119b49d94ea476e8c32c6ac6c796801&hash=E3D1F3F5A5EE846E856307C33CA278DD"
+sha256 = "2d32e916ce5797f803901d8a30676c1dd16b5c7dcf64f318409c6adf38f3bf88"
+reference = "W2-2"
+awards = [["Anscon Contracting Inc.", "$456,000.00"]]
+review = "6128d2c024f83c3aa01c079c1cf281fcdd0118f94887992856333e64b23b2c68"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/FFB18403-340B-4DA6-8307-8B01D79A0916"
+sha256 = "e408407fe831f3de0c48640b2ffbd2b188470ffb7d6451c06a52ea80a15be1d0"
+title = "Jane Station Structural Paving Rehabilitation Contract W2-2"
+description = "Structural Paving Rehabilitation of Jane Station Bus Roadway."
+owner = "Toronto Transit Commission."
+performance = "2002-12-10"
+signed = "2002-12-11"
+published = "2002-12-18"
+notice = [1, "MEETING DATE: September 30, 2002 SUBJECT: Notice Of Award Of Procurement Authorization Jane Station Structural Paving Rehabilitation Contract W2-2 RECOMMENDATION It is recommended that the Commission receive the notice of award of Chair Disero, Commissioner Ashton and the Chief General Manager to authorize acceptance of the tender submitted by Anscon Contracting Inc. in the amount of $456,000.00, for Contract W2-2 – Jane Station – Structural Paving Rehabilitation."]
+
+[items.evidence.site]
+posted_date = "2002-07-24"
+meeting_date = "2002-09-30"
+terms = ["jane station", "structural paving", "rehabilitation"]
+address = "15 Jane St., Toronto, Ontario."
+
+[[items]]
+report = "2007/September-19/Other/Wilson_Garage_Bus_Pa.pdf?rev=687a2a5644374580a11cc7d33f749d5f&hash=E37B1954A0DD5BFD3B42F2E52330BDBD"
+sha256 = "5e7196e462056d94e3f172b6c0a53e29b6655c496b0ca06a4644e909c6136a3d"
+reference = "C1-26"
+awards = [["Dig-Con International Limited", "$1,053,756"]]
+bidders = ["Dig-Con International Ltd."]
+review = "b01a140a9b6d8a2731ee5c3297b4e0b1521d2aae6829e1d827c2d9b88011953e"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/1D61B0AC-1622-4703-B005-D3442A8CCC5C"
+sha256 = "21091d7cbe4520bae225ec2ae47d5275a264bb48c83fba2c38835b35c9296558"
+title = "Wilson Garage Bus Parking and Roadway – On-Grade Paving Rehabilitation"
+description = "Wilson Bus Garages - Parking & Roadway on-Grade Paving Rehabilitation"
+contractor = "Dig-Con International"
+performance = "2008-08-28"
+signed = "2008-09-10"
+published = "2008-09-23"
+notice = [1, "MEETING DATE: September 19, 2007 SUBJECT: Wilson Garage Bus Parking And Roadway On-Grade Paving Rehabilitation Contract C1-26 Notice Of Award Of Procurement Authorization RECOMMENDATION It is recommended that the Commission receive the notice of award of Chair Giambrone, Commissioner De Baeremaeker and the Chief General Manager approving the award of a contract to Dig-Con International Limited (Dig-Con) in the amount of $1,053,756 for the Wilson Garage Bus Parking and Roadway – On-Grade Paving Rehabilitation."]
+
+[items.evidence.site]
+posted_date = "2007-07-16"
+meeting_date = "2007-09-19"
+terms = ["wilson", "parking", "roadway", "on-grade", "paving", "rehabilitation"]
+address = "Wilson Bus Garage, 160 Transit Road, 2nd Floor, Downsview, Ontario M3H 1T8"
+bid_price = "$1,053,756.00"
+
+[[items]]
+report = "2012/September-27/Reports/Notice_of_Award_-_Pr2.pdf?rev=13ec3e25c87443049627f353583cf202&hash=BF97D539AAE6B52D5FCAD910EEA61EFA"
+sha256 = "4abf7d1fb33f628ce92b87762beca359f7dfe8481738ae6c9ac2e60579a93b9e"
+reference = "H1-13"
+awards = [["Triumph Roofing & Sheet Metal Inc.", "$5,240,957.52"]]
+review = "49b0e637d4347e40ba779d5d38f37385a0a2b49d28eafb6ae28a41dc8e8cdd98"
+
+[[items.evidence]]
+completion = "https://canada.constructconnect.com/dcn/certificates-and-notices/D3F1892E-00DA-46EF-AE6A-991366EED8B5"
+sha256 = "a55abbe1828b2a7491165c429c124c8dc659df4015a4a965efb7151be08d9cfb"
+title = "Malvern Garage Roof Rehabilitation"
+description = "Malvern Garage Roof Rehabilitation"
+performance = "2013-10-25"
+signed = "2013-10-25"
+published = "2013-10-30"
+notice = [1, "MEETING DATE: September 27, 2012 SUBJECT: NOTICE OF AWARD - PROCUREMENT AUTHORIZATION MALVERN GARAGE ROOF REHABILITATION CONTRACT H1-13 INFORMATION ITEM RECOMMENDATION It is recommended that the Commission receive the notice of award of Chair Stintz, Vice- Chair De Baeremaeker and the Chief Executive Officer authorizing the award of Contract H1-13, Malvern Garage Roof Rehabilitation to Triumph Roofing & Sheet Metal Inc. (Triumph) in the amount of $5,240,957.52 inclusive of all taxes."]
+
+[items.evidence.site]
+posted_date = "2012-05-23"
+meeting_date = "2012-09-27"
+terms = ["malvern garage", "roof", "rehabilitation"]
+address = "5050 Sheppard Avenue East, Toronto, Ontario"
+hst_basis = "including"
+
+# The separate award schedule distinguishes early site work from the later station contract.
+[[items]]
+report = "2010/July-14/Reports/TYSSE_Finch_West_Roa.pdf"
+sha256 = "e63453111a663e9ed0a846da02a6f347609f8ae75c2e58491f4e44d78c24282d"
+reference = "A35-19"
+awards = [["VARCON Construction Corporation", "$12,469,413.00"]]
+review = "33e17d7e58838d1a71c15645a08a2b20789019ecb688e7f9f6a7578c0fa8374f"
+
+[items.early_work]
+title = "Toronto-York Spadina Subway Extension Finch West Station – Roadwork and Utilities Relocation"
+posted_date = "2010-04-22"
+offers = [["VARCON Construction Corporation", "$12,469,413.00"], ["Clearway Construction Inc.", "$17,995,000.00"], ["Drainstar Contracting Ltd.", "$22,961,000.00"]]
+notice = [1, "It is recommended that the Commission receive the notice of award of Chair Giambrone, Vice-Chair Mihevc and the Chief General Manager authorizing the award of a contract to VARCON Construction Corporation (VARCON) in the amount of $12,469,413.00 for Contract A35-19, Toronto-York Spadina Subway Extension Finch West Station – Roadwork and Utilities Relocation."]
+scope = [1, "The contract work involves the relocation of watermains and sewers on Keele Street in advance of construction of the Finch West Station. The contract also includes extending Tangiers Road north from its current terminus north of Finch Avenue West"]
+
+[[items.evidence]]
+pdf = "2010/July-14/Reports/TYSSE_Major_Contract.pdf"
+sha256 = "e5a1195f0f222d669c274064d4fa64e0e70a7d3616b0be6e945c3e148489b3c0"
+kind = "ttc_archive_document"
+schedule = [1, "To date several early contracts have been awarded to ready the Project for the six major works that will follow: These early contracts include: • relocation of a storm sewer on Steeles West • purchase of four tunnel boring machines (TBMs) • purchase of precast concrete tunnel liners • construction of two TBM launch shafts • construction/relocation of Fire Hall No. 141 at Finch West Station • Tangiers Road extension and utility work at Finch West Station • Highway 407 Station bridge, utility work and relocation of Black Creek"]
+
+[[items.evidence]]
+pdf = "2010/August-23/Minutes/1921M_July_14_2010.pdf?rev=b40582bc916b47e0973f6125a7bfaecc"
+sha256 = "b53b9f94c2a9c7fc438e51f6498600ba2fe0c02ea7cc42ed3d15d2693c87ede3"
+kind = "ttc_archive_minutes"
+receipt_page = 10

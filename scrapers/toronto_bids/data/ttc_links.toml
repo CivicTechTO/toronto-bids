@@ -1,0 +1,981 @@
+# Reviewed Board records and the corresponding archived portal notices.
+# The Board report identifies the call and its posting day. A missing Board close stays empty.
+# See docs/research/ttc-additional-confirmations.md for the records and exclusions.
+
+[[links]]
+native_ref = "P31PE18942"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P31PE18942-TEMPORARY-CUSTOMER-SERVICE-ASSISTANCE/0000138986"
+portal_ref = "P31PE18942"
+portal_title = "P31PE18942 - TEMPORARY CUSTOMER SERVICE ASSISTANCE"
+title = "Temporary Customer Service Assistance during subway closures and surface construction projects"
+posted_date = "2018-12-11"
+portal_posted_date = "2018-12-11"
+closing_date = "2019-01-10"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/April_11/Reports/9_Temporary_Customer_Service_Assistance.pdf?rev=e05e40f9653b4d8a8844a4ed8089965f&hash=2B4DCBB628BDAAA20FD68987EE74166A"
+sha256 = "0c7aad00e050e8c136f5926f25a85d8dfb00f218f15a32595c5fc70a69a0a8b0"
+
+[[links]]
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/April-30/Reports/40ft_Low_Floor_Clean_Diesel_Buses.pdf?rev=52b3207b48834342af0e2b9ad83e7bc1&hash=76823229DD8750A108B9E8C0543BE76D"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879555845"
+title_ref = "P32PM13774"
+portal_title = "P32PM13774 - SUPPLY OF FORTY FOOT LOW FLOOR CLEAN DIESEL CITY BUSES"
+title = "Purchase of 55 Forty Foot Low Floor Clean Diesel Buses"
+posted_date = "2013-07-12"
+portal_posted_date = "2013-07-12"
+closing_date = "2013-11-12"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/April-30/Reports/40ft_Low_Floor_Clean_Diesel_Buses.pdf?rev=52b3207b48834342af0e2b9ad83e7bc1&hash=76823229DD8750A108B9E8C0543BE76D"
+sha256 = "d478727d70cb019b2662574c85822d9ca1ba7387d139cf8222522fcf21f2642b"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "P34PZ13766"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879704857"
+title_ref = "P34PZ13766"
+portal_title = "P34PZ13766- SEDAN METER-BASED TAXI SERVICE FOR WHEEL-TRANS"
+title = "Sedan Meter-Based Taxi Service for Wheel-Trans"
+posted_date = "2014-02-14"
+portal_posted_date = "2014-02-14"
+closing_date = "2014-03-18"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/April-30/Reports/Procurement_Authorization_Sedan_MeterBased_Taxi_Service_for_.pdf?rev=74febb18a1254bd9bae1cef2f099f759&hash=BD49735A01D5E3C3992354F88D0573D8"
+sha256 = "303c7087ca17c561ede5ce2ef78206e61b573b611afcc58ebef53198a9855dc1"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "D45-8"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879704187"
+title_ref = "T11PW14773"
+portal_title = "T11PW14773 - COXWELL STATION EASIER ACCESS PHASE III AND ON-GRADE PAVING"
+title = "Coxwell Station Easier Access Phase III and On-Grade Paving Rehabilitation"
+posted_date = "2014-06-04"
+portal_posted_date = "2014-06-04"
+closing_date = "2014-07-17"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/August-19/Supplementary_Reports/Coxwell_Station_Easier_Access_Phase_III_and_On_Grade_Paving_.pdf?rev=8be2e2d172704db5ad863977c18ccf9b&hash=DA0DFD8955CBA66610F2AF25B3FCBD07"
+sha256 = "24aff3b87b4ea839ecccbacbd8b7556e8c15bf6c30675f80e824bb97eec4cef9"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "FE85-4"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879555112"
+title_ref = "P11PL14899"
+portal_title = "P11PL14899 - FE85-4 - SCARBOROUGH SUBWWAY EXTENSION"
+title = "Systems Design and Management Services for the Scarborough Subway Extension"
+posted_date = "2014-11-14"
+portal_posted_date = "2014-11-14"
+closing_date = "2015-03-03"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/May-27/Reports/Procurement_Authorization_Systems_Design_and_Management_Serv.pdf?rev=94d78c065d734e2a81b1d35e3815b75a&hash=FF5BFD576ADCB9C9D75B7B9E6DCF1D8B"
+sha256 = "d7d6a120a661b3a7ed2ddbe23465b7cec598ecb8b1e940d08adca41068931d33"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "W45-6"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703293"
+title_ref = "T11PC16832"
+portal_title = "T11PC16832 - W45-6 - Easier Access Phase III - Royal York Station"
+title = "Easier Access Phase III – Royal York Station"
+posted_date = "2016-08-30"
+portal_posted_date = "2016-08-30"
+closing_date = "2016-11-09"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/December-20/Reports/12_Procurement_Authorization_Easier_Access_Royal_York_Statio.pdf?rev=4171a4d6b73949bfb4596a65b3d51835&hash=C830AED8FEA5B438335EE59A925B0E89"
+sha256 = "1c6ed9966672e9eb25ec3d497bd481c69e2e3ff6c368c83d427a66e14fe21067"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "A35-17"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879613095"
+title_ref = "P13SB16611"
+portal_title = "P13SB16611 - CONTRACT A35-17 TORONTO YORK SPADINA SUBWAY EXTENSION COMPLETION SERVICES"
+title = "Toronto-York Spadina Subway Extension – Completion Services"
+posted_date = "2016-10-07"
+portal_posted_date = "2016-10-07"
+closing_date = "2016-11-24"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/December-20/Reports/4_TYSSE_Procurement_Authorization_Contract_A35_17_Completion.pdf?rev=19ca50060aef4f569b42bcb9160cacaa&hash=D76D1F2D94EF212F9DF3949855AFFFE7"
+sha256 = "335890dd4056c288dd15c749b55c9d2478190326f791fffa221e815004e5550d"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "C25PW15793"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879555130"
+title_ref = "P25PW15793"
+portal_title = "P25PW15793 - SUPPLY OF CAD/AVL SYSTEM AND IMPLEMENTATION SERVICES"
+title = "Computer Aided Dispatch/Automatic Vehicle Location (CAD/AVL) System"
+posted_date = "2015-06-11"
+portal_posted_date = "2015-06-11"
+closing_date = "2015-09-10"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/February-25/Reports/PA_-_Computer_Aided_Dispatch-Automatic_Vehicle_Location_CAD-.pdf?rev=c04f5f408d614d9dac891609b70d6439&hash=9750EBC3E5C7B46E85610B7BA5AF5C65"
+sha256 = "767c3d68ac81a73dba8176532e0cac9ddb409a4acff3edb9780f5b996e4caef2"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "G85-344"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879545741"
+title_ref = "P11PC16760"
+portal_title = "P11PC16760 - G85-344 - Design Consultant Services - Easier Access & Second Exit Projects"
+title = "Design Consultant Services – Easier Access and Second Exit Projects"
+posted_date = "2016-04-07"
+portal_posted_date = "2016-04-07"
+closing_date = "2016-05-05"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/July-11/Reports/15_PA_Design_Consultant_Services_EA_and_2nd_Exit.pdf?rev=e748b0df7bee4504b77f92c666b9e700&hash=F63B92896B8B5856563388681005E949"
+sha256 = "c2a99d020d834e7eae1ff4b797ba0df5619bc5dee354649905e31bde2ff74d93"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "M1-115"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703656"
+title_ref = "T11PN16848"
+portal_title = "T11PN16848-M1-115-DUNCAN SHOP-VENTILATION UPGRADE, BUS HOISTS REPLACEMENT & MONORAIL CRANE INSTL."
+title = "Duncan Shop Ventilation Upgrade, Monorail Crane and Bus Hoist Replacement Phase 1"
+posted_date = "2016-08-04"
+portal_posted_date = "2016-08-04"
+closing_date = "2016-09-28"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/15PADuncanShopVentilationUpgradeSupplyandInstall.pdf?rev=d3548336404d4c388a77d2f3ec61fae4&hash=0C3EFC9867EE5B136C53D38632875A6E"
+sha256 = "c8ab28f4a7d3a6b154ec23fc23549d8e06e174f0fe49cd4359d6b871be38c2c8"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "U45-4"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879702420"
+title_ref = "T11PZ16822"
+portal_title = "T11PZ16822 - U45-4 - Easier Access Phase III - St. Patrick Station"
+title = "Easier Access Phase III – St. Patrick Station"
+posted_date = "2016-08-22"
+portal_posted_date = "2016-08-22"
+closing_date = "2016-10-20"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/16_PA_St_Patrick_Station_U45-4-_EAIII.pdf?rev=0fb82712dd9445238119446ce06f07d5&hash=A1884D5C060C4C2966A9456AE06D33DF"
+sha256 = "6bc340d7d6150deeec72e2a7d0eb7d9afde8f08bc756df71bd1b575e84cf5ac3"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "S5-59"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703283"
+title_ref = "T11PZ16842"
+portal_title = "T11PZ16842 - S5-59 - Davisville Carhouse - Carhouse Expansion"
+title = "Davisville Carhouse – Carhouse Expansion"
+posted_date = "2016-09-02"
+portal_posted_date = "2016-09-02"
+closing_date = "2016-10-19"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/18_PA_Davisville_Carhouse_Carhouse_Expansion_S5-59.pdf?rev=8416dff9a2924825bedce5af0e9aea38&hash=962D333BBA2CC0C8B8F35C62A551499F"
+sha256 = "047468edfa28686d46addb30ae2929aabaa571e86377b1113d73e98e0ab33002"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/19_Procurement_Authorization_Supply_of_Genuine_OEM_Cummins_P.pdf?rev=c2c169e0ab764620a72bad4da7c29904&hash=6AB6E1EC54F8FDF2A944FC9C7916E31D"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879454355"
+title_ref = "M06BI16235"
+portal_title = "REQUEST FOR BIDS FOR SUPPLY OF GENUINE OEM CUMMINS PARTS FOR UP TO 3 YEAR TERM BID NO M06BI16235"
+title = "Supply of Genuine OEM Cummins Parts for Buses"
+posted_date = "2016-08-25"
+portal_posted_date = "2016-08-25"
+closing_date = "2016-09-15"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/19_Procurement_Authorization_Supply_of_Genuine_OEM_Cummins_P.pdf?rev=c2c169e0ab764620a72bad4da7c29904&hash=6AB6E1EC54F8FDF2A944FC9C7916E31D"
+sha256 = "7c59c30a101c72d7c069a8fe30cbfb95ccbc0aec9262a066140934d054c7a38d"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "H60-4"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/T11PC19714-H60-4-MALVERN-GARAGE-HOIST-REPLACEMENT-IN-BUS-REPAI/0000143386"
+title_ref = "T11PC19714"
+portal_title = "T11PC19714 - H60 - 4 - MALVERN GARAGE - HOIST REPLACEMENT IN BUS REPAI"
+title = "Malvern Garage – Hoist Replacement in Bus Repair Area"
+posted_date = "2019-02-15"
+portal_posted_date = "2019-02-15"
+closing_date = "2019-03-11"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/April_11/Reports/8_Malvern_Garage_Hoist_Replacement_in_Bus_Repair_Area.pdf?rev=096c49a44d7e4340872424ae78a739c9&hash=874F180A692B208AC2DA45B3658A6692"
+sha256 = "7876727205d08e1f8419fa5174ef424a820a11638f2a702c7296606c343a1ce4"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "G85-378"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P11PA19710-G85-378-CONSTRUCTION-MANAGEMENT-SERVICES/0000144444"
+portal_ref = "P11PA19710"
+portal_title = "P11PA19710 - G85-378 - CONSTRUCTION MANAGEMENT SERVICES"
+title = "Construction Management Services"
+posted_date = "2019-03-04"
+portal_posted_date = "2019-03-04"
+closing_date = "2019-04-04"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/June_12/Reports/13_Construction_Management_Services.pdf?rev=df2e76a32d1f49f093886907da4df8be&hash=810123D9470D42CE0C16A484B8673972"
+sha256 = "9c41915624b1ffd710437e9c59ac78c5803dfc16d658d84696120079c92d1346"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "G85-381"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P11PF19804-G85-381-DESIGN-SERVICES-STREETCAR-AND-BUS-INFRASTRUCTURE/0000153486"
+portal_ref = "P11PF19804"
+portal_title = "P11PF19804 - G85-381 - DESIGN SERVICES STREETCAR AND BUS INFRASTRUCTURE"
+title = "Design Services – Streetcar and Bus Infrastructure"
+posted_date = "2019-06-19"
+portal_posted_date = "2019-06-19"
+closing_date = "2019-07-25"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/December_12/Reports/8_Design_Services_Streetcar_and_Bus_Infrastructure.pdf?rev=0a67d866c681497fb609ae2ddf0a9ee5&hash=FBB086CD1A44E91BE0C0320989550C05"
+sha256 = "90a38c6c182d5a1e5235e0ba6e62712552bc1b0a4d3bd916d14a8614e66ea8c0"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "C25PN19945"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P25PN19945-ENTERPRISE-TIME-AND-ATTENDANCE-AND-WORKFORCE-SCHEDULING-SAAS-SOLUTI/0000176786"
+portal_ref = "P25PN19945"
+portal_title = "P25PN19945 - ENTERPRISE TIME AND ATTENDANCE AND WORKFORCE SCHEDULING SAAS SOLUTI"
+title = "SAP Time and Attendance Project"
+posted_date = "2020-05-29"
+portal_posted_date = "2020-05-29"
+closing_date = "2020-09-28"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/July_7/Reports/8_Contract_Award_for_SAP_Time_and_Attendance_Project.pdf?rev=46fb5390f1a34778adce0f5ada23a9c0&hash=F4F3282721075AB835DD7BE7E62601FC"
+sha256 = "3f9deb04c8fce064d610d2dda25ed4c8dec3b72a62d9b59d5b8904daaf317cf0"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "C25PN21668"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P25PN21668-TRANSIT-OPERATIONS-WORKFORCE-MANAGEMENT-SYSTEM/0000221446"
+portal_ref = "P25PN21668"
+portal_title = "P25PN21668 - TRANSIT OPERATIONS WORKFORCE MANAGEMENT SYSTEM"
+title = "Transit Operations Workforce Management Solution and Implementation Services"
+posted_date = "2022-04-08"
+portal_posted_date = "2022-04-08"
+closing_date = "2022-05-20"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2023/July-12/6_SAP_Program_Contract_Award_for_Transit_Operations_Workforce_Management.pdf?rev=e85c03768623440f8709991d3d8f7795&hash=A77C12CEB65B25FD4A15432433E4935A"
+sha256 = "a44f40a951efde763a9c3681343121c03d12295ea0f693e0fe9d14806ac1f894"
+kind = "ttc_archive_report"
+
+[[links]]
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/July-17/9ProcurementAuthorizationSupplyofCumminsFactoryManufacturedEnginesforthe2025BusRebuildProgram.pdf?rev=134b7a505f1b4845bc872e6d4988c877&hash=F1DCDDBF7A061EDB914A52E16670220E"
+portal_url = "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/SUPPLY-OF-CUMMINS-FACTORY-MANUFACTURED-ENGINES-BID-NO-T06BL24347/0000268876"
+portal_ref = "T06BL24347"
+portal_title = "SUPPLY OF CUMMINS FACTORY MANUFACTURED ENGINES BID NO. T06BL24347"
+title = "Supply of 170 Cummins Factory-Manufactured Engines for the 2025 Bus Rebuild Program"
+posted_date = "2024-04-24"
+portal_posted_date = "2024-04-24"
+closing_date = "2024-05-23"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/July-17/9ProcurementAuthorizationSupplyofCumminsFactoryManufacturedEnginesforthe2025BusRebuildProgram.pdf?rev=134b7a505f1b4845bc872e6d4988c877&hash=F1DCDDBF7A061EDB914A52E16670220E"
+sha256 = "afeb07276f2dff61d85362db05adb46a2986ec7540bcf60e40a508c6b6332efa"
+kind = "ttc_archive_document"
+
+[[links]]
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/September-28/Reports/14_Notice_of_Award_Supply_and_Install_LED_Customer_Facing_In.pdf?rev=46541119bc3f4c6ca02082d7e4fb3339&hash=3FE17E6F02A23B0A22E4C0074DDA6C59"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879555144"
+title_ref = "P25PA16783"
+portal_title = "P25PA16783 - SUPPLY AND INSTALL LED CUSTOMER FACING INFORMATION SCREENS"
+title = "Supply and Install LED Customer Facing Information Screens"
+posted_date = "2016-04-29"
+portal_posted_date = "2016-04-29"
+closing_date = "2016-06-14"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/September-28/Reports/14_Notice_of_Award_Supply_and_Install_LED_Customer_Facing_In.pdf?rev=46541119bc3f4c6ca02082d7e4fb3339&hash=3FE17E6F02A23B0A22E4C0074DDA6C59"
+sha256 = "4d3a8c07cdb376262cc575e335591d13473b89a79292115ed860761d60e2b497"
+
+[[links]]
+native_ref = "A45-10"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/T11PF18870-A45-10-EASIER-ACCESS-PHASE-III-WILSON-STATION/0000123180"
+title_ref = "T11PF18870"
+portal_title = "T11PF18870 - A45-10 - EASIER ACCESS PHASE III - WILSON STATION"
+title = "Wilson Station Easier Access Phase III - construction and installation of elevators and other associated works"
+posted_date = "2018-08-13"
+portal_posted_date = "2018-08-13"
+closing_date = "2018-09-14"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/January_10/13_Notice_of_Award_Making_Wilson_Station_Accessible.pdf?rev=79d207c53dbb42d08605e709ecd4f023&hash=F4CA2A41DBE58A57DD7F4CBDE277E882"
+sha256 = "507da259c3af9ab907c5a19e43ffec67e3ce92c472e497d9680ebdd0c12e01b9"
+
+[[links]]
+native_ref = "P32PL17757"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703492"
+title_ref = "P32PL17757"
+portal_title = "P32PL17757 - Supply of Forty Foot Low Floor Clean Diesel Powered City Buses"
+title = "Supply of 440 forty-foot low floor clean diesel city buses and capital spares (engines, transmissions, axles, radiators)"
+posted_date = "2017-04-03"
+portal_posted_date = "2017-04-03"
+closing_date = "2017-06-22"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/September-5/9_PA_Purchase_440_Low_Floor_Clean_Diesel_Buses.pdf?rev=5c0f757b610c493399d1aa0eeedbfe86&hash=2DDEF8F2B6764280399B5F7C14D11234"
+sha256 = "b3f192ade7100b74c361902dafe9fe28ed2a77214ff80c2afed3227f161a564e"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "G85-314"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703873"
+title_ref = "P11PH13753"
+portal_title = "P11PH13753 - DESIGN SERVICES FOR MCNICOLL BUS GARAGE"
+title = "Design Services for McNicoll Bus Garage"
+posted_date = "2013-04-25"
+portal_posted_date = "2013-04-25"
+closing_date = "2013-06-06"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2013/July-24/Reports/Procurement_Authoriz.pdf?rev=788804edd08b4d58a6a926507b529b97&hash=1CBB2CDF7F2305F9F62568EAB51B1427"
+sha256 = "e140d4a91211998082ddc189ed521e9e93f31432b77015e12964b89ad2510859"
+
+[[links]]
+# Staff PDF p. 3 gives the posting day. The closing day comes from MERX.
+native_ref = "DC9-4"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879704594"
+title_ref = "T11PW13783"
+portal_title = "T11PW13783 , DC9-4 WOODBINE STATION EASIER ACCESS AND SECOND EXIT"
+title = "Woodbine Station Easier Access and Second Exit"
+posted_date = "2013-07-18"
+portal_posted_date = "2013-07-18"
+closing_date = "2013-09-16"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2013/October-23/Reports/Procurement_Authoriz.pdf?rev=508114fd91404134b20070cebcfc849c&hash=8CDE897AB258AA9DF7F5CA578F786FEA"
+sha256 = "32b306f9e27968ad429a2187299727c5888f6f6b60bf4e6a6b8c535bb9f0c142"
+kind = "ttc_archive_document"
+
+[[links]]
+# Staff PDF p. 2 gives the posting day. The closing day comes from MERX.
+native_ref = "A60-23"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879455279"
+title_ref = "T13SD12624"
+portal_title = "Toronto- York Spadina Subway Extension - Tunnel Equipping - A60-23 - T13SD12624"
+title = "Toronto-York Spadina Subway Extension (TYSSE) – Tunnel Equipping"
+posted_date = "2013-08-29"
+portal_posted_date = "2013-08-29"
+closing_date = "2013-10-16"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2013/November-18/Reports/Procurement_Authoriz4.pdf?rev=be2e0e4ff2314f02952c31172070f2ae&hash=65338FB5353F4CDCFD4E06EAAB4CB39A"
+sha256 = "e99caa9599c6e75527bed405090ae33cb9ce123c1a1b308d2f5b6d4b1fd9d8fb"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "P34PN13755"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703271"
+title_ref = "P34PN13755"
+portal_title = "P34PN13755 - ACCESSIBLE TAXI SERVICE"
+title = "Accessible Taxi Service"
+posted_date = "2013-10-08"
+portal_posted_date = "2013-10-08"
+closing_date = "2013-11-19"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/January-28/Reports/Procurement_Authoriz.pdf?rev=31bbfc21209a46b1a1fd189fa4c25863&hash=4FE05862D62E84A162676606B255BB56"
+sha256 = "16afb57ddbb2f0bb2da74ba3d45943d9e526548293cf22d6d3aca0969201b968"
+
+[[links]]
+# Staff PDF p. 2 gives the posting day. The closing day comes from MERX.
+native_ref = "A45-9"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879542562"
+title_ref = "T11PA13751"
+portal_title = "T11PA13751 - A45-9- EASIER ACCESS PHASE III – ST. CLAIR WEST STATION"
+title = "St. Clair West Station Easier Access Phase III - installation of elevators and associated equipment"
+posted_date = "2013-10-24"
+portal_posted_date = "2013-10-24"
+closing_date = "2014-01-08"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/February-24/Reports/Procurement_Authorizion_St_Clair_West_Easier_Access.pdf?rev=b6d6d0b089b7443fbbe6928204379c08&hash=3AAA9CAFB52B8E83734DAB87BCEB8C0E"
+sha256 = "c0f4c4272ce343bc1f50d1d70bfd267069688b98a38ecc747fb7662eedec49eb"
+
+[[links]]
+# Staff PDF p. 4 gives both dates.
+native_ref = "AW85-4"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703575"
+title_ref = "P11PZ13752"
+portal_title = "P11PZ13752 - AW85-4 - WILSON YARD EXPANSION PROJECT"
+title = "Wilson Yard Expansion Project"
+posted_date = "2014-02-14"
+portal_posted_date = "2014-02-14"
+closing_date = "2014-06-11"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/July-23/Reports/Procurement_Authorization_-_Wilson_Yard_Expansion_Project_-_.pdf?rev=2753613fad814e0f8a137afcdfc04154&hash=8B2F6E8A61E46CED5D85806BFF58941F"
+sha256 = "07b5625e428850645bc76c17254b7742ee14d4cb2008fb06560c43ae2440653a"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "V60-6"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879550806"
+title_ref = "T11PZ14728"
+portal_title = "T11PZ14728 - V60-6 - ARROW ROAD GARAGE BUS HOIST REPLACEMENT"
+title = "Arrow Road Garage Bus Hoist Replacement"
+posted_date = "2014-03-07"
+portal_posted_date = "2014-03-07"
+closing_date = "2014-04-09"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/April-30/Reports/Procurement_Authorization_Arrow_Rd_Garage_Bus_Hoist_Replacem.pdf?rev=daaa65557b304454a72710c1edaa6050&hash=6A2389589AFD5D6B3E7A6CECAE3634F6"
+sha256 = "711d944be385982093b359595d5b1e820713f75c459ccdd51a095e0607db9534"
+
+[[links]]
+# Staff PDF p. 2 gives the posting day. The closing day comes from MERX.
+native_ref = "B45-2"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703200"
+title_ref = "T11PC14707"
+portal_title = "T11PC14707 - B45-2 - EASIER ACCESS PHASE III – OSSINGTON STATION"
+title = "Ossington Station - Easier Access Phase III, installation of elevators and associated equipment"
+posted_date = "2014-03-14"
+portal_posted_date = "2014-03-14"
+closing_date = "2014-04-23"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/May_28/Reports/Procurement_Authorization_Ossington_Station_Easier_Access_Ph.pdf?rev=76296d9da34d43fe90fe719317ba1b8d&hash=4E83149D841747A4435562B32719901C"
+sha256 = "e86785e6947bc057f60666feeefd189581bb0eb1e73f7d0ec59592a5a40e6c62"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "G85-316"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879705057"
+title_ref = "P11PZ14700"
+portal_title = "P11PZ14700 - PROJECT MANAGEMENT SERVICES"
+title = "Project Management Services"
+posted_date = "2014-03-25"
+portal_posted_date = "2014-03-25"
+closing_date = "2014-05-13"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/July-23/Reports/Procurement_Authorization_-_Project_Management_Services_-_Co.pdf?rev=ffe10f07e37b46bda2919cda0c3a6986&hash=23E1436D307336657992239013BFE0F1"
+sha256 = "82d0ccb3662c724d6f05b0587fba221166cdfcf71f9634aca2547db93975a64e"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "G85-323"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703254"
+title_ref = "P11PL14779"
+portal_title = "P11PL14779 - CONSULTANT DESIGN SERVICES"
+title = "Consultant Design Services"
+posted_date = "2014-05-16"
+portal_posted_date = "2014-05-16"
+closing_date = "2014-06-24"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/August-19/Reports/PA_Consultant_Design_Services_-_Contract_G85-323.pdf?rev=1bd17f588f964766b84fa07581a45e39&hash=029819DDDC05E8220C069B2594AA1561"
+sha256 = "e1b27006005df04b6b5a099c033b1166a6427652e49a91150346b653e96d0833"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "A75-23"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879459272"
+title_ref = "T13SB14600"
+portal_title = "T13SB14600 - A75-23 - Toronto-York Spadina Ext. - TRACTION POWER SUBSTATIONS EQUIPMENT INSTALLATION"
+title = "Toronto-York Spadina Subway Extension Project Traction Power Substations Equipment Installation"
+posted_date = "2014-06-09"
+portal_posted_date = "2014-06-09"
+closing_date = "2014-07-16"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/August-19/Reports/PA_TYSSE_Project_Traction_Power_Substations_Equipment_Inst.pdf?rev=703e7bc7de324878bec9ec5f9ea8aea9&hash=8AFA2207B63C17C9B3C9A0F35CA7FE8A"
+sha256 = "3cf9c411f3f843daff4c8e7c26db782863bff3d182d2641304710e11340a35ca"
+
+[[links]]
+# Staff PDF p. 2 gives the posting day. The closing day comes from MERX.
+native_ref = "S3-16"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879704493"
+title_ref = "T11PT14755"
+portal_title = "T11PT14755 (S3-16) - FIRE VENTILATION UPGRADE SECOND EXIT / AUTOMATIC ENTRANCE WELLESLEY STATION"
+title = "Fire Ventilation Upgrade Second Exit/Automatic Entrance Wellesley Station"
+posted_date = "2014-06-18"
+portal_posted_date = "2014-06-18"
+closing_date = "2014-07-31"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/August-19/Supplementary_Reports/Wellesley_Station_Second_Exit_Automatic_Entrance_Procurement.pdf?rev=673e49089b664bfdb5e5a52ffcc144bb&hash=8DFD48EB1CA4898C186783CD950465A8"
+sha256 = "bd47c8a80af45a1663526b8bb25039cbc6c248e10d3132f1fe66e2fe7f6bef01"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "H1-14"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703894"
+title_ref = "T11PM14807"
+portal_title = "T11PM14807 - H1-14 - MALVERN GARAGE ON-GRADE PAVEMENT REHABILITATION"
+title = "Malvern Garage On-Grade Paving Rehabilitation"
+posted_date = "2014-07-10"
+portal_posted_date = "2014-07-10"
+closing_date = "2014-08-22"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/December-9/Reports/Notice__of_Award_Board_Report_H1_14_Procurement_Authorizatio.pdf?rev=05ecc625f4194ee59d6031038585d994&hash=75984272DF89DD0179C909C30ADB2D9A"
+sha256 = "9e2f59c13daffd968785c2beb68db18d7d03ff7cdd3b9463f43115659a7fcc95"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "G85-328"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879702403"
+title_ref = "P11PB14871"
+portal_title = "P11PB14871 - G85-328 - STRUCTURAL ASSESSMENT & DESIGN SERVICES – TRIENNIAL CONTRACT"
+title = "Structural Assessment and Design Services Triennial Contract"
+posted_date = "2014-09-15"
+portal_posted_date = "2014-09-15"
+closing_date = "2014-10-21"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/December-9/Reports/BR_17116_G85_328_Board_Report_Consultant_Design_Services_Pro.pdf?rev=3ee4101975174bf6a2ac9970f97e017c&hash=ED3AD6F90124B54DBAD8B0E1768F1BFF"
+sha256 = "5fdb8ae3baa9ca0a4b713bf12771c58ca4cbfa823c481aa2c772e15631086aa9"
+
+[[links]]
+# Staff PDF p. 5 gives both dates.
+native_ref = "FE85-3"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879554827"
+title_ref = "P11PZ14876"
+portal_title = "P11PZ14876 - FE85-3 - SCARBOROUGH SUBWWAY EXTENSION – PROJECT MANAGEMENT SERVICES"
+title = "Project Management Services for the Scarborough Subway Extension (SSE)"
+posted_date = "2014-10-28"
+portal_posted_date = "2014-10-28"
+closing_date = "2014-12-11"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/February-25/Supplementary_Reports/Procurement_Authorization_Project_Management_Services_Contra.pdf?rev=b2f6729f07844bf7a24a3e147b06e89c&hash=CB6C9484FA97554A6ECC71C937C6232D"
+sha256 = "1255552414f45d92d6585806146672c4e9af1c108e80ddd182b6aff64ea61b0a"
+
+[[links]]
+# Staff PDF p. 4 gives both dates.
+native_ref = "FE85-5"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879550826"
+title_ref = "P11PN15700"
+portal_title = "P11PN15700 - FE85-5 - SCARBOROUGH SUBWAY EXTENSION – STATION DESIGN"
+title = "Station Design Services for the Scarborough Subway Extension (SSE)"
+posted_date = "2015-01-16"
+portal_posted_date = "2015-01-16"
+closing_date = "2015-02-26"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/May-27/Reports/Procurement_Authorization_Station_Design_Services_Contract_F.pdf?rev=e28327cc4fff46e6beef3e549aa457dc&hash=30B9A03D8F713F061AF077717CE4057C"
+sha256 = "8be4a205ed29a94cf0a0016fff372f455fad4fea3a2057767231bf815b3bb216"
+
+[[links]]
+# Staff PDF pp. 6 and 7 give the posting and closing days respectively.
+native_ref = "P25PX15778"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703769"
+title_ref = "P25PX15778"
+portal_title = "P25PX15778 - SAP Program Management Services"
+title = "Program Management Services for SAP-ERP Implementation Program"
+posted_date = "2015-04-01"
+portal_posted_date = "2015-04-01"
+closing_date = "2015-04-30"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/June-22/Reports/Procurement_Authorization_Program_Management_Services_for_SA.pdf?rev=34902b9e18bc4121a68dd39a2bd742d8&hash=4F9C22BE8D6849733F8EA321DB458B09"
+sha256 = "4464a29634b10f4a84fc1023ad9b083bb0fe664da71e38693a08a6eb964836c0"
+
+[[links]]
+# Staff PDF p. 3 gives the posting day. The closing day comes from MERX.
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/July-29/Reports/Procurement_Authorization-Supply-Genuine_Cummins_Parts.pdf?rev=429230198c004610a3d5523267c47f7a&hash=CC4C13B60F2E5EBBFB663DD7AF496411"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879610983"
+title_ref = "M06BI15177"
+portal_title = "M06BI15177 - SUPPLY OF GENUINE OEM CUMMINS PARTS FOR UP TO 14 MONTH TERM"
+title = "Supply of Genuine Cummins Parts (genuine OEM Cummins engine parts, 14 month term)"
+posted_date = "2015-05-07"
+portal_posted_date = "2015-05-07"
+closing_date = "2015-05-28"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/July-29/Reports/Procurement_Authorization-Supply-Genuine_Cummins_Parts.pdf?rev=429230198c004610a3d5523267c47f7a&hash=CC4C13B60F2E5EBBFB663DD7AF496411"
+sha256 = "082b33b66c896fc62cfc6a88d4cd5d9996ea43f97ba1dd42e4c95b9f50265767"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "B4-36"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879705088"
+title_ref = "T11PN15797"
+portal_title = "T11PN15797 - B4-36 - Keele Yard Retrofit"
+title = "Keele Yard Retrofit"
+posted_date = "2015-06-12"
+portal_posted_date = "2015-06-12"
+closing_date = "2015-07-22"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/September-28/Reports/Procurement_Authorization_Keele_Yard_Retrofit_Contract_B436.pdf?rev=d20d4aaf56234c7abb1aceb529e1f669&hash=C0281D4C20B7FCB0E1D7D8F95047368D"
+sha256 = "eac613f409e6fb14612343af0c1f3ead2d58b9a5f48062890d2c72c25b2e57c9"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "G85-335"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879547924"
+title_ref = "P11PB15816"
+portal_title = "P11PB15816 - G85-335 - Construction Management Services"
+title = "Construction Management Services"
+posted_date = "2015-08-24"
+portal_posted_date = "2015-08-24"
+closing_date = "2015-10-01"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/November-23/Reports/Procurement_Authorization__Construction_Management_Services_.pdf?rev=974896cabf4849c9b305bd7b0ed4255f&hash=9367BF47E888E1D1D151D95C9394814A"
+sha256 = "ccd8e8de46efe82cb1a870fe5a6d388c3e7ca3687119c762de4e4339fec454a8"
+
+[[links]]
+# Staff PDF p. 2 gives the posting day. The closing day comes from MERX.
+native_ref = "A31-3"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879618803"
+title_ref = "P13SB15616"
+portal_title = "P13SB15616 - A31-3 - Toronto-York Spadina Subway Extension Steeles West Station - North"
+title = "Toronto-York Spadina Subway Extension – Contract A31-3 – Steeles West Station North (YRT Bus Terminal and PPUDO, Street 'C', TTC parking lot, access road, Jane Street widening)"
+posted_date = "2015-12-18"
+portal_posted_date = "2015-12-18"
+closing_date = "2016-02-19"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/March-23/Reports/TYSSE_Procurement_Authorization_Contract_A313_Steeles_West_S.pdf?rev=3a8a270da0c0496dbb4f9feac256eab4&hash=205F3B811FC0E9756913EEA84F5040A6"
+sha256 = "674dab2993332b9de55829b0da59c911c878cb3737c8a404cafb0df0f6ae4a60"
+
+[[links]]
+# Staff PDF p. 2 gives the posting day. The closing day comes from MERX.
+native_ref = "A35-27"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879458477"
+title_ref = "P13SD15611"
+portal_title = "P13SD15611 - A35-27 - Toronto-York Spadina Subway Extension - Structural Finishing"
+title = "Toronto-York Spadina Subway Extension (TYSSE) – Structural Finishing"
+posted_date = "2015-12-18"
+portal_posted_date = "2015-12-18"
+closing_date = "2016-02-18"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/March-23/Reports/TYSSE_Procurement_Authorization_Contract_A3527_Structural_Fi.pdf?rev=6a348b56e2074921917c9455869c94c6&hash=A1E4424D18E81DC832CBD54C25EFB72D"
+sha256 = "5b9a717593ac200d1f3226666097f0c0d5913d10cdc726a46acb8f7ea6fd70da"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "G85-343"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879553970"
+title_ref = "P11PT16749"
+portal_title = "P11PT16749 - G85-343 - GEOTECHNICAL &GEOENVIRONMENTAL TRIENNIAL SERVICES"
+title = "Geotechnical & Geoenvironmental Triennial Services"
+posted_date = "2016-02-11"
+portal_posted_date = "2016-02-11"
+closing_date = "2016-03-08"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/May-31/Reports/17_Procurement_Authorization_Geotechnical_and_Geoenvironment.pdf?rev=f02b380f45ef4f559abf7cdf152040e5&hash=2491AE6B770B46727B64AB15F0BF5DE7"
+sha256 = "d7d3c0d4bc8efec533351087dc9f68d1ddcacab141bab2b20c33a2b1d2faf4cd"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "WT60-8"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879704982"
+title_ref = "T11PN16818"
+portal_title = "T11PN16818 - WT60-8 - Lakeshore Bus Hoist Replacement"
+title = "Lakeshore Garage Bus Hoist Replacement"
+posted_date = "2016-07-07"
+portal_posted_date = "2016-07-07"
+closing_date = "2016-08-10"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/17_PA_Lakeshore_Garage_Bus_Hoist_Replacement-_WT60-8.pdf?rev=8b915ccd41c742759a4151b6558f3c4d&hash=E1E50C094E3F439EFD8A2B5C09E64340"
+sha256 = "d549817cc1c2ff33413b1d2440595d67c919cd26d31e75f1fabce20d4d146fad"
+
+[[links]]
+# Staff PDF p. 4 gives both dates.
+native_ref = "M7-2"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879702988"
+title_ref = "T11PT16791"
+portal_title = "T11PT16791 - M7-2 - HILLCREST COMPLEX – SURFACE WAY FACILITY REPLACEMENT, AND HARVEY SHOP LOADING DO"
+title = "Hillcrest Complex - Streetcar Way Facility Replacement and Harvey Shop Loading Dock"
+posted_date = "2016-07-14"
+portal_posted_date = "2016-07-14"
+closing_date = "2016-09-21"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/14_PA-_Hillcrest_Complex_-_Streetcar_Way_Facility_Replacem.pdf?rev=53ab965502c444ab908798641f94d908&hash=3B1368B2614691C79E91525387BDE266"
+sha256 = "a492a598917984c6c89354a1c98b282a1db8984eee3c80f6635fe5debea5c51c"
+
+[[links]]
+# Staff PDF p. 4 gives both dates.
+native_ref = "P25PE16869"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703983"
+title_ref = "P25PE16869"
+portal_title = "P25PE16869 - SAP Technical Service Assistance"
+title = "Provision of SAP Technical Service Assistance"
+posted_date = "2016-09-06"
+portal_posted_date = "2016-09-06"
+closing_date = "2016-09-29"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/December-20/Reports/13_Procurement_Authorization_SAP_Technical_Service_Assistanc.pdf?rev=4ade3c9264674be3993d303f93b43945&hash=311D431FECD81FB6A722048BF8EA6CCF"
+sha256 = "83be49ba6d7cb246c805502eb419e1c3b120f6d5f1de9dee86f263af0cf21545"
+
+[[links]]
+# Staff PDF p. 7 gives both dates.
+native_ref = "C25PH16893"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879703973"
+title_ref = "P25PH16893"
+portal_title = "P25PH16893 - SAP Managed Services"
+title = "SAP Managed Services for the SAP-ERP Implementation Program"
+posted_date = "2016-09-06"
+portal_posted_date = "2016-09-06"
+closing_date = "2016-10-06"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/March-22/9_Procurement_Authorization_Managed_Services_for_SAP-ERP_Imp.pdf?rev=69ac675688dc41a69305f7530f9a8cbc&hash=A94F0B4FD063956D218CF609BD5FA430"
+sha256 = "4382b7504a2985e93d0b459dcad65beb5fa39e37466d181a4e98cc894361d376"
+
+[[links]]
+# Staff PDF p. 5 gives both dates.
+native_ref = "FE85-10"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879704654"
+title_ref = "P11RT16602"
+portal_title = "P11RT16602-FE85-10 - SUPPLEMENTAL GEOTECHNICAL, GEO-ENVIRONMENTAL & HYDROGEOLOGICAL SERVICES – SCARB"
+title = "Supplemental Geotechnical, Geo-Environmental & Hydrogeological Services for the Scarborough Subway Extension"
+posted_date = "2016-09-19"
+portal_posted_date = "2016-09-19"
+closing_date = "2016-10-13"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/March-22/5_PA_Scarborough_Subway_Extension_Supplemental_Geotechnical_.pdf?rev=bfc63362002d4e43b25d63f53a701c67&hash=6DE8DA6A9F9D19F5A8DE89A2C0FE2E44"
+sha256 = "a2c4ebfbf483b05865fb8e74589458a02959b82e5ea586c4f2f5573ba19633bb"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "P6-14"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879550903"
+title_ref = "T11PT16865"
+portal_title = "T11PT16865 - HUMBER LOOP TRACTION POWER SUBSTATION -"
+title = "Humber Loop Traction Power Substation – Equipment Purchase and Site Preparation"
+posted_date = "2016-09-28"
+portal_posted_date = "2016-09-28"
+closing_date = "2016-11-23"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/January-18/7_PA_Humber_Loop_Traction_Power_Substation.pdf?rev=fc01b4fb7b27414c8fa31363832c60f4&hash=4B76E7005D207C8004364D17A5BEF075"
+sha256 = "88fac831a910f25829d9f96447772817c8ae67fd83556721474aa001682e5fc4"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/February-21/7_Procurement_Authorization_The_Queensway_Track_Rehabilitati.pdf?rev=ddbedd6fdc4b477ba26979b17cb92842&hash=AFB24576D1AC7371736834BDE15213A8"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879550847"
+title_ref = "T31PC16923"
+portal_title = "T31PC16923 - QUEENSWAY TRACK REHABILITATION"
+title = "The Queensway Track Rehabilitation"
+posted_date = "2016-12-05"
+portal_posted_date = "2016-12-05"
+closing_date = "2017-01-18"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/February-21/7_Procurement_Authorization_The_Queensway_Track_Rehabilitati.pdf?rev=ddbedd6fdc4b477ba26979b17cb92842&hash=AFB24576D1AC7371736834BDE15213A8"
+sha256 = "4a9b8dabba332edb16d6ab4e0b9cc359e1290e0822a8f690c3df9f4dd5558220"
+
+[[links]]
+# Staff PDF p. 2 gives the posting day. The closing day comes from MERX.
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/June-15/10_PA-Supply_of_Ford_Parts.pdf?rev=36bf093a14704f28a91777806eec5f41&hash=396D7998BA8D29C42AC223A727200E78"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879610761"
+title_ref = "M06BI17057"
+portal_title = "REQUEST FOR BIDS FOR SUPPLY OF FORD PARTS FOR UP TO A 3 YEAR TERM BID NO M06BI17057"
+title = "Supply of Ford Parts"
+posted_date = "2017-02-28"
+portal_posted_date = "2017-02-28"
+closing_date = "2017-03-21"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/June-15/10_PA-Supply_of_Ford_Parts.pdf?rev=36bf093a14704f28a91777806eec5f41&hash=396D7998BA8D29C42AC223A727200E78"
+sha256 = "9e568bfe42b950640734fa5788c7a05acf0f3993af295adb8101de070419191c"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "G85-351"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/Miscellaneous-Design-Services/0000057715"
+portal_ref = "P11PN17784"
+portal_title = "Miscellaneous Design Services"
+title = "Miscellaneous Design Services"
+posted_date = "2017-06-05"
+portal_posted_date = "2017-06-05"
+closing_date = "2017-06-29"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/October-16/20_Miscellaneous_Design_Services-Procurement_Authorization.pdf?rev=7b8b05ca8f284f3bab9d30eef1804e03&hash=2B91C72D02E780ADA831E27B9112328E"
+sha256 = "af9b39bfe3e0a7f4c085e3ba458198f99f7f779cd090f9e6403c9793c20cd712"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "G35-54"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/T11PL17967-G35-54-RONCESVALLES-TRACK-CARHOUSE-MODIFICATIONS-FOR-NEW-LFLRV/0000070192"
+title_ref = "T11PL17967"
+portal_title = "T11PL17967 - G35-54 - RONCESVALLES TRACK & CARHOUSE MODIFICATIONS FOR NEW LFLRV"
+title = "Roncesvalles Track and Carhouse Modifications for New Low Floor Light Rail Vehicles (LFLRV)"
+posted_date = "2017-11-01"
+portal_posted_date = "2017-11-01"
+closing_date = "2018-01-10"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/February-15/15_Roncesvalles_Track_and_Carhouse_Modifications.pdf?rev=d3de68094b38441ea6354c3bb3771fd4&hash=5B4217F106C579560F4CD6E17FBDEF15"
+sha256 = "38b9170a52fe8e2e58d12dde56d76495f84650410d3d0cc812686d35d6f06be9"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "G85-355"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P11PY17942-G85-355-GEOTECHNICAL-CONSULTING-SERVICES-RELIEF-LINE-SOUTH/0000071117"
+portal_ref = "P11PY17942"
+portal_title = "P11PY17942 - G85-355 - GEOTECHNICAL CONSULTING SERVICES – RELIEF LINE SOUTH"
+title = "Relief Line South - Geotechnical Consulting Services"
+posted_date = "2017-11-13"
+portal_posted_date = "2017-11-13"
+closing_date = "2018-01-04"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/February-15/14_Relief_Line_South_Geotechnical_Consulting_Services.pdf?rev=b0ed167b35594af191dbcdce760397b1&hash=C4E8ADA6CCB85782DE40161123E7C989"
+sha256 = "438c3e27f766429a5e8822398cbfa893b134def509e86194d64881c034026eba"
+
+[[links]]
+# Staff PDF p. 4 gives both dates.
+native_ref = "G85-357"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P11PH17902-G85-357-RELIEF-LINE-SOUTH-STATION-DESIGN/0000071326"
+portal_ref = "P11PH17902"
+portal_title = "P11PH17902 - G85-357 - RELIEF LINE SOUTH - STATION DESIGN"
+title = "Relief Line South – Station Design consulting services"
+posted_date = "2017-11-15"
+portal_posted_date = "2017-11-15"
+closing_date = "2018-01-16"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/April-11/Reports/17_Relief_Line_South_Station_Design.pdf?rev=7e99d46597964ab4af9e6e9a6097fcd0&hash=8A5818C7A521EF7626071C95DBC6F1DC"
+sha256 = "6d96e758f50f5083f1c210b29e2ee1be66a8e629aa04c8492183618d296617ca"
+
+[[links]]
+# Staff PDF p. 4 gives both dates.
+native_ref = "G85-360"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P11PA17979-G85-360-DESIGN-SERVICES-EASIER-ACCESS-SECOND-EXIT/0000074420"
+portal_ref = "P11PA17979"
+portal_title = "P11PA17979 - G85-360 - DESIGN SERVICES – EASIER ACCESS & SECOND EXIT"
+title = "Design Consultant Services Easier Access and Second Exit Projects"
+posted_date = "2017-12-21"
+portal_posted_date = "2017-12-21"
+closing_date = "2018-01-25"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/April-11/Reports/15_Design_Consultant_Services_Easier_Access_and_Second_Exit_.pdf?rev=b4bb6b158e90493386a94817753eec22&hash=9C75ADFCD908E331C3E9726D863149A7"
+sha256 = "0856c894b437d42287a62421d85cf3a3f435d201e7ead22add228784822594c9"
+
+[[links]]
+# Staff PDF p. 2 gives both dates.
+native_ref = "CONTRACT D6-23"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/T11PC19767-D6-23-RUSSELL-CARHOUSE-LFLRV-SAND-SILO-AND-DELIVERY-SYSTEM/0000150444"
+title_ref = "T11PC19767"
+portal_title = "T11PC19767 - D6-23 - RUSSELL CARHOUSE LFLRV SAND SILO AND DELIVERY SYSTEM"
+title = "Russell Carhouse – Low Floor Light Rail Vehicle (LFLRV) Sand Silo and Delivery System"
+posted_date = "2019-05-15"
+portal_posted_date = "2019-05-15"
+closing_date = "2019-06-19"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/July_10/Reports/6_Russell_Carhouse_LFLRV_Sand_Silo_and_Delivery_System.pdf?rev=8b85e167457b43fda213dd424c3e25e2&hash=57E30FCDE96FCB93FE6A30A78B34B8BE"
+sha256 = "5d5f234f94772d55e91d0601c9c7b0088608b77227a312acb93f844a83e71bb4"
+
+[[links]]
+# Staff PDF p. 3 gives the posting day. The closing day comes from MERX.
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/January_27/Reports/5_Supply_of_Safety_Products.pdf?rev=4cffe46e3c31411daaa6898ed08872e7&hash=0212361930553A446DAF23872571CE02"
+portal_url = "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/SUPPLY-OF-SAFETY-PRODUCTS-FOR-UP-TO-A-3-YEAR-TERM-BID-NO-P08AL19229/0000159629"
+portal_ref = "P08AL19229"
+portal_title = "SUPPLY OF SAFETY PRODUCTS FOR UP TO A 3 YEAR TERM BID NO. P08AL19229"
+title = "Supply of Safety Products"
+posted_date = "2019-09-10"
+portal_posted_date = "2019-09-10"
+closing_date = "2019-10-22"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/January_27/Reports/5_Supply_of_Safety_Products.pdf?rev=4cffe46e3c31411daaa6898ed08872e7&hash=0212361930553A446DAF23872571CE02"
+sha256 = "4a147fed250b257c8206368e83673014dc373acad52dc93cddb1139f5891b367"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/December_12/Reports/9_Subway_Public_Washroom_Cleaning.pdf?rev=b5cbc5c5cebe4d99855fb4291cfce11f&hash=4ADBBD58FC26FB712DC6ECE6B1128EE4"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P31PW19931-PUBLIC-WASHROOM-CLEANING/0000162554"
+portal_ref = "P31PW19931"
+portal_title = "P31PW19931 - PUBLIC WASHROOM CLEANING"
+title = "Subway Public Washroom Cleaning"
+posted_date = "2019-10-21"
+portal_posted_date = "2019-10-21"
+closing_date = "2019-11-18"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/December_12/Reports/9_Subway_Public_Washroom_Cleaning.pdf?rev=b5cbc5c5cebe4d99855fb4291cfce11f&hash=4ADBBD58FC26FB712DC6ECE6B1128EE4"
+sha256 = "81296e8085e5fca614f26793735fb00eff67e739e4305e5ef3dfdd4dcc5ac3a5"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "G85-394"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P11PF20329-G85-394-MISCELLANEOUS-DESIGN-SERVICES/0000172220"
+portal_ref = "P11PF20329"
+portal_title = "P11PF20329 - G85-394 - MISCELLANEOUS DESIGN SERVICES"
+title = "Miscellaneous Design Services"
+posted_date = "2020-03-04"
+portal_posted_date = "2020-03-04"
+closing_date = "2020-05-19"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/September_24/Reports/7_Miscellaneous_Design_Services.pdf?rev=cdc073a10d034f93bd577dff66b23572&hash=14AF2565C17D2F6CFDAACAA8329E2AD4"
+sha256 = "ad276192d36b6679cf328223e7a4cf49767d36f3281d53aecf7e7779c23c8eed"
+
+[[links]]
+# Staff PDF p. 11 gives both dates.
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/September_24/Reports/6_Award_of_Wheel_Trans_Reservations_Call_Centre_Overflow_Con.pdf?rev=65be984dbb4a410c943704424cea3670&hash=728F61C76BE87F06AF1006B362985D97"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P34SF20719-Wheel-Trans-Reservations-Call-Centre/0000172402"
+portal_ref = "P34SF20719"
+portal_title = "P34SF20719 - Wheel-Trans Reservations Call Centre"
+title = "Wheel-Trans Reservations Contact Centre Overflow service contract"
+posted_date = "2020-03-06"
+portal_posted_date = "2020-03-06"
+closing_date = "2020-05-04"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/September_24/Reports/6_Award_of_Wheel_Trans_Reservations_Call_Centre_Overflow_Con.pdf?rev=65be984dbb4a410c943704424cea3670&hash=728F61C76BE87F06AF1006B362985D97"
+sha256 = "95f3d23e769a73ada8a3f1fd3cf63f203375ca3b410894ec2b99e5c871bd6033"
+
+[[links]]
+# Staff PDF p. 4 gives both dates.
+native_ref = "G85-399"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P11PF20708-G85-399-SUBWAY-CAPACITY-ENHANCEMENT-PROGRAM-CONSULTANT-SERVICES/0000175411"
+portal_ref = "P11PF20708"
+portal_title = "P11PF20708 - G85-399 - SUBWAY CAPACITY ENHANCEMENT PROGRAM CONSULTANT SERVICES"
+title = "Subway Capacity Enhancement Program Consulting Services"
+posted_date = "2020-05-06"
+portal_posted_date = "2020-05-06"
+closing_date = "2020-06-24"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/September_24/Reports/8_Subway_Capacity_Enhancement_Program_Consulting_Services.pdf?rev=6a50bc408e0f4ae88323875ca1296eb8&hash=F5AAAA9A40702A3D1706643D9B7DCB93"
+sha256 = "7466011bccdc254ab31d87db01655a364afc93a522242b818e0ee27e0da0d82a"
+
+[[links]]
+# Staff PDF p. 4 gives both dates.
+native_ref = "G85-400"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P11PV20738-G85-400-PROJECT-MANAGEMENT-SERVICES/0000177115"
+portal_ref = "P11PV20738"
+portal_title = "P11PV20738 - G85-400 - PROJECT MANAGEMENT SERVICES"
+title = "Project Management Services"
+posted_date = "2020-06-03"
+portal_posted_date = "2020-06-03"
+closing_date = "2020-07-28"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/October_22/Reports/6_Consultant_Support_Project_Services.pdf?rev=9d13263bda694f039d8f5bd0b002a078&hash=2744A861D38C8A891A60779012C6C332"
+sha256 = "8b29eef152a547d2e413ec3677ae4e2e9953662abc23fcf7b2a66d15cf60f3c9"
+
+[[links]]
+# Staff PDF pp. 3 and 4 give the posting and closing days respectively.
+native_ref = "G85-401"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P11PB21057-G85-401-PROVISION-OF-CONSULTANT-DESIGN-SERVICES-FOR-FACILITIES-RE/0000194981"
+portal_ref = "P11PB21057"
+portal_title = "P11PB21057 - G85-401 - PROVISION OF CONSULTANT DESIGN SERVICES FOR FACILITIES RE"
+title = "Facility Renewal Design Services"
+posted_date = "2021-03-12"
+portal_posted_date = "2021-03-12"
+closing_date = "2021-04-23"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/July_7/Reports/11_Facility_Renewal_Design_Services.pdf?rev=8d9618f1122a4daa8327af9dd0f13dd5&hash=031AA8EE38CDC261DCF854BA2066DCE9"
+sha256 = "d1ddab190c44f29122cc4e9e9d08862edc4c68575b07664d038a582c18124180"
+
+[[links]]
+# Staff PDF p. 5 gives both dates.
+native_ref = "S45-12"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/T11SA21079-S45-12-ROSEDALE-STATION-EASIER-ACCESS-PHASE-III/0000196411"
+title_ref = "T11SA21079"
+portal_title = "T11SA21079 - S45-12 - ROSEDALE STATION - EASIER ACCESS PHASE III"
+title = "Rosedale Station – Easier Access"
+posted_date = "2021-04-05"
+portal_posted_date = "2021-04-05"
+closing_date = "2021-05-18"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/July_7/Reports/3_Making_Summerhill_Rosedale_Castle_Frank_Stations_Accessibl.pdf?rev=cc3b85693cbe4397b1087112415afc49&hash=D082992C9CB793348E80B235DA7E4CA2"
+sha256 = "7479717bf26b34e82a9b0367aed917b9a512919245efcea7e8130b23fc906af8"
+
+[[links]]
+# Staff PDF p. 4 gives both dates.
+native_ref = "S45-11"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/T11PG21149-S45-11-SUMMERHILL-STATION-EASIER-ACCESS-PHASE-III/0000196540"
+title_ref = "T11PG21149"
+portal_title = "T11PG21149 - S45-11 - SUMMERHILL STATION EASIER ACCESS PHASE III"
+title = "Summerhill Station – Easier Access"
+posted_date = "2021-04-07"
+portal_posted_date = "2021-04-07"
+closing_date = "2021-05-19"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/July_7/Reports/3_Making_Summerhill_Rosedale_Castle_Frank_Stations_Accessibl.pdf?rev=cc3b85693cbe4397b1087112415afc49&hash=D082992C9CB793348E80B235DA7E4CA2"
+sha256 = "7479717bf26b34e82a9b0367aed917b9a512919245efcea7e8130b23fc906af8"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "M60-88"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/T11PR21210-M60-88-DUNCAN-SHOP-BUS-HOIST-REPLACEMENT/0000201833"
+title_ref = "T11PR21210"
+portal_title = "T11PR21210 - M60-88 - DUNCAN SHOP BUS HOIST REPLACEMENT"
+title = "Duncan Shop – Bus Hoist Replacement in Revenue Repair Area"
+posted_date = "2021-06-09"
+portal_posted_date = "2021-06-09"
+closing_date = "2021-07-23"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/September_15/Reports/11_Duncan_Shop-_Bus_Hoist_Replacement_in_Revenue_Repair_Area.pdf?rev=e9a7ad2941284fada71846b082388328&hash=4484CC47B2AE4BB1F7A6479DAEC8B8C0"
+sha256 = "b74cac87d485b4167991b8b2b50167508dca45e19d98f5a82d40a2648155ecd4"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "G85-404"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/G85-404-STRUCTURAL-ASSESSMENT-DESIGN-SERVICES-TRIENNNIAL-CONTRACT/0000202096"
+portal_ref = "P11PV21219"
+portal_title = "G85-404 - STRUCTURAL ASSESSMENT & DESIGN SERVICES – TRIENNNIAL CONTRACT"
+title = "Structural Assessment and Design Services – Triennial Contract"
+posted_date = "2021-06-11"
+portal_posted_date = "2021-06-11"
+closing_date = "2021-07-21"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/September_15/Reports/12_Structural_Assessment_and_Design_Services_Triennial_Contr.pdf?rev=de60fe2a6ab741c08a622f016407f70e&hash=FA83A646C1BF9DBD14A5F7715A86C9F3"
+sha256 = "28ee8bbb1ec20457ee16f41a279264e5979661a1a8d8eae70af778b3ae757fee"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "W45-7"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/T11SA21650-HIGH-PARK-STATION-EASIER-ACCESS-PHASE-III/0000215980"
+title_ref = "T11SA21650"
+portal_title = "T11SA21650 - HIGH PARK STATION - EASIER ACCESS PHASE III"
+title = "High Park Station Easier Access III (EAIII) - construction of new west entrance, two elevators, access ramp, utilities relocation, UPS upgrade, new fare lines and sliding door, and associated mechanical and electrical works"
+posted_date = "2022-01-18"
+portal_posted_date = "2022-01-18"
+closing_date = "2022-03-14"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/April-14/Reports/14_Making_High_Park_Station_Accessible.pdf?rev=922c26689e16451ba41eaf091b4522c0&hash=2CF11B55E32DA4D17A9500AF5ED8D9C3"
+sha256 = "af030c986ce629455e6e319eea36eaf33b5478b6a31ee14dc7627d4a3aa0b718"
+
+[[links]]
+# Staff PDF p. 3 gives both dates.
+native_ref = "D60-23"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/T11PY22150-D60-23-RUSSELL-CARHOUSE-TRACK-AND-YARD-OVERHAUL/0000221448"
+title_ref = "T11PY22150"
+portal_title = "T11PY22150 - D60-23 - RUSSELL CARHOUSE – TRACK AND YARD OVERHAUL"
+title = "Russell Carhouse – Track and Yard Overhaul"
+posted_date = "2022-04-08"
+portal_posted_date = "2022-04-08"
+closing_date = "2022-05-19"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/July-14/14_PA_Russell_Carhouse_Track_and_Yard_Overhaul.pdf?rev=494408ba889e4db4a19944f49503113a&hash=A67BF554A9CB0A2B7B6671F9D2AF7838"
+sha256 = "c45fdcd72db1d273550f4b0f88b37faf2594b73518f51755f3ade4ce3ffd2e9f"
+
+[[links]]
+# Staff PDF p. 4 gives the posting day. The closing day comes from MERX.
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2023/July-12/13_PA_Supply_of_Cummins_Factory_Remanufactured_Engines.pdf?rev=54acddd49d8d435d861b7faf911472a9&hash=81A203B5A3FB62BCEE7C3782CC12805A"
+portal_url = "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/SUPPLY-OF-CUMMINS-FACTORY-REMANUFACTURED-ENGINES-BID-NO-T06BL23249/0000245927"
+portal_ref = "T06BL23249"
+portal_title = "SUPPLY OF CUMMINS FACTORY REMANUFACTURED ENGINES BID NO. T06BL23249"
+title = "Supply of 153 Cummins factory-remanufactured engines for TTC Nova 12-metre (40-foot) buses"
+posted_date = "2023-04-24"
+portal_posted_date = "2023-04-24"
+closing_date = "2023-05-23"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2023/July-12/13_PA_Supply_of_Cummins_Factory_Remanufactured_Engines.pdf?rev=54acddd49d8d435d861b7faf911472a9&hash=81A203B5A3FB62BCEE7C3782CC12805A"
+sha256 = "4ef40489825da6dbebd4bafd444fe66c661eaaa1199dc010397e5b63851d1925"
+
+[[links]]
+# Staff PDF p. 4 gives the posting day. The closing day comes from MERX.
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/July-17/10_Procurement_Authorization_Supply_of_Graham_White_Parts.pdf?rev=1637e07faf804c4ca0d37af2581ab1b4&hash=B830062A205EF103A4E5945ABC6E3895"
+portal_url = "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/REQUEST-FOR-BIDS-FOR-THE-SUPPLY-OF-GRAHAM-WHITE-PARTS-BID-NO-M06BL24249/0000267887"
+portal_ref = "M06BL24249"
+portal_title = "REQUEST FOR BIDS FOR THE SUPPLY OF GRAHAM WHITE PARTS BID NO. M06BL24249"
+title = "Supply of Graham White Bus Parts (14 air dryer bus parts, two-year term commencing November 1, 2024, with option to extend up to 12 months)"
+posted_date = "2024-04-10"
+portal_posted_date = "2024-04-10"
+closing_date = "2024-05-08"
+missing_board_date = true
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/July-17/10_Procurement_Authorization_Supply_of_Graham_White_Parts.pdf?rev=1637e07faf804c4ca0d37af2581ab1b4&hash=B830062A205EF103A4E5945ABC6E3895"
+sha256 = "28d5be461bfd76f7b430b29eb8a8348b906f9e6e6fa43cc3cf825e6a7cdbcbf9"

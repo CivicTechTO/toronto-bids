@@ -87,6 +87,25 @@ uv run tb import-reviewed housing-consulting
 
 The Board backfill comes first so [earlier awards](research/issue-377-housing-history.md) can reuse the original heading when later changes are present. The [minutes](research/issue-377-housing-votes.md), [Procurement Award Committee results](research/issue-377-housing-pac.md) and [consulting orders](research/issue-377-housing-orders.md) have separate evidence requirements. A spending ceiling or change order can share a call number with an earlier award. Check the cited dates and scope before aggregating amounts.
 
+## Toronto Transit Commission
+
+The [TTC review](research/issue-382-ttc.md) distinguishes bid prices from recommendations, approvals and amendments. Use a working copy of the archive containing the earlier TTC staff reports, extracted results and [meeting records](research/ttc-recovered-approvals.md). Set `TB_DATA_DIR` to the copy, then run from `scrapers/`.
+
+```sh
+uv run tb extract --corpus ttc_tmmis --limit 0 --backfill
+uv run tb import-reviewed ttc-history
+uv run tb import-reviewed ttc-minutes
+uv run tb import-reviewed ttc-confirmations
+uv run tb import-reviewed ttc-changes
+uv run tb import-reviewed ttc-direct
+uv run tb import-reviewed ttc-submissions
+uv run tb import-reviewed ttc-schedules
+uv run tb import-reviewed ttc-expenditures
+uv run tb import-reviewed ttc-authorizations
+```
+
+The [joint fuel purchase](research/issue-164-bid-coverage.md) also includes TTC results. Run `uv run tb import-reviewed joint-fuel` with the accompanying City records to include it. [Purchase order schedules](research/ttc-expenditures.md) can list payments for work authorized earlier. Use the [source register](research/ttc-remaining-recommendations.md) to identify proposals whose outcomes remain uncertain.
+
 ## Historical TRCA minute books
 
 The [1983–2012 review](research/trca-minute-books.md) links each year to the original opening tables and resolutions. Use `tb import-reviewed trca-YYYY` for one reviewed year, or `tb import-reviewed trca-1983-2012` for all 100 archived PDFs. Both commands require local files with matching hashes.

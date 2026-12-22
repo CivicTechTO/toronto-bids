@@ -1,0 +1,107 @@
+# Reviewed TTC amendments and a cancellation.
+
+[[reports]]
+change = "increase"
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2007/April-18/Other/Supply_Of_Mobile_Cli.pdf?rev=4189fa5e8c1b4debac4ae0ebe3506388&hash=7BCA09CBA93E843DC2F6FAD010D441E3", "d7ee49bd85414df4e946dca41f34e834d6c8d66658e4cd88b31fcf655f5cbe83", "ttc_board"]
+decision = ["https://www.ttc.ca/All-public-meetings/board/2007/board-meetings-apr-18", "2fc9a2ec33441f748d597f7d7ad5e7cabb04a49823cbeb8c9300c98f0355dc67", "inline"]
+date = "2007-04-18"
+heading = "Approved i) Procurement Authorization – Supply of Mobile Climate Control Parts"
+supplier = "DaimlerChrysler Commercial Buses North America Limited"
+amount = "$139,000"
+separate = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2007/April-18/Other/Supply_Of_Bearings_A.pdf?rev=1563de29371a4afcadac8a637c9e635b&hash=BC915E9DE6C3BCFFEEC85A398CB8DCA1", "$293,000"]
+title = "Supply of Mobile Climate Control Parts (additional part types added to existing inventory supply contracts)"
+offers = [
+  ["DaimlerChrysler Commercial Buses North America Limited", "not_stated", "$167,601.66", ""],
+  ["Mobile Climate Control Incorporated", "not_stated", "$179,723.08", ""],
+]
+limit = "$150,000"
+prior = "$11,000"
+lot = "Increase for 11 additional Mobile Climate Control part types"
+authority = [2, "Staff forecast that the existing contract upset limit of $11,000 will not be sufficient to allow for the continued supply with the inclusion of these 11 part types. They are recommended to be awarded these 11 part types which will require an additional $139,000 resulting in a revised upset limit contract for $150,000."]
+review = "385004f2397f883410ca325dc957367ae6c4e90c1b1507a1ed1ffe1b16204184"
+
+[[reports]]
+change = "extension"
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2008/April-23/Minutes/MinutesMarch2620.pdf?rev=6871c1f2658c4b47947ef4df28dda678", "7b68f3da9cdda4a47fd3f94f6341ea65cafe1bf22c8185ddb646eb23e8863df7", "ttc_archive_minutes"]
+decision = ["https://www.ttc.ca/All-public-meetings/board/2008/board-meetings-mar-26", "24bb8267a54dd1907d361ba86e626b6d1922e598768bc5d5ab94c06ed4465907", "inline"]
+date = "2008-03-26"
+heading = "a) Purchase Authorization Amendment – Data Entry Recruiting Services"
+supplier = "Uptown Data Services"
+amount = "$332,550.00"
+check_names = ["Uptown Data Services Inc."]
+title = "Data Entry Recruiting Services — extension (Meeting 1895, item 5(a))"
+limit = "$788,850.54"
+lot = "Increase for a two-year extension to March 31, 2010"
+record = [1, "MINUTES TORONTO TRANSIT COMMISSION Meeting No. 1895 Wednesday, March 26, 2008"]
+authority = [8, "5. PROCUREMENT AUTHORIZATION AMENDMENTS a) Purchase Authorization Amendment – Data Entry Recruiting Services It is recommended that the Commission approve the extension of the contract with Uptown Data Services for an additional two years to March 31, 2010, and increase the upset limit by $332,550.00 for a revised upset limit amount of $788,850.54. APPROVED"]
+review = "94e5d3eef9770d1b174f7ac412ffdb7f04441d237fa237b56134216157482cab"
+
+[[reports]]
+change = "cancellation"
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2013/November-18/Reports/Procurement_Authoriz1.pdf?rev=557dc1de4bd2407b87ef8b2430c58224&hash=7599E7134DC08DD5B3F94903D0906E79", "022ad63a11e5d0370519181ce04ebd8d65ecbb3182fdc24d015ca636a225bdbd", "ttc_board"]
+decision = ["https://www.ttc.ca/All-public-meetings/board/2013/board-meetings-nov-18", "24d037a0248d6c84406dbf5fa815ea9f1ec491685bf3b240112fac2a3ef13fc3", "inline"]
+date = "2013-11-18"
+heading = "c) Procurement Authorization – Supply of Cummins ISB 6.7L Diesel Engines"
+supplier = "U.S. Engine Production MI, Inc."
+amount = "$6,544,232.28"
+title = "Supply of Cummins ISB 6.7L Diesel Engines (324 engines)"
+offers = [
+  ["U.S. ENGINE PRODUCTION MI, INC.", "compliant", "$6,544,232.28", "including"],
+  ["CUMMINS EASTERN CANADA LP", "non_compliant", "$7,170,094.08", ""],
+  ["WAJAX POWER SYSTEMS", "compliant", "$7,871,580.00", ""],
+  ["PERFORMANCE EQUIPMENT LTD", "non_compliant", "$9,666,666.36", ""],
+]
+posted_date = "2013-09-05"
+related = [
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/May_28/Reports/Procurement_Authorization_Supply_of_Cummins_Factory_Remanufa.pdf?rev=ef71b80747574251a31edb53f5a7a69b&hash=746AF9A4CC54699D1DAB567C88F49ED8", "a8562fa5d9aa06d8c01bbc17e1c369c1e6a8e95884ac616da24493e94799b434", "ttc_board"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/May_28/Decisions---Reports/PA_Supply_of_Cummins_Remanufactured_Diesel_Engines.pdf?rev=3f5a4dc27f774d1581e916f8d38a47b4&hash=D23CB0881EA3EEA755151A4D87E3EEAB", "69760f2ba78a64e588b48bba9180cfff8cd9f9767b374b60e25d94688170c513", "ttc_archive_decision"],
+]
+cancellation = [1, "A requirement for Cummins ISB 6.7L diesel engines was approved at the Board meeting on November 18, 2013 and a contract was awarded to U.S. Engine Production MI, Inc. Subsequent to award TTC determined there was a clear misunderstanding on the part of both parties with respect to the requirement (TTC required Cummins supplied engines and U.S. Engine Production MI, Inc. believed it could remanufacture the Cummins engine itself). Staff cancelled the Contract and re-bid the work."]
+review = "c84736e40a5f3d016bda75e6f58263cbebec70585afef13eca67777a5a025d2f"
+
+[reports.rebid]
+title = "Supply of Cummins Factory Remanufactured ISB 6.7L Diesel Engines"
+offers = [
+  ["ASHCON INTERNATIONAL INC.", "non_compliant", "$4,945,213.35", ""],
+  ["CUMMINS EASTERN CANADA LP", "compliant", "$5,150,472.43", "including"],
+  ["WAJAX POWER SYSTEMS", "not_stated", "$6,641,869.57", ""],
+  ["Baker Transit Parts", "no_bid", "", ""],
+]
+posted_date = "2014-03-25"
+date = "2014-05-28"
+supplier = "Cummins Eastern Canada LP"
+amount = "$5,150,472.43"
+approval = [1, "The Board at its meeting of Wednesday, May 28, 2014 adopted the recommendation in the staff report, as follows: “It is recommended the Board authorize the award of a contract for the supply of Cummins factory remanufactured ISB 6.7L diesel engines to Cummins Eastern Canada LP in the amount of $5,150,472.43 including applicable taxes for a period of 24 months”."]
+
+# The Original Award Value and This Amendment columns describe separate approvals.
+[[reports]]
+change = "on_call"
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/October-16/9_TYSSE_PAA_On-Call_Miscellaneous_Services.pdf?rev=6ad88000f3b74c769ade826acba96dc0&hash=F202A5F7434FA38D11C7456F1DC5D58E", "23752f9052a425f8b9c237a82cce5d9445bed52c73d6250a241324adf1e6a97e", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/October-16/9_TYSSE_PAA_On-Call_Miscellaneous_Services_Decision.pdf?rev=062c669b928a4e87aaa58a0c0606d694&hash=84DB64C0C4E7C250FF3B1787AE8F857D", "ba3b38ed222a0b99a4695ae9576f172304ff99c17171485914fc701d4a2da679", "ttc_archive_decision"]
+related = [
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/March-20/4_TYSSE_Procurement_Authorization_Amendment.pdf?rev=c7e9e52a47e8412f972758f4bc1aa3fc&hash=8C5E7C14CD0AA303EC85A2DDC9044FAC", "a4956bcf161ddfd1c72dc75c3ae72e7027d17f62fa67483652c6bc9d41f24646", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/March-20/4_TYSSE_Procurement_Authorization_Amendment_Decision.pdf?rev=776b0eca9b9c4784a1115012697b594d&hash=182A6096B93657B8EA1446D8FAB6729F", "446ea24575e251016fbd8488de32a0e63714cc618f4ea9e95103a9d86b0a4169", "ttc_archive_decision"],
+]
+reference = "C13SB17600"
+title = "Toronto-York Spadina Subway Extension – On-Call Miscellaneous Services"
+supplier = "Black and McDonald Limited"
+date = "2017-01-04"
+amount = "$2,000,000.00"
+# Date, aggregate previous changes, approved increase, revised limit, new expiry.
+amendments = [
+  ["2017-10-16", "$3,000,000.00", "$10,000,000.00", "$15,000,000.00", "June 2018"],
+  ["2018-03-20", "$19,500,000.00", "$8,300,000.00", "$29,800,000.00", "July 2018"],
+]
+authority = [
+  [2, "The package was split into two separate packages. On January 4, 2017, single source approval was sought and received by the CEO to retain the services of Black and McDonald Limited (B&M) to provide miscellaneous services to assist in the completion of works on the project, on an on-call basis."],
+  [2, "The package was split into two separate packages, one for completion services and one for on-call miscellaneous services. On January 4, 2017, single source approval was sought and received by the CEO to retain the services of Black and McDonald Limited (B&M) to provide miscellaneous services to assist in the completion of works on the Project, on an on-call basis."],
+]
+tables = [
+  [3, "Contract Contractor Award Value Previous This Revised Amendments Amendment Contract Value C13SB17600 Black and $2,000,000.00 $3,000,000.00 $10,000,000.00 $15,000,000.00 On-Call McDonald Miscellaneous Limited Services"],
+  [4, "Previous This Revised Contract Contractor Award Value Amendments Amendment Contract Value C13SB17600 Black and On-Call McDonald $2,000,000.00 $19,500,000.00 $8,300,000.00 $29,800,000.00 Miscellaneous Limited Services"],
+]
+votes = [
+  [1, "At its meeting of October 16, 2017, the Board approved the recommendations in the staff report, as follows: It is recommended that the Board authorize: 1. Contract amendment to Black and McDonald Limited for Contract C13SB17600 – On-Call Miscellaneous Services, increasing the contract upset limit amount by $10,000,000.00 bringing the total upset limit amount to $15,000,000.00 and extending the contract expiry date to June 2018."],
+  [1, "At its meeting on March 20, 2018, the TTC Board adopted the recommendations in the staff report as follows: It is recommended that: 1. The Board authorize a contract amendment to Black and McDonald Limited for 1.Contract C13SB17600 – On-Call Miscellaneous Services, increasing the contract upset limit amount by $8,300,000.00 bringing the total upset limit amount to $29,800,000.00 and extending the contract expiry date to July 2018."],
+]
+review = "0da600811b7acbc1768761783bbf20657d9c8f7571f9eb18bbf99bafd950a6d7"

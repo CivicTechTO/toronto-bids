@@ -5,6 +5,8 @@ import pytest
 from toronto_bids import cli, config
 from toronto_bids.models import AgencyBid
 from toronto_bids.sources import (
+    ttc_authorizations, ttc_changes, ttc_confirmations, ttc_direct, ttc_expenditures, ttc_review, ttc_schedules,
+    ttc_submissions,
     tchc_awards, tchc_consulting, tchc_pac, tchc_votes, tshc_review,
     tpl_archives, tpl_highlights, tpl_history, tpsb_minutes, tpsb_review,
     ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
@@ -28,6 +30,15 @@ def archive(tmp_path, monkeypatch):
     ("trca-1983-2012", trca_review, "import_minute_books", "trca"),
     *[(f"trca-{year}", trca_review, "import_year", "trca") for year in trca_review.HISTORY_YEARS],
     ("joint-fuel", joint_fuel, "import_joint_fuel", "toronto-transit-commission"),
+    ("ttc-history", ttc_review, "import_history", "toronto-transit-commission"),
+    ("ttc-minutes", ttc_review, "import_minutes", "toronto-transit-commission"),
+    ("ttc-confirmations", ttc_confirmations, "import_history", "toronto-transit-commission"),
+    ("ttc-changes", ttc_changes, "import_history", "toronto-transit-commission"),
+    ("ttc-direct", ttc_direct, "import_history", "toronto-transit-commission"),
+    ("ttc-submissions", ttc_submissions, "import_history", "toronto-transit-commission"),
+    ("ttc-schedules", ttc_schedules, "import_history", "toronto-transit-commission"),
+    ("ttc-expenditures", ttc_expenditures, "import_history", "toronto-transit-commission"),
+    ("ttc-authorizations", ttc_authorizations, "import_history", "toronto-transit-commission"),
     ("tshc", tshc_review, "import_history", "toronto-community-housing"),
     ("tchc-awards", tchc_awards, "import_awards", "toronto-community-housing"),
     ("tchc-history", tchc_awards, "import_legacy", "toronto-community-housing"),
