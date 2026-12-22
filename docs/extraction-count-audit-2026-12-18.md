@@ -1,5 +1,7 @@
 # Cached submission count audit, December 18, 2026
 
+The [December 22 review](extraction-count-audit-2026-12-22.md) adds 52 decisions. The figures below use the earlier register.
+
 The [December 18 release](https://github.com/CivicTechTO/toronto-bids-data/releases/tag/latest) has **2,176 warnings, with 1,095 still open**. The [previous audit](extraction-count-audit-2026-12-17.md) is frozen. Its 1,074 resolved URL warnings still match. The latest 29 cached responses add eight warnings, all from Toronto Public Library. Seven have a [documented count decision](research/runtime-count-reviews-2026-12-18.json). The eighth includes an anonymous disqualification.
 
 | Measure | December 17 | December 18 |

@@ -907,3 +907,166 @@ def test_december_18_supplement_binds_only_seven_new_library_count_subsets():
         assert all(any(name in quote for quote in review["evidence"]) for name in names)
         assert len(review["text_sha256"]) == 64
         assert len(review["evidence"]) == len(review["evidence_pages"]) and min(review["evidence_pages"]) > 0
+
+
+def tender(reference, *names):
+    return {"reference": reference, "stage": "single_stage", "declared_submissions": 3,
+            "bids": [{"supplier_name": name} for name in names]}
+
+
+@pytest.fixture
+def categories():
+    return [tender("RFT # 101", "Alpha", "Beta"), tender("RFT # 102", "Beta", "Gamma")]
+
+
+def review_tables(conn, contracts, *, total="Three (3) submissions were received", introduction="",
+                  tables=("RFT # 101 Alpha $40 Beta $60", "RFT # 102 Beta $20 Gamma $30"),
+                  extra="", edits=None, remove=None, sibling=None, positions=None):
+    text = introduction + " " + total + " for both categories.\f" + "\n".join(tables) + extra
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://report','hash',?)", (text,))
+    result = {"contracts": contracts}
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps(result))
+    flags = count_discrepancy_report(conn)["findings"]
+    assert len(flags) == 2
+    reviews = {}
+    for index, row in enumerate(flags):
+        names = [b["supplier_name"] for b in contracts[index]["bids"]]
+        review = dict(
+            disposition="combined_submissions", reason="Firms could bid in both categories.",
+            table_indices=positions or list(range(len(contracts))), contract_index=index, count_quote=total,
+            evidence=[total, tables[index]], evidence_pages=[1, 2],
+            text_sha256=digest(text.encode()), response_sha256=identity(result),
+            flag={k: row[k] for k in ("reference", "declared", "actual", "delta")},
+            **{k: row[k] for k in ("document_sha256", "prompt_version", "url")},
+        )
+        review["named_bidder" if len(names) == 1 else "named_bidders"] = names[0] if len(names) == 1 else names
+        if sibling:
+            review["evidence"].append(sibling)
+            review["evidence_pages"].append(2)
+        if introduction:
+            review["evidence"].append(introduction)
+            review["evidence_pages"].append(1)
+        reviews[row["review_key"]] = review
+    second = flags[1]["review_key"]
+    reviews[second].update(edits or {})
+    if remove == "review":
+        reviews.pop(second)
+    elif remove:
+        reviews[second].pop(remove)
+    report = count_discrepancy_report(conn, reviews=reviews)
+    assert not report["malformed"]
+    assert len(report["findings"]) == 2
+    return report["unresolved"]
+
+
+@pytest.mark.parametrize("total, expected", [
+    ("Three (3) submissions were received", 0),
+    ("submissions were received from the three (3) underlined proponents", 0),
+    ("Three (3) firms downloaded the documents", 2),
+    ("Four (4) submissions were received", 2),
+])
+def test_submission_total_counts_distinct_firms_across_tables(conn, categories, total, expected):
+    assert review_tables(conn, categories, total=total) == expected
+
+
+@pytest.mark.parametrize("edits, remove", [
+    ({}, "review"), ({}, "text_sha256"), ({"contract_index": 0}, None),
+    ({"count_quote": "Four (4) bids were received"}, None), ({"url": "https://other"}, None),
+    ({"table_indices": [1]}, None), ({"named_bidders": ["Gamma", "Beta"]}, None),
+])
+def test_submission_total_requires_both_matching_reviews(conn, categories, edits, remove):
+    assert review_tables(conn, categories, edits=edits, remove=remove) == 2
+
+
+@pytest.mark.parametrize("heading, introduction, expected", [
+    ("RFT # 102", "RFT No. 101, 102.", 0), ("RFT # 102", "", 2),
+    ("RFT # 102A", "RFT No. 101, 102.", 2), ("RFP # 102", "RFT No. 101, 102.", 2),
+])
+def test_submission_total_needs_the_full_numbered_reference(conn, categories, heading, introduction, expected):
+    categories[0]["reference"], categories[1]["reference"] = "RFT No. 101", "RFT No. 102"
+    tables = ["RFT # 101 Alpha $40 Beta $60", heading + " Beta $20 Gamma $30"]
+    assert review_tables(conn, categories, tables=tables, introduction=introduction) == expected
+
+
+@pytest.mark.parametrize("names, cited, expected", [
+    (["Alpha", "Beta", "Gamma"], True, 0), (["Alpha", "Beta", "Gamma"], False, 2),
+    (["Alpha", "Beta", "Delta"], True, 2), (["Alpha", "Beta", "Beta"], True, 2),
+])
+def test_submission_total_checks_tables_with_no_warning(conn, categories, names, cited, expected):
+    categories.append(tender("RFT # 103", *names))
+    table = "RFT # 103 " + " ".join(f"{name} ${i}" for i, name in enumerate(names, 1))
+    assert review_tables(conn, categories, extra="\n" + table, sibling=table if cited else None) == expected
+
+
+@pytest.mark.parametrize("change", [
+    {"stage": "prequalification_then_tender"}, {"reference": "RFT # 101"},
+    {"bids": [{"supplier_name": "Beta"}] * 2},
+])
+def test_submission_total_requires_distinct_tables_and_bidders_at_one_stage(conn, categories, change):
+    categories[1].update(change)
+    assert review_tables(conn, categories) == 2
+
+
+def test_submission_total_cannot_borrow_a_name_from_another_table(conn, categories):
+    tables = ["RFT # 101 Alpha $40 Beta $60", "RFT # 102 Gamma $30"]
+    edits = {"evidence": ["Three (3) submissions were received", *tables], "evidence_pages": [1, 2, 2]}
+    assert review_tables(conn, categories, tables=tables, edits=edits) == 2
+
+
+@pytest.mark.parametrize("count, reference, expected", [
+    ("3", None, 0), ("3", "RFT # 103", 2), (3, 103, 2),
+])
+def test_submission_total_checks_digit_strings_and_nontext_sibling_refs(conn, categories, count, reference, expected):
+    if reference is None:
+        for contract in categories:
+            contract["declared_submissions"] = count
+    else:
+        third = tender(reference, "Alpha", "Beta", "Gamma")
+        third["declared_submissions"] = count
+        categories.append(third)
+    table = "RFT # 103 Alpha $10 Beta $20 Gamma $30"
+    positions = [0, 1] if isinstance(reference, str) else None
+    assert review_tables(conn, categories, extra="\n" + table, sibling=table, positions=positions) == expected
+
+
+@pytest.mark.parametrize("name, status", [("ALPHA", "compliant"), ("Gamma", "no_bid")])
+def test_submission_total_counts_neither_declines_nor_case_variants(conn, categories, name, status):
+    categories[1]["bids"][1].update(supplier_name=name, status=status)
+    tables = ["RFT # 101 Alpha $40 Beta $60", f"RFT # 102 Beta $20 {name} $30"]
+    assert review_tables(conn, categories, tables=tables) == 2
+
+
+def test_submission_total_requires_distinct_numbered_references(conn, categories):
+    categories[1]["reference"] = "rft # 101"
+    tables = ["RFT # 101 Alpha $40 Beta $60", "rft # 101 Beta $20 Gamma $30"]
+    assert review_tables(conn, categories, tables=tables) == 2
+
+
+@pytest.mark.parametrize("total, extra, pages", [
+    ("Four (3) bids were received", "", [1, 2]),
+    ("Three (3) submissions were received", "\fThree (3) submissions were received", [3, 2]),
+])
+def test_submission_total_requires_a_single_consistent_printed_declaration(conn, categories, total, extra, pages):
+    assert review_tables(conn, categories, total=total, extra=extra, edits={"evidence_pages": pages}) == 2
+
+
+def test_submission_total_cannot_exchange_suppliers_in_one_mixed_passage(conn, categories):
+    combined = "RFT # 101 Alpha $40 Gamma $60 RFT # 102 Beta $20"
+    assert review_tables(conn, categories, tables=[combined, combined]) == 2
+
+
+def test_submission_total_keeps_an_omission_visible_when_the_firm_also_bid_elsewhere(conn, categories):
+    categories[0]["bids"].pop()  # Beta still appears in the second table
+    assert review_tables(conn, categories) == 2
+
+
+def test_submission_total_accepts_separately_cited_rows_with_a_trailing_contract_number(conn, categories):
+    quotes = ["Alpha $40 RFT # 101", "Beta $60 RFT # 101", "Beta $20 RFT # 102", "Gamma $30 RFT # 102"]
+    tables = [" ".join(quotes[:2]), quotes[2]]
+    edits = {"evidence": ["Three (3) submissions were received", *quotes[2:]], "evidence_pages": [1, 2, 2]}
+    assert review_tables(conn, categories, tables=tables, extra=" " + quotes[3], edits=edits) == 0
+
+
+def test_submission_total_matches_each_printed_name_once_even_if_price_order_differs(conn, categories):
+    tables = ["RFT # 101 Beta $60 Alpha $40", "RFT # 102 Beta $20 Gamma $30"]
+    assert review_tables(conn, categories, tables=tables) == 0

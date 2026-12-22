@@ -1,4 +1,4 @@
-"""Rebuild the open December 18 submission reviews from a private, read-only release copy."""
+"""Rebuild the December 18 or 22 submission review queue from a private, read-only release copy."""
 
 import argparse
 from collections import defaultdict
@@ -21,6 +21,9 @@ from toronto_bids.qualification import (
 
 BASE = Path(__file__).resolve().parent
 RELEASE = "11a81053b354153d19c84fffff9a82f7c7038917192314f164ac9c5d80b0db41"
+DEC_22_RELEASE = "4bdd90cb69efa39468f1490a69cd0b33e36fc656bef09e95b6199f2301096e53"
+DEC_22_REPORT = "4a4be7c820050ff91bf812d58d2c1b4a54dd6b59b7661a605b13ef54acabf3bc"
+SUPPLEMENT = "823ba40660cf5b67d931df874139d5c32fe981781c73a052e733bd764633d6f0"
 REPORT = "89dd15c8e586b82b59f9411be0f224295f09b811378839a12fe4a885918c10a3"
 REGISTER = "d4794baf2464d319035cf77d81cf1e9dbda6de10627c464df19c836ef3f73568"
 
@@ -39,6 +42,12 @@ def register():
     path = BASE / "runtime-count-holds-2026-12-18.json"
     check_file(path, REGISTER)
     return load_count_reviews([path])  # Reject duplicate URLs or fields. These are never count decisions.
+
+
+def supplement():
+    path = BASE / "runtime-count-reviews-2026-12-22.json"
+    check_file(path, SUPPLEMENT)
+    return load_count_reviews([path])
 
 
 def original(conn, url):
@@ -144,6 +153,22 @@ def verify(conn, book, report):
     return rows, proofs
 
 
+def remaining(rows, baseline, report):
+    """Keep one row per key if any of its archive URLs still needs review."""
+    def pairs(findings):
+        return {(f["review_key"], f["url"]) for f in findings}
+
+    require(not report["malformed"] and not report["unused_review_keys"], "Incomplete count review")
+    current = pairs(report["findings"])
+    require(len(current) == len(report["findings"]) and current == pairs(baseline["findings"]),
+            "Changed warning inventory")
+    pending = pairs(f for f in report["findings"] if not f["resolved"])
+    require(len(pending) == report["unresolved"] and
+            pending <= pairs(f for f in baseline["findings"] if not f["resolved"]), "Changed pending warnings")
+    keys = {key for key, _ in pending}
+    return [row for row in rows if row["review_key"] in keys]
+
+
 def physical(path, sha, proof):
     check_file(path, sha)
 
@@ -185,13 +210,16 @@ def inventory(book, decisions):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("database", type=Path, help="December 18 public bids.sqlite")
+    parser.add_argument("database", type=Path, help="Public bids.sqlite for the selected date")
+    parser.add_argument("--through", choices=["2026-12-18", "2026-12-22"], default="2026-12-18",
+                        help="Release and review cutoff. Defaults to the original December 18 audit.")
     parser.add_argument("--pdf-dir", type=Path, help="Check original <sha256>.pdf files with Poppler")
     parser.add_argument("--csv", type=Path, help="Write a new CSV for review, one row per unresolved key")
     parser.add_argument("--sources", type=Path, help="Write an inventory of original PDF digests and URLs")
     args = parser.parse_args()
 
-    check_file(args.database, RELEASE)
+    latest = args.through == "2026-12-22"
+    check_file(args.database, DEC_22_RELEASE if latest else RELEASE)
     book = register()
     decisions = load_count_reviews([BASE / f"runtime-count-reviews-2026-12-{d}.json" for d in (17, 18)])
     with closing(sqlite3.connect(args.database.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)) as conn:
@@ -199,7 +227,16 @@ def main():
         require(digest((json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode()) == REPORT,
                 "Different count report")
         rows, proofs = verify(conn, book, report)
-    require(len(rows) == len({r["review_key"] for r in rows}) == 1080, "Incomplete hold register")
+        require(len(rows) == len({r["review_key"] for r in rows}) == 1080, "Incomplete hold register")
+        if latest:
+            extra = supplement()
+            require(not decisions.keys() & extra.keys(), "A December 22 review replaces an earlier decision")
+            decisions.update(extra)
+            updated = count_discrepancy_report(conn, reviews=decisions)
+            require(digest((json.dumps(updated, indent=2, ensure_ascii=False) + "\n").encode()) == DEC_22_REPORT,
+                    "Different December 22 count report")
+            rows = remaining(rows, report, updated)
+            report = updated
     require(len(proofs) == 466, "Incomplete original document inventory")
 
     if args.pdf_dir:
