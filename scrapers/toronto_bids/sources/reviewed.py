@@ -28,8 +28,13 @@ def verified_reports(conn, folder, reports, source):
             raise ValueError(f"Conflicting {source} report at {url}")
 
 
-def check_report_aliases(conn, buyer, refs, reports, reviewed_source):
-    """Do not double count the same report under different procurement keys."""
+def report_urls(*links):
+    """Compare underlying documents while retaining the original page anchors in the archive."""
+    return {url.strip().partition("#")[0] for url in links if url}
+
+
+def report_references(conn, buyer):
+    """Include the native key because some reviewed calls use their staff report as the reference."""
     for table, links in (
         ("agency_solicitation", "portal_url"),
         ("agency_award", "report_url, staff_report_url"),
@@ -38,10 +43,16 @@ def check_report_aliases(conn, buyer, refs, reports, reviewed_source):
         for ref, source, *urls in conn.execute(
             f"SELECT native_ref, source, {links} FROM {table} WHERE buyer_id=?", (buyer,)
         ):
-            if ref in refs:
-                continue  # import_agency_rows checks all fields on the reviewed keys.
-            if source == reviewed_source or any(url and url.strip().partition("#")[0] in reports for url in (ref, *urls)):
-                raise ValueError(f"Conflicting {reviewed_source} reference {ref} in {table}")
+            yield table, ref, source, report_urls(ref, *urls)
+
+
+def check_report_aliases(conn, buyer, refs, reports, reviewed_source):
+    """Do not double count the same report under different procurement keys."""
+    for table, ref, source, urls in report_references(conn, buyer):
+        if ref in refs:
+            continue  # import_agency_rows checks all fields on the reviewed keys.
+        if source == reviewed_source or not urls.isdisjoint(reports):
+            raise ValueError(f"Conflicting {reviewed_source} reference {ref} in {table}")
 
 
 def remove_orphan(conn, buyer_id, source, ref, url, digest):

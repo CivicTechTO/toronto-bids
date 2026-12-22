@@ -786,8 +786,8 @@ def test_metrolinx_agreement_documents_two_ttc_orders_and_no_ttc_bidders(conn, s
         WHERE supplier_name_raw='Creative Carriage Ltd.' AND native_ref=staff_report_url ORDER BY award_date
     """)
     assert list(map(tuple, rows)) == [
-        ("2017-03-16", None, "20 Wheel-Trans mini-buses, 2017 delivery", statement[0]),
-        ("2017-09-05", 11400000, "60 Wheel-Trans mini-buses, 2018 delivery including change allowance",
+        ("2017-03-16", None, "20 Wheel-Trans mini-buses", statement[0]),
+        ("2017-09-05", 11400000, "60 Wheel-Trans mini-buses including change allowance",
          item["decision"][0]),
     ]
     assert conn.execute("SELECT count(*) FROM agency_bid").fetchone()[0] == 0
@@ -835,6 +835,53 @@ def test_wheel_trans_orders_need_their_own_sources(conn, staged, tmp_path, chang
     else:
         item["support"].pop(2)
     item["review"] = ttc_confirmations.fingerprint(item, [])
+    before = conn.total_changes
+    with pytest.raises(ValueError):
+        direct.import_history(conn, tmp_path)
+    assert conn.total_changes == before
+
+
+@pytest.mark.parametrize("case", [
+    "rounded total", "short name", "historical spelling", "minutes", "source alias", "wrong vendor",
+    "same document", "proposal", "changed delivery",
+])
+def test_direct_orders_guard_only_overlapping_statement_and_report_evidence(conn, staged, tmp_path, case):
+    buyer, items = staged
+    item = items["2017-09-05"]
+    statement, minutes = [doc[0] for doc in item["related"]]
+    rail = items["2013-04-24"]
+    page = statement + "#page=45"
+    if case == "rounded total":
+        row = AgencyAward(buyer, page, "Creative Carriage Ltd.", "$14.8 million",
+                          report_url=statement, source="ttc_board")
+    elif case == "short name":
+        row = AgencyAward(buyer, statement, "Creative Carriage", None, award_date="2017-03-16",
+                          report_url=statement, source="ttc_board")
+    elif case == "historical spelling":
+        row = AgencyAward(buyer, "other", "Creative Carriage Limited", "$11,400,000",
+                          staff_report_url=page, source="ttc_board")
+    elif case == "minutes":
+        row = AgencyAward(buyer, "other", "Creative Carriage", None,
+                          report_url=minutes + "#page=5", source="ttc_board")
+    elif case == "wrong vendor":
+        row = AgencyAward(buyer, page, "Other", "$100", report_url=statement, source="ttc_board")
+    elif case == "source alias":
+        row = AgencySolicitation(buyer, rail["staff"][0] + "#page=1", source="ttc_board")
+    elif case == "same document":
+        row = AgencyAward(buyer, "other", "Bombardier", None,
+                          report_url=rail["decision"][0] + "#page=1", source="ttc_board")
+    elif case == "proposal":
+        row = AgencyBid(buyer, "other", "Bombardier", None,
+                        report_url=rail["staff"][0] + "#page=2", source="ttc_board")
+    else:
+        item["statement"][1] = item["statement"][1].partition(" with 11 buses delivered")[0]
+        item["review"] = ttc_confirmations.fingerprint(item, [])
+        row = None
+    if row is not None:
+        db.upsert_row(conn, row, overwrite=False)
+    if case == "wrong vendor":
+        assert direct.import_history(conn, tmp_path)["agency_award"] > 0
+        return
     before = conn.total_changes
     with pytest.raises(ValueError):
         direct.import_history(conn, tmp_path)

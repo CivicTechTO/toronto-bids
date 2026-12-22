@@ -11,16 +11,18 @@ from toronto_bids.sources import ttc_minutes
 
 @dataclass(frozen=True)
 class Change:
-    report_index: int  # Each staff report is followed by its vote.
+    report: str
+    decision: str
     day: str
     supplier: str
     amount: str | None
     lot: str
     aliases: tuple[str, ...]
     other_amounts: tuple[str, ...] = ()
+    with_call: bool = False
 
 
-def _conditional_buses(item, evidence, supplier, aliases):
+def _conditional_buses(item, evidence, supplier, aliases, sources):
     """An approved order with an irreconcilable published total. Keep the amount unknown."""
     report, decision, later, financial, delivery = evidence
     if not item.get("conditional"):
@@ -45,14 +47,14 @@ def _conditional_buses(item, evidence, supplier, aliases):
             raise ValueError("Changed TTC funding condition or published discrepancy")
     lot = "C32PM13774 amendment, 285 additional buses (published amounts disagree)"
     subtotal = sum(map(_dollars, components))
-    return Change(8, day, supplier, None, lot, aliases, (printed, f"${subtotal:,.2f}", *components))
+    return Change(*sources, day, supplier, None, lot, aliases, (printed, f"${subtotal:,.2f}", *components))
 
 
 def _dollars(amount):
     return Decimal(amount.removeprefix("$").replace(",", ""))
 
 
-def _bus_increases(item, evidence):
+def _bus_increases(item, evidence, sources):
     """The February vote is undated. The May 2016 report confirms that approval and the option count."""
     call, = item["calls"]
     (supplier, price), = call["awards"]
@@ -83,11 +85,11 @@ def _bus_increases(item, evidence):
                     or limits != list(map(_dollars, [amount, *components]))):
                 raise ValueError(f"Conflicting TTC bus amounts or quantities on {day}")
         lot = f"C32PM13774 amendment, {units} additional buses including allowances"
-        yield Change(2 + index * 2, day, supplier, amount, lot, aliases, tuple(components))
-    yield _conditional_buses(item, evidence[8:], supplier, aliases)
+        yield Change(*sources[index + 1], day, supplier, amount, lot, aliases, tuple(components))
+    yield _conditional_buses(item, evidence[8:], supplier, aliases, sources[-1])
 
 
-def _sedan_increases(item, evidence):
+def _sedan_increases(item, evidence, sources):
     """Only the sedan votes allocate the increase between suppliers."""
     call, = item["calls"]
     original, approval, deferral, resumed, report, vote = evidence
@@ -114,10 +116,10 @@ def _sedan_increases(item, evidence):
                 or parse_agency_amount(increase) + 40_000_000 != parse_agency_amount(total)):
             raise ValueError(f"Conflicting TTC sedan increase for {code}")
         aliases = (prior[code], prior[code].split(" (")[0], "Beck Taxi" if code == "C34PZ14798" else "Co-Op")
-        yield Change(4, day, name, increase, f"{code} sedan service increase", aliases, (total,))
+        yield Change(*sources[-1], day, name, increase, f"{code} sedan service increase", aliases, (total,))
 
 
-def _repairs(item, evidence):
+def _repairs(item, evidence, sources):
     """TTC PO C31PA16912 and the OEM's XL5004 denote a single contract."""
     call, = item["calls"]
     report, vote, later, amendment = evidence
@@ -148,16 +150,19 @@ def _repairs(item, evidence):
                 or f"by {increase} (Incl. HST)" not in text or "58 trucks" not in text
                 or f"TTC PO {call['reference']} (OEM {name} contract XL5004)" not in text):
             raise ValueError("Changed TTC truck approval")
-    for index, day, firm, change, description in (
-        (0, item["date"], supplier, amount, lot), (2, date, name, increase, label),
-    ):
-        # Both motions give the increase, the new cumulative amount and a breakdown of the increase.
-        values = re.findall(ttc_minutes._AMOUNT, evidence[index])
-        if (values != re.findall(ttc_minutes._AMOUNT, evidence[index + 1])
-                or len(values) != (4 if index == 0 else 5) or values[0] != change
-                or _dollars(change) != sum(map(_dollars, values[2:]))):
+
+    def other_amounts(staff, decision, change, count):
+        # The motion gives the increase, the new cumulative amount and a breakdown of the increase.
+        values = re.findall(ttc_minutes._AMOUNT, staff)
+        if (values != re.findall(ttc_minutes._AMOUNT, decision) or len(values) != count
+                or values[0] != change or _dollars(change) != sum(map(_dollars, values[2:]))):
             raise ValueError("Changed TTC repair amounts")
-        yield Change(index, day, firm, change, description, (supplier, name), tuple(values[1:]))
+        return tuple(values[1:])
+
+    aliases = (supplier, name)
+    yield Change(*sources[0], item["date"], supplier, amount, lot, aliases,
+                 other_amounts(report, vote, amount, 4), with_call=True)
+    yield Change(*sources[1], date, name, increase, label, aliases, other_amounts(later, amendment, increase, 5))
 
 
 def verify(item, docs, evidence):
@@ -181,4 +186,7 @@ def verify(item, docs, evidence):
         raise ValueError(f"Unrecognized TTC fleet reference {ref}")
     if tuple(d[2] for d in docs) != roles or len({d[1] for d in docs}) != len(docs):
         raise ValueError(f"Wrong TTC fleet documents for {ref}")
-    return identifiers, list(increases(item, evidence))
+    # Any later confirmations after the votes (accounts, delivery records) can cover unrelated orders.
+    sources = [(report[0], vote[0]) for report, vote in zip(docs[::2], docs[1::2])
+               if (report[2], vote[2]) == role]
+    return identifiers, list(increases(item, evidence, sources))

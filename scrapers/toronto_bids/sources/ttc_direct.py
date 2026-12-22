@@ -10,7 +10,7 @@ from toronto_bids.linking.agency_reference import normalize_agency_reference
 from toronto_bids.linking.supplier import supplier_key
 from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation
 from toronto_bids.sources import ttc_confirmations, ttc_minutes, ttc_submissions
-from toronto_bids.sources.reviewed import import_agency_rows
+from toronto_bids.sources.reviewed import import_agency_rows, report_references, report_urls
 
 BUYER = "toronto-transit-commission"
 SOURCE = "ttc_board"
@@ -213,14 +213,15 @@ def _wheel_trans(conn, item, vote, support):
     if (statement[2] != "ttc_archive_report" or minutes[2] != "ttc_archive_minutes"
             or len({doc[1] for doc in (item["staff"], item["decision"], statement, minutes)}) != 4
             or item["bids"] or item["date"] != "2017-09-05" or first != "2017-03-16"
-            or lot != "20 Wheel-Trans mini-buses, 2017 delivery"
-            or scope != "60 Wheel-Trans mini-buses, 2018 delivery including change allowance"
+            or lot != "20 Wheel-Trans mini-buses"
+            or scope != "60 Wheel-Trans mini-buses including change allowance"
             or "Metrolinx released RFP-2016-TPI-009" not in support
             or "Metrolinx signed the master agreement with Creative Carriage Ltd on December 29, 2016" not in support
             or "currently contracted with Creative Carriage for the procurement of 20" not in support
             or f"On March 16, 2017, {name} was awarded a contract for the purchase of 20" not in accounts
             or "On September 5, 2017, the Board authorized the procurement of an additional 60" not in accounts
             or "the contract was awarded to Creative Carriage" not in accounts
+            or "$14.8 million with 11 buses delivered to TTC at a cost of $2.1 million" not in accounts
             or "the Board adopted the recommendations" not in resolution or not resolution.endswith(" Approved")
             or not motion or motion not in resolution or motion not in support
             or f"procurement of 60 new low floor Wheel-Trans mini-buses to {name} in the amount of {amount}" not in motion
@@ -370,8 +371,13 @@ def _prior_workcars(conn, buyer, item, support, groups):
 def _check_overlap(conn, buyer, review, awards):
     """Guard the reviewed papers and flag unresolved supplier and award collisions."""
     expected = {}
+    shared_orders = {}
     for item in review:
         papers = [item["staff"]]
+        if "wheel_trans" in item:
+            # The minutes and accounts cover many orders. Reserve only this supplier's two purchases.
+            for alias in ("Creative Carriage", "Creative Carriage Ltd.", "Creative Carriage Limited"):
+                shared_orders[supplier_key(alias)] = (item["staff"][0], {doc[0] for doc in item["related"]})
         if item["decision"][2] != "inline":  # A meeting can approve several unrelated purchases.
             papers.append(item["decision"])
         if "bell" in item:
@@ -385,9 +391,9 @@ def _check_overlap(conn, buyer, review, awards):
         expected[item["staff"][0]].update(ref for ref, _ in item.get("previous", []))
         if "bell" in item:
             expected[item["staff"][0]].add(item["staff"][0] + "#page=1")
-    for ref, report in conn.execute("SELECT native_ref,report_url FROM agency_bid WHERE buyer_id=?", (buyer,)):
-        if report in expected and ref not in expected[report]:
-            raise ValueError(f"Conflicting TTC submission for {report}")
+    for table, ref, _, urls in report_references(conn, buyer):
+        if any(url in expected and ref not in expected[url] for url in urls):
+            raise ValueError(f"Conflicting TTC purchase reference {ref} in {table}")
     by_supplier = {}
     for award in awards:
         by_supplier.setdefault(supplier_key(award.supplier_name_raw), []).append(award)
@@ -395,9 +401,12 @@ def _check_overlap(conn, buyer, review, awards):
         SELECT native_ref,report_url,staff_report_url,supplier_name_raw,award_amount,award_amount_numeric,award_date
         FROM agency_award WHERE buyer_id=?
     """, (buyer,)):
-        if any(url in expected and ref not in expected[url] for url in (decision, staff)):
-            raise ValueError(f"Conflicting TTC decision for {ref}")
-        for award in by_supplier.get(supplier_key(supplier), []):
+        key = supplier_key(supplier)
+        if key in shared_orders:
+            reference, papers = shared_orders[key]
+            if ref != reference and report_urls(ref, decision, staff) & papers:
+                raise ValueError(f"Possible duplicate TTC order for {supplier}")
+        for award in by_supplier.get(key, []):
             if ref == award.native_ref:
                 continue
             # An equal cap on a separately documented earlier purchase is not a collision.

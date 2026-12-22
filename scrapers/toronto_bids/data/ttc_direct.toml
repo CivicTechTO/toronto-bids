@@ -641,7 +641,7 @@ decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Publ
 title = "Wheel-Trans mini-buses under the Metrolinx master agreement RFP-2016-TPI-009"
 date = "2017-09-05"
 awards = [
-  ["Creative Carriage Ltd.", "$11,400,000.00", "60 Wheel-Trans mini-buses, 2018 delivery including change allowance"],
+  ["Creative Carriage Ltd.", "$11,400,000.00", "60 Wheel-Trans mini-buses including change allowance"],
 ]
 bids = []
 approval = [1, "At its meeting of September 5, 2017, the Board approved the recommendations in the staff report, as follows: It is recommended that the Board: 1. Authorize the procurement of 60 new low floor Wheel-Trans mini-buses to Creative Carriage Ltd. in the amount of $11,400,000.00 inclusive of all applicable taxes, as follows: a. $11,100,000.00 inclusive of all applicable taxes for the purchase of 60 new low floor Wheel-Trans mini-buses for delivery in 2018, which includes options and alternatives. b. $300,000.00 inclusive of all applicable taxes as an upset limit change allowance for potential contract amendments for the 2018 purchases."]
@@ -656,7 +656,7 @@ related = [
   ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/June-12/11_Draft_Consolidated_Financial_Statements_of_TTC_for_Year_E.pdf?rev=104e52e027ae49b5bbee96415f2876e5&hash=50F1F141AD716FC9F09DC3688B2A4595", "2f111de57666abb87b0406353f5dcb0589273f5fc830e85277d6433b0fc6798c", "ttc_archive_report"],
   ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/September-5/Minutes_September_5_2017.pdf?rev=b0ca7c7991e2464a994d96549458d6bc", "5b1c0b502e34d4b3ffc512353b9296f43b9072dedd24665397e2bcef71236069", "ttc_archive_minutes"],
 ]
-wheel_trans = ["2017-03-16", "20 Wheel-Trans mini-buses, 2017 delivery"]
-statement = [45, "On March 16, 2017, Creative Carriage Ltd. was awarded a contract for the purchase of 20 low floor Wheel‐Trans mini buses. The procurement of the new low floor Wheel‐Trans mini buses will be partially funded through the Federal Government Public Transit Infrastructure Fund (PTIF). On September 5, 2017, the Board authorized the procurement of an additional 60 low floor Wheel‐Trans mini buses for delivery in 2018, and the contract was awarded to Creative Carriage. As of December 31, 2017, the contract values for Creative Carriage are in total $14.8 million"]
+wheel_trans = ["2017-03-16", "20 Wheel-Trans mini-buses"]
+statement = [45, "On March 16, 2017, Creative Carriage Ltd. was awarded a contract for the purchase of 20 low floor Wheel‐Trans mini buses. The procurement of the new low floor Wheel‐Trans mini buses will be partially funded through the Federal Government Public Transit Infrastructure Fund (PTIF). On September 5, 2017, the Board authorized the procurement of an additional 60 low floor Wheel‐Trans mini buses for delivery in 2018, and the contract was awarded to Creative Carriage. As of December 31, 2017, the contract values for Creative Carriage are in total $14.8 million with 11 buses delivered to TTC at a cost of $2.1 million and the outstanding commitment is $12.7 million"]
 minutes = [5, "the Board adopted the recommendations in the staff report, as follows: It is recommended that the Board: 1. Authorize the procurement of 60 new low floor Wheel-Trans mini-buses to Creative Carriage Ltd. in the amount of $11,400,000.00 inclusive of all applicable taxes, as follows: a. $11,100,000.00 inclusive of all applicable taxes for the purchase of 60 new low floor Wheel-Trans mini-buses for delivery in 2018, which includes options and alternatives. b. $300,000.00 inclusive of all applicable taxes as an upset limit change allowance for potential contract amendments for the 2018 purchases. Approved"]
-review = "331af79f18e63dd5b074d153f0583fdbb393ab379764d3e3e301356ede58dd9c"
+review = "7ba87f7b88c878ec572ae2f0a5dcbfff4e577c00e090d3f261f89d8b8168ecc9"

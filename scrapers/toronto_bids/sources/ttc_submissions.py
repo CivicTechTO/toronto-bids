@@ -15,7 +15,7 @@ from toronto_bids.linking.agency_reference import normalize_agency_reference
 from toronto_bids.linking.supplier import supplier_key
 from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation
 from toronto_bids.sources import council, ttc_confirmations, ttc_fleet, ttc_minutes, ttc_schedules
-from toronto_bids.sources.reviewed import import_agency_rows, verify_pdf
+from toronto_bids.sources.reviewed import import_agency_rows, report_references, verify_pdf
 from toronto_bids.sources.ttc_minutes import ARCHIVE
 from toronto_bids.sources.ttc_review import BOARD
 
@@ -852,25 +852,25 @@ def _fleet_increases(conn, buyer, item):
     identifiers, changes = ttc_fleet.verify(item, docs, evidence)
     notice = next((link for link in agency_portal.reviewed_links(SOURCE) if link["native_ref"] == ref), None)
     # An earlier import may use an executed contract number in place of the tender number.
-    amendments = {docs[c.report_index + i][0] for c in changes if c.report_index for i in (0, 1)}
-    for other, url in conn.execute("""
-        SELECT native_ref,portal_url FROM agency_solicitation WHERE buyer_id=?
-        UNION ALL SELECT native_ref,report_url FROM agency_bid WHERE buyer_id=?
-        UNION ALL SELECT native_ref,NULL FROM agency_award WHERE buyer_id=?
-    """, (buyer, buyer, buyer)):
-        # The OEM uses a short order number outside the standard TTC numbering scheme.
-        codes = agency_portal.ttc_identifiers(other) | set(re.findall(r"\bXL5004\b", other.upper()))
-        if url in amendments or other != ref and (other in amendments or codes & identifiers):
+    dedicated = {item["staff"][0], item["decision"][0]}
+    for change in changes:
+        dedicated.update((change.report, change.decision))
+    for _, other, _, urls in report_references(conn, buyer):
+        if other == ref:
+            continue  # import_agency_rows checks every field for a known reference.
+        codes = agency_portal.ttc_identifiers(other)
+        # The OEM's short order number can also appear as XL-5004.
+        if re.search(r"\bXL[\s-]*5004\b", other, re.I):
+            codes = codes | {"XL5004"}
+        if urls & dedicated or codes & identifiers:
             raise ValueError(f"Conflicting TTC contract reference for {ref}")
     for change in changes:
-        index = change.report_index
-        report, vote = docs[index][0], docs[index + 1][0]
         events = {(change.day, parse_agency_amount(value)) for value in (change.amount, *change.other_amounts)}
         _check_award_overlap(conn, buyer, ref, change.supplier, set(), events=events,
-                             sources=(report, vote), aliases=change.aliases, notice=notice)
-        if index:  # The first repair approval is already included with the initial call.
+                             aliases=change.aliases, notice=notice)
+        if not change.with_call:
             yield AgencyAward(buyer, ref, change.supplier, change.amount, award_date=change.day, lot=change.lot,
-                              report_url=vote, staff_report_url=report, source=SOURCE)
+                              report_url=change.decision, staff_report_url=change.report, source=SOURCE)
 
 def _award_source(conn, item, call):
     decision, approval_sha, role = item["decision"]

@@ -2299,3 +2299,44 @@ def test_fleet_repair_review_has_one_order_and_two_verified_votes(conn, staged, 
     with pytest.raises(ValueError):
         ttc_submissions.import_history(conn, tmp_path)
     assert before == conn.total_changes
+
+
+@pytest.mark.parametrize("case", [
+    "first contract", "first order", "report page", "other bidder", "decision page", "other source",
+    "Nova without date", "disputed total", "contract number", "new tender", "early sedan vote",
+])
+def test_fleet_source_pages_and_contract_numbers_cannot_create_second_results(conn, staged, tmp_path, case):
+    bus, taxi, repairs = [item for item in ttc_submissions.reports() if "fleet" in item]
+    original = repairs["staff"][0] + "#page=4"
+    first = bus["related"][0][0] + "#page=1"
+    if case in {"first contract", "first order"}:
+        row = AgencyAward(
+            staged, repairs["staff"][0] if case == "first contract" else "other", "Bombardier", "$6,040,671.52",
+            report_url=repairs["decision"][0] + "#page=1", source="ttc_board",
+        )
+    elif case in {"report page", "other bidder"}:
+        row = AgencyBid(staged, original if case == "report page" else "other", "Bombardier",
+                        report_url=original, source="ttc_board")
+    elif case == "decision page":
+        row = AgencyAward(staged, "other", "Nova", None, report_url=bus["related"][1][0] + "#page=1",
+                          source="ttc_board")
+    elif case == "other source":
+        row = AgencyAward(staged, "other", "Nova", None, staff_report_url=first, source="ttc_board")
+    elif case == "Nova without date":
+        row = AgencyAward(staged, first, "Nova", "$30,010,975", staff_report_url=first,
+                          report_url=bus["related"][1][0] + "#page=1", source="ttc_board")
+    elif case == "disputed total":
+        row = AgencyAward(staged, bus["related"][6][0] + "#page=1", "Nova Bus", "$185,602,800.97",
+                          report_url=bus["related"][7][0] + "#page=1", source="ttc_board")
+    elif case == "contract number":
+        row = AgencySolicitation(staged, "OEM XL-5004", source="ttc_board")
+    elif case == "new tender":
+        row = AgencySolicitation(staged, "other", portal_url=first, source="ttc_board")
+    else:
+        row = AgencyAward(staged, taxi["decision"][0] + "#page=1", "Beck Taxi", "$40,000,000",
+                          source="ttc_board")
+    db.upsert_row(conn, row, overwrite=False)
+    before = conn.total_changes
+    with pytest.raises(ValueError):
+        ttc_submissions.import_history(conn, tmp_path)
+    assert conn.total_changes == before
