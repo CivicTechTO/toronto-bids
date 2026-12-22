@@ -3,12 +3,16 @@
 from importlib import resources
 import json
 from pathlib import Path
+import tomllib
 from typing import NamedTuple
 
 from toronto_bids.sources.bonfire import archive_document
 from toronto_bids.sources.reviewed import verify_pdf
 
-FILES = json.loads(resources.files("toronto_bids").joinpath("data/bonfire_publishers.json").read_text())
+DATA = resources.files("toronto_bids.data")
+FILES = json.loads(DATA.joinpath("bonfire_publishers.json").read_text())
+SUPPORTING = tomllib.loads(DATA.joinpath("bonfire_supporting.toml").read_text())
+BOARD_BUYERS = {"ep": "exhibition-place", "tpl": "toronto-public-library", "tchc": "toronto-community-housing"}
 
 
 class _Listing(NamedTuple):
@@ -73,8 +77,7 @@ def _reports():
     from toronto_bids.linking.agency_portal import reviewed_links
     from toronto_bids.sources import tchc_awards
 
-    for folder, slug in (("ep", "exhibition-place"), ("tpl", "toronto-public-library"),
-                         ("tchc", "toronto-community-housing")):
+    for folder, slug in BOARD_BUYERS.items():
         for link in reviewed_links(folder + "_board"):
             notice = _Listing(slug, link["portal_ref"], link["portal_title"], link["portal_closing_date"],
                               link["portal_buyer_label"])
@@ -88,6 +91,20 @@ def _reports():
         portal = "https://torontohousing.bonfirehub.ca/opportunities/" + item["notice"]
         year = item["year"]
         yield notice, portal, "tchc_awards", tchc_awards.url(year), tchc_awards.REPORTS[year]["sha256"]
+
+    # Some reports identify an earlier roster or cancellation. Linking the file
+    # to that stage must not carry over a later award or an incumbent's price.
+    for item in SUPPORTING["notices"]:
+        folder = item["folder"]
+        notice = _Listing(BOARD_BUYERS[folder], item["reference"], item["title"],
+                          item["closing_date"], item.get("buyer_label"))
+        portal = item["opportunity"]
+        if year := item.get("year"):
+            yield notice, portal, "tchc_awards", tchc_awards.url(year), tchc_awards.REPORTS[year]["sha256"]
+        else:
+            for key in item["reports"]:
+                report = SUPPORTING["reports"][key]
+                yield notice, portal, folder, report["url"], report["sha256"]
 
 
 def import_reports(conn, data_dir):

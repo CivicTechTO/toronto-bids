@@ -581,3 +581,48 @@ closing_date = "2026-10-08"
 portal_closing_date = "2026-10-08T15:00:00+00:00"
 report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/11/19-2026-lighting-retrofits-award-of-contracts.pdf"
 sha256 = "8ffd424f448d5698d821fd0121fdd7254aa913d5a4a509ab723fc3c0a292ad3e"
+
+[[links]]
+native_ref = "TPL RFP 005-2020"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/31709"
+portal_ref = "TPL 005-2020"
+portal_title = "CHECK POINT FIREWALL UPGRADE & ON-GOING SUPPORT SOLUTION"
+title = "Check Point Firewall Upgrade solution - software, hardware and professional services"
+closing_date = "2020-10-01"
+portal_closing_date = "2020-10-01T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-check-point-firewall-upgrade-award-of-contract.pdf"
+sha256 = "66b2c729a7d672721cf00849ca4ca3cb1e2fb8b9cded23399c9808748016613a"
+missing_board_date = true
+
+[[links]]
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-kidsstop-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/28523"
+portal_ref = "TPL 134-2019"
+portal_title = "EARLY LITERACY CENTRES"
+title = "Building KidsStops as part of the Library's capital building program"
+closing_date = "2020-01-23"
+portal_closing_date = "2020-01-23T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-kidsstop-award-of-contract.pdf"
+sha256 = "f4c15d6aa5a37a9bcbe34c121e6ebdb6aae442ca4c42667710250acc44226f2a"
+
+[[links]]
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/19-locke-branch-roof-replacement-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/50996"
+portal_ref = "154-22-TPL-RFT"
+portal_title = "ROOF REPLACEMENT AT LOCKE BRANCH"
+title = "Locke Branch Roof Replacement - materials and labour to provide a new roofing system"
+closing_date = "2022-04-08"
+portal_closing_date = "2022-04-08T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/19-locke-branch-roof-replacement-award-of-contract.pdf"
+sha256 = "75b59763ba5f061f68d64e2b6393dcfd5e0e39c0b4fd8401beb05f66266c8394"
+
+[[links]]
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/09/16-tpl-materials-recovery-service-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/105300"
+portal_ref = "126-26-TPL-RFP"
+portal_title = "BILLING AND COLLECTION SERVICES"
+title = "Toronto Public Library Materials Recovery Service (billing notice delivery and materials recovery services)"
+closing_date = "2026-06-19"
+portal_closing_date = "2026-06-19T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/09/16-tpl-materials-recovery-service-award-of-contract.pdf"
+sha256 = "7117babf5c8864ba716452aaf23cb4c6cb43ac81ab5258f9c5ae4f210ce00421"
