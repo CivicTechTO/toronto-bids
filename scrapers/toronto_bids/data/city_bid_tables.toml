@@ -1,0 +1,437 @@
+# Submission tables in City reports. See docs/research/city-bid-tables.md.
+# Rows list bidder, price, HST basis, column and scope, then status.
+# Blank and absent fields mean NULL. Original rows guard the complete legacy
+# table, including each spurious label and any original non-price text.
+
+[[tables]]
+reference = "2015.BD3.2"
+title = "Award of Request for Proposal No. 2104-14-3019 to Various Vendors for Wireless Telecommunications Services and Equipment for the City of Toronto"
+document = "2104143019"
+link = true
+odata = ["ee290c5c-db09-4c9e-869d-e7f1b4e98b2c", "RFQ", "2014-07-09", "2014-08-18"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2015/bd/bgrd/backgroundfile-74058.pdf", "34925ab574423583be16b687730d12e891c6afb0c8f303a93064bcfc37baad8c"],
+]
+original = [
+    ["Telus Communications Company"],
+    ["Wireless Systems Solutions"],
+    ["Bell Mobility Inc."],
+    ["Baka Wireless Communications"],
+    ["PageNet Canada"],
+    ["Rogers Communications Partnership"],
+    ["GRAND TOTAL (Net of HST Recoveries)"],
+]
+reviewed = [
+    ["Telus Communications Company"],
+    ["PageNet Canada"],
+    ["Bell Mobility Inc."],
+    ["Rogers Communications Partnership"],
+]
+
+[[tables]]
+reference = "2017.BA16.6"
+title = "Award of Request for Expression of Interest 9118-16-7240 - Heritage Architect Roster to the Following Firms: George Robb Architect, Stevens Burgess Architect Limited, Taylor Hazell Architects Limited, The Ventin Group (Toronto) Limited, Spencer R. Higgins, Architect, Incorporated"
+document = "9118167240"
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2017/ba/bgrd/backgroundfile-102530.pdf", "b9d6337328831172bc24aa6c3ceb8623b6afcc7d7f74002ba5b8430ba4b5eace"],
+]
+original = [
+    ["Stevens Burgess Architect Limited"],
+    ["Taylor Hazell Architects Limited"],
+    ["George Robb Architect"],
+    ["The Ventin Group (Toronto) Limited"],
+    ["TOTALS"],
+    ["George Robb Architect Stevens Burgess Architect Limited Taylor Hazell Architects Limited The Ventin Group (Toronto) Limited **Spencer R. Higgins, Architect, Incorporated"],
+    ["Range of Scores 83.7-92.5"],
+]
+reviewed = [
+    ["George Robb Architect"],
+    ["Stevens Burgess Architect Ltd."],
+    ["Taylor Hazell Architects Ltd."],
+    ["The Ventin Group (Toronto) Ltd."],
+    ["Spencer R. Higgins, Architect, Incorporated"],
+]
+
+[[tables]]
+reference = "2019.BA4.8"
+title = "Award of Call Number 4305-18-5085 to Ainsworth Inc., ESC Automation Inc., Ambient Mechanical Ltd., Siemens Canada Ltd., and VCI Controls Inc. for Preventative Maintenance and Technical Support Services for Environmental Control Systems and Building Automation Systems"
+document = "4305185085"
+crosswalk = true
+odata = ["3ecd4913-7c0a-428d-96e8-14e4ee01a631", "RFT", "2018-10-05", "2018-11-16"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2019/ba/bgrd/backgroundfile-123033.pdf", "aa921255516d9cbccaff7525bed71a49407c8ce2b7b3827838b6f1129a03bc7e"],
+]
+original = [
+    ["Ainsworth Inc.", "$104,527", "", "Price net of H.S.T."],
+    ["Option Year 1", "$60,830", "", "Price net of H.S.T."],
+    ["Option Year 2", "$62,655", "", "Price net of H.S.T."],
+    ["Option Year 3", "$64,534", "", "Price net of H.S.T."],
+    ["Total", "$306,134", "", "Price net of H.S.T."],
+    ["Ainsworth Inc.", "$117,635", "", "Price net of H.S.T."],
+    ["Option Year 1", "$68,458", "", "Price net of H.S.T."],
+    ["Option Year 2", "$70,512", "", "Price net of H.S.T."],
+    ["Option Year 3", "$72,627", "", "Price net of H.S.T."],
+    ["Total", "$344,524", "", "Price net of H.S.T."],
+    ["ESC Automation Inc.", "$416,846", "", "Price net of H.S.T."],
+    ["Option Year 1", "$242,584", "", "Price net of H.S.T."],
+    ["Option Year 2", "$249,861", "", "Price net of H.S.T."],
+    ["Option Year 3", "$527,357", "", "Price net of H.S.T."],
+    ["Total", "$1,220,836", "", "Price net of H.S.T."],
+    ["Ainsworth Inc.", "$66,697", "", "Price net of H.S.T."],
+    ["Option Year 1", "$38,815", "", "Price net of H.S.T."],
+    ["Option Year 2", "$39,979", "", "Price net of H.S.T."],
+    ["Option Year 3", "$41,178", "", "Price net of H.S.T."],
+    ["Total", "$195,338", "", "Price net of H.S.T."],
+    ["Ambient Mechanical Ltd.", "$39,009", "", "Price net of H.S.T."],
+    ["Option Year 1", "$22,702", "", "Price net of H.S.T."],
+    ["Option Year 2", "$23,383", "", "Price net of H.S.T."],
+    ["Option Year 3", "$24,084", "", "Price net of H.S.T."],
+    ["Total", "$114,248", "", "Price net of H.S.T."],
+    ["Ainsworth Inc.", "$225,631", "", "Price net of H.S.T."],
+    ["Option Year 1", "$131,306", "", "Price net of H.S.T."],
+    ["Option Year 2", "$135,246", "", "Price net of H.S.T."],
+    ["Option Year 3", "$139,303", "", "Price net of H.S.T."],
+    ["Total", "$660,817", "", "Price net of H.S.T."],
+    ["Ambient Mechanical Ltd.", "$60,482", "", "Price net of H.S.T."],
+    ["Option Year 1", "$35,198", "", "Price net of H.S.T."],
+    ["Option Year 2", "$36,254", "", "Price net of H.S.T."],
+    ["Option Year 3", "$37,342", "", "Price net of H.S.T."],
+    ["Total", "$177,137", "", "Price net of H.S.T."],
+    ["Ambient Mechanical Ltd.", "$75,650", "", "Price net of H.S.T."],
+    ["Option Year 1", "$44,025", "", "Price net of H.S.T."],
+    ["Option Year 2", "$45,346", "", "Price net of H.S.T."],
+    ["Option Year 3", "$46,706", "", "Price net of H.S.T."],
+    ["Total", "$221,560", "", "Price net of H.S.T."],
+    ["Ainsworth Inc.", "$94,145", "", "Price net of H.S.T."],
+    ["Option Year 1", "$54,788", "", "Price net of H.S.T."],
+    ["Option Year 2", "$56,431", "", "Price net of H.S.T."],
+    ["Option Year 3", "$58,124", "", "Price net of H.S.T."],
+    ["Total", "$275,725", "", "Price net of H.S.T."],
+    ["Siemens Canada Ltd.", "$205,847", "", "Price net of H.S.T."],
+    ["Option Year 1", "$119,793", "", "Price net of H.S.T."],
+    ["Option Year 2", "$123,386", "", "Price net of H.S.T."],
+    ["Option Year 3", "$127,088", "", "Price net of H.S.T."],
+    ["Total", "$602,872", "", "Price net of H.S.T."],
+    ["VCI Controls Inc.", "$106,869", "", "Price net of H.S.T."],
+    ["Option Year 1", "$62,192", "", "Price net of H.S.T."],
+    ["Option Year 2", "$64,058", "", "Price net of H.S.T."],
+    ["Option Year 3", "$65,980", "", "Price net of H.S.T."],
+    ["Total", "$312,991", "", "Price net of H.S.T."],
+    ["Ainsworth Inc.", "$54,314", "", "Price net of H.S.T."],
+    ["Option Year 1", "$31,608", "", "Price net of H.S.T."],
+    ["Option Year 2", "$32,557", "", "Price net of H.S.T."],
+    ["Option Year 3", "$33,533", "", "Price net of H.S.T."],
+    ["Total", "$159,072", "", "Price net of H.S.T."],
+]
+reviewed = [
+    ["Ainsworth Inc.", "$104,527", "excluding", "Price net of H.S.T., Group 1 – Alerton, corrected"],
+    ["VCI Controls Inc.", "$135,440", "excluding", "Price net of H.S.T., Group 1 – Alerton"],
+    ["Ainsworth Inc.", "$117,635", "excluding", "Price net of H.S.T., Group 2 – Automated Logic, corrected"],
+    ["Automated Logic Corp.", "$175,925", "excluding", "Price net of H.S.T., Group 2 – Automated Logic", "non_compliant"],
+    ["ESC Automation Inc.", "$416,846", "excluding", "Price net of H.S.T., Group 3 – Delta"],
+    ["Regulvar Canada", "$432,879", "excluding", "Price net of H.S.T., Group 3 – Delta"],
+    ["Ainsworth Inc.", "$464,123", "excluding", "Price net of H.S.T., Group 3 – Delta, corrected"],
+    ["Ainsworth Inc.", "$66,697", "excluding", "Price net of H.S.T., Group 4 – Distech, corrected"],
+    ["Ainsworth Inc.", "$36,843", "excluding", "Price net of H.S.T., Group 5 – Honeywell", "non_compliant"],
+    ["Ambient Mechanical Ltd.", "$39,009", "excluding", "Price net of H.S.T., Group 5 – Honeywell"],
+    ["VCI Controls Inc.", "$50,141", "excluding", "Price net of H.S.T., Group 5 – Honeywell"],
+    ["Ainsworth Inc.", "$225,631", "excluding", "Price net of H.S.T., Group 6 – Invensys & S.E., corrected"],
+    ["Ambient Mechanical Ltd.", "$60,482", "excluding", "Price net of H.S.T., Group 7 – Facility Explorer"],
+    ["Ainsworth Inc.", "$87,674", "excluding", "Price net of H.S.T., Group 7 – Facility Explorer, corrected"],
+    ["Ambient Mechanical Ltd.", "$75,650", "excluding", "Price net of H.S.T., Group 8 – Metasys"],
+    ["Ainsworth Inc.", "$126,765", "excluding", "Price net of H.S.T., Group 8 – Metasys, corrected"],
+    ["Johnson Controls", "$180,308", "excluding", "Price net of H.S.T., Group 8 – Metasys", "non_compliant"],
+    ["Ainsworth Inc.", "$94,145", "excluding", "Price net of H.S.T., Group 9 – Reliable, corrected"],
+    ["Energy Concepts Inc.", "$115,815", "excluding", "Price net of H.S.T., Group 9 – Reliable"],
+    ["Siemens Canada Inc.", "$205,847", "excluding", "Price net of H.S.T., Group 10 – Apogee"],
+    ["VCI Controls Inc.", "$106,869", "excluding", "Price net of H.S.T., Group 11 – Talon"],
+    ["Ainsworth Inc.", "$54,314", "excluding", "Price net of H.S.T., Group 12 – Pneumatic, corrected"],
+]
+
+[[tables]]
+reference = "2019.BA40.10"
+title = "Award of Request for Quotation 6037-18-0250 to GFL Environmental Inc. for the Non-Exclusive Supply of All Labour, Materials, Equipment, and Supervision Necessary to Provide Clean Out of Grease Traps, Holding Tanks and Interceptors"
+document = "6037180250"
+crosswalk = true
+odata = ["e257bb41-cc56-4bd2-8381-8b986e1599c3", "RFQ", "2019-01-23", "2019-03-07"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2019/ba/bgrd/backgroundfile-136551.pdf", "51127a1fa680a3fc553650ffef81706e94a1138bbea2b6834c8540016df3a914"],
+    ["https://www.toronto.ca/legdocs/mmis/2019/ba/bgrd/backgroundfile-136552.pdf", "4037db6c0e6b6dc85df86638c8a5016b5eaa03065aff134c900eac085ccd600d"],
+]
+original = [
+    ["Schedule A", "", "excluding", "Evaluated Bid Price (excluding HST)"],
+    ["GFL Environmental Inc.", "$480,350", "excluding", "Evaluated Bid Price (excluding HST)"],
+    ["Schedule B", "", "excluding", "Evaluated Bid Price (excluding HST)"],
+    ["GFL Environmental Inc.", "$64,000", "excluding", "Evaluated Bid Price (excluding HST)"],
+    ["Schedule C", "", "excluding", "Evaluated Bid Price (excluding HST)"],
+    ["GFL Environmental Inc.", "$215,875", "excluding", "Evaluated Bid Price (excluding HST)"],
+    ["Schedule D", "", "excluding", "Evaluated Bid Price (excluding HST)"],
+    ["GFL Environmental Inc.", "$90,750", "excluding", "Evaluated Bid Price (excluding HST)"],
+    ["Schedule E", "", "excluding", "Evaluated Bid Price (excluding HST)"],
+    ["GFL Environmental Inc.", "$58,800", "excluding", "Evaluated Bid Price (excluding HST)"],
+    ["TOTAL", "$909,775", "excluding", "Evaluated Bid Price (excluding HST)"],
+]
+reviewed = [
+    ["GFL Environmental Inc.", "$480,350", "excluding", "Evaluated Bid Price (excluding HST), Schedule A"],
+    ["GFL Environmental Inc.", "$64,000", "excluding", "Evaluated Bid Price (excluding HST), Schedule B"],
+    ["GFL Environmental Inc.", "$215,875", "excluding", "Evaluated Bid Price (excluding HST), Schedule C"],
+    ["GFL Environmental Inc.", "$90,750", "excluding", "Evaluated Bid Price (excluding HST), Schedule D"],
+    ["GFL Environmental Inc.", "$58,800", "excluding", "Evaluated Bid Price (excluding HST), Schedule E"],
+]
+
+[[tables]]
+reference = "2019.BA40.11"
+title = "Award for Request for Quotation 0801-19-7009 to CBRE Limited and Angus Consulting Management Limited for Preventive Maintenance Program"
+document = "0801197009"
+crosswalk = true
+odata = ["e9c8fe2e-619f-4f24-899e-5c719f5cccfc", "RFQ", "2019-02-27", "2019-04-16"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2019/ba/bgrd/backgroundfile-136561.pdf", "a70dacaf952e202a4774008275eeceda41c4e67a8984c6b7af1594621fb4355c"],
+]
+original = [
+    ["Lot 1", "", "including", "Evaluated Bid Price (including HST)"],
+    ["CBRE", "$593,250.00", "including", "Evaluated Bid Price (including HST)"],
+    ["ACML", "$748,423.69", "including", "Evaluated Bid Price (including HST)"],
+    ["Lot 2", "", "including", "Evaluated Bid Price (including HST)"],
+    ["CBRE", "$480,250.00", "including", "Evaluated Bid Price (including HST)"],
+    ["ACML", "$602,144.81", "including", "Evaluated Bid Price (including HST)"],
+    ["WBS/Cost Element: CCA247-27 - C/E 4420"],
+    ["Lot 1 - CBRE"],
+    ["Lot 2 - ACML"],
+    ["Grand Total (net of HST Recovery)"],
+]
+reviewed = [
+    ["CBRE", "$593,250.00", "including", "Evaluated Bid Price (including HST), Lot 1"],
+    ["ACML", "$748,423.69", "including", "Evaluated Bid Price (including HST), Lot 1"],
+    ["CBRE", "$480,250.00", "including", "Evaluated Bid Price (including HST), Lot 2"],
+    ["ACML", "$602,144.81", "including", "Evaluated Bid Price (including HST), Lot 2"],
+]
+
+[[tables]]
+reference = "2020.BA105.1"
+title = "Award of Ariba Doc Number 2102349866 to Various Suppliers for the Provision of Information Technology Professional Services for Technology Services"
+document = "2102349866"
+direct = true
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-157180.pdf", "d4e20057720a059382a7da0869b768d18302d74089687591dbae8e9b47f00006"],
+]
+original = [
+    ["Eagle Pro"],
+    ["1st ranked"],
+    ["Initial Term (Nov 2020 – Dec 2020)"],
+    ["Initial Term (Jan 2021 – Dec 2021)"],
+    ["Initial Term (Jan 2022 – Dec 2022)"],
+    ["Initial Term (Jan 2023 – Oct 2023)"],
+    ["Initial Contract Term"],
+    ["Option Term 1 (Nov 2023 - Dec 2023)"],
+    ["Option Term 1 (Jan 2024 – Oct 2024)"],
+    ["Option Term 2 (Nov 2024 – Dec 2024)"],
+    ["Option Term 2 (Jan 2025 – Oct 2025)"],
+    ["Total Potential Award"],
+]
+reviewed = [
+    ["2iSolutions***", "", "", "Category A - Standard"],
+    ["22nd Century***", "", "", "Category A - Standard"],
+    ["Acumen**", "", "", "Category A - Standard"],
+    ["ADGA Group***", "", "", "Category A - Standard"],
+    ["Altis Tech", "", "", "Category A - Standard"],
+    ["Arrow Workforce***", "", "", "Category A - Standard"],
+    ["Bagg Tech**", "", "", "Category A - Standard"],
+    ["Bevertec***", "", "", "Category A - Standard"],
+    ["Buchanan Tech***", "", "", "Category A - Standard"],
+    ["Compugen*", "", "", "Category A - Standard"],
+    ["CSI Consulting***", "", "", "Category A - Standard"],
+    ["Design Group**", "", "", "Category A - Standard"],
+    ["Digital Boundary**", "", "", "Category A - Standard"],
+    ["Eagle Pro", "", "", "Category A - Standard"],
+    ["Golden 5**", "", "", "Category A - Standard"],
+    ["Ian Martin***", "", "", "Category A - Standard"],
+    ["Infotek***", "", "", "Category A - Standard"],
+    ["InnoAgile***", "", "", "Category A - Standard"],
+    ["iVedha***", "", "", "Category A - Standard"],
+    ["Maplesoft**", "", "", "Category A - Standard"],
+    ["Millenium***", "", "", "Category A - Standard"],
+    ["Modis***", "", "", "Category A - Standard"],
+    ["Nexus Systems***", "", "", "Category A - Standard"],
+    ["OnX***", "", "", "Category A - Standard"],
+    ["Procom", "", "", "Category A - Standard"],
+    ["Radiant Systems***", "", "", "Category A - Standard"],
+    ["Randstad***", "", "", "Category A - Standard"],
+    ["Robertson***", "", "", "Category A - Standard"],
+    ["SI Systems***", "", "", "Category A - Standard"],
+    ["SRA Staffing***", "", "", "Category A - Standard"],
+    ["Systematix Tech***", "", "", "Category A - Standard"],
+    ["TAL Group**", "", "", "Category A - Standard"],
+    ["TEKSystems***", "", "", "Category A - Standard"],
+    ["TeraMach Tech***", "", "", "Category A - Standard"],
+    ["TES***", "", "", "Category A - Standard"],
+    ["Tundra Tech***", "", "", "Category A - Standard"],
+    ["VSoft***", "", "", "Category A - Standard"],
+    ["2iSolutions", "", "", "Category B - SAP"],
+    ["BuzzClan LLC*", "", "", "Category B - SAP"],
+    ["Calian", "", "", "Category B - SAP"],
+    ["InnoAgile*", "", "", "Category B - SAP"],
+]
+
+[[tables]]
+reference = "2021.BA155.4"
+title = "Award of Ariba Document Number 2991705089 to Star Security Incorporated, Garda Canada Security Corporation and Logixx Security Incorporated for Security Guard Services at various Respite, Refugee and Shelter Locations for Corporate Real Estate Management"
+document = "2991705089"
+direct = true
+link = true
+odata = ["bca8e499-38b9-4726-b858-912fc2378f25", "RFP", "2021-05-26", "2021-07-01"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2021/ba/bgrd/backgroundfile-171239.pdf", "b94598df84293ee3842c381f095de1699ac2d099f933904a20bcf128bbb7b72c"],
+]
+original = [
+    ["A.S.P. Incorporated"],
+    ["Cancom Security"],
+    ["Code Red Operative Group Incorporated"],
+    ["G4S Security Services"],
+    ["Garda Canada Security Corporation"],
+    ["Iron Horse Security"],
+    ["Logixx Security Incorporated"],
+    ["Neptune Security Services"],
+    ["Northwest Protection Services"],
+    ["OBN Security & Investigative Consultants Incorporated"],
+    ["Paladin Security Group Limited"],
+    ["Star Security Incorporated"],
+    ["The West Egg Group Company"],
+    ["Total"],
+]
+reviewed = []
+
+[[tables]]
+reference = "2021.BA158.1"
+title = "Award of Ariba Document Number 2991705089 to Star Security Incorporated and Garda Canada Security Corporation for Security Guard Services at Various Respite, Refugee, and Shelter Locations for Corporate Real Estate Management"
+document = "2991705089"
+direct = true
+odata = ["bca8e499-38b9-4726-b858-912fc2378f25", "RFP", "2021-05-26", "2021-07-01"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2021/ba/bgrd/backgroundfile-171857.pdf", "87f427a800c9ae69a48af5fdd3f13b581dda33c33f66c745f1b88733a5acb0dd"],
+]
+original = [
+    ["A.S.P. Incorporated"],
+    ["Cancom Security"],
+    ["Code Red Operative Group Incorporated"],
+    ["G4S Security Services"],
+    ["Garda Canada Security Corporation"],
+    ["Iron Horse Security"],
+    ["Logixx Security Incorporated"],
+    ["Neptune Security Services"],
+    ["Northwest Protection Services"],
+    ["OBN Security & Investigative Consultants Incorporated"],
+    ["Paladin Security Group Limited"],
+    ["Star Security Incorporated"],
+    ["The West Egg Group Company"],
+]
+reviewed = [
+    ["A.S.P. Incorporated"],
+    ["Cancom Security"],
+    ["Code Red Operative Group Incorporated"],
+    ["G4S Security Services"],
+    ["Garda Canada Security Corporation"],
+    ["Iron Horse Security"],
+    ["Logixx Security Incorporated"],
+    ["Neptune Security Services"],
+    ["Northwest Protection Services"],
+    ["OBN Security & Investigative Consultants Incorporated"],
+    ["Paladin Security Group Limited"],
+    ["Star Security Incorporated"],
+    ["The West Egg Group Company"],
+]
+
+[[tables]]
+reference = "2022.BA200.13"
+title = "Award of Ariba Document Number 3489401510 to Various Suppliers for the Original Equipment Manufacturer (OEM) General Motors (GM) Light-Duty Vehicle Preventative Maintenance, Repairs and Inspections Services for Fleet Services"
+document = "3489401510"
+direct = true
+odata = ["f833c401-b4fb-4c32-8f68-e05d180993ac", "RFQ", "2022-05-30", "2022-06-24"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2022/ba/bgrd/backgroundfile-229148.pdf", "74ff2733c61c9f838ef5966b6bb5e53d77a11840630c37cc9b8d3c7cef9ffeb6"],
+]
+original = [
+    ["Lot 1: Toronto and East York District", "Lot 2: Etobicoke York District", "excluding", "Bid Price (excluding HST)*"],
+    ["Humberview Chevrolet Buick GMC", "$272,392.16", "excluding", "Bid Price (excluding HST)*"],
+    ["Hogan Chevrolet Buick GMC Limited", "$276,176.58", "excluding", "Bid Price (excluding HST)*"],
+    ["Roy Foss Chevrolet Buick GMC", "$277,277.62", "excluding", "Bid Price (excluding HST)*"],
+    ["Eagle Autowerks", "Non-compliant", "excluding", "Bid Price (excluding HST)*"],
+]
+reviewed = [
+    ["Humberview Chevrolet Buick GMC", "$272,392.16", "excluding", "Bid Price (excluding HST)*, Lot 1: Toronto and East York District"],
+    ["Humberview Chevrolet Buick GMC", "$82,016.00", "excluding", "Bid Price (excluding HST)*, Lot 2: Etobicoke York District"],
+    ["Humberview Chevrolet Buick GMC", "$84,812.22", "excluding", "Bid Price (excluding HST)*, Lot 3: North York District"],
+    ["Humberview Chevrolet Buick GMC", "No Bid", "excluding", "Bid Price (excluding HST)*, Lot 4: Scarborough District", "no_bid"],
+    ["Hogan Chevrolet Buick GMC Limited", "$276,176.58", "excluding", "Bid Price (excluding HST)*, Lot 1: Toronto and East York District"],
+    ["Hogan Chevrolet Buick GMC Limited", "No bid", "excluding", "Bid Price (excluding HST)*, Lot 2: Etobicoke York District", "no_bid"],
+    ["Hogan Chevrolet Buick GMC Limited", "$85,880.26", "excluding", "Bid Price (excluding HST)*, Lot 3: North York District"],
+    ["Hogan Chevrolet Buick GMC Limited", "$124,333.87", "excluding", "Bid Price (excluding HST)*, Lot 4: Scarborough District"],
+    ["Roy Foss Chevrolet Buick GMC", "$277,277.62", "excluding", "Bid Price (excluding HST)*, Lot 1: Toronto and East York District"],
+    ["Roy Foss Chevrolet Buick GMC", "$81,922.12", "excluding", "Bid Price (excluding HST)*, Lot 2: Etobicoke York District"],
+    ["Roy Foss Chevrolet Buick GMC", "$85,302.68", "excluding", "Bid Price (excluding HST)*, Lot 3: North York District"],
+    ["Roy Foss Chevrolet Buick GMC", "$124,380.66", "excluding", "Bid Price (excluding HST)*, Lot 4: Scarborough District"],
+    ["Eagle Autowerks", "Non-compliant", "excluding", "Bid Price (excluding HST)*", "non_compliant"],
+]
+
+[[tables]]
+reference = "2023.BA12.4"
+title = "Award of Ariba Document Number 3714174258 to Toromont Material Handling and Cubex Limited for Holders, Karcher, Mathieu, and Madvac Equipment Maintenance and Repair Services for Fleet Services Division"
+document = "3714174258"
+direct = true
+odata = ["235099ba-ab75-4fe3-a88b-86af4dccb2af", "RFQ", "2022-11-08", "2022-12-20"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2023/ba/bgrd/backgroundfile-234003.pdf", "33c92ca70de3823c8b109972fbdfea1c1792115b6c3823d2a3b7a308cd3f64f1"],
+]
+original = [
+    ["Lot 1", "Lot 2", "excluding", "Bid Price (excluding H.S.T.) *"],
+    ["Toromont Material Handling", "$753,867.44", "excluding", "Bid Price (excluding H.S.T.) *"],
+    ["Cubex Limited", "No Bid", "excluding", "Bid Price (excluding H.S.T.) *"],
+]
+reviewed = [
+    ["Toromont Material Handling", "$753,867.44", "excluding", "Bid Price (excluding H.S.T.) *, Lot 1, excludes miscellaneous cost"],
+    ["Toromont Material Handling", "No Bid", "excluding", "Bid Price (excluding H.S.T.) *, Lot 2, excludes miscellaneous cost", "no_bid"],
+    ["Toromont Material Handling", "$378,911.94", "excluding", "Bid Price (excluding H.S.T.) *, Lot 3, excludes miscellaneous cost"],
+    ["Cubex Limited", "No Bid", "excluding", "Bid Price (excluding H.S.T.) *, Lots 1 and 3, excludes miscellaneous cost", "no_bid"],
+    ["Cubex Limited", "$162,483.50", "excluding", "Bid Price (excluding H.S.T.) *, Lot 2, excludes miscellaneous cost"],
+]
+
+[[tables]]
+reference = "2023.BA18.6"
+title = "Award of Ariba Document Number 3711927335 to Wilcox Door Service Inc. for the Non-exclusive Provision of Overhead Door Maintenance Services for Various Divisions of the City of Toronto"
+document = "3711927335"
+direct = true
+odata = ["b1491695-be79-4327-8c53-eeb53d4acaf3", "RFQ", "2022-12-07", "2023-01-27"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2023/ba/bgrd/backgroundfile-234865.pdf", "01b6e2cc4fff04747e19c76dfc5ec7b3bbb54801950b5f35f98ae83c9bd45578"],
+    ["https://www.toronto.ca/legdocs/mmis/2023/ba/bgrd/backgroundfile-234866.pdf", "812ea852d2c7023bcdba29f4bbe0bc82709af26182a1f8cf42d2ed3fa1166e7c"],
+]
+original = [
+    ["Lot 1 (Central Group)", "Lot 2 (East Group)", "excluding", "Bid Price (excluding H.S.T.)*"],
+    ["Wilcox Door Service", "$491,225.00", "excluding", "Bid Price (excluding H.S.T.)*"],
+]
+reviewed = [
+    ["Wilcox Door Service", "$491,225.00", "excluding", "Bid Price (excluding H.S.T.)*, Lot 1 (Central Group), first-year quantity"],
+    ["Wilcox Door Service", "$452,290.00", "excluding", "Bid Price (excluding H.S.T.)*, Lot 2 (East Group), first-year quantity"],
+    ["Wilcox Door Service", "$428,945.00", "excluding", "Bid Price (excluding H.S.T.)*, Lot 3 (West Group), first-year quantity"],
+]
+
+[[tables]]
+reference = "2023.BA27.5"
+title = "Award of Ariba Document Number 3694847548 to The Armstrong Monitoring Corporation for Gas Detection System Maintenance Services for Various Divisions of the City of Toronto"
+document = "3694847548"
+direct = true
+odata = ["139eb595-4532-4f23-af74-2646da2ae1f5", "RFQ", "2023-01-25", "2023-02-28"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2023/ba/bgrd/backgroundfile-236519.pdf", "f8da6b30571028f89b72204b5c6b558ca133f19544f269f420364271ee7373d2"],
+    ["https://www.toronto.ca/legdocs/mmis/2023/ba/bgrd/backgroundfile-236520.pdf", "e40c2b26eb6068f3d2a205d67aa3bb5c4e3b30cfd504d86438eb039e72f0016e"],
+]
+original = [
+    ["Lot 1 (Central Zone) The Armstrong Monitoring Corporation", "$474,284", "excluding", "Bid Price (excluding HST)*"],
+    ["Lot 2 (East Zone) The Armstrong Monitoring Corporation", "$421,968", "excluding", "Bid Price (excluding HST)*"],
+    ["Lot 3 (West Zone) The Armstrong Monitoring Corporation", "$207,742", "excluding", "Bid Price (excluding HST)*"],
+]
+reviewed = [
+    ["The Armstrong Monitoring Corporation", "$474,284", "excluding", "Bid Price (excluding H.S.T.)*, Lot 1 (Central Zone), annual quantity excluding markup"],
+    ["The Armstrong Monitoring Corporation", "$421,968", "excluding", "Bid Price (excluding H.S.T.)*, Lot 2 (East Zone), annual quantity excluding markup"],
+    ["The Armstrong Monitoring Corporation", "$207,742", "excluding", "Bid Price (excluding H.S.T.)*, Lot 3 (West Zone), annual quantity excluding markup"],
+]
