@@ -38,6 +38,12 @@ def check_file(path, expected):
         require(hashlib.file_digest(stream, "sha256").hexdigest() == expected, f"Changed digest for {path}")
 
 
+def committee_notes():
+    path = BASE / "committee-participants-2026-12-22.json"
+    check_file(path, "7501602dbf4da55779cb27f9003b597ceab9777fbdb28e277184dc4e935779cb")
+    return load_count_reviews([path])
+
+
 def register():
     path = BASE / "runtime-count-holds-2026-12-18.json"
     check_file(path, REGISTER)
@@ -79,13 +85,17 @@ def excerpts(conn, url, record, proof):
     return sha
 
 
-def positions(conn, sha):
-    """Use the same ordered validation and repeated-flag handling as extraction-counts."""
+def cached_response(conn, sha):
     row = conn.execute(
         "SELECT result_json FROM extraction_cache WHERE sha256=? AND extractor_version=?", (sha, EXTRACTOR_VERSION)
     ).fetchone()
     require(row is not None, f"Missing cache entry for {sha}")
-    result = validate_extraction(json.loads(row[0]))
+    return validate_extraction(json.loads(row[0]))
+
+
+def positions(conn, sha):
+    """Use the same ordered validation and repeated-flag handling as extraction-counts."""
+    result = cached_response(conn, sha)
     response = identity(result)
     for index, flag in _count_review_flags(result):
         key = identity(dict(document_sha256=sha, prompt_version=EXTRACTOR_VERSION, response_sha256=response, flag=flag))
@@ -169,6 +179,108 @@ def remaining(rows, baseline, report):
     return [row for row in rows if row["review_key"] in keys]
 
 
+def committee_labels(row, review, allowed, passages, extra):
+    """One record per source label, or one unallocated record for a conflict."""
+    key = row["review_key"]
+
+    def cite(indices, *, rules=False):
+        require(indices and all(type(i) is int and i in allowed for i in indices)
+                and len(indices) == len(set(indices)), f"Unbound Committee passage for {key}")
+        require(rules or not extra.intersection(indices), f"Unexpected selection rule for {key}")
+        pages = sorted({passages[i-1][0] for i in indices})
+        return ", ".join(map(str, pages)), " ".join(passages[i-1][1] for i in indices)
+
+    labels = review["labels"]
+    count_pages, printed = cite(review["count"])
+    require(printed.casefold().startswith("number of ") and any(c.isdigit() for c in printed),
+            f"Unconfirmed Committee count for {key}")
+    common = dict(row, cache_stage=cell(review["stage"]), printed_count=cell(printed), count_pages=count_pages,
+                  count_passages=", ".join(map(str, review["count"])))
+    if "conflict" in review:
+        indices = review["conflict"]
+        pages, evidence = cite(indices)
+        require(not labels and set(review["count"]) < set(indices) and "Recommended" in evidence,
+                f"Conflicting participants for {key}")
+        yield dict(common, review="conflict", names_in_call="", participant="", role="", participant_pages=pages,
+                   participant_passages=", ".join(map(str, indices)))
+        return
+
+    require(0 < len(labels) <= review["declared"], f"Invalid Committee label count for {key}")
+    scope = "names cover count" if len(labels) == review["declared"] else "partial"
+    seen = set()
+    for name, role, indices in labels:
+        pages, quote = cite(indices, rules=role == "allocation")
+        normalized = re.sub(r"\W", "", name.casefold())
+        require(normalized and normalized not in seen and name in quote, f"Missing or repeated Committee name for {key}")
+        seen.add(normalized)
+        if role == "allocation":
+            # The generic selection language on the report cover applies to
+            # the whole meeting. Only call-specific allocations can supply a name.
+            require("firm recommended for award" not in quote.casefold()
+                    and re.search(r"\blow(?:est)? (?:bidder|price|grand total)", quote, re.I),
+                    f"Missing selection rule for {key}")
+        else:
+            page, text = passages[indices[0]-1]
+            heading = re.match(r"Recommended (bidder/proponent|bidder|proponent|respondent)(?:s|\(s\))?(?=[: ])",
+                               text, re.I)
+            require(heading and heading[1].casefold() == role, f"Unverified Committee role for {key}")
+            # IBM's heading and name straddle a page break. A later mention
+            # elsewhere on the call (such as an overflow contract) cannot substitute.
+            if len(indices) != 1:
+                tail = passages[indices[1]-1]
+                require(len(indices) == 2 and indices[1] == indices[0] + 1 and text[heading.end():].strip() == ":"
+                        and tail == (page + 1, f"{name} APPENDIX #{review['appendix']}"),
+                        f"Unconfirmed Committee continuation for {key}")
+        yield dict(common, review="expression of interest" if role == "respondent" else scope,
+                   names_in_call=str(len(labels)), participant=cell(name), role=role, participant_pages=pages,
+                   participant_passages=", ".join(map(str, indices)))
+
+
+def committee_rows(conn, book, rows, proofs, notes):
+    """Attach labels to the verified queue without making any count decisions."""
+    pending = {r["review_key"]: r for r in rows
+               if r["organization"] == "Bid Committee" and r["cached_bid_rows"] == "0"}
+    records = []
+    for url, group in notes.items():
+        require(url in book and group["pdf_sha256"] == book[url]["pdf_sha256"], f"Changed Committee source {url}")
+        sha = group["pdf_sha256"]
+        contracts = cached_response(conn, sha)["contracts"]
+        holds = {h["review_key"]: h for h in book[url]["holds"]}
+        # Supplemental allocation rules follow the original one-based passage numbers.
+        held = proofs[sha]["passages"]
+        n = len(book[url]["passages"])
+        require(len(held) >= n and group["reviews"], f"Ambiguous Committee source {url}")
+        passages = held[:n]
+        for key, review in group["reviews"].items():
+            require(key in pending and key in holds, f"Unknown or repeated Committee hold {key}")
+            row = pending.pop(key)
+            hold = holds[key]
+            index = hold["contract_index"]
+            contract = contracts[index]
+            require(row["source_url"] == url and row["status"] == "hold" and contract.get("bids") == []
+                    and all(type(review[field]) is int for field in ("position", "appendix", "declared"))
+                    and int(row["position"]) == index + 1 == review["position"]
+                    and row["source_detail"] == f"Appendix {review['appendix']}"
+                    and row["reference"] == contract["reference"] == review["reference"]
+                    and contract["stage"] == review["stage"]
+                    and int(row["declared"]) == contract["declared_submissions"] == review["declared"]
+                    and any(review["reference"] in passages[i-1][1] for i in hold["source"]),
+                    f"Changed Committee call {key}")
+            start = len(passages)
+            if "passages" in review:
+                supplement = dict(pdf_sha256=sha, passages=review["passages"])
+                excerpts(conn, url, supplement, {"passages": passages})
+            extra = set(range(start + 1, len(passages) + 1))
+            records.extend(committee_labels(dict(row, pdf_sha256=sha), review, set(hold["source"]) | extra,
+                                            passages, extra))
+            used = {i for _, _, indices in review["labels"] for i in indices}
+            require(extra <= used, f"Unused Committee selection rule for {key}")
+        require(len(held) == n or held == passages, f"Changed Committee citations for {url}")
+        proofs[sha]["passages"] = passages
+    require(not pending, "Missing Committee holds")
+    return records
+
+
 def physical(path, sha, proof):
     check_file(path, sha)
 
@@ -208,6 +320,13 @@ def inventory(book, decisions):
     return {k: sorted(v) for k, v in sorted(files.items())}
 
 
+def write_csv(path, rows):
+    with path.open("x", encoding="utf-8-sig", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("database", type=Path, help="Public bids.sqlite for the selected date")
@@ -216,9 +335,12 @@ def main():
     parser.add_argument("--pdf-dir", type=Path, help="Check original <sha256>.pdf files with Poppler")
     parser.add_argument("--csv", type=Path, help="Write a new CSV for review, one row per unresolved key")
     parser.add_argument("--sources", type=Path, help="Write an inventory of original PDF digests and URLs")
+    parser.add_argument("--committee-csv", type=Path, help="Write participant evidence for open Committee holds")
     args = parser.parse_args()
 
     latest = args.through == "2026-12-22"
+    if args.committee_csv and not latest:
+        parser.error("--committee-csv requires --through 2026-12-22")
     check_file(args.database, DEC_22_RELEASE if latest else RELEASE)
     book = register()
     decisions = load_count_reviews([BASE / f"runtime-count-reviews-2026-12-{d}.json" for d in (17, 18)])
@@ -237,6 +359,8 @@ def main():
                     "Different December 22 count report")
             rows = remaining(rows, report, updated)
             report = updated
+        if args.committee_csv:
+            annotations = committee_rows(conn, book, rows, proofs, committee_notes())
     require(len(proofs) == 466, "Incomplete original document inventory")
 
     if args.pdf_dir:
@@ -253,10 +377,11 @@ def main():
             json.dump(files, out, ensure_ascii=False, indent=2)
             out.write("\n")
     if args.csv:
-        with args.csv.open("x", encoding="utf-8-sig", newline="") as out:
-            writer = csv.DictWriter(out, fieldnames=rows[0].keys())
-            writer.writeheader()
-            writer.writerows(rows)
+        write_csv(args.csv, rows)
+    if args.committee_csv:
+        write_csv(args.committee_csv, annotations)
+        names = sum(bool(r["participant"]) for r in annotations)
+        print(f"Verified {names} Committee participant labels. Unallocated holds total {len(annotations) - names}.")
     print(f"Verified {len(rows)} review keys covering {report['unresolved']} open URL warnings.")
     if not args.pdf_dir:
         print("Only release transcripts were checked. Supply --pdf-dir to check original pages and scans.")
