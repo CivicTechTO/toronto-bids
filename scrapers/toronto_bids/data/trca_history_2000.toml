@@ -1,0 +1,720 @@
+# TRCA 2000 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Sub-Committee.
+# P is the 2002 Authority.
+# L is the 2002 Executive Committee.
+# N is the 2001 Authority book.
+
+[documents]
+201791 = {sha256="df5e2fd918352e9e8320f44ab9a915a2c3500d7f45fa7e3bf4852edb35003fb3"}
+201770 = {sha256="385cdd30a67f64780a3e60d816e37ed2fc2a68db08264a7fe8be2fb527a3c844"}
+201772 = {sha256="0ec400d15f59088cb7298b6fee9924904e98763ed393d97d992271cd4c2f8551"}
+213034 = {sha256="67edb8bedfcb259f4f61ce76cbb851f48d7405c7c78755d9738deb6d59f36512"}
+213027 = {sha256="5fcf649331512453cfaf2aed54ac1cdec3eb2f772e74769aba78e20152721ee4"}
+211727 = {sha256="94fb0e77b11cb0c1749e5871f9da58c9b10f891eacbe0db3ea1811fe75fc070f"}
+
+# B12/00, p. 41. Three of five suppliers bid. T p. 2 gives two delivery methods. The approved
+# price is per tonne.
+[items.ES00-01]
+document = "201772"
+bid_document = "201791"
+date = "2000-02-11"
+title = "Mississauga storm water pond retrofit – 300 to 450 mm rip rap stone"
+lot_awards = [
+    {lot="Rip rap per tonne", name="J. C. Rock", amount="$14.74"},
+]
+stage = "Tender opening"
+header = "Total unit cost"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="16.61", lot="By trailer"},
+    {name="Nelson Aggregates", amount="15.46", lot="By trailer"},
+    {name="J.C. Rock", amount="14.74", lot="By trailer"},
+    {name="Dufferin Aggregates", amount="18.17", lot="By triaxle"},
+    {name="Nelson Aggregates", amount="16.85", lot="By triaxle"},
+]
+
+# A81/00, pp. 186–187 on B38/00, p. 131. The text counts nine bids. Both tables show eight firms
+# and three components. Andrew was rejected for missing information.
+[items.ES00-03]
+document = "201770"
+bid_document = "201791"
+date = "2000-04-28"
+title = "Don Valley Brick Works – Governor’s Bridge, Weston Quarry Garden Terrace and Weston Sign"
+award = ["Mopal Construction Limited", "$107,300"]
+stage = "Tender opening"
+header = "Price (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Slip-Form Construction", amount="48,738.80", lot="Lower Terrace"},
+    {name="Mopal Construction", amount="37,650.00", lot="Lower Terrace"},
+    {name="Dig-Con International Paving and Construction", amount="67,275.00", lot="Lower Terrace"},
+    {name="Pacific Paving Ltd.", amount="48,171.00", lot="Lower Terrace"},
+    {name="Martinway Contracting", amount="52,228.00", lot="Lower Terrace"},
+    {name="Canadian Building Restoration", amount="48,963.00", lot="Lower Terrace"},
+    {name="Civil Underground", amount="52,150.00", lot="Lower Terrace"},
+    {name="Andrew Paving & Eng.", amount="37,541.00", status="disqualified", lot="Lower Terrace"},
+    {name="Slip-Form Construction", amount="82,236.85", lot="Governor’s Bridge Terrace"},
+    {name="Mopal Construction", amount="67,456.00", lot="Governor’s Bridge Terrace"},
+    {name="Dig-Con International Paving and Construction", amount="128,230.00", lot="Governor’s Bridge Terrace"},
+    {name="Pacific Paving Ltd.", amount="113,064.00", lot="Governor’s Bridge Terrace"},
+    {name="Martinway Contracting", amount="75,562.00", lot="Governor’s Bridge Terrace"},
+    {name="Canadian Building Restoration", amount="104,933.00", lot="Governor’s Bridge Terrace"},
+    {name="Civil Underground", amount="67,775.00", lot="Governor’s Bridge Terrace"},
+    {name="Andrew Paving & Eng.", amount="66,670.00", status="disqualified", lot="Governor’s Bridge Terrace"},
+    {name="Slip-Form Construction", amount="1,106.80", lot="Weston Sign"},
+    {name="Mopal Construction", amount="2,194.00", lot="Weston Sign"},
+    {name="Dig-Con International Paving and Construction", amount="3,000.00", lot="Weston Sign"},
+    {name="Pacific Paving Ltd.", amount="3,000.00", lot="Weston Sign"},
+    {name="Martinway Contracting", amount="3,000.00", lot="Weston Sign"},
+    {name="Canadian Building Restoration", amount="2,600.00", lot="Weston Sign"},
+    {name="Civil Underground", amount="2,500.00", lot="Weston Sign"},
+    {name="Andrew Paving & Eng.", amount="2,400.00", status="disqualified", lot="Weston Sign"},
+]
+
+# A110/00, p. 217 on B54/00, pp. 186–188. Use the six T p. 11 prices. Award subject to approvals
+# and funding.
+[items.ES00-04]
+document = "201770"
+bid_document = "201791"
+date = "2000-05-26"
+title = "Palgrave Pond rehabilitation – dredging"
+award = ["McNally Marine Inc.", "$459,060"]
+stage = "Tender opening"
+header = "Bid amount (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="McNally Marine Inc.", amount="$459,060.00"},
+    {name="The Ontario Construction Company Limited", amount="$605,850.00"},
+    {name="Galcon Marine Limited", amount="$618,150.00"},
+    {name="Erosion Control Gabions Limited", amount="$628,911.00"},
+    {name="CRA Contractors Limited", amount="$676,560.00"},
+    {name="Dean Construction Company Limited", amount="$1,154,077.00"},
+]
+
+# T p. 9. The four laboratories quoted two items each. Exclude the bid bonds. No matching award
+# located.
+[items.ES00-05]
+document = "201791"
+title = "Laboratory analytical services"
+stage = "Tender opening"
+header = "Total cost"
+hst_unspecified = true
+bids = [
+    {name="Agra Earth & Environmental", amount="$27,873.50", lot="Item A"},
+    {name="Fine Laboratories Ltd.", amount="$24,262.25", lot="Item A"},
+    {name="Maxxam Analytics Inc.", amount="$30,141.90", lot="Item A"},
+    {name="Philip Environmental.", amount="$33,705.00", lot="Item A"},
+    {name="Agra Earth & Environmental", amount="$20,891.75", lot="Item B"},
+    {name="Fine Laboratories Ltd.", amount="$31,672.00", lot="Item B"},
+    {name="Maxxam Analytics Inc.", amount="$29,794.15", lot="Item B"},
+    {name="Philip Environmental.", amount="$37,000.60", lot="Item B"},
+]
+
+# B46/00, pp. 175–176. Use T p. 6 totals for two trucks. The review abbreviates the reference to
+# ES00-6.
+[items.ES00-06]
+document = "201772"
+bid_document = "201791"
+date = "2000-04-07"
+title = "Two new 2000/2001 quad cab trucks"
+award = ["Islington Chrysler Jeep", "$64,389.40"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Craig Hind Dodge Chrysler Ltd.", amount="68318.00"},
+    {name="Colombo Chrysler Dodge Limited", amount="65140.00"},
+    {name="Islington Chrysler Jeep", amount="64389.40", status="compliant"},
+    {name="Centennial Chrysler", amount="64979.00"},
+    {name="Markham Dodge Chrysler", amount="66203.65"},
+    {name="Raceway Chrysler", amount="67796.50"},
+    {name="Downsview Chrysler", amount="65232.00"},
+]
+
+# B46/00, pp. 175–176. T p. 7 agrees with the approval. The comparison prints ES00-7 and
+# $23,800.00 for Centennial.
+[items.ES00-07]
+document = "201772"
+bid_document = "201791"
+date = "2000-04-07"
+title = "New 2000/2001 club cab pickup truck"
+award = ["Centennial Chrysler", "$23,800.10"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Craig Hind Dodge Chrysler Ltd.", amount="25215.45"},
+    {name="Colombo Chrysler Dodge Limited", amount="24288.85"},
+    {name="Islington Chrysler Jeep", amount="24334.45"},
+    {name="Centennial Chrysler", amount="23800.10", status="compliant"},
+    {name="Markham Dodge Chrysler", amount="23828.45"},
+    {name="Raceway Chrysler", amount="25122.60"},
+    {name="Downsview Chrysler", amount="24323.35"},
+]
+
+# A109/00, p. 216 on B53/00, p. 185. Five pre-tax prices. T p. 13 and the review disagree on
+# Tartu’s tax-inclusive total. The extra 10% authority is contingent.
+[items.ES00-10]
+document = "201770"
+bid_document = "201772"
+date = "2000-05-26"
+title = "Black Creek Pioneer Village – restoration of Burwick House"
+award = ["Sandgate Construction Limited", "$236,700"]
+header = "Bid (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Sandgate Construction Limited", amount="$236,700.00"},
+    {name="J.D. Strachan Constr. Ltd.", amount="$249,814.00"},
+    {name="Tartu Inc.", amount="$264,269.00"},
+    {name="Roof Tile Mgmt. Inc.", amount="$295,327.10"},
+    {name="Maxim General Contr", amount="$397,000.00"},
+]
+
+# B153/00, pp. 669–670 on T p. 27. A238/00, p. 370 receives this decision.
+[items.ES00-8]
+document = "201772"
+bid_document = "201791"
+date = "2000-10-13"
+title = "2000/2001 chassis cab truck with dump box"
+award = ["Alex Irvine Motors Ltd.", "$39,143.70"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Humberview GMC Truck Centre", amount="$40,274.45"},
+    {name="Marvin Starr Pontiac Buick Cadillac Inc.", amount="$40,408.80"},
+    {name="Alex Irvine Motors Ltd.", amount="$39,143.70", status="compliant"},
+]
+
+# B85/00, pp. 335–336. T p. 15 and the review say 45 horsepower. The approval says 42
+# horsepower.
+[items.ES00-11]
+document = "201772"
+bid_document = "201791"
+date = "2000-06-02"
+title = "Four-wheel-drive tractor loader with cab"
+award = ["Stewart’s New Holland Equipment Limited", "$42,965.15"]
+stage = "Tender opening"
+header = "Bid amount (including PST and GST)"
+hst_unspecified = true
+bids = [
+    {name="Westmetro Ford Equipment Sales Ltd.", amount="$46,368.00"},
+    {name="Nobleton Farm Service Ltd.", amount="$43,411.35"},
+    {name="Hutchinson Farm Supply Inc.", amount="$49,861.70"},
+    {name="Kooy Lawn Equipment Limited", amount="$48,550.57"},
+    {name="Stewarts New Holland Equipment Ltd.", amount="$42,965.15", status="compliant"},
+]
+
+# T p. 16. Five bids. No approval located. B85/00 concerns ES00-11 and ES00-13.
+[items.ES00-12]
+document = "201791"
+title = "Four-wheel-drive 55 horsepower tractor loader with cab"
+stage = "Tender opening"
+header = "Bid amount (including PST and GST)"
+hst_unspecified = true
+bids = [
+    {name="Westmetro Ford Equipment Sales Ltd.", amount="$49,024.50"},
+    {name="Nobleton Farm Service Ltd.", amount="$47,551.35"},
+    {name="Hutchinson Farm Supply Inc.", amount="$53,811.95"},
+    {name="Kooy Lawn Equipment Limited", amount="$50,873.57"},
+    {name="Stewarts New Holland Equipment Ltd.", amount="$45,312.30"},
+]
+
+# B85/00, pp. 335–336. The T p. 16 totals cover both mower configurations.
+[items.ES00-13]
+document = "201772"
+bid_document = "201791"
+date = "2000-06-02"
+title = "Two four-wheel-drive 16 horsepower tractors with cabs"
+award = ["Nobleton Farm Service Ltd.", "$43,698.85"]
+stage = "Tender opening"
+header = "Total (including PST and GST)"
+hst_unspecified = true
+bids = [
+    {name="Westmetro Ford Equipment Sales Ltd.", amount="$49,553.50"},
+    {name="Nobleton Farm Service Ltd.", amount="$43,698.85", status="compliant"},
+    {name="Hutchinson Farm Supply Inc.", amount="$46,432.40"},
+    {name="Kooy Lawn Equipment Limited", amount="$47,045.05"},
+    {name="Stewarts New Holland Equipment Ltd.", amount="$51,713.20"},
+]
+
+# A157/00, p. 278 on B95/00, pp. 366–367. Use the reviewed triaxle weight over T p. 19. N
+# A140/01, p. 163 and P A189/02, pp. 192–193 extend the same contract. No annual totals.
+[items.ES00-14]
+document = "201770"
+bid_document = "201772"
+date = "2000-07-28"
+title = "Operated heavy construction equipment and dump trucks – hourly rental rates"
+lot_awards = [
+    {lot="2000/2001", name="Sartor and Susin Limited"},
+    {lot="2001/2002", name="Sartor and Susin Ltd.", document="211727", date="2001-07-27"},
+    {lot="2002/2003", name="Sartor and Susin Limited", document="213034", date="2002-07-26"},
+]
+header = "Hourly rates"
+hst_unspecified = true
+bids = [
+    {name="Ambler and Co.", amount="79.50", lot="Crawler front end loader – 13,500 kg"},
+    {name="Ambler and Co.", amount="85.00", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="Ambler and Co.", amount="69.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="Ambler and Co.", amount="60.00", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="Ambler and Co.", amount="45.00", lot="Tandem dump truck"},
+    {name="Ambler and Co.", amount="65.00", lot="Triaxle dump truck – 32,000 kg"},
+    {name="Sartor and Susin Ltd.", amount="53.00", lot="Crawler bulldozer – 45 kW"},
+    {name="Sartor and Susin Ltd.", amount="56.00", lot="Crawler bulldozer – 80 kW"},
+    {name="Sartor and Susin Ltd.", amount="63.00", lot="Crawler bulldozer – 100 kW"},
+    {name="Sartor and Susin Ltd.", amount="72.00", lot="Crawler bulldozer – 140 kW"},
+    {name="Sartor and Susin Ltd.", amount="59.00", lot="Crawler front end loader – 13,500 kg"},
+    {name="Sartor and Susin Ltd.", amount="68.50", lot="Crawler front end loader – 21,000 kg"},
+    {name="Sartor and Susin Ltd.", amount="77.50", lot="Crawler hydraulic backhoe – 24,000 kg"},
+    {name="Sartor and Susin Ltd.", amount="90.00", lot="Crawler hydraulic backhoe – 40,000 kg"},
+    {name="Sartor and Susin Ltd.", amount="95.00", lot="Crawler hydraulic backhoe – 50,000 kg"},
+    {name="Sartor and Susin Ltd.", amount="67.00", lot="4WD rubber front end loader – 14,000 kg"},
+    {name="Sartor and Susin Ltd.", amount="48.50", lot="2WD tractor loader/backhoe – 45 kW"},
+    {name="Sartor and Susin Ltd.", amount="67.00", lot="Rock truck – 14,000 kg"},
+    {name="Sartor and Susin Ltd.", amount="76.00", lot="Rock truck – 23,000 kg"},
+    {name="Sartor and Susin Ltd.", amount="44.00", lot="Tandem dump truck"},
+    {name="Sartor and Susin Ltd.", amount="60.00", lot="Triaxle dump truck – 32,000 kg"},
+]
+
+# B130/00, pp. 591–592. Retain T p. 25 prices. Review adds GST for Nobleton and Hutchinson.
+[items.ES00-15]
+document = "201772"
+bid_document = "201791"
+date = "2000-09-15"
+title = "62 PTO horsepower tractor with self-levelling loader and factory cab"
+award = ["Stewart’s New Holland Equipment Ltd.", "$50,084.80"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Westmetro Ford Equipment Sales Ltd.", amount="$53,256.50"},
+    {name="Stewart's New Holland Equipment Ltd.", amount="$50,084.80", status="compliant"},
+    {name="Nobleton Farm Service Ltd.", amount="$48,826.80", header="Total tendered price (excluding GST)"},
+    {name="Kooy Brothers Lawn Equipment", amount="$50,315.08"},
+    {name="Hutchinson Farm Supply", amount="$54,896.40", header="Total tendered price (excluding GST)"},
+]
+
+# T p. 21. Two offers for the William Granger Greenway project. No tender number or award
+# located.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201791&dbid=0#page=21"]
+document = "201791"
+title = "Humber River pedestrian bridge – William Granger Greenway project"
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Eagle Bridge Inc.", amount="$24,048.25"},
+    {name="Algonquin Bridge", amount="$21,045.83"},
+]
+
+# T p. 23. Use only the priced rows for this material. B131/00 concerns ES00-18 alone.
+[items.ES00-16]
+document = "201791"
+title = "McFall Dam – 4–6 tonne armourstone"
+stage = "Tender opening"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Nelson Aggregate", amount="$48.70"},
+    {name="Blue Circle Aggregate", amount="$21.60 F.O.B."},
+    {name="J.C. Rock", amount="$33.00"},
+]
+
+# T p. 23. Use only the priced rows for this material. B131/00 concerns ES00-18 alone.
+[items.ES00-17]
+document = "201791"
+title = "McFall Dam – 225–450 mm rip rap stone"
+stage = "Tender opening"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Nelson Aggregate", amount="$19.01"},
+    {name="James Dick Aggregate", amount="$20.81"},
+    {name="Dufferin Aggregate", amount="$22.42"},
+    {name="J.C. Rock", amount="$16.50"},
+]
+
+# T p. 23. Use only the priced rows for this material. B131/00 concerns ES00-18 alone.
+[items.ES00-19]
+document = "201791"
+title = "McFall Dam – 100–500 mm river roundstone"
+stage = "Tender opening"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Nelson Aggregate", amount="$30.92"},
+    {name="James Dick Aggregate", amount="$21.20"},
+    {name="J.C. Rock", amount="$23.00"},
+]
+
+# B131/00, pp. 592–593. T p. 23 gives the dimensions. Two prices per tonne and one estimated
+# total.
+[items.ES00-18]
+document = "201772"
+date = "2000-09-15"
+title = "McFall Dam – 900–1,200 mm field boulders"
+award = ["J. C. Rock Ltd.", "$28,000"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="James Dick Aggregate", amount="$55.00"},
+    {name="J. C. Rock Ltd.", amount="$35.00"},
+]
+
+# B132/00, pp. 593–594. Two tenders and one non-bid. A206/00, p. 349 records the withdrawal.
+[items.ES00-20]
+document = "201772"
+title = "Black Creek Pioneer Village – Halfway House exterior restoration and renovation"
+header = "Bid amount (including GST)"
+hst_unspecified = true
+bids = [
+    {name="ROOF TILE MANAGEMENT", amount="$138,000"},
+    {name="SANDGATE CONSTRUCTION LTD.", amount="$127,330"},
+]
+
+# T p. 30. Use the two printed totals. Three other rows contain only the common contingency.
+# B125/00, p. 521 asks for a review. A p. 348 records the withdrawal.
+[items.ES00-21]
+document = "201791"
+title = "Brimley Road South pedestrian trail construction"
+stage = "Tender opening"
+header = "Total (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Mopal Construction Ltd.", amount="503,328.00"},
+    {name="Serve Construction Ltd.", amount="565,201.39"},
+]
+
+# B175/00, pp. 741–742. T p. 36 gives the October 12 deadline and GST-inclusive totals. B p. 742
+# gives the four pre-tax totals. A p. 393 receives the decision.
+[items.ES00-23]
+document = "201772"
+date = "2000-11-03"
+title = "Bridal Trail stormwater pond retrofit – concrete weir outlet structure"
+closed = "2000-10-12"
+award = ["Hobden Construction Co. Ltd.", "$79,250"]
+header = "Total cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Hobden Construction Co. Ltd.", amount="$79,250"},
+    {name="Somerville Construction", amount="$80,836"},
+    {name="Dagmar Construction Inc.", amount="$91,338"},
+    {name="Civil Underground & Excavating Co. Ltd.", amount="$118,432"},
+]
+
+# B154/00, pp. 671–673. A238/00, p. 370 confirms the numbering over T p. 33. Robinson’s total
+# includes $500 delivery. Approval is an approximate minimum.
+[items.CA00-001]
+document = "201772"
+date = "2000-10-13"
+title = "Pre-packaged maple syrup"
+award = ["Robinson’s Maple Products", "$63,000"]
+header = "Total"
+hst_unspecified = true
+bids = [
+    {name="ROBINSON'S MAPLE PRODUCTS", amount="$62,299.00"},
+    {name="SMOKEY KETTLE MAPLE COMPANY LTD.", amount="$73,385.60"},
+]
+
+# B154/00, pp. 671 and 674. A238/00, p. 370 confirms the numbering. T p. 33 reverses both the
+# call numbers and the bulk bidder prices. Approval is an approximate minimum.
+[items.CA00-002]
+document = "201772"
+date = "2000-10-13"
+title = "Bulk maple syrup"
+award = ["Robinson’s Maple Products", "$7,200"]
+header = "Total"
+hst_unspecified = true
+bids = [
+    {name="ROBINSON'S MAPLE PRODUCTS", amount="$7,200.00"},
+    {name="SMOKEY KETTLE MAPLE COMPANY LTD.", amount="$8,424.00"},
+]
+
+# T p. 40. January 12, 2001 opening. Preserve the two scopes as printed. Three blank lines. No
+# corresponding approval located.
+[items.CA00-003]
+document = "201791"
+title = "Maple syrup products"
+stage = "Tender opening"
+header = "Total tendered price (GST included)"
+hst_unspecified = true
+bids = [
+    {name="Smokey Kettle", amount="16,055.16", lot="All products"},
+    {name="Maple Orchard Farms", amount="20,083", lot="No popcorn, granulated sugar"},
+]
+
+# B199/00, p. 854. T p. 38 gives the two references but puts the office basket totals under
+# paper. Four paper bids, only one named price. A p. 420 receives both decisions.
+[items."F&BD00-01"]
+document = "201772"
+date = "2001-01-12"
+title = "2001 paper supplies"
+roster = ["Graphic Resources"]
+header = "Price for 8½ × 11 paper"
+hst_unspecified = true
+bids = [
+    {name="Buntin Reid"},
+    {name="Coast Papers"},
+    {name="Graphic Resources", amount="$6.10", status="compliant"},
+    {name="Unisource Ltd."},
+]
+
+# B200/00, pp. 855–856. The four totals on T p. 38 exactly match the 22-item office comparison.
+# No annual contract total.
+[items."F&BD00-02"]
+document = "201772"
+date = "2001-01-12"
+title = "2001 office supplies"
+roster = ["Basics Office Products"]
+header = "Total cost of 22 items"
+hst_unspecified = true
+bids = [
+    {name="Basics Office Products", amount="27.66", status="compliant"},
+    {name="Corporate Express", amount="33.40"},
+    {name="Glennco Office Products", amount="40.98"},
+    {name="Lyreco Office Products", amount="38.77"},
+]
+
+# B43/00, pp. 170–171. Three proposals for 600 interviews. Gallup declined. Angus Reid reduced
+# its quote after the sample was cut to 500.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=170"]
+document = "201772"
+date = "2000-04-07"
+title = "Don watershed public opinion survey"
+award = ["Angus Reid Group", "$24,000"]
+stage = "Quotation submissions"
+header = "Quote (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="The Angus Reid Group", amount="$30,000", lot="600 interviews"},
+    {name="Informa Market Research Ltd.", amount="$24,200", lot="600 interviews"},
+    {name="Quire Marketing", amount="$26,500", lot="600 interviews"},
+    {name="Angus Reid", amount="$24,000", lot="500 interviews", stage="Revised quotation"},
+]
+
+# A83/00, p. 188 accepts Reilly’s annual quotation. B44/00, pp. 172–173 was corrected to Section
+# I and gives the accepted figure. District was eliminated over the K-9 requirement.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201770&dbid=0#page=188"]
+document = "201770"
+bid_document = "201772"
+date = "2000-04-28"
+title = "Head office and Black Creek Pioneer Village – annual security services"
+award = ["Reilly’s Security Services", "$100,368.00"]
+stage = "Quotation submissions"
+header = "Annual quotation (plus taxes)"
+hst_unspecified = true
+bids = [
+    {name="Code 3 Fire and Security Inc.", amount="$117,304.00"},
+    {name="Wackenhut of Canada Ltd.", amount="$104,249.60"},
+    {name="Reilly’s Security Services", amount="$100,368.00", status="compliant"},
+    {name="District Security Services Inc.", amount="$97,448.00", status="disqualified"},
+]
+
+# B47/00, pp. 177–178. Three quotations for the lands between the valley corridor and the park
+# boundary.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=177"]
+document = "201772"
+date = "2000-04-07"
+title = "Rouge Park – Phase 1 environmental site assessment of Ontario Realty Corporation lands"
+award = ["Gartner Lee Limited", "$6,400.00"]
+stage = "Quotation submissions"
+header = "Quotation (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Gartner Lee Limited", amount="$6,400", status="compliant"},
+    {name="AGRA Earth & Environmental Limited", amount="$15,700"},
+    {name="Sirman Associates Limited", amount="$21,100"},
+]
+
+# B65/00, pp. 279–280. Three timely bids from four invitations. Preserve the printed spelling of
+# the first company. Parenthetical contact names omitted.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=279"]
+document = "201772"
+date = "2000-05-12"
+title = "Black Creek Pioneer Village – Victoria Room renovations"
+award = ["Constructive Advise", "$28,523"]
+header = "Bid (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Contructive Advise", amount="$28,523", status="compliant"},
+    {name="Venture Interior Ltd.", amount="$49,758"},
+    {name="Arjeco General Contractor", amount="$50,041"},
+]
+
+# B155/00, pp. 675–676. Attachment titled The Living City Launch. Preserve TELAV’s malformed
+# quote. The approved ceiling uses a decimal point.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=675"]
+document = "201772"
+date = "2000-10-13"
+title = "Sauriol Dinner – audio and technical requirements"
+award = ["TELAV", "$9,962.45"]
+stage = "Quotation submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Stagevision Inc.", amount="$21,165.55"},
+    {name="Van Valkenburg Communications", amount="$10,936.50"},
+    {name="Golden Productions", amount="$6,350.00"},
+    {name="Mandala Communications", amount="$13,601.00"},
+    {name="TELAV", amount="$9,962,45"},
+]
+
+# B201/00, pp. 857–858. Three suppliers identified in further assessment. Microtec rejected.
+# Best lacked current functionality. The price excludes maintenance. A p. 420 receives the
+# decision.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=857"]
+document = "201772"
+date = "2001-01-12"
+title = "Payroll and human resources system software"
+award = ["StarGarden Software Inc.", "$73,750"]
+stage = "Further evaluation"
+header = "Proposal"
+hst_unspecified = true
+bids = [
+    {name="Microtec Computer Systems Inc.", status="disqualified"},
+    {name="StarGarden Software Inc.", amount="approximately $73,750", status="compliant"},
+    {name="Best Software", amount="$62,650", status="non_compliant"},
+]
+
+# B pp. 330–331. The recommendation for Marshall Macklin Monaghan was withdrawn. B87/00, pp.
+# 343–344 and B213/00, pp. 891–893 approve Dillon for Phases One and Two. L B101/02, pp. 490–491
+# approves Phase Three and an extra $6,331.32 for Phase Two.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=330"]
+document = "213027"
+bid_document = "201772"
+award_document = "201772"
+date = "2000-06-02"
+title = "Lambton Golf Club – Black Creek channel naturalization and water quality study"
+lot_awards = [
+    {lot="Phase One", name="Dillon Consulting Ltd.", amount="$16,610"},
+    {lot="Phase Two", name="Dillon Consulting Ltd.", amount="$20,485", date="2001-02-02"},
+    {lot="Phase Three", name="Dillon Consulting Ltd.", amount="$18,590", date="2002-07-26", document="213027"},
+]
+change = {date="2002-07-26", lot="Phase Two – additional costs", amount="$6,331.32", name="Dillon Consulting Ltd."}
+stage = "Proposal submissions"
+header = "Proposed cost (plus taxes)"
+hst_unspecified = true
+bids = [
+    {name="Marshall Macklin Monaghan Ltd.", amount="$11,220", lot="Phase One"},
+    {name="Dillon Consulting", amount="$16,610", lot="Phase One"},
+    {name="Totten Sims Hubicki", amount="$27,375", lot="Phase One"},
+    {name="Marshall Macklin Monaghan Ltd.", amount="$12,315", lot="Phase Two"},
+    {name="Dillon Consulting", amount="$20,485", lot="Phase Two"},
+    {name="Totten Sims Hubicki", amount="$15,291", lot="Phase Two"},
+    {name="Marshall Macklin Monaghan Ltd.", amount="$15,440", lot="Phase Three"},
+    {name="Dillon Consulting", amount="$18,590", lot="Phase Three"},
+    {name="Totten Sims Hubicki", amount="$14,206", lot="Phase Three"},
+]
+
+# B134/00, p. 598. Three proposals. Retain the $26,242 offer despite the stated $25,000 limit.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=598"]
+document = "201772"
+date = "2000-09-15"
+title = "West Humber River subwatershed – floodline mapping update"
+award = ["Clarifica Inc.", "$24,995"]
+stage = "Proposal submissions"
+header = "Proposal (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Clarifica Inc.", amount="$24,995"},
+    {name="Aquafor Beech Ltd.", amount="$26,242"},
+    {name="R.J.Burnside and Associates Ltd.", amount="$24,972"},
+]
+
+# B135/00, p. 599. An August quotation call and staff award preceded September 15 concurrence.
+# No comparison or exact award date.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=599"]
+document = "201772"
+award_date_unreported = true
+title = "Black Creek Pioneer Village – Craft House restoration"
+award = ["Nor-Line Plumbing Limited", "$26,620"]
+
+# B174/00, pp. 740–741. Two proposals for hydrographic survey equipment. Knudsen’s total
+# includes a package discount and estimates. The motion sets a higher ceiling.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=740"]
+document = "201772"
+date = "2000-11-03"
+title = "Integrated hydrographic surveying system"
+award = ["Knudsen Engineering Limited", "$35,000"]
+stage = "Proposal submissions"
+header = "Totals"
+hst_unspecified = true
+bids = [
+    {name="KNUDSEN ENGINEERING", amount="$34,469.25"},
+    {name="McQUEST MARINE", amount="$35,089.00"},
+]
+
+# B198/00, pp. 847–853. Two priced letters from five invitations. Use the issue and submission
+# dates on pp. 851 and 853. A p. 420 receives the decision.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=847"]
+document = "201772"
+date = "2001-01-12"
+title = "Etobicoke and Mimico Creek watersheds management strategy – writing services"
+posted = "2000-11-06"
+closed = "2000-11-22"
+award = ["The Coaston Group", "$25,000"]
+stage = "Expressions of interest"
+header = "Bid (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="The Coaston Group", amount="$25,000"},
+    {name="Nashwaak Consulting", amount="$35,000"},
+]
+
+# B212/00, pp. 890–891. Only one qualified marine archaeologist at the time of the request for
+# proposals. L B183/02, pp. 813–814 adds $28,000 for completed work. Do not repeat the revised
+# $43,000 total.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=890"]
+document = "213027"
+award_document = "201772"
+date = "2001-02-02"
+title = "Port Union Waterfront Improvements Project – marine archaeological survey"
+award = ["McQuest Marine Science Limited", "$15,000"]
+change = {date="2003-01-17", lot="Additional survey work", amount="$28,000"}
+
+# B214/00, pp. 893–895. The coastal comparison appears on p. 895. The motion continues on p. 895
+# with a separate landscape assignment.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=893"]
+document = "201772"
+date = "2001-02-02"
+title = "Mimico Waterfront Linear Park study and environmental assessment – coastal analysis"
+award = ["Shoreplan Engineering Limited", "$66,000"]
+stage = "Proposal submissions"
+header = "Proposal (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Shoreplan Engineering Limited", amount="$66,000"},
+    {name="W.F. Baird and Associates Coastal Engineers Ltd.", amount="$70,029"},
+]
+
+# B215/00, pp. 894 and 896. The text says seven proposals. The table has eight names, three
+# offers and five explicit non-bids.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=894"]
+document = "201772"
+date = "2001-02-02"
+title = "East Highland Creek – mitigation designs for seven barriers in Morningside Park"
+award = ["Aquafor Beech Limited", "$22,000"]
+stage = "Proposal submissions"
+header = "Proposal (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Aquafor Beech Ltd.", amount="$22,000"},
+    {name="Dillon Consulting Ltd.", amount="$23,288"},
+    {name="Greck and Associates Ltd.", amount="$22,550"},
+]
+
+# B84/00, pp. 333–334. Three submitted proposals. Only the selected price is below the $30,000
+# limit. B82/00, p. 332 covers a different watershed.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=201772&dbid=0#page=333"]
+document = "201772"
+date = "2000-06-02"
+title = "Rouge River watershed hydrology model update"
+award = ["Marshall Macklin Monaghan", "$29,900"]
+stage = "Proposal submissions"
+header = "Proposal (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Cumming Cockburn Limited", amount="$48,740"},
+    {name="Marshall Macklin Monaghan", amount="$29,900"},
+    {name="Greenland International Consulting Inc.", amount="$35,840"},
+]

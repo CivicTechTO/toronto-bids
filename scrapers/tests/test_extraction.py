@@ -696,7 +696,172 @@ def test_backfill_coverage_floor_guards_partial_reextraction(conn):
         _cache_award_summary(conn, f"s{i}", EXTRACTOR_VERSION, f"New Bidder {i}")
     result = backfill_from_extraction(conn, "award_summary")
     assert result["bids_written"] == 3
-    assert _award_summary_bidders(conn) == {f"New Bidder {i}" for i in range(3)}
+    # Above the swap floor, unresolved documents still own their supported facts.
+    assert _award_summary_bidders(conn) == {f"New Bidder {i}" for i in range(3)} | {"Old Bidder 3"}
+    _cache_award_summary(conn, "s3", EXTRACTOR_VERSION, "New Bidder 3")
+    backfill_from_extraction(conn, "award_summary")
+    assert _award_summary_bidders(conn) == {f"New Bidder {i}" for i in range(4)}
+
+
+@pytest.mark.parametrize("pending", [False, True])
+def test_refresh_preserves_failed_or_pending_replacement(conn, monkeypatch, pending):
+    from toronto_bids import extract
+    from toronto_bids.batch_extraction import ExtractionPending
+
+    for i in range(2):
+        _insert_pdf(conn, url=f"https://example.com/{i}.pdf", kind="award_summary", sha=f"s{i}", doc_num=f"{i}" * 10)
+        _cache_award_summary(conn, f"s{i}", EXTRACTOR_VERSION, f"Bidder {i}")
+    backfill_from_extraction(conn, "award_summary")
+    # An updated PDF at the same URL has a new hash, so it doesn't count toward the coverage floor.
+    conn.execute("UPDATE background_pdf SET sha256='replacement' WHERE sha256='s1'")
+    conn.commit()
+    error = ExtractionPending("queued") if pending else ValueError("malformed response")
+    monkeypatch.setattr(extract, "ExtractionClient", lambda: _SequenceClient(error))
+    log = []
+    extract_and_backfill(conn, "award_summary", log=log.append)
+    assert any(("PENDING" if pending else "FAILED") in line for line in log)
+    assert _award_summary_bidders(conn) == {"Bidder 0", "Bidder 1"}
+    _cache_award_summary(conn, "replacement", EXTRACTOR_VERSION, "Corrected")
+    backfill_from_extraction(conn, "award_summary")
+    assert _award_summary_bidders(conn) == {"Bidder 0", "Corrected"}
+
+
+@pytest.mark.parametrize("invalid", [
+    {}, {"contracts": None}, {"contracts": [{"bids": "bad"}]},
+    {"contracts": [{"bids": [{"supplier_name": "Bad price", "amount_raw": False}]}]},
+    {"contracts": [{"reference": ["Bad reference"], "bids": [{"supplier_name": "Bad reference"}]}]},
+    {"contracts": [{"awards": [{"supplier_name": "Bad flag", "value_confidential": "false"}]}]},
+])
+def test_malformed_cached_result_cannot_erase_supported_facts(conn, invalid):
+    for i in range(2):
+        _insert_pdf(conn, url=f"https://example.com/{i}.pdf", kind="award_summary", sha=f"s{i}", doc_num=f"{i}" * 10)
+        _cache_award_summary(conn, f"s{i}", EXTRACTOR_VERSION, f"Bidder {i}")
+    backfill_from_extraction(conn, "award_summary")
+    mark_extracted(conn, "s1", EXTRACTOR_VERSION, result_json=json.dumps(invalid))
+    with pytest.raises(ValueError, match="example.com/1.pdf"):
+        backfill_from_extraction(conn, "award_summary")
+    assert _award_summary_bidders(conn) == {"Bidder 0", "Bidder 1"}
+
+
+def test_pending_agency_document_keeps_its_bid_and_award_while_others_change(conn):
+    conn.execute("INSERT INTO buyer (id, slug, name) VALUES (2, 'trca', 'TRCA')")
+    for i in range(2):
+        _cache_doc(conn, url=f"https://pub-trca.escribemeetings.com/{i}.pdf", sha=f"s{i}",
+                   extraction={"contracts": [{"reference": f"1001234{i}", "bids": [{"supplier_name": f"Bid {i}"}],
+                                              "awards": [{"supplier_name": f"Winner {i}"}]}]})
+    backfill_from_extraction(conn, "trca")
+    conn.execute("UPDATE background_pdf SET sha256='new' WHERE sha256='s1'")
+    mark_extracted(conn, "s0", EXTRACTOR_VERSION, result_json=json.dumps({"contracts": [
+        {"reference": "10012340", "bids": [{"supplier_name": "Changed"}], "awards": [{"supplier_name": "Changed"}]},
+    ]}))
+    backfill_from_extraction(conn, "trca")
+    assert {r[0] for r in conn.execute("SELECT bidder_name_raw FROM agency_bid")} == {"Changed", "Bid 1"}
+    assert {r[0] for r in conn.execute("SELECT supplier_name_raw FROM agency_award")} == {"Changed", "Winner 1"}
+
+
+def test_repeated_reports_preserve_the_same_heading_and_source_across_sqlite_plans(conn):
+    conn.execute("INSERT INTO buyer (id, slug, name) VALUES (2, 'trca', 'TRCA')")
+    for label in ("individual report", "minutes"):
+        _cache_doc(conn, url=f"https://pub-trca.escribemeetings.com/{label}.pdf", sha=label,
+                   extraction={"contracts": [{"reference": "10012345", "title": label,
+                                              "bids": [{"supplier_name": "Firm"}],
+                                              "awards": [{"supplier_name": "Firm", "amount_raw": "$85"}]}]})
+
+    def replay(reverse):
+        conn.execute(f"PRAGMA reverse_unordered_selects={reverse}")
+        conn.execute("DELETE FROM agency_solicitation")
+        backfill_from_extraction(conn, "trca")
+        return tuple(conn.execute("SELECT s.title,b.report_url,a.report_url FROM agency_solicitation s "
+                                  "JOIN agency_bid b USING(buyer_id,native_ref) "
+                                  "JOIN agency_award a USING(buyer_id,native_ref)").fetchone())
+
+    assert replay(0) == replay(1)
+
+
+def test_pending_agency_rows_resist_conflicting_keys_from_another_active_report(conn):
+    conn.execute("INSERT INTO buyer (id, slug, name) VALUES (2, 'trca', 'TRCA')")
+    active = "https://pub-trca.escribemeetings.com/current.pdf"
+    pending = "https://pub-trca.escribemeetings.com/decision.pdf"
+
+    def entry(price, date):
+        return {"reference": "10012345", "decision_date": date,
+                "bids": [{"supplier_name": "Firm", "amount_raw": price}],
+                "awards": [{"supplier_name": "Firm", "amount_raw": "$85"}]}
+
+    _cache_doc(conn, url=active, sha="a", extraction={"contracts": []})
+    _cache_doc(conn, url=pending, sha="b", extraction={"contracts": [entry("$80", "2024-10-25")]})
+    backfill_from_extraction(conn, "trca")
+    conn.execute("UPDATE background_pdf SET sha256='new' WHERE sha256='b'")
+    mark_extracted(conn, "a", EXTRACTOR_VERSION, result_json=json.dumps({"contracts": [
+        entry("$85", "2024-10-11"), {"reference": "10012346", "bids": [{"supplier_name": "New"}]},
+    ]}))
+    backfill_from_extraction(conn, "trca")
+    assert [tuple(row) for row in conn.execute(
+        "SELECT bidder_name_raw,bid_price,report_url FROM agency_bid ORDER BY 1"
+    )] == [("Firm", "$80", pending), ("New", None, active)]
+    assert tuple(conn.execute("SELECT award_date,report_url FROM agency_award").fetchone()) == (
+        "2024-10-25", pending,
+    )
+    mark_extracted(conn, "new", EXTRACTOR_VERSION, result_json='{"contracts":[]}')
+    backfill_from_extraction(conn, "trca")
+    assert tuple(conn.execute("SELECT award_date,report_url FROM agency_award").fetchone()) == (
+        "2024-10-11", active,
+    )
+
+
+def test_committee_sweep_waits_for_all_parent_reports(conn):
+    for i in range(2):
+        _cache_doc(conn, url=f"https://example.com/{i}.pdf", kind="committee_award", sha=f"s{i}", doc_num="1111111111",
+                   extraction={"contracts": [{"reference": f"RFT 123456789{i}", "bids": [{"supplier_name": f"Bid {i}"}]}]})
+    backfill_from_extraction(conn, "committee")
+    conn.execute("UPDATE background_pdf SET sha256='new' WHERE sha256='s1'")
+    backfill_from_extraction(conn, "committee")
+    assert {r[0] for r in conn.execute("SELECT bidder_name_raw FROM bid")} == {"Bid 0", "Bid 1"}
+    _cache_award_summary(conn, "new", EXTRACTOR_VERSION, "Corrected")
+    backfill_from_extraction(conn, "committee")
+    assert {r[0] for r in conn.execute("SELECT bidder_name_raw FROM bid")} == {"Bid 0", "Corrected"}
+
+
+@pytest.mark.parametrize("corpus,kind", [("committee", "committee_award"), ("award_summary", "award_summary")])
+@pytest.mark.parametrize("code", [404, 410])
+def test_dead_pdf_cannot_block_a_price_correction(conn, corpus, kind, code):
+    _insert_pdf(conn, url="https://example.com/report", sha="report", kind=kind, doc_num="1234567890")
+    _insert_pdf(conn, url="https://example.com/gone", sha=None, kind=kind,
+                doc_num="2222222222" if corpus == "committee" else "1234567890")
+    conn.execute("UPDATE background_pdf SET http_status=? WHERE sha256 IS NULL", (code,))
+    for amount in ("$100", "$110"):
+        extraction = {"contracts": [{"bids": [{"supplier_name": "Firm", "amount_raw": amount}]}]}
+        mark_extracted(conn, "report", EXTRACTOR_VERSION, json.dumps(extraction))
+        backfill_from_extraction(conn, corpus)
+        assert [r[0] for r in conn.execute("SELECT bid_price FROM bid")] == [amount]
+
+
+@pytest.mark.parametrize("corpus,code,slug", [("ep", "EP", "exhibition-place"), ("zoo", "ZB", "toronto-zoo")])
+def test_retire_only_verified_empty_board_meeting_keys(conn, corpus, code, slug):
+    source = f"{corpus}_board"
+    conn.execute("INSERT INTO buyer(id,slug,name) VALUES (1,?,?)", (slug, slug))
+    for n in range(1, 9):
+        ref = f"2020.{code}{n}"
+        url = f"https://www.toronto.ca/legdocs/mmis/2020/{code.lower()}/bgrd/backgroundfile-{9000+n}.pdf"
+        _cache_doc(conn, url=url, sha=f"{n}" * 64, reference=ref, text="Important  purchase\nreport",
+                   extraction={"contracts": [{"reference": f"Contract {n}", "bids": [{"supplier_name": "Firm"}]}]})
+        conn.execute(
+            "INSERT INTO agency_solicitation(buyer_id,native_ref,title,status,source,posted_date,portal_url) "
+            "VALUES(1, ?, ?, ?, ?, ?, ?)",
+            (ref + ".7" if n == 2 else ref, "A different title" if n == 3 else "Important purchase report",
+             "cancelled" if n == 4 else "awarded", source, "2020-05-04" if n == 5 else None, url if n == 6 else None),
+        )
+        if n == 7:
+            conn.execute("INSERT INTO agency_bid(buyer_id,native_ref,bidder_name_raw,source) "
+                         "VALUES(1, ?, 'Another bidder', 'other')", (ref,))
+        if n == 8:
+            conn.execute("INSERT INTO agency_award(buyer_id,native_ref,supplier_name_raw,source) "
+                         "VALUES(1, ?, 'Another winner', 'other')", (ref,))
+    for _ in range(2):
+        backfill_from_extraction(conn, corpus)
+        remaining = {r[0] for r in conn.execute("SELECT native_ref FROM agency_solicitation WHERE native_ref LIKE '2020.%'")}
+        assert remaining == {f"2020.{code}2.7", *(f"2020.{code}{n}" for n in range(3, 9))}
+        assert conn.execute("SELECT count(*) FROM background_pdf").fetchone()[0] == 8
 
 
 @pytest.mark.parametrize("failure_point", ["upsert", "sweep"])
@@ -832,6 +997,19 @@ def test_extract_and_backfill_keyless_behavior(conn, monkeypatch):
         extract_and_backfill(conn, "award_summary")
 
 
+@pytest.mark.parametrize("bad", [
+    {},
+    {"contracts": [{"bids": [{"supplier_name": "Company", "amount_raw": {"price": "$60"}}]}]},
+    {"contracts": [{"awards": [{"supplier_name": "Company", "amount_raw": 50000}]}]},
+])
+def test_malformed_document_is_never_cached_as_success(conn, bad):
+    _insert_pdf(conn, url="https://example.com/changed.pdf", sha="bad")
+    client = _SequenceClient(bad)
+    stats = extract_corpus(conn, "trca", client=client, labels={}, where="kind='agency_board'", classifier=None)
+    assert stats["errors"] == 1 and stats["extracted"] == 0
+    assert not is_extracted(conn, "bad", EXTRACTOR_VERSION)
+
+
 def test_one_bad_response_does_not_block_the_rest_of_the_corpus(conn):
     _insert_pdf(conn, url="https://example.com/a.pdf", sha="a1", text="text a")
     _insert_pdf(conn, url="https://example.com/b.pdf", sha="b1", text="text b")
@@ -874,31 +1052,3 @@ def test_extract_and_backfill_failure_reporting(conn, monkeypatch, client_factor
         if expected_failures:
             assert sum(m.startswith("  FAILED") for m in logged) == 2
             assert any("2 errors, 0 count flags" in m for m in logged)
-
-
-@pytest.mark.parametrize("digest,status", [("new", None), (None, None), (None, 503)])
-def test_committee_sweep_waits_for_all_parent_reports(conn, digest, status):
-    for i in range(2):
-        _cache_doc(conn, url=f"https://example.com/{i}.pdf", kind="committee_award", sha=f"s{i}", doc_num="1111111111",
-                   extraction={"contracts": [{"reference": f"RFT 123456789{i}", "bids": [{"supplier_name": f"Bid {i}"}]}]})
-    backfill_from_extraction(conn, "committee")
-    conn.execute("UPDATE background_pdf SET sha256=?, http_status=? WHERE sha256='s1'", (digest, status))
-    backfill_from_extraction(conn, "committee")
-    assert {r[0] for r in conn.execute("SELECT bidder_name_raw FROM bid")} == {"Bid 0", "Bid 1"}
-    conn.execute("UPDATE background_pdf SET sha256='new', http_status=NULL WHERE url='https://example.com/1.pdf'")
-    _cache_award_summary(conn, "new", EXTRACTOR_VERSION, "Corrected")
-    backfill_from_extraction(conn, "committee")
-    assert {r[0] for r in conn.execute("SELECT bidder_name_raw FROM bid")} == {"Bid 0", "Corrected"}
-
-
-@pytest.mark.parametrize("code", [404, 410])
-def test_dead_pdf_cannot_block_a_committee_price_correction(conn, code):
-    _insert_pdf(conn, url="https://example.com/report", sha="report", kind="committee_award", doc_num="1234567890")
-    _insert_pdf(conn, url="https://example.com/gone", sha=None, kind="committee_award",
-                doc_num="2222222222")
-    conn.execute("UPDATE background_pdf SET http_status=? WHERE sha256 IS NULL", (code,))
-    for amount in ("$100", "$110"):
-        extraction = {"contracts": [{"bids": [{"supplier_name": "Firm", "amount_raw": amount}]}]}
-        mark_extracted(conn, "report", EXTRACTOR_VERSION, json.dumps(extraction))
-        backfill_from_extraction(conn, "committee")
-        assert [r[0] for r in conn.execute("SELECT bid_price FROM bid")] == [amount]

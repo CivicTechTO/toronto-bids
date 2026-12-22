@@ -1,0 +1,894 @@
+# TRCA 2012 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Committee.
+# N is the 2013 Authority book.
+
+[documents]
+1026036 = {sha256="03e74c8014764a3fe880863e7b1b52de2d27ec78fa2b33b03205d6a7b89a482a"}
+1026055 = {sha256="cb7bff7531b8eeb411226dc077a4d13073ea8ed91708ba0894c5612d85b18452"}
+426415 = {sha256="44ac2d94a8b3e45a6a2d4170ffedf1bb650474f6d0e9d4e7529a0c8ecec91e0a"}
+1026074 = {sha256="8e6f47dd3dd58633fb08131ab9a1509328d7d1804b5dbc4521f531285820fc36"}
+
+# A145/12, p. 320. T p. 1. B90/12, pp. 318–320 gives both dates and disqualifies B.L.T. for the
+# bid bond despite the opening acknowledgements. Conditional approval.
+[items."P&C 002-12"]
+document = "1026036"
+bid_document = "426415"
+date = "2012-07-27"
+title = "Albion Hills Conservation Area gatehouse, visitor services centre construction"
+posted = "2012-04-03"
+closed = "2012-05-08"
+award = ["Frontier Group of Companies.", "$312,500.00"]
+stage = "Tender opening"
+header = "Total (plus HST)"
+bids = [
+    {name="ARC General Contracting", amount="492,975.56"},
+    {name="B.L.T. Construction Services Inc.", amount="575,609.00", status="disqualified"},
+    {name="Frontier Group of Companies Inc.", amount="312,500.00", status="compliant"},
+    {name="Greco Construction", amount="664,000.00"},
+    {name="Jeviso Construction Corporation", amount="530,520.00"},
+    {name="KSAL General Contracting Ltd.", amount="530,656.00"},
+    {name="Northway Construction Co. Ltd.", amount="533,000.00"},
+    {name="R-CHAD General Contracting Inc.", amount="566,000.00"},
+    {name="Silver Birch Contracting Ltd.", amount="424,280.00"},
+    {name="SST Group", amount="582,000.00"},
+    {name="W.E. Marshall Construction 1986 Ltd.", amount="580,000.00"},
+]
+
+# B74/12, pp. 256–257. Nine firms requested information. Seven are named as qualified.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026055&dbid=0#page=257"]
+document = "1026055"
+title = "RFPQ – Albion Hills Field Centre phase 4 retrofit, general contractors for PMO12-05"
+posted = "2012-04-27"
+closed = "2012-05-03"
+stage = "Prequalification passed"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Compass Construction Resources Ltd."},
+    {name="JJM McGuire General Contractors"},
+    {name="Martinway Contracting Limited"},
+    {name="Morosons Construction Limited"},
+    {name="R-Chad General Contracting Inc."},
+    {name="Struct-Con Construction Ltd."},
+    {name="Vema Corp. Constructors"},
+]
+
+# A111/12, pp. 227–228. T p. 2. B74/12, pp. 255–257 gives the deadline and six prices. The
+# $111,200 for windows and doors is part of the award. PMO11-05 in the recommendation conflicts
+# with the heading, opening and approval.
+[items.PMO12-05]
+document = "1026036"
+bid_document = "426415"
+date = "2012-06-22"
+title = "Albion Hills Field Centre phase 4 retrofit, exterior siding, windows, doors and interior partition"
+closed = "2012-05-24"
+award = ["Vema Corp. Constructors", "$325,000.00"]
+stage = "Tender opening"
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="J.J. McGuire", amount="$470,000.00"},
+    {name="Martinway Contracting", amount="$384,160.00"},
+    {name="Morosons Contracting", amount="$367,876.00"},
+    {name="R-Chad General Contracting Inc.", amount="$340,000.00"},
+    {name="Struct-Con Construction", amount="$749,000.00"},
+    {name="Vema Corp.", amount="$325,000.00", status="compliant"},
+]
+
+# A126/12, pp. 258–259. T p. 3. Sturdy Power Lines Ltd. submitted no bid.
+[items.RSD12-86]
+document = "1026036"
+bid_document = "426415"
+date = "2012-07-27"
+title = "Mimico Waterfront Park phase 2 and Humber Bay West Park, decorative pathway lighting"
+posted = "2012-06-19"
+award = ["Stacey Electric Company", "$248,387.40"]
+stage = "Tender opening"
+header = "Total price (plus HST)"
+bids = [
+    {name="Dilisado Enterprises", amount="315,750.00"},
+    {name="Langley Utilities Contracting Ltd.", amount="508,800.00"},
+    {name="TBG Landscape Inc.", amount="342,220.80"},
+    {name="Stacey Electric Company", amount="248,387.40", status="compliant"},
+    {name="Black & McDonald", amount="370,475.68"},
+    {name="Beacon Utility Contractors", amount="479,693.70"},
+    {name="Guild Electric", amount="257,530.00"},
+    {name="Platinum Electric", amount="253,895.00"},
+]
+
+# A125/12, pp. 255–256. Fourteen submitted qualification documents. Nine received tender
+# documents.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026036&dbid=0#page=256"]
+document = "1026036"
+title = "RFPQ – Kortright Visitor Centre phase 2 retrofit, general contractors for PMO12-07"
+posted = "2012-05-25"
+closed = "2012-05-30"
+stage = "Prequalification"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="BECC Construction Group", stage="Prequalification passed"},
+    {name="Chart Construction Management"},
+    {name="Compass Construction Resources Ltd.", stage="Prequalification passed"},
+    {name="Elite Construction", stage="Prequalification passed"},
+    {name="Everlast Restoration"},
+    {name="J.D. Strachan Construction", stage="Prequalification passed"},
+    {name="JJM McGuire Contractors", stage="Prequalification passed"},
+    {name="Limen Group", stage="Prequalification passed"},
+    {name="Martinway Contracting", stage="Prequalification passed"},
+    {name="Morosons Construction"},
+    {name="R-Chad Contracting"},
+    {name="RTM"},
+    {name="Rutherford Contracting", stage="Prequalification passed"},
+    {name="Struct-Con Construction", stage="Prequalification passed"},
+]
+
+# A125/12, pp. 253–257. T p. 4 says PMO12-06. The scope, July 6 opening and all six prices
+# match. Use the reference in the carried motion and recommendation. Conditional approval.
+[items.PMO12-07]
+document = "1026036"
+date = "2012-07-27"
+title = "Kortright Visitor Centre phase 2 retrofit, roof and building envelope reconstruction"
+closed = "2012-07-05"
+award = ["Compass Construction Resources Ltd.", "$1,271,440.00"]
+header = "Total (plus HST)"
+bids = [
+    {name="Compass Construction Resources Ltd.", amount="$1,271,440.00", status="compliant"},
+    {name="BECC Construction Group", amount="$1,293,694.69"},
+    {name="Struct-Con Construction", amount="$1,353,000.00"},
+    {name="Martinway Contracting", amount="$1,398,000.00"},
+    {name="Rutherford contracting", amount="$1,436,508.00"},
+    {name="J.D. Strachan Construction", amount="$1,550,300.00"},
+]
+
+# B99/12, pp. 383–384. Eleven submitted and eight passed. JMJ missed the site meeting.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026055&dbid=0#page=384"]
+document = "1026055"
+title = "RFPQ – Royal Rouge Trail, slope regrading and retaining wall, general contractors for RSD12-77"
+posted = "2012-06-07"
+closed = "2012-06-15"
+stage = "Prequalification"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Bronte Landscape & Construction", stage="Prequalification passed"},
+    {name="Cedar Springs Landscape Group", stage="Prequalification passed"},
+    {name="Dynex Construction", stage="Prequalification passed"},
+    {name="Iron Trio", stage="Prequalification passed"},
+    {name="JMJ Construction", stage="Prequalification passed"},
+    {name="Metric Contracting", stage="Prequalification passed"},
+    {name="Ontario Construction", stage="Prequalification passed"},
+    {name="TBG Landscape", stage="Prequalification passed"},
+    {name="Gateman-Milloy"},
+    {name="Marnix Infrastructure"},
+    {name="Pine Valley Enterprises"},
+]
+
+# B99/12, pp. 382–385. B p. 384 gives the reviewed prices. T p. 5 shows 1,233,688.80 for Metric.
+# TBG received the base approval despite a “No” under tender deposit at opening. Exclude $95,000
+# optional landscaping and 30% contingency.
+[items.RSD12-77]
+document = "1026055"
+date = "2012-08-10"
+title = "30–48 Royal Rouge Trail, erosion control, slope stabilization and retaining wall"
+closed = "2012-07-26"
+award = ["TBG Landscape Inc.", "$422,807.11"]
+header = "Tender amount (plus HST)"
+bids = [
+    {name="TBG Landscape Inc.", amount="$422,807.11", status="compliant"},
+    {name="Cedar Springs Landscape Group Ltd.", amount="$694,020.00"},
+    {name="Metric Contracting Services Corp.", amount="$1,091,760.00"},
+]
+
+# B98/12, pp. 380–381. Eleven submitted and ten received proposal documents.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026055&dbid=0#page=380"]
+document = "1026055"
+title = "RFPQ – Heart Lake Conservation Area workshop design and construction, general contractors for RSD12-94"
+posted = "2012-07-02"
+closed = "2012-07-11"
+stage = "Prequalification"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="BECC Construction Group", stage="Prequalification passed"},
+    {name="Al Langman Construction"},
+    {name="Ameresco Canada Inc.", stage="Prequalification passed"},
+    {name="Aveiro Constructors Limited", stage="Prequalification passed"},
+    {name="Dineen Construction Corporation", stage="Prequalification passed"},
+    {name="McPherson-Andrews Contracting Limited", stage="Prequalification passed"},
+    {name="Morosons Construction Limited", stage="Prequalification passed"},
+    {name="Post Farm Structures", stage="Prequalification passed"},
+    {name="Quad Pro Construction", stage="Prequalification passed"},
+    {name="Twin Contracting", stage="Prequalification passed"},
+    {name="Wheelwright Group Inc.", stage="Prequalification passed"},
+]
+
+# B98/12, pp. 379–382. T p. 6 gives a different price for each of the four evaluated offers. Use
+# the comparison on B p. 381 and retain the fifth opening price with the subsequent
+# disqualification for an incomplete response.
+[items.RSD12-94]
+document = "1026055"
+date = "2012-08-10"
+title = "Heart Lake Conservation Area, design and construction of storage, workshop and administrative facility"
+closed = "2012-07-26"
+award = ["Ameresco Canada Inc.", "$826,908.25"]
+stage = "Proposal submissions"
+header = "Total (plus HST)"
+bids = [
+    {name="Ameresco Canada Inc.", amount="$826,908.25", status="compliant"},
+    {name="Aveiro Constructors Limited", amount="$929,944.00"},
+    {name="Dineen Construction Corporation", amount="$1,199,298.00"},
+    {name="BECC Construction Group", amount="$1,205,480.00"},
+    {name="Post", amount="586,000.00", status="disqualified", stage="Tender opening", header="Total tender amount (plus HST)", document="426415"},
+]
+
+# B101/12, pp. 389–390. Twelve submitted and eleven qualified. Top-Line had no bid in T p. 6.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026055&dbid=0#page=389"]
+document = "1026055"
+title = "RFPQ – Arsenal Lands, roof replacement and repairs, contractors for RSD12-95"
+posted = "2012-07-02"
+closed = "2012-07-11"
+stage = "Prequalification"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="Applewood Roofing & Sheet Metal Limited", stage="Prequalification passed"},
+    {name="Aseal Roofing & Sheet Metal", stage="Prequalification passed"},
+    {name="Atlas-Apex Roofing", stage="Prequalification passed"},
+    {name="Colombus Aluminum & Roofing Limited", stage="Prequalification passed"},
+    {name="Eye-Con Contracting Limited", stage="Prequalification passed"},
+    {name="Flynn Canada Limited", stage="Prequalification passed"},
+    {name="Morosons Construction Limited", stage="Prequalification passed"},
+    {name="Nedlaw Roofs", stage="Prequalification passed"},
+    {name="Norex Roofing", stage="Prequalification passed"},
+    {name="The Consilium Group", stage="Prequalification passed"},
+    {name="Top-Line Roofing & Sheet-Metal Inc."},
+    {name="Triumph Roofing", stage="Prequalification passed"},
+]
+
+# A159/12, pp. 351–352, insulation and vapour barrier option. The table gives comparable totals
+# for the three lowest compliant bidders. B101/12, pp. 388–391 has the original approval and
+# eleven reviewed prices, superseding T p. 6.
+[items.RSD12-95]
+document = "1026036"
+bid_document = "1026055"
+award_document = "1026055"
+date = "2012-08-10"
+title = "Arsenal Lands, 1352 Lakeshore Road East, Mississauga, roof replacement and repair"
+closed = "2012-07-26"
+award = ["Applewood Roofing & Sheet Metal Limited", "$107,140.00"]
+change = {date="2012-09-28", lot="Insulation and vapour barrier option", amount="$42,100.00", name="Applewood Roofing and Sheet Metal Limited"}
+header = "Total (plus HST)"
+bids = [
+    {name="Applewood Roofing & Sheet Metal Ltd.", amount="$107,140.00", status="compliant", lot="Base"},
+    {name="Flynn Canada Limited", amount="$134,288.00", lot="Base"},
+    {name="Aseal Roofing & Sheet Metal", amount="$134,650.00", lot="Base"},
+    {name="Nedlaw Roofs", amount="$144,650.00", lot="Base"},
+    {name="The Consilium Group", amount="$148,354.00", lot="Base"},
+    {name="Eye-Con Contracting Limited", amount="$154,065.50", lot="Base"},
+    {name="Triumph Roofing", amount="$171,564.65", lot="Base"},
+    {name="Norex Roofing", amount="$181,250.00", lot="Base"},
+    {name="Morosons Construction Limited", amount="$208,000.00", lot="Base"},
+    {name="Atlas-Apex Roofing", amount="$216,000.89", lot="Base"},
+    {name="Colombus Aluminum & Roofing Limited", amount="$249,200.00", lot="Base"},
+    {name="Applewood Roofing & Sheet Metal Ltd.", amount="$149,240.00", status="compliant", lot="With insulation", stage="Option comparison", header="Total with insulation (plus HST)", document="1026036"},
+    {name="Flynn Canada Limited", amount="$167,638.00", status="compliant", lot="With insulation", stage="Option comparison", header="Total with insulation (plus HST)", document="1026036"},
+    {name="Aseal Roofing & Sheet Metal", amount="$174,000.00", status="compliant", lot="With insulation", stage="Option comparison", header="Total with insulation (plus HST)", document="1026036"},
+]
+
+# A p. 574 and T p. 7. Phase 2 paving, nine complete bids and the exact low price. Excludes 20%
+# contingency.
+[items.RSD12-101]
+document = "1026036"
+bid_document = "426415"
+award_date_unreported = true
+title = "Port Union Waterfront Improvement Project phase 2, asphalt pathway paving"
+award = ["Pave - 1 Limited", "63,675.00"]
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Appco Paving Limited", amount="70,910.00"},
+    {name="C. Valley Paving Limited", amount="77,000.00"},
+    {name="Four Seasons Site Development Limited", amount="77,000.00"},
+    {name="Meisner Construction Inc.", amount="101,750.00"},
+    {name="Mopal Limited", amount="91,805.00"},
+    {name="Pave - 1", amount="63,675.00"},
+    {name="Royalcrest Paving & Contracting Limited", amount="83,650.00"},
+    {name="Serve Construction Limited", amount="88,475.00"},
+    {name="Trison Construction", amount="98,625.00"},
+]
+
+# B121/12, pp. 482–485. B p. 484 says all eight proposals met minimum requirements. Use these
+# evaluated fees once. T pp. 8–9 differs on names and prices, including AECOM at 152,00.00.
+[items.PMO12-09]
+document = "1026055"
+date = "2012-09-07"
+title = "Lower Humber Weirs, fluvial geomorphic analysis, structural stability assessment and geotechnical advice"
+posted = "2012-07-05"
+closed = "2012-08-09"
+award = ["Stantec Consulting Ltd.", "$144,561.00"]
+stage = "Proposal submissions"
+header = "Fees (plus HST)"
+bids = [
+    {name="Aquafor Beech Limited", amount="$127,980.00", status="compliant"},
+    {name="Parish Geomorphic Ltd.", amount="$139,174.00", status="compliant"},
+    {name="Stantec Consulting Ltd.", amount="$144,561.00", status="compliant"},
+    {name="GHD", amount="$145,623.00", status="compliant"},
+    {name="OEL-Hydrosys Inc.", amount="$148,003.75", status="compliant"},
+    {name="AECOM", amount="$164,600.00", status="compliant"},
+    {name="Dillon Consulting Limited", amount="$176,266.00", status="compliant"},
+    {name="McCormick Rankin (MMM Group Limited)", amount="$299,842.00", status="compliant"},
+]
+
+# A230/12, pp. 520–521 receives an earlier change order. Senior staff approved the extra work
+# before October 31 completion. The date is unreported. B120/12, pp. 481–482 approves the
+# original four-bid competition. T p. 9.
+[items.RSD12-108]
+document = "1026036"
+bid_document = "426415"
+award_document = "1026055"
+date = "2012-09-07"
+title = "Coatsworth Cut channel maintenance dredging"
+posted = "2012-07-26"
+award = ["The Ontario Construction Company Limited", "$152,400.00"]
+change = {award_date_unreported=true, lot="Removal of 1,000 additional cubic metres of sediment", amount="$27,370.00", name="Ontario Construction Company Limited"}
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Ontario Construction Company Limited", amount="152,400.00", status="compliant"},
+    {name="Dean Construction", amount="368,766.00"},
+    {name="Galcon Marine Limited", amount="157,449.00"},
+    {name="Metric Contracting Services", amount="213,000.00"},
+]
+
+# A160/12, pp. 352–354. The reviewed table separates out the allowance. T p. 10 has different
+# amounts including 129,065.20. Preserve the $118,000 approval separately.
+[items.RSD12-136]
+document = "1026036"
+date = "2012-09-28"
+title = "Kortright parking lot retrofit, phase 2 permeable paving and drainage"
+closed = "2012-09-06"
+award = ["Hank Deenen Landscape Ltd.", "$118,000.00"]
+header = "Bid price (plus 10% contingency plus HST)"
+bids = [
+    {name="Hank Deenan Landscape", amount="$117,332.00", status="compliant"},
+    {name="R.G. Peel", amount="$191,947.00"},
+    {name="Ferdom Construction", amount="$207,746.00"},
+    {name="Griffith Property Services", amount="$219,692.00"},
+]
+
+# A188/12, pp. 393–396. T p. 11. Use the reviewed contract totals and exclude 25% contingency. A
+# p. 395 gives $281,350.00 for Dufferin where T prints 281.350.00.
+[items.RSD12-116]
+document = "1026036"
+date = "2012-10-26"
+title = "Frenchman's Bay Harbour Entrance phase 1 west breakwater, 5,000 tonnes of 4–6 tonne armour stone"
+posted = "2012-09-01"
+award = ["Glenn Windrem Trucking", "$246,250.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Glenn Windrem Trucking", amount="$246,250.00", status="compliant"},
+    {name="C.D.R. Young’s Aggregates Inc.", amount="$252,750.00"},
+    {name="Dufferin Aggregates", amount="$281,350.00"},
+]
+
+# A188/12, pp. 393–396. T p. 11. Use the reviewed contract totals and exclude 25% contingency.
+[items.RSD12-117]
+document = "1026036"
+date = "2012-10-26"
+title = "Frenchman's Bay Harbour Entrance phase 1 west breakwater, 11,300 tonnes of 3–5 tonne armour stone"
+posted = "2012-09-01"
+award = ["J.C. Rock Limited", "$531,100.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="J.C. Rock Limited", amount="$531,100.00", status="compliant"},
+    {name="C.D.R Young Aggregates Inc.", amount="$571,215.00"},
+    {name="Glenn Windrem Trucking", amount="$615,850.00"},
+    {name="Dufferin Aggregates", amount="$635,851.00"},
+]
+
+# A p. 575 and T p. 11. Three complete bids and a unique match to the low price and supplier on
+# this project. Exclude 25% contingency.
+[items.RSD12-118]
+document = "1026036"
+bid_document = "426415"
+award_date_unreported = true
+title = "Frenchman's Bay Harbour Entrance phase 1 west breakwater, 850 tonnes of 2–4 tonne armour stone"
+award = ["Glenn Windrem Trucking", "44,625.00"]
+stage = "Tender opening"
+header = "Contract RSD12-118 (plus HST)"
+bids = [
+    {name="Glenn Windrem", amount="44,625.00"},
+    {name="Dufferin Aggregates", amount="45,016.00"},
+    {name="CDR Young", amount="48,067.50"},
+]
+
+# A188/12, pp. 393–396. The opening on T p. 11, motion and recommendation all give 113,300.00
+# for Windrem. A p. 395 instead shows $113,000.00 in the comparison.
+[items.RSD12-119]
+document = "1026036"
+bid_document = "426415"
+date = "2012-10-26"
+title = "Frenchman's Bay Harbour Entrance phase 1 west breakwater, 2,200 tonnes of 0.5–2 tonne armour stone"
+posted = "2012-09-01"
+award = ["Glenn Windrem Trucking", "$113,300.00"]
+stage = "Tender opening"
+header = "Contract RSD12-119 (plus HST)"
+bids = [
+    {name="Glenn Windrem", amount="113,300.00", status="compliant"},
+    {name="Dufferin Aggregates", amount="134,794.00"},
+    {name="CDR Young", amount="174,900.00"},
+]
+
+# A p. 575 and T p. 11. Three complete bids and a unique match to the low price and supplier on
+# this project. Exclude 25% contingency.
+[items.RSD12-120]
+document = "1026036"
+bid_document = "426415"
+award_date_unreported = true
+title = "Frenchman's Bay Harbour Entrance phase 1 west breakwater, 200 tonnes of 3–5 tonne armour stone steps"
+award = ["C.D.R. Young's Aggregates Inc.", "10,110.00"]
+stage = "Tender opening"
+header = "Contract RSD12-120 (plus HST)"
+bids = [
+    {name="Glenn Windrem", amount="11,800.00"},
+    {name="CDR Young", amount="10,110.00"},
+    {name="JC Rock", amount="16,000.00"},
+]
+
+# T p. 11. No corresponding approval identified.
+[items.RSD12-121]
+document = "426415"
+title = "Frenchman's Bay Harbour Entrance phase 1 west breakwater, contract RSD12-121"
+stage = "Tender opening"
+header = "Contract RSD12-121 (plus HST)"
+bids = [
+    {name="Glenn Windrem", amount="7,080.00"},
+    {name="CDR Young", amount="6,546.00"},
+]
+
+# A188/12, pp. 393–396. T p. 11. Use the reviewed contract totals and exclude 25% contingency.
+[items.RSD12-122]
+document = "1026036"
+date = "2012-10-26"
+title = "Frenchman's Bay Harbour Entrance phase 1 west breakwater, 17,300 tonnes of 400–600mm rip rap stone"
+posted = "2012-09-01"
+award = ["R.W. Tomlinson Limited", "$483,708.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="R.W. Tomlinson Ltd.", amount="$483,708.00", status="compliant"},
+    {name="Dufferin Aggregates", amount="$489,763.00"},
+    {name="J.C. Rock Limited", amount="$540,625.00"},
+    {name="Brock Aggregates Inc.", amount="$658,265.00"},
+    {name="Glenn Windrem Trucking", amount="$726,600.00"},
+    {name="C.D.R Young’s Aggregates Inc.", amount="$817,425.00"},
+]
+
+# A188/12, pp. 393–396. T p. 11. Use the reviewed contract totals and exclude 25% contingency.
+[items.RSD12-123]
+document = "1026036"
+date = "2012-10-26"
+title = "Frenchman's Bay Harbour Entrance phase 1 west breakwater, 8,300 tonnes of 100–200mm gabion stone"
+posted = "2012-09-01"
+award = ["Miller Paving Limited", "$203,350.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Miller Paving Ltd", amount="$203,350.00", status="compliant"},
+    {name="R.W. Tomlinson Ltd.", amount="$219,618.00"},
+    {name="Dufferin Aggregates", amount="$230,076.00"},
+    {name="C.D.R Young’s Aggregates Inc.", amount="$235,305.00"},
+    {name="James Dick Construction", amount="$244,850.00"},
+    {name="Glenn Windrem Trucking", amount="$246,925.00"},
+    {name="Strada Aggregates", amount="$261,450.00"},
+    {name="Nelson Aggregates", amount="$289,421.00"},
+    {name="Brock Aggregates", amount="$294,650.00"},
+]
+
+# T p. 11. No corresponding approval identified.
+[items.RSD12-125]
+document = "426415"
+title = "Frenchman's Bay Harbour Entrance phase 1 west breakwater, contract RSD12-125"
+stage = "Tender opening"
+header = "Contract RSD12-125 (plus HST)"
+bids = [
+    {name="James Dick Construction", amount="4,240.00"},
+    {name="Glenn Windrem", amount="3,284.00"},
+    {name="Strada Aggregatres", amount="3,750.00"},
+    {name="R.W. Tomlinson Ltd.", amount="3,562.00"},
+    {name="Dufferin Aggregates", amount="3,674.00"},
+    {name="Miller Paving", amount="3,350.00"},
+    {name="CDR Young", amount="3,900.00"},
+    {name="Brock Aggregates", amount="3,550.00"},
+]
+
+# A158/12, pp. 349–350. T p. 12 gives the project and all seven prices. A p. 350 repeats the
+# reference and totals but labels the table Mimico. The resolution and opening identify Marie
+# Curtis Park.
+[items.RSD12-137]
+document = "1026036"
+bid_document = "426415"
+date = "2012-09-28"
+title = "Marie Curtis Park phase 2, asphalt pathway paving"
+posted = "2012-09-05"
+award = ["Mopal Construction Limited", "$474,225.00"]
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Cedar Springs", amount="553,311.40"},
+    {name="Four Seasons Site Development Ltd.", amount="494,325.00"},
+    {name="Melrose Paving", amount="499,363.00"},
+    {name="Mopal Construction Limited", amount="474,225.00", status="compliant"},
+    {name="Pacific Paving", amount="617,436.00"},
+    {name="Serve Construction", amount="483,054.00"},
+    {name="TBG Landscape Inc.", amount="1,015,010.68"},
+]
+
+# A189/12, p. 398. Ten submitted after 26 downloads. Three qualified. Both stages print
+# PMO12-11. The page key distinguishes the qualification from the fee comparison.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026036&dbid=0#page=398"]
+document = "1026036"
+title = "RFPQ – Amberlea Creek environmental assessment, engineering consultants for PMO12-11"
+posted = "2012-08-03"
+closed = "2012-08-17"
+stage = "Prequalification"
+header = "Prequalification applications, no bid prices"
+bids = [
+    {name="AECOM"},
+    {name="AMEC Environment & Infrastructure", stage="Prequalification passed"},
+    {name="Aquafor Beech Ltd.", stage="Prequalification passed"},
+    {name="Cole Engineering Group Ltd.", stage="Prequalification passed"},
+    {name="Dillon Consulting Ltd."},
+    {name="Golder Associates"},
+    {name="Greck Associates Ltd."},
+    {name="Parish Geomorphic Ltd."},
+    {name="URS Canada Inc."},
+    {name="W.F. Baird & Associates Coastal Engineers Ltd."},
+]
+
+# A189/12, pp. 397–400. The September 14 distribution is an invitation. The evaluated fees on A
+# p. 399 differ from T p. 13. The highest ranked team received the award.
+[items.PMO12-11]
+document = "1026036"
+date = "2012-10-26"
+title = "Amberlea Creek erosion control, planning and engineering for class environmental assessment"
+closed = "2012-10-01"
+award = ["Aquafor Beech", "$156,360.00"]
+stage = "Proposal submissions"
+header = "Bid proposal (plus HST)"
+bids = [
+    {name="Aquafor Beech Ltd.", amount="$156,360.00"},
+    {name="Cole Engineering Group Ltd.", amount="$115,720.00"},
+    {name="AMEC Environment & Infrastructure", amount="$114,215.00"},
+]
+
+# A p. 575 and T p. 14. East parking and bike trail electrical works, eight complete bids and
+# the exact low price. Exclude $12,000 contingency.
+[items.RSD12-141]
+document = "1026036"
+bid_document = "426415"
+award_date_unreported = true
+title = "Marie Curtis Park phase 2, east parking and bike trail electrical works"
+award = ["Platinum Electrical Contractors Inc.", "86,990.00"]
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Cedar Spring Landscape Group", amount="$90,850.00"},
+    {name="Dilisado Ent.", amount="$101,920.00"},
+    {name="Guild Electric Ltd.", amount="$110,998.35"},
+    {name="Hawkins Contracting Services Ltd.", amount="$128,040.00"},
+    {name="Joe Pace and Sons", amount="$159,588.00"},
+    {name="Langley Utilities", amount="$105,500.00"},
+    {name="Platinum Electrical Contractors", amount="$86,990.00"},
+    {name="Stacey Electric Company", amount="$129,708.60"},
+]
+
+# B172/12, pp. 663–665. Nine reviewed fees on B p. 664. T p. 15 also gives a price from
+# Sustainable TO, with no addendum acknowledgement. No disqualification stated. October 25 is
+# the receipt date.
+[items.PMO12-13]
+document = "1026055"
+date = "2012-12-07"
+title = "Swan Lake Residence renovation and retrofit, architectural and engineering services"
+posted = "2012-10-02"
+award = ["MC Architects", "$110,500.00"]
+stage = "Proposal submissions"
+header = "Fees (plus HST)"
+bids = [
+    {name="Stile Architect", amount="$32,165.00"},
+    {name="Peter Archer & Associates Architects", amount="$70,457.50"},
+    {name="Ten-2-Four Architecture Inc.", amount="$74,850.00"},
+    {name="Gow Hastings Architects Inc.", amount="$83,315.00"},
+    {name="Plus VG Architects", amount="$99,700.00"},
+    {name="Levitt Goodman Architects", amount="$105,000.00"},
+    {name="MC Architects", amount="$110,500.00", status="compliant"},
+    {name="Bortolotto Performance Architects", amount="$123,500.00"},
+    {name="Virtual Engineers Consulting", amount="$195,067.50"},
+    {name="Sustainable TO", amount="167,900.00", stage="Tender opening", header="Total value of contract (plus HST)", document="426415"},
+]
+
+# A236/12, pp. 528–530. Two proposals after 56 complete and sixteen partial downloads. A p. 529
+# gives evaluated prices differing from T p. 16. The December 17 clarification increased the
+# Aquafor ceiling for additional geotechnical work.
+[items.PMO12-17]
+document = "1026036"
+date = "2013-01-04"
+title = "East Don Trail, geomorphology, geotechnical assessment, civil engineering and detailed trail design"
+posted = "2012-11-07"
+closed = "2012-11-29"
+award = ["Aquafor Beech Limited", "$592,430.00"]
+stage = "Proposal submissions"
+header = "Bid proposal (plus HST)"
+bids = [
+    {name="Aquafor Beech Ltd.", amount="$573,430.00"},
+    {name="R.V. Anderson Associates Limited", amount="$851,654.00"},
+]
+
+# T p. 17 and N p. 585. Five complete bids, unique low fee, same project and supplier. The
+# subsequent 700 tonnes appear explicitly as an extension on the next line. Neither date is
+# reported.
+[items.RSD12-179]
+document = "1026074"
+bid_document = "426415"
+award_date_unreported = true
+title = "Meadowcliffe Drive slope stabilization, 3,000 tonnes of 300–600mm rip rap stone"
+award = ["Miller Paving Limited", "71,910.00"]
+change = {award_date_unreported=true, lot="700 additional tonnes of 300–600mm rip rap stone", amount="16,779.00"}
+stage = "Tender opening"
+header = "Contract RSD12-179 (plus HST)"
+bids = [
+    {name="CDR Yongs Aggregate", amount="$120,750.00"},
+    {name="Glenn Windrem", amount="$122,250.00"},
+    {name="J.C. Rock Limited", amount="$84,840.00"},
+    {name="Miller Paving", amount="$71,910.00"},
+    {name="Nelson Aggregate Co.", amount="$99,360.00"},
+]
+
+# B203/12, pp. 737–738. T p. 17 has four prices. B p. 738 gives the December advertisement and
+# the four matching totals.
+[items.RSD12-180]
+document = "1026055"
+bid_document = "426415"
+date = "2013-02-01"
+title = "Meadowcliffe Drive slope stabilization, 2,000 tonnes of 0.5–1 tonne armour stone"
+posted = "2012-12-18"
+award = ["B-Town Group", "$97,600.00"]
+stage = "Tender opening"
+header = "Contract RSD12-180 (plus HST)"
+bids = [
+    {name="B-Town Group", amount="$97,600.00", status="compliant"},
+    {name="CDR Yongs Aggregate", amount="$105,380.00"},
+    {name="Glenn Windrem", amount="$108,500.00"},
+    {name="J.C. Rock Limited", amount="$120,000.00"},
+]
+
+# A258/12, pp. 548–549. T p. 17 has three matching prices. The nearby advertisement on A p. 549
+# explicitly names RSD12-180.
+[items.RSD12-181]
+document = "1026036"
+bid_document = "426415"
+date = "2013-01-25"
+title = "Meadowcliffe Drive slope stabilization, 4,700 tonnes of 4–6 tonne armour stone"
+award = ["J.C. Rock Limited", "$227,856.00"]
+stage = "Tender opening"
+header = "Contract RSD12-181 (plus HST)"
+bids = [
+    {name="CDR Yongs Aggregate", amount="$233,684.00"},
+    {name="Glenn Windrem", amount="$263,200.00"},
+    {name="J.C. Rock Limited", amount="$227,856.00", status="compliant"},
+]
+
+# N p. 590 and T p. 19. Five bids, identical low price and tree removal at the same reach. Keep
+# TBG in the opening and TGB in the annual table. The separate culvert extension on T p. 18 is
+# covered in 2013.
+[items.RSD12-161]
+document = "1026074"
+bid_document = "426415"
+award_date_unreported = true
+title = "Mud Creek Reach 5 restoration, tree removal"
+award = ["TGB Landscape Inc.", "16,385.00"]
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Cedar Spring Landscape Group Ltd.", amount="42,514.00"},
+    {name="GTA Tree Service", amount="50,410.00"},
+    {name="Ontario Line Clearing & Tree Service Ltd.", amount="96,300.00"},
+    {name="Speedside Construction Ltd.", amount="32,900.00"},
+    {name="TBG Landscape Inc.", amount="16,385.00"},
+]
+
+# A4/12, pp. 10–12. Five proposals. SRM did not fully meet critical requirements. The approved
+# fee for SENES omits a redundant peer review from its original proposal.
+[items.PMO12-1]
+document = "1026036"
+date = "2012-02-24"
+title = "Lakeview Waterfront Connection, coordinated environmental assessment, planning and engineering services"
+posted = "2012-01-13"
+closed = "2012-02-10"
+award = ["SENES Consultants Ltd.", "$862,865.50"]
+stage = "Proposal submissions"
+header = "Bid proposal (plus HST)"
+bids = [
+    {name="SRM Associates", amount="$796,531.73", status="non_compliant"},
+    {name="SENES Consultants Ltd.", amount="$884,765.50"},
+    {name="AECOM", amount="$992,992.35"},
+    {name="Aquafor Beech Ltd.", amount="$1,040,892.00"},
+    {name="Dillon Consulting", amount="$1,175,369.00"},
+]
+
+# B9/12, pp. 19–20. Nine totals. The 2011 Tender Opening Committee book ends with the same
+# comparison on January 27, an opening date. Exclude $14,000 contingency.
+[items.RSD12-03]
+document = "1026055"
+date = "2012-03-02"
+title = "Meadowcliffe Drive erosion control, 15,000 tonnes of recycled concrete 19mm crusher run"
+posted = "2012-01-16"
+award = ["Furfari Paving Co. Ltd.", "$141,000.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Furfari Paving", amount="$141,000.00", status="compliant"},
+    {name="D.Crupi and Sons Ltd.", amount="$149,250.00"},
+    {name="Lafarge North America Inc.", amount="$162,750.00"},
+    {name="Strada Aggregates", amount="$165,000.00"},
+    {name="Miller Paving Ltd.", amount="$191,250.00"},
+    {name="2026125 Ontario Ltd./ Southview Asphalt", amount="$192,000.00"},
+    {name="Glenn Windrem Trucking", amount="$193,500.00"},
+    {name="Associated Paving & Materials", amount="$193,500.00"},
+    {name="Elirpa Construction & Materials", amount="$225,000.00"},
+]
+
+# B34/12, pp. 94–95. March 26 is the receipt date. Exclude $25,000 contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026055&dbid=0#page=94"]
+document = "1026055"
+date = "2012-04-13"
+title = "Rouge River watershed hydrologic study, flood flows and development mitigation"
+award = ["AMEC Earth and Environmental", "$134,480.00"]
+stage = "Proposal submissions"
+header = "Cost proposal (plus of HST)"
+bids = [
+    {name="AECOM Canada Ltd.", amount="$217,500"},
+    {name="AMEC Earth and Environmental", amount="$134,480", status="compliant"},
+    {name="AquaResource Inc. (A division of Matrix Solutions Inc.)", amount="$159,632"},
+]
+
+# B35/12, pp. 96–98. Four companies invited on January 13. Use the three eight-event totals. The
+# Executive Committee received the earlier CAO approval.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026055&dbid=0#page=96"]
+document = "1026055"
+date = "2012-03-23"
+title = "Partners in Project Green event and training filming and editing"
+award = ["Images Made Real", "$11,040.00"]
+stage = "Quotation submissions"
+header = "Total cost for 8 events (plus HST)"
+bids = [
+    {name="Images Made Real", amount="$11,040.00"},
+    {name="Matrix Post", amount="$20,800.00"},
+    {name="Powerline Films", amount="$7,360.00"},
+]
+
+# A137/12, pp. 304–305. Three quotations and three explicit no-bids. Staff opened the bids July
+# 17.
+[items.RSD12-91]
+document = "1026036"
+date = "2012-07-27"
+title = "Mimico Waterfront Linear Park phase 2, landscape improvements for east and west pedestrian nodes"
+closed = "2012-07-13"
+award = ["Hank Deenan Landscaping Ltd.", "$130,771.00"]
+stage = "Quotation submissions"
+header = "Price (plus HST)"
+bids = [
+    {name="Hank Deenan Landscaping Ltd.", amount="$130,771.00", status="compliant"},
+    {name="Mopal Construction", amount="$138,160.00"},
+    {name="Griffith Property Services", amount="$154,174.00"},
+]
+
+# B100/12, pp. 386–387. Sole source for existing models.
+[items.ECO12-01]
+document = "1026055"
+date = "2012-08-10"
+title = "Orangeville area groundwater and surface water modelling"
+award = ["Matrix Solutions Inc.", "$190,000.00"]
+
+# B122/12, pp. 487–488. Three annual prices and two no-bids. The approval gives a five-year
+# ceiling before contingency and a separate optional two-year renewal.
+[items.CAO12-01]
+document = "1026055"
+date = "2012-09-07"
+title = "Records storage facility services, five-year contract"
+closed = "2012-07-26"
+award = ["Iron Mountain Canada Corp.", "$100,000.00"]
+stage = "Quotation submissions"
+header = "Estimated cost per year (plus HST)"
+bids = [
+    {name="Filebank Professional Services", amount="$21,959.11"},
+    {name="Iron Mountain Canada Corp.", amount="$15,440.99", status="compliant"},
+    {name="RecordXpress", amount="$18,304.52"},
+]
+
+# B124/12, p. 490. Sole source. Exclude 20% contingency.
+[items.PMO12-14]
+document = "1026055"
+date = "2012-09-07"
+title = "Frenchman's Bay Harbour Entrance, engineering services to finalize detailed design"
+award = ["Shoreplan Engineering Limited", "$65,300.00"]
+
+# A172/12, pp. 371–372. B116/12, pp. 466–467 includes $25,000 per quote for additional
+# purchases. Cotton Candy and Grant could not supply an online catalogue. Retain the annual
+# award estimate.
+[items.CAO12-02]
+document = "1026036"
+bid_document = "1026055"
+date = "2012-09-28"
+title = "Staff clothing, supply and delivery for two years"
+award = ["Needham Promotions Inc.", "$125,000/year"]
+stage = "Quotation submissions"
+header = "Estimated cost, annual purchases (plus HST)"
+bids = [
+    {name="Cotton Candy", amount="257,411.60", status="non_compliant"},
+    {name="Dufferin Apparel", amount="127,355.50"},
+    {name="Grant Custom Products", amount="127,863.38", status="non_compliant"},
+    {name="Needham Promotions Inc.", amount="124,910.95", status="compliant"},
+]
+
+# A190/12, pp. 400–402. Six invited on June 15. Only one proposal received. The report gives
+# contract cost but no bid price.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026036&dbid=0#page=400"]
+document = "1026036"
+date = "2012-10-26"
+title = "Caledon Coleraine West Eco-Business Park standards, design guidelines and zoning by-law amendment"
+award = ["Lighthouse Sustainable Building Centre", "$103,662.00"]
+stage = "Proposal submissions"
+header = "Proposal received, no bid price"
+bids = [
+    {name="Lighthouse Sustainable Building Centre"},
+]
+
+# A205/12, p. 427. B146/12, pp. 557–558 compares two quotes from provincial vendors of record.
+# Use the four-year totals. The comparison does not specify the tax basis.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026036&dbid=0#page=427"]
+document = "1026036"
+bid_document = "1026055"
+date = "2012-10-26"
+title = "Lease of eight office photocopiers until September 30, 2016"
+award = ["Xerox Canada", "$251,520.00"]
+stage = "Quotation submissions"
+header = "Total contract cost (4 years)"
+hst_unspecified = true
+bids = [
+    {name="Ricoh Canada", amount="$238,752.00"},
+    {name="Xerox Canada", amount="$251,520.00"},
+]
+
+# B174/12, pp. 667–669. Thirteen suppliers invited. Three quotations for the consolidated
+# material specification. Use the full totals before 25% contingency.
+[items.RSD12-151]
+document = "1026055"
+date = "2012-12-07"
+title = "Wilket Creek rehabilitation, site 3 phase 1, 2,500 tonnes of 600–1300mm granite rip rap"
+award = ["Glenn Windrem Trucking", "$114,750.00"]
+stage = "Quotation submissions"
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Glenn Windrem Trucking", amount="$114,750.00", status="compliant"},
+    {name="Fowler Construction", amount="$116,575.00"},
+    {name="J.C. Rock Ltd.", amount="$248,100.00"},
+]
+
+# B179/12, pp. 674–676. Receipt of earlier CAO approval. Miller excluded materials. The report
+# describes price concerns without stating a disqualification.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=1026055&dbid=0#page=674"]
+document = "1026055"
+date = "2012-11-14"
+title = "Black Creek Pioneer Village, Fisherville Church and Townline Cemetery fence restoration"
+award = ["Byte Construction Limited", "$17,755.00"]
+stage = "Quotation submissions"
+header = "Project total (plus HST)"
+bids = [
+    {name="D & L Lauren Construction", amount="$8,545.63"},
+    {name="G.V. Miller Custom Contracting Ltd.", amount="$14,102.40"},
+    {name="Byte Construction Limited", amount="$17,755.00"},
+]
+
+# A p. 576 lists the original repairs and $35,000 contingency. B204/12, p. 739 approves
+# additional work and $4,400 contingency. Same reach, work and contractor. The combined ceiling
+# is $137,352.66.
+[items.RSD12-158]
+document = "1026055"
+award_document = "1026036"
+award_date_unreported = true
+title = "Yonge–York Mills Flood Control Channel, reach 2 concrete repairs"
+award = ["T.B.G. Landscape Inc.", "53,952.66"]
+change = {date="2013-02-01", lot="Additional concrete repairs to drop structure", amount="$44,000.00", name="TBG Landscape Inc."}

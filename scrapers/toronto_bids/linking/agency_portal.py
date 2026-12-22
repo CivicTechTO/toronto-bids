@@ -1,0 +1,156 @@
+"""Link reviewed Board competitions to their original portal notices."""
+
+from collections import defaultdict
+from functools import cache
+from importlib import resources
+import tomllib
+
+from toronto_bids.linking.agency_reference import comparison_reference
+
+
+_PORTALS = {
+    "ep_board": "bonfire",
+    "tpa_board": "merx",
+    "tpl_board": "bonfire",
+    "tpsb_board": "merx",
+    "zoo_board": "bids_tenders",
+}
+
+
+@cache
+def reviewed_links(source):
+    """Verified pairs and their source checks, shared with agency title repairs."""
+    if source not in _PORTALS:
+        return []
+    filename = source.removesuffix("_board") + "_links.toml"
+    data = resources.files("toronto_bids.data").joinpath(filename)
+    links = tomllib.loads(data.read_text(encoding="utf-8"))["links"]
+    for field in ("native_ref", "portal_url"):
+        if len({link[field] for link in links}) != len(links):
+            raise ValueError(f"Duplicate {field} in {filename}")
+    for link in links:
+        # Police pages are extracted sections. A replaced meeting package
+        # can leave an otherwise matching section in the archive.
+        parent, page, _ = link["report_url"].partition("#page=")
+        link["parent_url"] = parent if page else None
+        link.setdefault("parent_sha256", None)
+        if bool(page) != bool(link["parent_sha256"]):
+            raise ValueError(f"Missing or unexpected parent digest for {link['native_ref']}")
+        closing = link["closing_date"]
+        link.setdefault("portal_closing_date", closing)
+        if link["portal_closing_date"][:10] != closing:
+            raise ValueError(f"Conflicting closing dates for {link['native_ref']}")
+        # A report with conflicting identifiers also requires the issue date.
+        link.setdefault("portal_posted_date", None)
+        link.setdefault("posted_date", None)
+        if (link["portal_posted_date"] or "")[:10] != (link["posted_date"] or ""):
+            raise ValueError(f"Conflicting posting dates for {link['native_ref']}")
+        # The FM 2023-04 report gives both an issue date and an earlier
+        # posting date. Keep the notice pinned to the issue date in either case.
+        if link.setdefault("alternate_posted_date", None) and not link["posted_date"]:
+            raise ValueError(f"Missing primary posting date for {link['native_ref']}")
+        if link.get("missing_board_date") and "revised_board_date" in link:
+            raise ValueError(f"Ambiguous closing date for {link['native_ref']}")
+        # A report may explicitly identify a revised deadline after an addendum.
+        link["board_date"] = (None if link.get("missing_board_date")
+                              else link.get("revised_board_date", closing))
+        link.setdefault("portal_buyer_label", None)
+        link.setdefault("alternate_title", None)
+        # Two Zoo tenders can share the printed number. Only disregard a
+        # second URL after both notices have been checked against the reports.
+        link.setdefault("other_notice_url", None)
+    return links
+
+
+def _without_reposts(conn, buyer_id, links):
+    """A differently formatted notice can block a match but cannot establish one."""
+    slug, = conn.execute("SELECT slug FROM buyer WHERE id=?", (buyer_id,)).fetchone()
+
+    def key(raw):
+        try:
+            return comparison_reference(slug, raw) or raw
+        except ValueError:
+            # Ambiguous printed references must still pass the literal check.
+            return raw
+
+    notices = defaultdict(set)
+    for ref, url in conn.execute(
+        "SELECT native_ref, portal_url FROM portal_listing WHERE buyer_id=?", (buyer_id,)
+    ):
+        notices[key(ref)].add(url)
+    for link in links:
+        reviewed = {link["portal_url"], link["other_notice_url"]}
+        candidates = notices[key(link["portal_ref"])]
+        if slug == "toronto-parking-authority":
+            # A Parking memo can give a different project number from MERX.
+            # A competing notice under either number calls for a new review.
+            candidates = candidates | notices[key(link["native_ref"])]
+        if link.get("unique_window"):
+            # Gated notices lack a detail page corroborating the project number.
+            dates = buyer_id, link["posted_date"], link["closing_date"]
+            if any(conn.execute(
+                f"SELECT COUNT(*) FROM {table} WHERE buyer_id=? AND posted_date=? AND closing_date=?", dates,
+            ).fetchone()[0] != 1 for table in ("agency_solicitation", "portal_listing")):
+                continue
+        if candidates <= reviewed:
+            yield link
+
+
+def _supporting_reports(links):
+    """A later recap and the original can support one notice under different headings."""
+    for link in links:
+        yield link
+        if "deadline_report" in link:
+            # PS2023-03 can also carry the deadline established by its
+            # attachment. Require both PDFs for the dated version.
+            attachment = link["deadline_report"]
+            yield dict(link, board_date=link["closing_date"],
+                       parent_url=attachment["url"], parent_sha256=attachment["sha256"])
+        if "original_report" in link:
+            original = link["original_report"]
+            yield dict(link, report_url=original["url"], sha256=original["sha256"],
+                       alternate_title=original["title"])
+
+
+def apply_reviewed_links(conn, buyer_id, source):
+    """Fill empty URLs inside the backfill transaction. Never join by number alone.
+
+    Both descriptions, the notice and a supporting Board report must still
+    match. A repost using the same printed number needs a new review.
+    """
+    links = reviewed_links(source)
+    if not links:
+        return 0
+    return conn.executemany(
+        """UPDATE agency_solicitation SET portal_url=:portal_url
+           WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
+             AND title IN (:title, :alternate_title) AND closing_date IS :board_date AND portal_url IS NULL
+             AND (:posted_date IS NULL OR posted_date IN (:posted_date, :alternate_posted_date))
+             AND NOT EXISTS (SELECT 1 FROM agency_solicitation taken
+                             WHERE taken.buyer_id=:buyer AND taken.portal_url=:portal_url)
+             AND EXISTS (
+                 SELECT 1 FROM portal_listing p
+                 WHERE p.buyer_id=:buyer AND p.source=:portal AND p.portal_url=:portal_url
+                   AND p.native_ref IS :portal_ref AND p.title=:portal_title
+                   AND p.closing_date=:portal_closing_date AND p.buyer_label IS :portal_buyer_label
+                   AND (:portal_posted_date IS NULL OR p.posted_date=:portal_posted_date)
+             )
+             AND EXISTS (
+                 SELECT 1 FROM background_pdf
+                 WHERE url=:report_url AND sha256=:sha256 AND kind=:kind AND http_status IS NULL
+             )
+             AND (:parent_url IS NULL OR EXISTS (
+                 SELECT 1 FROM background_pdf
+                 WHERE url=:parent_url AND sha256=:parent_sha256 AND kind=:kind AND http_status IS NULL
+             ))
+             AND (
+                 EXISTS (SELECT 1 FROM agency_bid
+                         WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
+                           AND report_url=:report_url)
+                 OR EXISTS (SELECT 1 FROM agency_award
+                            WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
+                              AND COALESCE(staff_report_url, report_url)=:report_url)
+             )""",
+        (dict(link, buyer=buyer_id, source=source, portal=_PORTALS[source], kind="agency_board")
+         for link in _supporting_reports(_without_reposts(conn, buyer_id, links))),
+    ).rowcount

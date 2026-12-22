@@ -57,6 +57,28 @@ def test_parse_year_archive_urls_respects_min_year():
     ]
 
 
+def test_public_calendar_accepts_only_dated_library_board_pages_at_site_root():
+    html = """
+    <main>
+      <a href="/library-board-meeting-december-7-2026/">Monday, December 7, 6 p.m.</a>
+      <a href="https://www.tpl.ca/library-board-meeting-december-7-2026/?view=duplicate">Duplicate</a>
+      <a href="https://example.org/library-board-meeting-december-7-2026/">External</a>
+      <a href="/library-board-meeting-january-11-2027/">January 11, 2027</a>
+      <a href="/library-board-meeting-reminder/">December 7, 2026</a>
+      <a href="/library-board-meeting-december-32-2026/">December 7, 2026</a>
+      <a href="/library-board-meeting-november-2-2026/notes/">November 2, 2026</a>
+      <a href="/events/library-board-meeting-december-7-2026/">December 7, 2026</a>
+      <a href="/naming-committee-meeting-december-7-2026/">December 7, 2026</a>
+    </main>
+    """
+    assert tpl_board.parse_meeting_urls(html, year=2026, today=date(2026, 12, 6)) == []
+    assert tpl_board.parse_meeting_urls(html, year=2026, today=date(2026, 12, 18)) == [{
+        "url": "https://tpl.ca/library-board-meeting-december-7-2026/",
+        "slug": "library-board-meeting-december-7-2026", "date": "2026-12-07",
+        "year": 2026, "label": "Monday, December 7, 6 p.m.",
+    }]
+
+
 def test_parse_meeting_urls_skips_subcommittees_and_future_meetings():
     meetings = tpl_board.parse_meeting_urls(
         _ROOT_MEETINGS_HTML, year=2026, today=date(2026, 11, 22)
@@ -104,6 +126,38 @@ def test_parse_meeting_pdfs_filters_and_scopes_to_tpl_hosts():
         "12-runnymede-branch-award-of-tender.pdf",
         "19-janitorial-services-contract-extension.pdf",
     ]
+
+
+def test_numbered_agendas_use_only_the_board_reports_own_heading():
+    base = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/"
+    html = f"""
+        <main><ol>
+          <li><strong>North York Central Library - Architect Award of Contract</strong><br>
+            <a href="{base}14-53.pdf">Board Report</a>
+            <a href="{base}14-54.pdf">Attachment 1</a>
+          </li>
+          <li><strong>Minutes</strong><a href="{base}04-30.pdf">Board Report</a></li>
+          <li><a href="{base}14-55.pdf">Board Report</a></li>
+          <li><strong>Library Furniture – Commitment of Funds</strong>
+            <a href="{base}12.pdf">Board Report (PDF)</a>
+          </li>
+        </ol></main>
+    """
+    assert tpl_board.parse_meeting_pdfs(html) == [
+        {"url": base + "14-53.pdf", "label": "North York Central Library - Architect Award of Contract"},
+        {"url": base + "12.pdf", "label": "Library Furniture – Commitment of Funds"},
+    ]
+
+
+def test_communications_services_are_distinct_from_agenda_correspondence():
+    assert tpl_board.is_procurement_pdf(
+        "Wi-Fi Hotspot Lending – Award of Contract for Data Communications", "16-data-communications.pdf"
+    )
+    assert tpl_board.is_procurement_pdf("Internet Communications Services Award of Contract", "17.pdf")
+    assert tpl_board.is_procurement_pdf("Approval of Contract for Data Communications", "15.pdf")
+    assert tpl_board.is_procurement_pdf("Unified Communications as a Service – Award of Contract", "17.pdf")
+    assert not tpl_board.is_procurement_pdf("Communications – Award of Contract", "17.pdf")
+    assert not tpl_board.is_procurement_pdf("Capital Budget and Commitment of Funds", "17.pdf")
 
 
 @pytest.mark.parametrize(
@@ -271,3 +325,24 @@ def test_only_tpl_portal_skips_bids_tenders_cleanly(conn, monkeypatch, tmp_path,
     assert cli.main(["enrich-agencies", "--only", "tpl", "--portal"]) == 0
     assert not called
     assert "no bids&tenders portal" in capsys.readouterr().out
+
+
+def test_agenda_recovers_recess_reports_renewals_and_nested_headings():
+    root = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/"
+    page = f"""
+        <main>
+          <li><strong>Scarborough – Approval to Increase Award for Construction Contract</strong>
+            <ul><li><a href="{root}13.pdf">Board Report (PDF)</a></li>
+                <li><a href="{root}13a.pdf">Attachment 1</a></li></ul>
+          </li>
+          <li><a href="{root}14.pdf">Board Report</a></li>
+          <a href="{root}15.pdf">*Extended Authority</a>
+          <a href="{root}16.pdf">Extended Authority Awards (PDF)</a>
+          <a href="{root}17.pdf">Northern District – Award of Architect Contract</a>
+          <a href="{root}18.pdf">Software License Renewal - Integrated Library System</a>
+          <a href="{root}19.pdf">Ceridian Dayforce – Renewal of Services (PDF)</a>
+          <a href="{root}20.pdf">Purchasing Policy – Extended Authority</a>
+        </main>"""
+    reports = tpl_board.parse_meeting_pdfs(page)
+    assert [r["url"] for r in reports] == [root + str(n) + ".pdf" for n in [13, 15, 16, 17, 18, 19]]
+    assert reports[0]["label"].startswith("Scarborough")

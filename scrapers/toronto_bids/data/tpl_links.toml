@@ -1,0 +1,583 @@
+# Reviewed Board records and the corresponding archived portal notices.
+# TPL 061-2014 uses the original 2015 competition identified in the Library review. Keep the 265-25 closing-date conflict open.
+
+[[links]]
+native_ref = "105-24-TPL_RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/74614"
+portal_ref = "105-24-TPL-RFT"
+portal_title = "CENTENNIAL LIBRARY DEMOLITION & RECONSTRUCTION"
+title = "Demolition and construction of the Centennial Branch (construction tender)"
+closing_date = "2024-03-27"
+portal_closing_date = "2024-03-27T18:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/13-centennial-branch-award-of-construction-tender.pdf"
+sha256 = "145e7bb9e9f8d63f718f4ab32280d07d61327f6c64f11ae8ddeae213708d2d6b"
+
+[[links]]
+native_ref = "108-21-TPL-RFP"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/37701"
+portal_ref = "108-21-TPL-RFP"
+portal_title = "INTEGRATED PEST MANAGEMENT SERVICES"
+title = "Integrated pest management services"
+closing_date = "2021-03-09"
+portal_closing_date = "2021-03-09T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-integrated-pest-mgmt-award-of-contract.pdf"
+sha256 = "a140322815179254740be44d82fc217f28deb67b60a0d5e1a2ccd012cb54451d"
+
+[[links]]
+native_ref = "123-26-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/103174"
+portal_ref = "123-26-TPL-RFT (L2)"
+portal_title = "GROUNDS CONSTRUCTION - CEDARBRAE, GERRARD ASHDALE & HUMBER BAY LIBRARY"
+title = "2026 Grounds Construction – rehabilitation and upgrade of the grounds at Cedarbrae and Humber Bay library branches (RFT covered three TPL branches)"
+closing_date = "2026-04-14"
+portal_closing_date = "2026-04-14T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/05/16-grounds-construction-award-of-contract-1.pdf"
+sha256 = "e7383cb88b26c41986063fad1954eed007e655c8099195855108159b2ebe28fd"
+
+[[links]]
+native_ref = "127-24-OECM-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/87384"
+portal_ref = "127-24-OECM-RFT"
+portal_title = "2025 MULTI-SITE ROOFING CONSTRUCTION"
+title = "2025 Roofing Construction – repair/replacement of nine branch roofs under the 2025 annual State-of-Good Repair (SOGR) roofing program"
+closing_date = "2025-01-21"
+portal_closing_date = "2025-01-21T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-2025-roofing-construction-award-of-contracts.pdf"
+sha256 = "3923f0d5db0a7bce646ee682d5f749fc1a805943288600f0dc46bedc672608c5"
+
+[[links]]
+native_ref = "142-24-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/78178"
+portal_ref = "142-24-TPL-RFT"
+portal_title = "DEER PARK LIBRARY RENOVATION & RTU REPLACEMENT"
+title = "Renovation and upgrade of administrative spaces and HVAC upgrades at the Deer Park branch"
+closing_date = "2025-01-15"
+portal_closing_date = "2025-01-15T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-deer-park-branch-general-contractor-award-of-contract.pdf"
+sha256 = "557dc18c307e2a489bf9ece5a340111d614786152e70a0e32961b6c698511c9f"
+
+[[links]]
+native_ref = "148-26-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/104933"
+portal_ref = "148-26-TPL-RFT (L1/L2)"
+portal_title = "MULTI BRANCH BREAKROOMS RENOVATION"
+title = "2026 Back Office Renovations – construction services for back-office renovations at ten TPL branches"
+closing_date = "2026-05-20"
+portal_closing_date = "2026-05-20T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/06/13-2026-back-office-renovations-award-of-contracts.pdf"
+sha256 = "31f455bfd2d95f84009f949cf0ab4f44ad323cab3fd6587ec55c93952dfa2be0"
+
+[[links]]
+native_ref = "152-26-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/108778"
+portal_ref = "152-26-TPL-RFT (L3)"
+portal_title = "OAKWOOD VILLAGE LIBRARY RENOVATION"
+title = "Oakwood Village Branch Library Renovation construction services"
+closing_date = "2026-09-10"
+portal_closing_date = "2026-09-10T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/10/13-oakwood-village-branch-library-renovation-award-of-tender.pdf"
+sha256 = "4a9cca17bc2a0be13533a47742cc06b5a6dd0007a8b3b00a2671f3bd6ef31667"
+
+[[links]]
+native_ref = "156-25-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/92209"
+portal_ref = "156-25-TPL-RFT"
+portal_title = "PLEASANT VIEW LIBRARY CONSTRUCTION"
+title = "Pleasant View Branch Expansion and Renovation Project - construction contract"
+closing_date = "2025-05-27"
+portal_closing_date = "2025-05-27T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/18-pleasant-view-branch-expansion-and-renovation-project-award-of-construction.pdf"
+sha256 = "f8d1c18910a78a5ef90e891f40660fad61609ad6c581d4ac8b8295aa2a281d7f"
+
+[[links]]
+native_ref = "198-23-TPL_RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/73909"
+portal_ref = "198-23-TPL-RFT"
+portal_title = "299 CAMPBELL AVE - JUNCTION TRIANGLE BRANCH RENOVATION"
+title = "Construction of the new Perth/Dupont branch at 299 Campbell Ave"
+closing_date = "2024-01-18"
+portal_closing_date = "2024-01-18T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15_relocation-of-perthdupont-to-299-campbell-award-of-contract.pdf"
+sha256 = "cffa0c75cadfb112cd30b119fc3aa6a38e37290d66d7b91f6206d210b922caf3"
+
+[[links]]
+native_ref = "199-26-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/108925"
+portal_ref = "199-26-TPL-RFT (L2)"
+portal_title = "HVAC EQUIPMENT RENEWAL - EATONVILLE, HIGHLAND CREEK, RUNNYMEDE AND TAYLOR MEMORIAL LIBRARY"
+title = "2026 Heating, Ventilation and Air Conditioning Equipment Replacement – replacement and upgrade of HVAC systems at Highland Creek and Runnymede branches"
+closing_date = "2026-09-01"
+portal_closing_date = "2026-09-01T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/10/15-2026-heating-ventilation-and-air-conditioning-equipment-replacement-award-of-contracts.pdf"
+sha256 = "aaec6c55be91b5c49529d04d48ad143540dbcdcf6ec22a9fadd4203898393df9"
+
+[[links]]
+native_ref = "228-24-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/72086"
+portal_ref = "228-24-TPL-RFT"
+portal_title = "GOLDHAWK PARK LIBRARY GROUNDS CONSTRUCTION"
+title = "Goldhawk Park Branch Grounds Construction – rehabilitation and upgrade of the grounds at the Goldhawk Park branch"
+closing_date = "2024-08-22"
+portal_closing_date = "2024-08-22T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/14-goldhawk-park-branch-grounds-construction-award-of-contract.pdf"
+sha256 = "72f98e73264e08e13d7083920e077fbe53409cb0dd870bc2b821c90ba909dd05"
+
+[[links]]
+native_ref = "246-21-TPL-RFP"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/45981"
+portal_ref = "246-21-TPL-RFP"
+portal_title = "ARCHITECTURAL SERVICES FOR PLEASANT VIEW LIBRARY "
+title = "Architectural services for Pleasant View Branch Expansion and Renovation project"
+alternate_title = "Architectural services for Pleasant View Branch Expansion and Renovation Project"
+closing_date = "2022-02-07"
+portal_closing_date = "2022-02-07T17:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/11/16-pleasant-view-branch-expansion-and-renovation-project-increase-to-architect-contract.pdf"
+sha256 = "aa125f8471d781cc68c9f0cf8eb23ee37158ead064afa91aea331d5ec5dded6b"
+
+[[links]]
+native_ref = "251-25-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/96820"
+portal_ref = "251-25-TPL-RFT"
+portal_title = "PLEASANT VIEW LIBRARY CONSTRUCTION REISSUED"
+title = "Pleasant View Branch Expansion and Renovation Project - construction services"
+closing_date = "2025-09-30"
+portal_closing_date = "2025-09-30T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/11/15-pleasant-view-branch-expansion-and-renovation-project-award-of-construction-contract-combined.pdf"
+sha256 = "ce95bac12659ede03f12ce25f7b86475654ae050a9ff1169b8d81cd5aef92872"
+
+[[links]]
+native_ref = "252-22-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/57883"
+portal_ref = "252-22-TPL-RFT"
+portal_title = "BRIDLEWOOD LIBRARY RENOVATION"
+title = "Bridlewood Branch Relocation - construction of the new relocated and expanded Bridlewood branch (Bridlewood Library Renovation)"
+closing_date = "2022-10-14"
+portal_closing_date = "2022-10-14T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-bridlewood-branch-relocation-award-of-tender-revised.pdf"
+sha256 = "307ac8db5bbbfee993c7e8ba08668e958b52fdfdfd62803d809e258442844aa5"
+
+[[links]]
+native_ref = "257-23-TPL_RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/73121"
+portal_ref = "257-23-TPL-RFT"
+portal_title = "LOCKE LIBRARY RENOVATION"
+title = "Locke Branch Renovation"
+closing_date = "2023-12-18"
+portal_closing_date = "2023-12-18T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-locke-branch-award-of-contract.pdf"
+sha256 = "8dbb87c430fc76faadc6e3cde7eb7b6a24409b5f3a1b33cf8ce7d1d509fe7e08"
+
+[[links]]
+native_ref = "258-23-TPL-RFP"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/72496"
+portal_ref = "258-23-TPL-RFP"
+portal_title = "RICHVIEW LIBRARY WATERPROOFING"
+title = "Richview Library waterproofing services - increase to contract for emergency repair of main water supply system"
+closing_date = "2023-11-22"
+portal_closing_date = "2023-11-22T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15-richview-branch-waterproofing-increase-to-contract.pdf"
+sha256 = "f9a37024277f4368fdc26800566ba583d7831a7cfe93a7837ce9b40067693c60"
+
+[[links]]
+native_ref = "260-22-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/57693"
+portal_ref = "260-22-TPL-RFT"
+portal_title = "TORONTO REFERENCE LIBRARY BIKE CAGE, ADMINISTRATION WINDOWS & FIRE DOORS CONSTRUCTION"
+title = "Renovation of the bike cage enclosure, glazing replacement for offices on the ground floor, and repair/replacement of emergency exit doors at the Toronto Reference Library"
+closing_date = "2022-10-06"
+portal_closing_date = "2022-10-06T14:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/17-toronto-reference-library-award-of-tender.pdf"
+sha256 = "fbc2a030faa1b593315bd57fdca45c3c3ed235976769193189c4ad56700a5910"
+
+[[links]]
+native_ref = "286-24-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/87301"
+portal_ref = "286-24-TPL-RFT"
+portal_title = "NYCL TEEN ZONE RENOVATIONS"
+title = "North York Central Library Teen Space General Contractor - renovation of the teen space on the ground floor, including a new Youth Hub"
+closing_date = "2025-01-30"
+portal_closing_date = "2025-01-30T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/19-NYCL-teen-area-general-contractor-award-of-contract.pdf"
+sha256 = "53c801d8b14cd2320c738ccd8dbc004e204b4baf67a66b37c54de5f9d4fbc0fa"
+
+[[links]]
+native_ref = "TPL 006-2019"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/19450"
+portal_ref = "TPL 006-2019"
+portal_title = "COMPREHENSIVE HVAC & CHILLER MAINTENANCE SERVICE"
+title = "Comprehensive Heating, Ventilation, Air-Conditioning and Chiller Maintenance Service"
+closing_date = "2019-03-26"
+portal_closing_date = "2019-03-26T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/13-comp-hvac-chiller.main-award.pdf"
+sha256 = "141098d807918ad2a49a2dd33acfd7fe899cb49f36fd3980b157ebcec74cd7ee"
+
+[[links]]
+native_ref = "TPL 008-2020"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/28211"
+portal_ref = "TPL 008-2020"
+portal_title = "ARCHITECTURAL SERVICES FOR DAWES ROAD LIBRARY RECONSTRUCTION"
+title = "Architectural Services for the Dawes Road branch capital project"
+closing_date = "2020-07-16"
+portal_closing_date = "2020-07-16T15:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/12-dawes-road-branch-architect-award-of-contract.pdf"
+sha256 = "bdc17097e36372420fcb248b39c35d48a252a22f9e35432b70e8c67788812367"
+
+[[links]]
+native_ref = "TPL 017-2018"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/16771"
+portal_ref = "TPL 017-2018"
+portal_title = "INTRUSION PREVENTION SOLUTION"
+title = "Intrusion Prevention Solution – supply, installation, maintenance for a three-year term with an option for two one-year extensions"
+closing_date = "2018-08-28"
+portal_closing_date = "2018-08-28T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-intrusion-prevention-solution-award-of-contract.pdf"
+sha256 = "ebc4a49bbdbf690cb89c9bf08e2d433251fc97e63d2f6b49254b24cb6f006d1c"
+
+[[links]]
+native_ref = "TPL 040-2015"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/3487"
+portal_ref = "TPL 040-2015"
+portal_title = "LIBRARY PAY-FOR-PRINT & RELATED SERVICES SOLUTION"
+title = "Supply, installation and maintenance of a Pay for Print system"
+closing_date = "2016-02-11"
+portal_closing_date = "2016-02-11T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/13-pay-for-print-and-related-services-award-of-contract.pdf"
+sha256 = "e2c9938fdbdfef57919cb847fa06cc9fd112f47aa686e2962c9199b2f45e865f"
+
+[[links]]
+native_ref = "TPL 061-2014"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/1343"
+portal_ref = "TPL 061-2014"
+portal_title = "ARCHITECTURAL SERVICES FOR NORTH YORK CENTRAL LIBRARY RENOVATION"
+title = "Architectural services for the North York Central Library (NYCL) renovation (Phase 1)"
+closing_date = "2015-01-15"
+portal_closing_date = "2015-01-15T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-nycl-architect-award-of-contract.pdf"
+sha256 = "02b0bd5968da7140aa973364a8fd89009d7c974f2ba11fa05cd5e40f9843a6c7"
+# The March 2015 staff report takes precedence once its own extraction is held.
+# A database that first saw the 2017 recap can retain the earlier heading.
+[links.original_report]
+title = "Architectural services for the North York Central Library capital project"
+url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/14-53.pdf"
+sha256 = "aa834c45fcb132f26c4c1ee75ac4d12fadf4d619f2ab8509ee8ba7bab504cd63"
+
+[[links]]
+native_ref = "TPL 063-2017"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/16298"
+portal_ref = "TPL 063-2017"
+portal_title = "WIRELESS SERVICE SOLUTION"
+title = "Wireless service solution, including hardware, software, installation, technical support, authentication and communications and promotions targeted to library customers, ongoing maintenance, and Internet connections for 40 library branches"
+closing_date = "2018-09-17"
+portal_closing_date = "2018-09-17T15:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/12-wireless-service-solution-award-of-contract.pdf"
+sha256 = "382a5aa9f2fbe6e475209250c2b7b33de0738aaccb2ad38a9e024275654dfcbc"
+
+[[links]]
+native_ref = "TPL 092-2018"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/18435"
+portal_ref = "TPL 092-2018"
+portal_title = "ARCHITECTURAL SERVICES FOR CENTENNIAL LIBRARY RECONSTRUCTION"
+title = "Architectural services for the Centennial Branch (CE) capital project"
+closing_date = "2018-11-28"
+portal_closing_date = "2018-11-28T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15-centennial-branch-architect-award-of-contract.pdf"
+sha256 = "f5270cc27eb79843c9d408f94e2f17a9c4d5abbb58bdd58d8034453a0aab5a4e"
+
+[[links]]
+native_ref = "TPL 125-2017"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/11695"
+portal_ref = "TPL 125-2017"
+portal_title = "ARCHITECTURAL SERVICES FOR YORK WOODS LIBRARY & THEATRE RENOVATION"
+title = "Architectural services for the York Woods Branch capital project"
+closing_date = "2018-01-11"
+portal_closing_date = "2018-01-11T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-york-woods-architect-award-of-contract.pdf"
+sha256 = "56d7d44277c0e4efd8ebd154ca7d3844ccfcaa621b13821a51effbb87066a8ee"
+
+# Independent staff report and notice checks. Keep the Board report URL as
+# the reference when it gives the subject and deadline without a call number.
+
+[[links]]
+# p. 3 records the tenders received on the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15-nycl-award-of-tender-chiller-replacements-combined.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/18333"
+portal_ref = "TPL 093-2018"
+portal_title = "NORTH YORK CENTRAL LIBRARY CHILLER REPLACEMENTS"
+title = "North York Central Library – Replacement of two 200 Ton Water Chillers"
+closing_date = "2018-10-18"
+portal_closing_date = "2018-10-18T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15-nycl-award-of-tender-chiller-replacements-combined.pdf"
+sha256 = "3956f06478efe0078df7872cfc4a59d6f2a239bd810b92533e9f24fd4d8accb6"
+
+[[links]]
+# p. 3 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-grounds-maintenance-snow-removal-services-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/25936"
+portal_ref = "TPL 018-2019"
+portal_title = "GROUNDS MAINTENANCE & SNOW REMOVAL SERVICES"
+title = "Grounds Maintenance and Snow Removal Services"
+closing_date = "2019-09-17"
+portal_closing_date = "2019-09-17T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-grounds-maintenance-snow-removal-services-award-of-contract.pdf"
+sha256 = "7a801563ecdd406dfcb6b3c8282dda20593d4079fc3b064adb4c14767b757484"
+
+[[links]]
+# p. 2 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/26-extended-authority-trl-elevators-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/30946"
+portal_ref = "TPL 036-2020"
+portal_title = "ELEVATOR MODERNIZATION - TORONTO REFERENCE LIBRARY "
+title = "Modernization of the four existing elevators at the Toronto Reference Library"
+closing_date = "2020-07-14"
+portal_closing_date = "2020-07-14T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/26-extended-authority-trl-elevators-award-of-contract.pdf"
+sha256 = "1949d88734197e5afc9ee6f04c6d2d0dc4e164bee5e0c5a69d1e408d0e581ebc"
+
+[[links]]
+# p. 3 records the tenders received on the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-north-york-central-library-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/46470"
+portal_ref = "267-21-TPL-RFT"
+portal_title = "NORTH YORK CENTRAL LIBRARY RENOVATION "
+title = "Construction contract for the final phase (Phase 2b) of the renovation of North York Central Library"
+closing_date = "2021-11-19"
+portal_closing_date = "2021-11-19T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-north-york-central-library-award-of-contract.pdf"
+sha256 = "ee0a86d99a97ba4103d39731e8a78f4e7a81d3096b86faa56898a435bd6db4e3"
+
+[[links]]
+# p. 6 identifies public janitorial RFP 236-21 issued October 22, 2021.
+native_ref = "236-21"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/46444"
+portal_ref = "236-21-TPL-RFP"
+portal_title = "JANITORIAL SERVICES"
+title = "Janitorial Services – base contract (3 years with two optional one-year renewals) and enhanced COVID-19 cleaning"
+closing_date = "2021-11-25"
+portal_closing_date = "2021-11-25T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/14-janitorial-services-award-of-contract.pdf"
+sha256 = "c84ac532b383b2f87adea7c31047393703a031cd5f3cd08cc36e18cf71eef5cc"
+
+[[links]]
+# p. 3 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/12-northern-district-branch-exterior-remediation-award-of-tender.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/50440"
+portal_ref = "145-22-TPL-RFT"
+portal_title = "EXTERIOR SITE REMEDIATION FOR NORTHERN DISTRICT LIBRARY "
+title = "Northern District Branch Exterior Remediation"
+closing_date = "2022-09-07"
+portal_closing_date = "2022-09-07T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/12-northern-district-branch-exterior-remediation-award-of-tender.pdf"
+sha256 = "01f0b54bb01aac1ab555096ce4319c6ef0b276cf19cefb6be1c35c1be23d8f61"
+
+[[links]]
+# p. 6 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/17-security-guard-service-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/72702"
+portal_ref = "103-23-TPL-RFP"
+portal_title = "SECURITY GUARD SERVICES"
+title = "Security Guard Services"
+closing_date = "2024-01-12"
+portal_closing_date = "2024-01-12T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/17-security-guard-service-award-of-contract.pdf"
+sha256 = "a130b6af1b607a802b2cce92d5b1d2acede33d3180f08cf5dde5f4abf6c1c22c"
+
+[[links]]
+# p. 3 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/17-grounds-maintenance-snow-removal-services-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/83305"
+portal_ref = "234-24-TPL-RFP"
+portal_title = "LANDSCAPE & SNOW REMOVAL MAINTENANCE"
+title = "Grounds maintenance and snow removal services"
+closing_date = "2024-09-13"
+portal_closing_date = "2024-09-13T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/17-grounds-maintenance-snow-removal-services-award-of-contract.pdf"
+sha256 = "dd0d29f7463faf4079dfdf33f1b1948e88004c6e0c0e2590a74f4fa6fd01b05c"
+
+[[links]]
+# p. 5 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/19-hvac-service-maintenance-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/86971"
+portal_ref = "268-24-TPL-RFP"
+portal_title = "HVAC MAINTENANCE AND SERVICES"
+title = "Heating, Ventilation and Air-Conditioning (HVAC) Maintenance and Services"
+closing_date = "2025-01-28"
+portal_closing_date = "2025-01-28T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/19-hvac-service-maintenance-award-of-contract.pdf"
+sha256 = "61510f3e5ffa8268953fceafcaf1626d9a9ecd2dd5565cccb4cbadab8f78dc8b"
+
+[[links]]
+# p. 7 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/15-dawes-road-reconstruction-and-expansion-project-award-of-construction-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/86797"
+portal_ref = "304-24-TPL-RFT"
+portal_title = "DAWES ROAD LIBRARY NEW CONSTRUCTION"
+title = "Dawes Road Reconstruction and Expansion Project - construction contract for the new Dawes Road branch library"
+closing_date = "2025-02-06"
+portal_closing_date = "2025-02-06T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/15-dawes-road-reconstruction-and-expansion-project-award-of-construction-contract.pdf"
+sha256 = "475202e6e540b5d19c5e10a2b066ca39f7da356da87e38770ce35d43be57e27d"
+
+[[links]]
+# p. 5 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/17-financial-empowerment-service-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/91774"
+portal_ref = "141-25-TPL-RFP"
+portal_title = "FINANCIAL EMPOWERMENT SERVICES"
+title = "Financial Empowerment Services at five TPL locations"
+closing_date = "2025-05-21"
+portal_closing_date = "2025-05-21T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/17-financial-empowerment-service-award-of-contract.pdf"
+sha256 = "26b250fb4a3c68e6e5996a5687f0ad71f025be1f946e1e693c2183edbe148d84"
+
+[[links]]
+# p. 4 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/11/2025-09-29-17-incident-reporting-management-system-software-replacement-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/94726"
+portal_ref = "294-24-TPL-RFP"
+portal_title = "INCIDENT REPORTING MANAGEMENT SYSTEM"
+title = "Incident Report Management System Software Replacement - licensing subscriptions and implementation of an Incident Reporting Management System (IRMS)"
+closing_date = "2025-07-18"
+portal_closing_date = "2025-07-18T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/11/2025-09-29-17-incident-reporting-management-system-software-replacement-award-of-contract.pdf"
+sha256 = "e5f91eca688f08a1febae49a6171244ea53ae09ff908ee53572d7c883b190cbd"
+
+[[links]]
+# p. 5 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/11/20-elevator-maintenance-and-repair-services-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/95905"
+portal_ref = "219-25-TPL-RFP"
+portal_title = "ELEVATOR MAINTENANCE AND REPAIR SERVICES"
+title = "Elevator Maintenance and Repair Services"
+closing_date = "2025-08-21"
+portal_closing_date = "2025-08-21T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/11/20-elevator-maintenance-and-repair-services-award-of-contract.pdf"
+sha256 = "36215d783b138bfb861ef99758892f5750574a7524b3b6cf63cca9929b61ff32"
+
+[[links]]
+# p. 5 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/17-integrated-pest-management-services-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/100601"
+portal_ref = "281-25-TPL-RFP"
+portal_title = "INTEGRATED PEST MANAGEMENT SERVICES"
+title = "Integrated Pest Management Services"
+closing_date = "2026-01-29"
+portal_closing_date = "2026-01-29T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/17-integrated-pest-management-services-award-of-contract.pdf"
+sha256 = "9a64f370407c430fcb0d0181d1101e74c314c771054b8885c90fa729f7628bf6"
+
+[[links]]
+# p. 8 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/06/12-central-automated-materials-handling-system-award-of-contract-combined.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/99180"
+portal_ref = "222-25-TPL-RFP"
+portal_title = "LIBRARY AUTOMATED MATERIAL HANDLING SYSTEMS"
+title = "Central Automated Materials Handling System"
+closing_date = "2025-12-17"
+portal_closing_date = "2025-12-17T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/06/12-central-automated-materials-handling-system-award-of-contract-combined.pdf"
+sha256 = "0c14375481939f66e8d798e1c1f5b29b121d83c5653e6f8709db796cc0d6eaf7"
+
+[[links]]
+# p. 5 records the closing day.
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/06/14-toronto-public-library-tote-bags-award-of-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/96254"
+portal_ref = "208-25-TPL-RFP"
+portal_title = "LIBRARY BAGS"
+title = "Supply, storage and delivery of Toronto Public Library branded tote bags"
+closing_date = "2025-12-22"
+portal_closing_date = "2025-12-22T16:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/06/14-toronto-public-library-tote-bags-award-of-contract.pdf"
+sha256 = "cc62dd7fc4f12b84f47e983b2ff77aa551d0d8c7613373c1508ebd758b8faefa"
+
+[[links]]
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/22-extended-authority-awards-combined.pdf#2"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/42236"
+portal_ref = "174-21-TPL-RFT"
+portal_title = "MARYVALE BRANCH CONSTRUCTION"
+title = "Maryvale Branch relocation and expansion, construction tender"
+closing_date = "2021-06-28"
+portal_closing_date = "2021-06-28T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/22-extended-authority-awards-combined.pdf"
+sha256 = "79b168545263c815950fd595d1984f361e928dd9a639e8f1e1a33697b5365138"
+
+[[links]]
+native_ref = "227-22-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/55137"
+portal_ref = "227-22-TPL-RFT"
+portal_title = "ARMOUR HEIGHTS LIBRARY INTERIOR RENOVATION"
+title = "Armour Heights Branch interior renovation"
+closing_date = "2022-08-11"
+portal_closing_date = "2022-08-11T15:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/17-extended-authority-awards.pdf"
+sha256 = "af8245e161386c856ca56aa198dfec9ade3009cbb5d797b252292383bfb2d2b9"
+
+[[links]]
+native_ref = "176-22-TPL-RFP"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/52306"
+portal_ref = "176-22-TPL-RFP"
+portal_title = "ELEVATED PLATFORM DESIGN BUILD AT TORONTO REFERENCE LIBRARY"
+title = "Toronto Reference Library elevated platforms"
+closing_date = "2022-05-31"
+portal_closing_date = "2022-05-31T15:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/17-extended-authority-awards.pdf"
+sha256 = "af8245e161386c856ca56aa198dfec9ade3009cbb5d797b252292383bfb2d2b9"
+
+[[links]]
+native_ref = "201-23-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/68460"
+portal_ref = "201-23-TPL-RFT"
+portal_title = "FAIRVIEW LIBRARY INTERIOR RENOVATIONS"
+title = "Fairview Branch interior renovation"
+closing_date = "2023-08-11"
+portal_closing_date = "2023-08-11T15:00:00+00:00"
+missing_board_date = true
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/22-extended-authority-awards.pdf"
+sha256 = "7704073b69c78abefcbe307397870828ac798b54e4bcbe12fbdcadcaa899ba96"
+
+[[links]]
+native_ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/09/17-northern-district-branch-award-of-architect-contract.pdf"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/105703"
+portal_ref = "159-26-TPL-RFP"
+portal_title = "NORTHERN DISTRICT LIBRARY ARCHITECTURAL SERVICES"
+title = "Northern District Branch renovation, architectural services"
+closing_date = "2026-06-11"
+portal_closing_date = "2026-06-11T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/09/17-northern-district-branch-award-of-architect-contract.pdf"
+sha256 = "db8d0bb48c34811fd75ea5ba027c0a854efda58c025b71a5c97c7b3f778391ca"
+
+[[links]]
+native_ref = "168-26-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/106139"
+portal_ref = "168-26-TPL-RFT (L2)"
+portal_title = "ROOF & WINDOW CONSTRUCTION AT SANDERSON, AMESBURY & MAIN STREET LIBRARY"
+title = "Roofing and window construction at Amesbury Park, Main Street and Sanderson"
+closing_date = "2026-06-18"
+portal_closing_date = "2026-06-18T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/09/21-extended-authority-awards.pdf"
+sha256 = "e62e106f92a263d13f2159c864598ba5aabee78f28ba764fc777bb27f3e2a990"
+
+# L2 is a roster value band. One October 8 tender spans all three branches.
+[[links]]
+native_ref = "221-26-TPL-RFT"
+portal_url = "https://torontopubliclibrary.bonfirehub.ca/opportunities/110757"
+portal_ref = "221-26-TPL-RFT (L2)"
+portal_title = "LIGHTING RETROFIT AT LEASIDE, SCC AND NYCL"
+title = "Lighting retrofits at Leaside, North York Central Library and Scarborough Civic Centre"
+closing_date = "2026-10-08"
+portal_closing_date = "2026-10-08T15:00:00+00:00"
+report_url = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/11/19-2026-lighting-retrofits-award-of-contracts.pdf"
+sha256 = "8ffd424f448d5698d821fd0121fdd7254aa913d5a4a509ab723fc3c0a292ad3e"

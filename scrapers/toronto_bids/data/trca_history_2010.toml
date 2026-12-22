@@ -1,0 +1,519 @@
+# TRCA 2010 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Committee.
+# N is the 2011 Authority book.
+
+[documents]
+326032 = {sha256="e420c5f5bf050c2dd5d9a8b01aa94eab05f65cf6e7ef5a5dfac00443d8f7616f"}
+326037 = {sha256="9624c8ea82a3fe6a892b6b11d97971401e272bedfc8f8b0673b4284fba23c2bf"}
+326041 = {sha256="a097efd398704393ccffa478f44380fb284d08c0b4be99693568c33f22024307"}
+421563 = {sha256="085b6f545788cdb0cfc5a79a0de5a9f5b39332a8e4215781f6f0197685691bc8"}
+
+# B42/10, pp. 137–139. T p. 1 repeats Option 1 twice with two sets of prices for the same item
+# numbers. Use the reviewed 3,500 cubic metre totals, conditional on funding.
+[items.RSD10-12]
+document = "326037"
+date = "2010-05-07"
+title = "Bluffer’s Park entrance channel emergency dredging"
+award = ["The Ontario Construction Company Limited", "$193,720.00"]
+header = "Total (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="The Ontario Construction Company Limited", amount="$193,720.00", status="compliant"},
+    {name="Galcon Marine Limited", amount="$307,530.00"},
+]
+
+# A77/10, pp. 251–255. T pp. 2–3 include applicable taxes. Use the four pre-GST bids. Ten
+# no-bids. B.L.T. omitted its bond. Approval subject to negotiations within budget.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326032&dbid=0#page=251"]
+document = "326032"
+date = "2010-05-21"
+title = "Petticoat Creek Conservation Area, construction of outdoor aquatic facility"
+posted = "2010-04-28"
+closed = "2010-05-19"
+award = ["Beta and Associates Inc.", "$2,300,000.00"]
+header = "Bid (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="B.L.T. Construction Services", amount="$2,653,365.79 *", status="disqualified"},
+    {name="Beta and Associates Inc.", amount="$2,836,000.00", status="compliant"},
+    {name="A Plus General Contractors", amount="$2,886,000.00"},
+    {name="DeFaveri Group Inc.", amount="$3,433,023.00"},
+]
+
+# B56/10, pp. 206–207. The reviewed table differs from T p. 4. Award includes $5,000
+# contingency. A168/10, pp. 523–524 reports a revised $218,290 total, with no separate change
+# amount.
+[items.RSD10-15]
+document = "326037"
+date = "2010-06-04"
+title = "Coatsworth Cut channel maintenance dredging"
+posted = "2010-05-11"
+award = ["The Ontario Construction Company Limited", "$167,990.00"]
+header = "Total (plus HST)"
+bids = [
+    {name="The Ontario Construction Company Limited", amount="$167,990.00", status="compliant"},
+    {name="Galcon Marine Limited", amount="$208,200.00"},
+]
+
+# A101/10, pp. 378–379. Eight packages, four submissions. The four reviewed totals exclude HST
+# and differ from T p. 5. Approval conditional on funding and other approvals.
+[items.RSD10-10]
+document = "326032"
+date = "2010-06-25"
+title = "Toronto Island Marina seawall repairs"
+posted = "2010-05-25"
+award = ["Somerville Construction", "$545,000.00"]
+header = "Total (excl. HST)"
+bids = [
+    {name="Somerville Construction", amount="$545,000.00", status="compliant"},
+    {name="The Ontario Construction Company Limited", amount="$619,372.00"},
+    {name="McNally Construction Inc.", amount="$707,500.00"},
+    {name="Aplus General Contractors Corporation", amount="$1,456,500.00"},
+]
+
+# A124/10, pp. 422–424. Eight invitations, seven attended the site meeting and three tendered. T
+# p. 6 says phase 2. Use the phase and three prices in the reviewed comparison.
+[items.RSD10-17]
+document = "326032"
+date = "2010-07-23"
+title = "East Don Trail phase 1b, pedestrian footbridge and overhead protective canopy structures"
+closed = "2010-07-08"
+award = ["Hobden Construction Ltd.", "$390,015.00"]
+header = "Bid (plus HST)"
+bids = [
+    {name="Hobden Construction Ltd", amount="$390,015.00", status="compliant"},
+    {name="McPherson-Andrews Contracting Ltd", amount="$521,067.01"},
+    {name="Rutherford Contracting Ltd", amount="$510,316.12"},
+]
+
+# A127/10, pp. 429–430. T p. 7. Use the six reviewed totals and the spelling Larfarge from the
+# comparison.
+[items.RSD10-22]
+document = "326032"
+date = "2010-07-23"
+title = "Port Union Waterfront Improvement Project phase 2, 7,000 tonnes of 75–200mm cobbles"
+posted = "2010-06-21"
+award = ["Glenn Windrem Trucking", "$199,150.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Glenn Windrem Trucking", amount="$199,150.00", status="compliant"},
+    {name="Fowler", amount="$201,250.00"},
+    {name="Nelson Aggregates Co.", amount="$204,190.00"},
+    {name="Dufferin Aggregates", amount="$221,340.00"},
+    {name="J.C. Rock Ltd.", amount="$222,250.00"},
+    {name="Larfarge North America Inc.", amount="$415,590.00"},
+]
+
+# A123/10, pp. 419–421. T p. 8. Totals include primary fees and provisional expenditures. The
+# $31,000 contingency is separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326032&dbid=0#page=419"]
+document = "326032"
+date = "2010-07-23"
+title = "Wilket Creek rehabilitation and master geomorphic study"
+award = ["Parish Geomorphic", "$301,500"]
+stage = "Proposal submissions"
+header = "Total value (plus HST)"
+bids = [
+    {name="Aquafor Beech", amount="$570,346"},
+    {name="Geomorphic Solutions", amount="$433,805"},
+    {name="Parish Geomorphic", amount="$301,500"},
+]
+
+# B108/10, pp. 407–409. Seven packages, four quotations. The Ipac total in T p. 9 differs by 90
+# cents.
+[items."RSD#10-35"]
+document = "326037"
+date = "2010-09-10"
+title = "East Don Trail, asphalt pathway paving"
+closed = "2010-08-31"
+award = ["Serve Construction Ltd.", "$125,416.00"]
+stage = "Quotation submissions"
+header = "Bid (plus HST)"
+bids = [
+    {name="Serve Construction Ltd.", amount="$125,416.00", status="compliant"},
+    {name="Ipac Paving Ltd.", amount="$195,505.03"},
+    {name="Mopal Construction Co. Ltd.", amount="$127,570.00"},
+    {name="Melrose Paving Co. Ltd.", amount="$135,298.60"},
+]
+
+# A184/10, p. 578. B117/10, pp. 458–459. T p. 10. Use the four totals from the Executive
+# comparison.
+[items.RSD10-30]
+document = "326032"
+bid_document = "326037"
+date = "2010-10-29"
+title = "Port Union Waterfront Improvement Project phase 2, 10,000 tonnes of 75–200mm cobbles"
+posted = "2010-08-30"
+award = ["Fowler Construction Company Limited", "$248,500.00"]
+header = "Total value of contract (plus HST)"
+bids = [
+    {name="Fowler Construction Company", amount="$248,500.00", status="compliant"},
+    {name="Nelson Aggregates Co.", amount="$261,700.00"},
+    {name="Glenn Windrem Trucking", amount="$279,300.00"},
+    {name="Brock Aggregates", amount="$388,600.00"},
+]
+
+# T p. 10 and N p. 19. Same project, quantity, cobble size, four complete bids, supplier and low
+# amount. The advertisement in B117/10 identifies only RSD10-30.
+[items.RSD10-33]
+document = "421563"
+bid_document = "326041"
+award_date_unreported = true
+title = "Port Union Waterfront Improvement Project phase 2, 1,000 tonnes of 25–75mm cobbles"
+award = ["Nelson Aggregate Company", "23,170.00"]
+stage = "Tender opening"
+header = "Total tender amount (plus HST)"
+bids = [
+    {name="Nelson Aggregate Co.", amount="$23,170.00"},
+    {name="Glenn Windrem", amount="$28,450.00"},
+    {name="Brock Aggregates", amount="$28,860.00"},
+    {name="Fowler", amount="$24,850.00"},
+]
+
+# A27/10, pp. 75–81. Ten prices and one withdrawn quotation. The conditional ceiling excludes
+# the 10% contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326032&dbid=0#page=75"]
+document = "326032"
+date = "2010-03-26"
+title = "Petticoat Creek Conservation Area, swimming pool demolition"
+posted = "2010-02-09"
+closed = "2010-02-19"
+award = ["Amlap Corporation", "$93,700.00"]
+stage = "Quotation submissions"
+header = "Cost (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Quantum Murray", status="withdrawn"},
+    {name="Amlap Corp", amount="$93,700.00", status="compliant"},
+    {name="Rafat General Contractor Inc.", amount="$97,000.00"},
+    {name="JMX Contracting", amount="$98,000.00"},
+    {name="Elirpa Construction & Materials Ltd", amount="$101,000.00"},
+    {name="Tri-Phase Environmental Inc", amount="$105,625.00"},
+    {name="Salandria Ltd", amount="$108,711.34"},
+    {name="One Stop General Contracting", amount="$111,000.00"},
+    {name="Lombardi Construction", amount="$136,200.00"},
+    {name="Marrex Construction and Excavating", amount="$160,590.00"},
+    {name="Varcon Construction Corporation", amount="$171,194.00"},
+]
+
+# B87/10, pp. 329–330. Three quotations and five no-bids. The 10% contingency is separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=329"]
+document = "326037"
+date = "2010-08-06"
+title = "Petticoat Creek Conservation Area, washroom upgrade"
+posted = "2010-07-07"
+closed = "2010-07-22"
+award = ["Beta and Associates Inc.", "$120,000.00"]
+stage = "Quotation submissions"
+header = "Bid (plus HST)"
+bids = [
+    {name="Thesign Construction Management Inc.", amount="$188,700"},
+    {name="Beta and Associates Inc.", amount="$120,000", status="compliant"},
+    {name="PCI Mechanical", amount="$139,100"},
+]
+
+# A34/10, pp. 110–111. TRCA signs for GTA AAC. All seven proposals met the mandatory
+# requirements. No comparison prices.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326032&dbid=0#page=110"]
+document = "326032"
+date = "2010-03-26"
+title = "Agriculture and agri-food strategy and action plan for the Golden Horseshoe"
+award = ["Planscape", "$209,260"]
+stage = "Proposal submissions"
+header = "Proposals meeting mandatory requirements, no bid prices"
+bids = [
+    {name="Harry Cummings and Associates", status="compliant"},
+    {name="Grant Thornton", status="compliant"},
+    {name="Ag2 Networks", status="compliant"},
+    {name="Mallot Creek Consultants", status="compliant"},
+    {name="Planscape", status="compliant"},
+    {name="HB Lanarc", status="compliant"},
+    {name="Synthesis", status="compliant"},
+]
+
+# A76/10, pp. 247–250. Six proposals. Four give year-by-year estimates and two give annual
+# totals. The five-year approval caps the fee at $10 per reservation or booking transaction.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326032&dbid=0#page=247"]
+document = "326032"
+date = "2010-05-21"
+title = "Reservations, bookings and point of sale software, supply and hosting"
+posted = "2010-02-24"
+closed = "2010-03-19"
+roster = ["Media Mix Interactive"]
+stage = "Proposal submissions"
+header = "Proposed fee structure (excluding applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Camis", amount="$75,000", lot="Estimated Year 1 total"},
+    {name="Jonah Group", amount="$225,000", lot="Estimated Year 1 total"},
+    {name="Active Network", amount="$238,200", lot="Estimated Year 1 total"},
+    {name="Micros", amount="$281,000", lot="Estimated Year 1 total"},
+    {name="Camis", amount="$49,990", lot="Estimated Year 2 total"},
+    {name="Jonah Group", amount="$123,000", lot="Estimated Year 2 total"},
+    {name="Active Network", amount="$200,000", lot="Estimated Year 2 total"},
+    {name="Micros", amount="$176,223", lot="Estimated Year 2 total"},
+    {name="Media Mix Interactive", amount="$90,000", lot="Estimated annual total"},
+    {name="Tier One", amount="$151,000", lot="Estimated annual total"},
+]
+
+# A182/10, pp. 576–577. Four joint proposals and two specifically discussed for Rouge. KPMG
+# declined the Rouge appointment after bidding. The 2010 ceilings exclude later increases. Rouge
+# approval is conditional.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326032&dbid=0#page=576"]
+document = "326032"
+date = "2010-10-29"
+title = "External audit services for TRCA, The Conservation Foundation of Greater Toronto and Rouge Park Alliance"
+closed = "2010-09-24"
+lot_awards = [
+    {lot="TRCA and CFGT, 2010", name="Grant Thornton", amount="$46,725.00"},
+    {lot="Rouge Park Alliance, 2010", name="BDO Dunwoody", amount="$5,000.00"},
+]
+stage = "Proposal submissions"
+header = "2010 fees"
+hst_unspecified = true
+bids = [
+    {name="KPMG", lot="TRCA and CFGT, 2010"},
+    {name="Deloitte & Touche", amount="$42,500", lot="TRCA and CFGT, 2010"},
+    {name="Grant Thornton", lot="TRCA and CFGT, 2010"},
+    {name="Price Waterhouse Coopers", lot="TRCA and CFGT, 2010"},
+    {name="KPMG", lot="Rouge Park Alliance, 2010"},
+    {name="BDO Dunwoody", lot="Rouge Park Alliance, 2010"},
+]
+
+# A80/10, pp. 257–258 and B32/10, pp. 105–108. Fifteen packages. All six submissions met the
+# criteria. MBTW proposed $245,000 and received approval for $240,000 plus a separate allowance.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326032&dbid=0#page=257"]
+document = "326032"
+bid_document = "326037"
+date = "2010-05-21"
+title = "Marie Curtis Park East and West, full design services"
+posted = "2010-04-15"
+award = ["The MBTW Group", "$240,000"]
+stage = "Proposal submissions"
+header = "Proposed fee"
+hst_unspecified = true
+bids = [
+    {name="EDA Collaborative Inc", amount="$299,500", status="compliant"},
+    {name="Janet Rosenberg Associates", amount="$257,728", status="compliant"},
+    {name="Land Inc", amount="$332,400", status="compliant"},
+    {name="MBTW Group", amount="$245,000", status="compliant"},
+    {name="MMM Group", amount="$240,000", status="compliant"},
+    {name="Schollen & Company", amount="$334,655", status="compliant"},
+]
+
+# B40/10, pp. 127–130. Use the six bidding teams as named in the table, without counting
+# subconsultants separately. The 10% contingency is separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=127"]
+document = "326037"
+date = "2010-05-07"
+title = "Black Creek Pioneer Village North Master Plan"
+award = ["Schollen & Company Inc.", "$118,255.00"]
+stage = "Proposal submissions"
+header = "Value of contract (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="The Landplan Collaborative Ltd", amount="$98,200"},
+    {name="Schollen & Company Inc", amount="$118,255"},
+    {name="E.R.A. Architects", amount="$122,000"},
+    {name="The Ventin Group", amount="$122,500"},
+    {name="Taylor Hazell Architects", amount="$123,571"},
+    {name="du Toit Allsopp Hillier", amount="$125,000"},
+]
+
+# A163/10, p. 514 and B107/10, pp. 405–407. Three joint or individual proposals. The approval
+# separates a $20,130.00 contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326032&dbid=0#page=514"]
+document = "326032"
+bid_document = "326037"
+date = "2010-09-17"
+title = "Humber River watershed hydrologic study, flood flows and mitigation"
+award = ["AMEC Earth & Environmental", "$179,870.00"]
+stage = "Proposal submissions"
+header = "Cost proposal (plus HST)"
+bids = [
+    {name="AECOM Canada Ltd.", amount="$275,000.00"},
+    {name="AMEC Earth and Environmental", amount="$179,870.00", status="compliant"},
+    {name="Egmonds Associates Ltd. / Emmons & Olivier Resources Inc.", amount="$239,298.00"},
+]
+
+# B57/10, pp. 207–211. The 2009 RFP went to 22 firms. Six proposals, two interviews. The fee
+# column gives points.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=207"]
+document = "326037"
+date = "2010-06-04"
+title = "Pearson Eco-Business Zone district energy system feasibility study"
+posted = "2009-11-23"
+closed = "2009-12-21"
+award = ["FVB Energy Inc.", "$140,000.00"]
+stage = "Proposal submissions"
+header = "Proposal scores, no bid prices"
+bids = [
+    {name="CEM Engineering"},
+    {name="FVB Energy Inc."},
+    {name="Genivar Consultants LP"},
+    {name="H.H. Angus and Associates Limited"},
+    {name="Hatch"},
+    {name="Morrison Hershfield Limited"},
+]
+
+# B141/10, pp. 518–519. Seven firms invited September 15 and two teams responded. No comparison
+# prices. The $20,000 contingency is separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=518"]
+document = "326037"
+date = "2010-11-12"
+title = "Source Protection Plan policy options discussion paper"
+closed = "2010-09-30"
+award = ["Barrett Consulting, Kidd Consulting and Anthony Usher Planning Consultant", "$99,425"]
+stage = "Proposal submissions"
+header = "Consultant teams, no bid prices"
+bids = [
+    {name="Dillon Consulting, Cummings + Company"},
+    {name="Barrett Consulting, Kidd Consulting, Anthony Usher Planning Consultant"},
+]
+
+# B162/10, pp. 591–594. Five teams invited November 23 and three submitted. Final Executive
+# meeting 11/10 held in January 2011.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=591"]
+document = "326037"
+date = "2011-01-14"
+title = "County Court, Brampton, Sustainable Neighbourhood Retrofit Action Plan phase 3"
+award = ["Dillon Consulting", "$149,500.00"]
+stage = "Proposal submissions"
+header = "Fees and expenses (plus HST)"
+bids = [
+    {name="LANDinc with Enermodal Engineering and N. Barry Lyon Consultants", amount="$149,835.00"},
+    {name="Dillon Consulting with urbanMetrics and Aquafor Beech", amount="$149,500.00"},
+    {name="XCG Consulting with The Planning Partnership, Hardy Stevenson and Assoc. Ltd. and RMSi", amount="$138,331.00"},
+]
+
+# B163/10, pp. 594–596. Two of five tendered. The table and staff recommendation include $5,000
+# contingency. The carried motion splits it out.
+[items.RSD10-59]
+document = "326037"
+date = "2011-01-14"
+title = "Bluffer’s Park day mooring dock repairs"
+posted = "2010-12-06"
+award = ["McPherson-Andrews Contracting Limited", "$97,226.00"]
+header = "Total (plus HST)"
+bids = [
+    {name="McPherson-Andrews Contracting Ltd.", amount="$102,226.00", status="compliant"},
+    {name="Hobden Construction Ltd.", amount="$112,566.07"},
+]
+
+# B164/10, pp. 596–598. Three quotations and two no-bids. Keep the U.S. quote with its currency
+# and unknown costs. Delivery included in the approval.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=596"]
+document = "326037"
+date = "2011-01-14"
+title = "Aquatic plant propagation materials for 2011 projects and programs"
+award = ["Acorus Restoration", "$70,000.00"]
+stage = "Quotation submissions"
+header = "Quotation (plus HST)"
+hst_unspecified = true
+bids = [
+    {name="Acorus Restoration", amount="$54,219.95", status="compliant", hst_basis="excluding"},
+    {name="Native Plant Source", amount="$52,380.00", status="compliant", hst_basis="excluding"},
+    {name="Taylor Creek Restoration Nurseries", amount="$29,030.00 US funds - delivery/taxes/import tariff/brokerage costs unknown", status="non_compliant"},
+]
+
+# B74/10, pp. 268–270 and A p. 471. Use the first amount in each cell. Martin Mills also gives
+# respective discounted prices of $31.49, $30.53 and $30.29. Freight and contingency are
+# separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=269"]
+document = "326037"
+date = "2010-06-02"
+title = "Glen Haffy Conservation Area, supply of fish food"
+award = ["Martin Mills Inc.", "$25,000"]
+stage = "Quotation submissions"
+header = "Price per bag (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Martin Mills Inc.", amount="$32.80", lot="Floating feed #3 (1/8 inch)", header="Floating feed #3 (1/8 inch) per 25kg bag before 4% discount"},
+    {name="Corey Feeds", amount="$29.20", lot="Floating feed #3 (1/8 inch)", header="Floating feed #3 (1/8 inch) per 25kg bag"},
+    {name="Martin Mills Inc.", amount="$31.80", lot="Floating feed #4 (1/4 inch)", header="Floating feed #4 (1/4 inch) per 20kg bag before 4% discount"},
+    {name="Corey Feeds", amount="$29.20", lot="Floating feed #4 (1/4 inch)", header="Floating feed #4 (1/4 inch) per 20kg bag"},
+    {name="Martin Mills Inc.", amount="$31.55", lot="Floating feed #5 (3/8 inch)", header="Floating feed #5 (3/8 inch) per 20kg bag before 4% discount"},
+    {name="Corey Feeds", amount="$29.20", lot="Floating feed #5 (3/8 inch)", header="Floating feed #5 (3/8 inch) per 20kg bag"},
+]
+
+# B75/10, pp. 271–273 and A p. 471. The truck capacities differ. Preserve each quoted load
+# price.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=272"]
+document = "326037"
+date = "2010-06-17"
+title = "Pumping of vault toilets and building septic systems at Albion Hills, Glen Haffy and Heart Lake"
+award = ["Smith Excavating Grading & Septic Services", "$20,000.00"]
+stage = "Quotation submissions"
+header = "Bid / truck load including dumping fee (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Smith Excavating Grading & Septic Services", amount="$400.00", lot="4,000 gal truck"},
+    {name="Swaffield Septic Pumping Service", amount="$600.00", lot="3,600 gal truck"},
+    {name="Scoles Septic Service Inc.", amount="$305.50", lot="4,000 gal truck"},
+]
+
+# B154/10, pp. 569–572 and N p. 20. Eleven invitations. Air Patrol proposed an external heat
+# exchanger. The earlier base preparation order is separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=571"]
+document = "326037"
+date = "2010-11-12"
+title = "Kortright Centre for Conservation, construction of solar hot water display building"
+closed = "2010-10-19"
+award = ["Precision Contracting", "$14,850.00"]
+stage = "Quotation submissions"
+header = "Quote (plus HST)"
+bids = [
+    {name="Air Patrol", status="disqualified"},
+    {name="Precision Contracting", amount="$14,850.00"},
+    {name="Kolapore Construction", amount="$14,700.00"},
+]
+
+# B154/10, pp. 569–570 and 573–574 and N p. 20. Keep estimated totals. Both components exclude
+# HST. Only Marbro used five months. All other quotes are for six months.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=573"]
+document = "326037"
+date = "2010-11-12"
+title = "Black Creek Pioneer Village and head office snow removal, 2010–2011"
+award = ["Champion Snow Removal", "$12,024.00"]
+stage = "Quotation submissions"
+header = "Total annual fee with three estimated salting applications, six months (plus HST)"
+bids = [
+    {name="Accent Green Landscaping Inc.", amount="$29,295.00"},
+    {name="Beaver Window & Awning Cleaners Inc", amount="$12,000.00"},
+    {name="Champion Snow Removal", amount="$12,024.00"},
+    {name="Marbro Building Maintenance & Contracting Ltd.", amount="$14,680.00*", header="Total annual fee with three estimated salting applications, five months (plus HST)"},
+    {name="Tuscan", amount="$10,200.00"},
+]
+
+# A77/10, p. 253 quotes the earlier CAO award. A p. 469 reports three completed bids. No
+# comparison table. The next day’s construction award is separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326032&dbid=0#page=253"]
+document = "326032"
+date = "2010-05-20"
+title = "Petticoat Creek Conservation Area, swimming pool subbase preparation"
+award = ["BLT Construction Services", "$75,200.00"]
+
+# B142/10, pp. 520–521 and A p. 469. Three bidders and a CAO approval. The Executive Committee
+# later approved five more weeks. The reported combined value includes taxes.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326037&dbid=0#page=520"]
+document = "326037"
+date = "2010-04-13"
+title = "Construction support for habitat restoration work"
+award = ["Valefield Contracting Inc.", "$98,789.60"]
+change = {date="2010-11-12", lot="Five additional weeks of construction", amount="$36,777.88"}
+stage = "Bid submissions"
+header = "Original bidders, no bid prices"
+bids = [
+    {name="Valefield Contracting Inc."},
+    {name="Dagmar Construction Inc."},
+    {name="Brock and Sons Construction Ltd."},
+]
+
+# B121/10, pp. 460–461. The CAO previously approved both amounts. Each name follows the report.
+# N p. 18 gives four completed bids and rounds the original award to 95,480.00.
+[items.RSD10-07]
+document = "326037"
+award_date_unreported = true
+title = "Spadina Quay Parkette landscape improvements"
+award = ["Deenen Landscaping", "$95,480.30"]
+change = {award_date_unreported=true, lot="Additional excavation, topsoil removal and planting mix", amount="$33,046.00", name="Hank Deenen Landscape Ltd."}
