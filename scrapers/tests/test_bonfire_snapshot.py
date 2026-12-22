@@ -174,8 +174,12 @@ def test_compare_by_url_reports_shared_buyer_changes_and_checks_only_the_later_d
     report = json.loads(capsys.readouterr().out)
     assert report["baseline"]["grouping"] == "legacy_sequence"
     base = "https://torontohousing.bonfirehub.ca/opportunities/"
-    assert report["added"] == [base + "991234"]
-    assert report["removed"] == [base + "111657"]
+    assert list(report["added"]) == [base + "991234"]
+    assert list(report["removed"]) == [base + "111657"]
+    assert report["removed"][base + "111657"]["native_ref"] == "RFP 26162"
+    assert report["removed"][base + "111657"]["buyer_label"] == "Toronto Community Housing"
+    assert report["added"][base + "991234"]["native_ref"] == "RFP 26162"
+    assert report["added"][base + "991234"]["buyer_label"] is None
     assert report["database_only"] == 1
     assert report["changed"] == {
         base + "112127": {
@@ -355,7 +359,7 @@ def test_transport_replay_does_not_hide_filter_changes_or_empty_sections(conn, t
     report = json.loads(capsys.readouterr().out)
     assert report["listings"] == 0 and report["database_only"] == 961
     assert report["baseline"]["listings"] == len(report["removed"]) == 961
-    assert report["added"] == [] and not report["changed"]
+    assert report["added"] == {} and not report["changed"]
 
 
 def test_capture_id_tolerates_midnight_but_legacy_sequences_stay_on_one_day(conn, tmp_path, capsys):
@@ -413,3 +417,42 @@ def test_first_landing_failure_starts_the_comparison_interval(conn, tmp_path, ca
     assert json.loads(capsys.readouterr().out)["started_utc"] == (NOW - timedelta(seconds=20)).isoformat()
     assert cli.main([*args, "--compare", first]) == 1
     assert "earlier" in capsys.readouterr().err.lower()
+
+
+def test_each_added_url_shows_its_own_department_and_public_award_flag(conn, tmp_path, capsys):
+    folder = capture(conn, tmp_path, at=NOW - timedelta(days=1))
+
+    def new_calls(section, payload):
+        if section == "open":
+            payload["departments"]["9777"] = {"DepartmentName": "Toronto Seniors Housing"}
+            projects = payload["projects"]
+            projects["990001"] = {**projects["111657"], "ProjectID": "990001", "DepartmentID": "9777"}
+            projects["990002"] = {**projects["111657"], "ProjectID": "990002", "IsPublicAward": False}
+
+    capture(conn, tmp_path, change=new_calls)
+    assert check(folder, "--compare", "2026-10-22") == 0
+    added = json.loads(capsys.readouterr().out)["added"]
+    first = added["https://torontohousing.bonfirehub.ca/opportunities/990001"]
+    second = added["https://torontohousing.bonfirehub.ca/opportunities/990002"]
+    assert first["buyer_label"] == "Toronto Seniors Housing" and first["result_notice"] is None
+    assert second["buyer_label"] == "Toronto Community Housing" and second["result_notice"] == "no_public_award"
+
+
+def test_unrecognized_department_changes_stay_visible_without_a_buyer_assignment(conn, tmp_path, capsys):
+    def rename(section, payload):
+        if section == "open":
+            payload["projects"]["112127"]["DepartmentID"] = "544"
+            payload["departments"]["544"] = {"DepartmentName": names.pop(0)}
+
+    names = ["First name", "Second name"]
+    folder = capture(conn, tmp_path, at=NOW - timedelta(days=1), change=rename)
+    capture(conn, tmp_path, change=rename)
+    assert check(folder, "--compare", "2026-10-22", "--database", saved_db(conn, tmp_path)) == 0
+    report = json.loads(capsys.readouterr().out)
+    url = "https://torontohousing.bonfirehub.ca/opportunities/112127"
+    old = {"id": "544", "name": "First name"}
+    new = {"id": "544", "name": "Second name"}
+    assert report["unrecognized_departments"] == {url: new}
+    assert report["baseline"]["unrecognized_departments"] == {url: old}
+    assert report["changed"][url] == {"unrecognized_department": {"before": old, "after": new}}
+    assert report["unlabelled"] == 1 and "Second name" not in report["buyer_labels"]

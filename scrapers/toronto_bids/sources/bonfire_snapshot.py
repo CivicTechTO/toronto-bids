@@ -127,7 +127,7 @@ def _snapshot(folder, portal, records, on, database=None):
     ordered, started = _sequence(folder, records, landing, urls)
     batches = [bonfire.parse_section(r.content(folder)) for r in ordered[1:]]
     at = ordered[-1].at
-    rows = bonfire.listing_rows(portal, batches, 0, at)
+    rows, unrecognized = bonfire.listing_rows(portal, batches, 0, at)
     report = {
         "buyer": folder.name, "started_utc": started.isoformat(), "captured_utc": at.isoformat(),
         "grouping": "capture_id" if landing.capture else "legacy_sequence",
@@ -135,13 +135,17 @@ def _snapshot(folder, portal, records, on, database=None):
         "sections": list(sections), "listings": len(rows),
         "references": len({r.native_ref for r in rows.values() if r.native_ref}),
         "buyer_labels": dict(Counter(r.buyer_label for r in rows.values() if r.buyer_label)),
+        "unrecognized_departments": unrecognized,
         "unlabelled": sum(r.buyer_label is None for r in rows.values()),
         "statuses": dict(Counter(r.status for r in rows.values())),
         "result_notices": dict(Counter(r.result_notice or "unspecified" for r in rows.values())),
     }
     if database is not None:
         report["database_only"] = _database(database, folder.name, rows)
-    return report, rows
+    fields = {url: {key: getattr(row, key) for key in FIELDS} for url, row in rows.items()}
+    for url, department in unrecognized.items():
+        fields[url]["unrecognized_department"] = department
+    return report, fields
 
 
 def verify_snapshot(folder, on, database=None, *, compare=None):
@@ -164,9 +168,10 @@ def verify_snapshot(folder, on, database=None, *, compare=None):
         if previous[url] == current[url]:
             continue
         changed[url] = {}
-        for key in FIELDS:
-            old, new = getattr(previous[url], key), getattr(current[url], key)
+        for key in (*FIELDS, "unrecognized_department"):
+            old, new = previous[url].get(key), current[url].get(key)
             if old != new:
                 changed[url][key] = {"before": old, "after": new}
-    return {**report, "baseline": baseline, "added": sorted(current.keys() - previous.keys()),
-            "removed": sorted(previous.keys() - current.keys()), "changed": changed}
+    added = {url: current[url] for url in sorted(current.keys() - previous.keys())}
+    removed = {url: previous[url] for url in sorted(previous.keys() - current.keys())}
+    return {**report, "baseline": baseline, "added": added, "removed": removed, "changed": changed}
