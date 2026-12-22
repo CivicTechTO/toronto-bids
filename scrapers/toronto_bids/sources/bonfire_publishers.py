@@ -12,6 +12,7 @@ from toronto_bids.sources.reviewed import verify_pdf
 DATA = resources.files("toronto_bids.data")
 FILES = json.loads(DATA.joinpath("bonfire_publishers.json").read_text())
 SUPPORTING = tomllib.loads(DATA.joinpath("bonfire_supporting.toml").read_text())
+DECISIONS = tomllib.loads(DATA.joinpath("bonfire_decisions.toml").read_text(encoding="utf-8"))["documents"]
 BOARD_BUYERS = {"ep": "exhibition-place", "tpl": "toronto-public-library", "tchc": "toronto-community-housing"}
 
 
@@ -78,13 +79,15 @@ def _annual_schedule(year):
     return "tchc_awards", tchc_awards.url(year), tchc_awards.REPORTS[year]["sha256"]
 
 
-def _reports(conn):
-    """Use the reviewed portal identities and publisher hashes, including shared schedules."""
+def _board_reports(conn, targets=None):
     from toronto_bids.linking.agency_portal import _without_reposts, reviewed_links
-    from toronto_bids.sources import tchc_awards
 
     for folder, slug in BOARD_BUYERS.items():
         links = reviewed_links(folder + "_board")
+        if targets is not None:
+            links = [link for link in links if link["portal_url"] in targets]
+            if not links:
+                continue
         buyer = conn.execute("SELECT id FROM buyer WHERE slug=?", (slug,)).fetchone()
         if not buyer or len(list(_without_reposts(conn, buyer[0], links))) != len(links):
             raise ValueError(f"Missing or conflicting Bonfire listings for {slug}")
@@ -95,6 +98,12 @@ def _reports(conn):
             if original := link.get("original_report"):
                 yield notice, link["portal_url"], folder, original["url"], original["sha256"]
 
+
+def _reports(conn):
+    """Use the reviewed portal identities and publisher hashes, including shared schedules."""
+    from toronto_bids.sources import tchc_awards
+
+    yield from _board_reports(conn)
     for item in tchc_awards.AWARDS:
         notice = _Listing("toronto-community-housing", item["portal_ref"], item["portal_title"],
                           item["closing_date"], "Toronto Community Housing")
@@ -135,4 +144,49 @@ def import_reports(conn, data_dir):
         elif paths[url] != path:
             raise ValueError(f"Inconsistent publisher report for {url}")
         sources.append(_File(portal, url, "supporting", path, digest))
+    return _archive(conn, data_dir, sources)
+
+
+# Collection, existing archive folder, Board links and document type.
+_TPL = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/"
+_DECISION_SOURCES = {
+    "tpl_minutes": ("tpl", "tpl", "tpl_minutes", _TPL),
+    "tpl": ("tpl", "tpl", "agency_board", _TPL),
+    "ep": ("ep", "ep", "agency_board", "https://www.toronto.ca/legdocs/mmis/"),
+    "tchc": ("tchc", "tchc", "agency_board", "https://torontohousing.ca/"),
+    "tchc_votes": ("tchc_votes", "tchc", "tchc_votes", "https://torontohousing.ca/"),
+}
+
+
+def import_decisions(conn, data_dir):
+    """Retain the publisher's decision separately from the staff report and portal award."""
+    targets = {n["opportunity"] for doc in DECISIONS for n in doc["notices"]}
+    reports = {(portal, digest): (notice, folder, url)
+               for notice, portal, folder, url, digest in _board_reports(conn, targets)}
+    base = Path(data_dir) / "agencies"
+    sources = []
+    seen = set()
+    for doc in DECISIONS:
+        collection = doc["collection"]
+        url, digest = doc["url"], doc["sha256"]
+        if collection not in _DECISION_SOURCES or not doc["notices"] or url in seen:
+            raise ValueError(f"Invalid or duplicate Bonfire evidence at {url}")
+        seen.add(url)
+        folder, board, kind, publisher = _DECISION_SOURCES[collection]
+        if not url.startswith(publisher):
+            raise ValueError(f"Wrong Bonfire publisher at {url}")
+        path = base / folder / (digest + ".pdf")
+        _verify_source(conn, path, url, digest, kind)
+        notices = set()
+        for vote in doc["notices"]:
+            portal, staff = vote["opportunity"], vote["report_sha256"]
+            if (portal, staff) not in reports:
+                raise ValueError(f"Missing Bonfire report for {portal}")
+            notice, buyer, report_url = reports[portal, staff]
+            if portal in notices or board != buyer or report_url == url or staff == digest:
+                raise ValueError(f"Conflicting Bonfire decision for {portal}")
+            notices.add(portal)
+            _check_listing(conn, portal, notice)
+            _verify_source(conn, base / buyer / (staff + ".pdf"), report_url, staff, "agency_board")
+            sources.append(_File(portal, url, "supporting", path, digest))
     return _archive(conn, data_dir, sources)

@@ -66,10 +66,11 @@ Use `solicitation`, `award_notice`, `addendum` or `supporting`. File revisions r
 
 ## Reuse verified publisher PDFs
 
-Two offline imports attach public records to the same opportunities as a browser visit. They do not create a supplier result, change an award flag or mark a visit complete. A report may establish a decision even where Bonfire has no award flag. To review that evidence, follow the exported `source_url` and use the separate agency bid and award records.
+Three offline imports attach public records to the same opportunities as a browser visit. They do not create a supplier result, change an award flag or mark a visit complete. A report may establish a decision even where Bonfire has no award flag. To review that evidence, follow the exported `source_url` and use the separate agency bid and award records.
 
 1. For `uv run tb import-reviewed bonfire-files`, collect the [44 file links](../scrapers/toronto_bids/data/bonfire_publishers.json) in `$TB_DATA_DIR/agencies/bonfire/publisher/<sha256>/<filename>`. Keep the last segment of each publisher URL as written, including percent escapes. Shared sources need only one file. This includes [TAF](research/taf-finance.md), [Quayside’s combined RFQ and eight addenda](https://www.waterfrontoronto.ca/sites/default/files/2022-04/Quayside%20Request%20for%20Qualifications%20%2B%20Addenda%201-8%20%282021%29.pdf), cancelled Exhibition Place tenders and the shared Housing profile’s individual, committee and joint records.
 2. For `uv run tb import-reviewed bonfire-reports`, use the original PDFs from the [Exhibition Place](../scrapers/toronto_bids/data/ep_links.toml), [Library](../scrapers/toronto_bids/data/tpl_links.toml) and [Housing](../scrapers/toronto_bids/data/tchc_links.toml) reviews. Include the three `original_report` entries and the [2019–22 Housing schedules](../scrapers/toronto_bids/data/tchc_awards.toml). Include the [additional report references](../scrapers/toronto_bids/data/bonfire_supporting.toml) for earlier stages. Keep the 184 distinct PDFs as `$TB_DATA_DIR/agencies/<folder>/<sha256>.pdf`, using `ep`, `tpl`, `tchc` and `tchc_awards` respectively. This register pairs 499 reports and listings. Two pairs already appear in the first import.
+3. For `uv run tb import-reviewed bonfire-decisions`, retain the Board reports from step 2. Add the [109 decision and supporting PDFs](../scrapers/toronto_bids/data/bonfire_decisions.toml) as `$TB_DATA_DIR/agencies/<folder>/<sha256>.pdf`. The folder is the registered `collection` except that `tpl_minutes` uses `tpl`. Both Housing folders are needed, `tchc` for staff reports and `tchc_votes` for minutes. The [review](research/bonfire-decisions.md) explains the 148 links to 98 existing notices, including changes and deferrals.
 
 Each command checks the publisher hashes, buyer, exact opportunity URL, printed reference, title, closing time and published department. If the source or listing changed, review the discrepancy before updating the register. The transaction preserves prior registrations on error. Each archived file uses one content hash even if a report covers many opportunities.
 
@@ -83,17 +84,17 @@ The [Library review](research/issue-381-library.md#december-22-bonfire-follow-up
 
 ### December 22, 2026 replay
 
-On a copy of the [public release](https://github.com/CivicTechTO/toronto-bids-data/releases/tag/latest), running both imports twice preserved 217 PDFs (182,979,871 bytes) with 541 associations. The repeat inserted zero rows. The two Housing reports for RFP 22278 concern the same notice and retain distinct hashes. The combined Quayside PDF counts once.
+On a copy of the [public release](https://github.com/CivicTechTO/toronto-bids-data/releases/tag/latest), the first two imports preserved 217 PDFs with 541 associations. Adding the third brought the total to 326 PDFs (240,271,816 bytes) with 689 associations. Running all three again inserted zero rows. The two Housing reports for RFP 22278 concern the same notice and retain distinct hashes. The combined Quayside PDF counts once.
 
 | Buyer | Opportunities with files | Distinct PDFs | File links | Opportunities flagged for an award |
 |---|---:|---:|---:|---:|
-| Exhibition Place | 41 | 40 | 41 | 38 |
+| Exhibition Place | 41 | 49 | 50 | 38 |
 | The Atmospheric Fund | 13 | 20 | 20 | 8 |
-| Shared Housing profile | 406 | 103 | 423 | 357 |
-| Toronto Public Library | 55 | 53 | 56 | 0 |
+| Shared Housing profile | 406 | 153 | 493 | 357 |
+| Toronto Public Library | 55 | 103 | 125 | 0 |
 | Waterfront Toronto | 1 | 1 | 1 | 0 |
 | TTC | 0 | 0 | 0 | 0 |
-| Total | 516 | 217 | 541 | 403 |
+| Total | 516 | 326 | 689 | 403 |
 
 The remaining 113 of these 516 listings explicitly lack a public award notice. Another 1,090 of the 1,606 archived listings have no file from these imports. The independent portal receipt audit still applies to every listing.
 
