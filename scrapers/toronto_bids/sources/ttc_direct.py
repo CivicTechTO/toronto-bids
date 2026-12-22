@@ -140,16 +140,56 @@ def _check_city_roster(conn, item, support, vote):
         raise ValueError("Changed TTC roster total")
 
 
-def _check_city_contracts(conn, root, item, support):
-    """These City competitions led to distinct TTC contracts, with the votes in the minutes."""
+def _inline_vote(root, item):
     _, digest, _ = item["decision"]
     page = (root / "pages" / (digest + ".html")).read_text(encoding="utf-8")
     body = ttc_minutes._meeting(page, item["date"])
     vote = ttc_minutes._passage(body, *item["motion"])
-    if (item["staff"][0] not in body.xpath("//a/@href") or item["bids"]
-            or vote != item["approval"] or "It is recommended that the Commission" not in vote
-            or not vote.endswith(" Approved")):
-        raise ValueError("Missing TTC vote on City-based contracts")
+    if (item["staff"][0] not in body.xpath("//a/@href") or vote != item["approval"]
+            or "It is recommended that the Commission" not in vote or not vote.endswith(" Approved")):
+        raise ValueError("Missing TTC vote in meeting minutes")
+    return vote
+
+
+def _check_inventory(item, support, vote):
+    """An approved inventory limit and a negotiated offer have different amounts."""
+    (name, limit), = item["awards"]
+    if item["decision"][2] == "inline":
+        motion = vote.removeprefix(item["motion"][0]).strip().removesuffix(" Approved")
+    else:
+        day = date.fromisoformat(item["date"])
+        heading = f"The Board on {day:%B} {day.day}, {day.year} adopted the following: 1. "
+        if not vote.startswith(heading):
+            raise ValueError("Missing TTC rail parts approval")
+        motion = vote.removeprefix(heading)
+    if (not motion or motion not in support or "three-year inventory supply contract" not in motion
+            or "including applicable taxes" not in motion
+            or ttc_minutes._allocations(motion, []) != [(name, limit)]
+            or not re.search(rf"(?<![\d,]){item['inventory']:,} (?:part types|items) are being recommended", support)
+            or f"{name} (" not in support or "was invited to submit a proposal" not in support):
+        raise ValueError(f"Conflicting TTC inventory approval for {name}")
+
+    bids = [[name, "not_stated"]]
+    if "initial total proposed value" in support:
+        initial = re.search(r"initial total proposed value was (\$[\d,]+\.\d\d) based on ([\d,]+) part types", support)
+        if (not initial or "original submission contained numerous and significant errors" not in support
+                or "submitted a revised bid" not in support):
+            raise ValueError("Missing TTC initial proposal correction")
+        amount, types = initial.groups()
+        bids = [
+            [name, "not_stated", amount, f"Initial proposal, {types} types, superseded", "Initial total proposed value"],
+            [name, "not_stated", "", "Revised bid"],
+        ]
+    elif "the revised pricing" not in support and "provided a proposal" not in support:
+        raise ValueError(f"Missing TTC inventory proposal from {name}")
+    if item["bids"] != bids or item.get("hst_basis"):
+        raise ValueError(f"Conflicting TTC inventory proposal from {name}")
+
+
+def _check_city_contracts(conn, item, support, vote):
+    """These City competitions led to distinct TTC contracts, with the votes in the minutes."""
+    if item["bids"]:
+        raise ValueError("Unexpected City bids on TTC contracts")
     if "corroboration" in item:
         _check_city_roster(conn, item, support, vote)
         return
@@ -164,16 +204,21 @@ def _check_city_contracts(conn, root, item, support):
 
 def _check_vote(conn, root, item):
     staff, decision = item["staff"], item["decision"]
+    vote_kind = "ttc_archive_document" if "inventory" in item else "ttc_archive_decision"
     if (staff[2] not in {"ttc_archive_document", "ttc_archive_report"}
-            or decision[2] not in {"ttc_archive_decision", "inline"} or decision[1] == staff[1]
+            or decision[2] not in {vote_kind, "inline"} or decision[1] == staff[1]
             or "reference" in item or not item["support"] or not item["awards"]
             or ttc_confirmations.fingerprint(item, []) != item["review"]):
         raise ValueError(f"Changed TTC purchase review for {staff[0]}")
     support = " ".join(ttc_submissions._passage(conn, staff, quote) for quote in item["support"])
-    if decision[2] == "inline":
-        _check_city_contracts(conn, root, item, support)
+    vote = (_inline_vote(root, item) if decision[2] == "inline" else
+            ttc_submissions._passage(conn, decision, item["approval"]))
+    if "inventory" in item:
+        _check_inventory(item, support, vote)
         return support
-    vote = ttc_submissions._passage(conn, decision, item["approval"])
+    if decision[2] == "inline":
+        _check_city_contracts(conn, item, support, vote)
+        return support
     day = date.fromisoformat(item["date"])
     if "meeting" in item:
         _check_meeting(root, item, vote)

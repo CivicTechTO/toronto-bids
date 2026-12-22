@@ -25,6 +25,18 @@ The final row extends the **2003** agreement. The [2009 proposal, pp. 1–2](htt
 
 The six approvals total **$14,884,214**. The earlier heading uses the 2003 history’s page 1 as its reference. The four older rows link to the original minutes and the full history. The later two retain the 2003 contract reference and link to the 2009 vote and staff paper. These are spending limits. They establish neither additional submissions nor payments.
 
+## Orion bus and Bombardier rail parts, 2012–13
+
+Three single-source invitations led to three tax-inclusive spending limits. The four response observations include both versions of one supplier's offer. The reports describe contingency allowances of about 20%. The release has no corresponding public TTC listing.
+
+| Commission or Board vote | Approved ceiling | Proposal evidence |
+| --- | ---: | --- |
+| [June 29, 2012, item b](https://www.ttc.ca/All-public-meetings/board/2012/board-meetings-jun-29) | $20,921,600.00 | [Orion bus parts, pp. 1–2](https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2012/June-29/Reports/Procurement_Authoriz1.pdf?rev=5c7dc86837474072b0de03090eaeec8a&hash=BA8BC53384DB4B1F372C86C7CB99EAD3#page=1) identifies Daimler Buses North America Limited. Invited April 30, the firm initially proposed $17,576,865.20 for 1,119 part types. It then reported significant pricing errors and submitted a revised bid. The report recommends 1,118 of the 1,236 requested types and omits the revised total. |
+| [November 21, 2012, item b](https://www.ttc.ca/All-public-meetings/board/2012/board-meetings-nov-21) | $7,400,000.00 | [Orion Hybrid Next Generation, pp. 1–2](https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2012/November-21/Reports/Procurement_Authoriz2.pdf?rev=e2ea58de6864420fa1a485ba28348642&hash=85C1DC2E1DFA7248FF8D2F75F0DABD09#page=1) names Daimler again. The September 13 invitation covered a different inventory, with 314 of 320 types recommended. The report describes negotiated pricing without a total. |
+| [April 24, 2013](https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2013/April-24/Decisions---Reports/Procurement_Authorization_Supply_of_Bombardier_Rail_Vehicle_.pdf?rev=5a5f0801b7ea433eba9493fc82f1a124&hash=C18284C915F16D5A6074C0D4B64C6A6B#page=1) | $13,700,000 | [Rail vehicle parts, pp. 1–2](https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2013/April-24/Reports/Procurement_Authoriz.pdf?rev=c75aa9755ed64310b6b5eb7744dc329e&hash=802AC4D2258BA8C3128A8A71AE4CD1DB#page=1) records the January 11 invitation to Bombardier Transportation Canada Inc. and the proposal for subway, SRT and streetcar parts. The recommendation covers 206 items. Approximately $350,000 was a negotiated saving. |
+
+The [subsequent renewal](https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/September-28/Reports/Procurement_Authorization_Supply_of_OBI_Parts.pdf?rev=a4d1cc1298b04f67ace59b069f56f9be&hash=B651A59B2EB3834DD2D06571778D0223#page=1) refers to July 2012. The contemporaneous minutes establish the June 29 approval. The new terms in 2015 and 2016 remain separate.
+
 ## Parts and kits approved in 2015 and 2016
 
 The seven orders each have one documented response. Four negotiated revisions and one earlier non-response bring the total to 12 bid observations. Each revision shares the original report and supplier, with the stage in the lot field. The nine printed offer values have no stated HST basis. The Board’s limits include applicable taxes. The six parts orders include about 20% for demand variation and additional parts.
