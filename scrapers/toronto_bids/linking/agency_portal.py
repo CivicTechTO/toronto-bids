@@ -24,6 +24,19 @@ _PORTALS = {
 _TTC_NUMBER = re.compile(r"\b[A-Z]\d{2}[\s–—-]*[A-Z]{2}[\s–—-]*\d{5}\b", re.I)
 
 
+_TTC_PROJECT = re.compile(r"\b([A-Z]\d{2})[\s–—-]*(\d{2})\b", re.I)
+
+
+def _ttc_notice_identity(link):
+    """Check the printed purchasing code or a gated title that also names the project."""
+    ref = link["native_ref"]
+    if "title_ref" not in link:
+        return link.get("portal_ref") == ref and _TTC_NUMBER.findall(link["portal_title"]) == [ref]
+    return (link.get("kind") == "ttc_archive_report"
+            and re.fullmatch(r"[A-Z]\d{2}-\d{2}", ref)
+            and link["portal_title"] == f"{link['title_ref']} - {ref} - {link['title'].upper()}")
+
+
 @cache
 def reviewed_links(source):
     """Verified pairs and their source checks, shared with agency title repairs."""
@@ -43,7 +56,8 @@ def reviewed_links(source):
         # Some archived MERX notices print the purchasing reference only in
         # the title. Require the exact title, posting date and a unique number.
         if "title_ref" in link:
-            if (source != "ttc_board" or "portal_ref" in link or not link.get("posted_date")
+            if (source != "ttc_board" or "portal_ref" in link
+                    or not (link.get("posted_date") or link.get("notice_dates_only"))
                     or _TTC_NUMBER.findall(link["portal_title"]) != [link["title_ref"]]):
                 raise ValueError(f"Invalid MERX title reference for {link['native_ref']}")
             link["portal_ref"] = None
@@ -64,8 +78,7 @@ def reviewed_links(source):
         if link.setdefault("notice_dates_only", False):
             # A later register or cancellation can identify the original by its
             # exact procurement number while giving no precise Board dates.
-            if (source != "ttc_board" or link.get("portal_ref") != link["native_ref"]
-                    or _TTC_NUMBER.findall(link["portal_title"]) != [link["native_ref"]]
+            if (source != "ttc_board" or not _ttc_notice_identity(link)
                     or link["posted_date"] or not link["portal_posted_date"]
                     or not link.get("missing_board_date") or link.get("confirmation_url")):
                 raise ValueError(f"Invalid TTC notice dates for {link['native_ref']}")
@@ -114,6 +127,7 @@ def _without_reposts(conn, buyer_id, links):
             return raw
 
     notices = defaultdict(set)
+    projects = defaultdict(set)
     for ref, url, title in conn.execute(
         "SELECT native_ref, portal_url, title FROM portal_listing WHERE buyer_id=?", (buyer_id,)
     ):
@@ -121,9 +135,14 @@ def _without_reposts(conn, buyer_id, links):
         if slug == "toronto-transit-commission":
             for code in _TTC_NUMBER.findall(title or "") + _TTC_NUMBER.findall(ref or ""):
                 notices[re.sub(r"[\s–—-]", "", code).upper()].add(url)
+            for prefix, number in _TTC_PROJECT.findall(title or "") + _TTC_PROJECT.findall(ref or ""):
+                projects[f"{prefix.upper()}-{number}"].add(url)
     for link in links:
         reviewed = {link["portal_url"], link["other_notice_url"]}
         candidates = notices[key(link.get("title_ref", link["portal_ref"]))]
+        if link.get("notice_dates_only") and "title_ref" in link:
+            # A different purchasing number can be a repost of the same contract.
+            candidates = candidates | projects[link["native_ref"]]
         if slug in ("toronto-parking-authority", "toronto-public-library"):
             # Board reports can name a call differently. A competing notice
             # under either spelling needs review before assigning a URL.

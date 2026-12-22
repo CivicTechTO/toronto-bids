@@ -90,6 +90,13 @@ def staged(conn, tmp_path, monkeypatch):
                 if kind != "city_clause":
                     db.upsert_row(conn, BackgroundPdf(url, kind=kind, sha256=doc[1]), overwrite=False)
     for report in reports:
+        if "capacity" in report:
+            docs = [report["staff"], report["decision"], *report["related"]]
+            for doc, excerpts in zip(docs, report["capacity"]["evidence"], strict=True):
+                pages = [""] * max(page for page, _ in excerpts)
+                for page, quote in excerpts:
+                    pages[page - 1] += " " + quote
+                conn.execute("UPDATE background_pdf SET text=? WHERE url=?", ("\f".join(pages), doc[0]))
         if report.get("recess"):
             pages = [""] * 8
             pages[4] = "All contracts were approved by the Chief Executive Officer"
@@ -242,7 +249,7 @@ def rows(conn, query):
 
 def test_archive_decisions_do_not_turn_recommendations_or_options_into_bids(conn, staged, tmp_path):
     result = ttc_submissions.import_history(conn, tmp_path)
-    assert result == {"agency_solicitation": 257, "agency_bid": 1548, "agency_award": 486, "portal_links": 0}
+    assert result == {"agency_solicitation": 258, "agency_bid": 1548, "agency_award": 491, "portal_links": 0}
     assert rows(conn, "SELECT count(bid_price_numeric),count(DISTINCT native_ref) FROM agency_bid") == [(988, 247)]
     assert rows(conn, "SELECT count(*) FROM agency_bid WHERE status='no_bid' AND bid_price IS NULL") == [(89,)]
     assert rows(conn, """SELECT bid_price_numeric,award_amount_numeric FROM agency_bid b
@@ -286,8 +293,9 @@ def test_parts_and_benefit_categories_preserve_repeated_suppliers(conn, staged, 
     ]
     assert rows(conn, """SELECT count(*),count(DISTINCT lot) FROM agency_bid
                        WHERE bidder_name_raw='M. F. Wirth Rail Corporation'""") == [(3, 3)]
-    # Two earlier medical approvals and three tunnel amendments are
-    # itemized in later histories. Pin the exact rows without separate votes.
+    # Later histories itemize medical approvals, tunnel amendments and two
+    # Bloor-Yonge changes without separate votes. Pin those exact rows.
+    capacity, = [item["staff"][0] for item in ttc_submissions.reports() if "capacity" in item]
     history, = [item["staff"][0] for item in ttc_submissions.reports() if "medical" in item]
     changes, = [item["related"][0][0] for item in ttc_submissions.reports() if "tunnel_changes" in item]
     # The CEO's dated approvals are itemized in the December 2022 register.
@@ -305,6 +313,8 @@ def test_parts_and_benefit_categories_preserve_repeated_suppliers(conn, staged, 
         ("FE85-2", changes, None, "Hatch Corporation", "$ 118,650.00", None),
         (history, history, None, "MDS Executive Health Services", "$125,000", None),
         ("FE85-2", changes, None, "Hatch Corporation", "$ 477,388.35", None),
+        ("S85-42", capacity, None, "AECOM Canada Ltd.", "$1,700,000.00", "2020-01-31"),
+        ("S85-42", capacity, None, "AECOM Canada Ltd.", "$1,996,700.26", "2022-02-15"),
         ("FE85-2", changes, None, "Hatch Corporation", "$ 2,000,000.00", None),
     ]
     assert rows(conn, """SELECT lot, count(*) FROM agency_bid
@@ -1959,3 +1969,84 @@ def test_ttc_printed_references_preserve_the_distinct_merx_and_board_dates(conn,
         ("P01PA18856", None, None, "awarded"), ("P08BK17389", None, None, "awarded"),
         ("P31PE19964", None, None, "cancelled"), ("T03CB18255", None, None, "awarded"),
     ]
+
+
+def test_bloor_yonge_separates_the_award_and_increases_without_double_counting_limits(conn, staged, tmp_path):
+    ttc_submissions.import_history(conn, tmp_path)
+    assert rows(conn, """SELECT title,status,posted_date,closing_date,portal_url FROM agency_solicitation
+                         WHERE native_ref='S85-42'""") == [
+        ("Bloor-Yonge Station Capacity Enhancement", "awarded", None, None, None),
+    ]
+    assert rows(conn, """SELECT award_date,award_amount,lot FROM agency_award
+                         WHERE native_ref='S85-42' AND supplier_name_raw='AECOM Canada Ltd.'
+                         ORDER BY award_date""") == [
+        ("2016-04-15", "$4,000,000.00", "Original contract"),
+        ("2020-01-31", "$1,700,000.00", "Amendment 6"),
+        ("2020-02-25", "$12,000,000.00", "Amendment 7"),
+        ("2022-02-15", "$1,996,700.26", "Amendment 9"),
+        ("2022-07-14", "$4,000,000", "July 2022 increase"),
+    ]
+    assert rows(conn, """SELECT count(*),round(sum(award_amount_numeric),2) FROM agency_award
+                         WHERE native_ref='S85-42'""") == [(5, 23696700.26)]
+    assert not rows(conn, "SELECT 1 FROM agency_bid WHERE native_ref='S85-42'")
+    assert not any(ttc_submissions.import_history(conn, tmp_path).values())
+
+
+@pytest.mark.parametrize("problem", ["supplier", "schedule", "vote", "total", "narrative", "duplicate"])
+def test_bloor_yonge_needs_both_decisions_and_the_itemized_limits(conn, staged, tmp_path, problem):
+    item, = (r for r in ttc_submissions.reports() if "capacity" in r)
+    if problem == "supplier":
+        item["calls"][0]["awards"][0][0] = "Other"
+    elif problem == "schedule":
+        conn.execute("UPDATE background_pdf SET text=replace(text,'Feb 18/22','Feb 18/21') WHERE url=?",
+                     (item["staff"][0],))
+    elif problem == "vote":
+        conn.execute("UPDATE background_pdf SET text='' WHERE url=?", (item["related"][1][0],))
+    elif problem in ("total", "narrative"):
+        if problem == "total":
+            item["capacity"]["final_limit"] = "$19,696,700.26"
+        else:
+            item["capacity"]["history"][-1][1] = "$1,996,799.26"
+        item["review"] = ttc_confirmations.fingerprint(item, [])
+    else:
+        db.upsert_row(conn, AgencyAward(staged, "P11PZ15871", "AECOM Canada Ltd.", "$4,000,000.00",
+                                       source="merx", award_date="2016-04-15"), overwrite=False)
+    with pytest.raises(ValueError, match="TTC"):
+        ttc_submissions.import_history(conn, tmp_path)
+    assert not rows(conn, "SELECT 1 FROM agency_award WHERE native_ref='S85-42'")
+
+
+def test_bloor_yonge_links_only_the_unique_ttc_contract_and_merx_number(conn, staged, tmp_path, monkeypatch):
+    url = "https://www.merx.com/public/supplier/interception/view-notice/879542662"
+    title = "P11PZ15871 - S85-42 - BLOOR-YONGE STATION CAPACITY ENHANCEMENT"
+    db.upsert_row(conn, PortalListing(staged, url, source="merx", title=title, posted_date="2015-10-06",
+                                     closing_date="2015-11-17"), overwrite=False)
+    link, = (r.copy() for r in reviewed_links("ttc_board") if r["native_ref"] == "S85-42")
+    link["sha256"], = conn.execute("SELECT sha256 FROM background_pdf WHERE url=?", (link["report_url"],)).fetchone()
+    monkeypatch.setattr("toronto_bids.linking.agency_portal.reviewed_links", lambda source: [link])
+    db.upsert_row(conn, PortalListing(staged, "repost", title="Other work under S85–42", source="merx"),
+                  overwrite=False)
+    assert ttc_submissions.import_history(conn, tmp_path)["portal_links"] == 0
+    conn.execute("DELETE FROM portal_listing WHERE portal_url='repost'")
+    for statement in (
+        "UPDATE portal_listing SET title='P11PZ15871 - S85-45 - BLOOR-YONGE STATION CAPACITY ENHANCEMENT'",
+        "UPDATE portal_listing SET native_ref='P11PZ15871'",
+        "UPDATE portal_listing SET closing_date='2015-11-18'",
+        "UPDATE portal_listing SET posted_date='2015-10-07'",
+        "UPDATE agency_solicitation SET posted_date='2015-10-06'",
+        "UPDATE agency_solicitation SET closing_date='2015-11-17'",
+        "UPDATE background_pdf SET sha256='replaced'",
+        "INSERT INTO portal_listing(buyer_id,portal_url,source,title) SELECT buyer_id,'copy','merx',"
+        "'P11-PZ-15871 repost' FROM portal_listing",
+        "INSERT INTO portal_listing(buyer_id,portal_url,source,native_ref) SELECT buyer_id,'copy','merx',"
+        "'S85-42' FROM portal_listing",
+    ):
+        conn.execute("SAVEPOINT revised")
+        conn.execute(statement)
+        assert ttc_submissions.agency_portal.apply_reviewed_links(conn, staged, "ttc_board") == 0
+        conn.execute("ROLLBACK TO revised")
+        conn.execute("RELEASE revised")
+    assert ttc_submissions.import_history(conn, tmp_path)["portal_links"] == 1
+    assert rows(conn, """SELECT portal_url,posted_date,closing_date FROM agency_solicitation
+                         WHERE native_ref='S85-42'""") == [(url, None, None)]
+    assert not any(ttc_submissions.import_history(conn, tmp_path).values())

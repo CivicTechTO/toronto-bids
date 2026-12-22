@@ -1080,3 +1080,18 @@ missing_board_date = true
 report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/December-8/8_Delegation_of_Authority_Exercised_during_the_Board_Recess.pdf?rev=ba40fb386be844f29feb4b64e5709255&hash=C7E498701FC8E7504063EC31F29D9144"
 sha256 = "7a4cd9515bf795a499bb0369e38d77a154f191c40262a4bf7f1f5e805a46dfff"
 kind = "ttc_archive_report"
+
+# The MERX title prints both identifiers. Board reports use the contract number.
+[[links]]
+native_ref = "S85-42"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879542662"
+title_ref = "P11PZ15871"
+portal_title = "P11PZ15871 - S85-42 - BLOOR-YONGE STATION CAPACITY ENHANCEMENT"
+title = "Bloor-Yonge Station Capacity Enhancement"
+portal_posted_date = "2015-10-06"
+closing_date = "2015-11-17"
+notice_dates_only = true
+missing_board_date = true
+kind = "ttc_archive_report"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/July-14/13_BY_Capacity_Improvements_PAA.PDF?rev=21cc9ecca456465782536a8dbcd0d4ad&hash=88BC468A4AD23995CF62CBBFC69CC74B"
+sha256 = "59593e88563b98ecc702552cfdbb89dddbd6e23e1bc5f6dd2984ed16bbc9413a"
