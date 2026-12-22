@@ -158,9 +158,17 @@ Substitute the filename printed by the capture. The verifier works offline. It c
 
 With `--database`, the verifier also opens the supplied file read-only and checks the buyer, URL, reference, title, status and dates for every listing. Older records can coexist with this snapshot. A later release may have new statuses. Use a database saved at capture time or omit `--database` to check only the saved originals. Store the digest independently with the capture date.
 
+To compare two saved captures, set `earlier` to the previous manifest. Both files must come from the same buyer. If you supply a database it must match the later capture.
+
+```sh
+uv run --locked tb verify-bids-tenders "$manifest" --compare "$earlier" --database "$TB_DATA_DIR/bids.sqlite"
+```
+
+The verifier checks both manifests and all referenced files. It lists added and removed detail URLs, then reports the old and new values for each changed reference, title, status or date. A missing URL alone cannot establish cancellation. A status of Awarded supplies no award amount or supplier.
+
 On December 17, 2026 at 14:14 UTC, six pages returned 260 unique listings. All files verified against manifest digest `170cdfc2b6ec551e622269be66d025545fc654280cd3e847d3ff06d4424aee61`. IDs, references, titles, statuses and dates matched the 11:27 UTC release. This is an interim baseline. Repeat before February 1, 2027 and check [eSCRIBE minutes](research/issue-384-trca.md) for late December and January publications. After the transition, check each original endpoint and any official successor notice before changing the configured buyer or capture schedule. The [TRCA permission](permissions/2026-07-18-trca.md) covers public listing metadata at the existing venue.
 
-The December 18, 2026 manifest at 10:54:39 UTC has digest `f186a78f85265dad7237330fcbd589d36e70abf228f965a7be2ab20235621983`. All 261 files matched the 261 listings and 254 references in the release. The final pre-amalgamation snapshot, eSCRIBE check and post-transition checks are still pending.
+The December 18, 2026 manifest at 10:54:39 UTC has digest `f186a78f85265dad7237330fcbd589d36e70abf228f965a7be2ab20235621983`. All 261 files matched the 261 listings and 254 references in the release. The [December 22 comparison](research/agency-transition-2026-12-22.md) found the same 261 URLs, one later closing date and one change from Closed to Awarded. The final pre-amalgamation snapshot, eSCRIBE check and post-transition checks are still pending.
 
 ### Shared profiles and result notices
 

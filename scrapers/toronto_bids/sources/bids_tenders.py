@@ -243,7 +243,7 @@ def _snapshot(slug, checksums):
     return path
 
 
-def verify_snapshot(manifest, database=None):
+def _read_snapshot(manifest, database=None):
     """Check one completed All search offline. A database can contain older listings too."""
     path = Path(manifest)
     match = re.fullmatch(r"([a-z-]+)-(\d{8}T\d{6}Z)-([1-9]\d*)-([0-9a-f]{64})\.sha256", path.name)
@@ -284,7 +284,32 @@ def verify_snapshot(manifest, database=None):
             if stored.get(url) != listing:
                 raise ValueError(f"Database listing differs at {url}")
     return {"buyer": slug, "captured_utc": stamp, "sha256": digest, "listings": len(rows),
-            "references": len({ref for ref, *_ in rows.values() if ref})}
+            "references": len({ref for ref, *_ in rows.values() if ref})}, rows
+
+
+def verify_snapshot(manifest, database=None, *, compare=None):
+    """Verify the latest capture and optionally compare its listings with an earlier one."""
+    report, current = _read_snapshot(manifest, database)
+    if compare is None:
+        return report
+    baseline, previous = _read_snapshot(compare)
+    if baseline["buyer"] != report["buyer"]:
+        raise ValueError("Snapshots must cover the same buyer")
+    if baseline["captured_utc"] >= report["captured_utc"]:
+        raise ValueError("The comparison snapshot must be earlier")
+
+    # References repeat. The detail URL identifies a listing in the archive.
+    fields = ("native_ref", "title", "status", "posted_date", "closing_date")
+    changed = {}
+    for url in sorted(previous.keys() & current.keys()):
+        if previous[url] != current[url]:
+            changed[url] = {
+                field: {"before": old, "after": new}
+                for field, old, new in zip(fields, previous[url], current[url], strict=True)
+                if old != new
+            }
+    return {**report, "baseline": baseline, "added": sorted(current.keys() - previous.keys()),
+            "removed": sorted(previous.keys() - current.keys()), "changed": changed}
 
 
 def run_portal_capture(conn, *, record: bool = False, only=None, log=lambda _m: None) -> dict:
