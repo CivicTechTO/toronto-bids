@@ -2,6 +2,7 @@
 
 from collections import Counter
 import datetime
+from decimal import Decimal
 import hashlib
 from importlib import resources
 from pathlib import Path
@@ -105,14 +106,24 @@ def _check_references(conn, buyer, review):
         elif kind not in {"ttc_archive_report", "ttc_archive_document"}:
             raise ValueError(f"Unexpected TTC report type at {url}")
     # Use the report itself as the approval source only for documented actions.
-    histories = {item["staff"][0] for item in review if "medical" in item or item.get("recess")}
-    for url, ref, outcome in conn.execute("""
-        SELECT report_url, native_ref, 0 FROM agency_bid WHERE buyer_id=?
-        UNION ALL SELECT staff_report_url, native_ref, 0 FROM agency_award WHERE buyer_id=?
-        UNION ALL SELECT report_url, native_ref, 1 FROM agency_award WHERE buyer_id=?
+    histories = {item["staff"][0] for item in review if "medical" in item or "capacity" in item or item.get("recess")}
+    # Some reports also document a separately reviewed earlier qualification.
+    from toronto_bids.sources import ttc_stages
+
+    verified = set()
+    for url, ref, role in conn.execute("""
+        SELECT report_url, native_ref, 'bid' FROM agency_bid WHERE buyer_id=?
+        UNION ALL SELECT staff_report_url, native_ref, 'staff' FROM agency_award WHERE buyer_id=?
+        UNION ALL SELECT report_url, native_ref, 'decision' FROM agency_award WHERE buyer_id=?
     """, (buyer, buyer, buyer)):
-        if url in staff and ((url, ref) not in expected
-                             or outcome and url not in histories and (url, ref) not in replacements):
+        if url not in staff:
+            continue
+        if role == "bid" and (url, ref) not in expected:
+            if (url, ref) not in verified and not ttc_stages.verified_bids(conn, buyer, url, ref):
+                raise ValueError(f"Conflicting use of TTC report {url}")
+            verified.add((url, ref))
+        elif ((url, ref) not in expected
+              or role == "decision" and url not in histories and (url, ref) not in replacements):
             raise ValueError(f"Conflicting use of TTC report {url}")
 
 
@@ -134,14 +145,18 @@ def _reviewed_minutes(root, doc, day, lines):
     return page
 
 
-def _check_award_overlap(conn, buyer, ref, supplier, amounts, *, day=None, meeting=None, sources=()):
+def _check_award_overlap(conn, buyer, ref, supplier, amounts, *, day=None, meeting=None, sources=(),
+                         events=(), notice=None):
     """Reports can cover multiple contracts. Compare suppliers for dates, amounts and shared meetings."""
     key = supplier_key(supplier)
-    for name, other, date, url, staff in conn.execute("""
-        SELECT supplier_name_raw,award_amount_numeric,award_date,report_url,staff_report_url
+    for key_ref, name, other, date, url, staff in conn.execute("""
+        SELECT native_ref,supplier_name_raw,award_amount_numeric,award_date,report_url,staff_report_url
         FROM agency_award WHERE buyer_id=? AND native_ref<>?
     """, (buyer, ref)):
-        overlap = other in amounts or day and date == day or meeting and url == meeting
+        if notice and (notice["portal_url"] in (key_ref, url, staff)
+                       or {ref, notice["title_ref"]} & agency_portal.ttc_identifiers(key_ref)):
+            raise ValueError(f"Conflicting TTC notice result for {ref}")
+        overlap = (other in amounts or (date, other) in events or day and date == day or meeting and url == meeting)
         if url in sources or staff in sources or overlap and supplier_key(name) == key:
             raise ValueError(f"Possible duplicate TTC approval for {ref}")
 
@@ -685,6 +700,83 @@ def _prior_award(conn, buyer, item, call):
     )
 
 
+def _capacity_limits(conn, item, documents):
+    """Reconcile the dated approval amounts against Attachment 2 and the two Board motions."""
+    call, = item["calls"]
+    ref = call["reference"]
+    (supplier, increase, label), = call["awards"]
+    review = item["capacity"]
+    proof = [" ".join(_passage(conn, doc, e) for e in excerpts)
+             for doc, excerpts in zip(documents, review["evidence"], strict=True)]
+    history = review["history"]
+    if (list(row[0] for row in history) != ["Original contract", "Amendment 6", "Amendment 7", "Amendment 9"]
+            or label != "July 2022 increase"):
+        raise ValueError(f"Changed TTC amendment stages for {ref}")
+
+    def dollars(amount):
+        return Decimal(amount.removeprefix("$").replace(",", ""))
+
+    def day(iso, pattern="%B %d, %Y"):
+        return datetime.date.fromisoformat(iso).strftime(pattern)
+
+    schedule, july, original, february, confirmation = proof
+    (_, base, awarded), (_, sixth, issued), (_, seventh, voted), (_, ninth, approved) = history
+    # The seventh and ninth amendments were issued after approval. Preserve
+    # the approval dates and never treat the later balance as a new award.
+    binding = [
+        (original, f"Contract {ref} {call['title']} was awarded to {supplier} on {day(awarded)} "
+                   f"for the upset limit amount of {base.removesuffix('.00')}."),
+        (confirmation, f"On {day(awarded)}, Contract {ref} {call['title']} was awarded to {supplier} "),
+        (schedule, f"Attachment 2 – Contract {ref} Amendments Summary"),
+        (schedule, f"0 {base} {day(awarded, '%B %d/%y')}"),
+        (schedule, f"6 {sixth} {day(issued, '%b %d/%y')}"),
+        (schedule, f"7 {seventh} "),
+        (schedule, f"9 {ninth} "),
+        (schedule, f"(ECRC approval {day(approved, '%b %d/%y')})"),
+        (schedule, f"The current contract value is {review['prior_limit']}"),
+        (february, f"{day(voted)}, adopted the following"),
+        (february, f"to AECOM for Contract {ref}"),
+        (february, f"increasing the upset limit amount by {seventh.removesuffix('.00')},"),
+        (july, f"{day(item['date'])}, adopted the following"),
+        (july, f"{supplier} under Contract No. {ref}"),
+        (july, f"increase the upset limit amount by {increase} "),
+        (july, f"total upset limit amount of {review['final_limit']}"),
+    ]
+    # Attachment 2 differs by $99 from the narrative. Only the table
+    # reconciles with both the prior limit and the final approved limit.
+    prior = sum(dollars(amount) for _, amount, _ in history)
+    if (any(phrase not in text for text, phrase in binding)
+            or prior != dollars(review["prior_limit"]) or prior + dollars(increase) != dollars(review["final_limit"])):
+        raise ValueError(f"Inconsistent TTC contract limits for {ref}")
+
+
+def _capacity_history(conn, buyer, item):
+    """Keep the original S85-42 limit and changes separate from the July 2022 increase."""
+    call, = item["calls"]
+    ref = call["reference"]
+    (supplier, increase, _), = call["awards"]
+    documents = [item["staff"], item["decision"], *item["related"]]
+    report, vote = "ttc_archive_report", "ttc_archive_decision"
+    if ([d[2] for d in documents] != [report, vote, report, vote, report]
+            or len({d[1] for d in documents}) != 5 or call["bids"]
+            or ttc_confirmations.fingerprint(item, []) != item["review"]):
+        raise ValueError(f"Changed TTC contract review for {ref}")
+    _capacity_limits(conn, item, documents)
+    history = item["capacity"]["history"]
+
+    staff, decision, earlier, approval, confirmation = [d[0] for d in documents]
+    events = {(day, parse_agency_amount(amount)) for _, amount, day in history}
+    events.add((item["date"], parse_agency_amount(increase)))
+    notice = next((link for link in agency_portal.reviewed_links(SOURCE) if link["native_ref"] == ref), None)
+    _check_award_overlap(conn, buyer, ref, supplier, set(), events=events, notice=notice,
+                         sources=(staff, decision, earlier, approval, confirmation))
+    # The 2020 motion is the approval date. The register also records its later issue date.
+    receipts = [(confirmation, earlier), (staff, None), (approval, earlier), (staff, None)]
+    return [AgencyAward(buyer, ref, supplier, amount, award_date=day, lot=label, source=SOURCE,
+                        report_url=url, staff_report_url=report_url)
+            for (label, amount, day), (url, report_url) in zip(history, receipts, strict=True)]
+
+
 def _tunnel_increases(conn, buyer, item):
     """The 2019 history itemizes three earlier changes before the separate April vote."""
     call, = item["calls"]
@@ -806,6 +898,8 @@ def import_history(conn, data_dir):
         bidding = staff
         if item.get("recess"):
             _recess_approvals(conn, item)
+        if "capacity" in item:
+            groups["agency_award"].extend(_capacity_history(conn, buyer, item))
         if "tunnel_changes" in item:
             groups["agency_award"].extend(_tunnel_increases(conn, buyer, item))
         if "refurbishment" in item:

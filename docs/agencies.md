@@ -99,10 +99,13 @@ uv run tb import-reviewed ttc-confirmations
 uv run tb import-reviewed ttc-changes
 uv run tb import-reviewed ttc-direct
 uv run tb import-reviewed ttc-submissions
+uv run tb import-reviewed ttc-stages
 uv run tb import-reviewed ttc-schedules
 uv run tb import-reviewed ttc-expenditures
 uv run tb import-reviewed ttc-authorizations
 ```
+
+The [earlier TTC calls](research/ttc-early-stages.md) include prequalifications and requests for information. Their unpriced responses belong to the earlier call even when a later tender report supplies the names.
 
 The [joint fuel purchase](research/issue-164-bid-coverage.md) also includes TTC results. Run `uv run tb import-reviewed joint-fuel` with the accompanying City records to include it. [Purchase order schedules](research/ttc-expenditures.md) can list payments for work authorized earlier. Use the [source register](research/ttc-remaining-recommendations.md) to identify proposals whose outcomes remain uncertain.
 

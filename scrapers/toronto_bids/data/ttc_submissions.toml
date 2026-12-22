@@ -6125,3 +6125,58 @@ bids = []
 awards = [
   ["Publicis Canada Inc.", "$1,524,993", "PU396655 increase"],
 ]
+
+# S85-42, reviewed December 22, 2026. Page 8 shows issue dates and the
+# February approval dates in parentheses. See docs/research/issue-382-ttc.md.
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/July-14/13_BY_Capacity_Improvements_PAA.PDF?rev=21cc9ecca456465782536a8dbcd0d4ad&hash=88BC468A4AD23995CF62CBBFC69CC74B", "59593e88563b98ecc702552cfdbb89dddbd6e23e1bc5f6dd2984ed16bbc9413a", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/July-14/Decision/2066_13_Bloor-Yonge_Station_-Capacity_-Improvements_-Project_Procurement.pdf?rev=7620907286a141b5a564764f79f3ff02&hash=75014021D9E869827ED629EF6705827F", "0d5e7e09646e3bd8bb80c06afa5eb7fb982ad8be12cc94db52b25b0e534dda01", "ttc_archive_decision"]
+related = [
+    ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/February_25/Reports/5_Bloor_Yonge_Capacity_Improvements_Procurement_Amendment_Au.pdf?rev=fb498802173745858c71ec71985792ef&hash=467A8CBC7B7D7129EABCBB3B113853AD", "dd52651a8a8dc39efc28e37360a93ef037f15184b4152ee77ad6e3a2880c20eb", "ttc_archive_report"],
+    ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/February_25/Reports/Decisions/5_Bloor_Yonge_Station_Capacity_Improvements_Procurement_Amen.pdf?rev=e81653843eb4476ea4364c36a7417d1a&hash=00226CB6D0830E5DFB9800E6284048DA", "61f0cfa0f0df27800972537948a07c67354d92cfbb4ef2134c67a223e6d22914", "ttc_archive_decision"],
+    ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/October_22/Reports/3_Bloor_Yonge_Capacity_Improvements_Early_Works_Property_Acq.pdf?rev=a3a36f24aa674bb09fd550c019385a0e&hash=36C58E344DE5F49D2E287477DD13682F", "6fcced810062eb991be853fb82ed3901ea237483d08c4ade161aca153010dc3e", "ttc_archive_report"],
+]
+date = "2022-07-14"
+review = "8f9e9e198aaf24af191be0a9aadc0f11a80c46429cfb9d006f4e69c7c3c414a4"
+
+[reports.capacity]
+history = [
+    ["Original contract", "$4,000,000.00", "2016-04-15"],
+    ["Amendment 6", "$1,700,000.00", "2020-01-31"],
+    ["Amendment 7", "$12,000,000.00", "2020-02-25"],
+    ["Amendment 9", "$1,996,700.26", "2022-02-15"],
+]
+# Page 2 conflicts with Attachment 2. Only the latter reconciles with both limits.
+prior_limit = "$19,696,700.26"
+final_limit = "$23,696,700.26"
+# Staff report, decision and three related records, in order.
+evidence = [
+    [
+        [2, "An amendment of $1,996,799.26 was approved on February 15, 2022"],
+        [2, "The current contract value is $19,696,700.26"],
+        [8, "Attachment 2 – Contract S85-42 Amendments Summary"],
+        [8, "0 $4,000,000.00 April 15/16"],
+        [8, "6 $1,700,000.00 Jan 31/20"],
+        [8, "7 $12,000,000.00 Mar 3/20"],
+        [8, "9 $1,996,700.26 Feb 18/22 design to 60%. (ECRC approval Feb 15/22)"],
+    ],
+    [
+        [1, "July 14, 2022, adopted the following"],
+        [1, "AECOM Canada Ltd. under Contract No. S85-42"],
+        [1, "increase the upset limit amount by $4,000,000"],
+        [1, "total upset limit amount of $23,696,700.26"],
+    ],
+    [[2, "Contract S85-42 Bloor-Yonge Station Capacity Enhancement was awarded to AECOM Canada Ltd. on April 15, 2016 for the upset limit amount of $4,000,000."]],
+    [
+        [1, "February 25, 2020, adopted the following"],
+        [1, "to AECOM for Contract S85-42"],
+        [1, "increasing the upset limit amount by $12,000,000, bringing the total upset limit amount to $17,700,000"],
+    ],
+    [[4, "On April 15, 2016, Contract S85-42 Bloor-Yonge Station Capacity Enhancement was awarded to AECOM Canada Ltd. for the upset limit amount of $4 million."]],
+]
+
+[[reports.calls]]
+reference = "S85-42"
+title = "Bloor-Yonge Station Capacity Enhancement"
+bids = []
+awards = [["AECOM Canada Ltd.", "$4,000,000", "July 2022 increase"]]

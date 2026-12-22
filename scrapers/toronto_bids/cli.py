@@ -352,7 +352,7 @@ def _reviewed_collections():
     from toronto_bids.linking import archived_calls, ep_city
     from toronto_bids.sources import (
         ttc_authorizations, ttc_changes, ttc_confirmations, ttc_direct, ttc_expenditures, ttc_review, ttc_schedules,
-        ttc_submissions,
+        ttc_stages, ttc_submissions,
         tchc_awards, tchc_consulting, tchc_pac, tchc_votes, tshc_review,
         ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
         bonfire_publishers, city_panel, city_prices, city_submissions, createto_history, createto_review,
@@ -389,6 +389,7 @@ def _reviewed_collections():
         "ttc-changes": ("toronto-transit-commission", ttc_changes.import_history),
         "ttc-direct": ("toronto-transit-commission", ttc_direct.import_history),
         "ttc-submissions": ("toronto-transit-commission", ttc_submissions.import_history),
+        "ttc-stages": ("toronto-transit-commission", ttc_stages.import_history),
         "ttc-schedules": ("toronto-transit-commission", ttc_schedules.import_history),
         "ttc-expenditures": ("toronto-transit-commission", ttc_expenditures.import_history),
         "ttc-authorizations": ("toronto-transit-commission", ttc_authorizations.import_history),
