@@ -26,7 +26,9 @@ def _proposal_lines(item, role):
         elif role == "ttc_archive_decision":
             parts.append((1, motion))
         else:
-            parts.extend([(page, station + " Station"), (1 if i < 5 else 2, motion),
+            parts.extend([(page - 1, station + " Station"), (page, station + " Station"),
+                          (page, ": " + ("FLORAE" if station == "Chester" else art)),
+                          (1 if i < 5 else 2, motion),
                           (2, amount + " for " + station.replace("Sherbourne", "Sherboune"))])
     return parts
 
@@ -160,6 +162,8 @@ def test_changed_listing_stops_without_partial_additions(conn, archive, tmp_path
     ("P25–PA–17749", "Other"), (None, "P25PA17749_REPOST"), (None, "R11‑PN‑16771"),
     ("R25PX15740", "Other"), (None, "request for pre-qualification -- SAP System integrator services Wave 1"),
     (None, "P25PA17750 - WEBSITE DESIGN & HOSTING"),
+    (None, "P25-PA-17750 - WEBSITE DESIGN & HOSTING"),
+    (None, "REQUEST FOR PREQUALIFICATION -- SAP SYSTEM INTEGRATOR SERVICES WAVE 1"),
 ])
 def test_unresolved_competition_prevents_the_whole_import(conn, archive, tmp_path, ref, title):
     buyer, _ = archive
@@ -392,3 +396,32 @@ def test_delegation_and_pricing_changes_are_not_confirmation(conn, tmp_path, arc
     with pytest.raises(ValueError):
         stages.import_history(conn, tmp_path)
     assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchall()
+
+
+@pytest.mark.parametrize("problem", ["aggregate", "undated", "fragment", "spelling", "voted", "shifted", "two_changes"])
+def test_reject_a_moved_approval_or_repeated_limit(conn, archive, tmp_path, problem):
+    buyer, records = archive
+    art = records["R11PL16767"]
+    motion = art["related"][0][0]
+    if problem == "shifted":
+        art["concepts"][0][1] = 12
+        art["review"] = ttc_confirmations.fingerprint(art, [])
+    elif problem == "two_changes":
+        item = records["P03PL14789"]
+        item["awards"][1][1] = "$350,000.00"
+        item["review"] = ttc_confirmations.fingerprint(item, [])
+    else:
+        website = records["P25PA17749"]["staff"][0] + "#page=2"
+        possible = next(item["possible_notice"][1] for item in records.values() if "possible_notice" in item)
+        row = {
+            "aggregate": AgencyAward(buyer, motion, "Artist team", "$1,155,990", report_url=motion, source="other"),
+            "undated": AgencyAward(buyer, "Chester", "Katherine Harvey", "$211,310", report_url=motion, source="other"),
+            "fragment": AgencyAward(buyer, website, "FCV Interactive", report_url=website, source="other"),
+            "spelling": AgencyAward(buyer, possible, "DriverCheck Inc.", "$3,710,000", source="merx"),
+            "voted": AgencyAward(buyer, "other", "DriverCheck Inc.", "$1,699,000",
+                                 award_date="2024-06-20", source="ttc_board"),
+        }[problem]
+        db.upsert_row(conn, row, overwrite=False)
+    with pytest.raises(ValueError):
+        stages.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT * FROM agency_solicitation").fetchall()

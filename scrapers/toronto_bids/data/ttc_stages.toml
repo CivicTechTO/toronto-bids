@@ -23,7 +23,7 @@ posted = "2014-06-03"
 notice = ["879705061", "P03PL14789 - PROVISION OF LAB COLLECTION & THIRD PARTY ADMINISTRATOR SERVICES FOR FITNESS FOR DUTY P", "2014-07-31"]
 staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/January-18/8_Provision_of_Lab_Collection_and_Third_Party_Administration.pdf?rev=f232da9aacf94755a95322e2b2e084eb&hash=50C9F50140B80FF7409EC2AD1C1DD6C4", "09975ea1d53bbd9d7aed46c0604310809c2edb5c766f08dbf06ffc3b291f8947", "ttc_board"]
 evidence = [
-    [[4, "June 3, 2014 a Request for Bids"], [4, "awarded to DriverCheck Inc. on September 15, 2014"], [4, "upset limit of $1,154,000."], [4, "February 3, 2017 the first amendment"], [4, "$557,874.00"], [4, "fourth amendment was issued on December 1, 2017"], [5, "fourth amendment also added $350,000.00"], [5, "$2,061.874.00"]],
+    [[4, "June 3, 2014 a Request for Bids"], [4, "awarded to DriverCheck Inc. on September 15, 2014"], [4, "upset limit of $1,154,000."], [4, "February 3, 2017 the first amendment"], [4, "increase the upset limit by $557,874.00"], [4, "fourth amendment was issued on December 1, 2017"], [5, "fourth amendment also added $350,000.00"], [5, "$2,061.874.00"]],
 ]
 awards = [
     ["DriverCheck Inc.", "$1,154,000", "2014-09-15", "Original contract"],
@@ -31,7 +31,7 @@ awards = [
     ["DriverCheck Inc.", "$350,000.00", "2017-12-01", "Amendment 4"],
 ]
 shared = ["staff"]
-review = "86afab42fd1178d80e0fe84432d9b7c398967b7e96d2622aa043d647b140c169"
+review = "9b189dd91301c5ce3081b15aa55f347f934716618ce55cec283d83663de28fc5"
 
 [[reports]]
 reference = "P25PB16834"

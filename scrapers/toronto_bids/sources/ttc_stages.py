@@ -44,8 +44,14 @@ def _notice_key(value):
 
 def _scope(title):
     # Only for detecting alternatives. Positive matches require exact titles.
-    title = re.sub(r"^[A-Z]\d{2}[A-Z]{2}\d{5}\b", "", title or "", flags=re.I)
-    return " ".join(re.findall("[a-z0-9]+", title.lower()))
+    compact = re.sub("[^a-z0-9]", "", (title or "").lower())
+    return re.sub(r"^[a-z]\d{2}[a-z]{2}\d{5}", "", compact)
+
+
+def _supplier(name):
+    # Both forms appear in TTC decisions. Only compare them for conflicts.
+    key = supplier_key(name)
+    return "drivercheck inc" if key == "driver check inc" else key
 
 
 def _check_conflicts(conn, buyer, review, groups):
@@ -54,9 +60,13 @@ def _check_conflicts(conn, buyer, review, groups):
     papers = {}
     for item in review:
         staff = item["staff"][0]
-        papers[staff] = {item["reference"], *(staff if k == "staff" else k for k in item.get("shared", []))}
+        shared = {staff if k == "staff" else k for k in item.get("shared", [])}
+        papers[_notice_key(staff)] = {item["reference"], *shared}
+        for url, _, kind in item.get("related", []):
+            if kind in {"ttc_archive_decision", "ttc_archive_minutes"}:
+                papers[_notice_key(url)] = set()
     events = {
-        (row.award_date, row.award_amount_numeric, supplier_key(row.supplier_name_raw)): row.native_ref
+        (row.award_date, row.award_amount_numeric, _supplier(row.supplier_name_raw)): row.native_ref
         for row in groups["agency_award"] if row.award_date and row.award_amount_numeric is not None
     }
     for table, columns in (("agency_solicitation", "portal_url"), ("agency_bid", "report_url"),
@@ -66,14 +76,15 @@ def _check_conflicts(conn, buyer, review, groups):
         ):
             if key in refs:
                 continue  # import_agency_rows compares every field.
-            if (ttc_identifiers(key) & refs or any(_notice_key(url) in notices for url in [key, *sources])
-                    or any(url in papers and key not in papers[url] for url in sources)):
+            urls = {_notice_key(value) for value in [key, *sources]}
+            if (ttc_identifiers(key) & refs or urls.intersection(notices)
+                    or any(key not in papers[url] for url in urls.intersection(papers))):
                 raise ValueError(f"Conflicting TTC stage in {table} under {key}")
     for key, day, amount, name in conn.execute("""
         SELECT native_ref,award_date,award_amount_numeric,supplier_name_raw
         FROM agency_award WHERE buyer_id=? AND award_date IS NOT NULL AND award_amount_numeric IS NOT NULL
     """, (buyer,)):
-        original = events.get((day, amount, supplier_key(name)))
+        original = events.get((day, amount, _supplier(name)))
         if original and original != key:
             raise ValueError(f"Possible duplicate TTC approval for {original}")
 
@@ -114,7 +125,7 @@ def _earlier_awards(buyer, item, proof):
         (supplier, base, day, _), first, fourth = awards
         required = [
             f"awarded to {supplier} on {_day(day)}", f"upset limit of {base}.",
-            f"{_day(first[2])} the first amendment", first[1],
+            f"{_day(first[2])} the first amendment", f"increase the upset limit by {first[1]} ",
             f"fourth amendment was issued on {_day(fourth[2])}", f"fourth amendment also added {fourth[1]}",
             "$2,061.874.00",
         ]
@@ -125,11 +136,14 @@ def _earlier_awards(buyer, item, proof):
         (supplier, amount, day, lot), = awards
         if ref != "P25PA17749" or f"The contract was awarded to {supplier}" not in proof or amount or day or lot:
             raise ValueError(f"Unverified TTC award for {ref}")
-    return [
+    rows = [
         AgencyAward(buyer, ref, name, amount or None, award_date=day or None, lot=lot or None,
                     report_url=item["staff"][0], source=SOURCE)
         for name, amount, day, lot in awards
     ]
+    if ref == "P03PL14789" and sum(r.award_amount_numeric or 0 for r in rows) != 2_061_874:
+        raise ValueError(f"Inconsistent TTC limits for {ref}")
+    return rows
 
 
 def _responses(buyer, item, proof):
@@ -190,6 +204,8 @@ def _station_contracts(conn, buyer, item, proof, groups):
         access = "Easier Access and Second Exit" if station == "Woodbine" else "Easier Access"
         motion = f"{station} Station {access}: “{concept}” by {artist}"
         ttc_submissions._passage(conn, report, (page, station + " Station"))
+        heading = "FLORAE" if station == "Chester" else concept
+        ttc_submissions._passage(conn, report, (page, ": " + heading))
         ttc_submissions._passage(conn, report, (2 if station in {"Wilson", "Woodbine"} else 1, motion))
         ttc_submissions._passage(conn, vote, (1, motion))
         ttc_submissions._passage(conn, minutes, (7 if station in {"St. Patrick", "Wilson", "Woodbine"} else 6, motion))
@@ -220,7 +236,7 @@ def _testing_contract(conn, buyer, item, proof, groups):
         WHERE buyer_id=? AND native_ref<>?
     """, (buyer, staff)):
         if (code in ttc_identifiers(ref) or portal in {_notice_key(ref), _notice_key(report_url)}):
-            if supplier_key(name) == supplier_key(supplier):
+            if _supplier(name) == _supplier(supplier):
                 raise ValueError(f"Possible duplicate TTC result for {code}")
     start, first, increase, second = item["funded"]
     if (role != "ttc_archive_document" or vote_kind != "ttc_archive_decision" or staff != item["reference"]
