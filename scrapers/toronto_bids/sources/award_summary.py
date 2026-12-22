@@ -22,6 +22,62 @@ _AWARDED_FILTER = (
 )
 _PAGE = 500
 
+# Page 1 of both forms declares six bids. The sixth price is printed in a
+# separate row with an empty name and number. Only the first has an asterisk.
+_UNNAMED_ROWS = {
+    "5634455529": (
+        "L_-F9nonWcH2w_3zQBSXcg", "57432f6c2cb4062e0e5e0d00263a3fbc6ed387896b76c03f8cb238ee346f77f6",
+        [
+            ("7850891 Canada Inc.o/a Egnatia Paving", "$3,899,759.50"),
+            ("Joe Pace and Sons Contracting Inc.", "$4,657,588.25"),
+            ("Civicon Corporation", "$4,955,837.13"),
+            ("Kingsgate Restoration Inc.", "$4,170,201.92"),
+            ("Martinway Contracting Ltd.", "$3,300,168.00"),
+        ],
+        "$5,283,340.00", "non_compliant",
+    ),
+    "5796093805": (
+        "dIk6BF9K-5zcw2DF-SM9UQ", "140046694e618799b480ae35a0cd6b538055f1aa06da335e5ac6b0f9018318b6",
+        [
+            ("ACHIEVA HEALTH", "$941,500.00"),
+            ("Novo Healthnet Limited", "$1,022,000.00"),
+            ("LIFEMARK HEALTH CORP.", "$1,283,625.00"),
+            ("Augury Healthcare Inc.", "$1,557,500.00"),
+            ("EMPOWER PEOPLE TALENT INC.", "$1,575,000.00"),
+        ],
+        "$1,618,575.00", "not_stated",
+    ),
+}
+
+
+def review_unnamed_bids(row, contracts):
+    """Keep priced blank cells in memory, preserving the raw extraction and count flags."""
+    from toronto_bids.extract import UNNAMED_BIDDER
+
+    if len(contracts) != 1:
+        return
+    contract = contracts[0]
+    bids = contract.get("bids", [])
+    if row["document_number"] == "5802358727":
+        # The response describes the sixth row as unnamed. Keep ordinal
+        # labels from other forms and lots distinct even at equal prices.
+        if (row["url"] == _UPLOAD + "hu9OosqEOlRClP0ZtmBteA"
+                and row["sha256"] == "d900c69d02dc26ef01e57469373a34751353bdafa9bd7f847e8db3cf721f4e07"
+                and contract.get("declared_submissions") == len(bids) == 7
+                and bids[5]["supplier_name"] == "Unknown (row 6 supplier name not shown)"
+                and bids[5].get("amount_raw") == "$5,179,037.27"):
+            bids[5]["supplier_name"] = UNNAMED_BIDDER
+        return
+
+    review = _UNNAMED_ROWS.get(row["document_number"])
+    if not review or contract.get("declared_submissions") != 6:
+        return
+    upload, digest, entries, amount, status = review
+    if (row["url"] == _UPLOAD + upload and row["sha256"] == digest
+            and [(b["supplier_name"], b.get("amount_raw")) for b in bids] == entries):
+        bids.append({"supplier_name": UNNAMED_BIDDER, "amount_raw": amount, "amount_basis": "plus_HST",
+                     "price_header": "Bid Price (Excluding HST)", "status": status})
+
 
 def fetch_awarded_records(http, log=lambda _m: None) -> list:
     """Page through awarded-contract records from the OData API."""
