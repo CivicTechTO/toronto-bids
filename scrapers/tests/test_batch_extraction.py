@@ -78,6 +78,7 @@ class API:
 
 @pytest.fixture
 def setup(tmp_path, monkeypatch):
+    monkeypatch.setenv('TB_LLM_PROVIDER', 'anthropic')
     monkeypatch.setattr('toronto_bids.config.DATA_DIR', tmp_path)
     monkeypatch.delenv('TB_CLAUDE_MODEL', raising=False)
     monkeypatch.delenv('TB_CLAUDE_EFFORT', raising=False)

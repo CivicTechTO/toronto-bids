@@ -1,5 +1,5 @@
 [Unit]
-Description=Collect toronto-bids Claude batches and publish completed extraction
+Description=Collect toronto-bids extraction batches and publish completed extraction
 After=network-online.target
 Wants=network-online.target
 
