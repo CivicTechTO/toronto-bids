@@ -61,7 +61,15 @@ def reviewed_links(source):
         # A report with conflicting identifiers also requires the issue date.
         link.setdefault("portal_posted_date", None)
         link.setdefault("posted_date", None)
-        if (link["portal_posted_date"] or "")[:10] != (link["posted_date"] or ""):
+        if link.setdefault("notice_dates_only", False):
+            # A later register or cancellation can identify the original by its
+            # exact procurement number while giving no precise Board dates.
+            if (source != "ttc_board" or link.get("portal_ref") != link["native_ref"]
+                    or _TTC_NUMBER.findall(link["portal_title"]) != [link["native_ref"]]
+                    or link["posted_date"] or not link["portal_posted_date"]
+                    or not link.get("missing_board_date") or link.get("confirmation_url")):
+                raise ValueError(f"Invalid TTC notice dates for {link['native_ref']}")
+        elif (link["portal_posted_date"] or "")[:10] != (link["posted_date"] or ""):
             raise ValueError(f"Conflicting posting dates for {link['native_ref']}")
         # The FM 2023-04 report gives both an issue date and an earlier
         # posting date. Keep the notice pinned to the issue date in either case.
@@ -159,6 +167,7 @@ def apply_reviewed_links(conn, buyer_id, source):
         """UPDATE agency_solicitation SET portal_url=:portal_url
            WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
              AND title IN (:title, :alternate_title) AND closing_date IS :board_date AND portal_url IS NULL
+             AND (:notice_dates_only=0 OR posted_date IS NULL)
              AND ((:confirmation_url IS NULL
                    AND (:posted_date IS NULL OR posted_date IN (:posted_date, :alternate_posted_date)))
                   OR (:confirmation_url IS NOT NULL AND posted_date IS NULL AND EXISTS (

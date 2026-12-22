@@ -5,6 +5,7 @@ import datetime
 import hashlib
 from importlib import resources
 from pathlib import Path
+import re
 import tomllib
 
 from toronto_bids.amount import parse_agency_amount
@@ -78,6 +79,7 @@ def _check_references(conn, buyer, review):
         for item in review for call in item["calls"]
     }
     staff = {url for url, _ in expected}
+    replacements = set()
     for item in review:
         url, _, kind = item["staff"]
         if "reissued_as" in item:
@@ -85,21 +87,32 @@ def _check_references(conn, buyer, review):
             call, = item["calls"]
             later = item["reissued_as"]
             passage = _passage(conn, item["staff"], item["cancellation"])
+            if "original_round" in item:
+                # The fairness monitor identifies both calls. The staff report
+                # supplies the cancellation and number of original bids.
+                if "only receiving one bid" not in passage or "decided to cancel" not in passage:
+                    raise ValueError("Missing TTC cancellation and submission count")
+                passage = _passage(conn, item["staff"], item["original_round"])
+                ended = "did not result in a Contract Award" in passage
+                replacements.add((url, later))
+            else:
+                ended = "cancelled" in passage
             if (kind != "ttc_board" or not call.get("cancelled") or later == call["reference"]
-                    or call["reference"] not in passage or later not in passage or "cancelled" not in passage
+                    or call["reference"] not in passage or later not in passage or not ended
                     or ttc_confirmations.fingerprint(item, []) != item["review"]):
                 raise ValueError(f"Unverified TTC cancellation at {url}")
             expected.add((url, later))
         elif kind not in {"ttc_archive_report", "ttc_archive_document"}:
             raise ValueError(f"Unexpected TTC report type at {url}")
-    # A later report documents both earlier staff approvals on this same medical contract.
-    histories = {item["staff"][0] for item in review if "medical" in item}
+    # Use the report itself as the approval source only for documented actions.
+    histories = {item["staff"][0] for item in review if "medical" in item or item.get("recess")}
     for url, ref, outcome in conn.execute("""
         SELECT report_url, native_ref, 0 FROM agency_bid WHERE buyer_id=?
         UNION ALL SELECT staff_report_url, native_ref, 0 FROM agency_award WHERE buyer_id=?
         UNION ALL SELECT report_url, native_ref, 1 FROM agency_award WHERE buyer_id=?
     """, (buyer, buyer, buyer)):
-        if url in staff and ((url, ref) not in expected or outcome and url not in histories):
+        if url in staff and ((url, ref) not in expected
+                             or outcome and url not in histories and (url, ref) not in replacements):
             raise ValueError(f"Conflicting use of TTC report {url}")
 
 
@@ -691,6 +704,50 @@ def _tunnel_increases(conn, buyer, item):
     return rows
 
 
+def _recess_approvals(conn, item):
+    """Check the signed-off amounts, including the four increases in Appendix 2."""
+    url, _, kind = item["staff"]
+    text, = conn.execute("SELECT text FROM background_pdf WHERE url=?", (url,)).fetchone()
+    pages = (text or "").split("\f")
+    if (kind != "ttc_archive_report" or ttc_confirmations.fingerprint(item, []) != item["review"]
+            or len(pages) < 8 or "approved by the Chief Executive Officer" not in " ".join(pages[4].split())
+            or "Summary of Contract Awards" not in pages[6] or "Summary of Contract Amendments" not in pages[7]):
+        raise ValueError("Unverified TTC recess approvals")
+    for call in item["calls"]:
+        page, start, end = call["lines"]
+        lines = pages[page - 1].splitlines()[start - 1:end]
+        row = " ".join(" ".join(lines).split()).replace("$ ", "$")
+        total = call["total"]
+        day = datetime.date.fromisoformat(call["approved"]).strftime("%B %d, %Y")
+        # The first dollar column holds the approval. Later columns include
+        # revised totals or annual spending, neither of which is another award.
+        if (call["reference"] not in row.split() or day not in row
+                or re.findall(r"\$[0-9,]+(?:\.\d{2})?", row)[:1] != [total]
+                or round(sum(parse_agency_amount(a[1]) for a in call["awards"]), 2) != parse_agency_amount(total)
+                or bool(call["bids"]) != ("only compliant bid received" in row)):
+            raise ValueError(f"Changed TTC approval for {call['reference']}")
+        for name, amount, *lot in call["awards"]:
+            # The supplier column can wrap across other columns on the next line.
+            if (not re.search(".*?".join(map(re.escape, name.split())), row)
+                    or amount not in row or (page == 8 and lot[0].split()[0] not in row)):
+                raise ValueError(f"Changed TTC allocation to {name}")
+
+
+def _qualification_bids(conn, buyer, item, call):
+    proof = item["qualification"]
+    evidence = _passage(conn, item["staff"], proof["evidence"])
+    names = proof["names"]
+    ref = call["reference"]
+    if (f"(RFSQ) No. {ref} on June 30, 2022" not in evidence
+            or "six responses" not in evidence or "considered pre-qualified" not in evidence
+            or evidence.split(" • ")[1:] != names or len(set(names)) != 4
+            or any(name not in names for name, _ in call["bids"])):
+        raise ValueError(f"Changed TTC qualification round for {ref}")
+    return [AgencyBid(buyer, ref, name, source=SOURCE, report_url=item["staff"][0], status="not_stated",
+                      result_stage="Prequalification passed", lot="RFSQ issued June 30, 2022")
+            for name in names]
+
+
 def _award_source(conn, item, call):
     decision, approval_sha, role = item["decision"]
     if "earlier_contract" in call:
@@ -747,6 +804,8 @@ def import_history(conn, data_dir):
     for item in review:
         staff = item["staff"][0]
         bidding = staff
+        if item.get("recess"):
+            _recess_approvals(conn, item)
         if "tunnel_changes" in item:
             groups["agency_award"].extend(_tunnel_increases(conn, buyer, item))
         if "refurbishment" in item:
@@ -772,13 +831,14 @@ def import_history(conn, data_dir):
                 if status == "cancelled":
                     raise ValueError(f"Cancelled TTC tender with an award for {ref}")
                 status = "awarded"
-                decision, date = _award_source(conn, item, call)
+                decision, date = (staff, call["approved"]) if item.get("recess") else _award_source(conn, item, call)
                 if "prior" in call:
                     groups["agency_award"].append(_prior_award(conn, buyer, item, call))
                 for name, amount, *lot in awards:
                     groups["agency_award"].append(AgencyAward(
                         buyer, ref, name, amount or None, award_date=date, report_url=decision,
-                        source=SOURCE, staff_report_url=staff, lot=lot[0] if lot else None,
+                        source=SOURCE, staff_report_url=None if item.get("recess") else staff,
+                        lot=lot[0] if lot else None,
                     ))
             close = call.get("closing_date")
             notice, previous, previous_close = held.get(ref, (None, status, close))
@@ -798,6 +858,8 @@ def import_history(conn, data_dir):
                 bids.append(_propulsion(conn, buyer, root, item))
             if "completion" in item:
                 bids.extend(_completion_bids(conn, buyer, item))
+            if "qualification" in item:
+                bids.extend(_qualification_bids(conn, buyer, item, call))
             if "schedule" in call:
                 bids, changes = ttc_schedules.supplemental_prices(conn, bids, call["schedule"])
                 price_changes.extend(changes)

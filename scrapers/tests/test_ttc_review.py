@@ -94,7 +94,9 @@ def test_archived_merx_links_require_the_reviewed_dates_and_documents(conn):
     buyer = conn.execute("SELECT id FROM buyer WHERE slug='toronto-transit-commission'").fetchone()[0]
     # The SAP advisor has no Board dates and requires two award reports.
     # test_exact_sap_proposal_number exercises that separate case.
-    review = [r for r in reviewed_links("ttc_board") if not r["confirmation_url"]]
+    # Four exact purchase numbers with notice dates only have their own
+    # source and conflict checks in test_ttc_printed_references.
+    review = [r for r in reviewed_links("ttc_board") if not r["confirmation_url"] and not r["notice_dates_only"]]
     assert len(review) == 76
     assert all(link["posted_date"] == link["portal_posted_date"][:10] for link in review)
     assert not {"S45-8", "A11-5", "A13-11", "P34PE19792"} & {link["native_ref"] for link in review}
