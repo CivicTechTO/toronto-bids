@@ -29,7 +29,7 @@ def _public_usage(usage):
     return result
 
 
-def _recorded_batch(trial):
+def _recorded_batch(trial, seen):
     """Check the original creation and retrieval receipts before projecting the results."""
     sub = trial['submission']
     status, source = sub['last_status'], sub['input_file_id']
@@ -42,6 +42,15 @@ def _recorded_batch(trial):
     if (status.get('error_file_id') or set(files) != {openai_responses.file_id(status.get('output_file_id'))}
             or source in files):
         raise ValueError('Unexpected result files for a successful batch')
+    counts = status.get('request_counts')
+    total = len(trial['attempts'])
+    if not isinstance(counts, dict) or any(type(counts.get(k)) is not int or counts[k] != value
+                                           for k, value in (('total', total), ('completed', total), ('failed', 0))):
+        raise ValueError('Terminal batch counts differ from the trial')
+    identifiers = {sub['id'], sub['remote_id'], source, status['output_file_id']}
+    if len(identifiers) != 4 or not seen.isdisjoint(identifiers):
+        raise ValueError('Reused OpenAI submission, batch or file identity')
+    seen.update(identifiers)
     expected = {identity([sub['id'], doc]): a for doc, a in trial['attempts'].items()}
     rows = openai_responses.results(files, expected)
     for key, a in expected.items():
@@ -61,13 +70,13 @@ def public_receipts(root):
     summary = summarize_candidate_campaign(root)
     if summary['unique_response_ids'] != manifest['planned_requests']:
         raise ValueError('Cannot publish incomplete trials as final receipts')
-    rows = []
+    rows, seen = [], set()
     for path in manifest['run_paths']:
-        trial = json.loads((root / path).read_text())
+        trial = openai_responses.decode_json((root / path).read_bytes())
         if trial.get('provider') != 'openai':
             raise ValueError('Trial provider differs from campaign')
         if trial['mode'] == 'batch':
-            _recorded_batch(trial)
+            _recorded_batch(trial, seen)
         for doc, a in trial['attempts'].items():
             if a.get('dispatch') != 'received' or a.get('state') != 'success':
                 raise ValueError('Unverified attempt in completed run')
@@ -79,16 +88,17 @@ def public_receipts(root):
                 document_sha256=p['document_sha256'], text_sha256=p['text_sha256'],
                 request_sha256=p['request_sha256'], response_sha256=p['response_sha256'],
                 response_id_sha256=digest(raw['id'].encode()), service_tier=raw['service_tier'],
-                model=raw['model'], status=raw['status'], usage=_public_usage(raw['usage']),
+                model=raw['model'], effort=raw['reasoning']['effort'],
+                status=raw['status'], usage=_public_usage(raw['usage']),
                 charged_microdollars=a['charged_microdollars'], text=output['content'][0]['text'],
             ))
     return {**{k: manifest[k] for k in ('id', 'provider', 'model', 'effort', 'prompt_version', 'schema_sha256',
-                                      'cohort_sha256', 'planned_requests')}, 'responses': rows}
+                                      'cohort_sha256', 'planned_requests')}, 'responses_sha256': identity(rows), 'responses': rows}
 
 
 def _restore(row, attempt, document, trial):
     p = attempt['provenance']
-    expected = dict(document=document, mode=trial['mode'], repeat=trial['repeat'], model=p['model'],
+    expected = dict(document=document, mode=trial['mode'], repeat=trial['repeat'], model=p['model'], effort=p['effort'],
                     **{k: p[k] for k in ('text_sha256', 'document_sha256', 'request_sha256')})
     if any(row.get(k) != v for k, v in expected.items()):
         raise ValueError('Response does not match the frozen request or run')
@@ -97,10 +107,10 @@ def _restore(row, attempt, document, trial):
     # Reconstruct just the validated envelope needed for the scorer. The original
     # provider IDs, private reasoning blocks and account fields stay local.
     raw = dict(id=row['response_id_sha256'], model=row['model'], service_tier=row['service_tier'],
-               status=row['status'], usage=row['usage'], output=[
+               reasoning={'effort': row['effort']}, status=row['status'], usage=row['usage'], output=[
                    dict(type='message', role='assistant', status='completed',
                         content=[dict(type='output_text', text=row['text'])])])
-    result = openai_responses.parse_response(raw, schema=CANDIDATE_SCHEMA)
+    result = openai_responses.parse_response(raw, schema=CANDIDATE_SCHEMA, effort=p['effort'])
     charge = openai_responses.charge(raw, batch=trial['mode'] == 'batch')
     if identity(result) != row['response_sha256'] or charge != row['charged_microdollars']:
         raise ValueError('Extraction or charge differs from the public receipt')
@@ -112,6 +122,8 @@ def _restore(row, attempt, document, trial):
 def replay(cohort_path, receipts):
     """Rebuild every request from its source and recompute all scores and charges."""
     cohort_path = Path(cohort_path)
+    if receipts.get('responses_sha256') != identity(receipts['responses']):
+        raise ValueError('Response receipt digest mismatch')
     if digest(cohort_path.read_bytes()) != receipts['cohort_sha256']:
         raise ValueError('Different qualification cohort')
     cohort = load_cohort(cohort_path)
@@ -150,7 +162,7 @@ def main(argv=None):
     parser.add_argument('cohort', type=Path)
     parser.add_argument('receipts', type=Path)
     args = parser.parse_args(argv)
-    summary, report = replay(args.cohort, json.loads(args.receipts.read_text()))
+    summary, report = replay(args.cohort, openai_responses.decode_json(args.receipts.read_bytes()))
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0
 

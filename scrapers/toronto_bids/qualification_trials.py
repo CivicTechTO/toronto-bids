@@ -5,11 +5,13 @@ file commits request/reservation identity before sending. Ambiguous attempts are
 never automatically resent; raw responses and failed attempts remain inspectable.
 """
 
+from contextlib import closing
 from datetime import datetime, timezone
 import fcntl
 from functools import wraps
 import json
 from pathlib import Path
+import sqlite3
 import uuid
 
 import httpx
@@ -22,9 +24,33 @@ from toronto_bids.qualification import digest, identity, load_cohort, request_pr
 
 
 API = 'https://api.anthropic.com/v1/messages'
+_PROFILE_FIELDS = ('provider', 'model', 'effort', 'prompt_version', 'schema_sha256')
 
 
-class CampaignBudget(UsageBudget):
+class _ExistingLedger(UsageBudget):
+    """Qualification must never initialize a fresh ledger in the target file."""
+
+    def _connect(self):
+        try:
+            conn = sqlite3.connect(self.path.resolve().as_uri() + '?mode=rw', uri=True, timeout=30)
+        except sqlite3.Error as exc:
+            raise ValueError('Cannot open the existing spending ledger') from exc
+        try:
+            schema = conn.execute('PRAGMA table_info(request)').fetchall()
+            fields = [(r[1], r[2], r[5]) for r in schema]
+            if fields == [
+                ('id', 'INTEGER', 1), ('created_at', 'TEXT', 0), ('month', 'TEXT', 0),
+                ('model', 'TEXT', 0), ('charged_microdollars', 'INTEGER', 0),
+                ('status', 'TEXT', 0), ('usage_json', 'TEXT', 0),
+            ]:
+                return conn
+        except sqlite3.Error:
+            pass
+        conn.close()
+        raise ValueError('Expected the shared operational spending ledger')
+
+
+class CampaignBudget(_ExistingLedger):
     """Charge one trial campaign against both its own cap and the shared monthly cap."""
 
     def __init__(self, path, monthly_usd, campaign, campaign_usd):
@@ -34,22 +60,45 @@ class CampaignBudget(UsageBudget):
         self.campaign = campaign
         self.cap = microdollars(campaign_usd)
 
-    def reserve(self, model, allowance, *, conn=None):
-        if conn is None:
-            # The shared ledger calls back with BEGIN IMMEDIATE held.
-            return super().reserve(model, allowance)
-        conn.execute("""CREATE TABLE IF NOT EXISTS qualification_reservation (
-            request_id INTEGER PRIMARY KEY REFERENCES request(id), campaign TEXT NOT NULL
-        )""")
-        spent = conn.execute("""
-            SELECT coalesce(sum(charged_microdollars), 0) FROM request r
-            JOIN qualification_reservation q ON r.id=q.request_id WHERE q.campaign=?
-        """, (self.campaign,)).fetchone()[0]
-        if spent + allowance > self.cap:
-            raise BudgetExceeded('Qualification campaign budget would be exceeded')
-        key = super().reserve(model, allowance, conn=conn)
-        conn.execute('INSERT INTO qualification_reservation VALUES (?,?)', (key, self.campaign))
-        return key
+    def _attempt(self, trial, document):
+        if trial['campaign'] != self.campaign:
+            raise ValueError('Wrong qualification campaign')
+        return identity([self.campaign, trial['id'], document])
+
+    def reserve(self, model, allowance, *, trial, document):
+        attempt = self._attempt(trial, document)
+        with closing(self._connect()) as conn, conn:
+            conn.execute('BEGIN IMMEDIATE')
+            conn.execute("""CREATE TABLE IF NOT EXISTS qualification_reservation (
+                request_id INTEGER PRIMARY KEY REFERENCES request(id), campaign TEXT NOT NULL, attempt TEXT
+            )""")
+            # Earlier reservations still count towards the cap. Never infer an
+            # attempt from an old row's position or charge.
+            if not conn.execute("SELECT 1 FROM pragma_table_info('qualification_reservation') "
+                                "WHERE name='attempt'").fetchone():
+                conn.execute('ALTER TABLE qualification_reservation ADD COLUMN attempt TEXT')
+            conn.execute('CREATE UNIQUE INDEX IF NOT EXISTS qualification_attempt ON qualification_reservation(attempt)')
+            if conn.execute('SELECT 1 FROM qualification_reservation WHERE attempt=?', (attempt,)).fetchone():
+                raise ValueError('Prior reservation for this trial and document')
+            spent = conn.execute("""
+                SELECT coalesce(sum(charged_microdollars), 0) FROM request r
+                JOIN qualification_reservation q ON r.id=q.request_id WHERE q.campaign=?
+            """, (self.campaign,)).fetchone()[0]
+            if spent + allowance > self.cap:
+                raise BudgetExceeded('Qualification campaign budget would be exceeded')
+            key = super().reserve(model, allowance, conn=conn)
+            conn.execute('INSERT INTO qualification_reservation (request_id, campaign, attempt) VALUES (?,?,?)',
+                         (key, self.campaign, attempt))
+            return key
+
+    def verify_batch(self, trial):
+        with closing(self._connect()) as conn:
+            for doc, a in trial['attempts'].items():
+                row = conn.execute("""SELECT 1 FROM qualification_reservation
+                                      WHERE request_id=? AND campaign=? AND attempt=?""",
+                                   (a.get('reservation'), self.campaign, self._attempt(trial, doc))).fetchone()
+                if row is None:
+                    raise ValueError('Batch reservation does not belong to this document')
 
     def settle(self, request_id, charge, status, usage=None, *, conn=None):
         if conn is None:
@@ -143,6 +192,11 @@ def prepare_trials(cohort_path, output_dir, *, request_factory, campaign_id, pro
             with path.open('x') as stream:
                 stream.write(json.dumps(trial, indent=2, ensure_ascii=False) + '\n')
             paths.append(path)
+    if provider == 'openai':
+        # Standalone trials lack the candidate campaign's parent manifest.
+        first = next(iter(json.loads(paths[0].read_text())['attempts'].values()))
+        with (output_dir / (campaign_id + '.profile')).open('x') as stream:
+            json.dump({k: first['provenance'][k] for k in _PROFILE_FIELDS}, stream)
     return paths
 
 
@@ -159,14 +213,28 @@ def _verify_selection(path, trial):
     ids = [d['id'] for d in docs]
     if trial['selected_documents'] != ids or list(trial['attempts']) != ids:
         raise ValueError('Trial membership changed')
+    root = Path(path).parent
+    manifest_path = root.parent / 'campaign.manifest'
+    if root.name == 'runs' and manifest_path.is_file():
+        profile = openai_responses.decode_json(manifest_path.read_bytes())
+        if (profile['id'] != campaign or profile['cohort_sha256'] != trial['cohort_sha256']
+                or 'runs/' + Path(path).name not in profile['run_paths']):
+            raise ValueError('Trial campaign manifest changed')
+    else:
+        profile_path = root / (campaign + '.profile')
+        if not profile_path.is_file():
+            raise ValueError('Missing prepared OpenAI campaign profile')
+        profile = openai_responses.decode_json(profile_path.read_bytes())
     for doc in docs:
         p = trial['attempts'][doc['id']]['provenance']
+        if any(p.get(k) != profile[k] for k in _PROFILE_FIELDS):
+            raise ValueError('Trial profile changed')
         if any(p.get(key) != doc[key] for key in ('document_sha256', 'text_sha256')):
             raise ValueError('Trial document identity changed')
 
 
 def _load(path, mode):
-    trial = json.loads(Path(path).read_text())
+    trial = openai_responses.decode_json(Path(path).read_bytes())
     if trial.get('mode') != mode:
         raise ValueError(f'Trial is not {mode}')
     provider = trial.get('provider', 'anthropic')
@@ -189,15 +257,21 @@ def _load(path, mode):
     return trial
 
 
-def _reserve(attempt, budget):
+def _check_prepared(attempt):
     if (attempt.get('dispatch') != 'prepared' or attempt.get('state') != 'pending'
             or any(k in attempt for k in ('reservation', 'raw_response', 'extraction', 'charged_microdollars'))):
         raise ValueError('Prior reservation or response present, refusing to dispatch')
+
+
+def _reserve(trial, document, budget):
+    attempt = trial['attempts'][document]
+    _check_prepared(attempt)
     p = attempt['provenance']
     batch = p['mode'] == 'batch'
     allowance = (openai_responses.allowance(batch=batch) if p.get('provider') == 'openai'
                  else request_allowance(p['request'], batch=batch))
-    attempt.update(reservation=budget.reserve(p['model'], allowance), allowance_microdollars=allowance,
+    binding = dict(trial=trial, document=document) if isinstance(budget, CampaignBudget) else {}
+    attempt.update(reservation=budget.reserve(p['model'], allowance, **binding), allowance_microdollars=allowance,
                    dispatch='uncertain', reason='request reserved; outcome not yet known')
 
 
@@ -218,7 +292,8 @@ def _response(attempt, message, budget):
                 charge = (charge + 1) // 2
         budget.settle(attempt['reservation'], charge, 'reported', usage)
         attempt.update(usage=usage, charged_microdollars=charge)
-        result = (openai_responses.parse_response(message, schema=p['request']['text']['format']['schema'])
+        result = (openai_responses.parse_response(message, schema=p['request']['text']['format']['schema'],
+                                                  effort=p['effort'])
                   if openai else parse_response(message))
     except (AttributeError, ValueError, TypeError, KeyError) as exc:
         attempt.update(state='failed', dispatch='received', reason=str(exc))
@@ -234,19 +309,19 @@ def run_sync(path, *, budget, api_key=None, http=httpx, timeout=120, limit=None)
     headers = openai_responses.api_headers(api_key) if openai else api_headers(api_key)
     url = openai_responses.BASE + '/responses' if openai else API
     sent = 0
-    for a in trial['attempts'].values():
+    for doc_id, a in trial['attempts'].items():
         if a['dispatch'] != 'prepared':
             continue
         if limit is not None and sent >= limit:
             break
-        _reserve(a, budget)
+        _reserve(trial, doc_id, budget)
         _write(path, trial)
         sent += 1
         try:
             response = http.post(url, json=a['provenance']['request'], headers=headers, timeout=timeout)
             response.raise_for_status()
             # Preserve the complete response before any local parsing failure.
-            a['raw_response'] = response.json()
+            a['raw_response'] = openai_responses.decode_json(response.content) if openai else response.json()
             _write(path, trial)
             _response(a, a['raw_response'], budget)
         except httpx.HTTPStatusError as exc:
@@ -266,11 +341,11 @@ def run_sync(path, *, budget, api_key=None, http=httpx, timeout=120, limit=None)
     return trial
 
 
-def _release_unsent(path, trial, budget, reason):
+def _release_unsent(path, trial, budget, reserved, reason):
     trial['submission']['state'] = 'not_submitted'
+    for key in reserved:
+        budget.settle(key, 0, 'rejected')
     for a in trial['attempts'].values():
-        if a.get('reservation'):
-            budget.settle(a['reservation'], 0, 'rejected')
         a.update(state='failed', dispatch='not_submitted', charged_microdollars=0, reason=reason)
     _write(path, trial)
 
@@ -282,27 +357,28 @@ def submit_batch(path, *, budget, api_key=None, http=httpx):
     headers = openai_responses.api_headers(api_key) if openai else api_headers(api_key)
     if trial.get('submission'):
         raise ValueError('Batch already has a durable submission; collect or investigate, never resend')
-    if any(a['dispatch'] != 'prepared' for a in trial['attempts'].values()):
-        raise ValueError('Batch has prior reservations; investigate before submission')
+    for a in trial['attempts'].values():
+        _check_prepared(a)
     submission = {'id': uuid.uuid4().hex, 'state': 'reserving',
                   'created_at': datetime.now(timezone.utc).isoformat()}
     trial['submission'] = submission
     _write(path, trial)
-    requests = []
+    requests, reserved = [], []
     try:
         for doc_id, a in trial['attempts'].items():
-            _reserve(a, budget)
+            _reserve(trial, doc_id, budget)
+            reserved.append(a['reservation'])
             a['custom_id'] = identity([submission['id'], doc_id])
             requests.append({'custom_id': a['custom_id'], 'params': a['provenance']['request']})
             _write(path, trial)
-    except BudgetExceeded:
-        _release_unsent(path, trial, budget, 'batch budget unavailable; no POST sent')
+    except ValueError:
+        _release_unsent(path, trial, budget, reserved, 'batch reservation failed; no POST sent')
         raise
     if openai:
         try:
             upload = openai_responses.upload(http, headers, requests)
         except (httpx.HTTPError, ValueError, TypeError, AttributeError):
-            _release_unsent(path, trial, budget, 'file upload failed; no batch creation attempted')
+            _release_unsent(path, trial, budget, reserved, 'file upload failed; no batch creation attempted')
             raise
         submission.update(input_file_id=upload['id'], upload=upload)
     submission['state'] = 'uncertain'
@@ -395,6 +471,12 @@ def collect_batch(path, *, budget, api_key=None, http=httpx):
         return trial
     if not submission.get('remote_id'):
         raise ValueError('Unknown submission receipt; do not resend this trial')
+    reservations = [a.get('reservation') for a in trial['attempts'].values()]
+    if (any(type(k) is not int or k <= 0 for k in reservations)
+            or len(set(reservations)) != len(reservations)):
+        raise ValueError('Missing or duplicate batch reservation')
+    if isinstance(budget, CampaignBudget):
+        budget.verify_batch(trial)
     if trial.get('provider') == 'openai':
         return _collect_openai(path, trial, budget, api_key, http)
     from toronto_bids.batch_extraction import _remote_id
@@ -478,7 +560,7 @@ def main(argv=None):
         parser.error('OpenAI qualification requires --campaign-usd within the shared monthly budget')
     monthly = os.environ.get('TB_LLM_MONTHLY_USD', '20')
     budget = (CampaignBudget(Path(args.ledger), monthly, trial['campaign'], args.campaign_usd)
-              if args.campaign_usd else UsageBudget(Path(args.ledger), monthly))
+              if args.campaign_usd else _ExistingLedger(Path(args.ledger), monthly))
     if args.action == 'sync':
         if args.limit is not None and args.limit < 1:
             parser.error('--limit must be positive')

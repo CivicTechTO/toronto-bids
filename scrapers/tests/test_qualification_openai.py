@@ -42,7 +42,7 @@ def ledger(budget):
 
 def response(key='1'):
     return {
-        'id': 'resp_' + key, 'model': 'gpt-6-luna', 'service_tier': 'default', 'status': 'completed',
+        'id': 'resp_' + key, 'model': 'gpt-6-luna', 'reasoning': {'effort': 'high'}, 'service_tier': 'default', 'status': 'completed',
         'usage': {'input_tokens': 51, 'input_tokens_details': {'cached_tokens': 0, 'cache_write_tokens': 0},
                   'output_tokens': 10, 'output_tokens_details': {'reasoning_tokens': 7}, 'total_tokens': 61},
         'output': [{'type': 'reasoning', 'summary': []},
@@ -107,13 +107,15 @@ def test_pilot_stops_after_one_and_replay_accounts_for_it_once(campaign, tmp_pat
     assert not report['qualified']
 
 
-@pytest.mark.parametrize('field', ['mode', 'provider', 'input', 'store', 'tools', 'max_output_tokens', 'schema'])
+@pytest.mark.parametrize('field', ['mode', 'provider', 'input', 'store', 'tools', 'max_output_tokens', 'schema', 'effort'])
 def test_changed_openai_body_refused_even_with_replaced_digest(campaign, field):
     paths, budget = campaign
     run = json.loads(paths[0].read_text())
     p = run['attempts']['a']['provenance']
     if field in ('mode', 'provider'):
         p[field] = {'mode': 'batch', 'provider': 'anthropic'}[field]
+    elif field == 'effort':
+        p['request']['reasoning']['effort'] = p['effort'] = 'low'
     elif field == 'schema':
         p['request']['text']['format']['schema'] = {}
         p['schema_sha256'] = identity({})
@@ -149,6 +151,7 @@ def test_campaign_limit_includes_uncertain_reservations_and_survives_restart(cam
 
 @pytest.mark.parametrize('problem,billed', [
     ('incomplete', True), ('refusal', True), ('malformed', True), ('tool', True),
+    ('wrong_effort', True), ('duplicate_key', True), ('nested_key', True),
     ('unknown_id', True), ('invalid_details', False), ('pending', False),
     ('unknown_model', False), ('tier', False), ('bad_usage', False), ('cache_write', False),
 ])
@@ -161,6 +164,12 @@ def test_incomplete_work_keeps_the_response_and_known_usage(campaign, problem, b
         raw['output'][1]['content'] = [{'type': 'refusal', 'refusal': 'refused'}]
     elif problem == 'malformed':
         raw['output'][1]['content'][0]['text'] = 'not json'
+    elif problem == 'wrong_effort':
+        raw['reasoning']['effort'] = 'low'
+    elif problem == 'duplicate_key':
+        raw['output'][1]['content'][0]['text'] = '{"contracts":[{"bad":1}],"contracts":[]}'
+    elif problem == 'nested_key':
+        raw['output'][1]['content'][0]['text'] = '{"contracts":[{"stage":"bid","stage":"award"}]}'
     elif problem == 'tool':
         raw['output'].append({'type': 'function_call'})
     elif problem == 'unknown_id':
@@ -188,7 +197,8 @@ def test_incomplete_work_keeps_the_response_and_known_usage(campaign, problem, b
 def batch_server(path, *, issue=None):
     captured = []
     sent = []
-    receipt = dict(id='batch_test', endpoint='/v1/responses', input_file_id='file-source')
+    suffix = '-second' if path.stem.endswith('-2') else ''
+    receipt = dict(id='batch_test' + suffix, endpoint='/v1/responses', input_file_id='file-source' + suffix)
 
     def handler(request):
         assert request.url.host == 'api.openai.com'
@@ -206,20 +216,21 @@ def batch_server(path, *, issue=None):
             for row, a in zip(sent, json.loads(path.read_text())['attempts'].values()):
                 assert row == {'url': '/v1/responses', 'method': 'POST',
                                'body': a['provenance']['request'], 'custom_id': a['custom_id']}
-            return httpx.Response(200, json={'id': 'file-source', 'purpose': 'batch'})
+            return httpx.Response(200, json={'id': receipt['input_file_id'], 'purpose': 'batch'})
         if request.url.path == '/v1/batches':
             assert request.method == 'POST'
-            assert json.loads(path.read_text())['submission']['input_file_id'] == 'file-source'
+            assert json.loads(path.read_text())['submission']['input_file_id'] == receipt['input_file_id']
             body = json.loads(request.content)
-            assert body['input_file_id'] == 'file-source' and body['endpoint'] == '/v1/responses'
+            assert body['input_file_id'] == receipt['input_file_id'] and body['endpoint'] == '/v1/responses'
             assert body['completion_window'] == '24h'
             assert 3600 <= body['output_expires_after']['seconds'] <= 2_592_000
             if issue == 'lost':
                 raise httpx.ReadTimeout('lost creation receipt')
             return httpx.Response(200, json=dict(receipt, status='validating'))
         assert request.method == 'GET'
-        if request.url.path == '/v1/batches/batch_test':
-            result = dict(receipt, status='completed', output_file_id='file-output', error_file_id=None)
+        if request.url.path == '/v1/batches/' + receipt['id']:
+            result = dict(receipt, status='completed', output_file_id='file-output' + suffix, error_file_id=None,
+                          request_counts=dict(total=2, completed=2, failed=0))
             if issue == 'file':
                 result['output_file_id'] = 'file-../../other'
             if issue in ('invalid_input', 'unclear_input'):
@@ -232,11 +243,13 @@ def batch_server(path, *, issue=None):
                 result['input_file_id'] = 'file-wrong'
             if issue in ('expired', 'unknown'):
                 result.update(status='expired', error_file_id='file-errors')
+            if issue == 'duplicate_receipt':
+                return httpx.Response(200, text='{"output_file_id":"file-other",' + json.dumps(result)[1:])
             return httpx.Response(200, json=result)
         if request.url.path == '/v1/files/file-errors/content':
             return httpx.Response(200, text=json.dumps({'custom_id': sent[0]['custom_id'], 'response': None,
                 'error': {'code': 'batch_expired' if issue == 'expired' else 'server_error'}}))
-        assert request.url.path == '/v1/files/file-output/content'
+        assert request.url.path == '/v1/files/file-output' + suffix + '/content'
         records = [{'custom_id': r['custom_id'], 'error': None, 'id': 'batch_req_' + str(i),
                     'response': {'status_code': 200, 'request_id': 'req_' + str(i),
                                  'body': response(path.stem + str(i))}} for i, r in enumerate(sent)]
@@ -246,7 +259,12 @@ def batch_server(path, *, issue=None):
             records[0] = records[1]
         elif issue == 'foreign':
             records[0]['custom_id'] = 'foreign'
-        return httpx.Response(200, text='\n'.join(json.dumps(row) for row in reversed(records)))
+        text = '\n'.join(json.dumps(row) for row in reversed(records))
+        if issue == 'duplicate_field':
+            text = text.replace('{"custom_id":', '{"custom_id":"other","custom_id":', 1)
+        if issue == 'unicode':
+            text = text.replace('"batch_req_0"', '"batch_req_0\u2028\u2029\u0085"')
+        return httpx.Response(200, text=text)
     return captured, httpx.Client(transport=httpx.MockTransport(handler))
 
 
@@ -277,7 +295,7 @@ def test_batch_joins_by_custom_id_across_both_modes_and_repeats(campaign, tmp_pa
     assert summary['prompt_only']['total']['states'] == {'success': 8}
 
 
-@pytest.mark.parametrize('issue', ['source', 'file', 'foreign', 'duplicate', 'missing', 'lost'])
+@pytest.mark.parametrize('issue', ['source', 'file', 'foreign', 'duplicate', 'missing', 'duplicate_field', 'duplicate_receipt', 'lost'])
 def test_ambiguous_batches_preserve_reservations_and_are_never_resent(campaign, issue):
     paths, budget = campaign
     path = paths[2]
@@ -408,24 +426,50 @@ def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_me
     assert not summary['production_qualified']
     assert all(d['covered'] for d in report['corpora']['ep']['comparisons'])
     assert json.dumps(public) == before
-    for field, value in [('request_sha256', '0' * 64), ('document', 'b'), ('mode', 'batch'),
+    # A one-token change rounds to the same charge. A digest of just the
+    # extraction or a price check cannot detect it.
+    changed = json.loads(before)
+    for field in ('input_tokens', 'total_tokens'):
+        changed['responses'][0]['usage'][field] += 1
+    with pytest.raises(ValueError, match='digest'):
+        replay(tmp_path / 'cohort.json', changed)
+    for field, value in [('request_sha256', '0' * 64), ('document', 'b'), ('mode', 'batch'), ('effort', 'low'),
                          ('charged_microdollars', 0), ('text', '{"contracts":[{}]}')]:
         changed = json.loads(before)
         changed['responses'][0][field] = value
+        changed['responses_sha256'] = identity(changed['responses'])
         with pytest.raises(ValueError):
             replay(tmp_path / 'cohort.json', changed)
     # Replaying one response as an independent repeat cannot supply coverage.
     changed = json.loads(before)
     changed['responses'][1]['response_id_sha256'] = changed['responses'][0]['response_id_sha256']
+    changed['responses_sha256'] = identity(changed['responses'])
     with pytest.raises(ValueError):
         replay(tmp_path / 'cohort.json', changed)
     # The file, submission and input identities must agree before redaction.
     path = paths[2]
     saved = path.read_text()
-    for change in ('origin', 'member', 'receipt', 'answer', 'provenance', 'model_status', 'file'):
+    other = json.loads(paths[3].read_text())['submission']
+    for change in ('origin', 'member', 'receipt', 'answer', 'provenance', 'model_status', 'file',
+                   'counts', 'no_counts', 'batch_reuse', 'source_reuse', 'output_reuse', 'effort'):
         trial = json.loads(saved)
         sub = trial['submission']
-        if change == 'origin':
+        if change == 'counts':
+            sub['last_status']['request_counts'].update(completed=0, failed=2)
+        elif change == 'no_counts':
+            del sub['last_status']['request_counts']
+        elif change == 'batch_reuse':
+            sub['receipt']['id'] = sub['last_status']['id'] = sub['remote_id'] = other['remote_id']
+        elif change == 'source_reuse':
+            sub['input_file_id'] = sub['upload']['id'] = other['input_file_id']
+            sub['last_status']['input_file_id'] = sub['receipt']['input_file_id'] = other['input_file_id']
+        elif change == 'output_reuse':
+            prior = sub['last_status']['output_file_id']
+            key = sub['last_status']['output_file_id'] = other['last_status']['output_file_id']
+            sub['files'][key] = sub['files'].pop(prior)
+        elif change == 'effort':
+            trial['attempts']['a']['raw_response']['reasoning']['effort'] = 'low'
+        elif change == 'origin':
             sub['last_status']['input_file_id'] = 'file-different'
         elif change == 'member':
             sub['id'] = 'other'
@@ -494,3 +538,118 @@ def test_dispatch_cannot_be_reset_after_a_synchronous_reservation(campaign):
         with pytest.raises(ValueError, match='[Rr]eservation'):
             run_sync(path, limit=1, budget=budget, api_key='test', http=http)
     assert len(ledger(budget)) == 1
+
+
+def test_batch_uses_lf_boundaries_inside_jsonl(campaign):
+    paths, budget = campaign
+    _, client = batch_server(paths[2], issue='unicode')
+    with client:
+        options = dict(budget=budget, api_key='test', http=client)
+        submit_batch(paths[2], **options)
+        trial = collect_batch(paths[2], **options)
+    assert all(a['state'] == 'success' for a in trial['attempts'].values())
+
+
+@pytest.mark.parametrize('kind', ['empty', 'procurement', 'malformed'])
+def test_cli_rejects_an_unrelated_ledger_before_writes(campaign, monkeypatch, kind):
+    from toronto_bids.qualification_trials import main
+
+    paths, budget = campaign
+    with sqlite3.connect(budget.path) as db:
+        if kind == 'procurement':
+            db.execute('create table agency_bid(id integer primary key)')
+        if kind == 'malformed':
+            db.execute('create table request(id integer primary key, status text)')
+    before = budget.path.read_bytes()
+    contents = paths[0].read_bytes()
+    monkeypatch.setenv('OPENAI_API_KEY', 'test')
+    monkeypatch.setattr(httpx, 'post', lambda *a, **kw: pytest.fail('dispatched'))
+    with pytest.raises(ValueError, match='ledger'):
+        main(['sync', str(paths[0]), '--ledger', str(budget.path), '--limit', '1', '--campaign-usd', '6'])
+    assert budget.path.read_bytes() == before
+    assert paths[0].read_bytes() == contents
+
+
+def test_stale_id_cannot_refund_an_unrelated_sync_hold(campaign):
+    from toronto_bids.qualification_trials import CampaignBudget
+
+    paths, shared = campaign
+    shared.reserve("historic-model", 100)
+    budget = CampaignBudget(shared.path, "6", "offline", "0.21")
+    with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(503))) as http:
+        opts = dict(budget=budget, api_key='test', http=http)
+        with pytest.raises(httpx.HTTPStatusError):
+            run_sync(paths[0], limit=1, **opts)
+        trial = json.loads(paths[2].read_text())
+        trial['attempts']['b']['reservation'] = json.loads(paths[0].read_text())['attempts']['a']['reservation']
+        paths[2].write_text(json.dumps(trial))
+        before = ledger(budget)
+        with pytest.raises(ValueError, match='reservation'):
+            submit_batch(paths[2], **opts)
+        assert ledger(budget) == before
+        assert 'submission' not in json.loads(paths[2].read_text())
+
+
+@pytest.mark.parametrize('change', ['duplicate', 'swapped', 'other_run', 'foreign_campaign', 'retry', 'missing'])
+def test_reservations_are_specific_to_the_trial_and_document(campaign, change):
+    from toronto_bids.qualification_trials import CampaignBudget
+
+    paths, shared = campaign
+    shared.reserve('historic-model', 50)
+    budget = CampaignBudget(shared.path, '6', 'offline', '1')
+    original = paths[2].read_bytes()
+    calls, client = batch_server(paths[2])
+    with client:
+        opts = dict(budget=budget, api_key='test', http=client)
+        submit_batch(paths[2], **opts)
+        trial = json.loads(paths[2].read_text())
+        a, b = trial['attempts'].values()
+        if change == 'duplicate':
+            a['reservation'] = b['reservation']
+        elif change == 'swapped':
+            a['reservation'], b['reservation'] = b['reservation'], a['reservation']
+        elif change == 'other_run':
+            _, second = batch_server(paths[3])
+            with second:
+                submit_batch(paths[3], budget=budget, api_key='test', http=second)
+            a['reservation'] = json.loads(paths[3].read_text())['attempts']['a']['reservation']
+        elif change == 'foreign_campaign':
+            opts['budget'] = CampaignBudget(shared.path, '6', 'other', '1')
+        elif change == 'missing':
+            del a['reservation']
+        before = ledger(budget)
+        if change == 'retry':
+            paths[2].write_bytes(original)
+            with pytest.raises(ValueError, match='reservation'):
+                submit_batch(paths[2], **opts)
+        else:
+            paths[2].write_text(json.dumps(trial))
+            with pytest.raises(ValueError, match='reservation|campaign'):
+                collect_batch(paths[2], **opts)
+        assert calls == ['/v1/files', '/v1/batches']
+        assert ledger(budget) == before
+
+
+def test_batch_budget_refusal_releases_only_this_attempt_then_settles_once(campaign):
+    from toronto_bids.qualification_trials import CampaignBudget
+    from toronto_bids.llm_budget import BudgetExceeded
+
+    paths, shared = campaign
+    shared.reserve('historic-model', 500)
+    budget = CampaignBudget(shared.path, '6', 'offline', '0.11')
+    calls, client = batch_server(paths[2])
+    with client:
+        with pytest.raises(BudgetExceeded):
+            submit_batch(paths[2], budget=budget, api_key='test', http=client)
+        assert not calls
+    assert ledger(budget) == [('historic-model', 'reserved', 500), ('gpt-6-luna', 'rejected', 0)]
+    budget = CampaignBudget(shared.path, '6', 'offline', '0.21')
+    calls, client = batch_server(paths[3])
+    with client:
+        opts = dict(budget=budget, api_key='test', http=client)
+        submit_batch(paths[3], **opts)
+        saved = paths[3].read_bytes()
+        collect_batch(paths[3], **opts)
+        paths[3].write_bytes(saved)
+        collect_batch(paths[3], **opts)
+    assert ledger(budget)[2:] == [('gpt-6-luna', 'reported', 6)] * 2

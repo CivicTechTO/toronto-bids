@@ -104,8 +104,24 @@ def _matches(value, schema):
     return True
 
 
-def parse_response(response, *, schema):
+def _unique_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Ambiguous OpenAI JSON object with duplicate fields")
+    return obj
+
+
+def decode_json(data):
+    """Reject ambiguous field identities even inside nested envelopes."""
+    return json.loads(data, object_pairs_hook=_unique_object)
+
+
+def parse_response(response, *, schema, effort):
     from toronto_bids.extract import validate_extraction
+
+    reasoning = response.get("reasoning")
+    if not isinstance(reasoning, dict) or reasoning.get("effort") != effort:
+        raise ValueError("OpenAI response reasoning effort differs from request")
 
     if (response.get("status") != "completed" or response.get("error")
             or response.get("incomplete_details") or not isinstance(response.get("id"), str)
@@ -122,7 +138,7 @@ def parse_response(response, *, schema):
     if (not isinstance(blocks, list) or len(blocks) != 1 or not isinstance(blocks[0], dict)
             or blocks[0].get("type") != "output_text" or not isinstance(blocks[0].get("text"), str)):
         raise ValueError("Refused or malformed OpenAI extraction")
-    value = json.loads(blocks[0]["text"])
+    value = decode_json(blocks[0]["text"])
     if not _matches(value, schema):
         raise ValueError("OpenAI response does not satisfy the submitted extraction schema")
     return validate_extraction(value)
@@ -153,7 +169,7 @@ def upload(http, headers, requests):
                                "expires_after[seconds]": "172800"},
                          files={"file": ("procurement.jsonl", content, "application/jsonl")})
     response.raise_for_status()
-    data = response.json()
+    data = decode_json(response.content)
     if data.get("purpose") != "batch" or data.get("bytes", len(content)) != len(content):
         raise ValueError("OpenAI upload receipt mismatch")
     file_id(data.get("id"))
@@ -173,7 +189,7 @@ def create_batch(http, headers, input_file):
             "output_expires_after": {"anchor": "created_at", "seconds": 172800}}
     response = http.post(BASE + "/batches", headers=headers, json=body, timeout=120)
     response.raise_for_status()
-    data = response.json()
+    data = decode_json(response.content)
     check_batch(data, input_file)
     return data
 
@@ -181,7 +197,7 @@ def create_batch(http, headers, input_file):
 def retrieve_batch(http, headers, remote_id, input_file):
     response = http.get(BASE + "/batches/" + batch_id(remote_id), headers=headers, timeout=120)
     response.raise_for_status()
-    data = response.json()
+    data = decode_json(response.content)
     check_batch(data, input_file, remote_id)
     return data
 
@@ -215,10 +231,10 @@ def result_files(http, headers, data):
 def results(files, expected):
     rows = {}
     for content in files.values():
-        for line in content.splitlines():
+        for line in content.split("\n"):
             if not line.strip():
                 continue
-            item = json.loads(line)
+            item = decode_json(line)
             key = item.get("custom_id") if isinstance(item, dict) else None
             if not isinstance(key, str) or key not in expected or key in rows:
                 raise ValueError("Duplicate or foreign OpenAI batch result")

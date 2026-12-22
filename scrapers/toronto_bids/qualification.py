@@ -331,7 +331,8 @@ def _provenance(doc, attempt, extraction, text):
         if raw.get('usage') != attempt.get('usage'):
             issues.append('raw usage mismatch')
         try:
-            parsed = (openai_responses.parse_response(raw, schema=p['request']['text']['format']['schema'])
+            parsed = (openai_responses.parse_response(raw, schema=p['request']['text']['format']['schema'],
+                                                      effort=p['effort'])
                       if openai else parse_response(raw))
             if parsed != extraction:
                 issues.append('parsed extraction differs from raw response')
