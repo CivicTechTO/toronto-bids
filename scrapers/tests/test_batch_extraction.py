@@ -1344,3 +1344,78 @@ def test_uncertain_5xx_keeps_reservation_and_submitting_state_even_if_body_menti
     assert queue.status()['submissions'][0]['status'] == 'uncertain'
     assert queue.jobs()[0]['status'] == 'submitting'
     assert queue.submit()['submitted'] == 0
+
+
+@pytest.fixture
+def ready_trca(ready, conn):
+    conn.execute("""
+        UPDATE background_pdf SET url='https://pub-trca.escribemeetings.com/new.pdf', reference=NULL
+        WHERE sha256='pdf-sha'
+    """)
+    conn.commit()
+    return ready
+
+
+def test_refresh_can_rebuild_plain_agency_results(ready_trca, conn):
+    queue, _, path = ready_trca
+    result = refresh(queue, conn, export=lambda: None, manifest_path=path)
+    assert not result["errors"]
+    assert len(result["ready_documents"]) == 1
+    assert conn.execute("SELECT COUNT(*) FROM agency_bid WHERE source='trca_board'").fetchone()[0] == 1
+
+
+@pytest.mark.parametrize("table,column", [
+    ("agency_bid", "lot"), ("agency_bid", "result_stage"),
+    ("agency_award", "lot"), ("agency_award", "staff_report_url"),
+])
+def test_refresh_does_not_replace_reviewed_agency_details_with_plain_extractions(ready_trca, conn, table, column):
+    queue, api, path = ready_trca
+    buyer = conn.execute("SELECT id FROM buyer WHERE slug='trca'").fetchone()[0]
+    # A different PDF triggers a rebuild of the entire Board source.
+    party = "bidder_name_raw" if table == "agency_bid" else "supplier_name_raw"
+    conn.execute(
+        f"INSERT INTO {table}(buyer_id,native_ref,{party},source,report_url,{column}) "
+        "VALUES (?, 'TRCA-25-02', 'Original firm', 'trca_board', 'https://toronto.ca/trca/decision.pdf', ?)",
+        (buyer, "https://toronto.ca/trca/staff.pdf" if column == "staff_report_url" else "North"),
+    )
+    conn.commit()
+    before = list(conn.execute(f"SELECT * FROM {table}"))
+    for _ in range(2):
+        result = refresh(queue, conn, export=lambda: pytest.fail("Unsafe export"), manifest_path=path)
+        assert any("apply:trca:" in error and column in error for error in result["errors"])
+        assert result["ready_documents"] == result["ignored_documents"] == []
+        assert queue.status()["documents"] == {"cached": 1}
+        assert db.get_extraction(conn, 'pdf-sha', EXTRACTOR_VERSION)
+        assert list(conn.execute(f"SELECT * FROM {table}")) == before
+        assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()
+        assert not path.exists()
+    assert len(api.posts) == 1
+
+
+def test_refresh_held_board_does_not_prevent_city_publication(ready, conn):
+    queue, _, path = ready
+    conn.execute("""
+        UPDATE background_pdf SET url='https://www.toronto.ca/legdocs/mmis/2026/ttc/other.pdf', reference=NULL
+        WHERE sha256='pdf-sha'
+    """)
+    conn.execute("""
+        INSERT INTO agency_award(buyer_id,native_ref,supplier_name_raw,source,staff_report_url,report_url)
+        SELECT id,'TTC-25-02','Firm','ttc_tmmis_board','staff','decision'
+        FROM buyer WHERE slug='toronto-transit-commission'
+    """)
+    conn.execute("""
+        INSERT INTO background_pdf (url,kind,sha256,text,document_number)
+        VALUES ('https://example.org/award.pdf','award_summary','form-sha','form','1234567890')
+    """)
+    conn.commit()
+    enqueue(queue, ClaudeExtractionClient(api_key='test').request_body, doc='form-sha', text='form', source='pdf')
+    queue.submit()
+    published = []
+    result = refresh(queue, conn, export=lambda: published.append(True), manifest_path=path)
+    pending = {d["sha256"]: d["id"] for d in queue.ready_documents()}
+    assert result["ready_documents"] == json.loads(path.read_text())["documents"] == [pending["form-sha"]]
+    assert len(result["errors"]) == 1 and "staff_report_url" in result["errors"][0]
+    assert published == [True]
+    queue.acknowledge(result["ready_documents"])
+    assert [doc["id"] for doc in queue.ready_documents()] == [pending["pdf-sha"]]
+    assert conn.execute("SELECT staff_report_url FROM agency_award").fetchone()[0] == "staff"

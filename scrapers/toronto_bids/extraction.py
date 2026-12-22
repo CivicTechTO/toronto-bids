@@ -456,10 +456,42 @@ def _report_check(conn, corpus, rows, buyer_id):
     return available
 
 
+def _check_plain_rebuild(conn, source):
+    """A generic extraction cannot reproduce a Board review's lots, stages or decision links."""
+    for table, fields in (
+        ("agency_bid", ("lot", "result_stage")),
+        ("agency_award", ("lot", "staff_report_url")),
+    ):
+        for field in fields:
+            if conn.execute(
+                f"SELECT 1 FROM {table} WHERE source=? AND {field} IS NOT NULL AND {field} != '' LIMIT 1",
+                (source,),
+            ).fetchone():
+                raise RuntimeError(
+                    f"backfill {source}: refusing to discard reviewed {table}.{field} values. "
+                    "Replay with the source review that produced them."
+                )
+
+
 def _agency_review(corpus, conn, rows, buyer_id):
     """Pair each document review with its post-rebuild solicitation corrections."""
     from toronto_bids.sources import ep_review, tpa_review, tpl_review, tpsb_review, zoo_review
 
+    available = _report_check(conn, corpus, rows, buyer_id) if corpus in ("zoo", "ep") else None
+    reviews = {
+        "zoo": (partial(zoo_review.review_contracts, available=available, conn=conn), zoo_review.cleanup_solicitations),
+        "tpl": (partial(tpl_review.review_contracts, rows=rows, conn=conn),
+                partial(tpl_review.cleanup_solicitations, rows=rows)),
+        "tpsb": (partial(tpsb_review.review_contracts, conn=conn), tpsb_review.clean_solicitations),
+        "tpa": (partial(tpa_review.review_contracts, conn=conn), tpa_review.clean_solicitations),
+        "ep": (partial(ep_review.review_contracts, available=available), ep_review.cleanup_solicitations),
+    }
+    if corpus in reviews:
+        return reviews[corpus]
+
+    if rows:
+        _check_plain_rebuild(conn, _CORPUS_SOURCE[corpus])
+    # The Black Creek filter removes duplicate information reports only.
     if corpus == "trca":
         from toronto_bids.sources.trca_black_creek import Review
 
@@ -471,15 +503,7 @@ def _agency_review(corpus, conn, rows, buyer_id):
 
         return apply, creek.cleanup
 
-    available = _report_check(conn, corpus, rows, buyer_id) if corpus in ("zoo", "ep") else None
-    return {
-        "zoo": (partial(zoo_review.review_contracts, available=available, conn=conn), zoo_review.cleanup_solicitations),
-        "tpl": (partial(tpl_review.review_contracts, rows=rows, conn=conn),
-                partial(tpl_review.cleanup_solicitations, rows=rows)),
-        "tpsb": (partial(tpsb_review.review_contracts, conn=conn), tpsb_review.clean_solicitations),
-        "tpa": (partial(tpa_review.review_contracts, conn=conn), tpa_review.clean_solicitations),
-        "ep": (partial(ep_review.review_contracts, available=available), ep_review.cleanup_solicitations),
-    }.get(corpus, (None, None))
+    return None, None
 
 
 def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
