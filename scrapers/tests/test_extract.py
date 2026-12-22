@@ -86,6 +86,32 @@ def test_validate_extraction_rejects_invalid_shapes(bad, match):
         validate_extraction(bad)
 
 
+@pytest.mark.parametrize("key, fields", [
+    ("bids", {"amount_raw": False}),
+    ("bids", {"amount_raw": 0}),
+    ("bids", {"status": "disqualified"}),
+    ("awards", {"amount_raw": []}),
+    ("awards", {"value_confidential": True}),
+])
+def test_cached_blank_name_cannot_hide_a_nonempty_claim(key, fields):
+    from toronto_bids.extract import validate_extraction
+
+    entries = [{"supplier_name": "Named"}, {"supplier_name": "", **fields}]
+    with pytest.raises(ValueError, match="amount_raw|supplier_name"):
+        validate_extraction({"contracts": [{key: entries}]}, from_cache=True)
+
+
+def test_cached_empty_cell_is_skipped_only_with_a_named_peer():
+    from toronto_bids.extract import validate_extraction
+
+    blank = {"supplier_name": None, "amount_raw": "", "amount_basis": None}
+    named = {"supplier_name": "Named"}
+    data = {"contracts": [{"awards": [named, blank]}]}
+    assert validate_extraction(data, from_cache=True)["contracts"][0]["awards"] == [named]
+    with pytest.raises(ValueError, match="supplier_name"):
+        validate_extraction({"contracts": [{"awards": [blank]}]}, from_cache=True)
+
+
 def test_validate_extraction_normalizes_blank_bidder_with_amount():
     from toronto_bids.extract import UNNAMED_BIDDER, validate_extraction
 

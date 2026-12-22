@@ -1,0 +1,1783 @@
+# TPL staff reports with independently reviewed Board minutes and decision histories.
+# Paths are relative to the public Library Board CDN. "award" is the cached claim.
+# "approved" replaces it only where the Board minutes supply or correct the amount.
+# "original" ties an increase or renewal to a verified report without a printed call.
+
+[nycl_phase_one]
+path = "2025/05/14-53.pdf"
+sha256 = "aa834c45fcb132f26c4c1ee75ac4d12fadf4d619f2ab8509ee8ba7bab504cd63"
+
+# pp. 1–3 and 15-054. The combined estimate includes the specialist allowance.
+components = "approximately $753,500 plus $75,000 for specialized consulting services for a total cost of approximately $828,500 [excluding Harmonized Sales Tax (HST)]"
+
+[nycl]
+path = "2025/05/16-nycl-architect-award-of-contract.pdf"
+sha256 = "02b0bd5968da7140aa973364a8fd89009d7c974f2ba11fa05cd5e40f9843a6c7"
+[[nycl.claims]]
+award = ["Diamond Schmitt Architects", "$0.700 million"]
+date = 2017-05-15
+minutes = "2025/05/04-minutes-may-15.pdf"
+[[nycl.claims]]
+award = ["Diamond Schmitt Architects"]
+date = 2015-03-23
+minutes = "2025/05/04-30.pdf"
+ref = "TPL 061-2014"
+approved = "approximately $828,500"
+
+[campbell_architect]
+path = "2025/05/16-albert-campbell-architect-award-of-contract.pdf"
+sha256 = "169a1863ebe2bb9722f9f99c0c0ecf27f7d27b2e4ef9431f2fcd797b064c2534"
+[[campbell_architect.claims]]
+award = ["LGA Architectural Partners Ltd.", "$672,750"]
+date = 2016-06-27
+minutes = "2025/05/04-minutes-june-27.pdf"
+
+[campbell_tender]
+path = "2025/05/17-albert-campbell-award-of-tender.pdf"
+sha256 = "19858fbfb5cf16a8920bad239178efb338e473dff3bc4347771482d193511f3d"
+excluding_hst = [["Pre Eng Contracting Ltd.", "$15,670,000"]]  # p. 1
+[[campbell_tender.claims]]
+award = ["Pre Eng Contracting Ltd.", "$15,670,000"]
+date = 2019-09-23
+minutes = "2025/05/04-minutes-sep-23.pdf"
+
+[campbell_architect_increase]
+path = "2025/05/19-albert-campbell-increase-architect-contract.pdf"
+sha256 = "c3e5688a6b7f6187878f1f3a69017d1af1c62d157def73baf00b0651347894f4"
+[[campbell_architect_increase.claims]]
+award = ["LGA Architectural Partners", "$1,189,353"]
+date = 2020-09-21
+minutes = "2025/05/06-minutes-sep-21-regular-mtg.pdf"
+original = "campbell_architect"
+
+[campbell_increase]
+path = "2025/05/13-albert-campbell-capital-project-increase-to-construction-contract.pdf"
+sha256 = "5c9ceb5763b0c8f753b99ae29dc4eba4511fca8c7bd01f8d830383d76f87176b"
+[[campbell_increase.claims]]
+award = ["Pre Eng Contracting Ltd.", "$18,300,000"]
+date = 2021-09-27
+minutes = "2025/05/04-minutes-September2027-mtg.pdf"
+original = "campbell_tender"
+[[campbell_increase.claims]]
+award = ["LGA Architectural Partners", "$1,262,700"]
+original = "campbell_architect"
+delegated = true
+
+[york_architect]
+path = "2025/05/16-york-woods-architect-award-of-contract.pdf"
+sha256 = "56d7d44277c0e4efd8ebd154ca7d3844ccfcaa621b13821a51effbb87066a8ee"
+reference = "RFP TPL 125-2017"
+issued_month = "2017-12"  # p. 3 gives only the month
+[[york_architect.claims]]
+award = ["Diamond Schmitt Architects", "$623,700"]
+date = 2018-05-28
+minutes = "2025/05/04-minutes-may-28.pdf"
+
+[york_tender]
+path = "2025/05/23-extended-authority-york-woods-award-of-tender.pdf"
+sha256 = "5801aa709418f68d67b0fe2076cc5bf81c25bff5c2a1258c6329bae66a68ccf4"
+excluding_hst = [["BDA Inc.", "$8,544,000"]]  # p. 1
+
+[york_increase]
+path = "2025/05/13-york-woods-branch-renovation-increase-to-construction-contract-and-capital-budget-adjustment.pdf"
+sha256 = "d603fd29e2eb06f588da83ff388b1a48ee7abec864994b48a50a6f94cc496125"
+[[york_increase.claims]]
+award = ["BDA Inc.", "$11.044 million"]
+date = 2021-04-26
+minutes = "2025/05/06-minutes-april-26-mtg-draft.pdf"
+original = "york_tender"
+[[york_increase.claims]]
+award = ["Diamond Schmitt Architects", "$1.044 million"]
+ref = "TPL 125-2017"
+delegated = true
+
+[guildwood]
+path = "2025/05/14-guildwood-award-of-tender-branch-closure-alternate-service-plan-combined.pdf"
+sha256 = "ee7fa6a087a85db762a9d2d40d68db4ad321ff54cc2041bd9f98aa3e87b6f5a8"
+[[guildwood.claims]]
+award = ["BDA Inc. (formerly Brown Daniels Associates)", "$1,047,200"]
+date = 2018-10-29
+minutes = "2025/05/04-minutes-october-29.pdf"
+
+[grounds]
+path = "2025/05/16-grounds-maintenance-snow-removal-services-award-of-contract.pdf"
+sha256 = "7a801563ecdd406dfcb6b3c8282dda20593d4079fc3b064adb4c14767b757484"
+[[grounds.claims]]
+award = ["Jimricks Property Services", "$4,648,011.59"]
+date = 2019-11-25
+minutes = "2025/05/04-minutes-nov-25.pdf"  # 19-214, p. 9
+
+[fire]
+path = "2025/05/17-fire-and-life-safety-services-award-of-contract.pdf"
+sha256 = "f5da3a75c5130137ef2d0398ad567b442410cf03d35bd28b3206712313ef4364"
+[[fire.claims]]
+award = ["Eurotech Safety Inc.", "$273,885"]
+date = 2022-02-28
+minutes = "2025/05/04-minutes-february-28-mtg-draft.pdf"
+ref = "DOC2991939737"
+
+[fire_increase]
+path = "2026/04/22-fire-and-life-safety-services-increase-to-contract.pdf"
+sha256 = "414a4c5a1cf93da2fd534129a463c48ac7a4cffdb6e8c5bf0fac16b25498d814"
+[[fire_increase.claims]]
+award = ["Eurotech Safety Inc.", "$1,467,242"]
+date = 2025-01-27
+minutes = "2025/05/04-january-27-minutes.pdf"
+ref = "DOC2991939737"
+
+[poi_furniture]
+path = "2025/05/15-library-furniture-award-of-contract.pdf"
+sha256 = "79758313e397e7c1e03e0107c4d94b7157bc568ad67d0068aedfaa6506042a9c"
+[[poi_furniture.claims]]
+award = ["POI Business Interiors", "approximately $3 million"]
+date = 2022-02-28
+minutes = "2025/05/04-minutes-february-28-mtg-draft.pdf"
+
+[cassidy_furniture]
+path = "2025/05/12-library-furniture-commitment-of-funds.pdf"
+sha256 = "de012e340fbcd71e8f1ad1fb5340c1115cf0c0a1249cf66700c571f66a10a715"
+# Page 1 explicitly identifies two firms. Motion 23-143 approves one limit.
+suppliers = ["Patrick Cassidy", "Contemporary Office Interiors"]
+[[cassidy_furniture.claims]]
+award = ["Patrick Cassidy and Contemporary Office Interiors", "$1,500,000"]
+title = "Library furniture, October 2023 to September 2026 (shared limit of $1,500,000 excluding HST)"
+date = 2023-09-18
+minutes = "2025/05/04-september-18-minutes.pdf"
+
+[furniture]
+path = "2026/04/23-library-furniture-award-of-contract.pdf"
+sha256 = "3011df7fde374819d671e0c24b664b52140418426fea0445a9d9aa41837d798d"
+[[furniture.claims]]
+award = ["POI Business Interiors", "$4.4 million"]
+date = 2025-01-27
+minutes = "2025/05/04-january-27-minutes.pdf"
+original = "poi_furniture"
+[[furniture.claims]]
+# Motion 25-023 approves a second shared limit. Page 3 confirms the prior approval.
+award = ["Patrick Cassidy and Contemporary Office Interiors", "$2 million"]
+title = "Library furniture, January 2025 to April 2026 (shared limit of $2 million excluding HST)"
+date = 2025-01-27
+minutes = "2025/05/04-january-27-minutes.pdf"
+
+[deer_park]
+path = "2025/05/18-deer-park-branch-general-contractor-award-of-contract.pdf"
+sha256 = "557dc18c307e2a489bf9ece5a340111d614786152e70a0e32961b6c698511c9f"
+reference = "142-24-TPL-RFT"
+excluding_hst = [["Struct-Con Construction Limited", "$788,207"]]  # p. 2
+[[deer_park.claims]]
+award = ["Struct-Con Construction Limited", "$788,207"]
+date = 2025-02-24
+minutes = "2025/05/04-february-24-minutes.pdf"
+
+[teen_space]
+path = "2025/05/19-NYCL-teen-area-general-contractor-award-of-contract.pdf"
+sha256 = "53c801d8b14cd2320c738ccd8dbc004e204b4baf67a66b37c54de5f9d4fbc0fa"
+reference = "286-24-TPL-RFT"
+excluding_hst = [["Struct-Con Construction Ltd.", "$1,330,356"]]  # p. 2
+[[teen_space.claims]]
+award = ["Struct-Con Construction Ltd.", "$1,330,356"]
+date = 2025-02-24
+minutes = "2025/05/04-february-24-minutes.pdf"
+
+[microsoft]
+path = "2026/04/14-microsoft-cloud-hosting-and-support-services-award-of-contract-combined.pdf"
+sha256 = "899d69d8eb846277cca4667f2c1b658be6d79cf57fb7971259233a6bab599fed"
+[[microsoft.claims]]
+award = ["Microsoft Canada Inc.", "$2,571,752"]
+date = 2026-03-23
+minutes = "2026/04/04-march-23-minutes.pdf"
+[[microsoft.claims]]
+award = ["Microsoft Canada Inc.", "$527,084"]
+date = 2026-03-23
+minutes = "2026/04/04-march-23-minutes.pdf"
+
+[crisis]
+path = "2026/04/15-social-and-crisis-support-services-award-of-contracts.pdf"
+sha256 = "b760feacda2dfb60eff07037e1a0852942ffd2fa1af68f566e68714e0b773a8a"
+[[crisis.claims]]
+award = ["Gerstein Crisis Centre", "$5,242,987"]
+date = 2026-04-20
+minutes = "2026/05/04-april-20-minutes.pdf"
+[[crisis.claims]]
+award = ["TAIBU Community Health Centre", "$1,413,410"]
+date = 2026-04-20
+minutes = "2026/05/04-april-20-minutes.pdf"
+approved = "$1,413,140"
+
+# Named submissions missing from the cached bid lists. Each page cites the
+# PDF evidence for participation. Tender prices exclude HST and contingency.
+
+[northern_exterior]
+path = "2025/05/11-Northern-District-Branch-Construction-Contract-Increase.pdf"
+sha256 = "d9a8e5346916e2abe480be2622b41529ab20619e50914de338146b6418854356"
+# p. 3   low compliant bidder, Brown Daniels & Associates
+submitters = ["Brown Daniels & Associates"]
+call = "RFT"
+declared = 4
+reference = "Purchase Order #0024540"
+stage = "Original 2014 tender"
+tender = "$441,145"  # pp. 1–2, original tender and PO before the $174,000 increase
+# pp. 2–3. November 15 is when all four tenders were submitted.
+submitted = "2014-11-15"
+consultant = ["Northern District Branch preliminary public realm design", "Ken Fukushima Architecture"]
+[[northern_exterior.claims]]
+award = ["Brown Daniels & Associates", "$615,145"]
+date = 2015-05-25
+minutes = "2025/05/04-minutes-may-25.pdf"  # 15-098, p. 6
+approved = "$174,000"
+lot = "Additional exterior work"
+prior = [{amount = "$441,145", lot = "Original construction contract", date = 2014-11-24}]
+
+[annual_roofing]
+path = "2025/05/12-annual-roofing-program-award-of-contract.pdf"
+sha256 = "b08ce200d81a50424bc550fc91b8f6e5600eed0d6ee05448d3ee0d2b5edbe0c6"
+# p. 2   Viana Roofing Sheet Metal Ltd. was the low bid
+submitters = ["Viana Roofing Sheet Metal Ltd."]
+call = "RFT"
+declared = 6
+[[annual_roofing.claims]]
+award = ["Viana Roofing Sheet Metal Ltd.", "$2,197,300"]
+date = 2022-03-28
+minutes = "2025/05/06-minutes-March2028-mtg-draft.pdf"  # 22-065, p. 4
+
+[dawes_architect]
+path = "2025/05/12-dawes-road-branch-architect-award-of-contract.pdf"
+sha256 = "bdc17097e36372420fcb248b39c35d48a252a22f9e35432b70e8c67788812367"
+# p. 5   Perkins + Will Canada Inc. achieved the highest total score
+submitters = ["Perkins + Will Canada Inc."]
+call = "RFP"
+declared = 13
+reference = "TPL-008-2020"
+[[dawes_architect.claims]]
+award = ["Perkins + Will Canada Inc.", "$1,444,892"]
+date = 2020-11-16
+minutes = "2025/05/07-minutes-nov-16-mtg.pdf"  # 20-202, p. 7
+
+[trl_architect]
+path = "2025/05/12-toronto-reference-library-re-imagine-capital-program-architect-award-of-contract.pdf"
+sha256 = "e2b0fa8d2e2df840ec24ed6e21805f6d1bfcc8f3ccad4958ec7bfdefd8c70560"
+# p. 4   IBI Group achieved the highest total score in the evaluation in both categories
+submitters = ["IBI Group"]
+call = "RFP"
+declared = 5
+[trl_architect.scored_lots]
+"IBI Group" = [
+    "Category 1 - Urban Design, Streetscaping & Open Space",
+    "Category 2 - Interior Design & Space Planning",
+]
+[[trl_architect.claims]]
+award = ["IBI Group", "$1,376,405"]
+date = 2023-03-27
+minutes = "2025/05/04-march-27-minutes-draft.pdf"  # 23-060, pp. 4–5
+
+[wireless]
+path = "2025/05/12-wireless-service-solution-award-of-contract.pdf"
+sha256 = "382a5aa9f2fbe6e475209250c2b7b33de0738aaccb2ad38a9e024275654dfcbc"
+# p. 1   IntelliGO Networks Inc., having achieved the highest total score following the evaluation of the RFP submissions
+submitters = ["IntelliGO Networks Inc."]
+call = "RFP"
+declared = 3
+reference = "RFP TPL 063-2017"
+[[wireless.claims]]
+award = ["IntelliGO Networks Inc.", "$2,000,902"]
+approved = "approximately $2,000,902"
+date = 2018-11-19
+minutes = "2025/05/04-minutes-november-19.pdf"  # 18-196, p. 5
+
+[hvac_2019]
+path = "2025/05/13-comp-hvac-chiller.main-award.pdf"
+sha256 = "141098d807918ad2a49a2dd33acfd7fe899cb49f36fd3980b157ebcec74cd7ee"
+# p. 1   Smith & Long Mechanical Ltd. (Smith & Long) having achieved the highest aggregate score among all bidders
+submitters = ["Smith & Long Mechanical Ltd."]
+call = "RFP"
+declared = 6
+reference = "RFP TPL 006-2019"
+[[hvac_2019.claims]]
+award = ["Smith & Long Mechanical Ltd.", "$3,392,566"]
+date = 2019-04-29
+minutes = "2025/05/06-minutes-april-29.pdf"  # 19-079, p. 6
+
+[centennial_architect]
+path = "2025/05/15-centennial-branch-architect-award-of-contract.pdf"
+sha256 = "f5270cc27eb79843c9d408f94e2f17a9c4d5abbb58bdd58d8034453a0aab5a4e"
+# p. 1   Ken Fukushima Architecture jointly with McCallum Sather Architects Inc., having achieved the highest total score
+submitters = ["Ken Fukushima Architecture jointly with McCallum Sather Architects Inc."]
+call = "RFP"
+declared = 18
+reference = "TPL 092-2018"
+[[centennial_architect.claims]]
+award = ["Ken Fukushima Architecture jointly with McCallum Sather Architects Inc.", "$620,512"]
+date = 2019-02-25
+minutes = "2025/05/04-minutes-february-25-revised.pdf"  # 19-034, p. 7
+
+[security_2015]
+path = "2025/05/15-security-services-award-of-contract.pdf"
+sha256 = "f117865fb327a0269598b986e9df7a5cac0d58c67a1846de990e0cfc8ef33e34"
+# p. 2   Primary Response achieved the highest score in the evaluation process
+submitters = ["Primary Response"]
+call = "RFP"
+declared = 7
+[[security_2015.claims]]
+award = ["Primary Response", "$1,492,631.08 (Aug 1, 2015 to Jul 31, 2016); $1,492,631.08 (Aug 1, 2016 to Jul 31, 2017); $1,522,483.70 (Aug 1, 2017 to Jul 31, 2018)"]
+date = 2015-06-22
+minutes = "2025/11/04-Minutes-June-22.pdf"  # 15-132, p. 11
+
+[intrusion_prevention]
+path = "2025/05/16-intrusion-prevention-solution-award-of-contract.pdf"
+sha256 = "ebc4a49bbdbf690cb89c9bf08e2d433251fc97e63d2f6b49254b24cb6f006d1c"
+# p. 3   Information Systems Architects (ISA) was selected as the preferred proponent having achieved the highest aggregate overall score
+submitters = ["Information Systems Architects Inc."]
+call = "RFP"
+declared = 4
+reference = "RFP TPL 017-2018"
+
+[snow_2024]
+path = "2025/05/17-grounds-maintenance-snow-removal-services-award-of-contract.pdf"
+sha256 = "dd0d29f7463faf4079dfdf33f1b1948e88004c6e0c0e2590a74f4fa6fd01b05c"
+# p. 3   Jimricks achieved the highest score
+submitters = ["Jimricks Property Services"]
+call = "RFP"
+declared = 9
+[[snow_2024.claims]]
+award = ["Jimricks Property Services", "$5,409,408"]
+date = 2024-10-28
+minutes = "2026/04/04-october-28-minutes.pdf"  # 24-191, p. 10
+
+[elevators_2020]
+path = "2025/05/18-elevator-maintenance-award-of-contract.pdf"
+sha256 = "eb48e288b4e460fdcac7d90eaf3e08ae91f30e51f3f088ddf956a59a5dfaf248"
+# p. 3   Based on the proposals and the pricing, Bruce Elevator achieved the highest score
+submitters = ["Bruce Elevator"]
+call = "RFP"
+declared = 3
+[[elevators_2020.claims]]
+award = ["Bruce Elevator", "$1,113,000"]
+date = 2020-10-19
+minutes = "2025/05/04-minutes-oct-19-mtg.pdf"  # 20-186, p. 10
+
+[humber_summit]
+path = "2025/05/18-humber-summit-award-of-tender-branch-closure-alternative-service-plan.pdf"
+sha256 = "ce25b105be3b2543fc5a96b698f2e7b5dfc7b17db8009f7011b57a7a129c06a8"
+# p. 1   lowest bidder, Brown Daniels Associates Inc.
+submitters = ["Brown Daniels Associates Inc."]
+call = "RFT"
+declared = 5
+tender = "$903,000.00"  # p. 1, tender amount
+
+[pest_2021]
+path = "2025/05/18-integrated-pest-mgmt-award-of-contract.pdf"
+sha256 = "a140322815179254740be44d82fc217f28deb67b60a0d5e1a2ccd012cb54451d"
+# p. 3   Based on the proposals and the pricing, Orkin Canada achieved the highest score
+submitters = ["Orkin Canada"]
+call = "RFP"
+declared = 4
+reference = "108-21-TPL-RFP"
+[[pest_2021.claims]]
+award = ["Orkin Canada", "$1,115,763"]
+date = 2021-05-25
+minutes = "2025/05/04-minutes-May-25-mtg-draft.pdf"  # 21-101, p. 8
+
+[locke_roof]
+path = "2025/05/19-locke-branch-roof-replacement-award-of-contract.pdf"
+sha256 = "75b59763ba5f061f68d64e2b6393dcfd5e0e39c0b4fd8401beb05f66266c8394"
+# p. 2   submission from Nortex Roofing Ltd.
+submitters = ["Nortex Roofing Ltd."]
+call = "RFT"
+declared = 6
+[[locke_roof.claims]]
+award = ["Nortex Roofing Ltd.", "$490,720"]
+date = 2022-05-24
+minutes = "2025/05/04-minutes-May2024-mtg-draft.pdf"  # 22-117, p. 9
+
+[trl_elevators]
+path = "2025/05/26-extended-authority-trl-elevators-award-of-contract.pdf"
+sha256 = "1949d88734197e5afc9ee6f04c6d2d0dc4e164bee5e0c5a69d1e408d0e581ebc"
+# p. 1   lowest bidder, Element Elevators
+submitters = ["Element Elevators"]
+call = "RFT"
+declared = 6
+
+[elevators_2015]
+path = "2025/11/13-Elevator-Maintenance-Award-of-Contract.pdf"
+sha256 = "78e82a057f952484caba04710175546a4eb563a5d0e5a17a3bdb6c0ea2516970"
+# p. 2   Based on the proposals and the pricing, Bruce Elevator achieved the highest score
+submitters = ["Bruce Elevator"]
+call = "RFP"
+declared = 4
+[[elevators_2015.claims]]
+award = ["Bruce Elevator", "$159,720"]
+date = 2015-09-21
+minutes = "2025/05/04-minutes-september-21.pdf"  # 15-157, p. 10
+
+[pleasant_reissue]
+path = "2025/11/15-pleasant-view-branch-expansion-and-renovation-project-award-of-construction-contract-combined.pdf"
+sha256 = "ce95bac12659ede03f12ce25f7b86475654ae050a9ff1169b8d81cd5aef92872"
+# p. 6   Library staff have reviewed the submission from Chandos Construction LP
+submitters = ["Chandos Construction LP"]
+call = "RFT"
+declared = 5
+reference = "251-25-TPL-RFT"
+tender = "$7,162,744"  # p. 2, lowest compliant bid
+[[pleasant_reissue.claims]]
+award = ["Chandos Construction LP", "$7,162,744"]
+date = 2025-10-27
+minutes = "2025/11/4-october-27-minutes.pdf"
+
+[specialized_services]
+path = "2025/11/17-specialized-professional-services-award-of-contract.pdf"
+sha256 = "bb4ec248b342c571908b18907fea3f8d140a0a12fc4d9072851c449ef117f7b5"
+# p. 4   LanceSoft Inc. is being recommended for award as it was the proponent with the lowest bid
+submitters = ["LanceSoft Inc."]
+call = "RFQ"
+declared = 5
+[[specialized_services.claims]]
+award = ["LanceSoft Inc.", "$8,743,000"]
+date = 2025-12-01
+minutes = "2026/01/07-december-minutes.pdf"  # 25-241, p. 7
+
+[elevators_2025]
+path = "2025/11/20-elevator-maintenance-and-repair-services-award-of-contract.pdf"
+sha256 = "36215d783b138bfb861ef99758892f5750574a7524b3b6cf63cca9929b61ff32"
+# p. 6   Bruce Elevator Service Ltd. achieved the highest score of the remaining proposals
+submitters = ["Bruce Elevator Service Ltd."]
+call = "RFP"
+declared = 4
+
+[incident_reporting]
+path = "2025/11/2025-09-29-17-incident-reporting-management-system-software-replacement-award-of-contract.pdf"
+sha256 = "e5f91eca688f08a1febae49a6171244ea53ae09ff908ee53572d7c883b190cbd"
+# p. 5   Resolver Inc. achieved the highest score through the completion of the RFP process
+submitters = ["Resolver Inc."]
+call = "RFP"
+declared = 8
+
+[adobe]
+path = "2026/01/17-adobe-licenses-award-of-contract.pdf"
+sha256 = "2b2f0ab1e6c871e3b747525a67ca65cdebf2f432ed4e211b92996d03e654b317"
+# p. 4   CDW Canada is recommended for award as the proponent with the lowest bid
+submitters = ["CDW Canada Corporation"]
+call = "RFQ"
+declared = 2
+# pp. 1–2 expand the name CDW Canada used in the carried motion.
+[[adobe.claims]]
+award = ["CDW Canada Corporation", "$1,188,000"]
+date = 2026-01-26
+minutes = "2026/02/04-january-26-minutes.pdf"  # 26-017, p. 7
+
+[apple_products]
+path = "2026/02/15-apple-products-and-services-award-of-contract.pdf"
+sha256 = "ab56589d5627926af01fe9b0b70186bbfcf8ca8661486261ab2eea1a88503e45"
+# p. 5   Staples Canada ULC is recommended for award as the bidder with the lowest bid
+submitters = ["Staples Canada ULC"]
+call = "RFQ"
+declared = 3
+# p. 2 names Staples. The carried motion adopts the matching base and option terms.
+[[apple_products.claims]]
+award = ["Staples Canada ULC", "$5,110,020"]
+date = 2026-02-23
+minutes = "2026/03/4-february-23-minutes.pdf"  # 26-037, p. 6
+
+[trl_lower_level]
+path = "2026/03/12-trl-lower-level-renovation-project-award-of-construction-contract.pdf"
+sha256 = "20a8a090544d7e874a48fcc6de32fbebfff3ce2927bed76ea407c6a0591b5b36"
+# p. 4   Library staff have reviewed the submission from BDA Inc.
+submitters = ["BDA Inc."]
+call = "RFT"
+declared = 8
+reference = "265-25-TPL-RFT"
+tender = "$2,629,088"  # p. 2, lowest compliant bid
+
+[digital_experience]
+path = "2026/04/16-digital-experience-platform-award-of-contract.pdf"
+sha256 = "a7d918c46c323f70e542324c049dc6ea27d3edd32c485592f2722a16320864df"
+# p. 5   BiblioCommons was the successful proponent
+submitters = ["BiblioCommons"]
+call = "RFP"
+declared = 2
+[[digital_experience.claims]]
+award = ["BiblioCommons", "$2.842 million"]
+date = 2024-06-24
+minutes = "2025/05/4-june-24-minutes.pdf"  # 24-137, p. 6
+
+[financial_empowerment]
+path = "2026/04/17-financial-empowerment-service-award-of-contract.pdf"
+sha256 = "26b250fb4a3c68e6e5996a5687f0ad71f025be1f946e1e693c2183edbe148d84"
+# p. 6   North York Community House achieved the highest score for four library locations and WoodGreen Community Services achieved the highest score
+submitters = ["North York Community House", "WoodGreen Community Services"]
+call = "RFP"
+declared = 3
+# Pages 3 and 6 identify the highest scoring proposal per location. The
+# commitments in Tables 1–2 include options and are not submitted bid prices.
+[financial_empowerment.scored_lots]
+"North York Community House" = ["Cedarbrae", "Downsview", "Flemingdon Park", "Thorncliffe"]
+"WoodGreen Community Services" = ["Riverdale"]
+
+[pest_2026]
+path = "2026/04/17-integrated-pest-management-services-award-of-contract.pdf"
+sha256 = "9a64f370407c430fcb0d0181d1101e74c314c771054b8885c90fa729f7628bf6"
+# p. 5   Orkin Canada Corporation achieved the highest score through the Request for Proposals process
+submitters = ["Orkin Canada Corporation"]
+call = "RFP"
+declared = 7
+
+[security_2024]
+path = "2026/04/17-security-guard-service-award-of-contract.pdf"
+sha256 = "a130b6af1b607a802b2cce92d5b1d2acede33d3180f08cf5dde5f4abf6c1c22c"
+# p. 6   Cancom Security achieved the highest overall score in the evaluation process
+submitters = ["Cancom Security"]
+call = "RFP"
+declared = 24
+
+[pleasant_original]
+path = "2026/04/18-pleasant-view-branch-expansion-and-renovation-project-award-of-construction.pdf"
+sha256 = "f8d1c18910a78a5ef90e891f40660fad61609ad6c581d4ac8b8295aa2a281d7f"
+# p. 8   Library staff have reviewed the submission from M.J. Dixon Construction Ltd.
+submitters = ["M.J. Dixon Construction Ltd."]
+call = "RFT"
+declared = 5
+reference = "156-25-TPL-RFT"
+tender = "$7,833,000"  # p. 2, lowest compliant bid
+# Item 25-163 deferred the award. The reissue confirms cancellation on p. 5.
+deferred = 2025-06-23
+
+[hvac_2025]
+path = "2026/04/19-hvac-service-maintenance-award-of-contract.pdf"
+sha256 = "61510f3e5ffa8268953fceafcaf1626d9a9ecd2dd5565cccb4cbadab8f78dc8b"
+# p. 6   Smith & Long Mechanical Ltd. achieved the highest score through the RFP process
+submitters = ["Smith & Long Mechanical Ltd."]
+call = "RFP"
+declared = 7
+[[hvac_2025.claims]]
+award = ["Smith & Long Mechanical Ltd.", "$17,171,059"]
+date = 2025-04-22
+minutes = "2025/11/04-april-22-minutes.pdf"  # 25-115, p. 7
+
+[back_office]
+path = "2026/06/13-2026-back-office-renovations-award-of-contracts.pdf"
+sha256 = "31f455bfd2d95f84009f949cf0ab4f44ad323cab3fd6587ec55c93952dfa2be0"
+# p. 4   Library staff have reviewed the submissions from Creative Concepts Construction and MJK Construction Inc.
+submitters = ["Creative Concepts Construction", "MJK Construction Inc."]
+call = "RFT"
+declared = 4
+reference = "148-26-TPL-RFT"
+[[back_office.claims]]
+# Award amounts exclude the separately stated $60,760 and $57,460 contingencies.
+awards = [["Creative Concepts Construction", "$607,600"], ["MJK Construction Inc.", "$574,604"]]
+date = 2026-06-22
+minutes = "2026/09/04-june-22-minutes.pdf"  # 26-135, p. 5
+
+[tote_bags]
+path = "2026/06/14-toronto-public-library-tote-bags-award-of-contract.pdf"
+sha256 = "cc62dd7fc4f12b84f47e983b2ff77aa551d0d8c7613373c1508ebd758b8faefa"
+# p. 5   OasisMade achieved the highest score through the Request for Proposals process
+submitters = ["OasisMade"]
+call = "RFP"
+declared = 15
+[[tote_bags.claims]]
+award = ["OasisMade", "$1,070,000"]  # Three years plus two optional years.
+date = 2026-06-22
+minutes = "2026/09/04-june-22-minutes.pdf"  # 26-136, p. 5
+
+# These reports identify submissions without a cached total submission count.
+# A compliant count pertains only to compliant responses, never all submissions.
+
+[ceridian_hcm]
+path = "2025/05/16-human-capital-management-award-of-contract.pdf"
+sha256 = "18920fd5a128419cc38230c335f23594a13eb4912201a8a113c0f50da1bb4554"
+# p. 3   Ceridian Canada Ltd. was the highest scoring proponent
+submitters = ["Ceridian Canada Ltd."]
+call = "RFP"
+# Motion 17-016, p. 8. The initial three-year commitment includes contingency.
+claims = [{award = ["Ceridian Canada Ltd.", "$1,026,996"], date = 2017-01-30, minutes = "2025/05/04-minutes-january-30.pdf"}]
+
+[ceridian_increase]
+path = "2026/04/18-ceridian-dayforce-increase-to-contract.pdf"
+sha256 = "b751289006613b643c074398642f07ad4a11a29313152f7513a9ce9742e25721"
+# Motion 24-192, p. 11. Additional modules, separate from the February renewal.
+claims = [{award = ["Ceridian Canada Services Ltd.", "$0.531 million"], date = 2024-10-28, minutes = "2026/04/04-october-28-minutes.pdf", amends = "ceridian_hcm"}]
+
+[shelving_2016]
+path = "2025/05/17-library-shelving-award-of-contract.pdf"
+sha256 = "837a6536ee8ddade23980a6a80cb78597f6cabd912bf5718d1aca3250a57bef3"
+issued_month = "2016-10"  # p. 2 gives only the month
+# p. 2   Ven-Rez also submitted the lowest price for shelving at two sample branches
+submitters = ["Ven-Rez Products Ltd."]
+call = "RFP"
+stage = "Original 2016 RFP"
+[[shelving_2016.claims]]
+award = ["Ven-Rez Products Ltd.", "up to $1,200,000"]
+date = 2017-09-25
+minutes = "2025/05/04-minutes-september-25.pdf"  # 17-152, p. 8
+
+[pay_for_print]
+path = "2025/05/13-pay-for-print-and-related-services-award-of-contract.pdf"
+sha256 = "e2c9938fdbdfef57919cb847fa06cc9fd112f47aa686e2962c9199b2f45e865f"
+# p. 3   ITC Systems was the highest scoring bidder
+submitters = ["ITC Systems Inc."]
+call = "RFP"
+compliant = 5
+reference = "RFP TPL 040-2015"
+[[pay_for_print.claims]]
+award = ["ITC Systems Inc.", "$856,277"]
+date = 2017-11-20
+minutes = "2025/05/07-minutes-november-20.pdf"  # 17-195, p. 5
+
+[point_of_sale]
+path = "2025/05/18-point-of-sale-system-award-of-contract.pdf"
+sha256 = "6c9c55d67526419339612673a7a89aaab29c4803bdf8afc4f7ab4b6bda361aff"
+# p. 3   ITC Systems Inc. was identified as the successful proponent with the highest aggregate score
+submitters = ["ITC Systems Inc."]
+call = "RFP"
+compliant = 5
+[[point_of_sale.claims]]
+award = ["ITC Systems Inc.", "$929,180"]
+date = 2018-01-29
+minutes = "2025/05/04-minutes-january-29.pdf"  # 18-019, p. 10
+
+[steeles]
+path = "2025/05/22-extended-authority-award-of-tender-steeles-branch.pdf"
+sha256 = "3c6ff0e4722ed35e6128c01a900b3d854fcb01e3c5b26f93117f993f01f16859"
+# p. 2   The award of tender was made to BDA Inc. general contractors.
+#        The bidder recommended for award is the lowest bidder meeting all tender requirements
+submitters = ["BDA Inc."]
+call = "RFT"
+tender = "$667,000"  # p. 1, tender amount before contingency
+
+[wychwood_architect]
+path = "2025/05/14-wychwood-architect-increase-of-contract-value.pdf"
+sha256 = "9d4a5bd5b2bf54a67d552a5057771ac18def9c68eed78ff9085d2ddf1d7828a8"
+# p. 2   Shoalts & Zaback Architects Ltd. received the highest score in evaluation process
+submitters = ["Shoalts & Zaback Architects Ltd."]
+call = "RFP"
+reference = "RFP TPL 014-2014"
+stage = "Original 2014 RFP"
+[[wychwood_architect.claims]]
+award = ["Shoalts & Zaback Architects Ltd.", "$963,230"]
+date = 2018-06-18
+minutes = "2025/05/04-minutes-june-18.pdf"  # 18-116, p. 7
+
+[pest_2016]
+path = "2025/05/14-integrated-pest-mgmt-contract-extension.pdf"
+sha256 = "0a6ab5acf9e573f5e420749765639ccec9372477a9bee08b04abf0981f1b2bdc"
+# p. 2   Orkin having achieved the highest aggregate score among all bidders
+submitters = ["Orkin Canada"]
+call = "RFP"
+stage = "Original 2016 RFP"
+# pp. 2–3 give the annual fees, April 2016 award and March 2018 option.
+[[pest_2016.claims]]
+award = ["Orkin Canada", "$820,337"]
+date = 2019-04-29
+minutes = "2025/05/06-minutes-april-29.pdf"  # 19-080, p. 7
+approved = "$166,125"
+lot = "Fourth year, May 2019 to April 2020"
+option = {amount = "$171,109", lot = "Fifth year, conditional on satisfactory performance"}
+prior = [
+    {amount = "$162,396", lot = "First year, May 2016 to April 2017"},
+    {amount = "$160,354", lot = "Second year, May 2017 to April 2018"},
+    {amount = "$160,353", lot = "Third year, May 2018 to April 2019", date = 2018-03-26},
+]
+
+[janitorial_2021]
+path = "2025/05/14-janitorial-services-award-of-contract.pdf"
+sha256 = "c84ac532b383b2f87adea7c31047393703a031cd5f3cd08cc36e18cf71eef5cc"
+# p. 6   TBM Service Group achieved the highest score in the evaluation process
+submitters = ["TBM Service Group"]
+call = "RFP"
+compliant = 4
+reference = "236-21"
+
+[hvac_equipment_2022]
+path = "2025/05/18-2022-hvac-construction-program-award-of-contract.pdf"
+sha256 = "3600de0857fd025bee0ada71b054b17f059919411d1a3ac64ecbc2832a4bc584"
+# p. 2   Ambient Mechanical was the winning proposal
+submitters = ["Ambient Mechanical"]
+call = "RFP"
+[[hvac_equipment_2022.claims]]
+award = ["Ambient Mechanical", "$4,064,700.77"]
+date = 2022-05-24
+minutes = "2025/05/04-minutes-May2024-mtg-draft.pdf"  # 22-116, p. 9
+
+[goldhawk_grounds]
+path = "2025/05/14-goldhawk-park-branch-grounds-construction-award-of-contract.pdf"
+sha256 = "72f98e73264e08e13d7083920e077fbe53409cb0dd870bc2b821c90ba909dd05"
+# p. 4   Struct-Con Construction Ltd. was the lowest bidder meeting all requirements of the RFT
+submitters = ["Struct-Con Construction Limited"]
+call = "RFT"
+compliant = 6
+reference = "228-24-TPL-RFT"
+tender = "$851,894"  # p. 2, tender amount before contingency
+[[goldhawk_grounds.claims]]
+award = ["Struct-Con Construction Limited", "$851,894"]
+date = 2024-12-02
+minutes = "2025/05/07-december-02-minutes.pdf"  # 24-214, p. 5
+
+[richview_waterproofing]
+path = "2025/05/15-richview-branch-waterproofing-increase-to-contract.pdf"
+sha256 = "f9a37024277f4368fdc26800566ba583d7831a7cfe93a7837ce9b40067693c60"
+# p. 3   Restorex Contracting Limited achieved the highest score
+submitters = ["Restorex Contracting Limited"]
+call = "RFP"
+reference = "258-23-TPL-RFP"
+stage = "Original 2023 RFP"
+# p. 3. Seven intervening change orders have no individually reported amounts.
+[[richview_waterproofing.claims]]
+award = ["Restorex Contracting Limited", "$1,120,000"]
+date = 2024-12-02
+minutes = "2025/05/07-december-02-minutes.pdf"  # 24-215, p. 5
+approved = "estimated at $400,000"
+lot = "Emergency repair of main water supply"
+prior = [{amount = "$439,000", lot = "Original waterproofing contract, January 2024"}]
+
+[shelving_2025]
+path = "2025/11/2025-09-29-18-library-shelving-award-of-contract.pdf"
+sha256 = "51628667919503436e8cbc3353aa735b7300b3f797c266e36dd2f6fcab263958"
+# p. 1   Ven-Rez Products Ltd. was the highest scoring proponent through the evaluation of this RFP
+submitters = ["Ven-Rez Products Ltd."]
+call = "RFP"
+
+[grounds_2026]
+path = "2026/05/16-grounds-construction-award-of-contract-1.pdf"
+sha256 = "e7383cb88b26c41986063fad1954eed007e655c8099195855108159b2ebe28fd"
+reference = "123-26-TPL-RFT"
+declared = 6
+compliant = 6
+# Pages 2–3 agree on Cedarbrae despite the $867,700 in the summary.
+# Pages 4–5 confirm evaluation by branch and identify both submissions.
+excluding_hst = [
+    ["Rodas McKnight Constructors Incorporated", "$867,000"],
+    ["H.N. Construction Limited", "$339,000"],
+]
+[grounds_2026.branch_prices]
+"Rodas McKnight Constructors Incorporated" = [["Cedarbrae", "$867,000"]]
+"H.N. Construction Limited" = [["Humber Bay", "$339,000"]]
+
+[hvac_equipment_2026]
+path = "2026/10/15-2026-heating-ventilation-and-air-conditioning-equipment-replacement-award-of-contracts.pdf"
+sha256 = "aaec6c55be91b5c49529d04d48ad143540dbcdcf6ec22a9fadd4203898393df9"
+# p. 5   Library staff have reviewed the submissions from BDA Inc.
+submitters = ["BDA Inc."]
+call = "RFT"
+compliant = 3
+reference = "199-26-TPL-RFT"
+# The tender amount on p. 2 covers only the two selected sites. Table 1 on
+# p. 3 separates the two low bids from the shared $102,006 contingency.
+combined_award = "$1,122,063"  # Tender plus $102,006 contingency, excluding HST
+[hvac_equipment_2026.branch_prices]
+"BDA Inc." = [["Highland Creek", "$492,513"], ["Runnymede", "$527,544"]]
+[[hvac_equipment_2026.claims]]
+awards = [["BDA Inc.", "$1,020,057"]]
+date = 2026-11-02
+minutes = "2026/11/04-november-02-minutes.pdf"  # Draft, 26-181 carried, p. 7
+
+[pleasant_architect_june]
+path = "2026/04/19-pleasant-view-branch-expansion-and-renovation-project-increase-to-architect-contract.pdf"
+sha256 = "bcb9192079fee3e502ffd50ccc9d1992569677e0fd0893d96aad55c07f166287"
+# p. 3   Lebel & Bouliane Inc. achieved the highest score and was granted the contract.
+submitters = ["Lebel & Bouliane Inc."]
+call = "RFP"
+reference = "246-21-TPL-RFP"
+issued_month = "2022-01"  # p. 3 gives only the month
+stage = "Original 2022 RFP"
+# The June Board motion 25-164 (p. 8) deferred this amendment.
+deferred = 2025-06-23
+deferred_amount = "$801,858"
+
+[pleasant_architect_october]
+path = "2025/11/16-pleasant-view-branch-expansion-and-renovation-project-increase-to-architect-contract.pdf"
+sha256 = "aa125f8471d781cc68c9f0cf8eb23ee37158ead064afa91aea331d5ec5dded6b"
+# p. 3   Lebel & Bouliane Inc. achieved the highest score and was granted the contract.
+submitters = ["Lebel & Bouliane Inc."]
+call = "RFP"
+reference = "246-21-TPL-RFP"
+issued_month = "2022-01"  # p. 3 gives only the month
+stage = "Original 2022 RFP"
+[[pleasant_architect_october.claims]]
+# 25-217, p. 8. The approved $240,163 increase brings the contract to $759,097.
+award = ["Lebel & Bouliane Inc.", "$759,097"]
+date = 2025-10-27
+minutes = "2025/11/4-october-27-minutes.pdf"
+
+# Existing tender prices explicitly stated exclusive of HST. Match both name and amount.
+
+[albion]
+path = "2025/05/16-albion-branch-award-of-tender.pdf"
+sha256 = "d2bc5ccc2d17e87716cd5ea18dc9aab0740a04c97dfa5418f72924c53df70bae"
+excluding_hst = [["Aquicon Construction Co. Ltd", "$11,788,000"]]  # p. 1
+[[albion.claims]]
+award = ["Aquicon Construction Co. Ltd", "$12,966,800"]
+date = 2015-06-22
+minutes = "2025/11/04-Minutes-June-22.pdf"  # 15-133, p. 12
+
+[trl_premium]
+path = "2025/05/13-trl-premium-rental-space-renovation-award-of-tender.pdf"
+sha256 = "318916e3101c1eab5a99d8a03187dbe1e2e69d0c1c9ec4790f5464a703d89e6f"
+excluding_hst = [["Brown Daniels Associates", "$794,600"]]  # p. 1
+[[trl_premium.claims]]
+award = ["Brown Daniels Associates", "$874,060"]
+date = 2016-02-22
+minutes = "2025/05/04-minutes-february-22.pdf"  # 16-036, p. 6
+
+[agincourt]
+path = "2025/05/14-agincourt-branch-award-of-contract.pdf"
+sha256 = "0c51a97f4093081d44a6efa6f2f4e436fe7e952800faf57f0db73b60f1d974cb"
+excluding_hst = [["Steelcore Construction Ltd.", "$1,282,000"]]  # p. 1
+[[agincourt.claims]]
+award = ["Steelcore Construction Ltd.", "$1,410,200"]
+date = 2016-03-21
+minutes = "2025/11/04-minutes-march-21.pdf"  # 16-065, p. 8
+
+[nycl_construction]
+path = "2025/05/20-north-york-central-library-award-of-tender.pdf"
+sha256 = "7595346500da9e1215bbdfcb4b1bbbca4714df3fbf74f2fabc6a819f0197e549"
+excluding_hst = [["Struct-Con Construction Ltd.", "$11,220,000"]]  # p. 1
+[[nycl_construction.claims]]
+award = ["Struct-Con Construction Ltd.", "$12,342,000"]
+date = 2016-05-30
+minutes = "2025/05/04-minutes-may-30.pdf"  # 16-121, p. 6
+
+[eglinton_square]
+path = "2025/05/15-eglinton-square-award-of-tender.pdf"
+sha256 = "0e0db1da2834ef993a5523b55ad0029f1481064996d2e4b0872b2c3398eb93d0"
+excluding_hst = [["DASD Contracting Inc.", "$1,112,000"]]  # p. 1
+
+[runnymede]
+path = "2025/05/12-runnymede-branch-award-of-tender.pdf"
+sha256 = "dfe8a17303944c49d8d4ab88ff7631f569a8bbce88be35b58c84584d7f02456a"
+excluding_hst = [["Brown Daniels Associates", "$493,770"]]  # p. 1
+[[runnymede.claims]]
+award = ["Brown Daniels Associates", "$543,147"]
+date = 2016-11-21
+minutes = "2025/05/04-minutes-november-21.pdf"  # 16-210, p. 4
+
+[richview_construction]
+path = "2025/05/16-richview-branch-award-of-tender.pdf"
+sha256 = "56c262d5e44f50711148611cf1bc3cef5952649eba5c1c328c74747527d467b9"
+excluding_hst = [["Pre-Eng Contracting Ltd", "$1,672,000"]]  # p. 1
+[[richview_construction.claims]]
+award = ["Pre-Eng Contracting Ltd", "$1,839,200"]
+date = 2017-09-25
+minutes = "2025/05/04-minutes-september-25.pdf"  # 17-151, p. 8
+
+[wychwood_construction]
+path = "2025/05/15-wychwood-award-of-tender-branch-closure-alternative-service-plan-combined.pdf"
+sha256 = "e4314ac9ef1062ba347435d9ba8de7f51a47382af4f216ee517b7f133be2886c"
+excluding_hst = [["Steelcore Construction Ltd.", "$11,995,400"]]  # p. 1
+[[wychwood_construction.claims]]
+award = ["Steelcore Construction Ltd.", "$13,194,940"]
+date = 2018-06-18
+minutes = "2025/05/04-minutes-june-18.pdf"  # 18-117, p. 7
+
+[nycl_chillers]
+path = "2025/05/15-nycl-award-of-tender-chiller-replacements-combined.pdf"
+sha256 = "3956f06478efe0078df7872cfc4a59d6f2a239bd810b92533e9f24fd4d8accb6"
+excluding_hst = [["LCD Mechanical Inc.", "$591,300"]]  # p. 1
+
+[trl_reading_room]
+path = "2025/05/16-jack-rabinovitch-reading-room-trl-award-of-tender.pdf"
+sha256 = "d3b0a1a8e0799d4e05906f3224f1ab915efd75e7900acd42ca64541a93fc0b5e"
+excluding_hst = [["BDA Inc.", "$577,000"]]  # p. 2
+
+[nycl_phase_two]
+path = "2025/05/18-nycl-phase-2-award-of-tender.pdf"
+sha256 = "21a91ca35b614c50ddccd10c152404f79aa7df9ee4dfe7c5e41528078490b730"
+excluding_hst = [["ROSSCLAIR Contracting Ltd.", "$6,790,000"]]  # p. 1
+
+[lillian_smith]
+path = "2025/05/15-lillian-h-smith-new-cooling-plant-award-of-tender.pdf"
+sha256 = "7a36f47c9affb67cbb645fd468cd687f1224847152e5da9674decb00a2d66ecf"
+excluding_hst = [["Ambient Mechanical Ltd.", "$1,026,696.03"]]  # p. 1
+[[lillian_smith.claims]]
+award = ["Ambient Mechanical Ltd.", "$1,129,365.63"]
+date = 2019-11-25
+minutes = "2025/05/04-minutes-nov-25.pdf"  # 19-213, p. 9
+
+[mount_pleasant]
+path = "2025/05/18-mount-pleasant-branch-award-of-tender.pdf"
+sha256 = "22a1b14bc35bd1da09293c561af2ccd04acda7df6fb9a4a4fc0e1755a1e97baa"
+reference = "241-21-TPL-RFT-Mount Pleasant Renovation"
+excluding_hst = [["Struct-Con Construction Ltd.", "$1,818,232.42"]]  # p. 1
+[[mount_pleasant.claims]]
+award = ["Struct-Con Construction Ltd.", "$1,818,232.42"]
+date = 2021-10-25
+minutes = "2025/05/04-minutes-October2025-mtg-DRAFT.pdf"  # 21-170, p. 8
+
+[nycl_renovation]
+path = "2025/05/18-north-york-central-library-award-of-contract.pdf"
+sha256 = "ee0a86d99a97ba4103d39731e8a78f4e7a81d3096b86faa56898a435bd6db4e3"
+excluding_hst = [["ROSSCLAIR Contractors Inc.", "$1,977,700"]]  # p. 1
+
+[bridlewood]
+path = "2025/05/16-bridlewood-branch-relocation-award-of-tender-revised.pdf"
+sha256 = "307ac8db5bbbfee993c7e8ba08668e958b52fdfdfd62803d809e258442844aa5"
+reference = "252-22-TPL-RFT"
+excluding_hst = [["BDA Inc.", "$7,974,120"]]  # p. 2
+# p. 2. The 2025 increase report p. 2 separately confirms this date and amount.
+[[bridlewood.claims]]
+date = 2022-10-25
+minutes = "2025/05/04-minutes-october-25-draft.pdf"  # 22-190, p. 8
+award = ["BDA Inc.", "$8,771,532"]  # p. 2 includes the contingency
+
+[locke_renovation]
+path = "2025/05/18-locke-branch-award-of-contract.pdf"
+sha256 = "8dbb87c430fc76faadc6e3cde7eb7b6a24409b5f3a1b33cf8ce7d1d509fe7e08"
+reference = "257-23-TPL_RFT"
+excluding_hst = [["Rossclair Contractors Inc.", "$4,686,000"]]  # p. 2
+[[locke_renovation.claims]]
+award = ["Rossclair Contractors Inc.", "$5,154,600"]
+date = 2024-01-29
+minutes = "2025/05/04-january-29-minutes.pdf"  # 24-018, p. 8
+
+[trl_windows]
+path = "2025/05/16-toronto-reference-library-window-replacement-award-of-tender2.pdf"
+sha256 = "b20527c9ad2abeb06b2ede691a8a6cae7238adec8c0a5f97c42ff5acaa175ca5"
+excluding_hst = [["Harbridge and Cross Limited", "$11,400,000"]]  # p. 2
+[[trl_windows.claims]]
+award = ["Harbridge and Cross Limited", "$11,400,000"]
+date = 2024-10-28
+minutes = "2026/04/04-october-28-minutes.pdf"  # 24-190, p. 9
+
+[roofing_2025]
+path = "2025/05/18-2025-roofing-construction-award-of-contracts.pdf"
+sha256 = "3923f0d5db0a7bce646ee682d5f749fc1a805943288600f0dc46bedc672608c5"
+reference = "127-24-OECM-RFT"
+declared = 13
+compliant = 13
+excluding_hst = [
+    ["Proteck Roofing & Sheet Metal Inc.", "$27,104"],
+    ["Viana Roofing & Sheet Metal Ltd.", "$398,100"],
+    ["Semple Gooder Roofing Corporation", "$81,633"],
+    ["Always Roofing Ltd.", "$290,500"],
+]  # p. 2, also pp. 1, 3–4
+date = 2025-03-24
+minutes = "2025/05/04-march-24-minutes.pdf"  # 25-080, p. 8
+
+# Page 3 itemizes the nine lowest compliant bids. The four totals on
+# page 2 exclude the shared contingency of $79,733.
+[roofing_2025.branch_prices]
+"Proteck Roofing & Sheet Metal Inc." = [["Annette", "$27,104"]]
+"Viana Roofing & Sheet Metal Ltd." = [["Downsview", "$182,400"], ["Spadina", "$215,700"]]
+"Semple Gooder Roofing Corporation" = [
+    ["Daniel G. Hill", "$29,295"], ["Main Street", "$36,456"],
+    ["S. Walter Stewart", "$7,072"], ["Davenport", "$8,810"],
+]
+"Always Roofing Ltd." = [["Elmbrook Park", "$43,250"], ["Taylor Memorial", "$247,250"]]
+
+[dawes_construction]
+path = "2026/04/15-dawes-road-reconstruction-and-expansion-project-award-of-construction-contract.pdf"
+sha256 = "475202e6e540b5d19c5e10a2b066ca39f7da356da87e38770ce35d43be57e27d"
+excluding_hst = [["JR Certus Construction Co. Ltd.", "$35,485,050"]]  # p. 2
+[[dawes_construction.claims]]
+award = ["JR Certus Construction Co. Ltd.", "$35,485,050"]
+date = 2025-05-26
+minutes = "2025/11/4-may-26-minutes.pdf"  # 25-135, pp. 6–7
+
+[oakwood]
+path = "2026/10/13-oakwood-village-branch-library-renovation-award-of-tender.pdf"
+sha256 = "4a9cca17bc2a0be13533a47742cc06b5a6dd0007a8b3b00a2671f3bd6ef31667"
+reference = "152-26-TPL-RFT"
+excluding_hst = [["Morosons Construction Ltd.", "$4,728,000"]]  # p. 2
+[[oakwood.claims]]
+award = ["Morosons Construction Ltd.", "$4,728,000"]
+approved = "$5,200,800"  # Tender plus $472,800 contingency, excluding HST
+date = 2026-11-02
+minutes = "2026/11/04-november-02-minutes.pdf"  # Draft, 26-179 carried, pp. 4–5
+
+[sanderson_increase]
+path = "2026/10/16-sanderson-branch-roofing-project-increase-to-construction-contract.pdf"
+sha256 = "8a3156f8afc9b6004a5cc9d6b8ddb4b3f59ca86c89f54f386c20c026e5a78c83"
+# pp. 1–3 identify the $1,139,170 July award for Sanderson, excluding HST.
+[[sanderson_increase.claims]]
+award = ["MJK Construction Inc.", "$1,405,899"]
+continues = "2026/09/21-extended-authority-awards.pdf#1"
+date = 2026-11-02
+minutes = "2026/11/04-november-02-minutes.pdf"  # Draft, 26-182 carried, p. 7
+
+# These figures are commitments. Keep the named bid without an inferred dollar price.
+
+[waste_2019]
+path = "2025/05/15-waste-management-award-of-contract.pdf"
+sha256 = "f85208101d130e71272719049a1bc4b592abef6ed9d18473098b040902419d94"
+issued_month = "2018-11"  # p. 2 gives only the month
+# p. 1   five-year ceiling includes a $25,932 contingency
+award_only = ["Waste Management of Canada Corporation", "$544,586"]
+[[waste_2019.claims]]
+award = ["Waste Management of Canada Corporation", "$544,586"]
+date = 2019-04-29
+minutes = "2025/05/06-minutes-april-29.pdf"  # 19-081, p. 7
+
+[firewall]
+path = "2025/05/16-check-point-firewall-upgrade-award-of-contract.pdf"
+sha256 = "66b2c729a7d672721cf00849ca4ca3cb1e2fb8b9cded23399c9808748016613a"
+reference = "TPL RFP 005-2020"
+# p. 1   five-year estimated capital and operating costs
+award_only = ["Access 2 Networks", "$1,502,500"]
+[[firewall.claims]]
+award = ["Access 2 Networks", "$1,502,500"]
+date = 2020-11-16
+minutes = "2025/05/07-minutes-nov-16-mtg.pdf"  # 20-207, p. 9
+
+[fire_alarm]
+path = "2025/05/18-fire-alarm-system-replacement-award-of-contract.pdf"
+sha256 = "0e3bef43fc56cd0a8ec5b536b1205e79f15612e6a595e3543ace5583fc62e934"
+# p. 2   award amount only, p. 3 identifies the sole submission meeting the technical threshold
+award_only = ["Anacond Contracting Inc.", "$3,382,948.21"]
+[[fire_alarm.claims]]
+award = ["Anacond Contracting Inc.", "$3,382,948.21"]
+date = 2023-06-19
+minutes = "2025/05/04-june-19-minutes.pdf"  # 23-126, p. 7
+
+[kidsstops]
+path = "2025/05/16-kidsstop-award-of-contract.pdf"
+sha256 = "f4c15d6aa5a37a9bcbe34c121e6ebdb6aae442ca4c42667710250acc44226f2a"
+issued_month = "2019-12"  # p. 3 gives only the month
+[[kidsstops.claims]]
+award = ["Burgeon Group", "$2,233,000"]
+date = 2020-02-24
+minutes = "2025/05/04-minutes-feb-24.pdf"  # 20-043, p. 10
+
+# Originals for the following change orders and extensions. Their URL is the
+# reference where the original report has no printed competition number.
+
+[security_2018]
+path = "2025/05/06-security-guard-service-award-of-contract.final_.pdf"
+sha256 = "d4013a10c2c8a787bd126d3946b92f6b735c7a79e5d8607717271b86ae2c181c"
+[[security_2018.claims]]
+date = 2018-08-16
+minutes = "2025/05/06-minutes-august-16-special-mtg.pdf"  # 18-131, p. 3
+award = ["GardaWorld", "$11.609 million"]
+
+[northern_remediation]
+path = "2025/05/12-northern-district-branch-exterior-remediation-award-of-tender.pdf"
+sha256 = "01f0b54bb01aac1ab555096ce4319c6ef0b276cf19cefb6be1c35c1be23d8f61"
+[[northern_remediation.claims]]
+date = 2022-09-19
+minutes = "2025/05/04-minutes-september-19-draft.pdf"  # 22-161, pp. 4–5
+award = ["HN Construction Limited", "$1,853,681"]
+
+# Minutes identify each decision separately, including full contract limits.
+
+[[eglinton_square.claims]]
+award = ["DASD Contracting Inc.", "$1,157,000"]
+date = 2016-06-27
+minutes = "2025/05/04-minutes-june-27.pdf"  # 16-146, p. 7
+
+[[humber_summit.claims]]
+award = ["Brown Daniels Associates Inc.", "$993,300.00"]
+date = 2017-05-15
+minutes = "2025/05/04-minutes-may-15.pdf"  # 17-097, p. 5
+
+[[nycl_chillers.claims]]
+award = ["LCD Mechanical Inc.", "$650,430"]
+date = 2018-10-29
+minutes = "2025/05/04-minutes-october-29.pdf"  # 18-178, p. 5
+
+[[intrusion_prevention.claims]]
+award = ["Information Systems Architects Inc.", "$1,412,560"]
+date = 2018-10-29
+minutes = "2025/05/04-minutes-october-29.pdf"  # 18-179, p. 6
+
+[[trl_reading_room.claims]]
+award = ["BDA Inc.", "$577,000"]
+date = 2019-09-23
+minutes = "2025/05/04-minutes-sep-23.pdf"  # 19-156, p. 9
+
+[[nycl_phase_two.claims]]
+award = ["ROSSCLAIR Contracting Ltd.", "$6,790,000"]
+date = 2019-09-23
+minutes = "2025/05/04-minutes-sep-23.pdf"  # 19-158, p. 9
+
+[printers]
+reference = "RFP No. 3409-19-079"
+path = "2025/05/18-printers-and-print-services-award-of-contract.pdf"
+sha256 = "32c9a4610d89b4b36f2162c8bc9772a673c9f9a7dede87f9009281b5d3a1f82c"
+[[printers.claims]]
+award = ["HP Canada Ltd.", "$2,011,024"]
+date = 2020-09-21
+minutes = "2025/05/06-minutes-sep-21-regular-mtg.pdf"  # 20-158, p. 8
+
+[computing_devices]
+path = "2025/05/11-IT-computing-devices-award-of-contract.pdf"
+sha256 = "baf2776d652c9124b65dceddf93cd1fc6c6b061afdb12176b412be2d248208f5"
+[[computing_devices.claims]]
+award = ["Dell Canada", "approximately $5.5 million"]
+date = 2021-09-27
+minutes = "2025/05/04-minutes-September2027-mtg.pdf"  # 21-136, p. 6
+
+[it_advisory]
+path = "2025/05/16-IT-strategic-advisory-services-award-of-contract.pdf"
+sha256 = "c655df03358a6151756b89866a383f88cc2b5a2982360c242b02a4b3ca3ee070"
+[[it_advisory.claims]]
+award = ["Integra Data Systems Corp.", "$1.27 million"]
+date = 2021-12-06
+minutes = "2025/05/07-minutes-December-06-mtg-DRAFT.pdf"  # 21-194, p. 7
+
+[[nycl_renovation.claims]]
+award = ["ROSSCLAIR Contractors Inc.", "$2,175,470"]
+date = 2021-12-06
+minutes = "2025/05/07-minutes-December-06-mtg-DRAFT.pdf"  # 21-196, p. 8
+
+[microsoft_365]
+path = "2025/05/18-Microsot-M365-user-license-renewal-award-of-contract.pdf"
+sha256 = "fd83de0a5a07580af9dced22d55fd0fcae611e8750b6655bc0337fa250078705"
+[[microsoft_365.claims]]
+award = ["Softchoice Corporation", "$1,339,600"]
+date = 2022-01-24
+minutes = "2025/05/04-minutes-January-24-mtg-draft.pdf"  # 22-019, p. 7
+
+[[janitorial_2021.claims]]
+award = ["TBM Service Group", "$18,929,691.06"]
+date = 2022-02-28
+minutes = "2025/05/04-minutes-february-28-mtg-draft.pdf"  # 22-042, pp. 5–6
+
+[professional_resources]
+path = "2025/05/16-specialized-professional-services-award-of-contract.pdf"
+sha256 = "fe9e565fed94d1da4c0b615bef7bbfe065cc64e505fcbb1b219d049fe2fc6b89"
+[[professional_resources.claims]]
+award = ["Eagle Professional Resources Inc.", "$5.7 million"]
+date = 2022-02-28
+minutes = "2025/05/04-minutes-february-28-mtg-draft.pdf"  # 22-044, p. 6
+
+[roofing_2023]
+path = "2025/05/14-2023-roofing-construction-award-of-contract.pdf"
+sha256 = "69c93e6c39df4ed02360182799c23d211e6d1ecfb23b94fd981085e26d06c493"
+declared = 13
+compliant = 13
+# Pages 2–3 and motion 23-081 give the same six low bids and awarded prices.
+[roofing_2023.branch_prices]
+"Proteck Roofing and Sheet Metal Inc." = [
+    ["Eatonville", "$675,155.00"], ["Evelyn Gregory", "$335,588.00"], ["McGregor Park", "$489,134.00"],
+]
+"Sinclair Industrial Roofing Inc." = [["Humber Bay", "$182,934.33"]]
+"Semple Gooder Roofing Corporation" = [["Richview", "$48,274.00"]]
+"Tectra Group Inc." = [["Runnymede", "$258,507.25"]]
+
+[[roofing_2023.claims]]
+awards = [
+    ["Proteck Roofing and Sheet Metal Inc.", "$675,155.00 (Eatonville); $335,588.00 (Evelyn Gregory); $489,134.00 (McGregor Park)"],
+    ["Sinclair Industrial Roofing Inc.", "$182,934.33 (Humber Bay)"],
+    ["Semple Gooder Roofing Corporation", "$48,274.00 (Richview)"],
+    ["Tectra Group Inc.", "$258,507.25 (Runnymede)"],
+]
+date = 2023-04-24
+minutes = "2025/05/04-april-24-minutes.pdf"  # 23-081, p. 6
+
+[snack_programs]
+path = "2025/05/17-snack-programs-award-of-contract.pdf"
+sha256 = "c315fb731af8c696544bd731f98f9e785758f20c20ff14ecda3c40f390c15a5b"
+[[snack_programs.claims]]
+award = ["FoodReach", "$2,653,450"]
+date = 2023-10-30
+minutes = "2025/10/04-october-30-minutes.pdf"  # 23-174, p. 7
+
+[social_services_2024]
+path = "2025/05/16-social-services-team-extension-of_contract.pdf"
+sha256 = "de1a360e4a890e84b969eb7ac867e1f95510e0cfd15be756bbf77339efd2c151"
+[[social_services_2024.claims]]
+award = ["Gerstein Crisis Centre", "$871,408"]
+date = 2024-03-25
+minutes = "2025/05/04-march-25-minutes.pdf"  # 24-068, p. 6
+
+[[security_2024.claims]]
+award = ["Cancom Security", "$34.139 million"]
+date = 2024-03-25
+minutes = "2025/05/04-march-25-minutes.pdf"  # 24-069, p. 7
+
+[[financial_empowerment.claims]]
+awards = [
+    ["North York Community House", "$1,537,546.80"],
+    ["WoodGreen Community Services", "$523,006.50"],
+]
+date = 2025-06-23
+minutes = "2025/11/2025-09-29-04-june-23-minutes.pdf"  # 25-162, pp. 6–7
+
+[bridge_extension]
+path = "2026/04/22-bridge-platform-extension-of-contract.pdf"
+sha256 = "16304a67866e2a56f994cd31ce1bad7bb2511c544198bdbda2f9a53101ad9429"
+[[bridge_extension.claims]]
+award = ["Thinksmart Technologies FC LLC", "$490,000"]
+date = 2025-06-23
+minutes = "2025/11/2025-09-29-04-june-23-minutes.pdf"  # 25-167, p. 9
+
+[ils_hosting]
+path = "2025/11/2025-09-29-13-integrated-library-system-hosting-award-of-contract.pdf"
+sha256 = "a145e168c4719088f9fc4b71e850b1a8c33a7360f9ceee0c2a859e730f51a1f5"
+[[ils_hosting.claims]]
+award = ["SirsiDynix (Canada) Inc.", "$3,022,037"]
+date = 2025-09-29
+minutes = "2025/11/4-september-29-minutes.pdf"  # 25-186, p. 5
+
+[service_management]
+path = "2025/11/2025-09-29-16-enterprise-service-management-award-of-contract.pdf"
+sha256 = "cb73e030511e0d8303463c6aa533783ac0406cc8684bbd745ae7068ae26a0f27"
+[[service_management.claims]]
+award = ["Telus Corporation", "$944,756"]
+date = 2025-09-29
+minutes = "2025/11/4-september-29-minutes.pdf"  # 25-189, p. 6
+
+[[incident_reporting.claims]]
+award = ["Resolver Inc.", "$1,017,625"]
+date = 2025-09-29
+minutes = "2025/11/4-september-29-minutes.pdf"  # 25-190, p. 6
+
+[[shelving_2025.claims]]
+award = ["Ven-Rez Products Ltd.", "$3,025,000"]
+date = 2025-09-29
+minutes = "2025/11/4-september-29-minutes.pdf"  # 25-191, p. 7
+
+[network_upgrade]
+path = "2025/11/18-network-upgrade-and-replacement-award-of-contract-combined.pdf"
+sha256 = "ffe1f73d09da917af2c3391a0938690e60a5ee5a38d745f94072fdb3453e8d82"
+[[network_upgrade.claims]]
+award = ["OnX Enterprise Solutions Ltd", "$15,590,182"]
+date = 2025-10-27
+minutes = "2025/11/4-october-27-minutes.pdf"  # 25-215, p. 7
+
+[[elevators_2025.claims]]
+award = ["Bruce Elevator Service Ltd.", "$3,770,364"]
+date = 2025-10-27
+minutes = "2025/11/4-october-27-minutes.pdf"  # 25-220, p. 9
+
+[[trl_lower_level.claims]]
+award = ["BDA Inc.", "$2,629,088"]
+date = 2026-03-23
+minutes = "2026/04/04-march-23-minutes.pdf"  # 26-058, p. 4
+
+[[pest_2026.claims]]
+award = ["Orkin Canada Corporation", "$2,547,838"]
+date = 2026-04-20
+minutes = "2026/05/04-april-20-minutes.pdf"  # 26-083, p. 7
+
+# Link only where the later report identifies the earlier approval.
+# Each retains its own award rows, even when the name or contract value changed.
+
+[security_2019]
+path = "2025/05/15-security-guard-service-increase-to-contract-value-and-po.pdf"
+sha256 = "7a795a1fc6a0a5b6e3d86e87ed80069f3b280c358565061dcde7f5700ab9b674"
+[[security_2019.claims]]
+amends = "security_2018"  # p. 4, August 16, 2018 approval
+award = ["Garda World", "$2.231 million"]
+date = 2019-09-23
+minutes = "2025/05/04-minutes-sep-23.pdf"  # 19-155, p. 8
+
+[security_2021]
+path = "2025/05/13-security-guard-service-increase-to-the-value-of-the-contract-and-purchase-order.pdf"
+sha256 = "f05ddacd66a3481fa58d9d311691dabd664a969098fd9cdd187e07e7a1456c54"
+[[security_2021.claims]]
+date = 2021-02-22
+minutes = "2025/05/04-minutes-Feb-22-mtg-draft.pdf"  # 21-038, p. 6
+amends = "security_2018"  # p. 2, August 16, 2018 approval
+award = ["Garda World", "$1.000 million"]
+
+[security_two_terms]
+path = "2025/05/12-security-guard-service-increase-to-the-value-of-the-contract-and-purchase-order.pdf"
+sha256 = "98a51631247e71cfdc37909901a30f889e2ab3475019fa38433ba261168bcfce"
+[[security_two_terms.claims]]
+date = 2021-06-22
+minutes = "2025/05/04-minutes-June-22-mtg-DRAFT.pdf"  # 21-118, pp. 5–6
+# p. 2   Preserve both recommendations as printed. The first option ends August 31 per p. 1.
+amends = "security_2018"  # p. 3, August 16, 2018 approval
+awards = [
+    ["Garda World", "$0.860 million increase for a revised value of $4.619 million (third year, September 1, 2020 to August 31, 2021)"],
+    ["Garda World", "$0.700 million increase for a revised cost of $3.512 million (first optional year, September 1, 2021 to August 21, 2022)"],
+]
+
+[security_increase]
+path = "2025/05/14-security-guard-service-increase-to-the-value-of-the-contract-and-purchase-order.pdf"
+sha256 = "68ee749ab18f3038df4491fe1ad422abb62bf3e0ad783f3495a253e0f42ae5f1"
+[[security_increase.claims]]
+amends = "security_2018"  # p. 2, August 16, 2018 approval
+award = ["Garda World", "$1.333 million increase, for a revised value of $4.846 million"]
+date = 2021-12-06
+minutes = "2025/05/07-minutes-December-06-mtg-DRAFT.pdf"  # 21-192, pp. 5–6
+
+[security_second_option]
+path = "2026/02/11-security-guard-service-award-of-contract.pdf"
+sha256 = "fb428f06695e56533e0bef9efce3c6c078dfb239a2c40dce9ac2ca575e6cdb43"
+[[security_second_option.claims]]
+date = 2022-06-20
+minutes = "2025/05/04-minutes-June2020-mtg-draft.pdf"  # 22-138, p. 4
+amends = "security_2018"  # p. 2, August 16, 2018 approval
+award = ["Garda World", "$4.866 million"]
+
+[security_six_months]
+path = "2026/03/14-security-guard-services-extension-of-contract.pdf"
+sha256 = "b6233835b7899ab5f900941c6e2a02673d6eca55d254cc8f08a2cba80221a80d"
+[[security_six_months.claims]]
+date = 2023-06-19
+minutes = "2025/05/04-june-19-minutes.pdf"  # 23-122, pp. 5–6
+amends = "security_2018"  # p. 3, August 16, 2018 approval
+award = ["Garda World", "$2,595,000"]
+
+[security_two_months]
+path = "2026/04/16-security-guard-services-extension-of-contract.pdf"
+sha256 = "0ab47f11a9c3bd2ae1f51555f8697344f0d1b9b49e4ef0c71194d6d7bc44d02a"
+[[security_two_months.claims]]
+date = 2024-02-26
+minutes = "2025/05/04-february-26-minutes.pdf"  # 24-043, p. 7
+amends = "security_2018"  # p. 3, August 16, 2018 approval
+award = ["Garda World", "approximately $865,000"]
+
+[cancom_increase]
+path = "2026/04/16-security-guard-services-increase-to-contract.pdf"
+sha256 = "aa2eef65840dad9ea6c831a388cc9823810d08a50d7edc84428e1323e45c6375"
+[[cancom_increase.claims]]
+date = 2025-03-24
+minutes = "2025/05/04-march-24-minutes.pdf"  # 25-078, pp. 6–7
+amends = "security_2024"  # p. 3, March 25, 2024 approval
+award = ["Cancom Security", "$1,837,143"]
+
+[financial_empowerment_increase]
+path = "2026/05/17-financial-empowerment-service-increase-of-contract.pdf"
+sha256 = "60bec9606da6e9e8f84b84c016027492f2b234ff13ec80add5f93e3ed398f534"
+[[financial_empowerment_increase.claims]]
+amends = "financial_empowerment"  # p. 4, June 23, 2025 approval
+award = ["North York Community House", "$828,086"]
+date = 2026-05-25
+minutes = "2026/06/05-may-25-minutes.pdf"  # 26-109, p. 7
+
+[centennial_net_zero]
+path = "2025/05/11-centennial-architect-fee-increase-net-zero-building-combined.pdf"
+sha256 = "eb69a52c5e45bedc51be1962411112799b92560ede40615292975f3e15fe30cf"
+[[centennial_net_zero.claims]]
+date = 2019-12-16
+minutes = "2025/05/07-minutes-dec-16.pdf"  # 19-231, p. 5
+amends = "centennial_architect"  # p. 2, February 25, 2019 approval
+award = ["Ken Fukushima Architecture jointly with McCallum Sather Architects Inc.", "$980,662"]
+
+[centennial_architect_increase]
+path = "2026/03/13-centennial-branch-increase-to-architect-contract.pdf"
+sha256 = "5642bbbd83a46f63b1516af954c1d4b9951783206e4ddff89d8e7f406867641d"
+[[centennial_architect_increase.claims]]
+# p. 3   The same two firms are listed in reverse order on the original joint proposal.
+amends = "centennial_architect"  # p. 3, February 25, 2019 approval
+award = ["McCallum Sather Architects Inc. jointly with Ken Fukushima Architecture", "$120,594"]
+date = 2026-03-23
+minutes = "2026/04/04-march-23-minutes.pdf"  # 26-059, pp. 4–5
+
+[hvac_first_option]
+path = "2026/02/15-hvac-and-chiller-maintenance-service-award20of20contract.pdf"
+sha256 = "1b72f55f180ecd2f628910da8395b052beba717221842410793030ecb35be2bd"
+[[hvac_first_option.claims]]
+date = 2022-03-28
+minutes = "2025/05/06-minutes-March2028-mtg-draft.pdf"  # 22-068, p. 5
+amends = "hvac_2019"  # p. 2, April 29, 2019 approval
+award = ["Smith & Long Mechanical Ltd", "$1,322,023"]
+
+[hvac_2024_extension]
+path = "2026/04/18-comprehensive-HVAC-chiller-maintenance-service-extension-of-contract.pdf"
+sha256 = "0444f52c2affdd189c3b6d4b666e2c93b69d6ad9d541b73145ed8b6afd88ecfd"
+[[hvac_2024_extension.claims]]
+amends = "hvac_2019"  # p. 3, April 29, 2019 approval
+award = ["Smith & Long Mechanical Ltd.", "$791,162"]
+date = 2024-03-25
+minutes = "2025/05/04-march-25-minutes.pdf"  # 24-070, p. 8
+
+[wireless_extension]
+path = "2025/05/17-wireless-service-solution-contract-extension-2025.pdf"
+sha256 = "49673653aeec5225c424a25c8e32f7ebb6bf190e9c237a0be3bb2f5622cec82e"
+[[wireless_extension.claims]]
+# p. 4   TPL consented to the July 2020 assignment from IntelliGO to Lanworks.
+amends = "wireless"  # p. 3, November 19, 2018 approval
+award = ["Lanworks Inc.", "$1.292 million"]
+date = 2025-02-24
+minutes = "2025/05/04-february-24-minutes.pdf"  # 25-048, p. 9
+
+[dawes_architect_increase]
+path = "2025/11/16-dawes-road-branch-increase-to-architect-contract.pdf"
+sha256 = "b2b676705c6c87fbd980f99f0ea5a893dcda18e6d033d6405f6ebacacd458b85"
+[[dawes_architect_increase.claims]]
+date = 2025-05-26
+minutes = "2025/11/4-may-26-minutes.pdf"  # 25-136, p. 7
+amends = "dawes_architect"  # p. 2, November 16, 2020 approval
+award = ["Perkins & Will Canada Inc.", "$739,386 increase, bringing the revised contract value to $2,932,443"]
+
+[janitorial_increase]
+path = "2026/04/17-janitorial-services-increase-to-contract.pdf"
+sha256 = "e17f4bb1252685d5c063e1490608b1d8f65144cf67161c909eefead8223831e6"
+[[janitorial_increase.claims]]
+date = 2025-03-24
+minutes = "2025/05/04-march-24-minutes.pdf"  # 25-079, p. 7
+amends = "janitorial_2021"  # p. 3, February 28, 2022 approval
+award = ["TBM Service Group", "$2,486,298"]
+
+[bridlewood_increase]
+path = "2026/04/20-bridlewood-branch-construction-increase-to-tender.pdf"
+sha256 = "df6833a6af2534cef4793eea5a7ea780f5632e0008d7989f38a992545c1cdee9"
+[[bridlewood_increase.claims]]
+date = 2025-04-22
+minutes = "2025/11/04-april-22-minutes.pdf"  # 25-116, p. 8
+amends = "bridlewood"  # p. 2, October 25, 2022 approval
+award = ["BDA Inc.", "$255,829"]
+
+[northern_remediation_increase]
+path = "2026/03/16-2023-capital-budget-adjustment-increase-construction-contract-northern-district-branch.pdf"
+sha256 = "dd3a91f08c81d40bf56125662b84fab9e417f17f78d0f519059428099c539a38"
+[[northern_remediation_increase.claims]]
+date = 2023-06-19
+minutes = "2025/05/04-june-19-minutes.pdf"  # 23-124, p. 7
+amends = "northern_remediation"  # p. 4, September 19, 2022 approval
+award = ["HN Construction Limited", "up to $1,000,000"]
+
+[professional_increase]
+path = "2026/04/15-specialized-professional-services-increase-to-contract.pdf"
+sha256 = "551c2566b9db71de6b8a719273110961c4fa4e413151e6a362d858a938ce44c6"
+[[professional_increase.claims]]
+date = 2024-06-24
+minutes = "2025/05/4-june-24-minutes.pdf"  # 24-136, p. 5
+# p. 1   Eagle Professional Resources Inc. is now known as S.i. Systems.
+amends = "professional_resources"  # p. 2, February 28, 2022 approval
+award = ["S.i. Systems", "$3.4 million"]
+
+[professional_2025]
+path = "2026/04/15-specialized-contracted-services-increase-to-contract-v2.pdf"
+sha256 = "2714532aaaf59b074089f52e8c9680608dca9eca515934fa5c8a2f10d007954f"
+[[professional_2025.claims]]
+amends = "professional_resources"  # p. 2, February 28, 2022 approval
+award = ["S.i. Systems", "$4.4 million"]
+date = 2025-02-24
+minutes = "2025/05/04-february-24-minutes.pdf"  # 25-046, p. 8
+
+[professional_2026]
+path = "2025/11/18-specialized-professional-services-extension-of-contract.pdf"
+sha256 = "790b9ba48b8574f4f078bae2bd1b3568ae83e2dd2351acd911812133785dd41e"
+[[professional_2026.claims]]
+date = 2025-12-01
+minutes = "2026/01/07-december-minutes.pdf"  # 25-242, p. 7
+amends = "professional_resources"  # p. 3, February 28, 2022 approval
+award = ["S.i. Systems", "$2.1 million"]
+
+# Agreements and increases. The award pair is the staff-only cache observation.
+
+[scarborough_initial]
+path = "2025/05/13-38.pdf"
+sha256 = "398e4c8877c88b039765405ba20b2f4bc4b23c7b5e3dc58ee94459076641c645"
+# Increases only. The cumulative ceilings include the original contracts.
+date = 2014-03-24
+minutes = "2025/05/04-22.pdf"  # 14-055, p. 9
+[[scarborough_initial.agreements]]
+award = ["LGA Partners & Phillip H Carter Architects in Joint Venture", "up to $541,540.23"]
+approved = "$41,040.23"
+lot = "Streetscape, first phase"
+[[scarborough_initial.agreements]]
+award = ["Aquicon Construction Co. Ltd.", "up to $7,980,785.91"]
+approved = "$594,785.91"
+lot = "Streetscape, first phase"
+
+[scarborough_second]
+path = "2025/05/12-37.pdf"
+sha256 = "2500649bd33b00598a0928f8350ff2a58ea6a82858066550c095a31fc9cf6f7a"
+# Staff p. 2 names both contracts and recaps both March changes. The amendment on p. 8 adds Civic Green.
+date = 2014-04-28
+minutes = "2025/05/04-12.pdf"  # 14-082, pp. 7–9
+previous = "scarborough_initial"
+[[scarborough_second.agreements]]
+award = ["LGA Partners & Phillip H Carter Architects in Joint Venture", "$565,737.54"]
+prior_title = "Architectural services for the Scarborough Civic Centre Branch"
+approved = "$24,197.31"
+lot = "Streetscape, second phase, subject to Council funding"
+additional = {lot = "Civic Green, subject to Council funding", amount = "up to $200,000"}
+[[scarborough_second.agreements]]
+award = ["Aquicon Construction Co. Ltd.", "$8,427,309.29"]
+prior_title = "Construction work for the Scarborough Civic Centre Branch"
+approved = "$446,523.38"
+lot = "Streetscape, second phase, subject to Council funding"
+
+[hotspot_pilot]
+path = "2025/05/12-wi-fi-hotspot-lending-approval-of-contract-for-data-comms.pdf"
+sha256 = "3ccc755e5d9bdd632c1c88d0f109a08f2b732873e907d2d9e17f30d140fd4185"
+# Phase 3. This report gives no provincial reference.
+date = 2017-06-19
+minutes = "2025/05/04-minutes-june-19.pdf"  # 17-119, p. 3
+[[hotspot_pilot.agreements]]
+award = ["Rogers", "approximately $685,000, excluding HST"]
+approved = "approximately $685,000"
+
+[hotspot_four]
+path = "2025/05/15-wi-fi-hotspot-lending-project-data-comms-contract-approval.pdf"
+sha256 = "69d038fe6eaad6517a0f0470630143685fa9ee0e80829e53f82360ed82d5bc91"
+# Phase 4. The same supplier provided a new block of 550 devices.
+date = 2018-02-26
+minutes = "2025/05/04-minutes-february-26.pdf"  # 18-041, p. 6
+[[hotspot_four.agreements]]
+award = ["Rogers", "approximately $660,000"]
+
+[hotspot_2020]
+path = "2025/05/12-wi-fi-hotspot-lending-award-of-contract-2020.pdf"
+sha256 = "c1a1df591f305c3fe56881caee3e0bcc59c3440a401970f41f31e89de073f11e"
+# Staff p. 2 identifies Rogers by its full vendor-of-record name.
+date = 2020-04-27
+minutes = "2025/05/05-minutes-apr-27-regular-mtg.pdf"  # 20-067, p. 8
+reference = "OSS-00415819"
+title = "Provincial agreement for paging and mobile devices and services"
+[[hotspot_2020.agreements]]
+award = ["Rogers Communications Canada Inc.", "$1,200,000.00"]
+prior_title = "Wi-Fi Hotspot Lending – Award of Contract for Data Communications (2020)"
+approved = "approximately $1,200,000.00"
+lot = "Hotspot lending, May 2020 to April 2022"
+
+[hotspot_2022]
+path = "2025/05/16-wi-fi-hotspot-lending-award-of-contract-for-data-communications.pdf"
+sha256 = "61e92f2907499c5ef046c35d77dbe26c0eb520d81575a82c3458e9d533bf5e04"
+# The vote and recommendation use Rogers Communications Inc. The provincial agreement names Canada Inc.
+date = 2022-04-25
+minutes = "2025/05/04-minutes-April202520-mtg-draft.pdf"  # 22-087, p. 6
+reference = "OSS-00415819"
+title = "Provincial agreement for paging and mobile devices and services"
+[[hotspot_2022.agreements]]
+award = ["Rogers Communications Inc.", "$1,200,000"]
+prior_title = "Wi-Fi Hotspot Lending – Data communications service contract"
+approved = "approximately $1,200,000"
+lot = "Hotspot lending, May 2022 to April 2024"
+
+[hotspot_2024]
+path = "2026/04/15-data-communications-award-of-contract.pdf"
+sha256 = "2b4d7d044b5e62e4a38530fb8a9900e8eeeb7a3cbb38f6ad614d73e9449959a0"
+# The vote names Rogers Communications Inc. Keep the externally funded kits distinct.
+date = 2024-03-25
+minutes = "2025/05/04-march-25-minutes.pdf"  # 24-067, p. 6
+reference = "OSS-00415819"
+title = "Provincial agreement for paging and mobile devices and services"
+[[hotspot_2024.agreements]]
+award = ["Rogers Communications Inc.", "approximately $1,200,000"]
+prior_title = "Data communications for the Wi-Fi Hotspot Lending Program (1000 Wi-Fi hotspot devices and a two-year unlimited data plan)"
+lot = "Hotspot lending, May 2024 to April 2026"
+[[hotspot_2024.agreements]]
+award = ["Rogers Communications Inc.", "not to exceed $550,000"]
+prior_title = "Data communications for Internet Connectivity Kits (up to 450 Wi-Fi hotspot devices and a two-year unlimited data plan)"
+lot = "Internet connectivity kits, May 2024 to April 2026, external funding only"
+
+[unified_communications]
+path = "2025/05/17-unified-communications-as-a-service-award-of-contract.pdf"
+sha256 = "f93d0faa84fd10527658d53b1974199cb46cac28b4fa75ff21259843c080154b"
+# Adoption of City contract 47021195. Excludes equipment and two optional years.
+date = 2021-12-06
+minutes = "2025/05/07-minutes-December-06-mtg-DRAFT.pdf"  # 21-195, p. 8
+[[unified_communications.agreements]]
+award = ["OnX Enterprise Solutions Ltd.", "$859,248"]
+approved = "approximately $859,248"
+
+[wan_services]
+path = "2025/05/17-modernized-branch-WAN-and-internet-communications-services-award-of-contract.pdf"
+sha256 = "9821516e2b37d851a0518ee04c07a53a300a9bfba1dc90e11aeab21333f9bc0c"
+# The 2009 City contract and its amendment are described on staff p. 3.
+date = 2022-01-24
+minutes = "2025/05/04-minutes-January-24-mtg-draft.pdf"  # 22-018, p. 7
+[[wan_services.agreements]]
+award = ["Beanfield Technologies Inc.", "$4,170,000"]
+approved = "approximately $4,170,000"
+
+[apple_deferred]
+path = "2025/05/13-apple-equipment-commitment-of-funds.pdf"
+sha256 = "effef6cdd7e8176cbfc00ca8ecf8f67a1fa51aa901dd736502aceb6225635863"
+# The Board deferred the proposal. Only the May decision authorizes spending.
+date = 2023-04-24
+minutes = "2025/05/04-april-24-minutes.pdf"  # 23-080, p. 5
+deferred_commitment = true
+[[apple_deferred.agreements]]
+award = ["Apple Canada Inc.", "up to $4,034,436"]
+prior_title = "Supply of Apple hardware, software and peripherals"
+
+[apple_commitment]
+path = "2026/03/14-apple-equipment-commitment-of-funds.pdf"
+sha256 = "fe25de94345320bf6155d6a1c339a8a8c8a6cd0b3cb8f671170de2783b511954"
+# The four annual estimates are components of this one ceiling.
+date = 2023-05-23
+minutes = "2025/05/4-may-23-minutes.pdf"  # 23-102, p. 5
+[[apple_commitment.agreements]]
+award = ["Apple Canada Inc.", "$4,034,436"]
+approved = "up to $4,034,436"
+
+[staff_technology]
+path = "2025/05/18-staff-technology-renewal.pdf"
+sha256 = "6074761bbf81e4aacad31e6d19ba8ac81261378a216eabdeb8984f7b99a2b302"
+# OECM co-operative purchase. The motion gives no individual allocations.
+date = 2023-10-30
+minutes = "2025/10/04-october-30-minutes.pdf"  # 23-175, p. 8
+title = "Staff technology renewal, November 2023 to October 2026 (shared limit of $9,825,000 excluding HST)"
+suppliers = ["CDW Canada", "Compugen Inc.", "Dell Technologies"]
+[[staff_technology.agreements]]
+award = ["CDW Canada, Compugen Inc. and Dell Technologies", "$9,825,000"]
+prior_title = "Staff Technology Renewal – supply of staff computing devices, accessories and professional services"
+
+[central_handling]
+path = "2026/06/12-central-automated-materials-handling-system-award-of-contract-combined.pdf"
+sha256 = "0c14375481939f66e8d798e1c1f5b29b121d83c5653e6f8709db796cc0d6eaf7"
+[[central_handling.claims]]
+award = ["Lyngsoe Systems", "$10,025,421"]  # p. 1, includes two potential five-year extensions.
+date = 2026-06-22
+minutes = "2026/09/04-june-22-minutes.pdf"  # 26-134, p. 4
+
+[physical_security]
+path = "2026/09/12-physical-security-technology-installation-maintenance-and-support-services-increase-to-contract.pdf"
+sha256 = "796c53d76ddee0447a3434a9ec6fa379c59973ccd9cf56e799ce8a2fc4b378e1"
+# pp. 1, 4 and 6. Four firms qualified under the 2024 RFSQ, with no individual allocations.
+call = "RFSQ"
+stage = "Prequalification application"
+submitters = ["ABC Security Access Systems", "NetraClouds", "Network Factory Inc.", "Vern Solutions Inc."]
+initial = "2025 roster appointment, shared limit of $750,000"
+increase = "Increase of $4,223,800 to shared authority of $4,973,800"
+date = 2026-09-28
+minutes = "2026/10/04-september-28-minutes-1.pdf"  # 26-149, p. 4
+
+[materials_recovery]
+path = "2026/09/16-tpl-materials-recovery-service-award-of-contract.pdf"
+sha256 = "7117babf5c8864ba716452aaf23cb4c6cb43ac81ab5258f9c5ae4f210ce00421"
+[[materials_recovery.claims]]
+award = ["Unique Management Services Incorporated", "$1,459,150"]  # p. 1, includes two optional years.
+date = 2026-09-28
+minutes = "2026/10/04-september-28-minutes-1.pdf"  # 26-153, p. 6
+
+[richview_2016]
+path = "2025/11/14-richview-branch-award-of-tender.pdf"
+sha256 = "904037f74e43f57a43dcb70057ef8f92263be1976c2368ce6ef5cc3286da38cf"
+[[richview_2016.claims]]
+award = ["TRP Construction General Contracting", "$621,500.00"]
+date = 2016-04-25
+minutes = "2025/05/06-minutes-april-25.pdf"  # 16-088, p. 6
+
+[amesbury_park]
+path = "2025/05/11-amesbury-park-awrd.of_.tender-and-temp-closure.pdf"
+sha256 = "f1e08ea3b9efd64f3bf6d1cadccae81d265ed8942d5d96b54114ec55856e600b"
+[[amesbury_park.claims]]
+award = ["Berkim Construction Inc.", "$541,090.00"]
+date = 2017-04-18
+minutes = "2025/05/06-minutes-april-18-tplb-mtg.pdf"  # 17-071, p. 5
+
+[st_clair_silverthorn]
+path = "2025/05/13-st-clair-silverthorn-award-of-tender-branch-closure-alternative-service-plan-combined.pdf"
+sha256 = "6fd08cfd2b3cb50d26181cbc76f40d1abcfb78b4b5080f894faa8c491e52f3b5"
+[[st_clair_silverthorn.claims]]
+award = ["Pre-Eng Contracting Ltd.", "$3,348,400"]
+date = 2017-12-11
+minutes = "2025/05/07-minutes-december-11.pdf"  # 17-220, p. 6
+
+[data_quality]
+path = "2025/05/11-data-quality-management-award-of-contract-combined.pdf"
+sha256 = "c9a4d31707f74f3040a704fd72324f568bf67396ecd4dba785047a4dc593a805"
+[[data_quality.claims]]
+award = ["Ataccama Inc.", "$956,520"]
+date = 2018-04-30
+minutes = "2025/05/06-minutes-april-30.pdf"  # 18-058, pp. 6–7
+
+[parkdale]
+path = "2025/05/14-parkdale-branch-award-of-tender-combined.pdf"
+sha256 = "3828fe15ec0172c895954a5311c2ad335a0c7e1316a603bff4616c672d72a3b0"
+[[parkdale.claims]]
+award = ["BDA Inc.", "$500,170"]
+date = 2019-03-25
+minutes = "2025/05/04-minutes-march-25.pdf"  # 19-062, p. 8
+
+[it_hardware]
+path = "2025/05/12-it-hardware-replacement-award-of-contract.pdf"
+sha256 = "305ee49ddd3437bb22afcf959a06a72b2948a85fccb6081e352905707f33968c"
+[[it_hardware.claims]]
+award = ["CompuCom Canada Co.", "$4,325,000"]
+date = 2019-12-16
+minutes = "2025/05/07-minutes-dec-16.pdf"  # 19-232, p. 5
+
+[telecommunications]
+path = "2025/05/15-integrated-telecommunications-infrastructure-agreement-extension-of-contract.pdf"
+sha256 = "4413eb26192c4cab8bbe71bfc83404e0d2877133e0d8477467efb02a8afdf9a5"
+# p. 3 identifies the March 1, 2011 participation in the same master agreement.
+reference = "#1-61-671731"
+title = "Integrated Telecommunications Infrastructure Agreement (ITI)"
+date = 2020-11-16
+minutes = "2025/05/07-minutes-nov-16-mtg.pdf"  # 20-206, p. 8
+[[telecommunications.agreements]]
+prior_title = "Integrated Telecommunications Infrastructure Agreement (ITI) – Extension of Contract: analog phone lines, VOIP and facilities sensor services, branch and data center networks, and Internet connectivity"
+award = ["Bell Canada", "$5,101,268"]
+approved = "estimated at $5,101,268"  # approximately five years, excluding HST
+
+[digital_archive]
+path = "2025/05/17-digital-archive-platform-award-of-contract.pdf"
+sha256 = "d091387ba563fcaf97a9c074eeee18bd3418ab81d22bf24621e03bed5c32c005"
+[[digital_archive.claims]]
+award = ["Gallery Systems Inc.", "$631,930"]
+date = 2022-05-24
+minutes = "2025/05/04-minutes-May2024-mtg-draft.pdf"  # 22-115, p. 9
+
+[perth_dupont]
+path = "2025/05/15_relocation-of-perthdupont-to-299-campbell-award-of-contract.pdf"
+sha256 = "cffa0c75cadfb112cd30b119fc3aa6a38e37290d66d7b91f6206d210b922caf3"
+[[perth_dupont.claims]]
+award = ["Rossclair Contractors Inc.", "$4,041,800"]
+date = 2024-02-26
+minutes = "2025/05/04-february-26-minutes.pdf"  # 24-042, p. 7
+
+[centennial_construction]
+path = "2025/05/13-centennial-branch-award-of-construction-tender.pdf"
+sha256 = "145e7bb9e9f8d63f718f4ab32280d07d61327f6c64f11ae8ddeae213708d2d6b"
+[[centennial_construction.claims]]
+award = ["Chandos Construction LP", "$17,439,000"]
+date = 2024-04-29
+minutes = "2025/05/04-april-29-minutes.pdf"  # 24-088, p. 6
+
+[social_service_extension]
+path = "2026/04/20-social-service-team-extension-of-contract.pdf"
+sha256 = "3e55c123310c6c719f4f4ea382ac4a34caffff7c6270cbf59ce2d481ea4a9a70"
+[[social_service_extension.claims]]
+award = ["Gerstein Crisis Centre", "$1,067,000"]
+date = 2025-03-24
+minutes = "2025/05/04-march-24-minutes.pdf"  # 25-082, p. 8
+
+[microsoft_365_2025]
+path = "2025/05/18-microsoft-m365-user-license-renewal-award-of-contract.pdf"
+sha256 = "d1cc0197674be787069193af328c7b0100b03f2240b448a73eb40c12e6b5ef5f"
+[[microsoft_365_2025.claims]]
+award = ["Softchoice Corporation", "$3,437,715"]
+date = 2025-04-22
+minutes = "2025/11/04-april-22-minutes.pdf"  # 25-114, p. 7
+
+[enterprise_learning]
+path = "2026/02/16-enterprise-learning-management-system-award-of-contract.pdf"
+sha256 = "c0593e50792b3888977223594caad0d24b030043c9cf9cf765eca71770c401c2"
+[[enterprise_learning.claims]]
+award = ["Cornerstone OnDemand Inc.", "$545,175"]
+date = 2026-02-23
+minutes = "2026/03/4-february-23-minutes.pdf"  # 26-038, p. 7
+
+[mobile_2026]
+path = "2026/03/15-mobile-devices-and-services-for-public-and-corporate-use-award-of-contract.pdf"
+sha256 = "edee3b122398038011e5edbcd332990742637810c12c4c0a118418d1caafe65b"
+[[mobile_2026.claims]]
+award = ["Rogers Communications Canada Inc.", "$6,909,000"]
+date = 2026-03-23
+minutes = "2026/04/04-march-23-minutes.pdf"  # 26-061, pp. 5–6
+
+[hp_increase]
+path = "2025/05/15-multi-and-single-function-printers-and-managed-print-services-increase-and-extension-to-contract-v2.pdf"
+sha256 = "9216b945a954c35baf2e7c258ab1326ff2d1041859084e04d4c625763c0f411b"
+# p. 3 identifies the September 2020 award and the subsequent delegated increase.
+[[hp_increase.claims]]
+amends = "printers"
+award = ["HP Canada Ltd.", "$1,561,630"]
+date = 2025-03-24
+minutes = "2025/05/04-march-24-minutes.pdf"  # 25-077, p. 6
+lot = "Increase and one-year extension"
+prior = [{amount = "$600,000", lot = "Increase under the City Librarian’s authority"}]
+
+[malvern_increase]
+path = "2026/04/19-malvern-general-contractor-increase-to-contract.pdf"
+sha256 = "626efe3ec1c0f967de937496ac7d6b20d3a1ba1e993b2ce216a6fbed336e78f1"
+# pp. 1–3 identify the competitive tender and the separate estimated increase.
+call = "unknown"
+submitters = ["Direct Construction Company Limited"]
+stage = "Original construction tender"
+status = "not_stated"
+[[malvern_increase.claims]]
+award = ["Direct Construction Company Limited", "$895,000"]
+date = 2025-03-24
+minutes = "2025/05/04-march-24-minutes.pdf"  # 25-081, p. 8
+approved = "estimated at $219,069"
+lot = "Additional construction services"
+prior = [{amount = "$675,931", lot = "Original construction contract"}]
+
+[bike_enclosure]
+path = "2025/05/17-toronto-reference-library-award-of-tender.pdf"
+sha256 = "fbc2a030faa1b593315bd57fdca45c3c3ed235976769193189c4ad56700a5910"
+# pp. 1–2 and the vote name Royalty. The evaluation on pp. 3–4 instead says Royal.
+# The later minutes acknowledge an unspecified amendment. Keep the bidder unresolved.
+[[bike_enclosure.claims]]
+award = ["Royalty General Construction Ltd.", "$546,300"]
+date = 2022-10-25
+minutes = "2025/05/04-minutes-october-25-draft.pdf"  # 22-191, p. 9

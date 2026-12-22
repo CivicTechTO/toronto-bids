@@ -1,0 +1,936 @@
+# TRCA 1987 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee.
+
+[documents]
+198200 = {sha256="6ccde2fa52e5cec8a8b31bea15f8b343f228a1a73a5e7e2af3905da252e26ac4"}
+198202 = {sha256="92757903f290f5a14e43967d1e42e33119fce40e5fe9dc78d77ca57c1f5d371d"}
+
+# Report 2/87, p. 57. Resolution 38, p. 55 accepts $36.50 an hour and states the estimated
+# total. Resolution 101, 1988 Executive p. 80 reports the subsequent review.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=57"]
+document = "198202"
+date = "1987-04-03"
+title = "Colonel Samuel Smith Waterfront Park – landfill bulldozer and operator rental"
+lot_awards = [
+    {lot="Estimated total at $36.50 per hour", name="Petrex Contracting Incorporated", amount="$54,750.00"},
+]
+stage = "Tender opening"
+header = "Estimated total"
+hst_unspecified = true
+bids = [
+    {name="Petrex Contracting Incorporated", amount="$36.50/hour", lot="Hourly rate", header="Per hour"},
+    {name="R.C. Contracting Inc.", amount="$37.50/hour", lot="Hourly rate", header="Per hour"},
+    {name="Panima Contracting", amount="$40.00/hour", lot="Hourly rate", header="Per hour"},
+    {name="Sartor & Susin Limited", amount="$49.50/hour", lot="Hourly rate", header="Per hour"},
+    {name="440630 Ontario Limited Kay Equipment", amount="$52.00/hour", lot="Hourly rate", header="Per hour"},
+    {name="Mark O'Connor Disposal", amount="$60.00/hour", lot="Hourly rate", header="Per hour"},
+    {name="Moretti Excavating", amount="$75.00/hour", lot="Hourly rate", header="Per hour"},
+    {name="Petrex Contracting Incorporated", amount="$54,750.00", lot="Estimated total"},
+    {name="R.C. Contracting Inc.", amount="$56,250.00", lot="Estimated total"},
+    {name="Panima Contracting", amount="$60,000.00", lot="Estimated total"},
+    {name="Sartor & Susin Limited", amount="$74,250.00", lot="Estimated total"},
+    {name="440630 Ontario Limited Kay Equipment", amount="$78,000.00", lot="Estimated total"},
+    {name="Mark O'Connor Disposal", amount="$90,000.00", lot="Estimated total"},
+    {name="Moretti Excavating", amount="$112,500.00", lot="Estimated total"},
+]
+
+# Report 3A/87, B pp. 66–67. Handwritten Appendix A lists site and vehicle rates. A Resolution
+# 86, pp. 134–135. Both shared estimates appear once here.
+[items.ED87-02]
+document = "198200"
+bid_document = "198202"
+date = "1987-05-08"
+title = "Toronto Hunt – quarry stone (shared awards)"
+lot_awards = [
+    {lot="Armour stone, estimated total for ED87-02, ED87-04, ED87-05 and ED87-06", name="Wiles Transport Company Limited", amount="$180,047.00"},
+    {lot="Rip rap, estimated total for ED87-02, ED87-03, ED87-04 and ED87-05", name="Nelson Aggregates", amount="$37,700.00"},
+]
+stage = "Tender opening"
+header = "Per ton"
+hst_unspecified = true
+bids = [
+    {name="United Aggregates", amount="$17.00", lot="Armour stone"},
+    {name="Wiles Transport Co.", amount="$15.13", lot="Armour stone"},
+    {name="Nelson Aggregates", amount="$17.00", lot="Armour stone"},
+    {name="Vineland Quarries & Crushed Stone", amount="$28.00", lot="Armour stone"},
+    {name="United Aggregates", amount="$15.50", lot="Rip rap, tandems"},
+    {name="Standard Aggregates", amount="$15.50", lot="Rip rap, trailers"},
+    {name="Wiles Transport Co.", amount="$13.45", lot="Rip rap, trailers"},
+    {name="Steetley Aggregates (Canada Crushed Stone)", amount="$14.52", lot="Rip rap, trailers"},
+    {name="Nelson Aggregates", amount="$13.00", lot="Rip rap, trailers"},
+]
+
+# Report 3A/87, B pp. 66–67. Handwritten Appendix A lists site and vehicle rates. A Resolution
+# 86, pp. 134–135. See ED87-02 for the shared decision.
+[items.ED87-03]
+document = "198202"
+title = "Fallingbrook – quarry stone (shared decision under ED87-02)"
+stage = "Tender opening"
+header = "Per ton"
+hst_unspecified = true
+bids = [
+    {name="United Aggregates", amount="$15.50", lot="Rip rap, tandems"},
+    {name="Standard Aggregates", amount="$15.50", lot="Rip rap, trailers"},
+    {name="Wiles Transport Co.", amount="$13.45", lot="Rip rap, trailers"},
+    {name="Steetley Aggregates (Canada Crushed Stone)", amount="$14.52", lot="Rip rap, trailers"},
+    {name="Nelson Aggregates", amount="$13.00", lot="Rip rap, trailers"},
+]
+
+# Report 3A/87, B pp. 66–67. Handwritten Appendix A lists site and vehicle rates. A Resolution
+# 86, pp. 134–135. See ED87-02 for the shared decision.
+[items.ED87-04]
+document = "198202"
+title = "Lakehurst – quarry stone (shared decision under ED87-02)"
+stage = "Tender opening"
+header = "Per ton"
+hst_unspecified = true
+bids = [
+    {name="United Aggregates", amount="$17.00", lot="Armour stone"},
+    {name="Wiles Transport Co.", amount="$15.13", lot="Armour stone"},
+    {name="Steetley Aggregates (Canada Crushed Stone)", amount="$18.83", lot="Armour stone"},
+    {name="Nelson Aggregates", amount="$17.00", lot="Armour stone"},
+    {name="Vineland Quarries & Crushed Stone", amount="$28.00", lot="Armour stone"},
+    {name="United Aggregates", amount="$15.50", lot="Rip rap, tandems"},
+    {name="Standard Aggregates", amount="$15.50", lot="Rip rap, trailers"},
+    {name="Wiles Transport Co.", amount="$13.45", lot="Rip rap, trailers"},
+    {name="Steetley Aggregates (Canada Crushed Stone)", amount="$14.52", lot="Rip rap, trailers"},
+    {name="Nelson Aggregates", amount="$13.00", lot="Rip rap, trailers"},
+]
+
+# Report 3A/87, B pp. 66–67. Handwritten Appendix A lists site and vehicle rates. A Resolution
+# 86, pp. 134–135. See ED87-02 for the shared decision.
+[items.ED87-05]
+document = "198202"
+title = "Kingsbury – quarry stone (shared decision under ED87-02)"
+stage = "Tender opening"
+header = "Per ton"
+hst_unspecified = true
+bids = [
+    {name="United Aggregates", amount="$17.00", lot="Armour stone"},
+    {name="Wiles Transport Co.", amount="$15.13", lot="Armour stone"},
+    {name="Steetley Aggregates (Canada Crushed Stone)", amount="$18.83", lot="Armour stone"},
+    {name="Nelson Aggregates", amount="$17.00", lot="Armour stone"},
+    {name="Vineland Quarries & Crushed Stone", amount="$28.00", lot="Armour stone"},
+    {name="United Aggregates", amount="$15.50", lot="Rip rap, tandems"},
+    {name="Standard Aggregates", amount="$15.50", lot="Rip rap, trailers"},
+    {name="Wiles Transport Co.", amount="$13.45", lot="Rip rap, trailers"},
+    {name="Steetley Aggregates (Canada Crushed Stone)", amount="$14.52", lot="Rip rap, trailers"},
+    {name="Nelson Aggregates", amount="$13.00", lot="Rip rap, trailers"},
+]
+
+# Report 3A/87, B pp. 66–67. Handwritten Appendix A lists site and vehicle rates. A Resolution
+# 86, pp. 134–135. Separate rip rap approval.
+[items.ED87-06]
+document = "198200"
+bid_document = "198202"
+date = "1987-05-08"
+title = "South Marine Drive – quarry stone (armour award under ED87-02)"
+lot_awards = [
+    {lot="Rip rap, estimated total for ED87-06", name="Wiles Transport Company Limited", amount="$73,975.00"},
+]
+stage = "Tender opening"
+header = "Per ton"
+hst_unspecified = true
+bids = [
+    {name="United Aggregates", amount="$17.50", lot="Armour stone"},
+    {name="Wiles Transport Co.", amount="$15.13", lot="Armour stone"},
+    {name="Nelson Aggregates", amount="$19.00", lot="Armour stone"},
+    {name="United Aggregates", amount="$15.75", lot="Rip rap, tandems"},
+    {name="Standard Aggregates", amount="$15.25", lot="Rip rap, trailers"},
+    {name="Wiles Transport Co.", amount="$13.45", lot="Rip rap, trailers"},
+    {name="Steetley Aggregates (Canada Crushed Stone)", amount="$14.52", lot="Rip rap, trailers"},
+    {name="Nelson Aggregates", amount="$14.00", lot="Rip rap, trailers"},
+]
+
+# Report 3B/87, p. 68 prints four packages. Resolution 50, p. 63 selects three and prints
+# Technology in the supplier name.
+[items.87-001]
+document = "198202"
+date = "1987-04-24"
+title = "1987 Mapping Extension Program – topographic mapping"
+lot_awards = [
+    {lot="Work packages A + B + C", name="Northway Map Technology Ltd.", amount="$69,770.00"},
+]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Airmap Limited", amount="$6,000.00", lot="Work package A"},
+    {name="J.D. Barnes Limited", amount="$5,750.00", lot="Work package A"},
+    {name="Marshall Macklin Monaghan Ltd.", amount="$4,759.00", lot="Work package A"},
+    {name="Northway Map Technologies Ltd.", amount="$4,220.00", lot="Work package A"},
+    {name="Airmap Limited", amount="$30,553.40", lot="Work package B"},
+    {name="J.D. Barnes Limited", amount="$29,907.50", lot="Work package B"},
+    {name="Marshall Macklin Monaghan Ltd.", amount="$29,559.64", lot="Work package B"},
+    {name="Northway Map Technologies Ltd.", amount="$28,675.00", lot="Work package B"},
+    {name="Airmap Limited", amount="$40,474.80", lot="Work package C"},
+    {name="J.D. Barnes Limited", amount="$64,464.20", lot="Work package C"},
+    {name="Marshall Macklin Monaghan Ltd.", amount="$35,884.67", lot="Work package C"},
+    {name="Northway Map Technologies Ltd.", amount="$36,875.00", lot="Work package C"},
+    {name="Airmap Limited", amount="$30,629.20", lot="Work package D"},
+    {name="J.D. Barnes Limited", amount="$38,912.03", lot="Work package D"},
+    {name="Marshall Macklin Monaghan Ltd.", amount="$23,253.14", lot="Work package D"},
+    {name="Northway Map Technologies Ltd.", amount="$25,350.00", lot="Work package D"},
+]
+
+# Report 4/87, p. 71. Resolution 56, pp. 69–70. Three of eleven invitees responded. May 14 is
+# the order deadline.
+[items.FOD87-10]
+document = "198202"
+date = "1987-05-08"
+title = "Three 1987 four-door sedans"
+lot_awards = [
+    {lot="Including licence and all applicable taxes", name="Kerr Pontiac Buick Cadillac Ltd.", amount="$34,037.56"},
+]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Kerr Pontiac Buick Ltd.", amount="$34,037.56"},
+    {name="Lawrie Veal Chev-Olds Ltd.", amount="$35,267.20"},
+    {name="Northtown Ford Sales", amount="$40,307.29"},
+]
+
+# Report 4/87, p. 71. Resolution 56, pp. 69–70. Three of eleven invitees responded.
+[items.FOD87-12]
+document = "198202"
+date = "1987-05-08"
+title = "One 1987 half-ton pickup truck"
+lot_awards = [
+    {lot="Plus licence at delivery", name="Lawrie Veal Chev-Oldsmobile Ltd.", amount="$8,869.23"},
+]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Kerr Pontiac Buick Ltd.", amount="$9,593.58"},
+    {name="Lawrie Veal Chev-Olds Ltd.", amount="$8,869.23"},
+    {name="Northtown Ford Sales", amount="$11,232.00"},
+]
+
+# Resolution 13, p. 8. Despite the 1986 heading, the vote and Schedule A, pp. 11–13 concern
+# 1987. Nine replies to 27 invitations. Only one as-needed supplier is named.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=8"]
+document = "198202"
+date = "1987-02-27"
+title = "Water Resource Division – 1987 construction equipment rental"
+roster = ["Sartor & Susin Limited"]
+stage = "Quotation submissions"
+header = "Hourly rate"
+hst_unspecified = true
+bids = [
+    {name="AURALD ENTERPRISES LIMITED", amount="49.00", lot="JD 310 Backhoe, 18 foot depth"},
+    {name="AURALD ENTERPRISES LIMITED", amount="65.00", lot="JD 500 Backhoe, Concrete Breaker or Hopac"},
+    {name="AURALD ENTERPRISES LIMITED", amount="50.00", lot="JD 310 Backhoe, 4x4, 18 foot depth"},
+    {name="AURALD ENTERPRISES LIMITED", amount="40.00", lot="Skid Steer Loader"},
+    {name="AURALD ENTERPRISES LIMITED", amount="51.00", lot="JD 350B 6-Way Blade"},
+    {name="AURALD ENTERPRISES LIMITED", amount="51.00", lot="JD 350B Front End Loader"},
+    {name="AURALD ENTERPRISES LIMITED", amount="51.00", lot="JD 450B Front End Loader"},
+    {name="AURALD ENTERPRISES LIMITED", amount="51.00", lot="JD 450C Front End Loader"},
+    {name="AURALD ENTERPRISES LIMITED", amount="51.00", lot="JD 455E Front End Loader"},
+    {name="AURALD ENTERPRISES LIMITED", amount="51.00", lot="JD 450C 6-Way Blade Dozer"},
+    {name="AURALD ENTERPRISES LIMITED", amount="85.00", lot="Cat. D 7 Blade, 12 foot Dozer"},
+    {name="AURALD ENTERPRISES LIMITED", amount="85.00", lot="Cat. 977 Front End Loader"},
+    {name="AURALD ENTERPRISES LIMITED", amount="85.00", lot="JD 855 Front End Loader"},
+    {name="AURALD ENTERPRISES LIMITED", amount="85.00", lot="JD 850 Blade, 12 foot 6 inch Dozer"},
+    {name="AURALD ENTERPRISES LIMITED", amount="85.00", lot="JD 690B Excavator"},
+    {name="AURALD ENTERPRISES LIMITED", amount="55.00", lot="Yale Rubber Tire Loader"},
+    {name="AURALD ENTERPRISES LIMITED", amount="55.00", lot="Champion D 600 Grader"},
+    {name="AURALD ENTERPRISES LIMITED", amount="65.00", lot="Compactor, 66-inch ride-on"},
+    {name="AURALD ENTERPRISES LIMITED", amount="75.00", lot="Compactor, 84-inch ride-on"},
+    {name="AURALD ENTERPRISES LIMITED", amount="350.00 Per Day", lot="Compactor rental, 66-inch", header="Per day"},
+    {name="AURALD ENTERPRISES LIMITED", amount="450.00 Per Day", lot="Compactor rental, 84-inch", header="Per day"},
+    {name="AURALD ENTERPRISES LIMITED", amount="42.00 Per Hour", lot="Diesel Tandem Truck", header="Per hour"},
+    {name="AURALD ENTERPRISES LIMITED", amount="150.00", lot="Small equipment", header="Float moves"},
+    {name="AURALD ENTERPRISES LIMITED", amount="225.00", lot="Large equipment", header="Float moves"},
+    {name="JOHN BARRETT GENERAL CONTRACTORS LTD.", amount="42.00", lot="580C Case Back Hoe (Rubber Tires)"},
+    {name="JOHN BARRETT GENERAL CONTRACTORS LTD.", amount="57.00", lot="Crawler Loader CAT 941B"},
+    {name="JOHN BARRETT GENERAL CONTRACTORS LTD.", amount="42.00", lot="Tandem Dump Trucks"},
+    {name="JOHN BARRETT GENERAL CONTRACTORS LTD.", amount="35.00", lot="Single Axle Dump Trucks"},
+    {name="JOHN BARRETT GENERAL CONTRACTORS LTD.", amount="38.00", lot="Skid Steer Bobcat"},
+    {name="JOHN BARRETT GENERAL CONTRACTORS LTD.", amount="38.00", lot="Kuboto Mini Excavator"},
+    {name="JOHN BARRETT GENERAL CONTRACTORS LTD.", amount="25.00", lot="2 Ton Asphalt Roller (Steel Drums)"},
+    {name="KAY EQUIPMENT", amount="85.00", lot="D8H Cat Dozer"},
+    {name="KAY EQUIPMENT", amount="39.00", lot="500C Int'L Harvester Dozer"},
+    {name="KAY EQUIPMENT", amount="55.00", lot="455E John Deer Track Loader"},
+    {name="KAY EQUIPMENT", amount="55.00", lot="555 John Deer Track Loader"},
+    {name="KAY EQUIPMENT", amount="55.00", lot="1835 Case Uniloader Wheel Loader"},
+    {name="KAY EQUIPMENT", amount="55.00", lot="125 Aveling Barford Wheel Loader"},
+    {name="KAY EQUIPMENT", amount="98.00", lot="666 Koehring Back Hoe"},
+    {name="KAY EQUIPMENT", amount="98.00", lot="225 Cat Back Hoe"},
+    {name="KAY EQUIPMENT", amount="98.00", lot="200LC3 Komatsu Back Hoe"},
+    {name="KAY EQUIPMENT", amount="50.00", lot="580C Case Back Hoe"},
+    {name="KAY EQUIPMENT", amount="50.00", lot="580B Case Backhoe"},
+    {name="KAY EQUIPMENT", amount="118.00", lot="S24(V12) Euclid Motor Scrapers"},
+    {name="KAY EQUIPMENT", amount="56.00", lot="25 yd. box Big Mac Dump Truck"},
+    {name="KAY EQUIPMENT", amount="56.00", lot="Off Hwy. Private Make Dump Truck"},
+    {name="VIC PRIESTLY CONTRACTING LTD.", amount="41.00", lot="CAT 426 Backhoe"},
+    {name="VIC PRIESTLY CONTRACTING LTD.", amount="69.00", lot="CAT 977 L Crawler Loader"},
+    {name="VIC PRIESTLY CONTRACTING LTD.", amount="85.00", lot="Linkbelt LS 4800 Excavator"},
+    {name="VIC PRIESTLY CONTRACTING LTD.", amount="88.00", lot="Caterpillar D8 H Dozer"},
+    {name="VIC PRIESTLY CONTRACTING LTD.", amount="93.00", lot="Cat D 8 H Tractor & 14/18 Cu.Yd. Pull Scraper"},
+    {name="VIC PRIESTLY CONTRACTING LTD.", amount="54.00", lot="Road Graders"},
+    {name="VIC PRIESTLY CONTRACTING LTD.", amount="48.00", lot="International T.D. 7 Dozer with 6 Way Blade"},
+    {name="VIC PRIESTLY CONTRACTING LTD.", amount="85.00", lot="Dynahoe 190 C/W Tramac 250 Hydraulic Rock Breaker"},
+    {name="VIC PRIESTLY CONTRACTING LTD.", amount="40.00", lot="Tandem Dump Trucks"},
+    {name="VIC PRIESTLY CONTRACTING LTD.", amount="200.00", lot="Float Moves", header="Float moves"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="65.00", lot="Volvo Dump Truck"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="42.00", lot="580D Back Hoe 4 Wheel Drive"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="41.00", lot="580 Rubber Tire Back Hoe"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="75.00", lot="Warner Swayze #700 Hopto"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="75.00", lot="UH-9 Hitachi Back Hoe"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="42.00", lot="450 Case Dozer/6 Way Blade"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="54.00", lot="D-31A Komatsu Dozer/6 Way Blade"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="55.00", lot="D-53A Komatsu Dozer/12-inch Blade"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="62.00", lot="D-6 Cat Dozer/Angle Blade"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="47.00", lot="850 Case Dozer"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="54.00", lot="D-55S Komatsu Loader"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="55.00", lot="D-57S Komatsu Loader"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="62.00", lot="D-75S Komatsu Loader"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="55.00", lot="W-20 Case Wheel Loader"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="58.00", lot="4400 Volvo Loader"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="50.00", lot="1150B Case Loader"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="56.00", lot="1450 Case Loader"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="62.00", lot="977 Cat Loader"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="60.00", lot="D-12 Cat Grader"},
+    {name="MARK O'CONNOR DISPOSAL DEMOLITION LTD.", amount="42.00", lot="Tandem Dump Trucks Plus 1 Hr. Travel"},
+    {name="DON RISK EQUIPMENT LIMITED", amount="40.00", lot="JCB 1400B Wheel Loader Back Hoe"},
+    {name="DON RISK EQUIPMENT LIMITED", amount="40.00", lot="580 Case Wheel Loader Back Hoe"},
+    {name="DON RISK EQUIPMENT LIMITED", amount="65.00", lot="544C John Deere Wheel Loader"},
+    {name="DON RISK EQUIPMENT LIMITED", amount="35.00", lot="W4 Case Loader"},
+    {name="DON RISK EQUIPMENT LIMITED", amount="40.00", lot="450D John Deere Crawler Dozers"},
+    {name="DON RISK EQUIPMENT LIMITED", amount="40.00", lot="455D John Deere Crawler Loader"},
+    {name="DON RISK EQUIPMENT LIMITED", amount="45.00", lot="455D John Deere Crawler Loader/Hoe"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="75.00", lot="977 L Loader"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="65.00", lot="955 L Loader"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="60.00", lot="941 Loader"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="55.00", lot="455 4 way Loader"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="50.00", lot="450 c Loader"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="95.00", lot="TD 25 (D.8) Dozer"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="85.00", lot="D-6-D Dozer"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="50.00", lot="450 6 way Dozer"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="95.00", lot="666 (2.5 c.y.) Back Hoe"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="80.00", lot="225 (1.5 c.y.) Back Hoe"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="55.00", lot="580 E Dozer"},
+    {name="SALVADOR EXCAVATING CONTRACTORS LIMITED", amount="45.00", lot="Tandem Trucks (14 c.y. box)"},
+    {name="SARTOR & SUSIN LTD.", amount="38.00", lot="580B Case Back Hoe"},
+    {name="SARTOR & SUSIN LTD.", amount="40.00", lot="580D Extendahoe"},
+    {name="SARTOR & SUSIN LTD.", amount="45.00", lot="955H Cat. Crawler"},
+    {name="SARTOR & SUSIN LTD.", amount="50.50", lot="955L Cat. Crawler"},
+    {name="SARTOR & SUSIN LTD.", amount="50.50", lot="D6J Cat. Dozer"},
+    {name="SARTOR & SUSIN LTD.", amount="52.00", lot="D6C Cat. Dozer"},
+    {name="SARTOR & SUSIN LTD.", amount="60.50", lot="Hopto Back Hoe (211 & 550)"},
+    {name="SARTOR & SUSIN LTD.", amount="62.00", lot="977L Cat. Crawler"},
+    {name="SARTOR & SUSIN LTD.", amount="66.00", lot="225 Cat. Back Hoe"},
+    {name="SARTOR & SUSIN LTD.", amount="104.00", lot="6644 Koehring Back Hoe"},
+    {name="SARTOR & SUSIN LTD.", amount="36.00", lot="Tandem Truck (S. & S.)"},
+    {name="SARTOR & SUSIN LTD.", amount="38.00", lot="Tandem Truck (outside firm)"},
+    {name="SARTOR & SUSIN LTD.", amount="150.00", lot="D6C, Hopto 211 & 550, 977L, 225 Cat. & 6644 Koehring", header="Float moves"},
+    {name="SARTOR & SUSIN LTD.", amount="115.00", lot="All other equipment", header="Float moves"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="120.00", lot="3500B Hydraulic Excavator"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="90.00", lot="O&K RH9 Back Hoe"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="110.00", lot="O&K RH12 Back Hoe"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="110.00", lot="O&K RH18 Back Hoe"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="120.00", lot="O&K RH25 Back Hoe"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="175.00", lot="O&K RH750 Back Hoe"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="100.00", lot="2000 Insley Back Hoe"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="110.00", lot="H3000 Insley Back Hoe"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="90.00", lot="H180 Hydromac Back Hoe"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="100.00", lot="H230 Hydromac Back Hoe"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="100.00", lot="L598 Linkbelt (Crane)"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="85.00", lot="977 Loader"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="90.00", lot="973 Loader"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="70.00", lot="955 Loader"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="70.00", lot="TD7E 6-Way Dozer"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="90.00", lot="D7F Bulldozer"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="100.00", lot="D8H Dozer"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="75.00", lot="D6C Cat."},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="75.00", lot="D6D Cat."},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="60.00", lot="DJB Cat. Trucks"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="85.00", lot="815 Campactor"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="300.00 ea.", lot="Float Service", header="Each"},
+    {name="YORK EXCAVATING & GRADING CO. LIMITED", amount="46.00", lot="Dump Trucks (Macks)"},
+]
+
+# Report 5/87, p. 84. Five bids from seven document sets. Resolution 65, p. 79 abbreviates the
+# tender number.
+[items.ED87-07]
+document = "198202"
+date = "1987-05-15"
+title = "Bluffers Park Waterfront Area – pedestrian walkways"
+award = ["Associated Paving Company Ltd.", "$39,704.00"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Associated Paving Company Limited", amount="$39,704.00"},
+    {name="Empire Paving", amount="$46,692.00"},
+    {name="Dorline Construction", amount="$47,255.00"},
+    {name="Mopal Construction", amount="$60,845.00"},
+    {name="Aurostar Inc.", amount="$67,024.00"},
+]
+
+# Report 6/87, p. 125. Resolution 89, p. 116 receives a report of earlier acquisitions.
+[items.FOD87-11]
+document = "198202"
+award_date_unreported = true
+title = "One 1987 four-door mid-size station wagon"
+award = ["Kerr Pontiac Cadillac Ltd.", "$12,602.81"]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Kerr Pontiac Cadillac Ltd.", amount="$12,602.81"},
+    {name="Northtown Ford Sales", amount="$13,672.67"},
+]
+
+# Report 6/87, p. 125. Resolution 89, p. 116 receives a report of earlier acquisitions.
+[items.FOD87-14]
+document = "198202"
+award_date_unreported = true
+title = "One 1987 one-ton window van"
+award = ["Jeff Pilch Pontiac Buick", "$15,489.76"]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Northtown Ford Sales", amount="$15,781.45"},
+    {name="Jeff Pilch Pontiac Buick", amount="$15,489.76"},
+    {name="G.M.C. Truck Centre", amount="$17,210.09"},
+]
+
+# Report 6/87, p. 125. Resolution 89, p. 116 receives a report of earlier acquisitions.
+[items.FOD87-18]
+document = "198202"
+award_date_unreported = true
+title = "One 1987 six-passenger crew cab pickup truck"
+award = ["Northtown Ford Sales", "$19,507.19"]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Northtown Ford Sales", amount="$19,507.19"},
+]
+
+# Report 7/87, p. 144. Resolution 107, p. 133. The value depends on drum weight.
+[items.FOD87-22]
+document = "198202"
+date = "1987-06-26"
+title = "Bulk maple syrup – twenty-five 25-gallon drums"
+lot_awards = [
+    {lot="Approximate total at $2.785/lb.", name="Peter Stransky Equipment Ltd.", amount="$23,672.50"},
+]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Peter Stransky Equipment Ltd.", amount="$23,672.50"},
+    {name="Auvergne Farms Ltd.", amount="$24,130.90"},
+    {name="Atkinson Maple Syrup", amount="$3,923.20", lot="Four drums only"},
+]
+
+# Report 7/87, p. 144. Resolution 107, p. 133.
+[items.FOD87-24]
+document = "198202"
+date = "1987-06-26"
+title = "Three front-mount rotary mowers and tractors"
+award = ["Turf Care Products Ltd.", "$37,717.50"]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Turf Care Products Ltd.", amount="$37,717.50"},
+    {name="G.C. Duke Equipment Ltd.", amount="$39,113.85", lot="a, Ransome Bobcat"},
+    {name="G.C. Duke Equipment Ltd.", amount="$40,555.14", lot="b, Cushman Frontline"},
+    {name="Nobleton Farm Service Ltd.", amount="$39,483.00"},
+    {name="M-K Power Products Corporation", amount="$42,404.10"},
+]
+
+# Report 7/87, p. 144. Resolution 107, p. 133. The vote selects a model described as the closest
+# match, without a finding of full compliance.
+[items.FOD87-29]
+document = "198202"
+date = "1987-06-26"
+title = "One 20-foot boat with inboard/outboard motor"
+lot_awards = [
+    {lot="Crestliner Sabre Great Lakes Model V-195, 19-foot, inboard/outboard", name="Kriland Marine Sales", amount="$20,506.55"},
+]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Kriland Marine Sales", amount="$17,708.50", lot="19-foot, outboard, in stock subject to prior sale"},
+    {name="Kriland Marine Sales", amount="$18,564.50", lot="18-foot 8-inch, inboard/outboard, in stock subject to prior sale"},
+    {name="Kriland Marine Sales", amount="$20,506.55", lot="19-foot, inboard/outboard, in stock subject to prior sale"},
+    {name="Kriland Marine Sales", amount="$22,844.50", lot="20-foot, inboard/outboard"},
+    {name="Kriland Marine Sales", amount="$23,133.40", lot="19-foot 6-inch, inboard/outboard, in stock subject to prior sale"},
+]
+
+# Report 8/87, p. 170. Resolution 132, p. 168 accepts Kerr’s quote as FOD-13 without restating a
+# price.
+[items.FOD87-13]
+document = "198202"
+date = "1987-07-31"
+title = "One 1988 full-sized Suburban R10 truck"
+roster = ["Kerr Cadillac Pontiac Buick"]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Kerr Cadillac Pontiac Buick Ltd.", amount="$16,873.13"},
+    {name="Tomlinson Pontiac Buick", amount="$17,584.38"},
+    {name="G.M.C. Truck Centre", amount="$17,998.62"},
+]
+
+# Report 9/87, p. 234. The opening table says Limestone. Resolution 165, p. 231 says Crusher
+# run. Two as-needed lots have no amount. The parties share one trailer order.
+[items.ED87-10]
+document = "198202"
+date = "1987-09-11"
+title = "Bellamy Road Ravine – quarry stone"
+lot_awards = [
+    {lot="Rip rap by tractor trailer, equal shares subject to quality and delivery rate", name="Steetley Aggregates and Wiles Transport", amount="$45,000"},
+    {lot="Rip rap by tandem as required", name="Nelson Aggregates"},
+    {lot="Crusher run by tractor trailer", name="Steetley Aggregates", amount="$20,500"},
+    {lot="Crusher run by tandem as required", name="Nelson Aggregates, Limestone Quarry Division"},
+    {lot="Armour stone", name="Wiles Transport", amount="$5,250"},
+]
+stage = "Tender opening"
+header = "Per ton"
+hst_unspecified = true
+bids = [
+    {name="United Aggregates Ltd.", amount="$20.40", lot="Armour stone"},
+    {name="Nelson Aggregates - Limestone Quarries", amount="$22.00", lot="Armour stone"},
+    {name="Wiles Transport Co. Ltd.", amount="$17.50", lot="Armour stone"},
+    {name="Nelson Aggregates", amount="$20.40", lot="Armour stone"},
+    {name="Steetley Lime & Aggregates", amount="$22.25", lot="Armour stone"},
+    {name="Standard Aggregates Ltd.", amount="$15.98", lot="Rip rap, tractor/trailer"},
+    {name="Wiles Transport Co. Ltd.", amount="$15.00", lot="Rip rap, tractor/trailer"},
+    {name="Nelson Aggregates", amount="$15.70", lot="Rip rap, tractor/trailer"},
+    {name="Steetley Lime & Aggregates", amount="$15.00", lot="Rip rap, tractor/trailer"},
+    {name="Nelson Aggregates", amount="$16.25", lot="Rip rap, tandem"},
+    {name="United Aggregates Ltd.", amount="$10.50", lot="Limestone, tractor/trailer"},
+    {name="Standard Aggregates Ltd.", amount="$12.02", lot="Limestone, tractor/trailer"},
+    {name="Nelson Aggregates - Limestone Quarries", amount="$11.11", lot="Limestone, tractor/trailer"},
+    {name="Wiles Transport Co. Ltd.", amount="$14.00", lot="Limestone, tractor/trailer"},
+    {name="Steetley Lime & Aggregates", amount="$10.25", lot="Limestone, tractor/trailer"},
+    {name="United Aggregates Ltd.", amount="$12.25", lot="Limestone, tandem"},
+    {name="Standard Aggregates Ltd.", amount="$12.62", lot="Limestone, tandem"},
+    {name="Nelson Aggregates - Limestone Quarries", amount="$11.44", lot="Limestone, tandem"},
+    {name="Steetley Lime & Aggregates", amount="$12.50", lot="Limestone, tandem"},
+]
+
+# Report 10A/87, p. 285. Resolution 167, p. 260 accepts Mopal’s reduced amount.
+[items.ED87-12]
+document = "198200"
+date = "1987-09-11"
+title = "Rotary Park, Ajax – pedestrian walkway, road and parking areas"
+award = ["Mopal Construction Ltd.", "$145,472.00"]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Mopal Construction Ltd.", amount="$147,472.00", lot="Base price"},
+    {name="Empire Paving Ltd.", amount="$158,990.00", lot="Base price"},
+    {name="Associated Paving Co. Ltd.", amount="$184,855.00", lot="Base price"},
+    {name="Mopal Construction Ltd.", amount="$2,000.00", lot="Full contract reduction", header="Reduction in contract price if awarded total contract"},
+    {name="Empire Paving Ltd.", amount="$1,990.00", lot="Full contract reduction", header="Reduction in contract price if awarded total contract"},
+    {name="Associated Paving Co. Ltd.", amount="NIL", lot="Full contract reduction", header="Reduction in contract price if awarded total contract"},
+]
+
+# Report 10B/87, p. 236. Resolution 166, pp. 231–232 awards a trailer unit rate without
+# explanation of Crushall’s lower offer.
+[items.ED87-13]
+document = "198202"
+date = "1987-09-11"
+title = "Sunnypoint Ravine – gravel"
+lot_awards = [
+    {lot="By trailer", name="Highland Creek Sand and Gravel", amount="$8.60 per ton"},
+]
+stage = "Tender opening"
+header = "Alternative price for supply, delivery and placement"
+hst_unspecified = true
+bids = [
+    {name="Crushall Aggregates", amount="7.40", lot="Trailer", header="Price per ton by trailer"},
+    {name="Vicdom Sand & Gravel", amount="8.75", lot="Trailer", header="Price per ton by trailer"},
+    {name="Lee Sand & Gravel", amount="9.40", lot="Trailer", header="Price per ton by trailer"},
+    {name="Highland Creek Sand & Gravel", amount="8.60", lot="Trailer", header="Price per ton by trailer"},
+    {name="Gormley Aggregates", amount="10.40", lot="Trailer", header="Price per ton by trailer"},
+    {name="L. K. Haulage", amount="10.00", lot="Trailer", header="Price per ton by trailer"},
+    {name="Crushall Aggregates", amount="7.40", lot="Tandem", header="Price per ton by tandem"},
+    {name="Vicdom Sand & Gravel", amount="9.50", lot="Tandem", header="Price per ton by tandem"},
+    {name="Lee Sand & Gravel", amount="9.90", lot="Tandem", header="Price per ton by tandem"},
+    {name="Harler Sand & Gravel", amount="10.25", lot="Tandem", header="Price per ton by tandem"},
+    {name="Gormley Aggregates", amount="10.70", lot="Tandem", header="Price per ton by tandem"},
+    {name="L. K. Haulage", amount="10.35", lot="Tandem", header="Price per ton by tandem"},
+    {name="Highland Creek Sand & Gravel", amount="12.00 per ton", lot="Alternative including placement"},
+]
+
+# Report 10C/87, p. 238. Resolution 167, p. 232.
+[items.ED87-11]
+document = "198202"
+date = "1987-09-11"
+title = "Black Creek Flood Control Channel – traffic barriers"
+award = ["Powell Contracting Limited", "$33,700"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Powell Contracting Ltd.", amount="$33,700.00"},
+]
+
+# Report 11/87, p. 343. Resolution 193, p. 257 awards three of four combinations at unit prices.
+[items.ED87-14]
+document = "198202"
+date = "1987-10-09"
+title = "East Point Park, Scarborough – granular A and B gravel"
+lot_awards = [
+    {lot="Granular A, tandem", name="James Dick Construction", amount="$8.75/ton"},
+    {lot="Granular A, trailer", name="Highland Creek Sand and Gravel", amount="$8.05/ton"},
+    {lot="Granular B, trailer", name="L.K. Haulage Limited", amount="$5.15/ton"},
+]
+stage = "Tender opening"
+header = "Per ton"
+hst_unspecified = true
+bids = [
+    {name="Lee Sand & Gravel", amount="$9.85", lot="Granular A, tandem"},
+    {name="Gormley Aggregates", amount="$10.70", lot="Granular A, tandem"},
+    {name="Highland Creek Sand & Gravel", amount="$9.05", lot="Granular A, tandem"},
+    {name="L K Haulage", amount="$9.65", lot="Granular A, tandem"},
+    {name="James Dick Const.", amount="$8.75", lot="Granular A, tandem"},
+    {name="Lee Sand & Gravel", amount="$9.45", lot="Granular A, trailer"},
+    {name="Gormley Aggregates", amount="$10.40", lot="Granular A, trailer"},
+    {name="Highland Creek Sand & Gravel", amount="$8.05", lot="Granular A, trailer"},
+    {name="L K Haulage", amount="$9.35", lot="Granular A, trailer"},
+    {name="James Dick Const.", amount="$8.40", lot="Granular A, trailer"},
+    {name="Lee Sand & Gravel", amount="$6.15", lot="Granular B, tandem"},
+    {name="Gormley Aggregates", amount="$6.80", lot="Granular B, tandem"},
+    {name="Highland Creek Sand & Gravel", amount="$6.60", lot="Granular B, tandem"},
+    {name="L K Haulage", amount="$5.45", lot="Granular B, tandem"},
+    {name="James Dick Const.", amount="$5.55", lot="Granular B, tandem"},
+    {name="Lee Sand & Gravel", amount="$5.75", lot="Granular B, trailer"},
+    {name="Gormley Aggregates", amount="$6.50", lot="Granular B, trailer"},
+    {name="Highland Creek Sand & Gravel", amount="$6.30", lot="Granular B, trailer"},
+    {name="L K Haulage", amount="$5.15", lot="Granular B, trailer"},
+    {name="James Dick Const.", amount="$5.20", lot="Granular B, trailer"},
+]
+
+# Report 12/87, p. 355 gives two Sharp prices and the printed 47,919,48. M.K. Power did not
+# quote. Resolution 208, p. 352 awards to Sharpe without a model or amount.
+[items.FOD87-36]
+document = "198202"
+date = "1987-10-30"
+title = "Two 1987 loader tractors"
+roster = ["Merv. Sharpe Equipment Limited"]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Edwards Equipment", amount="$49,633.02"},
+    {name="Nobleton Farm Service", amount="48,150.00"},
+    {name="Country Mart Limited", amount="51,280.82"},
+    {name="Don Vallance Equipment Limited", amount="55,319.00"},
+    {name="West Metro Ford Equipment Sales", amount="47,304.70"},
+    {name="Markham Ford & Equipment Sales", amount="47,919,48"},
+    {name="Mervin Sharp Equipment", amount="41,143.11", lot="#4610"},
+    {name="Mervin Sharp Equipment", amount="48,155.89", lot="#5610"},
+]
+
+# Report 13A/87, p. 357. Resolution 209, p. 353 gives two unit prices without an aggregate
+# value.
+[items.ED87-18]
+document = "198202"
+date = "1987-10-30"
+title = "Ashbridge’s Bay Beach – sand fill and granular A gravel"
+award = ["Harler Sand & Gravel", "$6.15 per ton for sand fill and $10.25 per ton for granular 'A' gravel"]
+stage = "Tender opening"
+header = "Price per ton"
+hst_unspecified = true
+bids = [
+    {name="Harler Sand & Gravel", amount="$6.15", lot="Sand fill"},
+    {name="Highland Creek Sand & Gravel", amount="$6.25", lot="Sand fill"},
+    {name="L K Haulage", amount="$6.35", lot="Sand fill"},
+    {name="Lee Sand & Gravel", amount="$6.40", lot="Sand fill"},
+    {name="Standard Aggregates", amount="$6.60", lot="Sand fill"},
+    {name="Vicdom Sand & Gravel", amount="$6.75", lot="Sand fill"},
+    {name="Gormley Aggregates", amount="$6.90", lot="Sand fill"},
+    {name="Harler Sand & Gravel", amount="$10.25", lot="Granular A gravel"},
+    {name="Highland Creek Sand & Gravel", amount="$10.50", lot="Granular A gravel"},
+    {name="L K Haulage", amount="$11.25", lot="Granular A gravel"},
+    {name="Lee Sand & Gravel", amount="$10.90", lot="Granular A gravel"},
+    {name="Standard Aggregates", amount="$10.95", lot="Granular A gravel"},
+    {name="Vicdom Sand & Gravel", amount="$10.80", lot="Granular A gravel"},
+    {name="Gormley Aggregates", amount="$11.00", lot="Granular A gravel"},
+]
+
+# Report 13B/87, p. 398. Willowdale has no price. Resolution 229, pp. 367–368 rejects GMC for
+# omitting the dump box. The meeting heading and adjournment on pp. 358 and 369 confirm November
+# 20.
+[items.FOD87-37]
+document = "198202"
+date = "1987-11-20"
+title = "One 1988 one-ton cab and chassis truck with hydraulic dump box"
+lot_awards = [
+    {lot="With trade-in of vehicle 34", name="Lawrie Veal Chev Ltd.", amount="$23,762.21"},
+]
+stage = "Tender opening"
+header = "With trade ($)"
+hst_unspecified = true
+bids = [
+    {name="Jeff Pilch Pontiac Buick", amount="29,210.13", lot="Without trade", header="Without trade ($)"},
+    {name="Northtown Ford Sales", amount="28,384.18", lot="Without trade", header="Without trade ($)"},
+    {name="G.M.C. Truck Centre", amount="21,725.03", status="non_compliant", lot="With trade"},
+    {name="Jeff Pilch Pontiac Buick", amount="23,822.13", lot="With trade"},
+    {name="Northtown Ford Sales", amount="26,458.18", lot="With trade"},
+    {name="Lawrie Veal Chev.Olds.", amount="23,762.21", lot="With trade"},
+]
+
+# B, p. 26, Res. 30. Ontario Hawking Club submitted no bid. Dates in the comparison describe the
+# proposed service period.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=26"]
+document = "198202"
+date = "1987-03-13"
+title = "Tommy Thompson Park – 1987 gull control program"
+award = ["Mr. Ulrich Watermann, U.W. Enterprises", "$21,900.00"]
+stage = "Submissions"
+header = "Submissions"
+hst_unspecified = true
+bids = [
+    {name="U.W. Enterprises", amount="$21,900.00"},
+    {name="African Lion Safari", amount="$23,100.00"},
+    {name="P.S. Enterprises", amount="$29,750.00"},
+]
+
+# B, p. 116, Res. 88. Canadian Marketing & Economics Group did not quote. The decision names the
+# most suitable proposal.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=116"]
+document = "198202"
+date = "1987-06-12"
+title = "Economic analysis of the strategy for public use of Authority lands"
+award = ["Laventhol & Horwath", "$17,000.00"]
+stage = "Proposal submissions"
+header = "Cost"
+hst_unspecified = true
+bids = [
+    {name="Laventhol & Horwath", amount="$17,000.00"},
+    {name="Marshall Macklin Monaghan", amount="$16,000.00"},
+    {name="The Economic Planning Group", amount="$64,000.00"},
+]
+
+# B, p. 117, Res. 92. Both consultants quoted ranges. The award fixes a ceiling.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=117"]
+document = "198202"
+date = "1987-06-12"
+title = "Survey of employee benefits"
+award = ["Alexander Consulting Group", "$6,500.00"]
+stage = "Proposal submissions"
+header = "Cost"
+hst_unspecified = true
+bids = [
+    {name="The Alexander Consulting Group", amount="$6,000. to $6,500."},
+    {name="Johnson & Higgins Willis Faber", amount="$9,000. to $11,000."},
+]
+
+# B, p. 131, Res. 102. This inspection is separate from map production under 87-001. Additional
+# sheets carry their own fee.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=131"]
+document = "198202"
+date = "1987-06-26"
+title = "1987 Mapping Extension Project – engineering inspection of topographic maps"
+award = ["M.I.E. Marine Limited", "$5,300.00"]
+stage = "Proposal submissions"
+header = "Fee"
+hst_unspecified = true
+bids = [
+    {name="Paragon Engineering Limited", amount="$6,500.00", lot="Total project fee"},
+    {name="M.I.E. Marine Limited", amount="$5,300.00", lot="Total project fee"},
+    {name="R.E. Winter & Assoc. Limited", amount="$7,125.00", lot="Total project fee"},
+    {name="Paragon Engineering Limited", amount="$1,500.00", lot="Fee per additional map sheet"},
+    {name="M.I.E. Marine Limited", amount="$1,500.00", lot="Fee per additional map sheet"},
+    {name="R.E. Winter & Assoc. Limited", amount="$1,800.00", lot="Fee per additional map sheet"},
+]
+
+# B, p. 132, Res. 104. Beak and Booth submitted no proposals. Tarandus quoted $12,305. The
+# motion authorizes $12,955 after discussion of a $650 contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=132"]
+document = "198202"
+date = "1987-06-26"
+title = "Colonel Samuel Smith Waterfront Area – SCUBA reconnaissance survey"
+award = ["Tarandus & Associates Ltd.", "$12,955.00"]
+stage = "Proposal submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Aquatic Sciences Inc.", amount="$11,700.00"},
+    {name="Tarandus Associates Ltd.", amount="$12,305.00"},
+]
+
+# B, pp. 153–154, Res. 121. The three starred prices identify incomplete proposals. Staff
+# discussed the cadmium analysis method in selecting the lowest suitable proposal.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=153"]
+document = "198202"
+date = "1987-07-10"
+title = "1987 Waterfront Environmental Studies programme"
+award = ["MacLaren's Plansearch Inc.", "$27,284.00"]
+stage = "Proposal submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Barringer Magenta Ltd.", amount="$29,552.00", status="non_compliant"},
+    {name="Beak Consultants Ltd.", amount="$29,894.00"},
+    {name="The Proctor & Redfern Group", amount="$26,749.00"},
+    {name="MacLaren's Plansearch Inc.", amount="$27,284.00"},
+    {name="Diagnostic Research Laboratories Inc.", amount="$16,298.00", status="non_compliant"},
+    {name="The Environmental Applications Group", amount="$37,199.00"},
+    {name="Mann Testing Laboratories", amount="$41,160.00", status="non_compliant"},
+]
+
+# B, p. 167, Res. 131. Staff explicitly identify the only proposal meeting requirements.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=167"]
+document = "198202"
+date = "1987-07-31"
+title = "Cold Creek Conservation Area – target range noise study"
+award = ["Barman Swallow and Associates", "$22,527.00"]
+stage = "Proposal submissions"
+header = "Proposal"
+hst_unspecified = true
+bids = [
+    {name="Valcoustics Canada Ltd.", amount="$9,500.00", status="non_compliant"},
+    {name="Aercoustics Engineering Ltd.", amount="10,000.00", status="non_compliant"},
+    {name="Barman Swallow Associates", amount="22,527.00", status="compliant"},
+    {name="S.S. Wilson & Associates", amount="22,960.00", status="non_compliant"},
+]
+
+# B, p. 179, Res. 146 ratifies the July emergency hire after two quotes. The decision gives a
+# fixed mobilization price and two hourly rates.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=179"]
+document = "198202"
+date = "1987-08-21"
+title = "Coatsworth Cut, Ashbridge’s Bay Park – emergency dredging"
+award = ["Kay Equipment Ltd.", "$145.00 per hour for a dragline and $50.00 per hour for a bulldozer plus a lump sum of $3,600.00 for mobilization and demobilization"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Kay Equipment Ltd.", amount="$3,600", lot="Mobilization/demobilization"},
+    {name="Kay Equipment Ltd.", amount="$145/hr.", lot="Dragline, 100 ton crane"},
+    {name="Kay Equipment Ltd.", amount="$50/hr.", lot="Bulldozer (anchor)"},
+    {name="Wilson Excavating", amount="$3,600", lot="Mobilization/demobilization"},
+    {name="Wilson Excavating", amount="$125/hr.", lot="Dragline, 65 ton crane"},
+    {name="Wilson Excavating", amount="$60/hr.", lot="Bulldozer (anchor)"},
+]
+
+# B, p. 180, Res. 147. The later sand and gravel tender ED87-18 has a separate price and vote.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=180"]
+document = "198202"
+date = "1987-08-21"
+title = "Ashbridge’s Bay Beach improvement – sand supply"
+award = ["Harler Sand & Gravel", "$5.75/ton"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Harler Sand and Gravel", amount="$5.75/ton"},
+    {name="L.K. Haulage Ltd.", amount="$6.15/ton"},
+    {name="Lee Sand & Gravel", amount="$6.40/ton"},
+    {name="Vicdom Sand & Gravel", amount="$7.50/ton"},
+]
+
+# B, p. 230, Res. 162. Both consultant selections appear under item 7 on this page.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=230&search=Guildwood"]
+document = "198202"
+date = "1987-09-11"
+title = "Guildwood Parkway, Scarborough – design of erosion control measures"
+award = ["Keith Philpott Consulting Limited", "$31,700.00"]
+stage = "Proposal submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Keith Philpott Consulting Ltd.", amount="$31,700.00"},
+    {name="F.J. Reinders and Associates", amount="$36,400.00"},
+    {name="Sandwell Swan Wooster Inc.", amount="$45,100.00"},
+]
+
+# B, p. 230, Res. 163. Second item 7.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=230&search=Inventories"]
+document = "198202"
+date = "1987-09-11"
+title = "1987 environmental inventories for erosion control projects"
+award = ["Michael Michalski Associates", "$3,883.00"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Michael Michalski Associates", amount="$3,883"},
+    {name="Ecologists Limited", amount="$4,500"},
+]
+
+# B, p. 231, Res. 164 specifies an estimated upset cost.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=231"]
+document = "198202"
+date = "1987-09-11"
+title = "Lower Don River flood protection – Keating Channel Project engineering study"
+award = ["Marshall Macklin Monaghan", "$53,600"]
+stage = "Proposal submissions"
+header = "Proposal"
+hst_unspecified = true
+bids = [
+    {name="Marshall Macklin Monaghan", amount="$53,600"},
+    {name="MacLaren Plansearch", amount="$68,500"},
+    {name="Acres Engineering", amount="$97,600"},
+]
+
+# B, p. 253, Res. 187 selects Terraprobe despite a lower Geocon proposal.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=253"]
+document = "198202"
+date = "1987-10-09"
+title = "Fishleigh Drive erosion control project – final design of slope stabilization works"
+award = ["Terraprobe Limited", "$40,520.00"]
+stage = "Proposal submissions"
+header = "Proposal"
+hst_unspecified = true
+bids = [
+    {name="Geocon Limited", amount="$38,400"},
+    {name="Terraprobe Limited", amount="40,520"},
+    {name="Gartner-Lee Limited", amount="47,150"},
+]
+
+# B, p. 254, Res. 188. Same three participants as Fishleigh Drive.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=254"]
+document = "198202"
+date = "1987-10-09"
+title = "South Marine Drive erosion control project – final design of slope stabilization works"
+award = ["Geocon Limited", "$25,800.00"]
+stage = "Proposal submissions"
+header = "Proposal"
+hst_unspecified = true
+bids = [
+    {name="Geocon Limited", amount="$25,800"},
+    {name="Terraprobe Limited", amount="$25,895"},
+    {name="Gartner-Lee Limited", amount="$53,540"},
+]
+
+# B, pp. 386–388 and 395–396. Three companies declined. Staff confirm two models meet
+# requirements and set aside the Canon two-machine proposal. Use names from Appendix 3.
+# Resolution 227, p. 367 accepts the Xerox purchase plus provincial sales tax.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198202&dbid=0#page=367"]
+document = "198202"
+date = "1987-11-20"
+title = "Administration printing operations – high speed, high volume photocopier replacement"
+lot_awards = [
+    {lot="Xerox 1090 purchase, plus provincial sales tax", name="Xerox Canada Inc.", amount="$78,111.08"},
+]
+stage = "Proposal submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Xerox", amount="$68,000.00", status="compliant", lot="1090, Purchase price", header="Purchase price"},
+    {name="Xerox", amount="$78,111.08", status="compliant", lot="1090, Purchase including settlement of 9200 lease", header="Purchase including settlement of 9200 lease"},
+    {name="Xerox", amount="$1,895.76", status="compliant", lot="1090, Monthly rental including buyout, 60 months", header="Monthly rental including buyout, 60 months"},
+    {name="Kodak", amount="$72,750.00", status="compliant", lot="235, Purchase price", header="Purchase price"},
+    {name="Kodak", amount="$93,144.55", status="compliant", lot="235, Purchase including settlement of 9200 lease", header="Purchase including settlement of 9200 lease"},
+    {name="Kodak", amount="$1,973.67", status="compliant", lot="235, Monthly rental including buyout, 60 months", header="Monthly rental including buyout, 60 months"},
+    {name="Canon", amount="$61,130.00", status="non_compliant", lot="8570, Purchase price", header="Purchase price"},
+    {name="Canon", amount="$85,524.55", status="non_compliant", lot="8570, Purchase including settlement of 9200 lease", header="Purchase including settlement of 9200 lease"},
+    {name="Canon", amount="$3,600.00", status="non_compliant", lot="8570, Monthly rental including buyout, 60 months", header="Monthly rental including buyout, 60 months"},
+]

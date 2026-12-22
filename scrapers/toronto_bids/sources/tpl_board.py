@@ -57,12 +57,15 @@ _EXCLUDE_PDF_RE = re.compile(
 )
 
 _INCLUDE_PDF_RE = re.compile(
-    r"\bawards?[- ]of[- ](?:construction[- ])?(?:contracts?|tenders?)\b|"
+    r"\b(?:awards?|approval)[- ]of[- ](?:(?:construction|architect)[- ])?(?:contracts?|tenders?)\b|"
+    r"\bextended[- ]authority\b|\bsoftware[- ]licen[cs]e[- ]renewal\b|\brenewal[- ]of[- ]services\b|"
     r"\b(?:contract|tender|vendor|direct)[- ]awards?\b|"
     r"\b(?:increase|extension|amendment)[- ]to[- ](?:the[- ]value[- ]of[- ](?:the[- ])?)?"
     r"(?:(?:architect|construction|general[- ]contractor)[- ])?(?:contracts?|tenders?)\b|"
     r"\b(?:contracts?|tenders?)[- ](?:extension|increase|amendment|renewal)\b|"
     r"\b(?:extension|increase|renewal)[- ]of[- ](?:contracts?|tenders?)\b|"
+    r"\bincrease[- ]awards?[- ]for\b|"
+    r"\b(?:equipment|furniture|technology renewal)\s*[-–—]\s*commitment of funds\b|"
     r"\b(?:sole|single)[- ]source\b|"
     r"\b\d{2,4}-\d{2}-tpl-rf(?:p|t|q|sq|vq|pq)\b|"
     r"\btpl[- ]\d{2,4}-20\d{2}\b",
@@ -169,7 +172,11 @@ def parse_meeting_urls(
             continue
         path = urlsplit(url).path.rstrip("/")
         if not path.startswith("/about-the-library/board/meetings/"):
-            continue
+            # The December 2026 calendar links straight to a dated page at
+            # the site root. Require a complete, valid date in that URL.
+            day = path.removeprefix("/library-board-meeting-")
+            if not _MDY_TEXT_RE.fullmatch(day) or parse_meeting_date(day, "") is None:
+                continue
         if path == "/about-the-library/board/meetings" or _YEAR_ARCHIVE_RE.match(path):
             continue
         slug = path.rsplit("/", 1)[-1]
@@ -198,6 +205,8 @@ def is_procurement_pdf(label: str, url: str) -> bool:
     stem = re.sub(r"\.pdf$", "", filename, flags=re.I)
     normalized = re.sub(r"[_/]+", " ", f"{label} {stem}")
     normalized = " ".join(normalized.split())
+    # These service names also occur in award titles, outside agenda correspondence.
+    normalized = re.sub(r"\b(?:data|internet|unified)[- ]communications\b", "", normalized, flags=re.I)
     if _EXCLUDE_PDF_RE.search(normalized):
         return False
     return bool(_INCLUDE_PDF_RE.search(normalized))
@@ -216,6 +225,14 @@ def parse_meeting_pdfs(
         if not url:
             continue
         label = " ".join(anchor.text_content().split())
+        # Older agendas label a numbered PDF simply "Board Report" and put its
+        # subject above the link. Attachments in the same item have their own labels.
+        if re.fullmatch(r"Board Report(?: \(PDF\))?", label, re.I):
+            heading = anchor.xpath("preceding-sibling::*[self::strong or self::b][1]")
+            if not heading:
+                heading = anchor.xpath("parent::li/parent::ul/preceding-sibling::*[self::strong or self::b][1]")
+            if heading and anchor.getparent().tag == "li":
+                label = " ".join(heading[0].text_content().split()) or label
         if not is_procurement_pdf(label, url):
             continue
         existing = seen.get(url)

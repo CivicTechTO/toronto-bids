@@ -95,7 +95,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_extract = sub.add_parser("extract", help="Run LLM extraction for a document (--dry-run) or corpus")
     p_extract.add_argument("--dry-run", action="store_true", help="Print extraction result without storing")
     p_extract.add_argument("--corpus", choices=sorted(CORPORA), help="Extract documents in this corpus")
-    p_extract.add_argument("--limit", type=int, help="Max documents to extract")
+    p_extract.add_argument("--limit", type=int, help="Max documents to extract (0 uses only the local corpus cache)")
     p_extract.add_argument("--model", help="Override LLM model")
     p_extract.add_argument("--backfill", action="store_true", help="Backfill store tables from cache")
     p_extract.add_argument("--batch", action="store_true", help="Queue extraction via Claude Message Batches")
@@ -314,16 +314,41 @@ def _cmd_enrich_ariba_attachments(args) -> int:
 
 
 def _reviewed_collections():
-    from toronto_bids.linking import archived_calls
-    from toronto_bids.sources import city_panel, city_prices, city_submissions, highland_creek, joint_fuel, waterfront_review
+    from toronto_bids.linking import archived_calls, ep_city
+    from toronto_bids.sources import (
+        ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
+        city_panel, city_prices, city_submissions, createto_history, createto_review, highland_creek, joint_fuel,
+        tpasc_review, tpl_archives, tpl_highlights, tpl_history, tplc_history,
+        tpsb_minutes, tpsb_review, trca_review, waterfront_review,
+    )
 
     return {
+        "createto": ("createto", createto_review.import_history),
+        "createto-history": ("createto", createto_history.import_history),
+        "tplc-history": ("createto", tplc_history.import_history),
+        "tpasc": ("toronto-pan-am-sports-centre", tpasc_review.import_history),
+        "trca-1983-2012": ("trca", trca_review.import_minute_books),
+        **{f"trca-{year}": ("trca", partial(trca_review.import_year, year=year))
+           for year in trca_review.HISTORY_YEARS},
         "joint-fuel": ("toronto-transit-commission", joint_fuel.import_joint_fuel),
         "highland-creek": (None, highland_creek.import_highland_creek),
         "archived-calls": (None, archived_calls.import_links),
         "city-bid-prices": (None, city_prices.import_prices),
         "city-panel-review": (None, city_panel.import_review),
         "city-submissions": (None, city_submissions.import_submissions),
+        "tpl": ("toronto-public-library", tpl_history.import_history),
+        "tpl-history": ("toronto-public-library", tpl_archives.import_history),
+        "tpl-tenders": ("toronto-public-library", tpl_archives.import_tenders),
+        "tpl-highlights": ("toronto-public-library", tpl_highlights.import_history),
+        "tpsb": ("toronto-police-service", tpsb_review.import_history),
+        "tpsb-minutes": ("toronto-police-service", tpsb_minutes.import_history),
+        "ep": ("exhibition-place", ep_review.import_results),
+        "ep-history": ("exhibition-place", ep_history.import_history),
+        "ep-consulting": ("exhibition-place", ep_consulting.import_orders),
+        "ep-tender-169": (None, ep_city.isolate),
+        "zoo": ("toronto-zoo", zoo_history.import_history),
+        "zoo-calls": ("toronto-zoo", zoo_calls.import_history),
+        "zoo-consulting": ("toronto-zoo", zoo_consulting.import_orders),
         "waterfront": ("waterfront-toronto", waterfront_review.import_history),
     }
 
@@ -528,6 +553,12 @@ def _cmd_extract(args) -> int:
     if args.backfill and not args.corpus:
         print("--backfill requires --corpus", file=sys.stderr)
         return 1
+    if args.limit is not None and (args.limit < 0 or not args.corpus):
+        print("--limit requires --corpus and a nonnegative value", file=sys.stderr)
+        return 1
+    if args.batch and args.limit == 0:
+        print("Offline replay (--limit 0) cannot submit --batch jobs", file=sys.stderr)
+        return 1
     if args.batch:
         if not args.corpus or args.dry_run:
             print("--batch requires --corpus and cannot be combined with --dry-run", file=sys.stderr)
@@ -548,17 +579,31 @@ def _cmd_extract(args) -> int:
         print(f"Corpus: {args.corpus}")
         conn = _open_db()
         try:
-            client = ExtractionClient(models=[args.model] if args.model else None)
-            stats = extract_corpus(conn, args.corpus, client=client, limit=args.limit, log=print)
-            print("\nResults:")
-            for key, val in stats.items():
-                print(f"  {key}: {val}")
+            rc = 0
+            if args.limit == 0:
+                print("Offline replay, no extraction requests")
+            else:
+                client = ExtractionClient(models=[args.model] if args.model else None)
+                stats = extract_corpus(conn, args.corpus, client=client, limit=args.limit, log=print)
+                print("\nResults:")
+                for key, val in stats.items():
+                    print(f"  {key}: {val}")
+                rc = 1 if stats["errors"] else 2 if stats["pending"] else 0
             if args.backfill:
-                result = backfill_from_extraction(conn, args.corpus)
+                from toronto_bids.linking.supplier import build_supplier_dimension
+
+                before = conn.total_changes
+                result = backfill_from_extraction(conn, args.corpus, log=print)
+                if conn.total_changes != before:
+                    with conn:
+                        build_supplier_dimension(conn)
                 print(f"\nBackfill ({args.corpus}):")
                 for key, val in result.items():
                     print(f"  {key}: {val}")
-            return 1 if stats["errors"] else 2 if stats["pending"] else 0
+            return rc
+        except (ValueError, RuntimeError, sqlite3.Error) as exc:
+            print(f"Extraction ({args.corpus}): {exc}", file=sys.stderr)
+            return 1
         finally:
             conn.close()
 

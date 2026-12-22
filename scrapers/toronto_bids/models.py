@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from toronto_bids.amount import parse_amount, parse_bid_price
+from toronto_bids.amount import parse_agency_amount, parse_amount, parse_bid_price
 
 
 @dataclass(frozen=True)
@@ -203,7 +203,7 @@ class AgencyAward:
     award_amount_numeric: float | None = field(init=False, default=None)
 
     def __post_init__(self):
-        object.__setattr__(self, "award_amount_numeric", parse_amount(self.award_amount))
+        object.__setattr__(self, "award_amount_numeric", parse_agency_amount(self.award_amount))
 
 
 @dataclass(frozen=True)
@@ -222,7 +222,7 @@ class AgencyBid:
     bid_price_numeric: float | None = field(init=False, default=None)
 
     def __post_init__(self):
-        object.__setattr__(self, "bid_price_numeric", parse_bid_price(self.bid_price))
+        object.__setattr__(self, "bid_price_numeric", parse_agency_amount(self.bid_price, bid=True))
 
 
 @dataclass(frozen=True)
