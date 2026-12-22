@@ -349,8 +349,9 @@ def _reviewed_collections():
         ttc_submissions,
         tchc_awards, tchc_consulting, tchc_pac, tchc_votes, tshc_review,
         ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
-        city_panel, city_prices, city_submissions, createto_history, createto_review, highland_creek, joint_fuel,
-        tpasc_review, tpl_archives, tpl_highlights, tpl_history, tplc_history,
+        bonfire_publishers, city_panel, city_prices, city_submissions, createto_history, createto_review,
+        highland_creek, joint_fuel,
+        taf_review, tpasc_review, tpl_archives, tpl_highlights, tpl_history, tplc_history,
         tpsb_minutes, tpsb_review, trca_board, trca_review, waterfront_review,
     )
 
@@ -358,6 +359,9 @@ def _reviewed_collections():
         "createto": ("createto", createto_review.import_history),
         "createto-history": ("createto", createto_history.import_history),
         "tplc-history": ("createto", tplc_history.import_history),
+        "bonfire-files": (None, bonfire_publishers.import_files),
+        "taf": (taf_review.BUYER, taf_review.import_history),
+        "taf-rosters": (taf_review.BUYER, taf_review.import_rosters),
         "tpasc": ("toronto-pan-am-sports-centre", tpasc_review.import_history),
         "trca": ("trca", trca_review.import_history),
         "trca-attachments": (None, trca_board.import_attachments),
@@ -416,7 +420,7 @@ def _cmd_import_reviewed(args) -> int:
                 buyer = next(b for b in DEFAULT_BUYERS if b.slug == slug)
                 db.upsert_row(conn, buyer, overwrite=False)
             added = load(conn, config.DATA_DIR)
-            if any(count for table, count in added.items() if table not in ("solicitation_link", "background_pdf")):
+            if any(count for table, count in added.items() if table not in ("solicitation_link", "background_pdf", "bonfire_document")):
                 build_supplier_dimension(conn)
         print(json.dumps(added, indent=2))
         return 0

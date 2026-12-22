@@ -142,6 +142,8 @@ Portal listings are stored in `portal_listing`, keyed by `(buyer_id, portal_url)
 - **Bonfire (`tb capture-bonfire-listings`, `sources/bonfire.py`)**: TPL, TCHC/TSHC, Waterfront Toronto, Exhibition Place, TAF, and TTC (`open_only=True`). See the [Bonfire collection guide](bonfire-listings.md) for supervised award and document capture and offline receipt checks.
 - **MERX (`tb capture-merx`, `sources/merx.py`)**: TTC, TPS, TPA, CreateTO, and TPASC. Rate-limited (5.2s) with a headless Playwright cookie fallback (`sources/merx_browser.py`) for AWS WAF challenges; also captures advertised public bid-results and award AJAX tabs into `agency_bid` and `agency_award` (keyed by `portal_url`).
 
+The [Atmospheric Fund review](research/taf-finance.md) covers 23 reported procurement decisions. Use `tb import-reviewed taf` for the finance schedules, `tb import-reviewed taf-rosters` for 16 prequalification observations and `tb import-reviewed bonfire-files` for original files published by the buyers.
+
 ### Verifying a bids&tenders snapshot
 
 Successful nonempty captures save a dated SHA-256 manifest under `agencies/portal_recordings/snapshots/`. It covers just the listings returned by that complete All search. Historical versions and rows from interrupted searches remain in the parent directory. The scraper checks the page totals and distinct listing IDs, verifies every raw file, and writes the manifest only after storing the listings. Redirects, record corruption and an empty response for a previously populated buyer surface as failures. The standalone command also fails if there is nothing to archive.

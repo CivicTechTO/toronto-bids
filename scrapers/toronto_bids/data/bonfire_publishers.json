@@ -1,0 +1,186 @@
+[
+  {
+    "buyer": "exhibition-place",
+    "reference": "EP101-2023",
+    "opportunity": "https://explace.bonfirehub.ca/opportunities/62685",
+    "source_url": "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-235063.pdf",
+    "sha256": "c5878cd823892e5d938b7d76f38abe104c07a8c1436002bb9302329c6ceb495b",
+    "kind": "supporting"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-01",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/89992",
+    "source_url": "https://taf.ca/custom/uploads/2025/02/RFP-Creative-Services.pdf",
+    "sha256": "514bd42d3fe5d3ae2efc5e7d11fb73a0ec21e04b532c5e869359172b59022819",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/91419",
+    "source_url": "https://taf.ca/custom/uploads/2025/04/Addendum-No-1-Development-of-a-Public-EV-Charging-Action-Plan.pdf",
+    "sha256": "52d4a73b80cb7a3cfd3e4b199584280d1a5946d51a8426ef045128b6f81acc17",
+    "kind": "addendum"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/91419",
+    "source_url": "https://taf.ca/custom/uploads/2025/04/Addendum-No-2-Revision-of-RFP.pdf",
+    "sha256": "05e42573adeb0ed7cde1ae8aace754af00acba0d72bf0134b3b1f9111800262d",
+    "kind": "addendum"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/91419",
+    "source_url": "https://taf.ca/custom/uploads/2025/03/Development-of-a-Public-EV-Charging-Action-Plan.pdf",
+    "sha256": "e8481309d46a843674a6d53e46c01723fbd055efbcb6028338f361de67535c77",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-03",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/91498",
+    "source_url": "https://taf.ca/custom/uploads/2025/04/RFP-Grant-Writing-Services.pdf",
+    "sha256": "7f90990b67a5ff1be9d1c518506610c6f3236fe24f17196a3407312f9a2bbaa6",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-04",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/94259",
+    "source_url": "https://taf.ca/custom/uploads/2025/06/RFP-Government-Relations-Support-1.pdf",
+    "sha256": "83c53537a8dc45fcf82f81878e7f8e0dc1216e817e6d12aab9f4ed0c1958b1a4",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-04",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/94259",
+    "source_url": "https://taf.ca/custom/uploads/2025/06/RFP-Government-Relations-Support.pdf",
+    "sha256": "e1f3d67f378f7979e90c55e6eab9d5d0d397f5a7239628ddd8792bee31c55fac",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-05",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/93470",
+    "source_url": "https://taf.ca/custom/uploads/2025/05/RFP-EV-ready-MURBs-Electrical-Engg-Firms.pdf",
+    "sha256": "1138f8db62dd670633c7906cb94984665a322359afaf7935bd816cf55d2a2987",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-06",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/94784",
+    "source_url": "https://taf.ca/custom/uploads/2025/07/Addendum-No-1.pdf",
+    "sha256": "2cf92a6a948409823be22f71f02d95b8d18e557574f198d13bf352b112267a85",
+    "kind": "addendum"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-06",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/94784",
+    "source_url": "https://taf.ca/custom/uploads/2025/06/RFP-EV-Charging-System-supply-and-management-in-GTHA-multi-family-buildings.pdf",
+    "sha256": "4f5bdbc4cabc73f340d95611d26d6dd4b50ce84438197e8acf7029b3d80f2aa4",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-06",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/94784",
+    "source_url": "https://taf.ca/custom/uploads/2025/07/Questions-Answers.pdf",
+    "sha256": "8ab6464d495d00c321655edbbb98e9d938be9e4dc40193d83d133eb7e726ff58",
+    "kind": "supporting"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-07",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/96729",
+    "source_url": "https://taf.ca/custom/uploads/2025/08/RFP-Solar-and-Storage.pdf",
+    "sha256": "3764a08175750efe928a78db62a6c69b4c3da3ac96a048ca17e85c263a7bfb21",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-08",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/96990",
+    "source_url": "https://taf.ca/custom/uploads/2025/08/RFP-EDI-Survey-and-Reporting.pdf",
+    "sha256": "fcfbac6d94e7de71de0333b24597673fef6b3e4e8d5b6b7b533f8d8629ece9d1",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "2025-TAF-09",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/100946",
+    "source_url": "https://taf.ca/custom/uploads/2025/12/RFSQ_Electrical-Contractors_EV-Ready-MURBS.pdf",
+    "sha256": "0320f453eebd70fe893094b510497651c7e9c85906441828b8e68f275926372e",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "24Pr01",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/94117",
+    "source_url": "https://taf.ca/custom/uploads/2025/06/Addendum-No-1-Submission-Deadline-Extension.pdf",
+    "sha256": "8deb94d4dda47617a620315c52906b14c144b54977416c4370627d893b09b42b",
+    "kind": "addendum"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "24Pr01",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/94117",
+    "source_url": "https://taf.ca/custom/uploads/2025/06/RFSQ-Enhanced-Reserve-Fund-Studies-ERFS.pdf",
+    "sha256": "750b37187f283f5136b5dab70e3daff6fd81065db575b19e4364446bbcab97a3",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "24Pr02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/98590",
+    "source_url": "https://taf.ca/custom/uploads/2025/11/Addendum-No-1.pdf",
+    "sha256": "f2dfa00b7462323515091b963cb6e9dd35f7b67f719cb007319a54c6f5af8253",
+    "kind": "addendum"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "24Pr02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/98590",
+    "source_url": "https://taf.ca/custom/uploads/2025/10/RFSQ-Engineering-Feasibility-Study-Requirements.pdf",
+    "sha256": "6619f8b991195cb5b2aa299af67c47e2e9f6f2e6a20f733d6f893f72e1d3c9f2",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "25Pr01",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/94820",
+    "source_url": "https://taf.ca/custom/uploads/2025/06/RFSQ-Prefabricated-Overcladding-Panels.pdf",
+    "sha256": "0bb42fe0557f28fca24efc55096cd3df6034e32feb1457814365c67df3c3778b",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "25Pr02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/97473",
+    "source_url": "https://taf.ca/custom/uploads/2025/10/RFP-Social-Contracting-Guide-for-Construction-and-Retrofits.pdf",
+    "sha256": "521df387ebdebe426d1b52a93232652dfb32f97bef3e6db0f5a535f5a6716a95",
+    "kind": "solicitation"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 22278",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/61960",
+    "source_url": "https://torontohousing.ca/sites/default/files/2023-11/item_9b_-_2023-54_-_vendor_award_supply_delivery_and_installation_of_appliances_r_-_updated.pdf",
+    "sha256": "d5bf44509028160b3856ab82edec0490f7d2916338241ba7cbdd29ac5559f961",
+    "kind": "supporting"
+  },
+  {
+    "buyer": "toronto-public-library",
+    "reference": "142-24-TPL-RFT",
+    "opportunity": "https://torontopubliclibrary.bonfirehub.ca/opportunities/78178",
+    "source_url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-deer-park-branch-general-contractor-award-of-contract.pdf",
+    "sha256": "557dc18c307e2a489bf9ece5a340111d614786152e70a0e32961b6c698511c9f",
+    "kind": "supporting"
+  }
+]

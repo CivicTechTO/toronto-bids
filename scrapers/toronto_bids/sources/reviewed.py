@@ -4,6 +4,7 @@ from dataclasses import astuple, fields
 import hashlib
 import re
 
+from toronto_bids.models import BackgroundPdf
 from toronto_bids.store import db
 
 
@@ -11,6 +12,36 @@ def verify_pdf(path, digest):
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
             raise ValueError(f"Reviewed PDF hash mismatch at {path}")
+
+
+def verified_reports(conn, folder, reports, source):
+    """Stage signed-off PDFs only if the held bytes and any archive record agree."""
+    for url, digest in reports.items():
+        path = folder / (digest + ".pdf")
+        verify_pdf(path, digest)
+        held = conn.execute(
+            "SELECT kind, sha256, http_status, document_number FROM background_pdf WHERE url=?", (url,)
+        ).fetchone()
+        if not held:
+            yield BackgroundPdf(url, kind=source, sha256=digest, local_path=str(path))
+        elif tuple(held) != (source, digest, None, None):
+            raise ValueError(f"Conflicting {source} report at {url}")
+
+
+def check_report_aliases(conn, buyer, refs, reports, reviewed_source):
+    """Do not double count the same report under different procurement keys."""
+    for table, links in (
+        ("agency_solicitation", "portal_url"),
+        ("agency_award", "report_url, staff_report_url"),
+        ("agency_bid", "report_url"),
+    ):
+        for ref, source, *urls in conn.execute(
+            f"SELECT native_ref, source, {links} FROM {table} WHERE buyer_id=?", (buyer,)
+        ):
+            if ref in refs:
+                continue  # import_agency_rows checks all fields on the reviewed keys.
+            if source == reviewed_source or any(url and url.strip().partition("#")[0] in reports for url in (ref, *urls)):
+                raise ValueError(f"Conflicting {reviewed_source} reference {ref} in {table}")
 
 
 def remove_orphan(conn, buyer_id, source, ref, url, digest):

@@ -1,4 +1,5 @@
 """Capture public Bonfire Open/Past listing JSON and store normalized PortalListing rows."""
+from contextlib import nullcontext
 import hashlib
 import json
 import os
@@ -316,8 +317,10 @@ def archive_document(conn, data_dir, opportunity, source_url, kind, file):
         raise ValueError('Unknown Bonfire document kind')
 
     path = Path(file)
-    with conn:
-        conn.execute('BEGIN IMMEDIATE')
+    # A reviewed set of files shares the importer's transaction.
+    with nullcontext() if conn.in_transaction else conn:
+        if not conn.in_transaction:
+            conn.execute('BEGIN IMMEDIATE')
         listings = conn.execute("""SELECT buyer_id FROM portal_listing
                                    WHERE source='bonfire' AND portal_url=?""", (opportunity,)).fetchall()
         if len(listings) != 1:
@@ -337,19 +340,19 @@ def archive_document(conn, data_dir, opportunity, source_url, kind, file):
                     validate_document_pdf(temporary)
                 staged.seek(0)
                 digest = hashlib.file_digest(staged, 'sha256').hexdigest()
-                prior = conn.execute("""SELECT kind FROM bonfire_document
+                prior = conn.execute("""SELECT kind, size_bytes, archive_path FROM bonfire_document
                     WHERE buyer_id=? AND portal_url=? AND source_url=? AND filename=? AND sha256=?""",
                                      (buyer_id, opportunity, source_url, path.name, digest)).fetchone()
-                if prior and prior['kind'] != kind:
-                    raise ValueError('This exact document is already recorded under another kind')
                 target = root / (digest + '.bin')
+                archive_path = target.relative_to(data_dir).as_posix()
+                if prior and tuple(prior) != (kind, size, archive_path):
+                    raise ValueError('Conflicting Bonfire file kind, size or archive path')
                 if target.exists():
                     with target.open('rb') as held:
                         if hashlib.file_digest(held, 'sha256').hexdigest() != digest:
                             raise ValueError('Bonfire archived document failed hash verification')
                 else:
                     os.replace(temporary, target)
-                archive_path = target.relative_to(data_dir).as_posix()
                 if prior is None:
                     conn.execute("""INSERT INTO bonfire_document
                         (buyer_id, portal_url, source_url, filename, kind, sha256, size_bytes, archive_path)
