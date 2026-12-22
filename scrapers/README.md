@@ -37,7 +37,7 @@ Set `TB_DATA_DIR` to store `bids.sqlite` and downloads somewhere other than `scr
 - `tb capture-merx [--only SLUG] [--backfill] [--resume] [--details] ...` — Capture public MERX listings and award/bid-result tabs.
 - `tb capture-waterfront-awards [--limit N]` — Fetch and extract Waterfront Toronto monthly awards into `agency_award`.
 
-- `tb import-reviewed COLLECTION` — Check local evidence and apply reviewed records. See the [City review guide](../docs/research/issue-164-bid-coverage.md#rehearse-on-a-release-copy) for the six collections, source files and audit.
+- `tb import-reviewed COLLECTION` — Check local evidence and apply reviewed records. See the [City review guide](../docs/research/issue-164-bid-coverage.md#rehearse-on-a-release-copy) for six City collections, source files and an audit. The [Waterfront guide](../docs/research/issue-385-waterfront.md) covers `tb import-reviewed waterfront` and its source files. See [CreateTO and Pan Am](../docs/agencies.md#createto-and-toronto-pan-am-sports-centre) for four more collections.
 
 ### LLM extraction
 - `tb extract --corpus CORPUS [--limit N] [--backfill] [--batch]` — Extract bids/awards from PDFs using Claude (`ANTHROPIC_API_KEY`). Single-document preview: `tb extract --dry-run <sha256>`.

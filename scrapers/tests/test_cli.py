@@ -18,6 +18,33 @@ def test_main_with_no_args_returns_zero():
     assert main([]) == 0
 
 
+def test_cache_only_backfill_needs_no_provider_and_relinks_suppliers(monkeypatch, tmp_path, capsys):
+    from toronto_bids import extract
+
+    _isolate_db(monkeypatch, tmp_path)
+    conn = cli._open_db()
+    conn.execute("INSERT INTO background_pdf(url,kind,sha256,document_number) "
+                 "VALUES ('https://example.com/summary.pdf','award_summary','known','1234567890')")
+    db.mark_extracted(conn, "known", extract.EXTRACTOR_VERSION, json.dumps({
+        "contracts": [{"bids": [{"supplier_name": "Named Supplier"}, {"supplier_name": "", "amount_raw": "$95"}]}]
+    }))
+    conn.close()
+
+    def offline(*args, **kwargs):
+        raise AssertionError("a cache-only replay must not initialize a provider")
+
+    monkeypatch.setattr(extract, "ExtractionClient", offline)
+    args = ["extract", "--corpus", "award_summary", "--limit", "0", "--backfill"]
+    assert main(args + ["--batch"]) == 1
+    assert "--batch" in capsys.readouterr().err
+    assert main(args) == 0
+    assert "bids_written: 2" in capsys.readouterr().out
+    with db.connect(config.DB_PATH) as conn:
+        rows = dict(conn.execute("SELECT bidder_name_raw, supplier_id FROM bid"))
+        assert rows["Named Supplier"] is not None
+        assert rows["[Unnamed bidder]"] is None
+
+
 class _DummyHttp:
     def close(self):
         pass

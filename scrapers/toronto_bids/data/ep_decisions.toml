@@ -1,0 +1,1045 @@
+# Exhibition Place reports with independently checked decisions or source corrections.
+# Each section is the numeric suffix of backgroundfile-<number>.pdf. Awards are
+# the expected extraction before review. A blank amount means no figure was stated.
+# Dates record the Board vote or an explicitly dated delegated authorization.
+# Submission triples give the bidder, cached amount and original submitted price.
+# An empty third value withholds a price unsupported by the submissions.
+# A header identifies an explicitly HST-exclusive column in the reviewed report.
+# Price pairs give the bidder, cached base price, status and separately quoted
+# price. Empty cells mean the report publishes no price for that scope.
+
+[124442]
+item = "2019.EP1.13"
+sha256 = "20b332d3c02cabc2cc2283f7aae4b1416eeedc4b31b4424f8e22f4738644cc81"
+ref = "unknown"
+awards = [["Corflex Partitions Inc.", "$66,000.00"]]
+date = 2019-02-19
+qualified_amount = "annual cost of $66,000.00 as required"
+submission = ["Corflex Partitions Inc.", "$66,000.00", ""]
+
+[124443]
+item = "2019.EP1.14"
+sha256 = "5b477a206181ae73b79093ba646be0818a7c7da0908bbd194886b313ab9363f7"
+ref = "RFQ"
+awards = [["Bearcom Canada Corp.", "$15,000.00"]]
+date = 2019-02-19
+qualified_amount = "annual cost of $15,000.00 as required"
+
+[131328]
+item = "2019.EP2.14"
+sha256 = "6f0d7dc988131f4867af55cb75ba94ece5736d261dab301ff612ea713a73511a"
+awards = [["A & G The Road Cleaners Ltd.", "$71,660.00"]]
+date = 2019-04-10
+qualified_amount = "annual cost of $71,660.00 as required"
+submission = ["A & G The Road Cleaners Ltd.", "$71,660.00", ""]
+
+[131329]
+item = "2019.EP2.15"
+sha256 = "7a3dfdfcdbdeed47b5833ec0fd734ba5d6e776bf99f51a6b786284ee703801d9"
+awards = [["GDI Services (Canada) LP", ""], ["Kleenway Services Inc.", ""]]
+date = 2019-04-10
+
+[131331]
+item = "2019.EP2.17"
+sha256 = "2f3967557c4afbdf81c311ca967bdb6b0096a4b6b50522dda2787a5cc3e0862a"
+ref = "19-085-98518"
+awards = [["Westbury National Show System Ltd.", "$969,415"]]
+date = 2019-04-10
+header = "Tender Price Received"
+old_title = "Table 1: Tender Price Submissions and Recommended Contract"
+title = "Beanfield Centre AV system upgrade"
+
+[131378]
+item = "2019.EP2.13"
+sha256 = "7bcbe68720fc0557d08345b7b63080c5d74585fad4b36f6533747c98fa12657c"
+ref = "Request for Quotation for BAS maintenance and repair services"
+awards = [["Johnson Controls Canada LP", "$102,652.00"]]
+date = 2019-04-10
+qualified_amount = "annual cost of $102,652.00 as required"
+submission = ["Johnson Controls Canada LP", "$102,652.00", ""]
+
+[131379]
+item = "2019.EP2.16"
+sha256 = "9c673129d43571b1df4bed2f73b0eb0463d3a31978b25ecbf02dd100b701f5a4"
+ref = "RFQ"
+awards = [["Superior Air Systems Ltd.", "$128,500.00"]]
+date = 2019-04-10
+qualified_amount = "annual cost of $128,500.00 as required"
+
+[131816]
+item = "2019.EP2.15"
+sha256 = "953174e973c39150a1003143d1dba122d5ec7826646f7be12f621320fc597db9"
+awards = [["GDI Services (Canada) LP", "$770,487.00"], ["Kleenway Services Inc.", "$770,487.00"], ["Impact Cleaning Services Inc.", "$770,487.00"]]
+date = 2019-04-10
+
+[133687]
+item = "2019.EP3.14"
+sha256 = "b19205af31ecfee456918934e9429cc2cbaa56f19fce7d78a3e393ee42400bb8"
+ref = "Request for Quotation"
+awards = [["CEE Elevator Service Ltd.", "$200,000.00"]]
+date = 2019-06-13
+qualified_amount = "annual cost of $200,000.00 as required"
+
+[133688]
+item = "2019.EP3.15"
+sha256 = "c5315f4d5089eeb47747c29e5a231ad62ebb373e4b5eecb8f2d69e14c6fb5372"
+ref = "unknown"
+awards = [["Furcon Environmental Inc.", "$32,122.00"]]
+date = 2019-06-13
+qualified_amount = "annual cost of $32,122.00 as required"
+submission = ["Furcon Environmental Inc.", "$32,122.00", ""]
+
+[133689]
+item = "2019.EP3.16"
+sha256 = "2c6709f1a3b528da787c3ebc835e8e680ddecda210b5723670e3309cfa5e71e6"
+ref = "RFQ"
+awards = [["Rentokil Steritech", "$34,250.00"]]
+date = 2019-06-13
+qualified_amount = "annual cost of $34,250.00 as required"
+
+[133690]
+item = "2019.EP3.17"
+sha256 = "7d3fb7167319285ab719b98c9f3cf89e767538df0cc863b51debdaabdef8c89b"
+ref = "Contract No. 19-074-97413"
+awards = [["Colonial Building Restoration of Toronto, Ontario", "$383,000.00"], ["Colonial Building Restoration", "$464,030.00"]]
+date = 2019-06-13
+header = "Tender Base Price"
+# PDF p. 3, Table 1.
+# The decision phases allocate funding differently from the bid columns.
+award_lots = ["Phase 1", "Phase 2"]
+additional_lot = "Strikers, console, keyboard and lightning protection"
+additional_header = "Additional Prices"
+price_pairs = [
+  ["Colonial Building Restoration", "$633,700.00", "not_stated", "$213,330.00"],
+  ["Phoenix Restoration", "$841,300.00", "not_stated", "$178,200.00"],
+  ["Clifford Restoration Ltd", "$874,000.00", "not_stated", "$284,000.00"],
+  ["Heritage Restoration Inc.", "$1,275.000.00", "not_stated", "$285,000.00"],
+]
+old_title = "The Request for Quotation EPRFQ 2019-33910 was issued on May 09, 2019 by"
+title = "Carillon Tower restoration"
+
+[133746]
+item = "2019.EP3.8"
+sha256 = "0e73f0e732da2c70a3027acb5a23867e218a6fdbfb06bec2cc520c0bff80e3b7"
+exclude = "Annual tariff for third-party rentals, 2020"
+observations = [["Show Electrical Services Agreement", "ShowTech Power and Lighting"]]
+
+[133755]
+item = "2019.EP3.12"
+sha256 = "49ccd113f6617a350c5b5238d6aa9cc3a69082f9bef8906449ccf83cd34ee5ee"
+awards = [["AC Technical Systems Ltd.", "$144,600.00"]]
+date = 2019-06-13
+qualified_amount = "annual cost of $144,600.00 as required"
+submission = ["AC Technical Systems Ltd.", "$144,600.00", ""]
+
+[133756]
+item = "2019.EP3.13"
+sha256 = "fa084236aa59c25e1400dbee452309f1baea192548ec1e3ad75c03bf32d2ac6f"
+awards = [["Family Services Employee Assistance Program - Kingston", "$6,000"]]
+date = 2019-06-13
+qualified_amount = "approximately $6,000 annually"
+
+[137211]
+item = "2019.EP6.4"
+sha256 = "c624ad78e3796ae5d667dbd0c15a42954e8c990e9a643537f8aa77faa844128c"
+awards = [["Rona Inc. a Division of Lowes Canada, doing business as (dba) Rona Inc.", "$20,000.00"], ["Hanford Lumber Limited", "$20,000.00"]]
+date = 2019-09-19
+
+[137212]
+item = "2019.EP6.5"
+sha256 = "3a70a1cb6cbfe16d3efa50126a1d1a611ad4e88c6cd0e9e694b43057a7e7e3c8"
+ref = "Request for Quotation"
+awards = [["Mister Chemical Ltd.", "$369,266.00"]]
+date = 2019-09-19
+qualified_amount = "annual cost of $369,266.00 as required"
+submission = ["Mister Chemical Ltd.", "$369,266.00", ""]
+
+[137213]
+item = "2019.EP6.6"
+sha256 = "e15011460d4e35b23098fe526c982d75228784300b3d1e7c4cb61cd07e53dbf1"
+ref = "RFQ"
+awards = [["Five Star Enterprises of Canada", "$55,000.00"]]
+date = 2019-09-19
+qualified_amount = "annual cost of $55,000.00 as required"
+
+[137219]
+item = "2019.EP6.15"
+sha256 = "3fac5a9bee50b0079808a55c4f4c7f36b019b935c1c9920f9cf4bba1447c3e82"
+awards = [["Conservation Services Inc.", "$16,500.00"]]
+
+[137237]
+item = "2019.EP6.8"
+sha256 = "eb9bcd5d38c1dff73628d02e10d5b212fe617dadf5d94dc697833d1237564eaf"
+ref = "19-076-97608"
+awards = [["CEE Elevator Service Ltd.", "$266,613.00"]]
+date = 2019-09-19
+submission = ["CEE Elevator Service Ltd.", "$266,613.00*", "$201,613"]
+header = "Tender Price Received"
+old_title = "Table 1: Tender Price Submissions and the Recommended Contract"
+title = "Elevator #5 retrofit at Enercare Centre"
+
+[137241]
+item = "2019.EP6.9"
+sha256 = "fedcc9cbe1a6422b8fd1e23df2c25299aff925f3c91ea57896a5193a7bc8ea03"
+ref = "19-081-98116"
+awards = [["Sutherland-Schultz Ltd.", "$403,854.47"]]
+date = 2019-09-19
+header = "Tender Price Received"
+old_title = "Table 1: Tender Price Submissions and the Recommended Contract"
+title = "Food Building Electrical Bus Duct Replacement"
+
+[138751]
+item = "2019.EP7.2"
+sha256 = "392187e08eb0d596a56cdebf6d89320ae015a4d3443a77d7d8c1a3a47cbe404e"
+ref = "RFP"
+awards = [["GES Canada Limited", ""]]
+date = 2019-10-24
+
+[140879]
+item = "2019.EP8.14"
+sha256 = "4a41e471adcf9c5a33a33fcd7db1b4ca678bf66734c5019768d030e6297e8c94"
+awards = [["Pepsico Beverages Canada", ""]]
+date = 2019-12-19
+
+[145723]
+item = "2020.EP9.8"
+sha256 = "5268a1db6d3852ce1b63c10ed2beeb670d9264e70140d08f9db4c84220be865a"
+awards = [["Access Cash General Partnership", ""]]
+date = 2020-02-11
+
+[145725]
+item = "2020.EP9.9"
+sha256 = "2170a6245cc1b90964261e86110e47cd00325f181648fbff500fd45112041ccc"
+ref = "RFP"
+awards = [["FREEMAN Audio Visual Services Canada Inc.", ""]]
+date = 2020-02-11
+
+[147849]
+item = "2020.EP11.5"
+sha256 = "b51b9ffb16d3c807cae177dcc41399e337f5a66b2133b9d8e8b4b7b753b89722"
+ref = "RFP"
+awards = [["Coca-Cola Canada Bottling Ltd.", ""]]
+council = "2020.EX15.20"
+proponents = ["Pepsico Beverages Canada Ltd.", "Coca-Cola Bottling Ltd."]
+no_bids = ["Cott Beverages"]
+
+[147853]
+item = "2020.EP11.6"
+sha256 = "6c2db09213ed8a5e056c6a115e35e2fee63085e394028887f272948332442046"
+awards = [["Perativ General Partnership, carrying on business as Access Cash General Partnership", ""]]
+date = 2020-06-24
+proponents = ["Access Cash"]
+no_bids = ["JMS Inc.", "ATM4Canada", "Cash-Valet", "Road Map", "Frisco ATM's"]
+
+[147855]
+item = "2020.EP11.7"
+sha256 = "25e3e33371092d6fb5f88a928ea671a730baf553e76648cdcc9ca8e5fbf415f7"
+ref = "RFQ"
+awards = [["York Chutes", "$25,300.00"]]
+date = 2020-06-24
+qualified_amount = "projected annual expenditure of $25,300.00"
+header = "June 15, 2020 to June 15, 2021"
+
+[147856]
+item = "2020.EP11.8"
+sha256 = "26dca6762d9e349bf83f90e5ecbcdb78949a1b8a9573967cb567c84ed035dfb2"
+ref = "RFQ"
+awards = [["Dafco Filtration Group", "$25,819.00"]]
+date = 2020-06-24
+qualified_amount = "projected annual expenditure of $25,819.00"
+header = "June 15, 2020 to June 14, 2021"
+
+[147972]
+item = "2020.EP11.10"
+sha256 = "e7faf42880b3e7c5496e373d3f64e1a4c1097680b73ed3285b9a0a66cc9227bc"
+exclude = "Billboard rental proposal deferred by the Board"
+observations = [["New Agreement", "Branded Cities Company Canada"]]
+
+[155774]
+item = "2020.EP13.3"
+sha256 = "31ba7ee0781b377f6630d99b12607d5ae263100589ab4f6a17c5caef3ab3ef1e"
+exclude = "Billboard rental income payable to the Board"
+observations = [["", "Branded Cities Company Canada"]]
+
+[156410]
+item = "2020.EP13.7"
+sha256 = "bee36b282f20a9ad0dd3064e63b914bd52695e0965464b019289657f87cb71ba"
+awards = [["Toronto Equestrian", ""]]
+date = 2020-09-18
+
+[156473]
+item = "2020.EP13.10"
+sha256 = "337674aa466727b10bad5e2a71dd65aa9e0004c60d61db753ae110ca470cf227"
+awards = [["Korn Ferry (CA) Ltd.", ""]]
+
+[156477]
+item = "2020.EP13.5"
+sha256 = "4ff65ee0e89e9d9855eb161c40cd9e8dcee8efec0b5e6fd9296ab8b8045d7897"
+ref = "RFP"
+awards = [["HK Hotels LLC", ""]]
+council = "2009.EX36.3"
+
+[163454]
+item = "2021.EP16.11"
+sha256 = "5789316360e23cc17ad8423f8942178c1ae747314ad549bdbec9caa046997c40"
+ref = "RFP"
+awards = [["Optimus SBR", "$73,450.00"]]
+
+[165301]
+item = "2021.EP17.4"
+sha256 = "5de6066e05f4d3fab1860a1bd9ed08fc1e7277c7bc3c102b8e86d7454f13e0e3"
+ref = "EPRFQ 2021-36024"
+awards = [["BG Distribution", "$54,832.00"]]
+date = 2021-04-15
+header = "Price"
+
+[165305]
+item = "2021.EP17.5"
+sha256 = "fc1eb353e57c8dd0341939cab2ab265a6429684827cdb6030f14abf1ea83a500"
+ref = "EPRFQ 2021-36024"
+awards = [["Troy Life & Fire Safety Ltd.", "$84,260.52"]]
+date = 2021-04-15
+header = "Price"
+
+[165307]
+item = "2021.EP17.6"
+sha256 = "9f96a4cacb2b08c7f7e20ad1595872299f03ab85b3c5dcac5eb09a3ad09dee86"
+ref = "EPRFQ 2021-36023"
+awards = [["2122654 Ontario Inc.", "$115,000.00"]]
+date = 2021-04-15
+qualified_amount = "projected expenditure of $115,000.00 per year"
+submission = ["2122654 Ontario Inc.", "$115,000.00", ""]
+
+[170854]
+item = "2021.EP19.7"
+sha256 = "273f3dead20bfc8016c21909968607b518c78ff7eb2d9116e83e774d72c0531c"
+ref = "unknown"
+awards = [["Optimus SBR", ""]]
+corroborates = 163454
+
+[172086]
+item = "2021.EP20.3"
+sha256 = "775f410de7fcdaa99b98c8b12d07395959be13d6d5b5ae1a0bfb39ba4b9a540c"
+ref = "Contract No. 21-085-18589 (RFT No. EP103-2021)"
+awards = [["CEE Elevator Service Ltd.", "$264,457.00"]]
+date = 2021-10-29
+header = "Base Bid Price Received"
+old_title = "Centre. The Tender Call was issued on June 17, 2021 through Exhibition Place"
+title = "Northwest Elevator Modernization at Beanfield Centre"
+
+[172087]
+item = "2021.EP20.4"
+sha256 = "ee107eec44d8fdf793bbef5171909c30c305341c285157671a6d1b0009e52dba"
+ref = "Contract No. 21-076-17666 (RFT No. EP106-2021)"
+awards = [["Melrose Paving Co. Ltd.", "$574,402.87"]]
+date = 2021-10-29
+header = "Base Bid Price Received"
+old_title = "Executive Officer in approving the award of Contract No. 21-076-17666 (RFT No."
+title = "Sidewalk concrete upgrades around Enercare Centre"
+
+[172088]
+item = "2021.EP20.5"
+sha256 = "7a47c908fcb0731a542210700804ba79842e333d53e5799718552833d1171b34"
+ref = "Contract No. 21-073-17380 (RFT No. EP107-2021)"
+awards = [["Servocraft Limited", "$514,500.00"]]
+date = 2021-10-29
+# PDF pp. 2–3, Table 1. The asterisk flags a failure to supply tender price details.
+submission = ["Cimco Refrigeration - A Division of Toromont Industries Limited", "", "$548,768.00"]
+submission_status = "non_compliant"
+header = "Base Bid Price Received"
+old_title = "Executive Officer in approving the award of Contract No. 21-073-17380 (RFT No."
+title = "Replacement of the rooftop make-up air units at BLC Casino and QE Exhibit Hall"
+
+[173467]
+item = "2021.EP21.5"
+sha256 = "f7293c4429a6a290af9fa14d873ebcb2e3574d5f81f127fd6bd6a0e32f030e9a"
+awards = [["Toronto Parking Authority", ""]]
+date = 2021-12-03
+
+[175683]
+item = "2022.EP22.7"
+sha256 = "68e9382581c45263f344f705717237e94cddeda99f538183e0e133366016798e"
+ref = "unknown"
+awards = [["Optimus SBR", ""]]
+corroborates = 163454
+
+[223087]
+item = "2022.EP23.9"
+sha256 = "87bcbe4315f7ee9b364bd548c3e49150cb3c13de15406c27e3c532a5dca648af"
+ref = "Exclusive Food & Beverage Services Agreement"
+awards = [["Spectra Food Services", ""]]
+council = "2022.EX32.12"
+
+[226474]
+item = "2022.EP24.11"
+sha256 = "d454f685a07e3e478131cf9741ad28feb8a0f7b684a010277b1686e8f7e04f26"
+ref = "Contract No. 22-096-29684-1 (RFT No. EP101-2022)"
+awards = [["Clearway Construction Inc.", "$5,832,879.58"]]
+date = 2022-04-28
+submission = ["Black & McDonald Limited", "$6,760,855.54; adjusted to $7,529,467.54", "$6,760,855.54"]
+header = "Base Bid Price Received"
+old_title = "Executive Officer in approving the award of Contract No. 22-096-29684-1 (RFT No."
+title = "Relocation and installation of the civil components of the electrical duct bank, storm and sanitary infrastructure at and around Lot CP851"
+
+[226475]
+item = "2022.EP24.12"
+sha256 = "c4b221b3d32cc5890847969dad6ac560fdfe895eab1461baf6a51511ab2a68ac"
+ref = "RFP"
+awards = [["Optimus SBR", ""]]
+corroborates = 163454
+
+[229322]
+item = "2022.EP25.4"
+sha256 = "abab29fca9f23c55434d3f7b3b388edb942a4352cf0cdec534f8170f43c7ee24"
+ref = "Contract No. 22-094-29482 (RFT No. EP102-2022)"
+awards = [["1214592 Ontario Limited o/a Colonial Building Restoration", "$581,500.00"]]
+date = 2022-06-20
+header = "Base Bid Price Received"
+
+[229344]
+item = "2022.EP25.8"
+sha256 = "48d494cc64d8a900bf073d58f21bd14672424866ea9670d1360feef99da0e5b5"
+exclude = "Annual tariff for third-party rentals, 2023"
+observations = [["2023 Electrical and Mechanical Services Price List", "ShowTech Power and Lighting"]]
+
+[229405]
+item = "2022.EP25.14"
+sha256 = "505a3a7f9e7511f231499d9122e9a30caa7382f3aabd0af922b2b9b4d84f32ca"
+ref = "Contract No. 22-096-29684-2 (RFT No. EP103-2022)"
+awards = [["Black & McDonald Limited", "$2,619,221"]]
+date = 2022-09-14
+header = "Base Bid Price Received"
+
+[230210]
+item = "2023.EP1.6"
+sha256 = "f103fb0899b75b18e46af3696433bad6b07b4dfb98e82fd3ecc83203441fe244"
+awards = [["Colonial Building Restoration", ""]]
+corroborates = 229322
+
+[230443]
+item = "2023.EP1.12"
+sha256 = "75ffd7adca7d3118cc5cc9b6c89a80b8e8696a9be16cf80654776ba76a376bf7"
+exclude = "Ontario Line awarded by Infrastructure Ontario and Metrolinx"
+observations = [["South Civil", "Ontario Transit Group"], ["RSSOM", "Connect 6ix"]]
+
+[233922]
+item = "2023.EP2.10"
+sha256 = "58b85e7301307f73dee0d2b1904d553200b79a5915e7297a929b3b49e87e8f1f"
+ref = "RFP"
+awards = [["ShowTech Power and Lighting", ""]]
+council = "2023.GG2.24"
+
+[235063]
+item = "2023.EP3.2"
+sha256 = "c5878cd823892e5d938b7d76f38abe104c07a8c1436002bb9302329c6ceb495b"
+ref = "Contract No. 23-076-37633 (RFT No. EP101-2023)"
+awards = [["Vanguard Mechanical Inc.", "$1,060,000.00"]]
+date = 2023-04-04
+header = "Base Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Enercare Centre - Cooling Tower Replacement"
+
+[235131]
+item = "2023.EP3.10"
+sha256 = "8e59cf38e01809928b40032b32548636ab5e5ec6bdce3ec0112672bf42f5b0cb"
+awards = [["Optimus SBR", ""]]
+corroborates = 163454
+
+[236807]
+item = "2023.EP4.6"
+sha256 = "98f7de8e65c786de60532fb5f25f5c38c6c500e8b1e87393597cc4894f318c7d"
+awards = [["TOC Logistics Inc.", "$458,587.60"]]
+date = 2023-05-09
+header = "Quoted Price Received"
+
+[236829]
+item = "2023.EP4.7"
+sha256 = "a138b143ee35956e2fa0a0bb562347a52ee35d33a2dfc94097de08d348f6cd03"
+ref = "Contract No. 23-081-38173 (RFT No. EP103-2023)"
+awards = [["Semple-Gooder Roofing Corporation", "$6,015,132.00"]]
+date = 2023-04-27
+header = "Base Bid Price Received"
+# PDF p. 3, Table 1.
+additional_lot = "Appendix III cap sheet and extended warranty"
+additional_header = "Additional Prices Included"
+price_pairs = [
+  ["Semple-Gooder Roofing Corporation", "$5,784,900.00", "compliant", "$230,232.00"],
+  ["Triumph Roofing & Sheet Metal Inc.", "$6,390,960.00", "compliant", "$276,000.00"],
+  ["Crawford Roofing Corporation", "$6,429,500.00", "compliant", "$380,000.00"],
+  ["Atlas-Apex Roofing Inc.", "$8,103,625.00", "compliant", "$473,500.00"],
+]
+old_title = "Executive Officer in approving the award of Contract No. 23-081-38173 (RFT No."
+title = "Food Building Roof Replacement"
+
+[236830]
+item = "2023.EP4.8"
+sha256 = "ab67c30d7b5d402942888f4f4197f1d89fadda3f527150d28b3467a156a17d41"
+ref = "Contract No. 23-077-37743 (RFT No. EP102-2023)"
+awards = [["Triumph Roofing & Sheet Metal Inc.", "$5,438,930.00"]]
+date = 2023-04-27
+header = "Base Bid Price Received"
+# PDF p. 3, Table 1.
+additional_lot = "Appendix III green roof, walkway, flashing and ladders"
+additional_header = "Additional Prices Included"
+price_pairs = [
+  ["Triumph Roofing & Sheet Metal Inc.", "$5,055,550.00", "compliant", "$383,380.00"],
+  ["Crawford Roofing Corporation", "$5,220,000.00", "compliant", "$523,550.00"],
+  ["Atlas-Apex Roofing Inc.", "$5,861,087.00", "compliant", "$551,253.00"],
+  ["Semple Gooder Roofing Corporation", "$6,953,824.00", "compliant", "$526,960.00"],
+]
+old_title = "Executive Officer in approving the award of Contract No. 23-077-37743 (RFT No."
+title = "Industry Building Roof Replacement and Mid-Arch Snow Shed Structure Upgrades"
+
+[236833]
+item = "2023.EP4.10"
+sha256 = "d1ae7f854a8ba6632f627c100b804bfd46b2700bebd830b204db8daca5879833"
+ref = "Contract No. 23-096-39675 (RFT No. EP105-2023)"
+awards = [["Black & McDonald Limited", "$1,639,519.02"]]
+date = 2023-06-08
+header = "Bid Price Received"
+
+[236839]
+item = "2023.EP4.13"
+sha256 = "06795d03ac1b3508e36c0b3408c90b250dc755c1b8bea424ee558a891f441d18"
+awards = [["ASM Global Canada ULC", ""]]
+date = 2023-06-08
+
+[236842]
+item = "2023.EP4.14"
+sha256 = "35781903e7ba682cdccfc790bd04be36538b6ef29fe166b13b6a98e0e38d2757"
+awards = [["The West Egg Group Security Services", ""]]
+date = 2023-06-08
+
+[238904]
+item = "2023.EP5.1"
+sha256 = "176a73020cfc6c25964994d55a536b9695bcc41d036fa9a9cb964bc426b77903"
+ref = "Contract No. 23-075-37525 (RFT No. EP108-2023)"
+awards = [["Superior Boiler Works and Welding Limited", "$715,244.16"]]
+date = 2023-08-01
+header = "Base Bid Price Received"
+old_title = "Officer in approving the award of Contract No. 23-075-37525 (RFT No. EP108-2023) to"
+title = "Generators Replacement at Mid-Arch and Horse Palace"
+
+[238906]
+item = "2023.EP5.2"
+sha256 = "a3167c334933b63325c00094956600ab2e374c96fce30d838c4cbd4ad524a494"
+ref = "Contract No. 23-073-37350 (RFT No. EP106-2023)"
+awards = [["CMS Electrical Group Ltd.", "$1,956,139.00"]]
+date = 2023-07-12
+header = "Base Bid Price Received"
+# PDF p. 3, Table 1.
+additional_lot = "Appendix III Better Living Centre lighting"
+additional_header = "Additional Prices Included"
+price_pairs = [
+  ["CMS Electrical Group Ltd.", "$1,095,900.00", "compliant", "$860,239.00"],
+  ["Energy Network Services Inc.", "$1,223,029.36", "compliant", ""],
+  ["Kudlak-Baird (1982) Limited", "$2,334,973.00", "compliant", ""],
+  ["Modern Niagara Toronto Inc.", "$1,496,274.61", "compliant", ""],
+  ["OZZ Electric Inc.", "$1,328,914.00", "compliant", ""],
+  ["Stevens & Black Electrical Contractors Ltd.", "$1,576,400.00", "compliant", ""],
+  ["Plaza Electric Ltd.", "", "non_compliant", ""],
+  ["Trade Electrical Contractors Inc.", "", "non_compliant", ""],
+]
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Lighting Retrofit at Various Buildings"
+
+[238907]
+item = "2023.EP5.3"
+sha256 = "8319be96197bfb625e5299d50151b05fa8bb6b4261334a11fe98ec85479b7662"
+ref = "Contract No. 23-076-37638 (RFT No. EP107-2023)"
+awards = [["CEE Elevator Service Ltd.", "$561,735.00"]]
+date = 2023-09-15
+header = "Bid Price Received"
+
+[238908]
+item = "2023.EP5.4"
+sha256 = "18af33f363bd2283252fe4761bedb799d48c4c0afcff13a0290e610530a9bbe4"
+ref = "Contract No. 23-076-37639 (RFT No. EP104-2023)"
+awards = [["Vanguard Mechanical Inc.", "$422,000.00"]]
+date = 2023-06-12
+submission = ["Vanguard Mechanical Inc.", "$ 422,000.00", "$ 449,000.00"]
+header = "Initial Base Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Replacement of electrical fan motors at Enercare Centre - Phase II"
+
+[238949]
+item = "2023.EP5.7"
+sha256 = "4e56d6e20aa71f628b70a5db562a1b4b460c1e0be1855488f8f41e5a6cc022a1"
+exclude = "Billboard rental income payable to the Board"
+observations = [["", "Astral Media Outdoor L.P."]]
+
+[240943]
+item = "2023.EP7.6"
+sha256 = "94c0383b9a9a9c8404bf9a82779885e48bf120d6f8a645bdaaa3cc27a0698062"
+ref = "Contract No. 23-079-37912 (RFT No. EP110-2023)"
+awards = [["Powell Fence Limited", "$1,484,065.00"]]
+date = 2023-12-04
+header = "Base Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Replacement of Perimeter Fence at Exhibition Place"
+
+[240968]
+item = "2023.EP7.11"
+sha256 = "3f7efcc906e764fdb9cd3bf2938119840f2a1b4f68691b6cbffd6a3d7a91a069"
+exclude = "Gardiner Section 2 awarded by the City"
+observations = [["", "Grascan Construction Limited"]]
+
+[240969]
+item = "2023.EP7.11"
+sha256 = "e4f89628b17a4bdbb7367ae117cae9b6e7c381afcc8703f92d42a0d5967b582a"
+exclude = "Gardiner Section 2 awarded by the City"
+observations = [["", "Grascan Construction Limited"]]
+
+[241069]
+item = "2023.EP7.13"
+sha256 = "64e0721cc9a72a3e2cd40d759c072bdfc6aa65a608a671f4ee1ad4cd4f755f78"
+ref = "EXP 2023-18"
+awards = [["R. Galati Contracting Ltd.", "$125,000.00"]]
+date = 2023-12-04
+qualified_amount = "estimated $125,000.00"
+header = "Estimated Total (includes $10,000 cash allowance)"
+
+[242274]
+item = "2024.EP8.1"
+sha256 = "f23b1f8a94e8f19fd53b6fcf578447c4c10c3f26e16cf4c7184888e7569b67d6"
+awards = [["TOC Logistics Inc.", "$681,465.78"]]
+date = 2024-02-02
+header = "Quoted Price Received"
+
+[244854]
+item = "2024.EP9.8"
+sha256 = "bc73d86f676877ac6e91be32b873e186536cda18f72de6bc6e901503c7670ae7"
+awards = [["Toronto Parking Authority", ""]]
+date = 2024-04-25
+
+[244855]
+item = "2024.EP9.17"
+sha256 = "0e716c710cf0eff6a221f7b1e42d605ead188e39fef2b2c71a68cf33fa4c3de4"
+ref = "Contract No. 24-075-47521 (EPRFQ-2024-20138151)"
+awards = [["Johnson Controls Canada LP", "$376,360.00"]]
+date = 2024-04-25
+header = "Bid Price Received"
+
+[244860]
+item = "2024.EP9.20"
+sha256 = "5fe91fc41da7c3f7c04e1a67e1f960529dc8b7d94381de8a008b35f6317d883a"
+ref = "Sponsorship/Naming Consulting Services Agreement"
+awards = [["Wakeham and Associates Marketing Inc.", ""]]
+date = 2024-04-25
+
+[244900]
+item = "2024.EP9.18"
+sha256 = "c7f9f8c4873b72e28326cec05f36d9bd04a04a6d834ffa42d480ef9ed7e28a4e"
+ref = "Contract No. 24-076-47627 (RFT No. EP102-2024)"
+awards = [["Building Restoration Limited", "$792,900.00"]]
+date = 2024-04-25
+submission = ["United Building Restoration Ltd.", "$792,900.00", "$786,900.00"]
+header = "Bid Price Received"
+
+[244923]
+item = "2024.EP9.21"
+sha256 = "1e0caa7ed867c919162e1c97002666b661fa6585fd96d36e8f8da8074d807e77"
+ref = "Contract No. 24-081-48162 (RFT No. EP105-2024)"
+awards = [["Rogul Electric Company Limited", "$492,000.00"]]
+date = 2024-04-25
+header = "Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Lighting Retrofit at the Food Building"
+
+[244928]
+item = "2024.EP9.23"
+sha256 = "e76d55b7ac4c9d465c9ce91d1c1009405eb1dd22c95f4182c313764fe201fa16"
+awards = [["Shoreway Flooring Ltd", "$420,402.00"]]
+date = 2024-04-25
+submission = ["Shoreway Flooring Ltd", "$420,402.00", ""]
+
+[244929]
+item = "2024.EP9.24"
+sha256 = "3546127048cf6fba86d0013fc58700af5c1ab418fa3572a0ee46d658b85913a9"
+ref = "Contract No. 24-076-47631 (RFT No. EP104-2024)"
+awards = [["Crawford Roofing Corporation", "$1,720,000.00"]]
+date = 2024-04-25
+header = "Bid Price Received"
+# PDF pp. 2–3, Table 1.
+additional_lot = "Appendix III cap sheet and extended warranty"
+additional_header = "Additional Prices"
+price_pairs = [
+  ["Atlas-Apex Roofing Inc.", "$2,111,199.00", "compliant", "$57,510.00"],
+  ["Cordeiro Roofing Ltd.", "$1,670,000.00", "compliant", "$68,000.00"],
+  ["Crawford Roofing Corporation", "$1,660,000.00", "compliant", "$60,000.00"],
+  ["Flynn Canada Ltd.", "$2,189,527.00", "compliant", "$51,321.00"],
+  ["Schreiber Brothers Limited", "$1,966,485.00", "compliant", "$41,545.00"],
+  ["Semple Gooder Roofing Corporation", "$2,523,868.00", "compliant", "$49,391.00"],
+  ["Solar Roofing & Sheet Metal Ltd.", "$1,888,200.00", "compliant", "$60,000.00"],
+  ["Trio Roofing System Inc.", "$1,753,100.00", "compliant", "$49,500.00"],
+  ["Triumph Roofing & Sheet Metal Inc.", "$1,704,100.00", "compliant", "$61,860.00"],
+]
+old_title = "The Tender Call was issued on March 19, 2024 through Exhibition Place Purchasing"
+title = "Replacement of Various Lower Roof Sections - Enercare Centre"
+
+[245157]
+item = "2024.EP9.2"
+sha256 = "af5ed9fb3d1e90d7ff542363a8c37eccdc5b5c8f3e3c16fe1db745bcb7109564"
+ref = "24-075-47523 (RFT No. EP101-2024)"
+awards = [["CMS Electrical Group Ltd.", "$1,384,369.00"]]
+date = 2024-02-29
+header = "Bid Price Received"
+old_title = "Executive Officer in approving the award of Contract No. 24-075-47523 (RFT No."
+title = "Relocation and Upgrade of IT Rooms at the Enercare Centre"
+
+[245158]
+item = "2024.EP9.3"
+sha256 = "b45669db86c463ee41ff06b7ec35ef5f843dfe7804e69a0710b6f513f4e99af2"
+awards = [["Toromont Power Systems", "$311,040"]]
+date = 2024-02-29
+
+[245199]
+item = "2024.EP9.4"
+sha256 = "5cb61bf1c7d4343b2ec6f45fbbf1440733e2ed132df60101f815b51c0179037f"
+ref = "Contract No. 24-094-39474 (RFT No. EP103-2024)"
+awards = [["Duron Ontario Ltd.", "$2,736,007.25"]]
+date = 2024-03-13
+header = "Bid Price Received"
+old_title = "Executive Officer in approving the award of Contract No. 24-094-39474 (RFT No."
+title = "Centennial Square Installation of Indigenous Feature Wall"
+
+[245978]
+item = "2024.EP10.5"
+sha256 = "f3befc0d13502c390fba2ba1aba18930b148358e6b9f0a8950e1c9b713394e93"
+ref = "Contract No. 24-079-47913 (RFT No. EP106-2024)"
+awards = [["CMS Electrical Group Ltd.", "$1,588,846.00"]]
+date = 2024-06-05
+header = "Bid Price Received"
+# PDF p. 2, Table 1.
+additional_lot = "Appendix II Better Living Centre, South Pathway and Coliseum lighting"
+additional_header = "Additional Prices"
+price_pairs = [
+  ["CMS Electrical Group Ltd.", "$1,249,409.00", "compliant", "$339,437.00"],
+  ["Kudlak-Baird (1982) Limited", "$1,449,773.58", "compliant", "$461,781.00"],
+  ["Rogol Electric Company Limited", "$1,748,200.00", "compliant", "$545,000.00"],
+]
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Lighting Upgrades on Exhibition Place Grounds"
+
+[245984]
+item = "2024.EP10.2"
+sha256 = "4729236e5917012beaadfd26bdc55c2ee5b51fffa557cc7c69fa49de9f9ab36e"
+exclude = "Annual tariff for third-party rentals, 2025"
+observations = [["Show Electrical Services Agreement", "ShowTech Power and Lighting"]]
+
+[248280]
+item = "2024.EP11.6"
+sha256 = "06248740a02fb67bc4751e4294141711e9d5f7486fa230f9284092843565d03e"
+ref = "Contract No. 24-094-39474 (RFT No. EP103-2024)"
+awards = [["Duron Ontario Ltd.", ""]]
+corroborates = 245199
+
+[249223]
+item = "2024.EP13.1"
+sha256 = "9af6c7d9790f51f5298b6f74054d1080cd17200e6e326e192075cb44002b5163"
+ref = "Contract No. 24-085-48553 (RFT No. EP107-2024)"
+awards = [["Trade Electrical Contractors Inc.", "$405,600.00"]]
+date = 2024-10-18
+header = "Bid Price Received"
+old_title = "This report recommends approving a contract with Trade Electrical Contractors Inc."
+title = "Beanfield Centre ballroom lighting upgrade"
+
+[249224]
+item = "2024.EP13.2"
+sha256 = "510dde35ab91e8d5e490117f0115d4365c4ab0365857d4f626b2b6e1ca9b2cf2"
+ref = "Contract No. 24-096-49665 (RFT No. EP108-2024)"
+awards = [["Black & McDonald Limited", "$895,645.21"]]
+date = 2024-09-18
+header = "Bid Price Received"
+old_title = "Executive Officer in approving the award of Contract No. 24-096-49665 (RFT No."
+title = "High Voltage Feeders A32T and A33T Replacement"
+
+[249268]
+item = "2024.EP13.5"
+sha256 = "954c64c66c8f710b544af179b67d12ee51e2d9699d51a267671f0b036c3a2764"
+ref = "Contract No. 24-074-47447 (RFT No. EP110-2024)"
+awards = [["BDA Inc.", "$672,100.00"]]
+date = 2024-10-18
+header = "Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Renovations within the Security Control Room Office areas"
+
+[251393]
+item = "2024.EP14.10"
+sha256 = "225dad0a4fe40f6149fb2bdcf6399f1b772c7746b19a2ca6b76928e958841cfa"
+exclude = "General contractor is a role, not a named firm"
+observations = [["unknown", "General Contractor"]]
+
+[252590]
+item = "2025.EP15.2"
+sha256 = "d1e2b5b1a71e88429f9f9fc5901b1fa046177e86c968f7d821d02fc9c746ab51"
+ref = "RFQ 2024-08"
+awards = [["Tony Battista Paving Inc.", "$250,000"]]
+date = 2025-02-04
+qualified_amount = "estimated annual amount of up to $250,000"
+header = "ESTIMATED - EVALUATED TOTAL RECEIVED (based on sample scenario)"
+
+[254502]
+item = "2025.EP16.1"
+sha256 = "3d32af5381b9bb44d440340ac81e7eda63f3ca74c4b091f9db61e5733cc92e37"
+ref = "Contract No. 25-075-57521 (RFT No. EP101-2025)"
+awards = [["Superior Boiler Works and Welding Limited", "$694,786.00"]]
+date = 2025-02-27
+header = "Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Emergency Generator Replacement at General Services Building"
+
+[254542]
+item = "2025.EP16.18"
+sha256 = "58da17965506a01ce96facd20535098c6f26c816361b262aa8972ed3a508c31c"
+exclude = "Gardiner Section 2 awarded by the City"
+observations = [["unknown", "Grascan Construction Limited"]]
+
+[254543]
+item = "2025.EP16.19"
+sha256 = "901b31f0fa2d7f3a2305378aba29360191efc0427f9f5260428f3f107a0c4629"
+ref = "Contract No. 26-096-59665 (RFT No. EP107-2025)"
+awards = [["Black & McDonald Limited", "$1,481,136.57"]]
+date = 2025-04-28
+submission = ["Black & McDonald Limited", "$1,481,136.57", "$1,479,386,.57"]
+header = "Base Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "High Voltage Feeders A34T and A35T West Replacement at Exhibition Place"
+
+[254560]
+item = "2025.EP16.13"
+sha256 = "5ebb13649b58c1bb833db915e66c8dc528ccb5f99c662250dc7abf6e0476da94"
+ref = "Contract No. 24-080-48060 (RFT No. EP102-2025)"
+awards = [["Greenspace Construction Inc.", "$463,443.76"]]
+date = 2025-04-28
+header = "Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Horse Palace Riding Ring Upgrade"
+
+[254561]
+item = "2025.EP16.14"
+sha256 = "d4ba80d0a3aabdbca0d4395546886faf7f879c71a13a56cdc32fef0b5f9cd872"
+ref = "Contract No. 25-091-59156 (RFT No. EP104-2025)"
+awards = [["Bird Infrastructure Ltd.", "$669,868.00"]]
+date = 2025-04-28
+header = "Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "HVAC Upgrades at the General Services Building"
+
+[254716]
+item = "2025.EP16.20"
+sha256 = "4a6c7c25b1d034fcd954021941a2ea2c83f6a277bd3408f90db0757dfb4270ae"
+ref = "Contract No. 25-076-57630 (RFT No. EP106-2025)"
+awards = [["Triumph Roofing & Sheet Metal Inc.", "$7,957,038.00"], ["Triumph Roofing & Sheet Metal Inc.", "$6,629,123.00"]]
+date = 2025-04-28
+header = "Bid Price Received"
+# PDF p. 3, Tables 1 and 2. Match names across tables and keep the received
+# price for Semple Gooder, before adjustment to $8,612,582.00.
+base_lot = "Phase 1"
+additional_lot = "Phase 2"
+additional_header = "Separate Bid Price Received"
+award_lots = ["Phase 1", "Phase 2"]
+price_pairs = [
+  ["Triumph Roofing & Sheet Metal Inc.", "$7,957,038.00", "compliant", "$6,629,123.00"],
+  ["Flynn Canada Ltd.", "$8,408,420.00", "compliant", "$7,548,455.00"],
+  ["Atlas-Apex Roofing Inc.", "$8,746,930.60", "compliant", "$7,050,109.80"],
+  ["Trio Roofing System Inc.", "$9,354,500.00", "compliant", "$6,984,500.00"],
+  ["Bothwell-Accurate Co. Inc", "$10,680,369.00", "compliant", "$7,799,259.00"],
+  ["Semple Gooder Roofing Corporation", "$11,427,553.00", "compliant", "$8,612,482.00"],
+]
+
+[254940]
+item = "2025.EP16.22"
+sha256 = "38256fa52f50e501fa8929729e8fbc49cfe008128cb44f9d34e96246c9db905c"
+ref = "MM29.13"
+awards = [["Noventa Aggregator GP Inc.", "eighty two (82) million dollars"]]
+council = "2025.MM29.13"
+qualified_amount = "anticipated spend of eighty two (82) million dollars over 30 years"
+
+[255891]
+item = "2025.EP17.6"
+sha256 = "9fe721c212a6dae2813e326efc912ab7f46391a2a526d37882d743e13e6845c9"
+ref = "Contract No. 25-085-58550 (RFT No. EP103-2025)"
+awards = [["CEE Elevator Service Ltd.", "$788,100.00"]]
+date = 2025-06-13
+header = "Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Freight elevator modernization and machine room structural rehabilitation at the Automotive Building"
+
+[258286]
+item = "2025.EP18.1"
+sha256 = "c57ba7b7db7213c3a34a6a5e70971db0063b140bb04703c42a39664fe930206c"
+ref = "Contract No. 25-077-57740 (RFT No. EP109-2025)"
+awards = [["Clifford Restoration Limited", "$883,000.00"]]
+date = 2025-06-08
+header = "Base Bid Price"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Coliseum Complex Walkways, Driveways, and Masonry Rehabilitation"
+
+[258288]
+item = "2025.EP18.3"
+sha256 = "4b2bab83403e42791fefc3abafcee8a45f0e15852a1d9a073cd3ce851fa1cda7"
+ref = "Contract No. 25-085-58552 (RFT No. EP110-2025)"
+awards = [["Rogul Electric Company Limited", "$341,419.00"]]
+date = 2025-08-06
+header = "Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Lighting Upgrade at the Princes' Gates and Automotive Building"
+
+[258324]
+item = "2025.EP18.10"
+sha256 = "46e429894e482743f44759941f44db7fbe34aac144175482f78c1f5536163bd1"
+exclude = "Draft contract terms appended to the revised ShowTech award report"
+observations = [["", "ShowTech"]]
+
+[258606]
+item = "2025.EP18.9"
+sha256 = "9d82c5b5f6a8ea7baaf227738d21c114de2ab5580c52ac5fdfb495ca2167ed9d"
+ref = "#EXP2025-08"
+awards = [["Coca-Cola Canada Bottling Ltd.", ""]]
+council = "2025.EX27.13"
+
+[258607]
+item = "2025.EP18.10"
+sha256 = "53dc84e9f6f6e3446211550b84538f42e5dcd0cec0eeb98d5af38e0165fdc995"
+ref = "RFP"
+awards = [["ShowTech", ""]]
+council = "2025.EX27.12"
+
+[284176]
+item = "2026.EP21.14"
+sha256 = "1764d5c813723f61b2d2786dd84eee7fded702d572ba7d041b55b588553769a0"
+ref = "Contract No. 25-092-59263 (RFT No. EP105-2025)"
+awards = [["Ritestart Limited", "$649,900.00"]]
+date = 2026-02-02
+header = "Bid Price Received"
+old_title = "Ritestart is a privately owned, COR-certified General Contractor, Design-Builder, and"
+title = "Structural, IT infrastructure, and electrical upgrades at the Administration Building"
+
+[285733]
+item = "2026.EP22.2"
+sha256 = "cb8358f100627133fd12de93ea9dbcd8ca15730622bdb85e78e52c25c1760d2c"
+ref = "Contract No. 89647-26 (RFT No. EP102-2026)"
+awards = [["Black & McDonald Limited", "$898,782.83"]]
+date = 2026-03-04
+header = "Bid Price Received"
+
+[285780]
+item = "2026.EP22.12"
+sha256 = "3e1f735aeb54942b7c085381410568ee3fddd74c9982ef23f1b6a45db02c3cca"
+ref = "Contract No. 25-076-57632 (RFT No. EP101-2026)"
+awards = [["Century Group Inc.", "$1,366,078.15"]]
+date = 2026-04-16
+header = "Bid Price Received"
+# PDF p. 3, Table 1.
+# Retain the printed $191,608.16 even though the contract total differs by a cent.
+additional_lot = "Appendix II carpet, ceiling tiles, audio and projector mounting"
+additional_header = "Additional Prices Included"
+price_pairs = [
+  ["Century Group Inc.", "$1,174,470.00", "compliant", "$191,608.16"],
+  ["Ritestart Limited", "$1,313,100.00", "compliant", "$149,400.00"],
+  ["Black & McDonald Limited", "$1,445,500.00", "compliant", "$288,636.00"],
+  ["Martinway Contracting Ltd.", "$1,963,920.00", "compliant", "$278,403.00"],
+  ["Alliance Verdi Civil", "", "non_compliant", ""],
+  ["BDA Inc.", "", "non_compliant", ""],
+  ["Constenix", "", "non_compliant", ""],
+]
+
+[285781]
+item = "2026.EP22.13"
+sha256 = "54322a2d4a842e0374c63d6d6e3310277eb353d8c4d9be4bc08e22632d903a8f"
+ref = "Contract No. 88033-26 (RFT No. EP104-2026)"
+awards = [["Triumph Roofing & Sheet Metal Inc.", "$3,818,063.00"]]
+date = 2026-04-16
+header = "Base Bid Price Received"
+# PDF p. 3, Table 1.
+additional_lot = "Item 3.3 Vehicle Maintenance Garage metal siding"
+additional_header = "Additional Prices (3.3 Metal Siding)"
+price_pairs = [
+  ["Triumph Roofing & Sheet Metal Inc.", "$3,602,178.00", "compliant", "$215,885.00"],
+  ["Trio Roofing Systems Inc.", "$3,914,000.00", "compliant", "$177,000.00"],
+  ["Atlas-Apex Roofing Inc.", "$4,392,202.00", "compliant", "$379,809.00"],
+  ["Crawford Roofing Corporation", "$4,430,500.00", "compliant", "$245,000.00"],
+  ["Semple Gooder Roofing Corporation", "$4,512,057.00", "compliant", "$282,799.00"],
+  ["Cordeiro Roofing Ltd.", "$4,672,000.00", "compliant", "$239,000.00"],
+  ["Flynn Canada Ltd.", "$4,694,734.00", "compliant", "$195,400.00"],
+  ["Proteck Roofing & Sheet Metal Inc.", "", "non_compliant", ""],
+  ["Tectra Group Inc.", "", "non_compliant", ""],
+]
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Horse Palace East Roof Replacement and Vehicle Maintenance Garage Roof Replacement"
+
+[285794]
+item = "2026.EP22.15"
+sha256 = "c3e6bb700d94654108adb23198f6105f68a0d160619c60eaa7420b8e8eeb4ed1"
+exclude = "Ontario Line awarded by Infrastructure Ontario and Metrolinx"
+observations = [["Ontario Line South package", "Ontario Transit Group"]]
+
+[287714]
+item = "2026.EP23.6"
+sha256 = "e7901fe70949f72c86fa58621b0280a0d8801528c4079bdb0fa044ecd290b7b7"
+ref = "Contract No. 87924-26 (RFT No. EP105-2026)"
+awards = [["Tony Battista Paving Inc.", "$2,039,985.00"]]
+date = 2026-06-18
+header = "Base Bid Price Received"
+old_title = "Table 1: Tender Price Submission and the Recommended Contract"
+title = "Parking Lot CP853 Rehabilitation"
+
+[287716]
+item = "2026.EP23.8"
+sha256 = "1db11faba3aa85a77aeb299f8e34b2e80653bb3df77c44832e1a3520197013e4"
+ref = "Contract No. 25-085-58552 (RFT No. EP110-2025)"
+awards = [["Rogul Electric Company Limited", ""]]
+corroborates = 258288
+
+[287823]
+item = "2026.EP23.9"
+sha256 = "d0fa413335db200c98fc42a7b5675e30f247c6b474c70ea74097252f557d7558"
+ref = "Contract No. 87925-26 (RFT No. EP108-2026)"
+awards = [["Clifford Restoration Limited", "$484,000.00"]]
+date = 2026-06-18
+header = "Base Bid Price Received"
+
+[287887]
+item = "2026.EP23.10"
+sha256 = "b2f226740358079eaec1da7b2e800e3d52474fae8de4bb22553a6c65d9b11839"
+ref = "Contract No. 87403-26 (RFT No. EP107-2026)"
+awards = [["Ainsworth Inc.", "$10,084,218.70"]]
+date = 2026-06-18
+header = "Base Bid Price Received"
+# PDF p. 3, Table 1.
+additional_lot = "Item A1"
+additional_header = "Additional Price Included (Item A1)"
+price_pairs = [
+  ["Ainsworth Inc.", "$10,034,414.94", "compliant", "$49,803.76"],
+  ["360 Advanced Security Corporation", "$11,651,506.72", "compliant", "$495,000.00"],
+  ["CMS Electrical Group", "$15,351,369.00", "compliant", "$5,289.29"],
+]
+
+[291415]
+item = "2027.EP1.3"
+sha256 = "71601c7648a19c24fa0673600ccbd103478115729a31b1f6223bbff92a09d6ee"
+awards = [["Anixter Canada Inc.", "$498,750.00"]]
+header = "Quoted Price Received"
+
+[291419]
+item = "2027.EP1.1"
+sha256 = "1afbe4d211dd256f49a15b14e6767ce3a0de1ffab566cdf86f767a32e14c15f7"
+ref = "Contract No. 87926-26 (RFT No. EP109-2026)"
+awards = [["Rogol Electric Company Limited", "$890,490.00"]]
+submission = ["Trade Electrical Contractors Inc.", "$1,056,300.00", "$1,057,000.00"]
+header = "Bid Price Received"
+
+# Earlier imports used a contract number or a placeholder instead of the active key.
+# Match the exact legacy title before retiring any unlinked, undated row.
+[legacy]
+229405 = ["22-096-29684-2", "Table 1: Tender Price Submission and the Recommended Contract"]
+244855 = ["24-075-47521", "The purpose of Part 1 of this RFQ is to supply and install a new Johnson Controls"]
+285733 = ["89647-26", "Table 1: Tender Price Submission and the Recommended Contract"]
+124442 = ["unknown", "Hufcor movable partition wall maintenance and repair services"]
+124443 = ["RFQ", "Bi-directional communication system maintenance service and equipment rentals"]
+133687 = ["Request for Quotation", "Elevator and escalator testing, repairs and maintenance services"]
+138751 = ["RFP", "Provision of show display services"]
+147972 = ["New Agreement", "Lake Shore Billboard Sign Agreement for two digital signs at Lakeshore Boulevard"]
+172085 = ["not stated", "Contract administration during construction"]
+248282 = ["Not stated", "Non-exclusive provision of show display services"]

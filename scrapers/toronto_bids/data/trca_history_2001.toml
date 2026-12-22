@@ -1,0 +1,524 @@
+# TRCA 2001 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Sub-Committee.
+# N is the 2002 Authority book.
+# E is the 2002 Executive Committee book.
+
+[documents]
+211739 = {sha256="9a4ba1e6cd4aeb3def5f532fb6b7fd4c5914df63354dfd467444a860b21075f3"}
+211727 = {sha256="94fb0e77b11cb0c1749e5871f9da58c9b10f891eacbe0db3ea1811fe75fc070f"}
+211729 = {sha256="6523eef04a7a72f2c082cf30ccec0acb4b684fec67a5b72a5c2521049ee2ccac"}
+213034 = {sha256="67edb8bedfcb259f4f61ce76cbb851f48d7405c7c78755d9738deb6d59f36512"}
+213027 = {sha256="5fcf649331512453cfaf2aed54ac1cdec3eb2f772e74769aba78e20152721ee4"}
+
+# A84/01, p. 85 on B35/01, pp. 109–110. T p. 2 has a legible decimal for City Ford. B p. 109
+# refers to City Ford under ES2001-09. Both tables put it under ES2001-08.
+[items.ES2001-08]
+document = "211727"
+bid_document = "211739"
+date = "2001-05-25"
+title = "2001 4×4 crew cab truck"
+award = ["Northtown Ford Sales Ltd.", "$43,005.40"]
+stage = "Tender opening"
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Northtown Ford Sales", amount="43,005.40"},
+    {name="Heritage Ford Sales Limited", amount="44,042.70"},
+    {name="City Ford", amount="42,820.25"},
+    {name="ARI", amount="43,461.95"},
+]
+
+# A84/01, p. 85 on B35/01, pp. 109–110. T p. 3 labels eight LS offers and one other. Golden Mile
+# could not deliver.
+[items.ES2001-09]
+document = "211727"
+bid_document = "211729"
+date = "2001-05-25"
+title = "2001 passenger van"
+award = ["North York Chevrolet Oldsmobile Ltd.", "$30,655.55"]
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Golden Mile", amount="$30,161.05", lot="LS"},
+    {name="North York Chevrolet Oldsmobile Ltd.", amount="$30,655.55", status="compliant", lot="LS"},
+    {name="ARI Financial Services Inc.", amount="$30,661.30", lot="LS"},
+    {name="Humberview GMC Truck Centre", amount="$30,799.30", lot="LS"},
+    {name="Marvin Starr Pontiac Buick Cadillac Inc.", amount="$31,307.60", lot="LS"},
+    {name="Alex Irvine Motors Ltd.", amount="$31,499.65", lot="LS"},
+    {name="Woodland Chev Olds Ltd.", amount="$31,779.10", lot="LS"},
+    {name="Highland Chevolds Cadillac", amount="$32,469.10", lot="LS"},
+    {name="Woodland Chev Olds Ltd.", amount="29,080.05", lot="Other", stage="Tender opening", document="211739"},
+]
+
+# A84/01, p. 85 on B35/01, pp. 109–110. The Heritage opening on T p. 3 reads 24,715.50. Use the
+# review.
+[items.ES2001-10]
+document = "211727"
+bid_document = "211729"
+date = "2001-05-25"
+title = "2001 extended cab compact pickup truck"
+award = ["ARI Financial Services Inc.", "$21,383.10"]
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="ARI Financial Services Inc.", amount="$21,383.10"},
+    {name="Northtown Ford Sales", amount="$22,009.85"},
+    {name="City Ford", amount="$22,418.10"},
+    {name="Heritage Ford Sales Limited", amount="$24,712.50"},
+]
+
+# B124/01, p. 509. T pp. 10–11 use ES01-12 and one table says 2001. A p. 218 receives this
+# decision.
+[items.ES2001-12]
+document = "211729"
+date = "2001-10-12"
+title = "2002 extended cab pickup truck"
+award = ["Alex Irvine Motors Ltd.", "$28,905.25"]
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Alex Irvine Motors Ltd.", amount="$28,905.25"},
+    {name="Highland Chev Olds Cadillac", amount="$28,993.80"},
+]
+
+# B124/01, pp. 509–510. T pp. 10–11 use ES01-13. A p. 218 receives this decision.
+[items.ES2001-13]
+document = "211729"
+date = "2001-10-12"
+title = "2002 extended cab compact pickup truck"
+award = ["Northtown Ford Sales Ltd.", "$20,721.85"]
+header = "Total tendered price"
+hst_unspecified = true
+bids = [
+    {name="Northtown Ford Sales", amount="$20,721.85"},
+    {name="Shanahan Ford", amount="$20,727.60"},
+    {name="Heritage Ford Sales Limited", amount="$20,923.10"},
+]
+
+# B163/01, pp. 649–650. The November 23 opening is described in the review. A276/01, p. 283
+# receives it.
+[items.ES2001-32]
+document = "211729"
+date = "2001-12-07"
+title = "Heavy duty extended cargo van"
+award = ["Golden Mile Motors Limited", "$28,425.70"]
+header = "Tendered price"
+hst_unspecified = true
+bids = [
+    {name="Alex Irvine Motors Limited", amount="$29,894.25"},
+    {name="Highland Chev Olds Cadillac", amount="$28,943.20"},
+    {name="Marvin Starr Inc.", amount="$28,942.05"},
+    {name="North York Chev Olds. Ltd.", amount="$28,625.80"},
+    {name="Golden Mile Motors Ltd.", amount="$28,425.70"},
+]
+
+# N A4/02, p. 6 on B171/01, p. 673. The two lower tenders did not meet rear suspension
+# specifications.
+[items.ES2001-33]
+document = "213034"
+bid_document = "211729"
+date = "2002-01-25"
+title = "56,000 GVWR cab and chassis truck"
+award = ["Metro International Trucks Limited", "$167,727.50"]
+header = "Tendered price"
+hst_unspecified = true
+bids = [
+    {name="Metro International Trucks Ltd.", amount="$167,727.50"},
+    {name="Woodbine Truck Centre Ltd.", amount="$159,102.50", status="non_compliant"},
+    {name="Kirby International Trucks Ltd.", amount="$157,538.50", status="non_compliant"},
+]
+
+# A85/01, p. 86 on B36/01, pp. 110–111. Use the totals for Items A and B and the single
+# GST-inclusive award. T p. 5 gives the component prices.
+[items.ES01-15]
+document = "211727"
+bid_document = "211729"
+date = "2001-05-25"
+title = "Laboratory analytical services for the 2001 field programs"
+award = ["AMEC Earth Environmental", "$51,467"]
+header = "Total for Items A and B"
+hst_unspecified = true
+bids = [
+    {name="AMEC Earth & Environmental", amount="$51,467.00"},
+    {name="Philip Environmental", amount="$60,615.50"},
+    {name="Fine Laboratories Ltd.", amount="$70,593.25"},
+    {name="Maxxam Analytic Inc.", amount="$72,546.00"},
+]
+
+# B56/01, pp. 200–201 following T p. 7. A117/01, p. 112 receives the decision.
+[items.ES01-16]
+document = "211729"
+date = "2001-06-08"
+title = "Boyd Conservation Area – John Deere model 1600 lawn mower"
+award = ["Nobleton Farm Service", "$54,625"]
+header = "Tendered price (including PST and GST)"
+hst_unspecified = true
+bids = [
+    {name="Nobleton Farm Service Ltd.", amount="$54,625.00", status="compliant"},
+    {name="Hutchinson Farm Supply Ltd.", amount="$54,658.35"},
+]
+
+# A127/01, pp. 144–145. Use the tax-inclusive comparison for all four proposals. T p. 9 differs
+# for Turkstra and Provincial Partitions. The award is conditional.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211727&dbid=0#page=144"]
+document = "211727"
+date = "2001-07-27"
+title = "Head office – modular addition to the south office"
+award = ["NRB Inc., Modular Building Systems", "$110,860.00"]
+stage = "Proposal submissions"
+header = "Total cost (including GST and PST)"
+hst_unspecified = true
+bids = [
+    {name="NRB Inc. Modular Building Systems", amount="$110,860.00"},
+    {name="Canadian Portable Structures Ltd.", amount="$108,269.00"},
+    {name="Turkstra Modular Builders (TMB)", amount="$113,217.50"},
+    {name="Provincial Partitions Inc.", amount="$182,257.75"},
+]
+
+# B126/01, pp. 512–513. T p. 13 prints CA01-01. Use delivered totals and the approximate minimum
+# in the decision.
+[items.CA01-001]
+document = "211729"
+date = "2001-10-12"
+title = "Pre-packaged maple syrup"
+award = ["Smokey Kettle Maple Company Ltd.", "$74,100.00"]
+header = "Total including delivery"
+hst_unspecified = true
+bids = [
+    {name="SMOKEY KETTLE MAPLE COMPANY LTD.", amount="$74,103.50"},
+    {name="ROBINSON'S MAPLE PRODUCTS", amount="$75,189.15"},
+]
+
+# A15/01, pp. 9–10. Fourteen sealed bids. Use the printed total column, including GST and bonds.
+[items.ES01-01]
+document = "211727"
+date = "2001-02-23"
+title = "Black Creek Pioneer Village – site infrastructure improvements"
+award = ["D'Orazio Infrastructure Group", "$270,882.43"]
+header = "Total tender amount (including GST and bonds)"
+hst_unspecified = true
+bids = [
+    {name="Dom-Meridian", amount="$454,038.50"},
+    {name="Pave-Tar Constr.", amount="$534,237.86"},
+    {name="Comer Group", amount="$478,425.40"},
+    {name="Sanan Constr.", amount="$411,216.81"},
+    {name="Dig-Con International", amount="$429,300.50"},
+    {name="Mar-King Constr.", amount="$311,477.27"},
+    {name="Calder Hill Contracting Ltd.", amount="$444,746.20"},
+    {name="Gerry Macera", amount="$399,553.05"},
+    {name="Harvey Acron", amount="$372,000.00"},
+    {name="Advice Contracting", amount="$607,078.68"},
+    {name="Ipac Paving", amount="$499,502.18"},
+    {name="Ontario Power Contracting", amount="$368,752.14"},
+    {name="D'Orazio Infrastructure Group", amount="$270,882.43"},
+    {name="Power Contracting", amount="$373,107.26"},
+]
+
+# A16/01, pp. 11–12. Four bids from six invitations. D. J. McRae and Tartu did not bid.
+[items.ES01-03]
+document = "211727"
+date = "2001-02-23"
+title = "Black Creek Pioneer Village – Phase 1 building restoration and repairs"
+award = ["Roof Tile Management Inc.", "$242,000"]
+header = "Bid amount (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Roof Tile Management Inc.", amount="$242,000.00"},
+    {name="J. D. Strachan Construction", amount="$255,300.00"},
+    {name="Sandgate Construction", amount="$274,000.00"},
+    {name="Maxim Group General Contracting", amount="$316,590.40"},
+]
+
+# A238/01, pp. 259–260 on B136/01, pp. 543–544. Both prices match T p. 15. Andrews and
+# Rutherford did not bid.
+[items.ES01-30]
+document = "211727"
+bid_document = "211729"
+date = "2001-11-23"
+title = "Black Creek Pioneer Village – Dalziel Barn and Stong Grain Barn restoration"
+award = ["J.D. Strachan Construction Ltd.", "$112,300"]
+header = "Bid amount (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.D. Strachan Construction Ltd.", amount="$112,300.00"},
+    {name="Maxim Group General Contracting Ltd.", amount="$140,000.00"},
+]
+
+# B178/01, pp. 707–709. T p. 17 gives the tender number and per-thousand comparison for the
+# first stock. The decision requires any lower City pricing to be passed on. No annual contract
+# amount.
+[items."F&BD2001-01"]
+document = "211729"
+date = "2002-01-18"
+title = "2002 paper supplies"
+roster = ["Graphic Resources"]
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Graphic", amount="6.10", status="compliant", lot="50% recycled white, 8½ × 11", header="Price per 1,000 sheets"},
+    {name="Buntin Reid", amount="6.65", lot="50% recycled white, 8½ × 11", header="Price per 1,000 sheets"},
+    {name="Coast", amount="7.25", lot="50% recycled white, 8½ × 11", header="Price per 1,000 sheets"},
+    {name="Graphic", amount="7.82", lot="50% recycled white, 8½ × 14"},
+    {name="Buntin Reid", amount="8.31", lot="50% recycled white, 8½ × 14"},
+    {name="Coast", amount="9.25", lot="50% recycled white, 8½ × 14"},
+    {name="Graphic", amount="12.30", lot="50% recycled white, 11 × 17"},
+    {name="Buntin Reid", amount="12.97", lot="50% recycled white, 11 × 17"},
+    {name="Coast", amount="14.50", lot="50% recycled white, 11 × 17"},
+    {name="Graphic", amount="8.02", lot="50% recycled colours, 8½ × 11"},
+    {name="Buntin Reid", amount="8.66", lot="50% recycled colours, 8½ × 11"},
+    {name="Coast", amount="9.50", lot="50% recycled colours, 8½ × 11"},
+    {name="Graphic", amount="10.22", lot="50% recycled colours, 8½ × 14"},
+    {name="Buntin Reid", amount="11.10", lot="50% recycled colours, 8½ × 14"},
+    {name="Coast", amount="12.15", lot="50% recycled colours, 8½ × 14"},
+    {name="Graphic", amount="16.04", lot="50% recycled colours, 11 × 17"},
+    {name="Buntin Reid", amount="17.32", lot="50% recycled colours, 11 × 17"},
+    {name="Coast", amount="19.00", lot="50% recycled colours, 11 × 17"},
+    {name="Graphic", amount="26.26", lot="50% recycled, 8½ × 11, 24 lb. writing – Royal Fibre or Crushed Leaf"},
+    {name="Buntin Reid", amount="20.72", lot="50% recycled, 8½ × 11, 24 lb. writing – Sandpiper"},
+    {name="Coast", amount="23.00", lot="50% recycled, 8½ × 11, 24 lb. writing – Sandpiper"},
+    {name="Coast", amount="15.25", lot="50% recycled, 8½ × 11, 24 lb. writing – Nekoosa Opaque", header="Price (cougar)"},
+    {name="Buntin Reid", amount="27.94", lot="50% recycled, 8½ × 11, 24 lb. writing – Cambric"},
+    {name="Coast", amount="26.70", lot="50% recycled, 8½ × 11, 24 lb. writing – Cambric"},
+    {name="Graphic", amount="10.05", lot="Non-recycled look, 8½ × 11 – Fusion 60 lb."},
+    {name="Buntin Reid", amount="11.61", lot="Non-recycled look, 8½ × 11 – Fusion 60 lb."},
+    {name="Coast", amount="14.50", lot="Non-recycled look, 8½ × 11 – Fusion 60 lb."},
+    {name="Graphic", amount="12.01", lot="Non-recycled look, 8½ × 11 – Fusion 70 lb."},
+    {name="Buntin Reid", amount="13.59", lot="Non-recycled look, 8½ × 11 – Fusion 70 lb."},
+    {name="Coast", amount="16.75", lot="Non-recycled look, 8½ × 11 – Fusion 70 lb."},
+    {name="Graphic", amount="10.94", lot="Non-recycled look, 8½ × 11 – Plainfield 70 lb."},
+    {name="Buntin Reid", amount="11.97", lot="Non-recycled look, 8½ × 11 – Plainfield 70 lb."},
+    {name="Coast", amount="13.75", lot="Non-recycled look, 8½ × 11 – Plainfield 70 lb."},
+    {name="Graphic", amount="20.40", lot="Non-recycled look, 8½ × 11 – Plainfield 80 lb."},
+    {name="Buntin Reid", amount="13.71", lot="Non-recycled look, 8½ × 11 – Plainfield 80 lb."},
+    {name="Coast", amount="15.75", lot="Non-recycled look, 8½ × 11 – Plainfield 80 lb."},
+    {name="Graphic", amount="16.18", lot="Non-recycled look, 8½ × 11 – Brights 60 lb."},
+    {name="Buntin Reid", amount="17.70", lot="Non-recycled look, 8½ × 11 – Brights 60 lb."},
+    {name="Coast", amount="16.18", lot="Non-recycled look, 8½ × 11 – Brights 60 lb."},
+    {name="Graphic", amount="21.15", lot="Non-recycled look, 8½ × 11 – Cover 65 lb. white"},
+    {name="Buntin Reid", amount="26.40", lot="Non-recycled look, 8½ × 11 – Cover 65 lb. white"},
+    {name="Coast", amount="23.50", lot="Non-recycled look, 8½ × 11 – Cover 65 lb. white"},
+]
+
+# B57/01, pp. 201–203. Six respondents and seven model offers. Use the accepted monthly lease
+# quote. The staff estimate includes maintenance.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=201"]
+document = "211729"
+date = "2001-06-08"
+title = "Production digital photocopier lease"
+lot_awards = [
+    {lot="Aficio 850 – per month for 36 months", name="Ricoh Canada", amount="$1766"},
+]
+stage = "Proposal submissions"
+header = "Monthly lease for 36 months"
+hst_unspecified = true
+bids = [
+    {name="CNC Office Systems", lot="e-studio 80"},
+    {name="Lanier Canada", lot="Lanier 5485"},
+    {name="Minolta Canada", lot="Di750"},
+    {name="Xerox Canada", lot="480ST"},
+    {name="Ricoh Canada", amount="$1766", status="compliant", lot="Aficio 850"},
+    {name="Ricoh Canada", lot="Aficio 1050"},
+    {name="4 Office", lot="Konica 7075"},
+]
+
+# B83/01, pp. 301–302. Five Star quoted the first group only. Benvenuto could no longer meet the
+# schedule. One award covers both groups.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=301"]
+document = "211729"
+date = "2001-07-06"
+title = "Claremont Field Centre – ensuite washroom renovations"
+award = ["M. F. O. Repairs and Renovations Ltd.", "$43,900"]
+stage = "Quotation submissions"
+header = "Quote (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Benvenuto Bros. Maintenance of Toronto", amount="$23,800", lot="Rooms B, C, D & E"},
+    {name="M. F. O. Repairs & Renovations Ltd of Toronto", amount="$24,900", lot="Rooms B, C, D & E"},
+    {name="Five Star Contracting of Markham", amount="$34,000", lot="Rooms B, C, D & E"},
+    {name="CANDO Renovations of Ajax", amount="$35,300", lot="Rooms B, C, D & E"},
+    {name="Benvenuto Bros. Maintenance of Toronto", amount="$15,900", lot="Rooms F, G & H"},
+    {name="M. F. O. Repairs & Renovations Ltd of Toronto", amount="$19,000", lot="Rooms F, G & H"},
+    {name="CANDO Renovations of Ajax", amount="$26,850", lot="Rooms F, G & H"},
+]
+
+# B88/01, pp. 350–352. Six proposals from nine invitations. Use the projections for years two
+# through five. The approval is subject to annual review and available budget.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=350"]
+document = "211729"
+date = "2001-07-27"
+title = "Arsenal Lands – monitoring of surface and groundwater, years 2–5"
+award = ["Terraprobe Limited", "$32,465"]
+stage = "Proposal submissions"
+header = "Total fees (projected to completion)"
+hst_unspecified = true
+bids = [
+    {name="Marshall Macklin Monaghan", amount="$46,150.00"},
+    {name="Golder & Associated Limited", amount="$64,915.79"},
+    {name="Conestoga - Rovers & Associates", amount="$68,326.00"},
+    {name="Gartner Lee Limited", amount="$47,647.00"},
+    {name="Duke Engineering & Services", amount="$42,750.00"},
+    {name="Terraprobe Limited", amount="$32,465.00", status="compliant"},
+]
+
+# A158/01, pp. 171–173. B106/01, pp. 397–399 lists five invitations. Three proposals received.
+# B177/01, pp. 705–706 reports additional costs without another approval.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211727&dbid=0#page=171"]
+document = "211727"
+date = "2001-09-28"
+title = "Arsenal Lands – Area 17 turnkey remediation services"
+closed = "2001-09-12"
+award = ["CRA Contractors Ltd.", "$127,824"]
+stage = "Proposal submissions"
+header = "Proposal"
+hst_unspecified = true
+bids = [
+    {name="General Environmental Group", amount="$129,589.50", header="Proposal (adjusted to comparable quantities)"},
+    {name="CRA Contractors Ltd.", amount="$127,824.00"},
+    {name="ESG International - MacViro Consultants", amount="$169,000.00"},
+]
+
+# B89/01, pp. 352–354. Two proposals for three invitations. Keep the $40,000 ceiling separate
+# from the $39,997 bid.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=352"]
+document = "211729"
+date = "2001-07-27"
+title = "Regional watershed monitoring – fluvial morphology surveys and data collection"
+award = ["Parish Geomorphic", "$40,000"]
+stage = "Proposal submissions"
+header = "Bid (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Parish Geomorphic", amount="$39,997"},
+    {name="Aquafor Beech Ltd.", amount="$40,000"},
+]
+
+# B91/01, pp. 356–359. B122/01, pp. 501–503 explicitly amends the concept plan to include a
+# business plan study.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=356"]
+document = "211729"
+date = "2001-07-27"
+title = "Centre for Sustainable Living at Kortright – preliminary concept design"
+award = ["Verburg and Associates Inc.", "$55,000"]
+change = {date="2001-10-12", lot="Business plan study", amount="$20,000"}
+stage = "Proposal submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Verburg and Associates", amount="$55,000"},
+    {name="The Design Exchange", amount="$40,000"},
+    {name="Little and Associates", amount="$30,000"},
+]
+
+# B10/01, pp. 33–35. Greenland’s listed proposal was jointly submitted with E.S.G.
+# International. Soil-Eng declined. The approval includes GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=33"]
+document = "211729"
+date = "2001-03-02"
+title = "Colonel Danforth Trail and Beechgrove Drive – slope design and environmental assessment"
+award = ["Aquafor Beech Limited", "$36,390.70"]
+stage = "Proposal submissions"
+header = "Proposal amount"
+hst_unspecified = true
+bids = [
+    {name="Aquafor Beech Ltd.", amount="$36,390.70"},
+    {name="Greenland Inc.", amount="$41,088.00"},
+    {name="Golders Associates Ltd.", amount="$86,229.16"},
+]
+
+# B11/01, pp. 35–36. A separate three-way comparison for Mimico Creek. The approval includes
+# GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=35"]
+document = "211729"
+date = "2001-03-02"
+title = "Humbervale Boulevard and Royal York Road – slope design and environmental assessment"
+award = ["Aquafor Beech Limited", "$15,515"]
+stage = "Proposal submissions"
+header = "Proposal amount"
+hst_unspecified = true
+bids = [
+    {name="Aquafor Beech Ltd.", amount="$15,515.00"},
+    {name="Greenland Inc.", amount="$23,433.00"},
+    {name="Golders Associates Ltd", amount="$90,830.16"},
+]
+
+# B54/01, pp. 194–197. Four quotes for Phase I and partial Phase II assessment. The award
+# excludes GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=194"]
+document = "211729"
+date = "2001-06-08"
+title = "Bonar Creek wetland creation project – environmental site assessment"
+award = ["Terraprobe", "$7,850.00"]
+stage = "Quotation submissions"
+header = "Total"
+hst_unspecified = true
+bids = [
+    {name="Terraprobe", amount="$7,850.00"},
+    {name="Beak International Inc.", amount="$10,000.00"},
+    {name="Conestoga-Rovers and Associates", amount="$12,525.00"},
+    {name="Golder Associates", amount="$15,000.00"},
+]
+
+# B140/01, pp. 570–571. The four primes scored 91, 84, 83 and 75 out of 100. Keep the table
+# price and the higher approval. A208/01, p. 214 gives the project limit.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=570"]
+document = "211729"
+date = "2001-11-02"
+title = "Guild Inn shoreline regeneration – final design and approvals"
+award = ["Conestoga-Rovers & Associates", "$64,879.80"]
+stage = "Proposal submissions"
+header = "Total fees"
+hst_unspecified = true
+bids = [
+    {name="Conestoga-Rovers & Associates", amount="$64,879.00"},
+    {name="ESG International", amount="$71,178.00"},
+    {name="W.F. Baird& Associates", amount="$142,000.00"},
+    {name="Hough Woodland Naylor Dance Leinster", amount="$86,050.00"},
+]
+
+# B125/01, pp. 510–511. Five submissions. Only the three ranked finalists are named, in the
+# order shown. A p. 217 receives the Section II decision.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=510"]
+document = "211729"
+date = "2001-10-12"
+title = "Duffins and Carruthers watershed strategy – appointment of a writer"
+lot_awards = [
+    {lot="Watershed strategy", name="Karen Wianecki (Planning Solutions)", amount="$19,200"},
+    {lot="Public consultation – three additional days", name="Karen Wianecki (Planning Solutions)", amount="$2,400"},
+]
+stage = "Shortlisted proposals"
+header = "Proposal (including GST and expenses)"
+hst_unspecified = true
+bids = [
+    {name="Karen Wianecki (Planning Solutions)", amount="$19,200.00"},
+    {name="Joanna Kidd (LURA Group)", amount="$27,777.20"},
+    {name="Pat Orendorff Moffat", amount="$21,400.00"},
+]
+
+# E B49/02, pp. 229–230. The background identifies the 2001 proposal call, selection and monthly
+# rate. Use the eight-month ceiling for the second season. No separate offer table.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213027&dbid=0#page=229"]
+document = "213027"
+award_date_unreported = true
+title = "Black Creek Pioneer Village – media relations for the 2001 and 2002 seasons"
+lot_awards = [
+    {lot="2001 monthly rate", name="Coaston Group", amount="$3500"},
+]
+change = {date="2002-05-03", lot="2002 season – eight months", amount="$26,400", name="Coaston Group"}
+
+# B145/01, pp. 576–578. The motion accepts this monthly price from Telus. The financial note
+# attributes this price to Bell and calls Telus lowest. Keep Bell’s amount blank. Exclude the
+# direct component purchase.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211729&dbid=0#page=576"]
+document = "211729"
+date = "2001-11-02"
+title = "Boyd Field Centre retrofit – T1 communications link to head office"
+lot_awards = [
+    {lot="T1 link – per month for three years", name="Telus National Systems Inc.", amount="$2,896.20"},
+]
+stage = "Quotation submissions"
+header = "Monthly price"
+hst_unspecified = true
+bids = [
+    {name="Telus National Systems Inc.", amount="$2,896.20", status="compliant", lot="T1 link – per month for three years"},
+    {name="Bell", lot="T1 link – per month for three years"},
+]
