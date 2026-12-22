@@ -30,12 +30,16 @@ def documents():
         yield _BASE + file, digest, "tpl_minutes"
 
 
+# A previously indexed copy of the same minutes may already have a Board role.
+MINUTE_ROLES = ("tpl_minutes", "agency_board")
+
+
 def _held(conn, url, digest, kind):
     row = conn.execute("SELECT sha256, kind, http_status FROM background_pdf WHERE url=?", (url,)).fetchone()
     if not row:
         return False
-    # A previously indexed copy of the same minutes may already have a Board role.
-    return row[0] == digest and row[1] in (kind, "agency_board") and row[2] is None
+    roles = MINUTE_ROLES if kind == "tpl_minutes" else (kind,)
+    return row[0] == digest and row[1] in roles and row[2] is None
 
 
 def _verified(conn, url, report):
