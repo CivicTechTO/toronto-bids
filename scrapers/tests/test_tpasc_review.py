@@ -133,3 +133,71 @@ def test_every_source_and_receipt_is_checked_before_writing(conn, ledger, change
     with pytest.raises(FileNotFoundError if change == "missing" else ValueError):
         review.import_history(conn, ledger)
     assert conn.total_changes == before
+
+
+_FOOD = "https://tpasc.ca/sites/default/files/resources/tpasc_f14_annual_report_final.pdf"
+
+
+def stage_annual_report(ledger, monkeypatch):
+    body = b"%PDF-1.7\nTPASC annual report"
+    digest = hashlib.sha256(body).hexdigest()
+    path = ledger / "agencies/tpasc" / (digest + ".pdf")
+    path.write_bytes(body)
+    assert review.ANNUAL_REPORT == {_FOOD: "9a98e85e2c11bdd51e8e64402e1491ac7b531c38a7de79ea81a8d110669f8322"}
+    monkeypatch.setitem(review.ANNUAL_REPORT, _FOOD, digest)
+    return path
+
+
+@pytest.mark.parametrize("upgrade", [True, False])
+def test_aramark_agreement_is_independent_of_merx_calls_and_retail_tenancy(conn, ledger, monkeypatch, upgrade):
+    before = list(conn.execute("SELECT * FROM portal_listing"))
+    if upgrade:
+        review.import_history(conn, ledger)
+        build_supplier_dimension(conn)
+    old = list(conn.execute("SELECT * FROM agency_award ORDER BY id"))
+    path = stage_annual_report(ledger, monkeypatch)
+    assert review.import_history(conn, ledger) == {
+        "agency_solicitation": 1 if upgrade else 4, "agency_bid": 0, "agency_award": 1 if upgrade else 5,
+    }
+    build_supplier_dimension(conn)
+    call, = conn.execute("SELECT * FROM agency_solicitation WHERE native_ref=?", (_FOOD + "#page=17",))
+    assert call["title"] == "Food and beverage agency of record"
+    assert call["status"] == "awarded" and call["source"] == "tpasc_review"
+    assert call["posted_date"] is call["closing_date"] is call["portal_url"] is None
+    award, = conn.execute("SELECT * FROM agency_award WHERE native_ref=?", (call["native_ref"],))
+    assert award["supplier_name_raw"] == "Aramark" and award["supplier_id"]
+    assert award["report_url"] == call["native_ref"] and award["source"] == "tpasc_review"
+    assert award["award_amount"] is award["award_amount_numeric"] is award["award_date"] is None
+    assert award["publication_date"] is None and not award["lot"]
+    assert not conn.execute("SELECT 1 FROM agency_bid").fetchone()
+    assert not conn.execute("SELECT 1 FROM agency_award WHERE supplier_name_raw LIKE '%Team Aquatics%'").fetchone()
+    assert before == list(conn.execute("SELECT * FROM portal_listing"))
+    assert old == list(conn.execute("SELECT * FROM agency_award ORDER BY id LIMIT ?", (len(old),)))
+    changes = conn.total_changes
+    assert not any(review.import_history(conn, ledger).values())
+    path.rename(ledger / "unavailable.pdf")
+    with pytest.raises(FileNotFoundError):
+        review.import_history(conn, ledger)
+    assert conn.total_changes == changes
+
+
+@pytest.mark.parametrize("mistake", ["different_bytes", "licence_date", "merx_link", "retail", "bid", "report_kind"])
+def test_annual_report_does_not_support_conflicting_or_inferred_facts(conn, ledger, monkeypatch, mistake):
+    path = stage_annual_report(ledger, monkeypatch)
+    buyer = conn.execute("SELECT buyer_id FROM portal_listing").fetchone()[0]
+    ref = _FOOD + "#page=17"
+    if mistake == "different_bytes":
+        path.write_bytes(b"%PDF-1.7\nOther year")
+    else:
+        conflict = {
+            "licence_date": AgencyAward(buyer, ref, "Aramark", report_url=ref, award_date="2014-10-29", source="tpasc_review"),
+            "merx_link": AgencyAward(buyer, "060714", "Aramark", report_url=ref, source="merx"),
+            "retail": AgencyAward(buyer, ref, "Team Aquatics", report_url=ref, source="tpasc_review"),
+            "bid": AgencyBid(buyer, ref, "Aramark", source="merx"),
+            "report_kind": BackgroundPdf(_FOOD, kind="other", sha256=path.stem),
+        }[mistake]
+        db.upsert_row(conn, conflict, overwrite=False)
+    changes = conn.total_changes
+    with pytest.raises(ValueError):
+        review.import_history(conn, ledger)
+    assert conn.total_changes == changes

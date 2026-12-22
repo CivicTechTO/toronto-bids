@@ -134,7 +134,7 @@ The [public results review](research/createto-tpasc.md) and [169 notices with ou
 | [CreateTO and Build Toronto competitions](research/createto-tpasc.md#reproduce-the-createto-import) | `createto` |
 | [Leslie Slip and modular housing](research/createto-history.md) | `createto-history` |
 | [Toronto Port Lands Company purchases](research/tplc-history.md) | `tplc-history` |
-| [Toronto Pan Am Sports Centre auditor and parking system](research/tpasc-results.md) | `tpasc` |
+| [Toronto Pan Am Sports Centre auditor, parking and food services](research/tpasc-results.md) | `tpasc` |
 
 ## Public procurement portals
 

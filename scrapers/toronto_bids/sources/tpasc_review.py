@@ -1,4 +1,4 @@
-"""TPASC awards disclosed in shareholder reports and Board minutes."""
+"""TPASC agreements disclosed in annual reports, shareholder materials and Board minutes."""
 
 from pathlib import Path
 
@@ -12,6 +12,8 @@ _OPTION = _CITY + "2019/ex/bgrd/backgroundfile-134809.pdf"
 _LATER = _CITY + "2025/ex/bgrd/backgroundfile-257050.pdf"
 _CONFIRMATION = _CITY + "2026/ex/bgrd/backgroundfile-289440.pdf"
 _PARKING = _CITY + "2026/ex/bgrd/backgroundfile-289439.pdf"
+_FOOD = "https://tpasc.ca/sites/default/files/resources/tpasc_f14_annual_report_final.pdf"
+ANNUAL_REPORT = {_FOOD: "9a98e85e2c11bdd51e8e64402e1491ac7b531c38a7de79ea81a8d110669f8322"}
 REPORTS = {
     _PARKING: "c374bffe8b0abcbf3de246c964f916b480a7558b4dea3e76b6e033e89e301a82",
     _FIRST: "fda66ebbce98b9257a5ca4b7d53785f25518f96ee8ad99326244220fba8a2b14",
@@ -48,9 +50,20 @@ def import_history(conn, data_dir):
         AgencyAward(buyer, parking, "LocoMobi World", report_url=parking, source=_SOURCE,
                     lot="Original term, November 1, 2023 to October 31, 2028"),
     ]
-    check_report_aliases(conn, buyer, {first, later, parking}, REPORTS, _SOURCE)
+    folder = Path(data_dir) / "agencies/tpasc"
+    reports = REPORTS.copy()
+    # An optional publisher file supplements the original five City PDFs.
+    # Once it has a receipt every replay must verify it again.
+    if (folder / (ANNUAL_REPORT[_FOOD] + ".pdf")).exists() or conn.execute(
+        "SELECT 1 FROM background_pdf WHERE url=?", (_FOOD,)
+    ).fetchone():
+        reports.update(ANNUAL_REPORT)
+        food = _FOOD + "#page=17"
+        calls.append(AgencySolicitation(buyer, food, "Food and beverage agency of record", "awarded", source=_SOURCE))
+        awards.append(AgencyAward(buyer, food, "Aramark", report_url=food, source=_SOURCE))
+    check_report_aliases(conn, buyer, {c.native_ref for c in calls}, REPORTS | ANNUAL_REPORT, _SOURCE)
     counts = import_agency_rows(
-        conn, buyer, verified_reports(conn, Path(data_dir) / "agencies/tpasc", REPORTS, _SOURCE),
+        conn, buyer, verified_reports(conn, folder, reports, _SOURCE),
         {"agency_solicitation": calls, "agency_award": awards, "agency_bid": []}, str.strip,
     )
     return {**counts, "agency_bid": 0}
