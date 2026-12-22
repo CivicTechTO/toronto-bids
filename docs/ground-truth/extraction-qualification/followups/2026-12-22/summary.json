@@ -1,0 +1,292 @@
+{
+  "cohort_sha256": "2b7d1fd2cc26e93f64b98b64b952c276c8b0f8f3cfbeb772de8dd6af6b446723",
+  "evidence": {
+    "cohorts": 1,
+    "inputs": 23,
+    "unique_inputs": 23,
+    "labels": 108,
+    "pdfs": 21,
+    "pages": 420,
+    "passages": 268,
+    "by_field": {
+      "relations": 226,
+      "source_counts": 9,
+      "reference_aliases": 25,
+      "supplier_aliases": 8
+    },
+    "ledger": 6,
+    "supplements": 0,
+    "multiple_pages": 69
+  },
+  "usage": {
+    "known_charged_microdollars": 661947,
+    "unattempted_inputs": 56,
+    "prepared_not_sent": 0,
+    "attempts_without_charge": 11
+  },
+  "qualified": false,
+  "corpora": {
+    "award_summary": {
+      "selected": 2,
+      "selected_reviewed_relationships": 5,
+      "states": {
+        "success": 8,
+        "not_selected": 2
+      },
+      "metrics": {
+        "expected": 20,
+        "observed": 20,
+        "correct": 12,
+        "omissions": 8,
+        "false_joins": 0,
+        "attribute_errors": 8,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 0.6,
+        "recall": 0.6
+      },
+      "unresolved_adjudications": [],
+      "qualified": false
+    },
+    "committee": {
+      "selected": 2,
+      "selected_reviewed_relationships": 9,
+      "states": {
+        "success": 8,
+        "not_selected": 2
+      },
+      "metrics": {
+        "expected": 36,
+        "observed": 36,
+        "correct": 22,
+        "omissions": 14,
+        "false_joins": 0,
+        "attribute_errors": 14,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 0.6111111111111112,
+        "recall": 0.6111111111111112
+      },
+      "unresolved_adjudications": [
+        {
+          "status": "unresolved",
+          "reason": "Recommendation calls $284,250,333 a five-year amount while FINANCIAL IMPACT says including optional years. Full amount/term assurance awaits source adjudication."
+        }
+      ],
+      "qualified": false
+    },
+    "ep": {
+      "selected": 3,
+      "selected_reviewed_relationships": 6,
+      "states": {
+        "success": 12,
+        "not_selected": 3
+      },
+      "metrics": {
+        "expected": 24,
+        "observed": 24,
+        "correct": 24,
+        "omissions": 0,
+        "false_joins": 0,
+        "attribute_errors": 0,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "unresolved_adjudications": [],
+      "qualified": false
+    },
+    "tchc": {
+      "selected": 3,
+      "selected_reviewed_relationships": 4,
+      "states": {
+        "not_selected": 12,
+        "success": 3
+      },
+      "metrics": {
+        "expected": 4,
+        "observed": 2,
+        "correct": 1,
+        "omissions": 3,
+        "false_joins": 0,
+        "attribute_errors": 1,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 0.5,
+        "recall": 0.25
+      },
+      "unresolved_adjudications": [],
+      "qualified": false
+    },
+    "tpa": {
+      "selected": 2,
+      "selected_reviewed_relationships": 11,
+      "states": {
+        "not_selected": 8,
+        "success": 2
+      },
+      "metrics": {
+        "expected": 11,
+        "observed": 7,
+        "correct": 6,
+        "omissions": 5,
+        "false_joins": 0,
+        "attribute_errors": 1,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 0.8571428571428571,
+        "recall": 0.5454545454545454
+      },
+      "unresolved_adjudications": [],
+      "qualified": false
+    },
+    "tpl": {
+      "selected": 2,
+      "selected_reviewed_relationships": 4,
+      "states": {
+        "not_selected": 8,
+        "success": 2
+      },
+      "metrics": {
+        "expected": 4,
+        "observed": 3,
+        "correct": 1,
+        "omissions": 3,
+        "false_joins": 0,
+        "attribute_errors": 2,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 0.3333333333333333,
+        "recall": 0.25
+      },
+      "unresolved_adjudications": [],
+      "qualified": false
+    },
+    "tpsb": {
+      "selected": 2,
+      "selected_reviewed_relationships": 3,
+      "states": {
+        "not_selected": 8,
+        "success": 2
+      },
+      "metrics": {
+        "expected": 3,
+        "observed": 2,
+        "correct": 1,
+        "omissions": 2,
+        "false_joins": 0,
+        "attribute_errors": 1,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 0.5,
+        "recall": 0.3333333333333333
+      },
+      "unresolved_adjudications": [],
+      "qualified": false
+    },
+    "trca": {
+      "selected": 3,
+      "selected_reviewed_relationships": 54,
+      "states": {
+        "success": 12,
+        "not_selected": 3
+      },
+      "metrics": {
+        "expected": 216,
+        "observed": 216,
+        "correct": 191,
+        "omissions": 25,
+        "false_joins": 25,
+        "attribute_errors": 0,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 0.8842592592592593,
+        "recall": 0.8842592592592593
+      },
+      "unresolved_adjudications": [
+        {
+          "status": "unresolved",
+          "reason": "This historical benchmark input explicitly omits 59,023 leading and 267,742 trailing package characters. It cannot establish whole-document recall; the report must retain that scope limit."
+        },
+        {
+          "status": "unresolved",
+          "reason": "The schema has no electrical/mechanical category field. Ainsworth's two different statuses and repeated Black Creek claims cannot prove that each relation retained the correct category."
+        }
+      ],
+      "qualified": false
+    },
+    "ttc_tmmis": {
+      "selected": 2,
+      "selected_reviewed_relationships": 4,
+      "states": {
+        "not_selected": 8,
+        "success": 2
+      },
+      "metrics": {
+        "expected": 4,
+        "observed": 4,
+        "correct": 3,
+        "omissions": 1,
+        "false_joins": 0,
+        "attribute_errors": 1,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 0.75,
+        "recall": 0.75
+      },
+      "unresolved_adjudications": [],
+      "qualified": false
+    },
+    "waterfront": {
+      "selected": 1,
+      "selected_reviewed_relationships": 6,
+      "states": {
+        "success": 4,
+        "not_selected": 1
+      },
+      "metrics": {
+        "expected": 24,
+        "observed": 24,
+        "correct": 24,
+        "omissions": 0,
+        "false_joins": 0,
+        "attribute_errors": 0,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "unresolved_adjudications": [],
+      "qualified": false
+    },
+    "zoo": {
+      "selected": 1,
+      "selected_reviewed_relationships": 2,
+      "states": {
+        "success": 4,
+        "not_selected": 1
+      },
+      "metrics": {
+        "expected": 8,
+        "observed": 8,
+        "correct": 2,
+        "omissions": 6,
+        "false_joins": 4,
+        "attribute_errors": 2,
+        "fabrications": 0,
+        "duplicates": 0,
+        "precision": 0.25,
+        "recall": 0.25
+      },
+      "unresolved_adjudications": [
+        {
+          "status": "unresolved",
+          "reason": "The public report names one of four bidders. Count justification must bind the actual response and exact discrepancy. Recommendation versus carried award decision remains #282.",
+          "issue": "https://github.com/CivicTechTO/toronto-bids/issues/282"
+        }
+      ],
+      "qualified": false
+    }
+  }
+}
