@@ -249,6 +249,8 @@ CREATE TABLE IF NOT EXISTS portal_listing (
     posted_date  TEXT,
     closing_date TEXT,
     source       TEXT,
+    buyer_label  TEXT,
+    result_notice TEXT,
     first_seen   TEXT NOT NULL DEFAULT (datetime('now')),
     last_seen    TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (buyer_id, portal_url)
@@ -282,6 +284,8 @@ CREATE TABLE IF NOT EXISTS agency_award (
     award_date           TEXT,
     publication_date     TEXT,
     report_url           TEXT,
+    staff_report_url     TEXT,
+    lot                  TEXT,
     source               TEXT,
     first_seen           TEXT NOT NULL DEFAULT (datetime('now')),
     last_seen            TEXT NOT NULL DEFAULT (datetime('now'))
@@ -289,7 +293,7 @@ CREATE TABLE IF NOT EXISTS agency_award (
 
 -- db._CONFLICT_TARGETS["agency_award"] must match this expression exactly.
 CREATE UNIQUE INDEX IF NOT EXISTS agency_award_line_key ON agency_award (
-    buyer_id, native_ref, COALESCE(supplier_name_raw, ''), COALESCE(award_amount, ''), source
+    buyer_id, native_ref, COALESCE(supplier_name_raw, ''), COALESCE(award_amount, ''), source, COALESCE(lot, '')
 );
 
 CREATE TABLE IF NOT EXISTS agency_bid (
@@ -304,11 +308,15 @@ CREATE TABLE IF NOT EXISTS agency_bid (
     price_header      TEXT,
     status            TEXT,
     result_stage      TEXT,
+    lot               TEXT,
     report_url        TEXT,
     source            TEXT,
     first_seen        TEXT NOT NULL DEFAULT (datetime('now')),
-    last_seen         TEXT NOT NULL DEFAULT (datetime('now')),
-    UNIQUE (buyer_id, native_ref, bidder_name_raw, source)
+    last_seen         TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS agency_bid_line_key ON agency_bid (
+    buyer_id, native_ref, bidder_name_raw, source, COALESCE(lot, '')
 );
 
 CREATE INDEX IF NOT EXISTS idx_agency_award_buyer ON agency_award (buyer_id, native_ref);

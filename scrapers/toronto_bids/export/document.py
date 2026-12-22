@@ -2,6 +2,7 @@ import json
 from datetime import datetime, timezone
 
 from toronto_bids import config
+from toronto_bids.linking.council import council_document_links
 from toronto_bids.store import db
 
 
@@ -115,25 +116,17 @@ def build_export_document(conn, generated_at: str | None = None) -> dict:
         })
 
     # Nest staff reports and bids by council reference when unambiguously linked to one solicitation.
-    bridge_candidates: dict[str, set[str]] = {}
-    for row in _rows(
-        conn,
-        "SELECT DISTINCT reference, document_number FROM bid "
-        "WHERE reference IS NOT NULL AND document_number IS NOT NULL "
-        "ORDER BY reference, document_number",
-    ):
-        bridge_candidates.setdefault(row["reference"], set()).add(row["document_number"])
-    for row in _rows(conn, "SELECT reference, document_number FROM solicitation_link ORDER BY reference"):
-        bridge_candidates.setdefault(row["reference"], set()).add(row["document_number"])
-    bridge = {ref: next(iter(docs)) for ref, docs in bridge_candidates.items() if len(docs) == 1}
+    bridge = council_document_links(conn)
 
     for report in _rows(
         conn,
-        "SELECT reference, url FROM background_pdf "
-        "WHERE kind='bgrd' AND (http_status IS NULL OR http_status NOT IN (404, 410)) "
+        "SELECT kind, reference, document_number, url FROM background_pdf "
+        "WHERE (kind='bgrd' OR (kind='city_bulk' AND sha256 IS NOT NULL)) "
+        "AND (http_status IS NULL OR http_status NOT IN (404, 410)) "
         "ORDER BY reference, url",
     ):
-        doc = bridge.get(report["reference"])
+        # Reviewed city_bulk reports already identify the exact City solicitation.
+        doc = report["document_number"] if report["kind"] == "city_bulk" else bridge.get(report["reference"])
         if doc in sol_docs:
             name = report["url"].rsplit("/", 1)[-1]
             documents_by_doc.setdefault(doc, []).append({
@@ -155,8 +148,11 @@ def build_export_document(conn, generated_at: str | None = None) -> dict:
         cleaned = _drop(bid, "id")
         ref, doc = bid["reference"], bid["document_number"]
         bridged = bridge.get(ref) if ref is not None else None
-        if ref is not None and doc is None and bridged in sol_docs:
-            bids_by_doc.setdefault(bridged, []).append(_drop(cleaned, "document_number"))
+        if doc not in sol_docs and bridged in sol_docs:
+            # Keep a reviewed alternate panel number visible alongside its OData parent.
+            bids_by_doc.setdefault(bridged, []).append(
+                cleaned if doc is not None else _drop(cleaned, "document_number")
+            )
         elif ref is not None and ref in council_refs:
             bids_by_ref.setdefault(ref, []).append(cleaned)
         elif doc in sol_docs:
@@ -241,7 +237,7 @@ def build_export_document(conn, generated_at: str | None = None) -> dict:
                     for r in _rows(
                         conn,
                         f"SELECT * FROM agency_award WHERE buyer_id={bid_} "
-                        "ORDER BY native_ref, supplier_name_raw",
+                        "ORDER BY native_ref, supplier_name_raw, lot",
                     )
                 ],
                 "bids": [
@@ -249,7 +245,7 @@ def build_export_document(conn, generated_at: str | None = None) -> dict:
                     for r in _rows(
                         conn,
                         f"SELECT * FROM agency_bid WHERE buyer_id={bid_} "
-                        "ORDER BY native_ref, bidder_name_raw",
+                        "ORDER BY native_ref, bidder_name_raw, lot",
                     )
                 ],
             }

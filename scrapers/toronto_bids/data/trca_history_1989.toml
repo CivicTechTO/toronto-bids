@@ -1,0 +1,833 @@
+# TRCA 1989 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Sub-Committee.
+# N is the 1990 Authority book.
+# H is the 1991 Executive Committee book.
+# E is the 1990 Executive Committee book.
+
+[documents]
+198162 = {sha256="155f7adb3b99a8598e30260bd371390ee28d5e3c96a619d99e8bed7545a8314e"}
+198156 = {sha256="2959d59630dca74f3c2c34bd1d5238f346352306632b40335a54591d7b3e1f19"}
+198157 = {sha256="215edff7ea211e49fb5354fa23ffd58a7cf41ce7c0623c0ba95b3ef60ab84729"}
+211754 = {sha256="85a8b00617a28c1e001615eeb06d9cf22fe32c2755b6661312d65e59ee0391b4"}
+211887 = {sha256="53ee1784f29ed70b9b11c60958ac7efb90a9f88590e8578506fa5f474226650b"}
+211890 = {sha256="f6917cfd1f8d8c177fe3a32058728df3ff4acc571ec51d60f4d6f196ec3d2d8d"}
+
+# Resolution 67, p. 31. Report 12/88, T pp. 1–2 gives the February 10 retender opening.
+# Resolution 13, B p. 13 gives reviewed totals and a different construction-only figure for
+# Green. The meeting opens on A p. 14 and ends on p. 32.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198156&dbid=0#page=31"]
+document = "198156"
+bid_document = "198162"
+date = "1989-03-31"
+title = "Black Creek Pioneer Village – maintenance building retender"
+lot_awards = [
+    {lot="Subject to available funding", name="Frank Duck Construction", amount="$193,429"},
+]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Frank Duck Construction", amount="190,149.", lot="Combined opening price"},
+    {name="J.W. Greeen Construction", amount="145,000.", lot="Construction"},
+    {name="Lisgar Construction", amount="144,500.", lot="Construction"},
+    {name="Roxson Contractors Ltd.", amount="133,051.", lot="Construction"},
+    {name="Lisgar Construction", amount="84,900.", lot="Mechanical and electrical"},
+    {name="Roxson Contractors Ltd.", amount="82,675.", lot="Mechanical and electrical"},
+    {name="Frank Duck Construction", amount="$193,429", lot="Reviewed total", stage="Tender submissions", header="Total including applicable sales taxes", document="198157"},
+    {name="Roxson Contractors Ltd.", amount="215,726", lot="Reviewed total", stage="Tender submissions", header="Total including applicable sales taxes", document="198157"},
+    {name="Lisgar Construction Co.", amount="229,400", lot="Reviewed total", stage="Tender submissions", header="Total including applicable sales taxes", document="198157"},
+    {name="J.W. Green Const.Mgt.Ltd.", amount="157,600", lot="Reviewed construction only", stage="Tender submissions", header="Construction including applicable sales taxes", document="198157"},
+]
+
+# Resolution 51, p. 41. Report 1A/89, T pp. 3–4 identifies two no-bids. Two more companies have
+# dashes in the review and no recorded offer. Keep the different Plansearch spellings.
+[items.RMS89-02]
+document = "198157"
+bid_document = "198162"
+date = "1989-04-28"
+title = "1989 Waterfront Environmental Studies – aquatic chemical analysis"
+award = ["MacLaren Plansearch Incorporated", "$42,864.00"]
+stage = "Tender opening"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Beak Consultants", amount="$54,034.80"},
+    {name="McLaren Plansearch Ltd.", amount="$42,864.00"},
+]
+
+# Resolution 52, p. 41 and Report 1B/89, T p. 6 use ED-04-89. The cover, T p. 5, says ED.89-04.
+# United alone quoted per ton. The winning rate is $20.94 per tonne.
+[items.ED-04-89]
+document = "198157"
+bid_document = "198162"
+date = "1989-04-28"
+title = "Bellamy Road Ravine – supply and delivery of armour stone"
+award = ["Nelson Aggregates Company", "$83,760.00"]
+stage = "Tender opening"
+header = "Total"
+hst_unspecified = true
+bids = [
+    {name="Canada Crushed Stone", amount="$29.90", lot="Unit rate", header="Unit price per tonne"},
+    {name="Dufferin Aggregates", amount="21.50", lot="Unit rate", header="Unit price per tonne"},
+    {name="Nelson Aggregate Co.", amount="20.94", lot="Unit rate", header="Unit price per tonne"},
+    {name="United Aggregates Ltd.", amount="20.05", lot="Unit rate", header="Unit price per ton"},
+    {name="Wiles Transport Co.", amount="21.70", lot="Unit rate", header="Unit price per tonne"},
+    {name="Canada Crushed Stone", amount="$119,600", lot="Total"},
+    {name="Dufferin Aggregates", amount="86,000", lot="Total"},
+    {name="Nelson Aggregate Co.", amount="83,760", lot="Total"},
+    {name="United Aggregates Ltd.", amount="88,380.40", lot="Total"},
+    {name="Wiles Transport Co.", amount="86,800.", lot="Total"},
+]
+
+# Resolution 53, p. 42 confirms all tenders properly completed. Report 1C/89, T p. 8 gives five
+# hourly rates and their totals for 1,000 hours. Preserve the shorter Hallahan name in the
+# opening.
+[items.ED89-10]
+document = "198157"
+bid_document = "198162"
+date = "1989-04-28"
+title = "Colonel Samuel Smith Waterfront Park – bulldozer and operator rental"
+lot_awards = [
+    {lot="Estimated 1,000 hours at $44.50 per hour", name="L. Hallahan Excavating Inc.", amount="$44,500."},
+]
+stage = "Tender opening"
+header = "Total"
+hst_unspecified = true
+bids = [
+    {name="Aldershot Equipment", amount="$78.00", status="compliant", lot="Hourly rate", header="Per hour"},
+    {name="Ambler Courtney Ltd.", amount="68.00", status="compliant", lot="Hourly rate", header="Per hour"},
+    {name="Hallahan Excavating Inc.", amount="44.50", status="compliant", lot="Hourly rate", header="Per hour"},
+    {name="Kay Equipment Inc.", amount="80.00", status="compliant", lot="Hourly rate", header="Per hour"},
+    {name="Portugal Excavating & Haulage", amount="45.00", status="compliant", lot="Hourly rate", header="Per hour (printed /hr.ne)"},
+    {name="Aldershot Equipment", amount="$78,000.", status="compliant", lot="Estimated total"},
+    {name="Ambler Courtney Ltd.", amount="68,000.", status="compliant", lot="Estimated total"},
+    {name="Hallahan Excavating Inc.", amount="44,500.", status="compliant", lot="Estimated total"},
+    {name="Kay Equipment Inc.", amount="80,000.", status="compliant", lot="Estimated total"},
+    {name="Portugal Excavating & Haulage", amount="45,000.", status="compliant", lot="Estimated total"},
+]
+
+# Resolution 78, p. 61. Both budgets cover all three tenders. Report 2/89, T p. 10 gives a
+# distinct Kingsbury table and one shared table for Guildwood and Sylvan.
+[items.ED89-06]
+document = "198157"
+bid_document = "198162"
+date = "1989-05-19"
+title = "Kingsbury Crescent – armour stone and rip rap"
+lot_awards = [
+    {lot="Armour stone, $18.20 per ton for ED89-06, ED89-07 and ED89-08", name="Wiles Transport Company Limited", amount="$120,000"},
+    {lot="Rip rap, $15.50 per ton for ED89-06, ED89-07 and ED89-08", name="Wiles Transport Company Limited", amount="$70,000"},
+]
+stage = "Tender opening"
+header = "Price per ton"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="19.75", lot="Armour stone"},
+    {name="Lincoln Hew Cartage", amount="25.85", lot="Armour stone"},
+    {name="Nelson Aggregate Co.", amount="20.17", lot="Armour stone"},
+    {name="Steetley Quarry Products", amount="28.13", lot="Armour stone"},
+    {name="United Aggregates", amount="19.75", lot="Armour stone"},
+    {name="Wiles Transport Co. Ltd.", amount="18.20", lot="Armour stone"},
+    {name="Nelson Aggregate Co.", amount="17.10", lot="Rip rap, tandem"},
+    {name="Dufferin Aggregates", amount="18.50", lot="Rip rap, trailer"},
+    {name="Lincoln Hew Cartage", amount="19.00", lot="Rip rap, trailer"},
+    {name="Nelson Aggregate Co.", amount="15.85", lot="Rip rap, trailer"},
+    {name="Standard Aggregates Inc.", amount="19.50", lot="Rip rap, trailer"},
+    {name="Steetley Quarry Products", amount="19.24", lot="Rip rap, trailer"},
+    {name="Wiles Transport Co. Ltd.", amount="15.50", lot="Rip rap, trailer"},
+]
+
+# Report 2/89, p. 10. Keep the combined schedule here once. See B p. 61 for both pooled
+# approvals.
+[items.ED89-07]
+document = "198162"
+title = "Guildwood Parkway – armour stone and rip rap (shared prices with ED89-08, approvals under ED89-06)"
+stage = "Tender opening"
+header = "Price per ton"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="19.75", lot="Armour stone, ED89-07 and ED89-08"},
+    {name="Lincoln Hew Cartage", amount="27.00", lot="Armour stone, ED89-07 and ED89-08"},
+    {name="Nelson Aggregate Co.", amount="21.60", lot="Armour stone, ED89-07 and ED89-08"},
+    {name="Steetley Quarry Products", amount="28.13", lot="Armour stone, ED89-07 and ED89-08"},
+    {name="United Aggregates", amount="20.25", lot="Armour stone, ED89-07 and ED89-08"},
+    {name="Wiles Transport Co. Ltd.", amount="18.20", lot="Armour stone, ED89-07 and ED89-08"},
+    {name="Dufferin Aggregates", amount="18.50", lot="Rip rap, ED89-07 and ED89-08"},
+    {name="Lincoln Hew Cartage", amount="20.00", lot="Rip rap, ED89-07 and ED89-08"},
+    {name="Nelson Aggregate Co.", amount="16.70", lot="Rip rap, ED89-07 and ED89-08"},
+    {name="Standard Aggregates Inc.", amount="19.50", lot="Rip rap, ED89-07 and ED89-08"},
+    {name="Steetley Quarry Products", amount="19.24", lot="Rip rap, ED89-07 and ED89-08"},
+    {name="Wiles Transport Co. Ltd.", amount="15.50", lot="Rip rap, ED89-07 and ED89-08"},
+]
+
+# Report 2/89, p. 10. This site shares the price table with Guildwood Parkway. Resolution 78, B
+# p. 61 names all three tenders.
+[items.ED89-08]
+document = "198162"
+title = "Sylvan Avenue – armour stone and rip rap (shared prices under ED89-07, approvals under ED89-06)"
+
+# Resolution 79, p. 61 accepts the lowest qualifying tractor-trailer rate of $5.75. Report 2/89,
+# T p. 10 uses ED.89-9 and includes a lower Harler price. Preserve its punctuation without
+# assigning a rejection status.
+[items.ED89-09]
+document = "198157"
+bid_document = "198162"
+date = "1989-05-19"
+title = "South Marine Drive – granular B gravel"
+award = ["Condor Aggregates", "$49,450"]
+stage = "Tender opening"
+header = "Price per ton"
+hst_unspecified = true
+bids = [
+    {name="Central Sand & Gravel Ltd.", amount="6.10", lot="Tandem"},
+    {name="Condor Aggregates", amount="6.05", lot="Tandem"},
+    {name="Gormley Aggregates Ltd.", amount="8.68", lot="Tandem"},
+    {name="Harler Sand & Gravel Ltd.", amount="5.70", lot="Tandem"},
+    {name="Highland Creek Sand & Gravel", amount="7.25", lot="Tandem"},
+    {name="Standard Aggregates Inc.", amount="7.10", lot="Tandem"},
+    {name="Vicdom Sand & Gravel Const.Ltd.", amount="7.00", lot="Tandem"},
+    {name="Condor Aggregates", amount="5.75", status="compliant", lot="Trailer"},
+    {name="Gormley Aggregates Ltd.", amount="8.18", lot="Trailer"},
+    {name="Harler Sand & Gravel Ltd.", amount="5.70.", lot="Trailer"},
+    {name="Highland Creek Sand & Gravel", amount="6.85", lot="Trailer"},
+    {name="Standard Aggregates Inc.", amount="6.50", lot="Trailer"},
+    {name="Vicdom Sand & Gravel Const.Ltd.", amount="6.50", lot="Trailer"},
+]
+
+# Resolution 98, p. 77 reports an earlier staff award. Report 3A/89, T p. 14 lists one response
+# and two no-bids.
+[items.FOD89-33]
+document = "198157"
+bid_document = "198162"
+award_date_unreported = true
+title = "Central Services – one 1989 one-ton window van"
+award = ["Northtown Ford Sales", "$18,337.87"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Northtown Ford Sales", amount="$18,337.87", status="compliant"},
+]
+
+# Resolution 98, p. 77 reports an earlier staff award. Only Westowne omitted air conditioning
+# and rustproofing. Report 3B/89, T p. 12 gives two Albion Mazda colours.
+[items.FOD89-34]
+document = "198157"
+bid_document = "198162"
+award_date_unreported = true
+title = "One 1989 compact pickup truck"
+award = ["Islington Nissan", "$14,591.70"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Albion Mazda", amount="$17,757.37", status="compliant", lot="MTRCA colours"},
+    {name="Albion Mazda", amount="$15,813.37", status="compliant", lot="Similar colour"},
+    {name="Islington Nissan", amount="$14,591.70", status="compliant"},
+    {name="Westowne Mazda", amount="$13,938.40", status="non_compliant"},
+]
+
+# Resolution 188, p. 94. Report 4A/89, T p. 16 supplies four offers. The Executive
+# recommendation appears on B p. 96.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198156&dbid=0#page=94"]
+document = "198156"
+bid_document = "198162"
+date = "1989-07-28"
+title = "Albion Hills Conservation Area – washroom building"
+award = ["Ron Wilson Construction Limited", "$139,200"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="A.R.T.& T. General Contractors", amount="$140,465.00"},
+    {name="Jenkins Alan Associates Ltd.", amount="160,130.00"},
+    {name="J.D. Strachan Construction", amount="146,400.00"},
+    {name="Ron Wilson Construction Ltd.", amount="139,200.00"},
+]
+
+# Resolution 189, p. 95. Report 4B/89, T p. 18 gives four offers on a separate building. The two
+# lowest bids differ by $2.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198156&dbid=0#page=95"]
+document = "198156"
+bid_document = "198162"
+date = "1989-07-28"
+title = "Greenwood Conservation Area – washroom building"
+award = ["Jenkins Alan Associates Limited", "$105,548"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="A.R.T.& T. General Contractors", amount="$105,550.00"},
+    {name="Jenkins Alan Associates Ltd.", amount="105,548.00"},
+    {name="J.D. Strachan Construction", amount="126,300.00"},
+    {name="Ron Wilson Construction Ltd.", amount="114,270.00"},
+]
+
+# Report 5/89, p. 20. Staff referral only.
+[items.ED89-11]
+document = "198162"
+title = "Dixie/Dundas Flood Control Project – armour stone"
+stage = "Tender opening"
+header = "Unit price per tonne"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$19.84"},
+    {name="Nelson Aggregate Company", amount="16.95"},
+    {name="Steetley Quarry Products", amount="25.25"},
+    {name="Wiles Transport Co. Ltd.", amount="18.40"},
+]
+
+# Resolution 181, p. 151. Report 6A/89, T p. 22 prints Ltd.pany in the second bid and one shared
+# line for Miller and Brennan.
+[items.ED89-02]
+document = "198157"
+bid_document = "198162"
+date = "1989-09-15"
+title = "East Point Park – parking lot paving"
+award = ["D. Crupi and Sons Limited", "$45,765"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Associated Paving Ltd.", amount="$56,161.00"},
+    {name="D. Crupi & Sons Ltd.pany", amount="45,765.00"},
+    {name="Empire Paving Ltd.", amount="61,570.00"},
+    {name="Miller Paving, Brennan Paving", amount="58,780.00"},
+    {name="Mopal Construction Ltd.", amount="56,800.00"},
+]
+
+# Report 6B/89, p. 23. Referred to staff for review and award.
+[items.ED89-03]
+document = "198162"
+title = "Rotary Park, Ajax – paving"
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Associated Paving Ltd.", amount="$22,193.00"},
+    {name="Empire Paving Ltd.", amount="24,945.00"},
+    {name="Miller Paving, Brennan Paving", amount="24,590.00"},
+    {name="Mopal Construction Ltd.", amount="22,890.00"},
+]
+
+# Report 6C/89, p. 24. Referred to staff for review and award.
+[items.ED89-12]
+document = "198162"
+title = "Rotary Park, Ajax – site lighting"
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="Black & MacDonald Ltd.", amount="$16,830.00"},
+    {name="Canadian Conduit & Cable", amount="23,510.43"},
+    {name="Leslie & Palmer", amount="19,628.00"},
+    {name="Sage Electric", amount="18,009.53"},
+]
+
+# Resolution 294, p. 270 reports an earlier staff award. Report 7/89, T p. 26.
+[items.FOD90-01]
+document = "198157"
+bid_document = "198162"
+award_date_unreported = true
+title = "One 1990 minivan with trade-in"
+award = ["Northtown Ford Sales", "$16,770.92"]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="Airport Chev City", amount="20,819.16"},
+    {name="GMC Truck Centre", amount="19,282.97"},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="19,537.88"},
+    {name="Northtown Ford Sales", amount="16,770.92"},
+]
+
+# Resolution 292, p. 269 accepts the low offer as meeting requirements. Report 7/89, T p. 26.
+[items.FOD90-03]
+document = "198157"
+bid_document = "198162"
+date = "1990-02-09"
+title = "Two 1990 one-ton trucks with trade-ins"
+award = ["Lawrie Veal Chev Olds Ltd.", "$37,673.92"]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="GMC Truck Centre", amount="39,789.36"},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="37,673.92", status="compliant"},
+    {name="Northtown Ford Sales", amount="41,948.56"},
+]
+
+# Resolution 294, p. 270 reports an earlier staff award. Report 7/89, T p. 26.
+[items.FOD90-04]
+document = "198157"
+bid_document = "198162"
+award_date_unreported = true
+title = "One 1990 one-ton supercab and chassis truck with trade-in"
+award = ["GMC Truck Centre", "$20,998.44"]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="GMC Truck Centre", amount="20,998.44 + lic."},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="22,366.40"},
+    {name="Northtown Ford Sales", amount="21,575.84"},
+]
+
+# Resolution 294, p. 270 reports an earlier staff award. Report 7/89, T p. 26.
+[items.FOD90-05]
+document = "198157"
+bid_document = "198162"
+award_date_unreported = true
+title = "One 1990 one-ton 4x4 cab and chassis truck with trade-in"
+award = ["Lawrie Veal Chev Olds Ltd.", "$20,534.72"]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="GMC Truck Centre", amount="22,290.12"},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="20,534.72"},
+    {name="Northtown Ford Sales", amount="24,203.48"},
+]
+
+# Resolution 294, p. 270 reports an earlier staff award. Report 7/89, T p. 26.
+[items.FOD90-06]
+document = "198157"
+bid_document = "198162"
+award_date_unreported = true
+title = "One 1990 half-ton pickup with trade-in"
+award = ["Northtown Ford Sales", "$12,676.92"]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="GMC Truck Centre", amount="12,784.72 + lic."},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="13,640.00"},
+    {name="Northtown Ford Sales", amount="12,676.92"},
+]
+
+# Resolution 294, p. 270 reports an earlier staff award. Report 7/89, T p. 26. The opening shows
+# 08 cents and the decision shows 68 cents.
+[items.FOD90-07]
+document = "198157"
+bid_document = "198162"
+award_date_unreported = true
+title = "One 1990 four-door sedan with trade-in"
+award = ["Northtown Ford Sales", "$9,969.68"]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="Airport Chev City", amount="17,311.32"},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="15,001.00"},
+    {name="Northtown Ford Sales", amount="9,969.08"},
+]
+
+# Resolution 294, p. 270 reports an earlier staff award. Report 7/89, T p. 26.
+[items.FOD90-08]
+document = "198157"
+bid_document = "198162"
+award_date_unreported = true
+title = "One 1990 4x4 crew cab pickup"
+lot_awards = [
+    {lot="Plus licence", name="Wilson-Niblett Motors", amount="$24,320.52"},
+]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="GMC Truck Centre", amount="24,687.40 + lic."},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="24,783.84"},
+    {name="Northtown Ford Sales", amount="24,973.52"},
+    {name="Tomlinson Pontiac Buick Ltd.", amount="24,689.84"},
+    {name="Wilson-Niblett Motors Ltd.", amount="24,320.52"},
+]
+
+# Resolution 292, p. 269 accepts the low offer as meeting requirements. Report 7/89, T p. 27.
+[items.FOD90-10]
+document = "198157"
+bid_document = "198162"
+date = "1990-02-09"
+title = "Four 1991 compact pickup trucks"
+lot_awards = [
+    {lot="Plus licences", name="Tomlinson Pontiac Buick Ltd.", amount="$60,309.76"},
+]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="Albion Mazda", amount="66,780.00"},
+    {name="Bolton Mazda", amount="71,572.00"},
+    {name="GMC Truck Centre", amount="61,421.76 + lic."},
+    {name="Islington Nissan", amount="69,172.00"},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="61,391.52"},
+    {name="Northtown Ford Sales", amount="63,601.76"},
+    {name="Tomlinson Pontiac Buick", amount="60,309.76", status="compliant"},
+    {name="Westowne Mazda", amount="67,460.00"},
+    {name="Willowdale Nissan Ltd.", amount="67,658.48"},
+    {name="Wilson-Niblett Motors Ltd.", amount="64,199.52"},
+]
+
+# Resolution 294, p. 270 reports an earlier staff award. Report 7/89, T p. 27.
+[items.FOD90-11]
+document = "198157"
+bid_document = "198162"
+award_date_unreported = true
+title = "One 1990 five-passenger minivan"
+award = ["Northtown Ford Sales", "$18,282.92"]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="Airport Chev City", amount="22,142.16 + lic."},
+    {name="GMC Truck Centre", amount="20,643.77 + lic."},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="21,637.80"},
+    {name="Northtown Ford Sales", amount="18,282.92"},
+    {name="Tomlinson Pontiac Buick", amount="20,123.20"},
+    {name="Westowne Mazda", amount="23,561.00"},
+    {name="Wilson-Niblett Motors Ltd.", amount="20,828.88"},
+]
+
+# Resolution 292, p. 269 accepts the low offer as meeting requirements. Report 7/89, T p. 27.
+[items.FOD90-12]
+document = "198157"
+bid_document = "198162"
+date = "1990-02-09"
+title = "Two 1990 half-ton pickup trucks"
+lot_awards = [
+    {lot="Plus licences", name="Northtown Ford Sales", amount="$32,353.84"},
+]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="GMC Truck Centre", amount="33,345.43 + lic."},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="34,929.36"},
+    {name="Northtown Ford Sales", amount="32,353.84", status="compliant"},
+    {name="Tomlinson Pontiac Buick", amount="33,956.48"},
+    {name="Wilson-Niblett Motors Ltd.", amount="33,480.00 + lic."},
+]
+
+# Resolution 294, p. 270 reports an earlier staff award. Report 7/89, T p. 27.
+[items.FOD90-14]
+document = "198157"
+bid_document = "198162"
+award_date_unreported = true
+title = "One 1990 full-size van"
+lot_awards = [
+    {lot="Plus licence", name="Wilson-Niblett Motors", amount="$20,557.80"},
+]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="GMC Truck Centre", amount="22,556.45 + lic."},
+    {name="Lawrie Veal Chev Olds Ltd.", amount="22,390.56 + lic."},
+    {name="Northtown Ford Sales", amount="21,233.48"},
+    {name="Tomlinson Pontiac Buick", amount="21,960.28"},
+    {name="Wilson-Niblett Motors Ltd.", amount="20,557.80 + lic."},
+]
+
+# Resolution 293, pp. 269–270 explains the two deficient offers and Hike’s compliance. Report
+# 7/89, T p. 27 gives all three prices.
+[items.FOD90-17]
+document = "198157"
+bid_document = "198162"
+date = "1990-02-09"
+title = "One 1990 custom-built Aqualab work boat"
+award = ["Hike Metal Products Ltd.", "$83,020.56"]
+stage = "Tender opening"
+header = "Tender ($)"
+hst_unspecified = true
+bids = [
+    {name="Harbour Marine Services", amount="81,000.00 + tax", status="non_compliant"},
+    {name="W.G. Henley Fabrications Ltd.", amount="79,106.36", status="non_compliant"},
+    {name="Hike Metal Products Ltd.", amount="83,020.56", status="compliant"},
+]
+
+# Resolution 19, p. 24 confirms the lowest tender meets requirements. Report 8/89, T p. 29 gives
+# three opening prices and a different name for Pine Tree.
+[items.FOD90-02]
+document = "211890"
+bid_document = "198162"
+date = "1990-03-09"
+title = "One 1990 single axle cab and chassis dump truck with trade-in"
+award = ["Pine Tree Mercury Sales", "$30,265.26"]
+stage = "Tender opening"
+header = "Tender"
+hst_unspecified = true
+bids = [
+    {name="GMC Truck Centre", amount="$32,766.00"},
+    {name="McCleave International", amount="31,518.03"},
+    {name="Pine Tree Lincoln Mercury", amount="30,265.26", status="compliant"},
+]
+
+# Resolution 20, p. 16 names one of eleven quotations. The next-lowest supplier is unnamed and
+# contingent on availability.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198157&dbid=0#page=16"]
+document = "198157"
+date = "1989-03-10"
+title = "Water Resource Division – 1989 construction equipment rental as required"
+roster = ["Sartor & Susin Limited"]
+stage = "Quotation submissions"
+header = "Hourly quotations, no rates reported"
+hst_unspecified = true
+bids = [
+    {name="Sartor & Susin"},
+]
+
+# Resolution 23, p. 18 states that only VQuip failed requirements. Don Vallance quoted two
+# alternatives.
+[items.FOD89-27]
+document = "198157"
+date = "1989-03-10"
+title = "Lake St. George Forest and Wildlife Area – hydrostatic compact diesel tractor and attachments"
+award = ["Nobleton Farm Service Ltd.", "$21,546.00"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="VQuip Inc.", amount="$17,732.72", status="non_compliant"},
+    {name="Nobleton Farm Service", amount="21,546.00", status="compliant"},
+    {name="Hutchison Farm Supply", amount="22,486.68", status="compliant"},
+    {name="Don Vallance Equipment", amount="22,518.00", status="compliant", lot="#1"},
+    {name="Edwards Equipment", amount="23,521.32", status="compliant"},
+    {name="Don Vallance Equipment", amount="26,271.00", status="compliant", lot="#2"},
+]
+
+# Resolutions 153–154, p. 76. The amended motion caps the Authority’s share of a $160,000 joint
+# study. B pp. 74–75 identify a single one of the six teams that submitted proposals.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198156&dbid=0#page=76"]
+document = "198156"
+bid_document = "198157"
+date = "1989-06-23"
+title = "Etobicoke Motel Strip – public amenity scheme"
+lot_awards = [
+    {lot="Authority share, subject to ministry approval and inclusion of Humber Bay East Park", name="Philip Weinstein and Associates, Brad Johnson and Associates, Philpott Associates Coastal Engineers Ltd., Tarandus Associates Ltd., Jerome Markson Architects, Nak Design Group, RGP Transtech Inc., Cosburn Patterson Wardman Ltd. and Stephen Chait Consultants Ltd.", amount="$50,000"},
+]
+stage = "Proposal submissions"
+header = "Proposal, no separate price reported"
+hst_unspecified = true
+bids = [
+    {name="Philip Weinstein team"},
+]
+
+# Resolution 122, pp. 98–99 reports four proposals, names one and sets an upset limit. The
+# larger $100,000 is the budget.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198157&dbid=0#page=98"]
+document = "198157"
+date = "1989-07-07"
+title = "Boyd Conservation Area – water activity complex feasibility study"
+award = ["Harman and Associates", "$51,500"]
+stage = "Proposal submissions"
+header = "Proposal, no separate price reported"
+hst_unspecified = true
+bids = [
+    {name="Harman and Associates"},
+]
+
+# Resolution 16, p. 18 cites Resolution 123 at Meeting 6/89, B pp. 99–100. The later
+# authorization covers new documents for one site after the original design was completed.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198157&dbid=0#page=99"]
+document = "211754"
+bid_document = "198157"
+award_document = "198157"
+date = "1989-07-07"
+title = "Rotary, East Point and Bluffers parks – electrical servicing and site lighting design"
+award = ["Moon-Matz & Associates Ltd.", "$28,935"]
+change = {date="1991-03-08", lot="Bluffers Park – final electrical contract documents", amount="$7,000", name="Moon-Matz Limited"}
+stage = "Proposal submissions"
+header = "Proposal"
+hst_unspecified = true
+bids = [
+    {name="Moon-Matz & Associates", amount="$28,935"},
+    {name="The Proctor & Redfern Group", amount="50,150"},
+    {name="Kalns Associates Ltd.", amount="61,000"},
+]
+
+# Resolution 124, p. 100 prints $19,995.00 in the comparison and $19,955 in the approval.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198157&dbid=0#page=100"]
+document = "198157"
+date = "1989-07-07"
+title = "Carmel Court, North York – erosion control and slope stabilization study"
+award = ["Atria Engineering Hydraulics Inc.", "$19,955"]
+stage = "Proposal submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Atria Engineering Hydraulics Inc.", amount="$19,995.00"},
+    {name="Cumming Cockburn Limited", amount="$24,600.00"},
+    {name="Chisholm, Fleming Associates", amount="$28,450.00"},
+]
+
+# Resolution 125, p. 101 lists all three submissions.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198157&dbid=0#page=101"]
+document = "198157"
+date = "1989-07-07"
+title = "Sylvan Avenue Phase II, Scarborough Bluffs – geotechnical study"
+award = ["Terraprobe Limited", "$14,121"]
+stage = "Proposal submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Terraprobe Limited", amount="$14,121.00"},
+    {name="Geocon Inc.", amount="$21,275.00"},
+    {name="Sarafinchin Associates Limited", amount="$22,940.00"},
+]
+
+# Resolution 160, p. 134 gives four base prices, three options and four printed totals. Sandwell
+# met all requirements. The approval includes its drawing.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198157&dbid=0#page=134"]
+document = "198157"
+date = "1989-08-25"
+title = "Eastern Beaches sector – erosion control study"
+award = ["Sandwell Swan Wooster Inc.", "$34,400.00"]
+stage = "Proposal submissions"
+header = "Total"
+hst_unspecified = true
+bids = [
+    {name="Sandwell Swan Wooster Inc.", amount="$33,750.00", status="compliant", lot="Base", header="Base"},
+    {name="Atria Engineering Hydraulics Inc.", amount="$32,000.00", lot="Base", header="Base"},
+    {name="F. J. Reinders & Associates Ltd.", amount="$30,000.00", lot="Base", header="Base"},
+    {name="Philpott Associates", amount="$35,000.00", lot="Base", header="Base"},
+    {name="Sandwell Swan Wooster Inc.", amount="$650.00", status="compliant", lot="Optional additional drawing", header="Optional"},
+    {name="Atria Engineering Hydraulics Inc.", amount="$3,000.00", lot="Optional additional workshop", header="Optional"},
+    {name="F. J. Reinders & Associates Ltd.", amount="$5,000.00", lot="Optional additional workshop", header="Optional"},
+    {name="Sandwell Swan Wooster Inc.", amount="$34,400.00", status="compliant", lot="Total"},
+    {name="Atria Engineering Hydraulics Inc.", amount="$35,000.00", lot="Total"},
+    {name="F. J. Reinders & Associates Ltd.", amount="$35,000.00", lot="Total"},
+    {name="Philpott Associates", amount="$35,000.00.", lot="Total"},
+]
+
+# Resolution 179, pp. 149–150. Three agencies preferred MacLaren despite the lower Dillon
+# proposal. Dillon deviated from the terms of reference, with no formal rejection stated.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198157&dbid=0#page=149"]
+document = "198157"
+date = "1989-09-15"
+title = "Flood Damage Reduction Program – regional headwater hydrology study"
+award = ["MacLaren Plansearch", "$97,000"]
+stage = "Proposal submissions"
+header = "Reported cost"
+hst_unspecified = true
+bids = [
+    {name="MacLaren Plansearch", amount="$97,000.00"},
+    {name="M. M. Dillon", amount="87,000.00"},
+    {name="Marshall Macklin Monaghan", amount="117,500.00"},
+    {name="Cumming Cockburn Limited", amount="113,000.00."},
+]
+
+# Resolution 180, p. 150. The total contract cost is shared equally among three agencies.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198157&dbid=0#page=150"]
+document = "198157"
+date = "1989-09-15"
+title = "Keating Channel capping design study – wetland literature review at Tommy Thompson Park"
+award = ["Tarandus Associates Limited", "$12,975"]
+stage = "Proposal submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Tarandus Associates", amount="$12,975.00"},
+    {name="Ecoplans", amount="$14,198.00"},
+    {name="Gartner Lee", amount="$18,800.00"},
+]
+
+# Resolution 205, p. 175. Two of five invited contractors replied. Mancuso offered additional
+# roadbase repairs at the culvert.
+[items.FOD89-38]
+document = "198157"
+date = "1989-10-13"
+title = "Kortright Centre – entrance road and parking lot paving repairs"
+award = ["Mancuso Paving Limited", "$17,770"]
+stage = "Quotation submissions"
+header = "Quotation"
+hst_unspecified = true
+bids = [
+    {name="Cedar Hill Paving Limited", amount="$16,560."},
+    {name="Mancuso Paving Limited", amount="17,770."},
+]
+
+# Resolution 221, pp. 192–193 approves the remaining proposal at a ceiling. Malone Given Parsons
+# withdrew from bidding.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198157&dbid=0#page=192"]
+document = "198157"
+date = "1989-11-03"
+title = "Duffin Creek Watershed Management Study – land-use planning"
+award = ["Walker Wright Young Associates Ltd.", "$17,500"]
+stage = "Proposal submissions"
+header = "Proposal, no separate price reported"
+hst_unspecified = true
+bids = [
+    {name="Walker Wright Young Associates Ltd."},
+]
+
+# Resolution 152, p. 75. Resolution 93, B p. 73 gives separate tables for the engineering
+# disciplines. The $44,400 sum is not a third award.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198156&dbid=0#page=75"]
+document = "198156"
+bid_document = "198157"
+date = "1989-06-23"
+title = "Grey Abbey Trail, Scarborough – erosion control studies"
+lot_awards = [
+    {lot="Coastal design", name="Atria Engineering Hydraulics Ltd.", amount="$16,080"},
+    {lot="Geotechnical design", name="Terraprobe Limited", amount="$28,320"},
+]
+stage = "Proposal submissions"
+header = "Price"
+hst_unspecified = true
+bids = [
+    {name="Atria Engineering Hydraulics Inc.", amount="$16,080", lot="Coastal design"},
+    {name="Sandwell Swan Wooster", amount="$16,530", lot="Coastal design"},
+    {name="F.J. Reinders & Associates", amount="$19,670", lot="Coastal design"},
+    {name="Philpott Associates", amount="$30,000", lot="Coastal design"},
+    {name="Terraprobe Ltd.", amount="$28,320", lot="Geotechnical design"},
+    {name="Geocon Inc.", amount="$62,250", lot="Geotechnical design"},
+    {name="Peto MacCallum Ltd.", amount="$81,700", lot="Geotechnical design"},
+]
+
+# Resolution 235, p. 206. The May 12 advertisement produced 35 unnamed responses. Nine vendors
+# were later invited to submit detailed proposals.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198157&dbid=0#page=206"]
+document = "198157"
+title = "RFI – computerized accounting and information systems"
+posted = "1989-05-12"
+
+# Resolution 276, p. 152. B p. 206 gives three actual responses and the August 18 RFP release. B
+# pp. 207–208 compare acquisition and maintenance. STM was rejected for cost.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=198156&dbid=0#page=152"]
+document = "198156"
+bid_document = "198157"
+date = "1989-12-08"
+title = "RFP – computerized accounting and information systems"
+posted = "1989-08-18"
+lot_awards = [
+    {lot="Ceiling subject to satisfactory contract arrangements and references", name="Chassels Computer Systems Inc.", amount="$160,000"},
+]
+stage = "Proposal submissions"
+header = "Total including PST and estimated costs"
+hst_unspecified = true
+bids = [
+    {name="Bull Hn Information Systems", amount="$133,722", lot="Acquisition", header="Total including PST, excludes conversion and customization"},
+    {name="Chassels/NCR", amount="$148,000", lot="Acquisition"},
+    {name="STM Systems Corporation", amount="$455,161", lot="Acquisition", header="Total excluding customization and PST, rejected on cost"},
+    {name="Bull Hn Information Systems", amount="$13,950", lot="Annual maintenance", header="Annual maintenance"},
+    {name="Chassels/NCR", amount="$11,602", lot="Annual maintenance", header="Annual maintenance"},
+    {name="STM Systems Corporation", amount="$43,382", lot="Year two maintenance", header="Annual maintenance, second year only"},
+]
+
+# Resolution 26, p. 12 accepts the proposal as amended January 3. Resolution 284, B pp. 259–260
+# gives the ad and closing dates, two responses and proposed fees. The late proposal lacked
+# required deposit locations.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=211887&dbid=0#page=12"]
+document = "211887"
+bid_document = "198157"
+date = "1990-02-23"
+title = "Banking services"
+posted = "1989-12-04"
+closed = "1989-12-21"
+roster = ["The Royal Bank of Canada"]
+stage = "Proposal submissions"
+header = "Annual service charges"
+hst_unspecified = true
+bids = [
+    {name="The National Bank of Canada", amount="$1,220", status="non_compliant", lot="Monthly service charges", header="Per month, received late and rejected"},
+    {name="The Royal Bank of Canada", amount="$750.", status="compliant", lot="Monthly service charges", header="Per month"},
+    {name="The Royal Bank of Canada", amount="$9,000.", status="compliant", lot="Annual service charges"},
+]

@@ -15,6 +15,7 @@ import httpx
 from toronto_bids.claude import ClaudeExtractionClient, _charge, api_headers, parse_response, request_allowance
 from toronto_bids.extract import EXTRACTOR_VERSION, validate_extraction
 from toronto_bids.llm_budget import BudgetExceeded, UsageBudget
+from toronto_bids.store.db import is_extracted
 
 _MODE = ContextVar('batch_extraction_mode', default=False)
 _PENDING = ContextVar('batch_extraction_pending', default=0)
@@ -69,6 +70,18 @@ def _job_key(version, body):
 
 def _sha(value):
     return hashlib.sha256(value.encode()).hexdigest()
+
+
+def _document_keys(doc):
+    """Only the ordered jobs that produced this exact document are eligible."""
+    try:
+        keys = json.loads(doc['jobs'])
+    except (TypeError, ValueError):
+        return None
+    if not isinstance(keys, list) or not keys or not all(isinstance(k, str) for k in keys):
+        return None
+    expected = _sha(_json([doc['sha256'], doc['version'], keys]))
+    return keys if expected == doc['id'] else None
 
 
 def _remote_id(value):
@@ -356,7 +369,7 @@ class BatchQueue:
                     errors.append(f"{batch['id']}: {exc}")
                     with conn:
                         conn.execute('UPDATE batch_submission SET error=? WHERE id=?', (str(exc), batch['id']))
-            imported = self._import(conn, archive)
+            imported = self._import(conn, archive, errors)
             failures = conn.execute("SELECT COUNT(*) FROM batch_job WHERE status='failed' AND version=?", (EXTRACTOR_VERSION,)).fetchone()[0]
             if failures:
                 errors.append(f'{failures} batch request(s) failed; inspect extraction-batches status and retry')
@@ -364,24 +377,39 @@ class BatchQueue:
         finally:
             conn.close()
 
-    def _import(self, conn, archive):
+    def _import(self, conn, archive, errors):
         imported = 0
-        for doc in conn.execute("SELECT * FROM batch_document WHERE status='waiting'").fetchall():
+        for doc in conn.execute("SELECT * FROM batch_document WHERE status IN ('waiting','cached')").fetchall():
             if doc['version'] != EXTRACTOR_VERSION:
                 with conn:
                     conn.execute("UPDATE batch_document SET status='stale' WHERE id=?", (doc['id'],))
                 continue
-            jobs = [conn.execute('SELECT * FROM batch_job WHERE id=?', (key,)).fetchone() for key in json.loads(doc['jobs'])]
-            if not all(row is not None and row['status'] == 'ready' for row in jobs):
+            try:
+                keys = _document_keys(doc)
+                if keys is None:
+                    raise ValueError('Batch document manifest does not match the recorded request')
+                # A restored archive may lack the results of unacknowledged jobs.
+                if doc['status'] == 'cached' and is_extracted(archive, doc['sha256'], doc['version']):
+                    continue
+                jobs = [conn.execute('SELECT * FROM batch_job WHERE id=?', (key,)).fetchone() for key in keys]
+                if any(row is None or row['version'] != doc['version'] for row in jobs):
+                    raise ValueError('Missing or incompatible batch job')
+                if any(row['status'] != 'ready' for row in jobs):
+                    if doc['status'] == 'cached':
+                        raise ValueError('Incomplete batch results for missing cache entry')
+                    continue
+                result = self._merge(jobs)
+            except (ValueError, TypeError) as exc:
+                errors.append(f"import:{doc['id']}: {exc}")
                 continue
-            result = self._merge(jobs)
             # Idempotent across stores: INSERT OR IGNORE preserves existing cache entries on retry.
             cursor = archive.execute('INSERT OR IGNORE INTO extraction_cache (sha256,extractor_version,result_json) VALUES (?,?,?)',
                                      (doc['sha256'], doc['version'], _json(result)))
             archive.commit()
             imported += cursor.rowcount
-            with conn:
-                conn.execute("UPDATE batch_document SET status='cached' WHERE id=?", (doc['id'],))
+            if doc['status'] == 'waiting':
+                with conn:
+                    conn.execute("UPDATE batch_document SET status='cached' WHERE id=? AND status='waiting'", (doc['id'],))
         return imported
 
     def attach(self, local_id, remote_id):
@@ -417,8 +445,9 @@ class BatchQueue:
         try:
             with conn:
                 conn.execute("UPDATE batch_document SET status='stale' WHERE status='cached' AND version!=?", (EXTRACTOR_VERSION,))
-            return [dict(r) for r in conn.execute(
-                "SELECT id,sha256,source FROM batch_document WHERE status='cached' AND version=?", (EXTRACTOR_VERSION,))]
+            rows = conn.execute("SELECT * FROM batch_document WHERE status='cached' AND version=?", (EXTRACTOR_VERSION,))
+            # collect() reports damaged manifests. Never offer those IDs for acknowledgement.
+            return [{k: r[k] for k in ('id', 'sha256', 'source')} for r in rows if _document_keys(r)]
         finally:
             conn.close()
 
@@ -430,8 +459,9 @@ class BatchQueue:
             with conn:
                 conn.execute('BEGIN IMMEDIATE')
                 for doc_id in document_ids:
-                    row = conn.execute('SELECT status,version FROM batch_document WHERE id=?', (doc_id,)).fetchone()
-                    if row is None or row['version'] != EXTRACTOR_VERSION or row['status'] not in ('cached', status):
+                    row = conn.execute('SELECT * FROM batch_document WHERE id=?', (doc_id,)).fetchone()
+                    if (row is None or row['version'] != EXTRACTOR_VERSION
+                            or row['status'] not in ('cached', status) or not _document_keys(row)):
                         raise ValueError('Publication acknowledgement does not name ready documents')
                     conn.execute('UPDATE batch_document SET status=? WHERE id=?', (status, doc_id))
         finally:

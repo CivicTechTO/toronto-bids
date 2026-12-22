@@ -1,0 +1,159 @@
+# Public TPL Board PDFs on the same 2025/05 CDN path. Decisions are keyed by
+# staff report. Only tender amounts stated separately from contingency are bids.
+[minutes]
+"04-25.pdf" = "41b1841e131872633374b223dec361770e56b569e950fb3f7c96f65050153a86"
+"04-18.pdf" = "279d48a12744da7b6e4c0bb32cc6dde078fe91737f42d3b099a503a4cc925593"
+"04-17.pdf" = "5b61d34c7c3742e93375e3f1cf59a6c235085714c566087170ef9c61323356e9"
+"04-24.pdf" = "4f8c419f8f4e936a1bd3632716656afaac150c4df3ac1c4117182bb20bd5e598"
+"07-36.pdf" = "2fe81d17996adb11164833ab60b21941dcf7b4f470628b998e216f1fafcdebcd"
+"04-Minutes-April-20.pdf" = "f698675eb4aac5ceafe08f1359404c60b984642b08c64d894974899e5c789b62"
+
+# response_sha256 identifies the exact pre-review extraction in the December 18
+# release. Only those derived rows can be upgraded in place on direct import.
+[reports."12-36.pdf"]
+sha256 = "440826e9040e777a1e67dd5685675ddd62935080b18a52b48cde7dc43e80e00a"
+response_sha256 = "547b95944588bb7a2c48fa3909dbb6cf45572ac70eab15c48067928e9bfb7003"
+title = "Comprehensive HVAC and Chiller Maintenance Service"
+ref = "TPL 043-2013"
+issued = "2013-10-25"
+closed = "2013-11-21"
+minutes = "04-25.pdf"
+decision = "2014-02-10" # 14-032
+suppliers = [{name = "Dunlis Mechanical Services", award = "$2,086,770"}]
+
+[reports."15-24.pdf"]
+sha256 = "0eb6cdb89d4a203f8003d4940f5069f9aa40d84a3ab3b114b31a7de78a140c70"
+response_sha256 = "cca1c499b8b9ad7a4acb77322a2a57a25d5bf248eb983145a2a7d8f4d1312a11"
+title = "RFID Tags"
+ref = "TPL 020-2014"
+issued = "2014-04-01"
+minutes = "04-18.pdf"
+decision = "2014-05-26" # 14-111
+# Page 2 says every proponent submitted proposals for both types of tags.
+# Only the winners are named. The report leaves the invalid submissions anonymous.
+submitted_lots = ["Print tags", "Audio-visual tags"]
+suppliers = [
+    {name = "SirsiDynix/Bibliotecha", lot = "Print tags", award = "$642,600", stage = "RFP evaluation, print tags"},
+    {name = "RFID Canada", lot = "Audio-visual tags", award = "$376,200", stage = "RFP evaluation, audiovisual tags"},
+]
+
+[reports."14-32.pdf"]
+sha256 = "95b216bab322ee9ff73814667342c4f5addbc46dd6d29285eb0fc7ea2d01f75a"
+response_sha256 = "6bfe5cfbc7d47b72e9f7a01301b52ccbbfba85080843be70453bc60d41c057c1"
+title = "Janitorial Services"
+issued = "2014-07-24"
+closed = "2014-08-14"
+minutes = "04-17.pdf"
+decision = "2014-09-08" # 14-157
+suppliers = [{name = "Topnotch Building Maintenance Ltd.", award = "$5,271,310.13"}]
+
+[reports."15-26.pdf"]
+sha256 = "d3e24fb4e20c03255b2ebbd062f6afbfa1baf399401606e10498dcf00739c512"
+response_sha256 = "dccdd0fc9b47f5bf1daf15e8fad0dda2a90de2c1c9ce926937c1db3ffeb4cd7c"
+title = "Grounds Maintenance and Snow Removal Services"
+issued = "2014-07-17"
+closed = "2014-08-08"
+minutes = "04-17.pdf"
+decision = "2014-09-08" # 14-158
+suppliers = [{name = "Jimricks Property Services", award = "$1,726,220"}]
+
+[reports."09-33.pdf"]
+sha256 = "e620a20fdf3f5907220cdab886f4ba0a02dccd3cf419d36703b4d2a9ccc308bc"
+response_sha256 = "56515f8d3afe0c237e9a00646172c9ae9075275bd5694c4d5bf05117692bee10"
+# Staff report p. 2. The separate Library RFQ has no published price.
+consultant = {name = "Ward 99 Architects", title = "Architectural services for the Richview renovation project"}
+title = "Richview Branch Renovation"
+issued = "2014-09-25"
+minutes = "04-24.pdf"
+decision = "2014-10-20" # 14-172
+suppliers = [{name = "TRP Construction General Contractors", bid = "$1,156,000", award = "$1,271,600"}]
+
+[reports."10-70.pdf"]
+sha256 = "c6c04037c8ec208706ff9b18a53aa01846bcf9cb44afd2392981cf161e159b0c"
+response_sha256 = "2402be7c9dec879c18c1e4c63907b05a9865f201b959fdbed1891a01a31baf36"
+# Staff report p. 2. The separate Library RFQ has no published price.
+consultant = {name = "Ayling Consulting Services Inc.", title = "Vertical Transportation engineering services for the North York Central Library project", date = "2014-07-31"}
+# p. 2. One firm applied, six others were recommended. Only the winning tender is named.
+applicants = ["Vertical Motion Inc."]
+title = "North York Central Library Elevator Modernization"
+issued = "2014-12-05"
+minutes = "07-36.pdf"
+decision = "2015-01-19" # 15-011
+suppliers = [{name = "Cantech Elevators Inc.", bid = "$665,000", award = "$731,500"}]
+
+[reports."11-65.pdf"]
+sha256 = "33f0807d00deb46e020573f15985a6017026983912fe8b6f7c57f5fcca3792ac"
+response_sha256 = "b709e67608823e56b7e220250e05de1195951b4bfcb275571c158eb7b9cf0384"
+# Staff report p. 2. The separate Library RFQ has no published price.
+consultant = {name = "Read Jones Christoffersen Consulting Engineers", title = "Engineering services for the North York Central Library exterior granite panel restoration, including tender-document preparation and construction contract management"}
+title = "North York Central Library Granite Cladding Rehabilitation"
+ref = "TPL 020-2015"
+issued = "2015-03-24"
+minutes = "04-Minutes-April-20.pdf"
+decision = "2015-04-20" # 15-074
+suppliers = [{name = "Maxim Group General Contracting Ltd.", bid = "$442,442", award = "$492,442.00"}]
+
+# Cached extensions are projected only alongside a verified original pair.
+# These reports are not additional inputs to the historical import.
+
+[extensions."16-comp-hvac-and-chiller-maintenance-ser-ext-of-contract.pdf"]
+sha256 = "30ff8f0d69a32e778e1068bb04b0bf71605e5472c1ca6e9702b0b10ce0671e1a"
+# p. 2, February 10, 2014   the three original yearly amounts and Dunlis
+original = "12-36.pdf"
+supplier = "Dunlis Mechanical Services"
+amount = "$764,675"
+decision = "2017-02-21"
+minutes = "04-minutes-february-21.pdf"  # 17-037, p. 8
+lot = "March 2017 to February 2018, annual rate also authorized for one optional year"
+cached_date = "2017-02-21"
+
+[extensions."14-grounds-maintenance-snow-removal-extension-of-contract.pdf"]
+sha256 = "519400ddc1fde081f085697731294d555e5fdea92658d4fc36fea3cad50a1b17"
+# p. 2, September 8, 2014   the grounds award and original three-year term
+original = "15-26.pdf"
+supplier = "Jimricks Property Service"
+amount = "$627,040"
+decision = "2017-10-23"
+minutes = "04-minutes-october-23.pdf"  # 17-176, p. 8
+lot = "December 2017 to November 2018, annual rate also authorized for one optional year"
+cached_date = "2017-10-23"
+
+[extensions."15-janitorial-services-extension-of-contract.pdf"]
+sha256 = "ceb289613648969ea8f4625acaccb8c3da74454ea201496eb35761a333b1f4b0"
+# p. 2, September 8, 2014   TBM and the original term through December 2017
+original = "14-32.pdf"
+supplier = "Topnotch Building Management Inc."
+amount = "$2,264,338"
+decision = "2017-10-23"
+minutes = "04-minutes-october-23.pdf"  # 17-177, p. 8
+lot = "2018 janitorial extension before any conditional wage adjustment"
+
+[extensions."14-janitorial-services-extension-of-contract.pdf"]
+sha256 = "6e1a065fc94a61fe29ccb5537d4d8b1023610802ab4296e518c10192205cdb98"
+# p. 2, September 8, 2014   the original award and the October 2017 option
+original = "14-32.pdf"
+supplier = "Topnotch Building Management Inc."
+amount = "$2,559,031"
+decision = "2018-12-10"
+minutes = "04-minutes-december-10.pdf"  # 18-220, p. 5
+lot = "2019 janitorial extension"
+
+[extensions."19-janitorial-services-contract-extension.pdf"]
+sha256 = "d33535bfeeca68f4aabe05bac63f43e96845eabc4d470ba0da153935fd16c0f2"
+# p. 2, December 10, 2018   the preceding extension, also confirmed on p. 3 of the 2020 report
+original = "14-32.pdf"
+supplier = "TBM Service Group"
+amount = "$2,784,028"
+decision = "2019-10-22"
+minutes = "04-minutes-oct-22.pdf"  # 19-191, p. 12
+lot = "2020 janitorial extension"
+
+[extensions."17-janitorial-services-contract-extension.pdf"]
+sha256 = "8fb3b579a259ee4c7367b5b597062f41ef220b58c7c0dd444d1eb628003bdaea"
+# p. 2, September 8, 2014   the original TBM award and previous extensions on pp. 2–3
+original = "14-32.pdf"
+supplier = "TBM Service Group"
+amount = "$5,053,645"
+decision = "2020-10-19"
+minutes = "04-minutes-oct-19-mtg.pdf"  # 20-185, p. 9
+lot = "15-month ceiling from January 2021 including estimated additional cleaning"

@@ -26,7 +26,7 @@ Run in order by `pipeline.default_sources()`:
 
 ### Supplier normalization rules (`supplier_key`)
 
-1. Strip footnote markers, appendix wrappers, and trailing non-compliant notes; drop pure footnote text.
+1. Strip footnote markers, appendix wrappers and trailing non-compliance notes. Omit pure footnotes, unnamed-party labels and publication or cancellation statuses from the supplier directory. Keep each original observation and amount. For example, [TTC P31CA18428](https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/REQUEST-FOR-BIDS-FOR-THE-SUPPLY-OF-TANDEM-AXLE-TRACTORS-BID-NO-P31CA18428/0000146921) retains `Undisclosed` and $160,000.00 with an empty supplier ID. Status checks match the whole label, so a name like `Confidential Solutions Inc.` still gets a supplier ID.
 2. Extract 6–7 digit Ontario/Canada/Quebec corporation numbers as `#<number>`.
 3. For trade-name markers (`o/a`, `operating as`, `c.o.b.`, `d.b.a.`, `t/a`), keep the legal base (unless generic like `"ontario ltd"`).
 4. Lowercase, strip punctuation, and collapse whitespace (preserving legal suffixes like `inc`/`ltd` to avoid false merges).

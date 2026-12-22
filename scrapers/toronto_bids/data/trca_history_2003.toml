@@ -1,0 +1,613 @@
+# TRCA 2003 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Sub-Committee.
+# N is the 2004 Authority book.
+
+[documents]
+213186 = {sha256="a65b14978e76adcc8b5337da0da5d2f43eeb380410187b735079d43bf962bb6f"}
+213175 = {sha256="4dd1c5494bae29ee567f3905b09e784b21755c90080fdd00c6fefd59e81a70d7"}
+213179 = {sha256="2891e292639efba23468d862519001e06941661a3a16da60bbcf7a78c176aa9f"}
+214557 = {sha256="ffa6c66698271aa9d6dbbea640ddfd9d7013a64c5d3a500bd3e0e0ef56814aa8"}
+
+# T #2/03, p. 4. One priced response. The subcommittee recommended a new tender.
+[items.FM2003-02]
+document = "213186"
+title = "Heavy duty extended cargo van"
+stage = "Tender opening"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="King City Motors", amount="$29,998.90"},
+]
+
+# B74/03, p. 293 and T pp. 7–9. Use the reviewed prices for Ernie Dean and Foster.
+[items.FM2003-03]
+document = "213179"
+date = "2003-06-06"
+title = "Heavy duty extended cargo van – re-tender"
+award = ["Humberview GMC Truck Centre", "$29,808"]
+header = "Tendered price"
+hst_unspecified = true
+bids = [
+    {name="King City Motors", amount="$29,998.90"},
+    {name="Humberview GMC Truck Centre", amount="$29,808.00", status="compliant"},
+    {name="Marvin Starr Pontiac Buick Cadillac Inc.", amount="$29,969.00"},
+    {name="Ernie Dean Pontiac Buick GMC", amount="$31,206.90"},
+    {name="Foster Pontiac Buick GMC Inc.", amount="$29,883.90"},
+]
+
+# B17/03, pp. 60–61. T p. 2. Two responses to six invitations. The motion names both
+# contractors.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=60"]
+document = "213179"
+date = "2003-03-07"
+title = "Lake St. George Field Centre – Dorm 1 washroom renovations"
+award = ["Strokes General Contracting & C.C.O. Contracting", "$61,902.00"]
+stage = "Quotation submissions"
+header = "Quote (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Web Construction", amount="$68,110.00"},
+    {name="Strokes General Contracting", amount="$61,902.00"},
+]
+
+# B31/03, pp. 120–121. Meeting #2/03 was held April 25 (p. 67). T p. 6 prints $30,108.50 for
+# Summitt and has three blank rows.
+[items.FM2003-01]
+document = "213179"
+date = "2003-04-25"
+title = "Extended cab compact 4×4 pickup"
+award = ["Markville Ford Lincoln Inc.", "$26,732.90"]
+header = "Tendered price"
+hst_unspecified = true
+bids = [
+    {name="Markville Ford Lincoln Inc.", amount="$26,732.90", status="compliant"},
+    {name="Northtown Ford Sales", amount="$27,079.05"},
+    {name="Fines Ford Sales Ltd.", amount="$27,493.75"},
+    {name="Pine Tree Lincoln Mercury", amount="$27,836.90"},
+    {name="Heritage Ford Sales Limited", amount="$28,310.70"},
+    {name="Summitt Ford", amount="$30,108.56"},
+]
+
+# T #4/03, pp. 7–9. Seven prices for the chassis and dump box. The van has its own number.
+[items.FM2003-04]
+document = "213186"
+title = "4×2 chassis crew cab with hydraulic dump box"
+stage = "Tender opening"
+header = "Total cost"
+hst_unspecified = true
+bids = [
+    {name="Northtown Ford Sales Ltd.", amount="$46,450.80"},
+    {name="Al Palladines", amount="$49,024.50"},
+    {name="Heritage Ford Sales Limited", amount="$47,196.00"},
+    {name="Summitt Ford", amount="$53,120.80"},
+    {name="Paddy Shanahan Ford Sales", amount="$45,987.35"},
+    {name="Markville Ford Lincoln Ltd.", amount="$46,000.00"},
+    {name="Freeway Ford", amount="$46,749.80"},
+]
+
+# B170/03, pp. 761–762. Four priced responses on T p. 24.
+[items.FM2003-06]
+document = "213179"
+date = "2003-11-14"
+title = "4×4 quad cab pickup"
+award = ["Ontario Plymouth Chrysler", "$31,431.80"]
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="Ontario Plymouth Chrysler Ltd.", amount="$31,431.80", status="compliant"},
+    {name="Brampton Chrysler", amount="$31,671.00"},
+    {name="Colombo Chrysler Dodge Limited", amount="$31,753.80"},
+    {name="Downsview Chrysler", amount="$32,253.55"},
+]
+
+# B186/03, pp. 836–837 and T p. 26.
+[items.FM2003-07]
+document = "213179"
+date = "2003-12-05"
+title = "4×4 vehicle"
+award = ["Heritage Ford Sales", "$32,279.85"]
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="Heritage Ford Sales Limited", amount="$32,279.85", status="compliant"},
+    {name="Donway Ford", amount="$32,647.35"},
+    {name="Northtown Ford Lincoln Ltd.", amount="$32,842.85"},
+    {name="Bramview Ford Sales", amount="$33,258.00"},
+    {name="Summitt Ford", amount="$33,397.15"},
+]
+
+# B186/03, pp. 836–837. The report identifies a mathematical error. T p. 27 gives different Pine
+# Tree and Summitt amounts.
+[items.FM2003-08]
+document = "213179"
+date = "2003-12-05"
+title = "4×2 chassis crew cab truck with hydraulic dump box"
+award = ["Northtown Ford Sales Ltd.", "$54,535.30"]
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="Northtown Ford Sales", amount="$54,535.30", status="compliant"},
+    {name="Donway Ford", amount="$54,700.90"},
+    {name="Bramview Ford Sales", amount="$55,462.20"},
+    {name="Pine Tree Lincoln Mercury", amount="$55,209.45"},
+    {name="Summitt Ford", amount="$57,257.35"},
+]
+
+# B94/03, p. 371. T p. 13. The lowest bidder could not meet the bonding requirements. The motion
+# prints $ 62, 336 before GST and allows separate contingency.
+[items.ES03-03]
+document = "213179"
+date = "2003-07-04"
+title = "Black Creek Pioneer Village – Mackenzie House and Dalziel Barn roof repairs"
+award = ["Avenue Road Roofing", "$62,336"]
+header = "Bid amount (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.D. Strachan Construction Ltd.", amount="$94,300.00"},
+    {name="Avenue Road Roofing", amount="$62,336.00"},
+    {name="Traditional Roof Works", amount="$57,479.00", status="non_compliant"},
+]
+
+# B95/03, p. 372. T p. 11. Delivery included, approximately 3,000 tonnes.
+[items.ES03-06]
+document = "213179"
+date = "2003-07-04"
+title = "Port Union – 300–600 mm rip rap"
+award = ["J.C. Rock Ltd.", "$56,520"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Ltd.", amount="$18.84"},
+    {name="Dufferin Aggregate", amount="$24.66"},
+    {name="Nelson Aggregate Co.", amount="$22.94"},
+]
+
+# A154/03, p. 206 on B87/03, pp. 324–325. T p. 11. Approximately 10,000 tonnes.
+[items.ES03-07]
+document = "213175"
+bid_document = "213179"
+date = "2003-07-25"
+title = "Port Union – 4–6 tonne armour stone"
+award = ["J.C. Rock Ltd.", "$386,200"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Ltd.", amount="$38.62"},
+    {name="Dufferin Aggregate", amount="$42.55"},
+    {name="Nelson Aggregate Co.", amount="$53.86"},
+]
+
+# B132/03, p. 558. T p. 11. Approximately 2,000 tonnes.
+[items.ES03-08]
+document = "213179"
+date = "2003-09-05"
+title = "Fishleigh Drive – 4–6 tonne armourstone"
+award = ["J.C. Rock Ltd.", "$77,240"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Ltd.", amount="$38.62"},
+    {name="Dufferin Aggregates Co.", amount="$42.55"},
+    {name="Nelson Aggregate Co.", amount="$53.86"},
+]
+
+# B133/03, p. 559. T p. 11. Two bids for 1,000 tonnes.
+[items.ES03-09]
+document = "213179"
+date = "2003-09-05"
+title = "Fishleigh Drive – fieldstone"
+award = ["J.C. Rock Ltd.", "$32,560"]
+header = "Unit price per tonne (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="J.C. Rock Ltd.", amount="$32.56"},
+    {name="Nelson Aggregate Co.", amount="$47.55"},
+]
+
+# B134/03, p. 560. The motion prints Volson’s. T p. 21 differs on Smokey Kettle’s price.
+[items.CA03-001]
+document = "213179"
+date = "2003-09-05"
+title = "Pre-packaged maple syrup"
+award = ["Volson's Maple Products Limited", "$34,570.75"]
+header = "Total cost"
+hst_unspecified = true
+bids = [
+    {name="Voison's Maple Products Ltd.", amount="$34,570.75", status="compliant"},
+    {name="Smokey Kettle Maple Company Ltd.", amount="$38,955.00"},
+    {name="Robinson Maple Products", amount="$38,044.00"},
+]
+
+# B134/03, p. 560. T p. 21. Two quotes. The motion runs MapleCompany together.
+[items.CA03-002]
+document = "213179"
+date = "2003-09-05"
+title = "Bulk maple syrup"
+award = ["Smokey Kettle MapleCompany Limited", "$7,500.00"]
+header = "Total cost"
+hst_unspecified = true
+bids = [
+    {name="Smokey Kettle Maple Company Ltd.", amount="$7,500.00", status="compliant"},
+    {name="Robinson Maple Products", amount="$8,259.30"},
+]
+
+# B134/03, p. 560. T p. 22. GST differs between table and rationale. Use the quoted bases.
+[items.CA03-003]
+document = "213179"
+date = "2003-09-05"
+title = "Maple syrup confectionery"
+award = ["Smokey Kettle Maple Company Limited", "$12,153.35"]
+header = "Total (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Smokey Kettle Maple Company Ltd.", amount="$12,153.35", status="compliant"},
+    {name="Robinson Maple Products", amount="$15,213.50"},
+]
+
+# B86/03, pp. 322–324 and T pp. 14–17. A153/03, p. 205 approves the as-needed supplier. N
+# A214/04, pp. 251–252 extends the same contract subject to agreement on terms.
+[items.ES03-10]
+document = "214557"
+bid_document = "213179"
+award_document = "213175"
+date = "2003-07-25"
+title = "Operated heavy construction equipment and dump truck rentals"
+roster = ["Sartor and Susin Limited"]
+change = {date="2004-07-23", lot="Extension to August 4, 2005", name="Sartor & Susin Ltd."}
+header = "Tendered hourly rate"
+hst_unspecified = true
+bids = [
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$55.00", lot="Tractor bulldozer crawler type – 45 kW"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$57.32", lot="Tractor bulldozer crawler type – 45 kW"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$65.00", lot="Tractor bulldozer crawler type – 80 kW"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$58.50", lot="Tractor bulldozer crawler type – 80 kW"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$100.00", lot="Tractor bulldozer crawler type – 100 kW"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$68.13", lot="Tractor bulldozer crawler type – 100 kW"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$140.00", lot="Tractor bulldozer crawler type – 140 kW"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$77.87", lot="Tractor bulldozer crawler type – 140 kW"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$100.00", lot="Front end loader crawler mounted – 13,500 kg"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$63.81", lot="Front end loader crawler mounted – 13,500 kg"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$135.00", lot="Front end loader crawler mounted – 21,000 kg"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$72.50", lot="Front end loader crawler mounted – 21,000 kg"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$90.00", lot="Hydraulic backhoe crawler mounted – 24,000 kg"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$82.50", lot="Hydraulic backhoe crawler mounted – 24,000 kg"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$115.00", lot="Hydraulic backhoe crawler mounted – 40,000 kg"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$94.75", lot="Hydraulic backhoe crawler mounted – 40,000 kg"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$145.00", lot="Hydraulic backhoe crawler mounted – 50,000 kg"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$97.50", lot="Hydraulic backhoe crawler mounted – 50,000 kg"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$65.00", lot="Front end loader 4WD rubber tired – 14,000 kg"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$72.46", lot="Front end loader 4WD rubber tired – 14,000 kg"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$65.00", lot="2WD tractor loader / backhoe – 45 kW"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$54.50", lot="2WD tractor loader / backhoe – 45 kW"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$55.00", lot="Rock truck, off road – 14,000 kg"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$65.00", lot="Rock truck, off road – 14,000 kg"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$150.00", lot="Rock truck, off road – 23,000 kg"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$79.95", lot="Rock truck, off road – 23,000 kg"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$57.00", lot="Dump truck – tandem axle"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$44.95", lot="Dump truck – tandem axle"},
+    {name="CANNINGTON EXCAVATING 1989 LIMITED", amount="$67.00", lot="Dump truck – tri-axle"},
+    {name="SARTOR & SUSIN (1990) LIMITED", amount="$68.00", lot="Dump truck – tri-axle"},
+]
+
+# B106/03, p. 459. Three totals for Items A and B. T p. 19 lists Philip Environmental for the
+# same two component prices as PSC in the review.
+[items.ES03-12]
+document = "213179"
+date = "2003-07-25"
+title = "Laboratory analytical services – waterfront and watershed monitoring"
+award = ["ENTECH Laboratories", "$43,924.57"]
+header = "Total (including GST)"
+hst_unspecified = true
+bids = [
+    {name="AMEC Earth & Environmental", amount="$58,427.35"},
+    {name="PSC Analytical Services", amount="$56,100.10"},
+    {name="ENTECH Laboratories", amount="$43,924.57"},
+]
+
+# B104/03, pp. 453–455. Original marine work including tax. A188/03, p. 242 on B118/03, pp.
+# 488–489 approves additional work excluding GST.
+[items.ES03-13]
+document = "213175"
+bid_document = "213179"
+award_document = "213179"
+date = "2003-07-25"
+title = "Coatsworth Cut at Ashbridge’s Bay Park – emergency maintenance dredging"
+award = ["Soderholm Maritime Services", "$99,500"]
+change = {date="2003-09-26", lot="Additional maintenance dredging", amount="$55,000"}
+stage = "Quotation submissions"
+header = "Subtotal (excluding tax)"
+hst_unspecified = true
+bids = [
+    {name="Soderholm Maritime Services", amount="$96,560.00"},
+    {name="McKeil Marine", amount="$111,050.00"},
+]
+
+# B131/03, pp. 556–557. Three offers. Trow included groundwater monitoring wells.
+[items.ES03-14]
+document = "213179"
+date = "2003-09-05"
+title = "Cold Creek Conservation Area – Phase II environmental site assessment"
+award = ["Trow Consulting Engineers Limited", "$9,500"]
+stage = "Proposal submissions"
+header = "Amount"
+hst_unspecified = true
+bids = [
+    {name="Shaheen & Peaker Consulting Engineers", amount="$11,805"},
+    {name="Terraprobe Consulting Geotechnical & Environmental Engineering", amount="$8,675"},
+    {name="Trow Consulting Engineers Limited", amount="$9,500"},
+]
+
+# B135/03, pp. 561–564. Use first-year estimates on 500 MWh and the annual premium for the
+# initial one-year term.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=561"]
+document = "213179"
+date = "2003-09-05"
+title = "Green electricity – annual premium"
+award = ["Ontario Power Generation", "$17,500"]
+stage = "Proposal submissions"
+header = "First year cost"
+hst_unspecified = true
+bids = [
+    {name="VisionQuest", amount="$8,510"},
+    {name="OPG", amount="$17,500"},
+    {name="CREC", amount="$25,000"},
+]
+
+# B29/03, pp. 117–118. Two proposals, one rejected for omissions. Aquafor resubmitted after
+# removal of unnecessary tasks.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=117"]
+document = "213179"
+date = "2003-04-25"
+title = "Erosion control at 220 Wicksteed Avenue – final design"
+award = ["Aquafor Beech Limited", "$52,860.00"]
+stage = "Proposal submissions"
+header = "Cost estimate (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Aquafor Beech/Terraprobe", amount="$74,030.00"},
+    {name="Shaheen & Peaker", amount="$24,810.00", status="non_compliant"},
+    {name="Aquafor Beech/Terraprobe", amount="$52,860.00", lot="Reduced scope", stage="Reduced scope comparison", header="Revised cost estimate (excluding GST)"},
+]
+
+# B42/03, pp. 177–178. Both outside quotations met the conduit requirements. Omit the in-house
+# estimate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=177"]
+document = "213179"
+date = "2003-05-02"
+title = "Kortright – communication duct network"
+award = ["R B Somerville", "$40,479.00"]
+stage = "Quotation submissions"
+header = "Cost"
+hst_unspecified = true
+bids = [
+    {name="T&C Communications", amount="$70,656", status="compliant"},
+    {name="R B Somerville", amount="$40,479", status="compliant"},
+]
+
+# B96/03, pp. 373–374. The five shortlisted vendors priced nine options. The remaining bids are
+# unnamed.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=373"]
+document = "213179"
+date = "2003-07-04"
+title = "Computer hardware – network gear, servers and backup storage"
+award = ["Amsdell Inc.", "$84,000"]
+header = "Shortlisted tender price"
+hst_unspecified = true
+bids = [
+    {name="Metafore", amount="$135,215.83"},
+    {name="Ainsworth", amount="177,881.58", lot="Option 1"},
+    {name="Ainsworth", amount="137,359.82", lot="Option 2"},
+    {name="Getronmics", amount="88,770.90", lot="Option 1"},
+    {name="Getronmics", amount="82,342.29", lot="Option 2"},
+    {name="Getronmics", amount="80,978.65", lot="Option 3"},
+    {name="Hardsoft", amount="88,178.00"},
+    {name="Amsdell", amount="78,191.00", lot="Option 1"},
+    {name="Amsdell", amount="85,736.00", lot="Option 2"},
+]
+
+# B58/03, pp. 273–274. Three fee proposals for twenty sheets.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=273"]
+document = "213179"
+date = "2003-06-06"
+title = "Upper Duffins Creek floodline mapping"
+award = ["Greck and Associates Limited", "$22,460"]
+stage = "Proposal submissions"
+header = "Fee (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="MacViro Consultants Inc.", amount="$22,465"},
+    {name="Greck and Associates Ltd.", amount="$22,460"},
+    {name="Marshall Macklin Monaghan", amount="$22,400"},
+]
+
+# B59/03, pp. 275–276. The other two invitees declined.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=275"]
+document = "213179"
+date = "2003-06-06"
+title = "Don River south of Steeles Avenue – floodline mapping"
+award = ["MacViro Consultants Inc.", "$41,335"]
+stage = "Proposal submissions"
+header = "Fee (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="MacViro Consultants Inc.", amount="$41,335"},
+]
+
+# B64/03, pp. 282–283. Three responses. Use totals including GST in place of per-sample rates.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=282"]
+document = "213179"
+date = "2003-06-06"
+title = "Regional watershed monitoring – benthic invertebrate identification"
+award = ["BII Consulting", "$23,245.00"]
+stage = "Proposal submissions"
+header = "Total cost (including GST)"
+hst_unspecified = true
+bids = [
+    {name="Zaranko Environmental Assessment Services", amount="$37,340.33"},
+    {name="BII Consulting (Henry E. Kowalyk)", amount="$23,245.00"},
+    {name="Freshwater Ecology Lab-University of Toronto", amount="$68,380.25"},
+]
+
+# B107/03, pp. 460–461 is the addendum to B105/03, pp. 455–458. Deadline on p. 457. Count the
+# Aquafor approval once.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=460"]
+document = "213179"
+date = "2003-07-25"
+title = "SWAMP – Oil Grit Separator Study"
+closed = "2003-07-18"
+award = ["Aquafor Beech Limited", "$28,875.00"]
+stage = "Proposal submissions"
+header = "Proposal (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="J.F. Sabourin and Associates Inc.", amount="$24,405"},
+    {name="Aquafor Beech Limited", amount="$28,875"},
+]
+
+# B143/03, pp. 647–648. Two declined. The approval includes GST.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=647"]
+document = "213179"
+date = "2003-10-03"
+title = "Cold Creek – fluvial geomorphology study"
+award = ["Aquafor Beech Limited", "$14,342"]
+stage = "Proposal submissions"
+header = "Proposed fee"
+hst_unspecified = true
+bids = [
+    {name="Aquafor Beech Ltd.", amount="$14,342"},
+    {name="Dillon/Habitat Works Inc.", amount="$17,000"},
+    {name="Planning & Engineering Initiatives Ltd.", amount="$11,980"},
+]
+
+# B145/03, pp. 649–650. Three responses to five invitations.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=649"]
+document = "213179"
+date = "2003-10-03"
+title = "Rouge River and Beaver Creek – six floodplain maps"
+award = ["Clarifica Inc.", "$31,555"]
+stage = "Proposal submissions"
+header = "Fee (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="MacViro Consultants Inc.", amount="$32,600"},
+    {name="Valdor Engineering Inc.", amount="$29,900"},
+    {name="Clarifica Inc.", amount="$31,555"},
+]
+
+# B168/03, pp. 759–760. The $30,000 approved maximum exceeds the selected fee.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=759"]
+document = "213179"
+date = "2003-11-14"
+title = "Main Humber River – floodline mapping within York Region"
+award = ["Acres International Limited", "$30,000"]
+stage = "Proposal submissions"
+header = "Fee (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Acres International Limited", amount="$29,750"},
+    {name="Valdor Engineering Inc.", amount="$29,825"},
+    {name="Sernas Associates", amount="$29,423"},
+    {name="MacViro Consultants Inc.", amount="$30,000"},
+]
+
+# B179/03, pp. 784–786. A276/03 and A277/03, pp. 365–366. Follow-up requested without a change
+# in price.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=784"]
+document = "213179"
+award_document = "213175"
+date = "2004-01-09"
+title = "Dam safety studies – Claireville, G. Ross Lord, Milne and Stouffville"
+award = ["Mobec Engineering", "$152,840"]
+stage = "Proposal submissions"
+header = "Fee (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Mobec Engineering", amount="$152,840"},
+    {name="Golder Associates", amount="$206,998"},
+    {name="Acres International", amount="$159,790", header="Fee (excluding GST and Stouffville Dam Break Analysis)"},
+    {name="Klohn Crippen Consultants", amount="$158,120"},
+]
+
+# B184/03, pp. 833–834. Three proposals from six invitations.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=833"]
+document = "213179"
+date = "2003-12-05"
+title = "Stream thermal model for the Upper Humber River and Bruce Creek"
+award = ["EBNFLO Environmental/Greck and Associates Ltd.", "$32,900.00"]
+stage = "Proposal submissions"
+header = "Cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Marshall Macklin Monaghan Limited", amount="$33,900.00"},
+    {name="EBNFLO Environmental/Greck and Associates Ltd.", amount="$32,900.00"},
+    {name="Weatherbe and Associates Limited", amount="$34,293.00"},
+]
+
+# A142/03, pp. 187–192. Use published totals including the range. Two eliminated. N A44/04, p.
+# 42 replaces the conditional $254,250 second phase with two components. The latter requires
+# successful design and funding. Contingency excluded.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213175&dbid=0#page=187"]
+document = "213175"
+date = "2003-07-25"
+title = "Living City Centre at Kortright – sustainable building, site and infrastructure design"
+lot_awards = [
+    {lot="Phase 1 – pre-design", name="architectsAlliance", amount="$25,000"},
+    {lot="Phase 2 – detailed design", name="architectsAlliance", amount="$146,425", date="2004-02-27", document="214557"},
+    {lot="Phase 2 – tendering and construction administration", name="architectsAlliance", amount="$380,675", date="2004-02-27", document="214557"},
+]
+stage = "Proposal submissions"
+header = "Total (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="architectsAlliance", amount="279,250"},
+    {name="McCallum Sather Architects Inc.", amount="259,800"},
+    {name="Breathe Architect Inc.", amount="259,000 - 334,000", status="non_compliant"},
+    {name="Hicks Pette", amount="170,000", status="non_compliant"},
+]
+
+# A179/03, p. 231. Advertised April 17. Five expressions submitted May 5. Three teams invited
+# July 23.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213175&dbid=0#page=231"]
+document = "213175"
+title = "Lower Don River West remedial flood protection – expressions of interest"
+posted = "2003-04-17"
+stage = "Expressions of interest"
+header = "Team leads, no prices"
+hst_unspecified = true
+bids = [
+    {name="XCG Consultants Limited"},
+    {name="Golder Associates Limited"},
+    {name="Totten Simms Hubicki Associates (1997) Limited"},
+    {name="Dillon Consulting Limited"},
+    {name="Earth Tech Canada Inc."},
+]
+
+# A179/03, pp. 230–234. August 27 submissions. Use the coordinated EA base prices and approved
+# ceiling subject to TWRC approval. No extra award for soil work or contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213175&dbid=0#page=230"]
+document = "213175"
+date = "2003-09-26"
+title = "Lower Don River West remedial flood protection – functional design and environmental assessment"
+award = ["Dillon Consulting Limited", "$421,520.00"]
+stage = "Proposal submissions"
+header = "Project costs to develop coordinated EA (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Golder Associates Limited", amount="598,000.00"},
+    {name="Earth Tech Canada Inc.", amount="441,436.00"},
+    {name="Dillon Consulting Limited", amount="390,520.00"},
+]
+
+# B61/03, pp. 277–278. Manufacturer names in the rationale. The purchase selects the Marsh
+# McBirney model and rod without naming a payee.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=213179&dbid=0#page=277"]
+document = "213179"
+title = "Current velocity meter for low flow monitoring"
+stage = "Quotation submissions"
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="OTT", amount="$12,185.00", header="Quote for OTT Nautalis"},
+    {name="Valeport", amount="$7,200.00", header="Quote for Valeport 201"},
+    {name="Marsh McBirney", amount="$8,365.00", header="Quote for Marsh McBirney 2000"},
+]

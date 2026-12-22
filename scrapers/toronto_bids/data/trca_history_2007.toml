@@ -1,0 +1,483 @@
+# TRCA 2007 minute books (#384). Pages count from one in each PDF.
+# A is the Authority. B is the Executive Committee. T is the Tender Opening Committee.
+# C is the Business Excellence Advisory Board.
+# N is the 2008 Authority book.
+
+[documents]
+283391 = {sha256="3da906a91cd7ebb170cbd9a044aab4d37a3aa6dbd2fea3f32763f57593fd206e"}
+276530 = {sha256="c1d584eb311265ad0384ccc7886d853b1c8f9e2d1f9de2eb6f664d2792ceb183"}
+276645 = {sha256="1a7a31158f4a042ccfa2dee8bc2c07e50008f25f9bb679edd9b15faf588cffb9"}
+276594 = {sha256="2e392ce4ec922b73475d717586a1ca8de56cb4117451d71f9cf94b77b8135aa9"}
+326015 = {sha256="8d36c446b0f306c0d6251fa475f3bb108e2cf2d6766f37677ef3a451cebf4878"}
+
+# B39/07, pp. 299–302 and T pp. 2–3. The firms measured their own areas. TRCA compared prices
+# per square metre. Anthony did not bid. Staff expressly found Fermar non-compliant.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276645&dbid=0#page=299"]
+document = "276645"
+date = "2007-05-04"
+title = "Paving at Albion Hills and Indian Line campgrounds"
+lot_awards = [
+    {lot="Albion Hills", name="Aecon Construction and Materials Limited", amount="$64,270.80"},
+    {lot="Indian Line", name="Vaughan Paving Ltd.", amount="$28,002.80"},
+]
+header = "Price per square metre"
+hst_unspecified = true
+bids = [
+    {name="AECON Construction and Materials", amount="$9.90", status="compliant", lot="Albion Hills"},
+    {name="Dig-Con International Ltd.", amount="$22.65", lot="Albion Hills"},
+    {name="Fermar Paving Ltd.", amount="$9.05", status="non_compliant", lot="Albion Hills"},
+    {name="Gazzola Paving Company", amount="$15.27", lot="Albion Hills"},
+    {name="Graham Construction", amount="$11.10", lot="Albion Hills"},
+    {name="Melrose Paving Company", amount="$10.46", lot="Albion Hills"},
+    {name="Mopal Construction Ltd.", amount="$12.20", lot="Albion Hills"},
+    {name="Multiseal Waterproofing & Paving", amount="$15.95", lot="Albion Hills"},
+    {name="N.A. Paving Ltd.", amount="$20.00", lot="Albion Hills"},
+    {name="Northwest Paving", amount="$18.90", lot="Albion Hills"},
+    {name="Pacific Paving", amount="$14.25", lot="Albion Hills"},
+    {name="Pave-AL Limited", amount="$13.92", lot="Albion Hills"},
+    {name="Vaughan Paving Ltd.", amount="$10.90", lot="Albion Hills"},
+    {name="Walton Paving Ltd.", amount="$14.12", lot="Albion Hills"},
+    {name="AECON Construction and Materials", amount="$12.90", lot="Indian Line"},
+    {name="Dig-Con International Ltd.", amount="$22.65", lot="Indian Line"},
+    {name="Fermar Paving Ltd.", amount="$9.45", status="non_compliant", lot="Indian Line"},
+    {name="Gazzola Paving Company", amount="$15.72", lot="Indian Line"},
+    {name="Graham Construction", amount="$11.15", lot="Indian Line"},
+    {name="Melrose Paving Company", amount="$11.28", lot="Indian Line"},
+    {name="Mopal Construction Ltd.", amount="$12.60", lot="Indian Line"},
+    {name="Multiseal Waterproofing & Paving", amount="$15.30", lot="Indian Line"},
+    {name="N.A. Paving Ltd.", amount="$20.00", lot="Indian Line"},
+    {name="Northwest Paving", amount="$20.44", lot="Indian Line"},
+    {name="Pacific Paving", amount="$15.75", lot="Indian Line"},
+    {name="Pave-AL Limited", amount="$15.91", lot="Indian Line"},
+    {name="Vaughan Paving Ltd.", amount="$10.96", status="compliant", lot="Indian Line"},
+    {name="Walton Paving Ltd.", amount="$14.12", lot="Indian Line"},
+]
+
+# A142/07, p. 270 and B52/07, pp. 330–331. Use the subtotals for 8,500 tonnes and Brookes as
+# printed in the table. T p. 5 gives rates.
+[items.RSD07-06]
+document = "276530"
+bid_document = "276645"
+date = "2007-06-22"
+title = "Highland Creek emergency bank stabilization, 800 to 1200 mm angular stone"
+posted = "2007-04-27"
+award = ["Belmont Rose Granite Corporation", "$340,000"]
+header = "Subtotal (plus GST)"
+hst_unspecified = true
+bids = [
+    {name="Belmont Rose Granite", amount="$340,000", status="compliant"},
+    {name="P.D. Brookes Haulage & Construction Ltd.", amount="$356,065"},
+    {name="Glenn Windrem Trucking", amount="$405,280"},
+    {name="Bert and Bender Inc.", amount="$483,055"},
+    {name="Aecon Construction and Materials Ltd.", amount="$572,050"},
+]
+
+# T p. 7. The heading says 65,000 tonnes but the printed totals reflect a different quantity.
+# Use the explicit rates and leave the award open.
+[items.RSD07-07]
+document = "283391"
+title = "Mimico Waterfront Linear Park, 50 to 100 mm cobble stone"
+stage = "Tender opening"
+header = "Total cost per tonne (excluding taxes)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$28.93"},
+    {name="Greenwood Construction", amount="$34.84"},
+    {name="Nelson Aggregate Co.", amount="$18.82"},
+]
+
+# A166/07, p. 325 and T pp. 7–8. The motion approves a unit rate. The note flags an admission
+# check for J.C. Rock without a result.
+[items.RSD07-09]
+document = "276530"
+bid_document = "283391"
+date = "2007-07-27"
+title = "Mimico Waterfront Linear Park, 3 to 5 tonne armour stone"
+lot_awards = [
+    {lot="Per tonne", name="P.D. Brooks Haulage and Construction", amount="$45.94"},
+]
+stage = "Tender opening"
+header = "Total cost per tonne (excluding taxes)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$54.95"},
+    {name="J.C. Rock Ltd.", amount="$51.92"},
+    {name="Nelson Aggregate Co.", amount="$62.00"},
+    {name="P.D. Brooks Haulage & Construction Ltd.", amount="$45.94", status="compliant"},
+]
+
+# T p. 8. Dufferin provided a combined bond for 09 and 10. Preserve J.C. Rock’s printed rate
+# despite the component sum. No award inferred.
+[items.RSD07-10]
+document = "283391"
+title = "Mimico Waterfront Linear Park, 250 to 600 mm riprap stone"
+stage = "Tender opening"
+header = "Total cost per tonne (excluding taxes)"
+hst_unspecified = true
+bids = [
+    {name="Dufferin Aggregates", amount="$28.79"},
+    {name="J.C. Rock Ltd.", amount="$31.12"},
+    {name="Nelson Aggregate Co.", amount="$26.68"},
+    {name="P.D. Brooks Haulage & Construction Ltd.", amount="$33.94"},
+]
+
+# T p. 8. Six columns across fifteen sizes. Omit No Bid cells. A167/07, p. 325 selects one
+# supplier as needed through July 31, 2008. N p. 419, A150/08 extends its term without a fixed
+# amount.
+[items.RSD07-11]
+document = "326015"
+bid_document = "283391"
+award_document = "276530"
+date = "2007-07-27"
+title = "Operated heavy construction equipment and dump truck rental rates"
+roster = ["Sartor & Susin Limited"]
+change = {date="2008-06-27", lot="One-year extension to July 31, 2009", name="Sartor & Susin Ltd."}
+stage = "Tender opening"
+header = "Rental rate by equipment type and size"
+hst_unspecified = true
+bids = [
+    {name="Sartor & Susin Ltd.", amount="$68.25", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="N.Dicarlo Maintenance & Contracting Ltd.", amount="$88.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Todd Brothers Contracting Limited", amount="$95.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Metric Contracting Services", amount="$100.00", lot="Tractor bulldozer crawler type, 60 KW"},
+    {name="Sartor & Susin Ltd.", amount="$79.75", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Todd Brothers Contracting Limited", amount="$103.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Metric Contracting Services", amount="$120.00", lot="Tractor bulldozer crawler type, 100 KW"},
+    {name="Sartor & Susin Ltd.", amount="$95.50", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Todd Brothers Contracting Limited", amount="$135.00", lot="Tractor bulldozer crawler type, 140 KW"},
+    {name="Sartor & Susin Ltd.", amount="$74.50", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Todd Brothers Contracting Limited", amount="$77.00", lot="Front end loader crawler mounted, 13,500 KG"},
+    {name="Sartor & Susin Ltd.", amount="$84.50", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="N.Dicarlo Maintenance & Contracting Ltd.", amount="$100.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Don Cordingley Gradall Rentals Ltd.", amount="$160.00", lot="Front end loader crawler mounted, 21,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$89.23", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="N.Dicarlo Maintenance & Contracting Ltd.", amount="$120.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Metric Contracting Services", amount="$170.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Jack Greedy Limited & Park Lans Asphalt Paving", amount="$120.00", lot="Hydraulic backhoe crawler mounted, 24,500 KG"},
+    {name="Sartor & Susin Ltd.", amount="$131.25", lot="Hydraulic backhoe crawler mounted, long arm"},
+    {name="Sartor & Susin Ltd.", amount="$99.75", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="N.Dicarlo Maintenance & Contracting Ltd.", amount="$140.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Todd Brothers Contracting Limited", amount="$134.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Metric Contracting Services", amount="$190.00", lot="Hydraulic backhoe crawler mounted, 40,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$123.38", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Todd Brothers Contracting Limited", amount="$143.50", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Metric Contracting Services", amount="$250.00", lot="Hydraulic backhoe crawler mounted, 50,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$82.50", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Todd Brothers Contracting Limited", amount="$104.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Metric Contracting Services", amount="$120.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Jack Greedy Limited & Park Lans Asphalt Paving", amount="$120.00", lot="Front end loader 4WD rubber, 14,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$67.50", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="N.Dicarlo Maintenance & Contracting Ltd.", amount="$82.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Todd Brothers Contracting Limited", amount="$83.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Metric Contracting Services", amount="$95.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Jack Greedy Limited & Park Lans Asphalt Paving", amount="$90.00", lot="4WD tractor loader/backhoe, 45 KW"},
+    {name="Sartor & Susin Ltd.", amount="$68.25", lot="Rock truck, 14,000 KG"},
+    {name="Todd Brothers Contracting Limited", amount="$140.00", lot="Rock truck, 14,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$89.50", lot="Rock truck, 23,000 KG"},
+    {name="Todd Brothers Contracting Limited", amount="$150.00", lot="Rock truck, 23,000 KG"},
+    {name="Metric Contracting Services", amount="$148.00", lot="Rock truck, 23,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$50.95", lot="Tandem dump truck, 22,000 KG"},
+    {name="Todd Brothers Contracting Limited", amount="$77.00", lot="Tandem dump truck, 22,000 KG"},
+    {name="Jack Greedy Limited & Park Lans Asphalt Paving", amount="$82.00", lot="Tandem dump truck, 22,000 KG"},
+    {name="Don Cordingley Gradall Rentals Ltd.", amount="$65.00", lot="Tandem dump truck, 22,000 KG"},
+    {name="Sartor & Susin Ltd.", amount="$69.75", lot="Triaxle dump truck, 32,000 KG"},
+    {name="N.Dicarlo Maintenance & Contracting Ltd.", amount="$75.00", lot="Triaxle dump truck, 32,000 KG"},
+    {name="Todd Brothers Contracting Limited", amount="$81.00", lot="Triaxle dump truck, 32,000 KG"},
+    {name="Metric Contracting Services", amount="$95.00", lot="Triaxle dump truck, 32,000 KG"},
+    {name="Jack Greedy Limited & Park Lans Asphalt Paving", amount="$87.00", lot="Triaxle dump truck, 32,000 KG"},
+]
+
+# A52/07, p. 67 and C10/07, pp. 24–28. Fifteen invitations, two declines. Retain three AD&D
+# rates and ten other respondents. AIG’s partial quote includes AD&D. C p. 28 blends two
+# insurers and compares the 2006 renewal. Neither motion specifies a price.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276530&dbid=0#page=67"]
+document = "276530"
+bid_document = "276594"
+date = "2007-03-30"
+title = "Employee health benefits and accidental death and dismemberment insurance"
+lot_awards = [
+    {lot="Health benefits", name="Sun Life Financial"},
+    {lot="Accidental death and dismemberment", name="A/G/American Home"},
+]
+stage = "Proposal submissions"
+header = "Health benefit proposals, no standalone prices"
+hst_unspecified = true
+bids = [
+    {name="Cooperator's", lot="Health benefits"},
+    {name="Desjardins", lot="Health benefits"},
+    {name="Great West Life", lot="Health benefits"},
+    {name="Green Shield", lot="Health benefits"},
+    {name="Industrial Alliance", lot="Health benefits"},
+    {name="Manulife", lot="Health benefits"},
+    {name="Medavie Blue Cross", lot="Health benefits"},
+    {name="NexgenRx", lot="Health benefits"},
+    {name="Standard Life", lot="Health benefits"},
+    {name="Sun Life", status="compliant", lot="Health benefits"},
+    {name="Ace Ina", amount="$0.019", lot="Accidental death and dismemberment", header="Rate per $1,000 of benefit"},
+    {name="A/G American Home", amount="$0.018", status="compliant", lot="Accidental death and dismemberment", header="Rate per $1,000 of benefit"},
+    {name="Chubb Insurance", amount="$0.018", lot="Accidental death and dismemberment", header="Rate per $1,000 of benefit"},
+]
+
+# B88/07, pp. 540–541 and T p. 10. July 27 is the opening. Seeback and Trio supplied totals
+# without labour and material splits. Approval subject to conditions.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276645&dbid=0#page=540"]
+document = "276645"
+date = "2007-08-10"
+title = "5 Shoreham Drive head office, PVC membrane roof and metal flashing"
+award = ["GTA Roofing Systems Ltd.", "$293,300"]
+header = "Total cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Flynn Canada Ltd.", amount="$313,023"},
+    {name="GTA Roofing Systems Ltd.", amount="$293,300", status="compliant"},
+    {name="Nedlaw Roofing Limited", amount="$334,522"},
+    {name="Nortex Roofing Ltd.", amount="$294,000"},
+    {name="Seeback Roofing and Sheet Metal Limited", amount="$325,408"},
+    {name="Trio Roofing Systems Inc.", amount="$348,500"},
+]
+
+# B89/07, pp. 541–542 and T p. 10. Use all four totals including mobilization and
+# demobilization. The motion gives the estimated cost.
+[items.RSD07-22]
+document = "276645"
+date = "2007-08-10"
+title = "Coatsworth Cut channel maintenance dredging, Ashbridge’s Bay Park"
+award = ["The Ontario Construction Company Ltd.", "$222,950"]
+header = "Total contract value (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Ontario Construction Company", amount="$222,950", status="compliant"},
+    {name="Galcon Marine", amount="$281,225"},
+    {name="McNally Construction", amount="$343,500"},
+    {name="Dean Construction", amount="$599,535"},
+]
+
+# B108/07, p. 654 and T p. 13. Four bids from eight requests. The contract is awarded per tonne.
+# Nelson attached additional provisions with no stated disposition.
+[items.RSD07-24]
+document = "276645"
+date = "2007-09-07"
+title = "Guildwood Parkway shoreline regeneration phase 2, 4 to 6 tonne armour stone"
+lot_awards = [
+    {lot="Per tonne", name="Glenn Windrem Trucking", amount="$45.76"},
+]
+header = "Total unit cost (per tonne)"
+hst_unspecified = true
+bids = [
+    {name="Glenn Windrem Trucking", amount="$45.76", status="compliant"},
+    {name="J.C. Rock Ltd.", amount="$47.80"},
+    {name="Nelson Aggregate Co.", amount="$59.60"},
+    {name="Dufferin Aggregates", amount="$63.95"},
+]
+
+# A176/07, pp. 329–332. Five of nine invited firms bid. T p. 15 opened September 7. The
+# conditional award caps the negotiated base price, plus a separate ten percent allowance.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276530&dbid=0#page=330"]
+document = "276530"
+date = "2007-09-28"
+title = "Heart Lake Conservation Area outdoor aquatic playground"
+closed = "2007-09-06"
+award = ["Gateman-Milloy Inc.", "$1,100,000"]
+header = "Bid"
+hst_unspecified = true
+bids = [
+    {name="FERDOM CONSTRUCTION", amount="$1,563,615.50"},
+    {name="GATEMAN-MILLOY Inc.", amount="$1,409,933.07", status="compliant"},
+    {name="MELFER CONSTRUCTION LTD.", amount="$1,522,011.60"},
+    {name="MOPAL CONSTRUCTION LTD.", amount="$1,486,544.00"},
+    {name="PINE VALLEY ENT. INC.", amount="$1,553,281.60"},
+]
+
+# A250–251/07, pp. 399–400. First advertised October 22 and repeated October 23. Use the
+# reviewed prices for three bridges instead of T p. 17. The conditional award covers two bridges
+# after negotiation.
+[items.RSD07-39]
+document = "276530"
+date = "2007-11-30"
+title = "Edwards Gardens and Wilket Creek bridge construction and rehabilitation"
+posted = "2007-10-22"
+award = ["McPherson-Andrews Contracting Ltd.", "$411,108.50"]
+header = "Total for three bridges (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="McPherson-Andrews Contracting Ltd.", amount="$482,275.00", status="compliant"},
+    {name="Ganawa Company Ltd.", amount="$510,570.00"},
+    {name="A Plus General Contractor Corporation", amount="$544,258.00"},
+    {name="Bob Hendricksen Construction Ltd.", amount="$606,420.00"},
+    {name="HugoMark Construction Inc.", amount="$616,582.00"},
+]
+
+# A7/08, N pp. 24–25. B176/07, pp. 1127–1128 has two prices before taxes, three non-submissions
+# and a January 10 deadline. T p. 19 has different totals. 25031 is the designer’s project
+# number.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326015&dbid=0#page=24"]
+document = "326015"
+bid_document = "276645"
+date = "2008-02-29"
+title = "Sherwood Park trail improvements"
+closed = "2008-01-10"
+award = ["R&M CONSTRUCTION Ltd.", "$313,940.00"]
+header = "Price (not including taxes)"
+hst_unspecified = true
+bids = [
+    {name="Northgate Farms Ltd.", amount="$571,811.90"},
+    {name="R+M Construction Ltd.", amount="$313,940.00", status="compliant"},
+]
+
+# A8/08, N p. 25 and B177/07, pp. 1128–1129. Staff obtained pricing from multiple providers.
+# Only Sysco is named. The ceiling projects attendance at three centres.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=326015&dbid=0#page=25"]
+document = "326015"
+bid_document = "276645"
+date = "2008-02-29"
+title = "Food and kitchen supplies for Albion Hills, Claremont and Lake St. George field centres"
+award = ["Sysco Food Services", "$134,400"]
+stage = "Competitive submissions"
+header = "Named supplier meeting specifications, no bid price"
+hst_unspecified = true
+bids = [
+    {name="Sysco Food Services", status="compliant"},
+]
+
+# B13/07, pp. 108–110. Four invitations, two proposals. The one-year agreement sets a $125,400
+# ceiling. The following year’s sole source is separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276645&dbid=0#page=108"]
+document = "276645"
+date = "2007-03-02"
+title = "Monitoring and maintenance of TRCA’s regional stream gauge network"
+award = ["Ontario Hydrometric Services Limited", "$125,400"]
+stage = "Proposal submissions"
+header = "Bid price (excluding taxes)"
+hst_unspecified = true
+bids = [
+    {name="Ontario Hydrometric Services Limited", amount="$113,110"},
+    {name="Calder Engineering", amount="$58,716"},
+]
+
+# B127/07, pp. 795–796. Two received tenders from seven invitations. Preserve the figures
+# without currency symbols from the table.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276645&dbid=0#page=795"]
+document = "276645"
+date = "2007-10-12"
+title = "Electrical system upgrades at Indian Line Campground"
+award = ["Pro-Tek Electric Inc.", "$163,900"]
+header = "Cost (excluding GST)"
+hst_unspecified = true
+bids = [
+    {name="Pro-Tek Electric Inc.", amount="163,900.00", status="compliant"},
+    {name="Stable Technical Services Inc.", amount="168,600.00"},
+]
+
+# B171/07, p. 1114. The December 14 opening predates January approval. The quote table lists
+# Brimell Toyota. The motion names Brimell Motors Ltd.
+[items.FM2007-08]
+document = "276645"
+date = "2008-01-18"
+title = "Four new 2008 midsize pickup trucks"
+award = ["Brimell Motors Ltd.", "$125,116"]
+stage = "Quotation submissions"
+header = "Quote (plus GST & PST)"
+hst_unspecified = true
+bids = [
+    {name="Brimell Toyota", amount="$125,116.00", status="compliant"},
+    {name="Yonge Lawrence Toyota", amount="$127,252.00"},
+    {name="Richmond Hill Toyota", amount="$129,556.00"},
+    {name="Northwest Toyota", amount="$132,000.00"},
+    {name="Don Valley North Toyota", amount="$136,540.00"},
+]
+
+# B14/07, pp. 110–112 and C p. 143. Quotes sought in November 2006. The CAO approved the middle
+# quote on February 2. Preserve the table and decision names.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276645&dbid=0#page=112"]
+document = "276645"
+date = "2007-02-02"
+title = "Kortright Centre, manufacture and installation of wetland signs"
+award = ["Fontasy Sign and Display Inc.", "$16,500.00"]
+stage = "Quotation submissions"
+header = "Quote"
+hst_unspecified = true
+bids = [
+    {name="Fontasy Signs and Displays", amount="16,500.00"},
+    {name="Folia", amount="21,376.00"},
+    {name="Bullseye Marketing", amount="15,252.00"},
+]
+
+# B34/07, pp. 226–229 and C p. 143. The CAO-approved price includes PST. The register lists the
+# pre-tax figure. Leave the additional ten percent contingency separate.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276645&dbid=0#page=227"]
+document = "276645"
+date = "2007-03-28"
+title = "Restoration Services Centre, fabric storage building supply and installation"
+award = ["Cover-All Building Systems of Ontario", "$81,603.42"]
+stage = "Quotation submissions"
+header = "Quoted price (discount and PST included, GST extra)"
+hst_unspecified = true
+bids = [
+    {name="Cover-All Building Systems", amount="$81,603.42"},
+    {name="MegaDome/Les Industries Harnois", amount="$70,766.71"},
+]
+
+# B114/07, pp. 662–665 and A p. 468. CAO approval. Staff found that Doucette’s quote covered
+# additional repairs and flooring.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276645&dbid=0#page=664"]
+document = "276645"
+date = "2007-08-03"
+title = "Interior renovations at a Reesor Road rental property"
+award = ["B.W. Doucette", "$48,542.31"]
+stage = "Quotation submissions"
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="B.W. Doucette", amount="$48,542.31"},
+    {name="Mr. Odd Jobs", amount="$45,000.00"},
+    {name="Nova Decor Construction Ltd.", amount="$43,450.00"},
+]
+
+# B115/07, pp. 666–668 and A p. 468. The CAO approved the printer on August 30. The staff
+# comparison cites environmental certifications.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276645&dbid=0#page=667"]
+document = "276645"
+date = "2007-08-30"
+title = "Printing 3,000 copies of the 2007 Humber Watershed Report Card"
+award = ["Warren's Waterless Printing Inc.", "$17,963"]
+stage = "Quotation submissions"
+header = "Quote (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Warren's Waterless Printing", amount="$17,963"},
+    {name="Creative Path", amount="$17,449"},
+    {name="General Printers", amount="$17,100"},
+]
+
+# B129/07, pp. 798–801 and A p. 468. Two estimates for a 100-foot well. Staff disqualified Tom’s
+# Well Drilling for missing documents. The director approved a separate 20% contingency.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276645&dbid=0#page=800"]
+document = "276645"
+date = "2007-10-02"
+title = "New well at a Centreville Creek Road rental property, Caledon"
+award = ["Ontario Drilling", "$11,915.00"]
+stage = "Quotation submissions"
+header = "Approximate quotation (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Ontario Drilling", amount="$11,915.00"},
+    {name="Tom's Well Drilling", amount="$8,600.00", status="disqualified"},
+]
+
+# B178/07, pp. 1130–1132 and A9/08, N pp. 25–26. Both describe the lowest tender meeting
+# requirements. One proposal is documented. Keep the base fee separate from up to $27,000
+# disbursements and $104,645 sub-consultant fees.
+[items."https://laserfiche.trca.ca/WebLink/ElectronicFile.aspx?docid=276645&dbid=0#page=1130"]
+document = "276645"
+award_document = "326015"
+date = "2008-02-29"
+title = "Albion Hills Field Centre retrofit, detailed architectural redesign"
+lot_awards = [
+    {lot="Detailed redesign, base fee", name="Montgomery Sisam Architects Ltd.", amount="$215,193"},
+]
+stage = "Proposal submissions"
+header = "Proposed cost (plus applicable taxes)"
+hst_unspecified = true
+bids = [
+    {name="Montgomery Sisam Architects Ltd.", amount="$215,193", status="compliant", lot="Detailed redesign, base fee"},
+]

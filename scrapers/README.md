@@ -33,9 +33,14 @@ Set `TB_DATA_DIR` to store `bids.sqlite` and downloads somewhere other than `scr
 - `tb enrich-council [--virtual-display]` — Fetch TMMIS council items and PDFs for suspended firms.
 - `tb enrich-ariba-attachments [--capture|--ingest DIR|--reindex] [--headless|--virtual-display] [--document N]` — Capture or index open Ariba attachment zip bundles.
 - `tb enrich-agencies [--only BODY] [--fetch] [--scrape] [--virtual-display] [--portal] [--record]` — Capture agency board reports (`trca`, `zoo`, `ep`, `tpa`, `ttc_tmmis`, `tchc`, `tpl`, `tpsb`) and permitted bids&tenders portals.
+- `tb capture-bids-tenders --only {trca,toronto-zoo}` — Capture one permitted public listing grid and [verify the snapshot](../docs/agencies.md#verifying-a-bidstenders-snapshot) without running Board extraction.
+- `tb verify-bids-tenders MANIFEST [--database FILE]` — Check a saved snapshot offline, optionally comparing each listing to a saved database read-only.
+- `tb backfill-portal-metadata` — Fill missing buyer labels and result indicators from previously captured Bonfire and MERX responses, offline.
 - `tb capture-bonfire-listings [--only SLUG]` — Capture public Bonfire portal listings.
 - `tb capture-merx [--only SLUG] [--backfill] [--resume] [--details] ...` — Capture public MERX listings and award/bid-result tabs.
 - `tb capture-waterfront-awards [--limit N]` — Fetch and extract Waterfront Toronto monthly awards into `agency_award`.
+
+- `tb import-reviewed COLLECTION` — Check local evidence and apply reviewed records. See the [City review guide](../docs/research/issue-164-bid-coverage.md#rehearse-on-a-release-copy) for six City collections, source files and an audit. The [Waterfront guide](../docs/research/issue-385-waterfront.md) covers `tb import-reviewed waterfront` and its source files. See [CreateTO and Pan Am](../docs/agencies.md#createto-and-toronto-pan-am-sports-centre) for four more collections.
 
 ### LLM extraction
 - `tb extract --corpus CORPUS [--limit N] [--backfill] [--batch]` — Extract bids/awards from PDFs using Claude (`ANTHROPIC_API_KEY`). Single-document preview: `tb extract --dry-run <sha256>`.

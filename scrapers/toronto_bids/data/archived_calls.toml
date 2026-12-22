@@ -1,0 +1,102 @@
+# Original municipal notices, award lists, receipt tables and the later confirmation of BA51.1.
+# See docs/research/city-archived-calls.md for the scope and date discrepancies.
+
+[files."9117-19-7144.html"]
+url = "https://web.archive.org/web/20190615043732id_/https://wx.toronto.ca/inter/pmmd/calls.nsf/51cd9fe98e5ad4ec8525729e00504f29/4ed9eff6f04f24ab8525841500701059?OpenDocument"
+sha256 = "5e700ab14c38a3fd9349ee8afa24b02da54940df79ff909230f31d22bac344d5"
+
+[files."calls-20190825010451.html"]
+url = "https://web.archive.org/web/20190825010451id_/https://wx.toronto.ca/inter/pmmd/calls.nsf/professional?OpenView"
+sha256 = "9bab23ee13cfed7c4523973157c980a694760e14621339df2d6a43d96d295018"
+
+[files."calls-20190825014825.html"]
+url = "https://web.archive.org/web/20190825014825id_/https://wx.toronto.ca/inter/pmmd/calls.nsf/Addenda?OpenView"
+sha256 = "78540678a4be18a635721c081422e2dbffc51b12c57862d8b66770939ff8596e"
+
+[files."archive-award-20201206015126.html"]
+url = "https://web.archive.org/web/20201206015126id_/https://wx.toronto.ca/inter/pmmd/callawards.nsf/postedawards?OpenView&Start=1&ExpandView"
+sha256 = "ec2aea2100a5c8064e48d8c49b06f7b5012a3fbd8e5ddc905201c6b38aa03616"
+
+[files."posted_awards_aug2020.html"]
+url = "https://web.archive.org/web/20200812040946id_/https://wx.toronto.ca/inter/pmmd/callawards.nsf/posted+awards?OpenView&ExpandView"
+sha256 = "6fbeb00abd0caf4ca91f321b08ceb4b22a2243036c10ca19909473da23be44cc"
+
+[files."posted-20210919010614.html"]
+url = "https://web.archive.org/web/20210919010614id_/https://wx.toronto.ca/inter/pmmd/callawards.nsf/postedawards?OpenView"
+sha256 = "17d428907d1e5aae45a603dd125884915e503293674ae6099d49f8193093718f"
+
+[files."139048.pdf"]
+url = "https://www.toronto.ca/legdocs/mmis/2019/ba/bgrd/backgroundfile-139048.pdf"
+sha256 = "19e52a8ed613879a2f67fb524b5e53a81385143415ed3dc9d435501d1c8cd678"
+
+[files."140008.pdf"]
+url = "https://www.toronto.ca/legdocs/mmis/2019/ba/bgrd/backgroundfile-140008.pdf"
+sha256 = "970306dbcc660e365973ef6db76c3085bfc244bca2ebf2b717e1dbc285115f3d"
+
+[files."158541.pdf"]
+url = "https://www.toronto.ca/legdocs/mmis/2020/gl/bgrd/backgroundfile-158541.pdf"
+sha256 = "f5dbd65c353e0536d90a4b5af252f1dc770640e39b5787d155f2a009dc1ec685"
+
+[files."157365.pdf"]
+url = "https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-157365.pdf"
+sha256 = "5428e2816e0ced44932f2d3507ffa3dd8ed217a1a66570e7d34644d8b1ca4b95"
+
+[calls."2019.BA51.1"]
+report = "139048.pdf"
+title = "Award of Request for Proposal 9119-19-7187 to Century Group Inc. for Construction Management Services at the East Wing of Union Station, and Select Floors of City Hall (City Office Swing Space Project)"
+document_number = "9119197187"
+odata_id = "721cf157-7ccf-4188-8ac2-7306771832e4"
+rfx_type = "RFP"
+division = "Facilities Operations"
+issue_date = "2019-07-22"
+submission_deadline = "2019-09-16"
+supplier_name_raw = "Century Group Inc."
+award_amount = "17201652.63"
+award_date = "2020-03-12"
+bids = [
+    ["BDA Inc."],
+    ["Buttcon Limited"],
+    ["Century Group Inc."],
+    ["Michael Thomas Group Inc."],
+    ["Urbacon Buildings Group Inc."],
+]
+
+[calls."2019.BA55.3"]
+report = "140008.pdf"
+title = "Award of Request for Proposal Doc 1798262893 to CH2M Hill Canada Limited for Professional Services for Corrugated Metal Pipes Condition Assessment, Preliminary Design and Pilot Design Build"
+document_number = "9117197144"
+odata_id = "a8c07b26-81a6-40f9-a1c5-2cb8ba59800a"
+rfx_type = "RFP"
+division = "Toronto Water"
+issue_date = "2019-06-10"
+submission_deadline = "2019-08-02"
+supplier_name_raw = "CH2M HILL Canada Limited"
+award_amount = "9964217.42"
+award_date = "2020-04-22"
+panel_number = "1798262893"
+bids = [
+    ["CH2M HILL Canada Limited"],
+    ["exp Services Inc."],
+    ["M.E. Andrews and Associates Limited o/a Andrews.Engineer"],
+]
+
+[calls."2020.BA106.2"]
+report = "157365.pdf"
+title = "Award of Ariba Document Number 2537260626 to Staples Business Advantage Canada for the Supply and Delivery of Various Gloves for Purchasing and Materials Management (Stores)"
+document_number = "0106200151"
+odata_id = "4bf0d797-ff90-4995-93a9-b0c7fba82c32"
+rfx_type = "RFQ"
+division = "Purchasing & Materials Management"
+issue_date = "2020-08-25"
+submission_deadline = "2020-09-30"
+supplier_name_raw = "STAPLES BUSINESS ADVANTAGE CORPORATE EXPRESS CANADA INC"
+award_amount = "3964447.00"
+award_date = "2020-10-14"
+panel_number = "2537260626"
+price_header = "Bid Price (including 25% Miscellaneous Line, Prompt Payment Discount and H.S.T.)"
+bids = [
+    ["Staples Business Advantage Canada", "$843,796"],
+    ["Tenaquip", "$902,709"],
+    ["Canadian Bearings Ltd.", "$1,016,609.44"],
+    ["Insight safety and sports inc.", "$1,637,392 (incl. 2% prompt pmt)"],
+]

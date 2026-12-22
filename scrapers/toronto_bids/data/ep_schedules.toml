@@ -1,0 +1,1177 @@
+# Original Exhibition Place reports and minutes. Keys under files identify the
+# reports used below and the dates of the meetings whose minutes record approval.
+# Each file is [published URL, SHA-256]. Physical pages start at 1.
+#
+# A history number preserves the key of the already imported decision history.
+# An earlier selection is [history page, approval date if known, scope, recipient].
+# City checks identify possible overlaps, including conflicts. They are never links.
+# Bids are [printed bidder, explicit status, initial price, optional years in order].
+# Missing prices, projected expenses and percentage increases supply no dollar bids.
+
+[files]
+safety-2013 = [
+    "https://www.explace.on.ca/files/file/58beed0365fc0/Item-11-Engineering-Safety(1).pdf",
+    "770f17f2a12c49edeb33a77d9277a1154fd9dd0eff2eb9097bb9ff55b9b5cc99",
+]
+elevators = [
+    "https://www.explace.on.ca/files/file/58bedcac0525a/Item-7-CCE(1).pdf",
+    "f315de0721434a1b7e1c4084c5f8be51cbe18f9de0dc6fd06d4a91eb6d144973",
+]
+chemical = [
+    "https://www.explace.on.ca/files/file/58bedcab3185f/Item-8-HVAC(1).pdf",
+    "55b58218b40e623c734aa4c0d37a4cdb36b764b0e80495eb49d244c7a4e0c148",
+]
+fire-alarm = [
+    "https://www.explace.on.ca/files/file/58c6bda5e0272/Item-6-Fire-Alarm(2).pdf",
+    "f00b7a6e1df16ecc5302ff7e88b0637faa1d45feeb6e8f6ab526a194f42b6e69",
+]
+partitions = [
+    "https://www.explace.on.ca/files/file/58c6ba547ccfd/Item-8-Walls.pdf",
+    "b080637ea5b2e1435b76a1f0e26ab9cd2f1e7f1894154f810da092f80d59f83b",
+]
+automation = [
+    "https://www.explace.on.ca/files/file/58c6ba54b27c6/Item-9-Automation.pdf",
+    "c065d9c48467025b19e3e672216982dbb64fbc1fc814ae17367bb0b4049846f4",
+]
+parking = [
+    "https://www.explace.on.ca/files/file/58c6ba54ee42a/Item-10-Parking-Study.pdf",
+    "647e25362f3493420e79809add3cd9d77e8b21571f2f6da54c2126d98048ee2b",
+]
+housekeeping = [
+    "https://www.explace.on.ca/files/file/58c6ba57314dd/Item-19-Housekeeping.pdf",
+    "90973bb2ecf8f0e2cd9340a07ad6f666fae9e1c415788bbb3b538972ef0bbf28",
+]
+hvac = [
+    "https://www.explace.on.ca/files/file/58bdd52aae68f/Item-9-HVAC-Service-Agreement(1).pdf",
+    "57aec8bda27fc807d892654dedb98d76e9bc3962713625e9ba2449640de14551",
+]
+insulation = [
+    "https://www.explace.on.ca/files/file/58bdd52b246c4/Item-10-Thermal-Insulation-Services.pdf",
+    "e7fa5194c49e601bef470c53fd55e223a54b7f5dbf6ee20fce8151ad30b0eaa8",
+]
+pest-control = [
+    "https://www.explace.on.ca/files/file/58bdd52b8927c/Item-11-Pest-Control-Services.pdf",
+    "9e9eb402e00df73700edbd8e2dc03e8e3e54a9df1e467c7cf94a8a0befcbd349",
+]
+cctv = [
+    "https://www.explace.on.ca/files/file/58bdd52beebce/Item-12-CCTV-Service-Agreement.pdf",
+    "a1a6c3bf9469b393217034c623f3d89ffc2f20ff46ca0a27ba66cb26489aedab",
+]
+hardware = [
+    "https://www.explace.on.ca/files/file/58bdc1801b8c4/Item-10-Hardware-Supplier.pdf",
+    "c5188be776a37ac15bc41e0949a4eaccaeef0a5cf5a8f4f1c6df2fb4cb17732f",
+]
+janitorial = [
+    "https://www.explace.on.ca/files/file/58bd856846e47/Item-8-Janitorial-Products-Agreement.pdf",
+    "9b7fcc28ffe8459fb9a74fb085f184e4859349ba7dc4a869b336a1d76791e913",
+]
+uniforms = [
+    "https://www.explace.on.ca/files/file/58bd93d50bebb/Item-10-Uniform-Clothing-Supplier.pdf",
+    "e837cfbacb0d5b3075e003327e6344414ad6b15ee50853a7bb45565281c188b3",
+]
+watermain = [
+    "https://www.explace.on.ca/files/file/58d03e932c1ec/Item-11-Sewer-Watermain.pdf",
+    "6e81f34539738aa996a7e680ae44da53febf6ee15ae94c7ec56a5be0c58cb9d1",
+]
+sheet-metal = [
+    "https://www.explace.on.ca/files/file/58d03e93900d2/Item-12-Sheet-Metal(2).pdf",
+    "e4a9d88ef67b416e8f13ad29930da0fc4d8df0264db63f27c3f1e8d9d4388e95",
+]
+asphalt = [
+    "https://www.explace.on.ca/files/file/58d12c98dd121/Item-8-Asphalt-Services.pdf",
+    "9e4a74b82645ef787de40fe19bfb96f5c1312bcf5c2eae622a1bfa528c2e7303",
+]
+filters = [
+    "https://www.explace.on.ca/files/file/58d12c991c4ba/Item-9-HVAC-Filters.pdf",
+    "86d6106a70d83ef9c76a2da5fd35fe8919bdc4bf2e432d6be49aea0f3bab330e",
+]
+communications = [
+    "https://www.explace.on.ca/files/file/58d12c99514ab/Item-10-Mobile-Communications.pdf",
+    "783ebe19e76a47ac8030d60d5bd8e879f225b5ebe729d489582da2001fefeea8",
+]
+safety = [
+    "https://www.explace.on.ca/files/file/59147f1b0719a/EP3.15---Engineering-Safety-Review-Services.pdf",
+    "9df4a002b1f37b2f65b901c1497841224846d07a3ba49857f6027bf5c65be345",
+]
+locksmith = [
+    "https://www.toronto.ca/legdocs/mmis/2017/ep/bgrd/backgroundfile-105658.pdf",
+    "0cfc248eb8a758459f19c98b7aaef5cc21057d604336416f50f176eba6983d63",
+]
+sprinklers = [
+    "https://www.toronto.ca/legdocs/mmis/2017/ep/bgrd/backgroundfile-105661.pdf",
+    "533e3406d42fc397caabe7a7a1eb5bc9629798a339f7bcb0993dd7dd5a9b5c2f",
+]
+site-plan = [
+    "https://www.toronto.ca/legdocs/mmis/2018/ep/bgrd/backgroundfile-111591.pdf",
+    "d56dd6eea4c640b7c2e9c14451845bbcae1f8a225a93b141f5935d5b7744d58e",
+]
+patch-repairs = [
+    "https://www.toronto.ca/legdocs/mmis/2018/ep/bgrd/backgroundfile-121429.pdf",
+    "aba1d852748d05b8225f24e0ff789cb53305cc7529d1fa57be36d7e5d6d12920",
+]
+2013-10-25 = [
+    "https://www.explace.on.ca/files/file/58bed99d8be0b/Item-1-Mins(23).pdf",
+    "9177c9cfc69312f2f39c3d7dd83819c65e2fd9cb452030bd3a41eec7c8f72785",
+]
+2015-03-06 = [
+    "https://www.explace.on.ca/files/file/58c6ba52b1e9b/Item-2-Mins(8).pdf",
+    "23bc8519626906237554a0911fff2a83be0e7ba9bced9353abe8eea2d870e972",
+]
+2015-04-24 = [
+    "https://www.explace.on.ca/files/file/58c6b6eccd022/1-Minutes-April-24-15.pdf",
+    "b199ec28351a51976c52cf6012b217625156dc3c317cb088f26aca9dedf3a362",
+]
+2015-09-04 = [
+    "https://www.explace.on.ca/files/file/58bdc17bd6236/Item-1-Minutes-Sept-4-15.pdf",
+    "7b1d1f6e6afcc8c85b5c65da865bce10d38e15510dde01ac4828d8211296bead",
+]
+2015-10-23 = [
+    "https://www.explace.on.ca/files/file/58bd8562a51ea/Item-1-Minutes-Oct-23-15.pdf",
+    "cabeea22520b0c0b4b94d0786bee3d1425ca29736c99938ba88ad9113c673ca8",
+]
+2015-12-04 = [
+    "https://www.explace.on.ca/files/file/58d03fdb40ba1/Item-1-Minutes-Dec-4-15-Final-Jan-18.pdf",
+    "b800bde6cc599a12fade1eab42e4d8892aa7864a3dfe7890a9a6350dea004279",
+]
+2016-02-12 = [
+    "https://www.explace.on.ca/files/file/58d12c9703eae/Item-1-Minutes-Feb-12-16-Board-Minutes.pdf",
+    "d19c13bdcafd637c9362101b94b60f03d9647177fa55011992fcea7bd72511bc",
+]
+2016-03-24 = [
+    "https://www.explace.on.ca/files/file/58c6a7678fd7d/Item-1-Minutes-Mar-24-16-Board-Minutes(2).pdf",
+    "826f0fb2bfd57629321096e287c703f811901164cb81b152093e83231359d899",
+]
+2013-04-12 = [
+    "https://www.explace.on.ca/files/file/58bee63fafec7/Item-1-Minutes(3).pdf",
+    "44d860b5113416e24a8045bbcae115d14d5ee32c05eed3a83b198b7faa21e83d",
+]
+2013-05-24 = [
+    "https://www.explace.on.ca/files/file/58bee04ef0b7f/Item-1(a)-MinsMay24(1).pdf",
+    "4cf62c3e6950b8f733f8e94a495f127ff7786d09a39e2e762015cc294c382d9f",
+]
+
+# Capital works and original service contracts. The progress schedules
+# confirm awards and completion after conditional budget authorizations.
+signs-2008 = [
+    "https://www.explace.on.ca/files/file/5cf949a8a4c9b/Item-18---Agreement-for-Digital-Sign-and-Banner-Printing-and-Related-Sign-Services.pdf",
+    "89e3ceaa3519c0445394631e72f61187ed17f8efb38b00f3cdae759875e7189c",
+]
+signs-2010 = [
+    "https://www.explace.on.ca/files/file/58c6c16277a52/Item-25-Sign-Services.pdf",
+    "3d9ff106e6bab9dcea4a8661883fe63aea9167b52e40d8f2f0323cfb2ebbc336",
+]
+guards-2012 = [
+    "https://www.explace.on.ca/files/file/58bf00c68f7ac/Item-12-Guards(1).pdf",
+    "e4500925b14eaf6c8841910c3c4e53635b472a09814d55b8de1608226f689ecf",
+]
+washroom-design = [
+    "https://www.explace.on.ca/files/file/58bee040790f9/Item-9-DEC-Washrooms(2).pdf",
+    "a83ed954419a410d923df42b891cb43d4c6530a13ad1f1bc4c3472d95b71115a",
+]
+salon-108 = [
+    "https://www.explace.on.ca/files/file/58bee11c4175f/Item-8-Salon-108(1).pdf",
+    "f3916fb61507d3c5d7a7269a7c8c47554540428837016c564728606be749084d",
+]
+energy-design = [
+    "https://www.explace.on.ca/files/file/58bed1e31c913/Item-12-DES(1).pdf",
+    "6414d9e6221d2312909ab07616673c423e3285697ed2fa46590d5492ee6aa2a5",
+]
+washrooms-iii = [
+    "https://www.explace.on.ca/files/file/58bed1e049f1f/Item-9-DEC-Wash(1).pdf",
+    "3636615c5ecfe72e7fff018a38f695935b63dbbe1a417b2ac6f576265c6e8882",
+]
+guards-2014 = [
+    "https://www.explace.on.ca/files/file/58d1680f6dff9/Item-16-Security(1).pdf",
+    "f316423c2f133771cc3abcc8138c0e3f03e3e64b3cae7ea2d97155e4250c9000",
+]
+scrubber = [
+    "https://www.explace.on.ca/files/file/58d134452d595/Item-7(12).pdf",
+    "b3ff9619f7c65842b420d891a5d98e0b318e8b18c14fada554edcb399c8d042f",
+]
+energy-system = [
+    "https://www.explace.on.ca/files/file/58d134439994d/Item-3(12).pdf",
+    "45169e7ca466c7afb749dce06d5a145047a52fad18dbad207246ce9fba0aeced",
+]
+salons = [
+    "https://www.explace.on.ca/files/file/58d134480ac99/Item-15-Salon(1).pdf",
+    "b32d0527c72db55682d328ca282875eb03a811bfdc0ead67596cf4e3d7cc05f4",
+]
+paging = [
+    "https://www.explace.on.ca/files/file/58c9a6d62e8c1/Item-5-Paging(2).pdf",
+    "1166dbb1220875ea2841bc0255f082f5827170f02a386605c68772e364e663dc",
+]
+fire-replacement = [
+    "https://www.explace.on.ca/files/file/58c9a6d5c4480/Item-4-Fire(2).pdf",
+    "92ef6f2140c717deb7ac585e365d0392b43073557a5b6193b4e35e5786d1a8a1",
+]
+executive-roofs = [
+    "https://www.explace.on.ca/files/file/58c6f5278dce7/Item-8-QE(2).pdf",
+    "118129f1ec84cc62a59b454a4b9a17e03990d02c829565dda0e5ea231c8c7578",
+]
+signs-2014 = [
+    "https://www.explace.on.ca/files/file/58c6c486e2c8e/Item-14-Graphic-Supplier.pdf",
+    "9344a08d6c89c88e432cc57e2d51a61c278070b1d11532da294f310903146a66",
+]
+led-lighting = [
+    "https://www.explace.on.ca/files/file/58c6b6ed9ba5e/3-Tender-Report-LED-Lighting.pdf",
+    "d7aa5c0db001b7657aa5a7125f15cbcb03596bed6d9c3d8b8348ee5f9b3cfe8c",
+]
+general-services = [
+    "https://www.explace.on.ca/files/file/58d12c9840ccf/Item-5-Tender-GS-Renovations.pdf",
+    "0c5cfd736ba787d93a2aec38194e280e7ce912aa3037a4c6cde000739f33d648",
+]
+storm-water = [
+    "https://www.explace.on.ca/files/file/58c6a792ad614/Item-10-Storm-Water-Management-Study.pdf",
+    "2937fd9131188c9effe946cca3e695dc082fffa15b08f9d7430d1673c4d78e37",
+]
+voltage-study = [
+    "https://www.explace.on.ca/files/file/58b5f8f0a9714/Item-13-High-Voltage-Feasibility.pdf",
+    "3fa5a9cf8d343f33b6e1d390d20d58d5edf1b92aee165928211037191431a4ee",
+]
+chiller-2016 = [
+    "https://www.explace.on.ca/files/file/58b5f8f0b2e3c/Item-14-New-Chiller-Enercare.pdf",
+    "34ea4045ffdee4a4301a3462b4e1f5c33015cad88ca7aba46573be1bea4b9580",
+]
+salon-106 = [
+    "https://www.explace.on.ca/files/file/58c6bda61f3ff/Item-7-Salon-106(1).pdf",
+    "87698c977c73d1035656aa710cd7dfc950064a60078b93033af349b32d99a019",
+]
+capital-february-2015 = [
+    "https://www.explace.on.ca/files/file/58c6bda4d9794/Item-2-Capital-Att(2).pdf",
+    "5a2e4916eaf0189be73e4a92ddde4c3446bced1691a7883b5ab1f4ffbd9cea89",
+]
+capital-year-end-2015 = [
+    "https://www.explace.on.ca/files/file/58d03e8e1a0e8/Item-4-2015-Capital-ProgressAtt.pdf",
+    "60c5b9479cc83d6e00fedebf93dbcf47dd2abc7f81c31e449137b878e7540d29",
+]
+2008-12-12 = [
+    "https://www.explace.on.ca/files/file/58c6bff377f29/Item-1-BOG-Minutes-Dec-12-2008.pdf",
+    "c156ffe83396686719d9af2459a414197b603edca44c3d74c37192101a0c2449",
+]
+2010-11-25 = [
+    "https://www.explace.on.ca/files/file/58c7fa676242c/Item-3-Mins(5).pdf",
+    "eab1e582a327419e969b13d07ad26cef3b5c2dd310b90e1bf4764e56503d306c",
+]
+2012-12-19 = [
+    "https://www.explace.on.ca/files/file/58bef4761570e/Item-4-Mins(6).pdf",
+    "b4f46b53c5b29a30771b6c2885f7275be89e305e326b434091f5792e9865fbcd",
+]
+2013-07-05 = [
+    "https://www.explace.on.ca/files/file/58becc8742a17/Item-3-Mins(4).pdf",
+    "a60eb7141d58cfb3cc8a381b9d6f94ee10734f10c02a75241c0886cae3fecb64",
+]
+2013-09-06 = [
+    "https://www.explace.on.ca/files/file/58bedca790128/Item-1---Mins(1).pdf",
+    "bd3ef7b808df812cd1d543e1f05355ac7668b97a686759bf353cddb0ce4871d1",
+]
+2014-02-14 = [
+    "https://www.explace.on.ca/files/file/58d13441e63aa/Item-1-a(1).pdf",
+    "12891e471f86a35d939029c159800cd118d069600f60b395fa8ab3ecf8fe6366",
+]
+2014-04-11 = [
+    "https://www.explace.on.ca/files/file/58d01e2e7726a/Item-1-Mins(21).pdf",
+    "56bb8008bcdb8d81d438007b53f25016813777f0adb55b3411f6057e67077755",
+]
+2014-09-10 = [
+    "https://www.explace.on.ca/files/file/58c9a34f52f7f/Item-1-Mins(19).pdf",
+    "d4b2275ef7d2a0b62ebefcad7940ec5f4e786bdc7e55ab797237d5b060a7ea0b",
+]
+2014-12-01 = [
+    "https://www.explace.on.ca/files/file/58c6c47fa3540/Item-2-Mins(7).pdf",
+    "0f75f948ee8222d7afa18db2327cd7aa1775f64c8a4346e033adfba698649eba",
+]
+2015-02-06 = [
+    "https://www.explace.on.ca/files/file/58c6bda44e05c/Item-1-Mins(17).pdf",
+    "eeff043544efe6c686ce4eb6f6b181ccae69cf3c1d24d61b90959f83519ec9b1",
+]
+2015-05-22 = [
+    "https://www.explace.on.ca/files/file/58bdd527e5c2b/Item-1-BOG-Minutes-May-22-15.pdf",
+    "2e92ff72dedb18e9d6bd0d2a499886fd8ea339d6fc875c653a2065f14518762b",
+]
+2016-06-10 = [
+    "https://www.explace.on.ca/files/file/58c69eaa95d23/Item-1-Minutes-June-10-16.pdf",
+    "da31ed6eaec1085fa17071057b78ae8ad6f16c9975191a7d42f1ce9ecaa9c8de",
+]
+2016-09-30 = [
+    "https://www.explace.on.ca/files/file/58b608e17bafc/Item-1-Minutes-Sept-30-16(2).pdf",
+    "85d0716f808fbaf22bee0c2c1ef651ba4007641d097149476ec2e9e388a73d1a",
+]
+
+[calls.safety-2013]
+title = "Engineering safety review and assessment services"
+minutes = "2013-04-12"
+decision_page = 3
+winner = "2122654 Ontario Inc."
+issued = "2013-02-14"
+closed = "2013-03-08"
+earlier = [1, "2010-01-22", "Engineering safety review and assessment services", "Sypher & Associates Field Engineering"]
+bid_page = 2
+stage = "Evaluated annual quotation"
+header = "Projected annual hours"
+hst = "excluding"
+bids = [
+    ["2122654 Ontario Inc.", "compliant", "$47,500", "$48,500", "$49,500", "$50,500"],
+    ["Nadine Int’l Inc.", "not_stated", "$70,000", "$72,500", "$75,000", "$77,500"],
+]
+
+[calls.elevators]
+history = 133687
+minutes = "2013-10-25"
+decision_page = 2
+issued = "2013-08-27"
+closed = "2013-09-12"
+city_checks = ["6718133134"]
+earlier = [1, "2010-07-23", "Elevator and escalator maintenance", "Schindler Elevator Corporation"]
+bid_page = 2
+stage = "Annual quotation"
+header = "Annual cost"
+hst = "excluding"
+bids = [
+    ["CEE Elevator Services Ltd", "not_stated", "$271,564.12", "$282,426.68", "$293,723.75", "$305,472.70"],
+    ["Schindler Elevator Corp", "not_stated", "$283,912.00", "$292,429.36", "$310,202.24", "$310,238.31"],
+]
+
+[calls.chemical]
+title = "All-inclusive HVAC chemical treatment program"
+minutes = "2013-10-25"
+decision_page = 2
+issued = "2013-08-02"
+closed = "2013-08-22"
+city_checks = ["6604130129", "6604133124"]
+bid_page = 2
+stage = "Annual quotation"
+header = "Annual cost"
+hst = "excluding"
+bids = [
+    ["Rochester Midland", "not_stated", "$24,813.96", "$25,310.24", "$25,816.44", "$26,332.77"],
+    ["Dimco Water Solutions", "not_stated", "$80,701.20", "$82,315.22", "$83,961.53", "$85,640.76"],
+]
+
+[calls.fire-alarm]
+title = "Fire alarm system inspection, testing and maintenance repair services"
+minutes = "2015-03-06"
+decision_page = 2
+winner = "Siemens Canada Ltd."
+issued = "2014-12-22"
+closed = "2015-01-22"
+earlier = [1, "2011-03-04", "Fire alarm system inspection, testing, upgrades and maintenance", "Siemens Building Technologies Ltd"]
+bid_page = 2
+stage = "Original quotation"
+header = "Quotation"
+bids = [
+    ["Siemens Canada Ltd.", "not_stated", "$137,343.63"],
+]
+
+[calls.partitions]
+history = 124442
+minutes = "2015-04-24"
+decision_page = 2
+issued = "2015-01-11"
+closed = "2015-02-11"
+city_checks = ["6805150039"]
+bid_page = 2
+stage = "Evaluated bid"
+header = "Evaluated bid price"
+hst = "excluding"
+bids = [
+    ["Corflex Partitions Inc.", "compliant", "$60,400.00", "$62,212.00", "$64,078.36", "$66,000.71"],
+    ["Tri-S Industries Ltd.", "not_stated", "$69,200.00", "$71,276.00", "$73,414.28", "$75,616.71"],
+]
+
+[calls.automation]
+history = 131378
+minutes = "2015-04-24"
+decision_page = 2
+issued = "2015-02-25"
+closed = "2015-03-12"
+city_checks = ["4305155018"]
+earlier = [1, "", "Direct Energy Centre building automation maintenance (April 2011)", "JCLP"]
+bid_page = 2
+stage = "Evaluated bid"
+header = "Evaluated bid price"
+hst = "excluding"
+bids = [
+    ["Modern Niagara HVAC Services", "non_compliant", "$ 74,789.05", "$76,184.97", "$ 77,887.47", "$79,667.28"],
+    ["Johnson Controls L.P.", "not_stated", "$ 101,708.69", "$104,556.55", "$107,489.85", "$110,511.14"],
+]
+
+[calls.parking]
+history = 133691
+minutes = "2015-04-24"
+decision_page = 3
+issued = "2015-01-13"
+closed = "2015-02-09"
+bid_page = 2
+stage = "Proposals received"
+bids = [
+    ["ARUP Canada Inc.", "not_stated"],
+    ["BA Consulting Group Ltd.", "not_stated"],
+    ["HDR Corporation", "not_stated"],
+    ["MMM Group Ltd.", "not_stated"],
+    ["WSP Canada Inc.", "not_stated"],
+]
+
+[calls.housekeeping]
+history = 131329
+minutes = "2015-04-24"
+decision_page = 9
+issued = "2015-02-20"
+closed = "2015-03-16"
+bid_page = 2
+stage = "Evaluated bid"
+header = "Evaluated bid price"
+hst = "excluding"
+bids = [
+    ["Kleenway Services Inc.", "not_stated", "$669,930.00", "$669,930.00", "$690,027.90", "$710,728.74"],
+    ["Impact Cleaning Services Ltd.", "not_stated", "$759,442.40", "$774,631.25", "$790,123.87", "$805,926.35"],
+    ["Eco Living Cleaners Inc.", "not_stated", "$873,790.00", "$895,634.75", "$918,025.62", "$940,976.26"],
+]
+
+[calls.hvac]
+history = 131379
+minutes = "2015-09-04"
+decision_page = 13
+issued = "2015-03-30"
+closed = "2015-04-17"
+city_checks = ["4305155023"]
+earlier = [1, "2011-06-24", "HVAC contractor services and related works", "Direct Energy Business Services"]
+bid_page = 2
+stage = "One-year evaluated bid"
+header = "1 YEAR Extended Price"
+hst = "excluding"
+bids = [
+    ["Superior Air Systems", "not_stated", "$ 33,024.25"],
+    ["LCD Mechanical Inc.", "not_stated", "$ 37,064.00"],
+    ["Direct Energy Business Services Ltd.", "not_stated", "$ 42,318.50"],
+    ["Enercare Home & Commercial Services", "not_stated", "$ 42,940.00"],
+    ["Carmichael Engineering Ltd", "not_stated", "$ 44,310.13"],
+    ["Nortek Mechanical Services", "not_stated", "$ 47,403.50"],
+]
+
+[calls.insulation]
+history = 133688
+minutes = "2015-09-04"
+decision_page = 13
+issued = "2015-05-28"
+closed = "2015-06-12"
+city_checks = ["4305155036"]
+earlier = [2, "2011-08-05", "Mechanical thermal insulation repairs and installation", "Icon Insulation"]
+bid_page = 2
+stage = "Initial term evaluated bid"
+header = "Bid Price"
+hst = "excluding"
+bids = [
+    ["Furcon Environmental Inc.", "compliant", "$17,340.00"],
+    ["Icon Insulation Inc.", "not_stated", "$26,050.00"],
+]
+
+[calls.pest-control]
+history = 133689
+minutes = "2015-09-04"
+decision_page = 13
+issued = "2015-04-24"
+closed = "2015-05-20"
+earlier = [1, "2011-11-04", "Pest control services", "Steritech"]
+bid_page = 2
+stage = "Initial term evaluated bid"
+header = "Evaluated bid price based on all requirements"
+bids = [
+    ["The Steritech Group", "compliant", "$37,969"],
+    ["Pro PCO Services", "not_stated", "$39,804"],
+    ["Reliable Pest Control", "not_stated", "$54,040"],
+    ["Cannon Hygiene Canada Ltd.", "not_stated", "$54,338"],
+    ["Orkin Canada Corp.", "not_stated", "$74,820"],
+]
+
+[calls.cctv]
+history = 133755
+issued = "2015-05-01"
+closed = "2015-05-22"
+earlier = [1, "2011-08-05", "CCTV and security device services", "AC Technical Systems Ltd."]
+bid_page = 2
+stage = "One-year evaluated bid"
+header = "Bid Price"
+hst = "excluding"
+bids = [
+    ["AC Technical Systems Ltd.", "compliant", "$105,425"],
+    ["Johnson Controls L.P.", "not_stated", "$117,775"],
+    ["Delco Automation Inc.", "not_stated", "$117,065"],
+]
+
+[calls.hardware]
+history = 137211
+title = "Non-exclusive supply of hardware and building products"
+minutes = "2015-10-23"
+decision_page = 3
+issued = "2015-07-15"
+closed = "2015-07-30"
+earlier = [1, "2011-06-24", "Non-exclusive supply of hardware and building products", "RONA Inc."]
+bid_page = 2
+stage = "One-year evaluated bid"
+header = "1 YEAR Extended Price"
+hst = "excluding"
+bids = [
+    ["RONA Inc.", "compliant", "$ 18,334.77"],
+    ["1884614 Ontario Ltd. O/A Malvern Hardware", "not_stated", "$ 21,410.04"],
+]
+
+[calls.janitorial]
+history = 137212
+title = "Janitorial products"
+minutes = "2015-12-04"
+decision_page = 3
+issued = "2015-09-15"
+closed = "2015-10-06"
+city_checks = ["0201150135"]
+earlier = [1, "2011-05-13", "Non-exclusive supply of janitorial products", "Mister Chemical Ltd."]
+bid_page = 2
+stage = "One-year evaluated bid with payment discounts"
+header = "1 YEAR Extended Price"
+hst = "excluding"
+bids = [
+    ["Mister Chemical Ltd.", "compliant", "$ 297,643.91"],
+    ["Bunzl Canada", "not_stated", "$ 314,828.88"],
+]
+
+[calls.uniforms]
+history = 137213
+title = "Uniform clothing"
+minutes = "2015-12-04"
+decision_page = 3
+closed = "2015-10-26"
+bid_page = 2
+stage = "One-year evaluated bid"
+header = "Year 1 Extended Price"
+hst = "excluding"
+bids = [
+    ["Five Star Enterprise Ltd.", "compliant", "$42,379.35"],
+    ["FM Embroidery", "not_stated", "$55,769.99"],
+]
+
+[calls.watermain]
+title = "Sewer and watermain contractor services"
+minutes = "2016-02-12"
+decision_page = 4
+issued = "2015-11-10"
+closed = "2015-11-25"
+city_checks = ["5003155081", "5003185031"]
+bid_page = 2
+stage = "Initial quotation including payment discounts"
+header = "Date of award to December 31, 2016"
+hst = "including"
+bids = [
+    ["R. Galati Contracting Ltd.", "compliant", "$90,171.58"],
+    ["FDM Contracting Co. Ltd.", "not_stated", "$200,655.00"],
+    ["DIG-CON International Ltd.", "not_stated", "$214,415.00"],
+]
+
+[calls.sheet-metal]
+history = 147855
+minutes = "2016-02-12"
+decision_page = 4
+issued = "2015-12-02"
+closed = "2015-12-17"
+bid_page = 2
+stage = "Initial quotation including payment discounts"
+header = "February 1, 2016 to January 31, 2017"
+hst = "including"
+bids = [
+    ["De Courcy Steel Ltd.", "compliant", "$26,264.70"],
+    ["Servocraft Ltd.", "not_stated", "$28,630.00"],
+    ["Black & McDonald Ltd.", "not_stated", "$33,334.31"],
+]
+
+[calls.asphalt]
+title = "Asphalt contractor services"
+minutes = "2016-03-24"
+decision_page = 5
+issued = "2016-02-11"
+closed = "2016-02-26"
+city_checks = ["3905165025"]
+bid_page = 2
+stage = "Initial quotation"
+header = "June 1, 2016 to May 31, 2017"
+hst = "excluding"
+bids = [
+    ["Tony Battista Paving Inc.", "compliant", "$13,701.25"],
+    ["Four Seasons Site Development Ltd", "not_stated", "$16,480.00"],
+    ["Diamond Earthworks Corporation", "not_stated", "$18,069.00"],
+    ["Bond Paving & Construction Inc.", "not_stated", "$18,850.00"],
+    ["D & A Road Services", "not_stated", "$19,875.00"],
+    ["Vaughan Paving Ltd.", "not_stated", "$20,300.00"],
+    ["Mopal Construction Ltd.", "not_stated", "$23,625.00"],
+    ["Gazzola Paving Ltd.", "not_stated", "$32,010.00"],
+    ["Aqua Tech Solutions", "not_stated", "$47,530.00"],
+]
+
+[calls.filters]
+history = 147856
+minutes = "2016-03-24"
+decision_page = 3
+issued = "2016-01-18"
+closed = "2016-02-02"
+city_checks = ["4303160033"]
+bid_page = 2
+stage = "Annual quotation"
+header = "Annual Cost"
+bids = [
+    ["Dafco Filtration Group", "compliant", "$23,570.29"],
+    ["Tri-Dim Canada", "not_stated", "$24,613.23"],
+    ["AAF Canada Ltd", "not_stated", "$27,411.32"],
+    ["Camfil Canada Inc.", "not_stated", "$28,991.99"],
+    ["Delta M Incorporated", "not_stated", "$36,233.89"],
+]
+
+[calls.communications]
+history = 124443
+minutes = "2016-03-24"
+decision_page = 3
+issued = "2016-01-20"
+closed = "2016-02-25"
+city_checks = ["2105153195"]
+bid_page = 2
+stage = "Annual quotation"
+header = "Annual amount"
+bids = [
+    ["Mobile Business Communications Ltd.", "not_stated", "$ 9,750.00"],
+]
+
+[calls.safety]
+history = 165307
+item = "2017.EP3.15"
+rfq = "3907-17-5034"
+issued = "2017-04-21"
+closed = "2017-05-08"
+city_checks = ["3907175034"]
+bid_page = 2
+stage = "Quoted hourly rate"
+header = "Hourly rate"
+hst = "excluding"
+bids = [
+    ["2122654 Ontario Inc.", "compliant", "$103.00 per hour", "$105.00 per hour", "$107.00 per hour", "$109.00 per hour"],
+]
+
+[calls.locksmith]
+history = 165301
+item = "2017.EP5.18"
+rfq = "6321-17-0488"
+adopted = true
+issued = "2017-05-05"
+closed = "2017-05-24"
+city_checks = ["6321170488", "6321170173"]
+earlier = [2, "2013-05-24", "Supply and delivery of locksmith supplies", "BG Distribution"]
+earlier_minutes = ["2013-05-24", 2]
+bid_page = 2
+stage = "Projected requirements"
+header = "Evaluated price"
+hst = "excluding"
+bids = [
+    ["Hardware Agencies", "compliant", "$65,700.30", "$67,014.31", "$69,024.74", "$70,405.23"],
+    ["Benson Lock", "compliant", "$123,716.90", "$129,902.75", "$136,397.89", "$143,217.78"],
+]
+
+[calls.sprinklers]
+history = 165305
+item = "2017.EP5.19"
+rfq = "3808-17-0221"
+adopted = true
+amount = "$105,716.00"
+issued = "2017-04-24"
+closed = "2017-05-08"
+city_checks = ["3808170221"]
+bid_page = 2
+stage = "Original quotation including kitchen hoods"
+header = "Date of award to April 30, 2018"
+hst = "excluding"
+bids = [
+    ["Troy Life & Fire Safety Ltd.", "compliant", "$119,006.00", "$119,006.00", "$119,006.00"],
+    ["Classic Fire Protection Inc.", "not_stated", "$136,023.00", "$138,743.46", "$138,743.46"],
+    ["Harding Fire Protection Systems Co.", "not_stated", "$282,394.00", "$282,394.00", "$290,865.82"],
+]
+
+[calls.site-plan]
+history = 131392
+title = "Pedestrian connection site plan application"
+item = "2018.EP8.3"
+adopted = true
+amount = "$186,515.00"
+
+[calls.patch-repairs]
+history = 252590
+item = "2018.EP15.33"
+withhold_date = true
+issued = "2018-10-04"
+bid_page = 2
+stage = "Named low quotation"
+bids = [
+    ["Tony Battista Paving Inc.", "compliant"],
+]
+
+# Use the printed tender or contract number where available. An opening date
+# is only an overlap check. It does not establish the submission deadline.
+# Tables continue a page, split an evaluation stage or identify a separate lot.
+# A cancelled first round is [page, issue date, close date, scope].
+# For printing services, columns follow the listed years. The only "No Bid"
+# appears under 2010, after the same bidder submitted a 2009 quotation.
+
+[calls.signs-2008]
+title = "Digital sign and banner printing and related sign services"
+issued = "2008-10-23"
+closed = "2008-11-13"
+minutes = "2008-12-12"
+decision_page = 5
+winner = "PCL Graphics Ltd."
+years = ["2009", "2010"]
+bid_page = 2
+stage = "Annual lump sum based on projected quantities"
+bids = [
+    ["PCL Graphics Ltd.", "compliant", "$78,561.00", "$83,393.60"],
+    ["Prismaflex International", "not_stated", "$100,007.00", "$100,007.00"],
+    ["Grant Sign Imaging Inc.", "not_stated", "$103,080.00", "$109,267.60"],
+    ["Beyond Digital Imaging Inc.", "not_stated", "$103,898.00", "$103,898.00"],
+    ["MC Reproductions Inc.", "not_stated", "$105,756.70", "$107,915.00"],
+    ["Owl-Light Digital", "not_stated", "$131,771.00", "No Bid"],
+    ["Reprodux Ltd.", "not_stated", "$133,005.00", "$115,325.00"],
+    ["Astley Gilbert", "not_stated", "$149,929.00", "$149,929.00"],
+    ["MitoGraphics Inc.", "not_stated", "$162,888.14", "$176,105.60"],
+    ["Jones + Morris", "not_stated", "$173,065.20", "$178,084.80"],
+    ["North American Decal", "not_stated", "$211,993.80", "$211,993.80"],
+    ["Canadian Sign Systems", "not_stated", "$288,401.40", "$288,401.40"],
+]
+
+[calls.signs-2010]
+title = "Digital sign and banner printing and related sign services"
+issued = "2010-10-06"
+closed = "2010-10-21"
+minutes = "2010-11-25"
+decision_page = 4
+winner = "PCL Graphics Ltd."
+years = ["2011", "2012", "2013", "2014"]
+bid_page = 2
+stage = "Annual lump sum based on projected quantities"
+bids = [
+    ["PCL Graphics Ltd.", "compliant", "68,012", "72,093", "76,419", "80,240"],
+    ["KD Sign Systems", "not_stated", "95,340", "95,340", "100,107", "105,112"],
+    ["Paragon Industrial Photo Ltd", "not_stated", "104,870", "106,443", "108,039", "109,660"],
+    ["Best Displays & Graphics", "not_stated", "116,779", "122,617", "128,748", "135,186"],
+    ["3911781 Canada Ltd (Bungee Bonner)", "not_stated", "119,557", "125,535", "131,811", "138,402"],
+]
+
+[calls.guards-2012]
+title = "Event and special assignment security guard services"
+issued = "2012-11-09"
+closed = "2012-11-26"
+minutes = "2012-12-19"
+decision_page = 3
+city_checks = ["9101127260"]
+bid_page = 2
+stage = "First-year quotation"
+header = "February 1, 2013 to January 31, 2014"
+hst = "excluding"
+bids = [
+    ["Neptune Security Services Inc.", "compliant", "$56,600.00"],
+    ["Intelligarde International Inc.", "not_stated", "$62,719.50"],
+    ["Fedsec Corporation", "not_stated", "$66,772.00"],
+    ["Garda Canada Security Corporation", "not_stated", "$69,068.00"],
+    ["Reilly Security", "not_stated", "$77,704.00"],
+]
+
+[calls.washroom-design]
+title = "Prime consultant for washroom renovations at Direct Energy Centre – Phase I"
+decision_page = 2
+winner = "Stingray Architects Inc."
+amount = "$118,592.00"
+engaged = "2012-04-26"
+bid_page = 2
+stage = "Consultant proposal (only named firm of three)"
+bids = [
+    ["Stingray Architects", "not_stated"],
+]
+
+[calls.salon-108]
+title = "Salon 108 renovation at Direct Energy Centre"
+reference = "13-076-37612"
+issued = "2013-05-24"
+opened = "2013-06-17"
+minutes = "2013-07-05"
+decision_page = 2
+city_checks = ["1862013000"]
+bid_page = 2
+stage = "Tender submission"
+header = "Base Tender Price"
+hst = "excluding"
+bids = [
+    ["Brown Daniels Associates Ltd.", "not_stated", "$ 127,100.00"],
+    ["R-Chad General Contracting Inc.", "not_stated", "$ 140,500.00"],
+    ["R.O.M. Contracting Inc. (o/a Ross Clair Contractor)", "not_stated", "$ 146,609.00"],
+    ["Hart-Well Electric Company Ltd.", "not_stated", "$ 147,000.00"],
+    ["M. J. Dixon Construction Ltd.", "not_stated", "$ 159,000.00"],
+    ["Martinway Contracting Inc.", "not_stated", "$ 173,300.00"],
+]
+
+[calls.energy-design]
+title = "Professional design and technical support services for the district energy system"
+reference = "9117-13-7065"
+issued = "2013-06-27"
+closed = "2013-07-24"
+city_checks = ["9117137065"]
+bid_page = 2
+stage = "Shortlisted proposal"
+header = "Price"
+bids = [
+    ["FVB Energy Inc", "not_stated", "342,000"],
+    ["GENIVAR Inc", "not_stated", "243,000"],
+    ["Hidi Rae Consulting Engineers Inc.", "not_stated", "318,000"],
+]
+
+[calls.washrooms-iii]
+title = "Washroom renovations at Direct Energy Centre – Phase III"
+reference = "13-076-37613-B"
+issued = "2013-07-26"
+opened = "2013-08-14"
+minutes = "2013-09-06"
+decision_page = 2
+city_checks = ["2612013000"]
+bid_page = 2
+stage = "Tender submission"
+header = "Tender Price Received"
+hst = "excluding"
+bids = [
+    ["Brown Daniels Associates Inc.", "not_stated", "$580,700.00"],
+    ["Canada Construction Limited", "not_stated", "$722,722.00"],
+    ["Lisgar Construction Company", "not_stated", "$769,000.00"],
+    ["Martinway Contracting Ltd.", "not_stated", "$603,240.00"],
+    ["MN Dynamic Construction Ltd.", "not_stated", "$540,567.00"],
+    ["R-CHAD General Contracting Inc.", "not_stated", "$509,800.00"],
+]
+
+[calls.guards-2014]
+title = "Event and special assignment security guard services"
+issued = "2013-12-13"
+closed = "2014-01-14"
+minutes = "2014-02-14"
+decision_page = 4
+winner = "Reilly Security Services"
+bid_page = 2
+stage = "Proposal evaluated for cost"
+bids = [
+    ["1175469 Ont. Ltd. o/a Reilly Security", "not_stated"],
+    ["Northwest Protection Services Ltd.", "not_stated"],
+]
+
+[[calls.guards-2014.tables]]
+bid_page = 2
+stage = "Proposal below technical threshold"
+bids = [
+    ["Valguard Security Inc.", "not_stated"],
+    ["Star Security Inc.", "not_stated"],
+    ["1806034 Ont. Inc. o/a Risk Protection Group To", "not_stated"],
+    ["Federal Force Protection Agency (FFPA)", "not_stated"],
+    ["Intelliguard International Inc.", "not_stated"],
+    ["Iron Horse Security & Investigations", "not_stated"],
+]
+
+[calls.scrubber]
+title = "Supply and delivery of industrial power scrubber"
+issued = "2014-01-29"
+closed = "2014-02-19"
+minutes = "2014-04-11"
+decision_page = 3
+winner = "Tennant Sales & Service Company Canada"
+amount = "$154,436.43"
+bid_page = 2
+stage = "Sole quotation"
+header = "Firm price"
+hst = "excluding"
+bids = [
+    ["Tennant Sales & Service Company Canada", "not_stated", "$154,436.43"],
+]
+
+[calls.energy-system]
+title = "District energy system at Exhibition Place"
+reference = "13-090-39017"
+issued = "2014-02-24"
+opened = "2014-03-18"
+minutes = "2014-04-11"
+decision_page = 2
+city_checks = ["6620140000"]
+bid_page = 2
+stage = "Tender submission"
+header = "Tender Price Received"
+hst = "excluding"
+bids = [
+    ["Bird Mechanical Ltd.", "non_compliant", "$3,884,000.00"],
+    ["VR Mechanical Solutions Inc.", "not_stated", "$3,890,000.00"],
+    ["W.S. Nicholls Construction Inc.", "not_stated", "$4,087,320.00"],
+]
+
+[calls.salons]
+title = "Salon 110 and additional Salon 106 renovations at Direct Energy Centre"
+reference = "14-096-49615-1-AB"
+issued = "2014-02-24"
+opened = "2014-03-19"
+minutes = "2014-04-11"
+decision_page = 3
+city_checks = ["6220140000"]
+lot = "Salon 110"
+bid_page = 2
+stage = "Tender submission"
+header = "Tender Price Received"
+hst = "excluding"
+bids = [
+    ["Drown Daniels Associates Ltd", "not_stated", "$208,970.00"],
+    ["ROM Contracting Inc (Ross Clair)", "not_stated", "$218,560.82"],
+    ["Citycore Construction", "not_stated", "$265,000.00"],
+]
+
+[[calls.salons.tables]]
+bid_page = 2
+stage = "Tender returned unopened after missing mandatory visit"
+bids = [
+    ["R-Chad General Contracting Inc.", "non_compliant"],
+]
+
+[[calls.salons.tables]]
+lot = "Salon 106"
+file = "salon-106"
+minutes = "2015-03-06"
+decision_page = 2
+winner = "Brown Daniels Associates Ltd."
+amount = "$206,235.00"
+bid_page = 2
+stage = "Additional price (Appendix IV)"
+header = "Additional Tender Price Received for Salon 106"
+hst = "excluding"
+bids = [
+    ["Brown Daniels Associates Ltd.", "not_stated", "$206,235.00"],
+    ["ROM Contracting Inc. (Ross Clair)", "not_stated", "$234,000.82"],
+    ["Citycore Construction", "not_stated", "$280,540.00"],
+]
+
+[calls.paging]
+title = "Paging system retrofit in Coliseum Complex"
+reference = "232-2014"
+contract = "14-096-49615-3"
+issued = "2014-07-04"
+opened = "2014-08-13"
+minutes = "2014-09-10"
+decision_page = 4
+city_checks = ["2322014000"]
+bid_page = 2
+stage = "Tender submission"
+header = "Tender Price Received"
+hst = "excluding"
+bids = [
+    ["Barrie Communications Equipment Limited", "not_stated", "$345,228.00"],
+    ["Aatel Communications Inc.", "not_stated", "$460,242.13"],
+]
+
+[calls.fire-replacement]
+title = "Fire alarm replacement at Direct Energy Centre"
+reference = "233-2014"
+contract = "14-075-47508"
+issued = "2014-07-04"
+opened = "2014-08-13"
+minutes = "2014-09-10"
+decision_page = 4
+city_checks = ["2332014000"]
+bid_page = 2
+stage = "Tender submission"
+header = "Base Tender Price Received"
+hst = "excluding"
+bids = [
+    ["Smith and Long Limited", "not_stated", "$1,781,660.00"],
+]
+
+[[calls.fire-replacement.tables]]
+bid_page = 3
+stage = "Tender submission"
+header = "Base Tender Price Received"
+hst = "excluding"
+bids = [
+    ["Plan Group", "not_stated", "$1,830,891.00"],
+    ["Hart -Well Electrical Company Ltd", "not_stated", "$2,687,000.00"],
+    ["R- Chad General Contracting Inc.", "non_compliant", "$2,700,000.00"],
+    ["The State Group Inc.", "not_stated", "$3,025,418.52"],
+]
+
+[calls.executive-roofs]
+title = "Executive Offices roof replacement at Queen Elizabeth Building"
+reference = "310-2014"
+contract = "14-073-47310"
+issued = "2014-10-10"
+opened = "2014-11-10"
+minutes = "2014-12-01"
+decision_page = 2
+winner = "Triumph Aluminum and Sheet Metal Inc."
+amount = "$ 451,570.00"
+city_checks = ["3102014000"]
+lot = "Base roof work"
+bid_page = 2
+stage = "Tender submission"
+header = "Base Tender Price Received"
+hst = "excluding"
+bids = [
+    ["Triumph Aluminium and Sheet Metal Inc.", "not_stated", "$425,770.00"],
+    ["Trio Roofing Systems Inc.", "not_stated", "$486,552.00"],
+    ["Nortex Roofing Ltd", "not_stated", "$516,000.00"],
+    ["Solar Roofing and Sheet Metal Ltd", "not_stated", "$651,000.00"],
+    ["Aseal Roofing and Sheet Metal Ltd", "non_compliant", "$764,00.00"],
+]
+
+[[calls.executive-roofs.tables]]
+lot = "Additional roofs"
+bid_page = 2
+stage = "Additional price (Appendix IV)"
+header = "Additional Work Appendix IV"
+hst = "excluding"
+bids = [
+    ["Triumph Aluminium and Sheet Metal Inc.", "not_stated", "$25,800.00"],
+    ["Trio Roofing Systems Inc.", "not_stated", "$19,200.00"],
+    ["Nortex Roofing Ltd", "not_stated", "$38,000.00"],
+    ["Solar Roofing and Sheet Metal Ltd", "not_stated", "$55,500.00"],
+]
+
+[calls.signs-2014]
+title = "Digital sign and banner printing and related sign services (reissue)"
+issued = "2014-11-24"
+closed = "2014-12-08"
+minutes = "2015-02-06"
+decision_page = 3
+winner = "PNH Solutions Inc."
+cancelled = [2, "2014-10-01", "2014-10-16", "Digital sign and banner printing and related sign services (original)"]
+years = ["2015", "2016", "2017", "2018"]
+bid_page = 2
+stage = "Annual lump sum based on projected quantities"
+bids = [
+    ["PNH Solutions Inc.", "compliant", "59,592", "60,188", "60,790", "61,398"],
+    ["O/A Owl Lite Digital", "not_stated", "64,685", "65,979", "67,299", "68,644"],
+    ["The IDP Group", "not_stated", "67,385", "67,385", "67,385", "67,385"],
+    ["BizSigns", "not_stated", "69,628", "69,628", "69,628", "69,628"],
+    ["Beyond Digital Imaging Inc.", "not_stated", "68,154", "71,591", "75,140", "78,897"],
+    ["Imaged Advertising Creations Inc.", "not_stated", "68,000", "78,200", "93,840", "117,300"],
+    ["M.C. Reproductions Inc.", "not_stated", "89,225", "89,225", "89,225", "89,225"],
+    ["ARC Document Solutions", "not_stated", "156,930", "156,930", "156,930", "156,930"],
+    ["Spectra Advertising", "not_stated", "227,900", "232,458", "237,107", "241,849"],
+]
+
+[calls.led-lighting]
+title = "LED lighting at Direct Energy Centre"
+reference = "15-076-57615"
+issued = "2015-04-01"
+opened = "2015-05-05"
+minutes = "2015-05-22"
+decision_page = 2
+city_checks = ["1332015000"]
+bid_page = 2
+stage = "Tender submission"
+header = "Tender Price Received"
+hst = "excluding"
+bids = [
+    ["Robertson Bright Inc.", "not_stated", "$613,420.07"],
+    ["Smith and Long Limited", "not_stated", "$615,000.00"],
+    ["E. S. Fox Limited", "not_stated", "$661,834.00"],
+    ["The State Group Inc.", "not_stated", "$663,566.33"],
+    ["Platinum Electrical Contractors Inc.", "not_stated", "$686,847.94"],
+    ["Kudlak-Baird (1982) Limited", "not_stated", "$784,198.00"],
+    ["Zerem Electrical Services Limited", "not_stated", "$797,800.00"],
+]
+
+[calls.general-services]
+title = "General Services Building interior office renovations"
+reference = "16-091-69107"
+issued = "2016-02-22"
+opened = "2016-03-10"
+minutes = "2016-03-24"
+decision_page = 2
+city_checks = ["1012016000"]
+bid_page = 2
+stage = "Tender submission"
+header = "Tender Base Price Received"
+hst = "excluding"
+bids = [
+    ["ONIT Construction Inc.", "not_stated", "$274,932.00"],
+    ["Anacond Contracting", "not_stated", "$276,532.40"],
+    ["Index Construction", "not_stated", "$276,800.00"],
+    ["R-Chad General Contracting Inc.", "not_stated", "$278,000.00"],
+    ["MJK Construction Inc.", "not_stated", "$278,352.00"],
+    ["Torcom Construction Inc.", "not_stated", "$296,276.00"],
+    ["MJ Dixon Construction Ltd.", "not_stated", "$303,000.00"],
+    ["MN Dynamic", "not_stated", "$314, 191.20"],
+    ["Massive Devcon Corporation", "not_stated", "$320,780.50"],
+    ["Koler Construction", "not_stated", "$328,686.00"],
+    ["Canada Construction", "not_stated", "$329,869.00"],
+    ["Joe Pace & Sons Contracting", "not_stated", "$338,435.00"],
+    ["Brown Daniels Associates", "not_stated", "$339,707.00"],
+    ["COSAR GC.PM", "not_stated", "$367,000.00"],
+    ["Beta & Associates Inc.", "not_stated", "$409,000.00"],
+    ["Morosons Construction Ltd.", "not_stated", "$414,000.00"],
+]
+
+[calls.storm-water]
+title = "Storm water management feasibility study"
+issued = "2016-03-01"
+closed = "2016-04-01"
+minutes = "2016-06-10"
+decision_page = 8
+winner = "Aquafor Beech Ltd."
+amount = "$85,473.00"
+bid_page = 2
+stage = "Proposal"
+header = "Cost"
+bids = [
+    ["Parsons Inc.", "not_stated", "$ 63,346.50"],
+    ["The Municipal Infrastructure Group Ltd.", "not_stated", "$ 73,330.00"],
+    ["Aquafor Beech Ltd.", "not_stated", "$ 85,473.50"],
+    ["Accardi Schaeffers & Associates Ltd.", "not_stated", "$ 109,032.85"],
+    ["CIMA Canada Inc.", "not_stated", "$ 135,644.00"],
+]
+
+[[calls.storm-water.tables]]
+bid_page = 2
+stage = "Did not pass technical evaluation"
+bids = [
+    ["CF Crozier and Associates Inc.", "not_stated"],
+]
+
+[calls.voltage-study]
+title = "High voltage power distribution system and substation feasibility study"
+issued = "2016-07-27"
+closed = "2016-08-31"
+minutes = "2016-09-30"
+decision_page = 3
+winner = "METSCO Energy Solutions Inc."
+amount = "$35,450.00"
+bid_page = 2
+stage = "Proposal"
+bids = [
+    ["Moon Matz Ltd. Consulting Engineers", "not_stated"],
+    ["METSCO Energy Solutions Inc.", "not_stated"],
+    ["The SM Group Ontario Inc.", "not_stated"],
+    ["Costello Associates Inc.", "not_stated"],
+    ["M&E Engineering Ltd.", "not_stated"],
+    ["DPM Energy Inc.", "not_stated"],
+    ["EXP Services Inc.", "not_stated"],
+    ["Primary Power Design Inc.", "not_stated"],
+]
+
+[calls.chiller-2016]
+title = "New chiller installation at Enercare Centre"
+reference = "169-2016"
+contract = "16-076-67606"
+issued = "2016-07-21"
+opened = "2016-08-22"
+minutes = "2016-09-30"
+decision_page = 4
+winner = "Bird Mechanical Ltd."
+amount = "$2,199,789.00"
+city_checks = ["1692016000"]
+bid_page = 2
+stage = "Tender submission"
+header = "Tender Price Received"
+hst = "excluding"
+bids = [
+    ["Bird Mechanical Ltd.", "not_stated", "2,199,789.00"],
+    ["W.S. Nicholls Construction Inc.", "not_stated", "2,394,400.00"],
+    ["Superior Boiler Works & Welding Ltd.", "not_stated", "2,521,375.00"],
+]

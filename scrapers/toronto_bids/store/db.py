@@ -3,6 +3,7 @@ from contextlib import closing
 from dataclasses import fields
 from importlib import resources
 
+from toronto_bids.amount import parse_agency_amount
 from toronto_bids.models import (
     AgencyAward,
     AgencyBid,
@@ -53,9 +54,9 @@ _TABLES = {
     AgencySolicitation: ("agency_solicitation", ["buyer_id", "native_ref"]),
     AgencyAward: (
         "agency_award",
-        ["buyer_id", "native_ref", "supplier_name_raw", "award_amount", "source"],
+        ["buyer_id", "native_ref", "supplier_name_raw", "award_amount", "source", "lot"],
     ),
-    AgencyBid: ("agency_bid", ["buyer_id", "native_ref", "bidder_name_raw", "source"]),
+    AgencyBid: ("agency_bid", ["buyer_id", "native_ref", "bidder_name_raw", "source", "lot"]),
 }
 
 # Expression-index conflict targets; must match the COALESCE unique indexes in schema.sql.
@@ -65,12 +66,19 @@ _CONFLICT_TARGETS = {
     "bid": "COALESCE(reference, ''), COALESCE(document_number, ''), bidder_name_raw, "
     "COALESCE(bid_price, ''), source",
     "agency_award": "buyer_id, native_ref, COALESCE(supplier_name_raw, ''), "
-    "COALESCE(award_amount, ''), source",
+    "COALESCE(award_amount, ''), source, COALESCE(lot, '')",
+    "agency_bid": "buyer_id, native_ref, bidder_name_raw, source, COALESCE(lot, '')",
 }
 
 # Permanent HTTP status codes recorded on background_pdf.http_status so dead PDFs
 # are logged as warnings rather than retried indefinitely or treated as nightly failures.
 PERMANENT_HTTP_STATUSES = frozenset({404, 410})
+# A dead URL with no bytes will never acquire an extraction. Keep pending
+# replacements protected, including transient failures with no digest yet.
+RETRYABLE_PDF = (
+    "(sha256 IS NOT NULL OR http_status IS NULL OR http_status NOT IN "
+    f"({','.join(map(str, sorted(PERMANENT_HTTP_STATUSES)))}))"
+)
 
 
 # Published table set shared by export and counts().
@@ -137,7 +145,25 @@ def init_db(conn) -> None:
     _rebuild_award_for_line_key(conn, schema)
     _upgrade_bid_table(conn, schema)
     _rebuild_ariba_attachment_for_path(conn, schema)
+    _backfill_agency_amounts(conn)
     conn.commit()
+
+
+def _backfill_agency_amounts(conn) -> None:
+    """Reviewed imports compare entire rows, including derived numbers. Preserve first/last seen."""
+    for table, column in (("agency_award", "award_amount"), ("agency_bid", "bid_price")):
+        updates = []
+        for row_id, raw in conn.execute(
+            f"SELECT id, {column} FROM {table} WHERE {column}_numeric IS NULL AND {column} IS NOT NULL"
+        ):
+            value = parse_agency_amount(raw, bid=table == "agency_bid")
+            if value is not None:
+                updates.append((value, row_id, raw))
+        if updates:
+            conn.executemany(
+                f"UPDATE {table} SET {column}_numeric=? WHERE id=? AND {column}=? AND {column}_numeric IS NULL",
+                updates,
+            )
 
 
 def _retire_legacy_schema(conn, schema: str) -> None:
@@ -174,7 +200,10 @@ def _retire_legacy_schema(conn, schema: str) -> None:
                 fk[2] in retired_set
                 for fk in conn.execute(f"PRAGMA foreign_key_list({table})")
             )
-            if (have_cols - want_cols) or retired_fk:
+            # The old bidder UNIQUE constraint remains in force after ADD COLUMN.
+            # Rebuild both tables before creating indexes that reference lot.
+            old_lot_key = table in ("agency_bid", "agency_award") and "lot" not in have_cols
+            if (have_cols - want_cols) or retired_fk or old_lot_key:
                 to_rebuild.append(table)
 
         if not to_drop and not to_rebuild:
@@ -338,14 +367,25 @@ def _add_missing_columns(conn, schema: str) -> None:
         ref.close()
 
 
+def _merged_column(table, column, overwrite):
+    first, second = ("excluded", table) if overwrite else (table, "excluded")
+    if table == "agency_bid" and column == "bid_price_numeric":
+        # A non-numeric price such as “No Bid” must also clear the corresponding number.
+        return (f"CASE WHEN {first}.bid_price IS NOT NULL THEN {first}.bid_price_numeric "
+                f"ELSE {second}.bid_price_numeric END")
+    if table == "agency_award" and column in ("award_date", "report_url", "staff_report_url", "value_confidential"):
+        # A reviewed staff/decision pair is a single attribution, including any
+        # unknown approval date. An ordinary recap cannot fill its blanks.
+        return (f"CASE WHEN {first}.staff_report_url IS NOT NULL THEN {first}.{column} "
+                f"WHEN {second}.staff_report_url IS NOT NULL THEN {second}.{column} "
+                f"ELSE COALESCE({first}.{column}, {second}.{column}) END")
+    return f"COALESCE({first}.{column}, {second}.{column})"
+
+
 def _upsert_keyed(conn, table, cols, values, key_cols, overwrite: bool) -> None:
     placeholders = ", ".join("?" for _ in cols)
     non_key = [c for c in cols if c not in key_cols]
-    sets = {}
-    for column in non_key:
-        existing, incoming = f"{table}.{column}", f"excluded.{column}"
-        first, fallback = (incoming, existing) if overwrite else (existing, incoming)
-        sets[column] = f"COALESCE({first}, {fallback})"
+    sets = {column: _merged_column(table, column, overwrite) for column in non_key}
     if table == "solicitation" and not overwrite:
         ckan_award = """
             solicitation.source = 'ckan_open' AND solicitation.status = 'Open'
@@ -387,6 +427,20 @@ def _upsert_keyed(conn, table, cols, values, key_cols, overwrite: bool) -> None:
     conn.execute(sql, values)
 
 
+def check_distinct_keys(table, rows) -> None:
+    """Require one reviewed row per upsert key, including nullable text normalized by the unique indexes."""
+    seen = set()
+    for row in rows:
+        name, columns = _TABLES[type(row)]
+        if name != table:
+            raise ValueError(f"Expected a {table} record, got {name}")
+        values = (getattr(row, column) for column in columns)
+        key = tuple("" if value is None else value for value in values)
+        if key in seen:
+            raise ValueError(f"Duplicate reviewed key in {table}: {key!r}")
+        seen.add(key)
+
+
 def upsert_row(conn, row, *, overwrite: bool) -> None:
     table, key_cols, cols, values = _row_values(row)
     _upsert_keyed(conn, table, cols, values, key_cols, overwrite)
@@ -414,24 +468,26 @@ def _rebuild_upsert(conn, row) -> None:
     """Upsert one row for rebuild_rows and record its id in _TOUCHED.
 
     First touch replaces non-key columns verbatim (including NULL); later touches in the same
-    run merge with COALESCE(excluded, existing). Preserves id and first_seen.
+    run merge like an overwrite upsert. Preserves id and first_seen.
     """
     table, key_cols, cols, values = _row_values(row)
     non_key = [c for c in cols if c not in key_cols]
     seen = f"{table}.id IN (SELECT id FROM {_TOUCHED})"
     sets = ", ".join(
-        f"{c} = CASE WHEN {seen} THEN COALESCE(excluded.{c}, {table}.{c}) "
+        f"{c} = CASE WHEN {seen} THEN {_merged_column(table, c, True)} "
         f"ELSE excluded.{c} END"
         for c in non_key
     )
     conflict = _CONFLICT_TARGETS.get(table) or ", ".join(key_cols)
-    (row_id,) = conn.execute(
+    result = conn.execute(
         f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({', '.join('?' for _ in cols)}) "
         f"ON CONFLICT ({conflict}) DO UPDATE SET {sets}, last_seen = datetime('now') "
+        f"WHERE NOT EXISTS (SELECT 1 FROM {_TOUCHED} WHERE id={table}.id AND protected) "
         f"RETURNING id",
         values,
-    ).fetchall()[0]
-    conn.execute(f"INSERT OR IGNORE INTO {_TOUCHED} (id) VALUES (?)", (row_id,))
+    ).fetchone()
+    if result is not None:
+        conn.execute(f"INSERT OR IGNORE INTO {_TOUCHED} (id) VALUES (?)", (result[0],))
 
 
 def rebuild_rows(conn, rows, *, scope: str, params=()) -> int:
@@ -443,9 +499,16 @@ def rebuild_rows(conn, rows, *, scope: str, params=()) -> int:
     if len(tables) != 1:
         raise ValueError(f"rebuild_rows needs rows of exactly one table, got {tables}")
     (table,) = tables
-    conn.execute("CREATE TEMP TABLE IF NOT EXISTS _rebuild_touched (id INTEGER PRIMARY KEY)")
+    conn.execute(f"CREATE TEMP TABLE IF NOT EXISTS {_TOUCHED} "
+                 "(id INTEGER PRIMARY KEY, protected INTEGER NOT NULL DEFAULT 0)")
     conn.execute(f"DELETE FROM {_TOUCHED}")
     try:
+        # A pending source may share a unique key with a second report. Protect
+        # out-of-scope facts at update time too, using the scope before any writes.
+        conn.execute(
+            f"INSERT INTO {_TOUCHED} (id, protected) SELECT id, 1 FROM {table} WHERE ({scope}) IS NOT TRUE",
+            tuple(params),
+        )
         for r in rows:
             _rebuild_upsert(conn, r)
         return conn.execute(

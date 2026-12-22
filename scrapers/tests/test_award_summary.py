@@ -4,11 +4,90 @@ Parser tests were removed in #205 (LLM extraction replaces per-source parsers).
 These test the download/indexing infrastructure that remains.
 """
 
+import json
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from toronto_bids.sources.award_summary import award_summary_files, fetch_awarded_records
+from toronto_bids.extract import EXTRACTOR_VERSION, UNNAMED_BIDDER
+from toronto_bids.extraction import backfill_from_extraction
+from toronto_bids.linking.supplier import build_supplier_dimension
+from toronto_bids.sources.award_summary import award_summary_files, fetch_awarded_records, review_unnamed_bids
+from toronto_bids.store import db
+
+
+def test_repeated_invitation_ordinals_across_lots_do_not_collapse_into_one_bid():
+    contracts = [{"bids": [{"supplier_name": f"Unnamed invited supplier {n}", "amount_raw": "$50"}]}
+                 for n in (1, 2)]
+    review_unnamed_bids({"document_number": "other"}, contracts)
+    assert [c["bids"][0]["supplier_name"] for c in contracts] == [
+        "Unnamed invited supplier 1", "Unnamed invited supplier 2",
+    ]
+
+
+def test_priced_row_description_is_a_placeholder_but_separate_ordinals_are_preserved():
+    row = {
+        "document_number": "5802358727",
+        "url": "https://secure.toronto.ca/c3api_upload/retrieve/pmmd_solicitations/hu9OosqEOlRClP0ZtmBteA",
+        "sha256": "d900c69d02dc26ef01e57469373a34751353bdafa9bd7f847e8db3cf721f4e07",
+    }
+    label = "Unknown (row 6 supplier name not shown)"
+    bid = {"supplier_name": label, "amount_raw": "$5,179,037.27"}
+    bids = [{"supplier_name": f"Bidder {i}"} for i in range(7)]
+    bids[5] = bid
+    contracts = [{"declared_submissions": 7, "bids": bids}]
+    review_unnamed_bids(dict(row, sha256="changed"), contracts)
+    assert bid["supplier_name"] == label
+    bids[0]["supplier_name"] = "Unnamed invited supplier 1"
+    review_unnamed_bids(row, contracts)
+    assert bids[0]["supplier_name"] == "Unnamed invited supplier 1"
+    assert bid == {"supplier_name": UNNAMED_BIDDER, "amount_raw": "$5,179,037.27"}
+
+
+@pytest.mark.parametrize("doc,upload,sha,prices,names,expected,status", [
+    ("5634455529", "L_-F9nonWcH2w_3zQBSXcg", "57432f6c2cb4062e0e5e0d00263a3fbc6ed387896b76c03f8cb238ee346f77f6",
+     ["$3,899,759.50", "$4,657,588.25", "$4,955,837.13", "$4,170,201.92", "$3,300,168.00"],
+     ["7850891 Canada Inc.o/a Egnatia Paving", "Joe Pace and Sons Contracting Inc.",
+      "Civicon Corporation", "Kingsgate Restoration Inc.", "Martinway Contracting Ltd."],
+     5283340, "non_compliant"),
+    ("5796093805", "dIk6BF9K-5zcw2DF-SM9UQ", "140046694e618799b480ae35a0cd6b538055f1aa06da335e5ac6b0f9018318b6",
+     ["$941,500.00", "$1,022,000.00", "$1,283,625.00", "$1,557,500.00", "$1,575,000.00"],
+     ["ACHIEVA HEALTH", "Novo Healthnet Limited",
+      "LIFEMARK HEALTH CORP.", "Augury Healthcare Inc.", "EMPOWER PEOPLE TALENT INC."],
+     1618575, "not_stated"),
+])
+def test_reviewed_blank_supplier_cells_survive_replay_without_inventing_a_supplier(
+    conn, doc, upload, sha, prices, names, expected, status,
+):
+    url = "https://secure.toronto.ca/c3api_upload/retrieve/pmmd_solicitations/" + upload
+    bids = [{"supplier_name": name, "amount_raw": price} for name, price in zip(names, prices)]
+    result = {"contracts": [{"declared_submissions": 6, "bids": bids}]}
+    raw = json.dumps(result)
+    conn.execute("INSERT INTO background_pdf(url,kind,document_number,sha256) VALUES (?,'award_summary',?,?)",
+                 (url, doc, sha))
+    db.mark_extracted(conn, sha, EXTRACTOR_VERSION, raw)
+    for _ in range(2):
+        backfill_from_extraction(conn, "award_summary")
+        build_supplier_dimension(conn)
+        assert conn.execute("SELECT count(*) FROM bid").fetchone()[0] == 6
+        row = conn.execute("SELECT bid_price_numeric, hst_basis, status, supplier_id FROM bid WHERE bidder_name_raw=?",
+                           (UNNAMED_BIDDER,)).fetchone()
+        assert tuple(row) == (expected, "excluding", status, None)
+        assert db.get_extraction(conn, sha, EXTRACTOR_VERSION) == raw
+
+    # Neither an unrelated gap nor a later complete extraction takes the correction.
+    bids[-1]["supplier_name"] = "Newly identified"
+    db.mark_extracted(conn, sha, EXTRACTOR_VERSION, json.dumps(result))
+    assert backfill_from_extraction(conn, "award_summary")["bids_written"] == 5
+    bids[-1]["supplier_name"] = names[-1]
+    bids[-1]["amount_raw"] = "$1"
+    db.mark_extracted(conn, sha, EXTRACTOR_VERSION, json.dumps(result))
+    assert backfill_from_extraction(conn, "award_summary")["bids_written"] == 5
+    bids[-1]["amount_raw"] = prices[-1]
+    bids.append({"supplier_name": "Newly identified"})
+    db.mark_extracted(conn, sha, EXTRACTOR_VERSION, json.dumps(result))
+    assert backfill_from_extraction(conn, "award_summary")["bids_written"] == 6
+    assert not conn.execute("SELECT 1 FROM bid WHERE bidder_name_raw=?", (UNNAMED_BIDDER,)).fetchone()
 
 
 def test_finds_the_award_summary_form_on_a_record():

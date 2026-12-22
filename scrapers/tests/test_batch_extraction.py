@@ -161,6 +161,11 @@ def test_reordered_results_import_only_complete_document_and_charge_half(setup, 
     assert conn.execute('SELECT COUNT(*) FROM extraction_cache').fetchone()[0] == 1
     assert charges(queue) == [(2000, 'reported'), (2000, 'reported')]
     assert queue.collect(conn)['cached'] == 0
+    conn.execute("DELETE FROM extraction_cache")
+    conn.commit()
+    assert queue.collect(conn)['cached'] == 1
+    assert json.loads(db.get_extraction(conn, 'whole-pdf', EXTRACTOR_VERSION)) == cached
+    assert charges(queue) == [(2000, 'reported'), (2000, 'reported')]
     assert len(api.posts) == 1
 
 
@@ -542,6 +547,169 @@ def test_refresh_derives_exports_then_waits_for_publication_ack(ready, conn):
     assert exports == ['export'] and len(api.posts) == 1
 
 
+@pytest.mark.parametrize("kind", ["award_summary", "committee_award"])
+def test_refresh_defers_superseded_city_prices_until_related_reports_are_complete(ready, conn, kind):
+    queue, api, path = ready
+    document = "1234567890"
+    # Committee schedules can cover another contract number than the parent PDF.
+    related = "2222222222" if kind == "committee_award" else document
+    conn.execute("UPDATE background_pdf SET kind=?, document_number=? WHERE sha256='pdf-sha'", (kind, document))
+    conn.execute("INSERT INTO background_pdf(url,kind,sha256,document_number) VALUES('other',?,'pending',?)",
+                 (kind, related))
+    conn.execute("INSERT INTO bid(document_number,bidder_name_raw,bid_price,source) VALUES(?,'Supplier','$90',?)",
+                 (document, kind))
+    conn.commit()
+    exports = []
+
+    def export():
+        exports.append([r[0] for r in conn.execute("SELECT bid_price FROM bid")])
+
+    for _ in range(2):
+        result = refresh(queue, conn, export=export, manifest_path=path)
+        assert [r[0] for r in conn.execute("SELECT bid_price FROM bid")] == ["$90"]
+        assert not result["ready_documents"] and not result["ignored_documents"] and not result["errors"]
+        assert not exports and not path.exists()
+        assert queue.status()["documents"] == {"cached": 1}
+
+    db.mark_extracted(conn, "pending", EXTRACTOR_VERSION, '{"contracts":[]}')
+    result = refresh(queue, conn, export=export, manifest_path=path)
+    assert result["ready_documents"] == json.loads(path.read_text())["documents"]
+    assert exports == [["$100"]] and not result["errors"]
+    queue.acknowledge(result["ready_documents"])
+    assert len(api.posts) == 1
+
+
+def test_refresh_applies_city_prices_while_an_unrelated_summary_is_pending(ready, conn):
+    queue, _, path = ready
+    conn.execute("UPDATE background_pdf SET kind='award_summary', document_number='1234567890'")
+    conn.execute("INSERT INTO background_pdf(url,kind,sha256,document_number) "
+                 "VALUES('other','award_summary','pending','2222222222')")
+    conn.execute("INSERT INTO bid(document_number,bidder_name_raw,bid_price,source) "
+                 "VALUES('2222222222','Other','$90','award_summary')")
+    conn.commit()
+    result = refresh(queue, conn, export=lambda: None, manifest_path=path)
+    assert result["ready_documents"] == json.loads(path.read_text())["documents"]
+    assert not result["errors"]
+    assert [r[0] for r in conn.execute("SELECT bid_price FROM bid ORDER BY document_number")] == ["$100", "$90"]
+
+
+def test_refresh_cannot_acknowledge_a_deferred_parking_report(ready, conn):
+    queue, api, path = ready
+    base = "https://www.toronto.ca/legdocs/mmis/2023/pa/bgrd/backgroundfile-"
+    summary, memo = base + "235749.pdf", base + "235750.pdf"
+    conn.execute("UPDATE background_pdf SET url=? WHERE sha256='pdf-sha'", (summary,))
+    conn.execute("INSERT INTO background_pdf(url,kind,sha256) VALUES(?,'agency_board','pending')", (memo,))
+    conn.execute(
+        """INSERT INTO agency_award(buyer_id,native_ref,supplier_name_raw,award_amount,source,report_url)
+           SELECT id,'EP01-2026','Supplier','$90','tpa_board',? FROM buyer WHERE slug='toronto-parking-authority'""",
+        (summary,),
+    )
+    conn.commit()
+    exports = []
+    for _ in range(2):
+        result = refresh(queue, conn, export=lambda: exports.append('unexpected'), manifest_path=path)
+        assert not result['ready_documents'] and not result['ignored_documents'] and not result['errors']
+        assert not exports and not path.exists()
+        assert queue.status()['documents'] == {'cached': 1}
+        assert conn.execute("SELECT award_amount FROM agency_award").fetchone()[0] == "$90"
+    db.mark_extracted(conn, "pending", EXTRACTOR_VERSION, '{"contracts":[]}')
+    result = refresh(queue, conn, export=lambda: exports.append('ready'), manifest_path=path)
+    assert result['ready_documents'] == json.loads(path.read_text())['documents']
+    assert exports == ['ready'] and not result['errors']
+    assert [r[0] for r in conn.execute("SELECT award_amount FROM agency_award")] == ["$100"]
+    queue.acknowledge(result['ready_documents'])
+    assert len(api.posts) == 1
+
+
+def test_refresh_restores_lost_cache_from_unacknowledged_jobs_only(ready, conn):
+    queue, api, path = ready
+    assert queue.collect(conn)["cached"] == 1
+    extracted = db.get_extraction(conn, "pdf-sha", EXTRACTOR_VERSION)
+    bill = charges(queue)
+    conn.execute("DELETE FROM extraction_cache")
+    conn.commit()
+    result = refresh(queue, conn, export=lambda: None, manifest_path=path)
+    assert result["cached"] == 1 and not result["errors"]
+    assert db.get_extraction(conn, "pdf-sha", EXTRACTOR_VERSION) == extracted
+    assert conn.execute("SELECT count(*) FROM agency_bid").fetchone()[0] == 1
+    assert json.loads(path.read_text())["documents"] == result["ready_documents"]
+    queue.acknowledge(result["ready_documents"])
+    conn.execute("DELETE FROM extraction_cache")
+    conn.commit()
+    assert queue.collect(conn)["cached"] == 0
+    assert not db.is_extracted(conn, "pdf-sha", EXTRACTOR_VERSION)
+    assert len(api.posts) == 1 and charges(queue) == bill
+
+
+@pytest.mark.parametrize("replacement", [None, '{"contracts":[]}', '{"contracts":[{"reference":"newer"}]}'])
+def test_cached_batch_does_not_replace_an_independent_result(ready, conn, replacement):
+    queue, _, _ = ready
+    assert queue.collect(conn)["cached"] == 1
+    db.mark_extracted(conn, "pdf-sha", EXTRACTOR_VERSION, replacement)
+    before = tuple(conn.execute("SELECT * FROM extraction_cache").fetchone())
+    assert queue.collect(conn)["cached"] == 0
+    assert tuple(conn.execute("SELECT * FROM extraction_cache").fetchone()) == before
+
+
+@pytest.mark.parametrize("sql", [
+    "DELETE FROM batch_job", "UPDATE batch_job SET version='other'",
+    "UPDATE batch_document SET jobs='[]'", "UPDATE batch_job SET result='{}'",
+    "UPDATE batch_job SET status='submitted'", "UPDATE batch_document SET sha256='other-document'",
+])
+def test_lost_cache_without_complete_current_results_cannot_enter_handoff(ready, conn, sql):
+    queue, _, path = ready
+    assert queue.collect(conn)["cached"] == 1
+    conn.execute("DELETE FROM extraction_cache")
+    conn.commit()
+    ops = queue._connect()
+    try:
+        with ops:
+            ops.execute(sql)
+    finally:
+        ops.close()
+    result = refresh(queue, conn, export=lambda: pytest.fail("Cannot publish an absent cache"), manifest_path=path)
+    assert result["errors"] and not result["ready_documents"] and not path.exists()
+    assert queue.status()["documents"] == {"cached": 1}
+    assert not db.is_extracted(conn, "pdf-sha", EXTRACTOR_VERSION)
+
+
+def test_award_summary_with_blank_bidder_finishes_collection(setup, conn, tmp_path):
+    """#394: the sixth of eight published prices has an empty supplier cell."""
+    queue, api, body = setup
+    conn.execute(
+        "INSERT INTO background_pdf (url,kind,sha256,document_number) "
+        "VALUES ('https://secure.toronto.ca/summary','award_summary','summary','5713434353')"
+    )
+    conn.commit()
+    enqueue(queue, body, doc='summary', source='pdf')
+    queue.submit()
+
+    def blank_bidder(lines):
+        content = lines[0]['result']['message']['content'][0]
+        content['text'] = json.dumps({'contracts': [{'reference': '26ECS-BE-13SB', 'bids': [
+            {'supplier_name': 'Grascan Construction Ltd.', 'amount_raw': '$71,990,000.00'},
+            {'supplier_name': '', 'amount_raw': '$73,571,824.34'},
+        ]}]})
+        return lines
+
+    api.mutate_lines = blank_bidder
+    path = tmp_path / 'handoff.json'
+    exports = []
+    result = refresh(queue, conn, export=lambda: exports.append('export'), manifest_path=path)
+    assert result['errors'] == [] and result['cached'] == 1
+    bids = conn.execute(
+        "SELECT bidder_name_raw, bid_price_numeric, supplier_id FROM bid "
+        "WHERE document_number='5713434353' ORDER BY bid_price_numeric"
+    ).fetchall()
+    assert len(bids) == 2 and bids[0]['supplier_id'] is not None
+    assert tuple(bids[1]) == ('[Unnamed bidder]', 73571824.34, None)
+    queue.acknowledge(json.loads(path.read_text())['documents'])
+    path.unlink()
+    again = refresh(queue, conn, export=lambda: exports.append('export'), manifest_path=path)
+    assert again['errors'] == [] and again['ready_documents'] == []
+    assert not path.exists() and exports == ['export'] and len(api.posts) == 1
+
+
 def test_failed_export_keeps_work_ready_and_source_identity_stable(ready, conn):
     queue, api, path = ready
 
@@ -557,19 +725,51 @@ def test_failed_export_keeps_work_ready_and_source_identity_stable(ready, conn):
     assert len(api.posts) == 1
 
 
+@pytest.mark.parametrize("sql", [
+    "UPDATE batch_document SET jobs='[]'",
+    "UPDATE batch_document SET jobs='invalid'",
+    "UPDATE batch_document SET sha256='other-document'",
+])
+def test_cached_result_cannot_cover_a_damaged_document_manifest(ready, conn, sql):
+    queue, _, path = ready
+    assert queue.collect(conn)["cached"] == 1
+    doc_id = queue.ready_documents()[0]["id"]
+    db.mark_extracted(conn, "other-document", EXTRACTOR_VERSION, '{"contracts":[]}')
+    ops = queue._connect()
+    try:
+        with ops:
+            ops.execute(sql)
+    finally:
+        ops.close()
+    result = refresh(queue, conn, export=lambda: pytest.fail("Unexpected publication"), manifest_path=path)
+    assert result["errors"] and not result["ready_documents"] and not path.exists()
+    assert not queue.ready_documents()
+    with pytest.raises(ValueError):
+        queue.acknowledge([doc_id])
+    assert queue.status()["documents"] == {"cached": 1}
+
+
+@pytest.mark.parametrize("raw", [None, "null", "{}", '{"contracts":{}}', '{"contracts":[{"bids":[{}]}]}'])
+def test_invalid_independent_cache_remains_for_review(ready, conn, raw):
+    queue, api, path = ready
+    assert queue.collect(conn)["cached"] == 1
+    db.mark_extracted(conn, "pdf-sha", EXTRACTOR_VERSION, raw)
+    result = refresh(queue, conn, export=lambda: pytest.fail("Unexpected publication"), manifest_path=path)
+    assert result["errors"] and not result["ready_documents"] and not path.exists()
+    assert queue.status()["documents"] == {"cached": 1}
+    assert db.get_extraction(conn, "pdf-sha", EXTRACTOR_VERSION) == raw
+    assert len(api.posts) == 1
+
+
 def test_acknowledges_only_exported_ids_when_more_results_arrive(ready, conn):
     queue, api, path = ready
     result = refresh(queue, conn, export=lambda: None, manifest_path=path)
     ids = result['ready_documents']
-    ops = queue._connect()
-    with ops:
-        ops.execute(
-            "INSERT INTO batch_document (id,sha256,version,jobs,status,source) VALUES ('new','new',?,'[]','cached','pdf')",
-            (EXTRACTOR_VERSION,),
-        )
-    ops.close()
+    # A later document can share a completed request with an earlier one.
+    queue.document("new", EXTRACTOR_VERSION, [api.posts[0]["requests"][0]["params"]])
+    assert queue.collect(conn)["cached"] == 1
     queue.acknowledge(ids)
-    assert [d['id'] for d in queue.ready_documents()] == ['new']
+    assert [d["sha256"] for d in queue.ready_documents()] == ["new"]
 
 
 def test_offline_waterfront_replay_uses_held_snapshot_and_never_extracts(conn, tmp_path, monkeypatch):
@@ -1144,3 +1344,78 @@ def test_uncertain_5xx_keeps_reservation_and_submitting_state_even_if_body_menti
     assert queue.status()['submissions'][0]['status'] == 'uncertain'
     assert queue.jobs()[0]['status'] == 'submitting'
     assert queue.submit()['submitted'] == 0
+
+
+@pytest.fixture
+def ready_trca(ready, conn):
+    conn.execute("""
+        UPDATE background_pdf SET url='https://pub-trca.escribemeetings.com/new.pdf', reference=NULL
+        WHERE sha256='pdf-sha'
+    """)
+    conn.commit()
+    return ready
+
+
+def test_refresh_can_rebuild_plain_agency_results(ready_trca, conn):
+    queue, _, path = ready_trca
+    result = refresh(queue, conn, export=lambda: None, manifest_path=path)
+    assert not result["errors"]
+    assert len(result["ready_documents"]) == 1
+    assert conn.execute("SELECT COUNT(*) FROM agency_bid WHERE source='trca_board'").fetchone()[0] == 1
+
+
+@pytest.mark.parametrize("table,column", [
+    ("agency_bid", "lot"), ("agency_bid", "result_stage"),
+    ("agency_award", "lot"), ("agency_award", "staff_report_url"),
+])
+def test_refresh_does_not_replace_reviewed_agency_details_with_plain_extractions(ready_trca, conn, table, column):
+    queue, api, path = ready_trca
+    buyer = conn.execute("SELECT id FROM buyer WHERE slug='trca'").fetchone()[0]
+    # A different PDF triggers a rebuild of the entire Board source.
+    party = "bidder_name_raw" if table == "agency_bid" else "supplier_name_raw"
+    conn.execute(
+        f"INSERT INTO {table}(buyer_id,native_ref,{party},source,report_url,{column}) "
+        "VALUES (?, 'TRCA-25-02', 'Original firm', 'trca_board', 'https://toronto.ca/trca/decision.pdf', ?)",
+        (buyer, "https://toronto.ca/trca/staff.pdf" if column == "staff_report_url" else "North"),
+    )
+    conn.commit()
+    before = list(conn.execute(f"SELECT * FROM {table}"))
+    for _ in range(2):
+        result = refresh(queue, conn, export=lambda: pytest.fail("Unsafe export"), manifest_path=path)
+        assert any("apply:trca:" in error and column in error for error in result["errors"])
+        assert result["ready_documents"] == result["ignored_documents"] == []
+        assert queue.status()["documents"] == {"cached": 1}
+        assert db.get_extraction(conn, 'pdf-sha', EXTRACTOR_VERSION)
+        assert list(conn.execute(f"SELECT * FROM {table}")) == before
+        assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()
+        assert not path.exists()
+    assert len(api.posts) == 1
+
+
+def test_refresh_held_board_does_not_prevent_city_publication(ready, conn):
+    queue, _, path = ready
+    conn.execute("""
+        UPDATE background_pdf SET url='https://www.toronto.ca/legdocs/mmis/2026/ttc/other.pdf', reference=NULL
+        WHERE sha256='pdf-sha'
+    """)
+    conn.execute("""
+        INSERT INTO agency_award(buyer_id,native_ref,supplier_name_raw,source,staff_report_url,report_url)
+        SELECT id,'TTC-25-02','Firm','ttc_tmmis_board','staff','decision'
+        FROM buyer WHERE slug='toronto-transit-commission'
+    """)
+    conn.execute("""
+        INSERT INTO background_pdf (url,kind,sha256,text,document_number)
+        VALUES ('https://example.org/award.pdf','award_summary','form-sha','form','1234567890')
+    """)
+    conn.commit()
+    enqueue(queue, ClaudeExtractionClient(api_key='test').request_body, doc='form-sha', text='form', source='pdf')
+    queue.submit()
+    published = []
+    result = refresh(queue, conn, export=lambda: published.append(True), manifest_path=path)
+    pending = {d["sha256"]: d["id"] for d in queue.ready_documents()}
+    assert result["ready_documents"] == json.loads(path.read_text())["documents"] == [pending["form-sha"]]
+    assert len(result["errors"]) == 1 and "staff_report_url" in result["errors"][0]
+    assert published == [True]
+    queue.acknowledge(result["ready_documents"])
+    assert [doc["id"] for doc in queue.ready_documents()] == [pending["pdf-sha"]]
+    assert conn.execute("SELECT staff_report_url FROM agency_award").fetchone()[0] == "staff"

@@ -1,0 +1,209 @@
+# Reviewed Board records and the corresponding archived portal notices.
+# Reused numbers have a separate, explicitly excluded URL. The project scope and dated Board decision identify each match.
+
+[[links]]
+native_ref = "NRFP-08"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/b3c0c0f5-5593-480a-82cc-cbfb9a05f4b7"
+portal_ref = "NRFP-08"
+portal_title = "NRFP-08 - CONSTRUCTION MANAGER for CONSERVATION CENTRE"
+title = "Construction Manager for Conservation Centre project"
+closing_date = "2023-03-28"
+portal_closing_date = "2023-03-28T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/zb/bgrd/backgroundfile-235741.pdf"
+sha256 = "e7ea28a2563974f9004485b081471c08e0defdf5177da9739694f53eef7446ee"
+
+[[links]]
+native_ref = "RFP 07.2025.02"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/512a788f-baea-41dd-9126-5a19a18b8c0f"
+portal_ref = "RFP 07"
+portal_title = "RFP 07 - RFP 07.2025.02 INTERACTIVE GUEST EXPERIENCE"
+title = "Interactive Guest Experience Opportunity - Lantern Festival"
+closing_date = "2025-04-28"
+portal_closing_date = "2025-04-28T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-259132.pdf"
+sha256 = "408c5946c4224ae5698e0ad099d66c4bd8249d414eb0641379b450a5beb6cffd"
+
+[[links]]
+native_ref = "RFP 09.2026.01"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/0ab11614-9d17-4311-a3e6-cd1020c29798"
+portal_ref = "RFP 09"
+portal_title = "RFP 09 - CREATIVE AND MEDIA BUYING AGENCY OF RECORD"
+title = "Creative and media buying services, shared limit of $650,000 excluding HST"
+closing_date = "2026-02-11"
+portal_closing_date = "2026-02-11T17:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/zb/bgrd/backgroundfile-286162.pdf"
+sha256 = "db2ff94b91057d7d6fcba366d8519db94f17f82ad941492ab51bc8ba393c49ea"
+
+[[links]]
+native_ref = "RFP-23"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/c0da3d22-8bc8-4a70-9dea-d4de57686f9c"
+portal_ref = "RFP-23"
+portal_title = "RFP-23 - DESIGN CONSULTING AND CONSTRUCTION CONTRACT ADMINISTRATION FOR AFRICAN SAVANNA INDOOR VIEWING & HOLDING PROJECT"
+title = "Design and Construction Contract Administration of the African Savanna Indoor Viewing and Holding Project"
+closing_date = "2023-09-01"
+portal_closing_date = "2023-09-01T20:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/zb/bgrd/backgroundfile-244292.pdf"
+sha256 = "cad5a85a75149dd02743059869f810f78181247700b3db689e6038d23a9ab0f7"
+
+[[links]]
+native_ref = "RFP-28"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/36daaa02-a29d-4511-9ed4-db0e4486e0a6"
+portal_ref = "RFP-28"
+portal_title = "RFP-28 - DESIGN-BUILD OF RETAIL STORE IN THE COMMUNITY CONSERVATION CENTRE PROJECT"
+title = "Design-Build of Retail Store in the Community Conservation Centre Project"
+closing_date = "2025-08-06"
+portal_closing_date = "2025-08-06T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/zb/bgrd/backgroundfile-286133.pdf"
+sha256 = "0b2b633f04d7c10943a17aae5e73adfafda5d65392b4a948a440cfdca6e7b8ec"
+
+[[links]]
+native_ref = "RFP-44"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/76824485-173e-4345-af18-d229ae6b7bdf"
+portal_ref = "RFP-44"
+portal_title = "RFP-44 - DESIGN-BUILD GREENHOUSE RETROFIT"
+title = "Design-Build Greenhouse Retrofit - RFP Award"
+alternate_title = "Design-Build Greenhouse Retrofit"
+closing_date = "2022-11-14"
+portal_closing_date = "2022-11-14T17:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/zb/bgrd/backgroundfile-234273.pdf"
+sha256 = "3fcc636b0f8848cf1e9c754300fd9edd37af3dbe92c7affbb2088d503beb46f7"
+
+[[links]]
+native_ref = "RFP-68"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/a2ebad33-76b8-477e-874c-b85af3ac2a48"
+portal_ref = "RFP-68"
+portal_title = "RFP-68 - DESIGN-BUILD WILDEBEEST BUILDING"
+title = "Design-Build Wildebeest Building - RFP Award"
+alternate_title = "Design-Build Wildebeest Building"
+closing_date = "2023-01-23"
+portal_closing_date = "2023-01-23T17:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/zb/bgrd/backgroundfile-234278.pdf"
+sha256 = "305ebe829259d503ef8dff54584941135463ca162b67959bfef9599ca5e57322"
+
+[[links]]
+native_ref = "RFP38"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/a473020d-b414-40af-b2ca-6da39c321764"
+portal_ref = "RFP-38"
+portal_title = "RFP-38 - DESIGN CONSULTING AND CONSTRUCTION CONTRACT ADMINISTRATION FOR RED PANDA HABITAT PROJECT"
+title = "Design Consulting and Construction Contract Administration for Red Panda Habitat Project"
+alternate_title = "Design Consulting and Construction Contract Administration for Red Panda Habitat Exhibit Refurbishment Project"
+closing_date = "2023-09-19"
+portal_closing_date = "2023-09-19T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-257571.pdf"
+sha256 = "6ea6f29ef527c0cdb4f577a8466c299b2ee7684c38af9122050863e4bda57de2"
+other_notice_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/1a1fa5bd-a0fa-4439-b344-49b601da9ba8"
+
+[[links]]
+native_ref = "RFQ 04"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/df56e14d-7fab-4c81-9ee2-34d0fb563e60"
+portal_ref = "RFQ-04"
+portal_title = "RFQ-04 - TO SUPPLY AND DELIVER SWITCHGEAR, 27.6 KV METAL-ENCLOSED, REPLACEMENT AT MAIN SERVICE ENTRANCE"
+title = "Supply and Deliver Switchgear, 27.6 KV Metal-Enclosed, Replacement at Main Service Entrance"
+closing_date = "2026-01-21"
+portal_closing_date = "2026-01-21T17:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/zb/bgrd/backgroundfile-264838.pdf"
+sha256 = "e600bfb5848caf577f4bf4c3d959615fc24e44a89ba3188f41b1ce1819389be5"
+
+[[links]]
+native_ref = "RFT 56"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/6dc77c3d-e0ad-4bb2-ac8f-2d70a313fa89"
+portal_ref = "RFT-56"
+portal_title = "RFT-56  - PARKING LOT 2 (AREA 4) ACCESSIBLE PATHWAY CONSTRUCTION PROJECT"
+title = "Construction of Parking Lot 2 AODA Compliance"
+closing_date = "2024-06-21"
+portal_closing_date = "2024-06-21T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/zb/bgrd/backgroundfile-247617.pdf"
+sha256 = "fd90979bc41d5b14e07e9b1aeed854d02b33b9092037f1869c74f6ace2a41c22"
+other_notice_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/1c893948-931b-4fe8-8330-746d2849e78a"
+
+[[links]]
+native_ref = "RFT 70"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/6f3b1fab-7c33-427d-9ec8-6c4ad94ab07d"
+portal_ref = "RFT-70"
+portal_title = "RFT-70 - POLAR BEAR LSS AND REDIRECTION OF TUNDRA TRAIL PROJECT"
+title = "Construction of the Polar Bear Life Support System (LSS) and Redirection of Tundra Trail Project"
+closing_date = "2024-06-21"
+portal_closing_date = "2024-06-21T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/zb/bgrd/backgroundfile-247615.pdf"
+sha256 = "32bbe06adb694f134d6e87c85c2431468007f05ada2b66e3a24e360ca059428e"
+
+[[links]]
+native_ref = "RFT-17"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/480e6209-5122-42c8-98a4-a04284593f1f"
+portal_ref = "RFT-17"
+portal_title = "RFT-17 - ROOF REPLACEMENT MEMBERS & GUEST SERVICES BUILDING, Roofs 1.0, 1.1, 1.2, 1.3, Canopy"
+title = "Roof Replacement at Member & Guest Services Building"
+closing_date = "2023-07-25"
+portal_closing_date = "2023-07-25T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/zb/bgrd/backgroundfile-239177.pdf"
+sha256 = "686ee348f32aa52367f86a7230e1143622f675322e308061207bd205db19cc49"
+
+[[links]]
+native_ref = "RFT-27"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/0b252614-1dc1-40f7-a7a4-c8566df0b9fa"
+portal_ref = "RFT-27"
+portal_title = "RFT-27 - BURIED UTILITIES RELOCATION at TORONTO ZOO"
+title = "Buried Utilities Relocation at Toronto Zoo"
+closing_date = "2023-08-24"
+portal_closing_date = "2023-08-24T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/zb/bgrd/backgroundfile-239180.pdf"
+sha256 = "8ac67223882a9bdc9de8487d9ee98506088f6849840e615592b6c5a03f32d2ad"
+
+[[links]]
+native_ref = "RFT-39"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/334d9c3b-fec1-4429-84e0-9fa500be6694"
+portal_ref = "RFT-39"
+portal_title = "RFT-39 - WASHROOM RENOVATIONS – SIMBA and CANADIAN DOMAIN ZOOMOBILE STATIONS"
+title = "Washroom Renovation - Simba and Canadian Domain Zoomobile Station"
+closing_date = "2023-10-11"
+portal_closing_date = "2023-10-11T16:00:00+00:00"
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/zb/bgrd/backgroundfile-240008.pdf"
+sha256 = "96e839e11bc9451207b4eb7519b32cd4dbe1b973baf35789a685328a8dd5ce9b"
+
+[[links]]
+native_ref = "RFT-42"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/67515e99-0e02-4b92-90d4-7433ecb3d56d"
+portal_ref = "RFT-42"
+portal_title = "RFT-42 - CONSTRUCTION OF THE PERIMETER FENCE PROJECT"
+title = "Construction of Perimeter Fence Project"
+closing_date = "2025-10-31"
+portal_closing_date = "2025-10-31T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-260182.pdf"
+sha256 = "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6"
+
+[[links]]
+native_ref = "RFT-56"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/1c893948-931b-4fe8-8330-746d2849e78a"
+portal_ref = "RFT-56"
+portal_title = "RFT-56 - ROOF REPLACEMENT & SKYLIGHT REPAIR AT CARIBOU AFRICA HYENA HIPPO BUILDINGS"
+title = "Roof Replacement & Skylight Repairs at Caribou Café, Africa Restaurant, Hyena, Hippo"
+closing_date = "2023-01-06"
+portal_closing_date = "2023-01-06T17:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2023/zb/bgrd/backgroundfile-234270.pdf"
+sha256 = "b841f551e536bd8ac5bd76669da02dae3793862ac798b63a0937121b44807c00"
+other_notice_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/6dc77c3d-e0ad-4bb2-ac8f-2d70a313fa89"
+
+[[links]]
+native_ref = "RFT-80"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/1125a15e-45ae-47e7-9249-e06dad5de958"
+portal_ref = "RFT-80"
+portal_title = "RFT-80 - MODIFICATIONS TO EXHIBIT DESIGN, WELDING AND PAINT SHOPS PROJECT"
+title = "Modifications to Exhibit Design, Welding and Paint Shops Project"
+closing_date = "2024-10-02"
+portal_closing_date = "2024-10-02T16:00:00+00:00"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2024/zb/bgrd/backgroundfile-249990.pdf"
+sha256 = "978b1f0eb13e11db01c9b3c8ed3b6ed8413cf106a895a670a3489d46ba8b0e8e"

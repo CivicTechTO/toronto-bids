@@ -2,6 +2,7 @@
 
 Returns None for ambiguous, malformed, rate, or non-CAD strings; raw text stays in the store so NULL numeric beside non-NULL raw flags rows for review.
 """
+import math
 import re
 
 # Comma-grouped and plain forms are separate so malformed grouping like '1,23' is rejected.
@@ -43,3 +44,28 @@ def parse_bid_price(raw) -> float | None:
     if raw is None or isinstance(raw, (int, float)):
         return parse_amount(raw)
     return parse_amount(_FOOTNOTE_MARKER.sub("", str(raw)))
+
+
+# Agency reports also spell out the scale, currency or HST treatment. Parse
+# the single printed price without adding or removing tax.
+_AGENCY_AMOUNT = re.compile(
+    r"""\$\s*(?:
+        (?P<millions>[0-9]+(?:\.[0-9]{1,8})?)\s+million(?:\s*\(M\)|\s+(?:dollars|CAD|CDN))?
+        |(?P<dollars>[0-9,]+(?:\.[0-9]{1,2})?)
+         (?:\s+(?:CDN|\(CAD\))|,?\s+(?:plus|\+|including|excluding)\s+HST)
+    )""",
+    re.IGNORECASE | re.VERBOSE,
+)
+
+
+def parse_agency_amount(raw, *, bid=False) -> float | None:
+    """Parse agency-only dollar formats while retaining the original bid footnote rules."""
+    match = _AGENCY_AMOUNT.fullmatch(raw.strip()) if isinstance(raw, str) else None
+    if match and match["millions"]:
+        # Scale the decimal before converting to float, avoiding a second rounding.
+        value = float(match["millions"] + "e6")
+    elif match:
+        value = parse_amount(match["dollars"])  # Validate comma grouping.
+    else:
+        value = parse_bid_price(raw) if bid else parse_amount(raw)
+    return value if value is not None and math.isfinite(value) else None

@@ -1,0 +1,1420 @@
+# Complete Police meeting packages for #380. All page numbers refer to physical PDF pages.
+# Dates and titles from MERX are pinned separately from the vote and staff evidence.
+
+[packages]
+"2026/07/Public-Meeting-Minutes-May-14-2026.pdf" = "6d2abc8754df5caab06703dd2474ec639811b8b1a366f537f2a0be750982184b"
+"download-manager-files/36public_minutes_feb25.pdf" = "be6491c6aa125ab3ae34dbfb5217c947869c898b11598bab3194a8c48450b621"
+"download-manager-files/3aminutes_dec19_public.pdf" = "1065a1bcd1653552a25cca72ed5cc093afd8fe8c72427a326f53c0db5c7b81e8"
+"download-manager-files/b6public_minutes_june24.pdf" = "0db5ea2071064c2b5a1905d167cb53eaeb3ed4edd53374bf702d8e6d58d18567"
+"download-manager-files/baminutes_apr20_public.pdf" = "8b6c01d0a06d6f04b5c7b064a5e075c8fc772766b73b806371b64a60ab4a6785"
+"download-manager-files/bc2015-09-17.pdf" = "644432076f3464ce92e94298b0b0d8ffa240679e356228b27098a1ef4cc2eb80"
+"download-manager-files/ccpublic_minutes_july29.pdf" = "92d7432e60fe08dde1ea5fd9bd081731b4be65bd2532a01cd2c4398c4001c120"
+"2026/04/PUBLIC_MINUTES_MAY18-1.pdf" = "020378c851afbb86446e87b32521c5569f6474d45733bb35c14820c44f14c585"
+"download-manager-files/04minutes_public_december18.pdf" = "336250680ab4b09d6ea10d096e03988ac97babece879a5f9969c5af1af5d8578"
+"download-manager-files/19public_minutes_march18.pdf" = "1ad69fd84590b4f7f2d8c27d9c073cf7d36a3c71e6dae0b0b50238c3358f6074"
+"download-manager-files/39minutes_public_july19.pdf" = "42efcbb088e597ba0a88ae31ad4ed840b650cae08304b3ec4344c14b5be6f253"
+"download-manager-files/4epublic_board_meeting_minutes_-_april_10_2025.pdf" = "75cbc2a8cbba0b1d84d86ee580af5e876b0aac557600c3f0059bf0169dade740"
+"download-manager-files/57minutes_public_november22.pdf" = "8e45ab9fb8351e2ddf0c45cc4b303d36a43a17145e6c126b570632fcaba9e4a4"
+"download-manager-files/5eminutes_public_may17.pdf" = "3aeb4821768c1dfeb334f79a504c1648b30be5a72430332d5167e23a41c12eaa"
+"download-manager-files/61minutes_public_august24.pdf" = "0ec2b337dbf5385d56f7be166629776244d8ffddb96feccb024c972c46a56f73"
+"download-manager-files/682015-07-16.pdf" = "23d008b6e4020750b15c19d8be9935a40d098104c2f61a8f627352ffb8516e2d"
+"download-manager-files/6dminutes_public_may30.pdf" = "018a355a6589bdf14fcb4017b7a58a5089209e8d027ada6136fe543901cc0ae2"
+"download-manager-files/70minutes_oct19_public.pdf" = "d5d2d969895bba758cf2f521d28bf8fd010099e5417694c2268eda028a89ad4a"
+"download-manager-files/78minutes_public_august23.pdf" = "e23fa4201b14139ce48ead96082903c02ece8f7a1da6c4b575c6747f0d3c855a"
+"download-manager-files/92minutes_sept15_public.pdf" = "d313dc1f4ff0abced95a161b0fd1ae5f1f0bace91453bed15add744a13245ada"
+"download-manager-files/9bminutes_mar23_public1.pdf" = "1f4c9bb038e76d2823914ce7081dea14624e60a9591ad5d048bbdf792a211576"
+"download-manager-files/9fminutes_public_final_october26.pdf" = "83f083ee0f282a3a9dd51c997d4e26becdfed0d6fd15664535b3bc1b6ad3ed7c"
+"download-manager-files/a0minutes_public_mar26.pdf" = "0891d0b3170002e1580c1dbfa5de48aae34d4acdea9f3c7112eb6c4678924231"
+"download-manager-files/a3minutes_may23_public.pdf" = "49223b01ca1bd6321fc6971417f887847c57263c55cc77707e450998c6fd9856"
+"download-manager-files/a3public_minutes_may21.pdf" = "07a8ea604474d40d3c283a0d8aa1dd76ed45ad5f9ca70299c3cc45a7499df311"
+"download-manager-files/aapublic_minutes_june19.pdf" = "811421e5669c00d6ace5e90edd084e392e062cca19b4070236411a8c568642d7"
+"download-manager-files/acminutes_june17_public.pdf" = "6bcf022851f2336d7c7711e47d498b4c2365330de507238739e64be79659a509"
+"download-manager-files/c6public_minutes_sep17.pdf" = "4a96743b71c934e1144075950c7024c2d111f20f9e20ca4c8371a1cb736c81b6"
+"download-manager-files/cbminutes_public_january18.pdf" = "1d827f0767b13c1bb4c049e496796c899a2f4351ce51a0b4ae354ed946a229e2"
+"download-manager-files/d5public_minutes_april22.pdf" = "22ff17d382142457a8c5b737b0f35dae3b0a0abc74db9f3f0ed31a01033edb1c"
+"download-manager-files/e52015-06-18.pdf" = "c95a368313705e481ded2943d39b9cc25ec8116b2cff3c851336ce23bba30c34"
+"download-manager-files/f4minutes_public_final_november16.pdf" = "ee3f504a7adf71c019396ce1ffcdcbaaa9051824d3596d0f5c7b4fe2c8968991"
+"download-manager-files/f7minutes_public_april25.pdf" = "ed649976355c3916b479993b47ca61d5d6d1eccf8908244e7677eb7f769e823c"
+"download-manager-files/fbpublic_minutes_nov21_v2.pdf" = "79a10f5205e51e55dfb6c5c7604acbbd55f2e6616da54ad991f461707f99cf06"
+"2026/09/Public-Board-Minutes-April-13-2026.pdf" = "ec553fe542b028f018c254d8c191ad90f23b3fa519b48c4d46246914e59fca6d"
+"download-manager-files/10public_minutes_sep13.pdf" = "51df85bb4bcf1a3616bc1bed9e9e44c3e167bdc5d8cd57e9cb077625fd386de1"
+"download-manager-files/18public_minutes_dec13.pdf" = "289ab8fc1cd31d5d8f56c6d7e6f95b4471b46fcb0e326ce80de28247089c9c6f"
+"download-manager-files/61minutes_july27_public.pdf" = "eea6228fa6d36db743620bbbef7c4a37224a4c9bb3b9481da0126289338cc760"
+"download-manager-files/792015-02-19.pdf" = "e31fa002f42ab82605bbbf8cd8723ec80f20a93e1e62de3d8cdc6d55bfbb9d5b"
+"download-manager-files/84minutes_public_june21.pdf" = "27c596830ad1b0045c37e3ed8045b4f1c1b20b96d07484afe7f5e29b4a95479e"
+"download-manager-files/a1public_minutes_march31.pdf" = "4e00716c5da4e29d8c0346647755ca8d1fe3fa9fd3f51c434ac76aa0955f4ab1"
+"download-manager-files/d2minutes_public_april18.pdf" = "b77ff089839c2091ea694d8fc69e614f16552dbc4109a222611dacbd7212e83b"
+
+# The printed issue suffix is absent from the MERX number. Keep the notice separate.
+[calls.1154304-15-2]
+title = "Temporary vehicle barriers for the Pan American and Parapan American Games"
+package = "download-manager-files/e52015-06-18.pdf"
+staff = 159
+minute = "P174"
+vote = 159
+date = "2015-06-18"
+closed = "2015-06-12"
+submissions = 2
+bids = [
+    {name="Powell Contracting Limited", page=160, status="compliant", stage="Lower bid"},
+    {name="Ontario Barrier Wall Ltd", page=160, status="compliant"},
+]
+awards = [
+    {name="Powell Contracting Limited", amount="$1,694,300"},
+]
+
+# The Board issued the prequalification on April 16. MERX posted it on April 17.
+[calls.1152115-15]
+title = "Prequalification of general contractors for 52 Division renovations"
+package = "download-manager-files/682015-07-16.pdf"
+staff = 86
+minute = "P192"
+vote = 86
+date = "2015-07-16"
+notice = "https://www.merx.com/public/supplier/interception/view-notice/879617060"
+portal_ref = "RFPQ 1152115 -15"
+portal_title = "Request for Prequalification 1152115-15"
+posted = "2015-04-17"
+closed = "2015-05-04"
+submissions = 25
+prequalification_stage = "Selected on prequalification score"
+bids = [
+    {name="Buttcon Limited", page=88},
+    {name="MJ Dixon Construction Limited", page=88},
+    {name="Steelcore Construction Limited", page=88},
+    {name="DPI Construction Management Incorporated", page=88},
+    {name="Brown Daniels Associates Incorporated", page=88},
+    {name="Struct-Con Construction Limited", page=88},
+    {name="The Atlas Corporation", page=88},
+]
+awards = []
+
+# Six of the seven prequalified firms bid on the August 28 invitation. Only DPI is named.
+[calls.1159262-15]
+title = "Construction services for 52 Division renovations"
+package = "download-manager-files/70minutes_oct19_public.pdf"
+staff = 46
+minute = "P260"
+vote = 46
+date = "2015-10-19"
+closed = "2015-09-24"
+submissions = 6
+bids = [
+    {name="DPI Construction Management Incorporated", page=48, status="compliant", stage="Lowest bidder meeting all requirements and specification", price="$8,237,945.38", header="net of rebate"},
+]
+awards = [
+    {name="DPI Construction Management Incorporated", amount="$8,237,945.38", lot="Initial lump sum net of rebate"},
+]
+[calls.1159262-15.amendment]
+package = "download-manager-files/acminutes_june17_public.pdf"
+vote = 173
+minute = "P152"
+date = "2016-06-17"
+amount = "$400,000"
+lot = "Additional authorization net of the tax rebate"
+
+# The Board gives a 2016 reference while the MERX notice prints 2015. Exclude renewal options.
+[calls.1164121-16]
+title = "Supply and Delivery of Uniform Sweaters"
+package = "download-manager-files/92minutes_sept15_public.pdf"
+staff = 75
+minute = "P230"
+vote = 75
+date = "2016-09-15"
+closed = "2016-01-28"
+bids = [
+    {name="Universal Safety Inc.", page=75, status="compliant", stage="Lowest bid meeting specifications"},
+]
+awards = [
+    {name="Universal Safety Inc.", amount="$371,000"},
+]
+
+# The three-year estimate differs from the project budget. Neither is a bid.
+[calls.1202718-17]
+title = "Corporate Support for the Four Year Blueprint"
+package = "download-manager-files/9bminutes_mar23_public1.pdf"
+staff = 260
+minute = "P59"
+vote = 8
+date = "2017-03-23"
+notice = "https://www.merx.com/public/supplier/interception/view-notice/879459151"
+portal_ref = "RFP 1202718-17"
+portal_title = "RFP 1202718-17 Corporate Support Four Year Blueprint; PeopleSoft HRMS"
+posted = "2017-01-18"
+closed = "2017-02-10"
+submissions = 2
+bids = [
+    {name="Katalogic Inc.", page=263, status="compliant", stage="Highest score"},
+]
+awards = [
+    {name="Katalogic Inc."},
+]
+
+# The actual charge depends on use. Neither the first year nor the annual estimate prices the term.
+[calls.1201580-17]
+title = "Employee and Family Assistance Program"
+package = "download-manager-files/a3minutes_may23_public.pdf"
+staff = 352
+minute = "P121"
+vote = 11
+date = "2017-05-23"
+notice = "https://www.merx.com/public/supplier/interception/view-notice/879609296"
+portal_ref = "RFP# 1201580-17"
+portal_title = "REQUEST FOR PROPOSAL RFP# 1201580-17:Employee & Family Assistance Program"
+posted = "2017-01-12"
+closed = "2017-02-03"
+submissions = 4
+bids = [
+    {name="Homewood Health", page=353, stage="Presentation"},
+    {name="Morneau Shepell", page=353, stage="Highest overall score"},
+    {name="Pryor, Linder and Associates", page=353, stage="Submission"},
+    {name="Workplace Options Canada", page=353, stage="Submission"},
+]
+awards = [
+    {name="Morneau Shepell"},
+]
+
+# The budget and annual support figure are already covered by the two approved scopes.
+[calls.1185778-16]
+title = "Vendor for Wireless Parking Ticket Issuance System"
+package = "download-manager-files/61minutes_public_august24.pdf"
+staff = 187
+minute = "P189"
+vote = 13
+date = "2017-08-24"
+notice = "https://www.merx.com/public/supplier/interception/view-notice/879459897"
+portal_ref = "RFP 1185778-16"
+portal_title = "WIRELESS PARKING TICKET ISSUANCE SOLUTION"
+posted = "2016-11-21"
+closed = "2017-01-17"
+submissions = 3
+bids = [
+    {name="A.C.C.E.O. Solutions Inc.", page=189, status="compliant", stage="Passed all three evaluation stages"},
+    {name="ParkSmart", page=189, stage="Below 75% at Stage 1 or 2, pricing envelope unopened"},
+    {name="VenTek International", page=189, stage="Below 75% at Stage 1 or 2, pricing envelope unopened"},
+]
+awards = [
+    {name="A.C.C.E.O. Solutions Inc.", amount="$2,898,100", lot="acquisition including photo evidence functionality"},
+    {name="A.C.C.E.O. Solutions Inc.", amount="approximately $1,094,500", lot="five years hardware and software support"},
+]
+
+# The lump sum is net of the rebate. The decision estimate includes 13% tax.
+[calls.1233724-17]
+title = "Cultural Assessment Consulting Services"
+package = "download-manager-files/9fminutes_public_final_october26.pdf"
+staff = 246
+minute = "P234"
+vote = 8
+date = "2017-10-26"
+notice = "https://www.merx.com/torontopolice/solicitations/CULTURAL-ASSESSMENT-CONSULTING-SERVICES/0000064834"
+portal_ref = "1233724-17."
+portal_title = "CULTURAL ASSESSMENT CONSULTING SERVICES"
+posted = "2017-08-28"
+closed = "2017-09-15"
+submissions = 3
+bids = [
+    {name="M.N.P.", page=247, stage="Highest overall score", price="$477,300", header="lump sum net of tax rebate"},
+    {name="Deloitte", page=247, stage="Presentation"},
+    {name="Fit4Duty", page=247},
+]
+awards = [
+    {name="M.N.P., LLP", amount="$530,000"},
+]
+
+# The fairness report, p. 228, supports the MERX dates. The earlier pre-notice was separate.
+[calls.1202732-17]
+title = "Radio Replacement Lifecycle Project"
+package = "download-manager-files/9fminutes_public_final_october26.pdf"
+staff = 221
+minute = "P232"
+vote = 7
+date = "2017-10-26"
+notice = "https://www.merx.com/torontopolice/solicitations/Radio-Replacement-Lifecycle-Project/0000060187"
+portal_ref = "1202732-17"
+posted = "2017-06-29"
+closed = "2017-08-31"
+submissions = 1
+bids = [
+    {name="Motorola Solutions Canada Inc.", page=224, status="compliant", stage="Only proposal"},
+]
+awards = [
+    {name="Motorola Solutions Canada Inc."},
+]
+
+# P233 confirms the prior selection. The waiver date does not establish the award day.
+[calls.1230502-17]
+title = "Public Safety/Crime Prevention Consulting Services"
+package = "download-manager-files/9fminutes_public_final_october26.pdf"
+staff = 243
+minute = "P233"
+vote = 8
+date = "2017-10-26"
+prior = true
+notice = "https://www.merx.com/torontopolice/solicitations/Public-Safety-Crime-Prevention-Consulting-Services/0000062801"
+portal_ref = "1230502-17"
+posted = "2017-08-01"
+closed = "2017-08-28"
+awards = [
+    {name="Lansdowne Technologies Inc."},
+]
+
+# Two compliant proposals. The minutes give a unit rate for the selected firm.
+[calls.1213911-17]
+title = "Dry Cleaning, Pressing and Laundry Services"
+package = "download-manager-files/f4minutes_public_final_november16.pdf"
+staff = 90
+minute = "P250"
+vote = 8
+date = "2017-11-16"
+notice = "https://www.merx.com/torontopolice/solicitations/Dry-Cleaning-Pressing-and-Laundry-Services/0000055366"
+portal_ref = "1213911-17"
+posted = "2017-05-05"
+closed = "2017-06-06"
+submissions = 2
+bids = [
+    {name="Supermarket Cleaning Management Inc.", page=91, status="compliant", stage="Highest score"},
+]
+awards = [
+    {name="Supermarket Cleaning Management Inc.", amount="$3.14 per voucher (plus applicable taxes)"},
+]
+
+# Two approvals for Softchoice. The licensing estimate excludes applicable taxes.
+[calls.1227763-17]
+title = "Microsoft Authorized Licensing Solutions Provider"
+package = "download-manager-files/f4minutes_public_final_november16.pdf"
+staff = 93
+minute = "P251"
+vote = 9
+date = "2017-11-16"
+notice = "https://www.merx.com/torontopolice/solicitations/Microsoft-Authorized-Licensing-Solutions-Provider/0000064141"
+portal_ref = "1227763-17"
+posted = "2017-08-17"
+closed = "2017-09-12"
+submissions = 3
+bids = [
+    {name="Dell Canada Inc.", page=95, stage="Stage 2 below 75%, pricing not opened"},
+    {name="PCM Inc.", page=95, stage="Stage 2 below 75%, pricing not opened"},
+    {name="Softchoice L.P.", page=95, status="compliant", stage="Passed each stage"},
+]
+awards = [
+    {name="Softchoice L.P.", amount="$7.5 million", lot="Estimated three-year licensing and professional services, excluding applicable taxes"},
+    {name="Softchoice L.P.", lot="Vendor of record for net new Microsoft software"},
+]
+
+# The report names one of eight proponents and prices only the initial assessment.
+[calls.1228254-17]
+title = "Professional Security Consulting Services"
+package = "download-manager-files/cbminutes_public_january18.pdf"
+staff = 37
+minute = "P11"
+vote = 8
+date = "2018-01-18"
+notice = "https://www.merx.com/torontopolice/solicitations/Professional-Security-Consulting-Services/0000061381"
+portal_ref = "1228254-17"
+posted = "2017-07-13"
+closed = "2017-08-04"
+submissions = 8
+bids = [
+    {name="LOBO Consulting", page=39, stage="Highest score and lowest price"},
+]
+awards = [
+    {name="LOBO Consulting"},
+]
+
+# Only one response is named. The approval covers one year before four possible options.
+[calls.1208044-17]
+title = "Supply and Delivery of an Auxiliary Battery Management System"
+package = "download-manager-files/5eminutes_public_may17.pdf"
+staff = 84
+minute = "P94"
+vote = 5
+date = "2018-05-17"
+notice = "https://www.merx.com/torontopolice/solicitations/Supply-and-Delivery-of-an-Auxiliary-Battery-Management-System/0000071528"
+portal_ref = "1208044-17"
+posted = "2017-11-16"
+closed = "2017-12-28"
+submissions = 2
+bids = [
+    {name="Antares T.D.C.", page=86, status="compliant", stage="Only respondent meeting all mandatory criteria"},
+]
+awards = [
+    {name="Antares T.D.C."},
+]
+
+# Second one-year renewal. The five-year estimate includes a further option.
+[calls.1147312-15]
+title = "RFQ 1147312-15 for Supply and Delivery of Uniform Clothing"
+package = "download-manager-files/5eminutes_public_may17.pdf"
+staff = 94
+minute = "P97"
+vote = 7
+date = "2018-05-17"
+notice = "https://www.merx.com/public/supplier/interception/view-notice/879619146"
+portal_ref = "1147312-15"
+posted = "2015-06-08"
+closed = "2015-07-22"
+bids = [
+    {name="The Uniform Group", page=95, status="compliant", stage="Lowest bidder meeting all specifications"},
+]
+awards = [
+    {name="The Uniform Group", lot="Original two-year contract from September 1, 2015", prior=true},
+    {name="The Uniform Group", amount="approximately $335,000 annually", lot="Second one-year extension, September 1, 2018 to August 31, 2019, excluding taxes"},
+]
+
+# The annual expenditure estimate is not a firm price.
+[calls.1261788-18]
+title = "O.E.M Genuine Ford Automotive Parts"
+package = "download-manager-files/39minutes_public_july19.pdf"
+staff = 43
+minute = "P147"
+vote = 7
+date = "2018-07-19"
+notice = "https://www.merx.com/torontopolice/solicitations/O-E-M-Genuine-Ford-Automotive-Parts/0000087352"
+portal_ref = "1261788-18"
+posted = "2018-05-03"
+closed = "2018-06-04"
+submissions = 4
+bids = [
+    {name="Yonge Steeles Ford Lincoln Sales Ltd.", page=44, status="compliant", stage="Lowest compliant bid"},
+    {name="O.E.M. Fleets Ltd.", page=44, status="compliant", stage="Compliant bid"},
+    {name="Yorkdale Ford Lincoln", page=44, status="compliant", stage="Compliant bid"},
+    {name="Donway Ford Sales Ltd.", page=44, status="compliant", stage="Compliant bid"},
+]
+awards = [
+    {name="Yonge Steeles Ford Lincoln Sales Ltd."},
+]
+
+# The estimates include two discretionary option years.
+[calls.1262899-18]
+title = "Parking Tickets - Electronic Paper Rolls & Manual Parking Books"
+package = "download-manager-files/78minutes_public_august23.pdf"
+staff = 88
+minute = "P167"
+vote = 9
+date = "2018-08-23"
+notice = "https://www.merx.com/torontopolice/solicitations/Parking-Tickets-Electronic-Paper-Rolls-Manual-Parking-Books/0000086878"
+portal_ref = "1262899-18"
+posted = "2018-04-27"
+closed = "2018-06-04"
+submissions = 3
+bids = [
+    {name="Canada Ticket Inc.", page=89, status="compliant", lot="Part A – Electronic Ticket Paper Rolls"},
+    {name="Northern Speciality Supplies Inc.", page=89, status="compliant", lot="Part A – Electronic Ticket Paper Rolls"},
+    {name="Data Communications Management Corp.", page=89, status="compliant", lot="Part B – Manual Parking Ticket Books"},
+]
+awards = [
+    {name="Canada Ticket Inc.", lot="Part A – Electronic Ticket Paper Rolls"},
+    {name="Data Communications Management Corp.", lot="Part B – Manual Parking Ticket Books"},
+]
+
+# Security work including supply, installation and maintenance is project-specific.
+[calls.1274590-18]
+title = "Supply and Maintenance of Security Systems"
+package = "download-manager-files/57minutes_public_november22.pdf"
+staff = 180
+minute = "P222"
+vote = 7
+date = "2018-11-22"
+notice = "https://www.merx.com/torontopolice/solicitations/Supply-and-Maintenance-of-Security-Systems/0000104828"
+portal_ref = "1274590-18"
+portal_title = "Supply and Maintenance of Security Systems."
+posted = "2018-07-24"
+closed = "2018-08-28"
+submissions = 1
+bids = [
+    {name="Johnson Controls Canada L.P.", page=182, status="compliant", stage="Sole proposal"},
+]
+awards = [
+    {name="Johnson Controls Canada L.P."},
+]
+
+# P224 selected Workplace Medical Corp. The agreement fell through and a later vote selected another team.
+[calls.1284054-18]
+title = "Medical Advisory Services"
+package = "download-manager-files/57minutes_public_november22.pdf"
+staff = 185
+minute = "P224"
+vote = 9
+date = "2018-11-22"
+follow_up = ["download-manager-files/a0minutes_public_mar26.pdf", 8, "P55", "2019-03-26"]
+notice = "https://www.merx.com/torontopolice/solicitations/Medical-Advisory-Services/0000126534"
+portal_ref = "1284054-18"
+posted = "2018-08-22"
+closed = "2018-09-17"
+submissions = 5
+bids = [
+    {name="Oncidium Inc. - Workplace Health and Cost Solutions", page=186, stage="Presentation"},
+    {name="Workplace Medical Corp.", page=186, stage="Initial selection, no agreement reached"},
+    {name="Drs. Schweigert and Dykeman", page=186, stage="Presentation and subsequent approval"},
+    {name="Wellpoint Health Ltd.", page=186, stage="Submission"},
+    {name="Winsor Health Services Inc.", page=186, stage="Submission"},
+]
+awards = [
+    {name="Drs. Schweigert and Dykeman"},
+]
+
+# The vendor pays concession fees. The Board approved a term without a purchase amount.
+[calls.1280590-18]
+title = "Cafeteria Services"
+package = "download-manager-files/57minutes_public_november22.pdf"
+staff = 173
+minute = "P220"
+vote = 6
+date = "2018-11-22"
+notice = "https://www.merx.com/torontopolice/solicitations/Cafeteria-Services/0000106216"
+portal_ref = "1280590 -18"
+posted = "2018-07-25"
+closed = "2018-08-21"
+submissions = 1
+bids = [
+    {name="Compass Group Canada", page=174, status="compliant", stage="Sole submission"},
+]
+awards = [
+    {name="Compass Group Canada", lot="Cafeteria concession, 2019–2023"},
+]
+
+# The earlier issue received no responses. MERX dates its award after the Board vote.
+[calls.1284963-18B]
+title = "Clinical Psychologists (Contract, Part-time)"
+package = "download-manager-files/04minutes_public_december18.pdf"
+staff = 32
+minute = "P260"
+vote = 7
+date = "2018-12-18"
+notice = "https://www.merx.com/torontopolice/solicitations/Clinical-Psychologists-Contract-Part-time/0000131176"
+portal_ref = "1284963-18B"
+posted = "2018-09-28"
+closed = "2018-10-12"
+submissions = 4
+portal_awards = ["FVB-Psychologists"]
+portal_amount = "Undisclosed"
+portal_award_date = "2019-01-15"
+portal_report = "https://www.merx.com/public/solicitations/842155166/abstract/award"
+bids = [
+    {name="Calian Ltd.", page=34, stage="Submission"},
+    {name="FVB Psychologists", page=34, stage="Highest score and lowest final fee"},
+    {name="North York Rehabilitation Centre", page=34, stage="Submission"},
+    {name="Sands Psychology Professional Corporation", page=34, stage="Submission"},
+]
+
+# Separate electrical and data services term from May 2019. Estimates include options.
+[calls.1295458-18]
+title = "Electrical Repairs, Renovations and Modifications at Toronto Police Service"
+package = "download-manager-files/a0minutes_public_mar26.pdf"
+staff = 85
+minute = "P56"
+vote = 9
+date = "2019-03-26"
+notice = "https://www.merx.com/torontopolice/solicitations/Electrical-Repairs-Renovations-and-Modifications-at-Toronto-Police-Service/0000136613"
+portal_ref = "1295458-18"
+posted = "2018-11-16"
+closed = "2018-12-20"
+submissions = 1
+bids = [
+    {name="Stevens & Black Electrical Contractors Ltd.", page=86, status="compliant", stage="Sole proposal"},
+]
+awards = [
+    {name="Stevens & Black Electrical Contractors Ltd."},
+]
+
+# P79 revises the ceiling through 2019. The earlier figure included a cancelled option year.
+[calls.1191330-16]
+title = "Palo Alto hardware, software, maintenance and professional services"
+package = "download-manager-files/f7minutes_public_april25.pdf"
+staff = 36
+minute = "P79"
+vote = 4
+date = "2019-04-25"
+notice = "https://www.merx.com/public/supplier/interception/view-notice/879456894"
+portal_ref = "1191330-16"
+portal_title = "Palo Alto H/W and S/W Miantenance and Support"
+posted = "2016-11-21"
+closed = "2016-12-08"
+awards = [
+    {name="IntelliGO Networks Inc.", amount="$754,700", lot="Amended contract total through December 2019"},
+]
+
+# The portal award, annual budget and optional third year supply no bid prices.
+[calls.1295172-19]
+title = "Supply and Delivery of Miscellaneous Automotive Parts and Supplies"
+package = "download-manager-files/6dminutes_public_may30.pdf"
+staff = 397
+minute = "P115"
+vote = 17
+date = "2019-05-30"
+notice = "https://www.merx.com/torontopolice/solicitations/Supply-and-Delivery-of-Miscellaneous-Automotive-Parts-and-Supplies/0000143021"
+portal_ref = "1295172-19"
+posted = "2019-02-11"
+closed = "2019-03-18"
+submissions = 5
+portal_awards = ["General Auto Parts / Bumper to Bumper"]
+portal_amount = "$226,810.55"
+portal_report = "https://www.merx.com/public/solicitations/957684758/abstract/award"
+bids = [
+    {name="General Auto Parts", page=398, status="compliant", stage="Lowest priced compliant bidder"},
+    {name="Davies Auto Electric Limited", page=398, status="compliant", stage="Compliant bid"},
+    {name="Avenue Motor Works", page=398, status="compliant", stage="Compliant bid"},
+    {name="NAPA Auto Parts", page=398, status="compliant", stage="Compliant bid"},
+    {name="Rhena Auto Parts", page=398, status="compliant", stage="Compliant bid"},
+]
+
+# September reissue following cancellation of 1312301-19. Four of the six reached pricing.
+[calls.1312301-19A]
+title = "Printer Management Services - revised"
+package = "download-manager-files/fbpublic_minutes_nov21_v2.pdf"
+staff = 71
+minute = "P222"
+vote = 10
+date = "2019-11-21"
+notice = "https://www.merx.com/torontopolice/solicitations/Printer-Management-Services-revised/0000159947"
+portal_ref = "1312301-19A"
+posted = "2019-09-16"
+closed = "2019-10-01"
+submissions = 6
+bids = [
+    {name="A.S.C.A. Office Solutions", page=72, stage="Passed mandatory requirements"},
+    {name="C.W.P. Solutions", page=73, stage="Passed mandatory requirements"},
+    {name="Motion Technology Solutions Inc.", page=73, stage="Passed mandatory requirements"},
+    {name="Q.R.X. Technology Group", page=73, stage="Passed mandatory requirements"},
+    {name="Softchoice Canada Inc.", page=73, stage="Highest score"},
+    {name="Toshiba Canada Ltd.", page=73, stage="Passed mandatory requirements"},
+]
+awards = [
+    {name="Softchoice Canada Inc.", amount="$3.2 million(M)"},
+]
+
+# P54 approved the rounded $6.4 million. The later $2.51 million increases the original limit.
+[calls.1326331-19]
+title = "Construction Management Services for 41 District HQ"
+package = "download-manager-files/a3public_minutes_may21.pdf"
+staff = 52
+minute = "P54"
+vote = 7
+date = "2020-05-21"
+notice = "https://www.merx.com/torontopolice/solicitations/Construction-Management-Services-for-41-District-HQ/0000160862"
+portal_ref = "RFP # 1326331-19"
+posted = "2019-09-27"
+closed = "2019-11-15"
+submissions = 3
+bids = [
+    {name="Eastern Construction Company Limited", page=56, stage="Highest combined technical and pricing score"},
+]
+awards = [
+    {name="Eastern Construction Company Limited", amount="$6.4 Million (M)", lot="Original construction management estimate"},
+]
+[calls.1326331-19.amendment]
+package = "2026/04/PUBLIC_MINUTES_MAY18-1.pdf"
+vote = 8
+minute = "P2023-0518-4.0"
+date = "2023-05-18"
+amount = "$2.51 Million (M)"
+lot = "Increment from $6.41M to $8.92M"
+
+# Invitational RFS under provincial Tender-10941. Four additional years are discretionary.
+[calls.1360462-20]
+title = "Supply of Information Technology Research Services"
+package = "download-manager-files/aapublic_minutes_june19.pdf"
+staff = 77
+minute = "P93"
+vote = 11
+date = "2020-06-19"
+submissions = 4
+bids = [
+    {name="Gartner Canada Co.", page=79, stage="Highest score among four evaluated and priced submissions"},
+]
+awards = [
+    {name="Gartner Canada Co.", amount="$237,300", lot="April 1, 2020 to March 31, 2021, excluding taxes"},
+]
+
+# The estimate includes four discretionary extensions. Only the lowest bidder is named.
+[calls.1354175-20]
+title = "Authorized Reseller for Sierra Wireless Devices"
+package = "download-manager-files/aapublic_minutes_june19.pdf"
+staff = 85
+minute = "P95"
+vote = 12
+date = "2020-06-19"
+notice = "https://www.merx.com/torontopolice/solicitations/Authorized-Reseller-for-Sierra-Wireless-Devices/0000172211"
+portal_ref = "1354175-20"
+posted = "2020-03-04"
+closed = "2020-04-22"
+submissions = 3
+bids = [
+    {name="Bell Mobility Inc.", page=86, stage="Lowest price"},
+]
+awards = [
+    {name="Bell Mobility Inc."},
+]
+
+# The aggregate includes extension options. The training room construction is a separate call.
+[calls.1360407-19]
+title = "Next Generation 9-1-1 Solution"
+package = "download-manager-files/c6public_minutes_sep17.pdf"
+staff = 52
+minute = "P133"
+vote = 5
+date = "2020-09-17"
+notice = "https://www.merx.com/torontopolice/solicitations/Next-Generation-9-1-1-Solution/0000166754"
+portal_ref = "1360407-19"
+posted = "2019-12-13"
+closed = "2020-02-14"
+submissions = 4
+bids = [
+    {name="Comtech Solacom Technologies", page=53, stage="Highest score after demonstration and pricing"},
+]
+awards = [
+    {name="Comtech Solacom"},
+]
+
+# Seven zone responses from four firms, three named. The three decisions are already in MERX.
+[calls.1423357-20]
+title = "Vehicle Towing and Storage Services"
+package = "download-manager-files/d5public_minutes_april22.pdf"
+staff = 120
+minute = "P2021-0422-4.0"
+vote = 8
+date = "2021-04-22"
+notice = "https://www.merx.com/torontopolice/solicitations/Vehicle-Towing-and-Storage-Services/0000189772"
+portal_ref = "1423357-20"
+posted = "2021-01-04"
+closed = "2021-02-19"
+submissions = 4
+portal_awards = ["1512081 Ontario Ltd. O/A ABRAMS", "CLASSIC TOWING & STORAGE", "JP Towing Service & Storage Ltd."]
+portal_amount = "Undisclosed"
+portal_report = "https://www.merx.com/public/solicitations/1671495057/abstract/award"
+bids = [
+    {name="1105729 Ontario Inc. (Classic Towing)", page=124, status="compliant", stage="Next lowest compliant West"},
+    {name="1512081 Ontario Ltd. (Abrams Towing)", page=124, status="compliant", stage="Lowest compliant East and West, awarded East only"},
+    {name="JP Towing and Storage Ltd.", page=125, stage="Downtown"},
+]
+
+# Restricted call. P54/20 p. 54 identifies the low bid. The 2023 increase confirms the prior amount.
+[calls.1298428-19]
+title = "Architectural consulting and design services for the new 41 Division facility"
+package = "download-manager-files/a3public_minutes_may21.pdf"
+staff = 52
+minute = "P2023-0518-4.0"
+vote = 8
+date = "2023-05-18"
+vote_package = "2026/04/PUBLIC_MINUTES_MAY18-1.pdf"
+bids = [
+    {name="W.Z.M.H. Architects", page=54, status="compliant", stage="Lowest compliant bidder"},
+]
+awards = [
+    {name="W.Z.M.H. Architects", amount="$2.3M", prior=true, lot="Initial architectural services"},
+]
+[calls.1298428-19.amendment]
+package = "2026/04/PUBLIC_MINUTES_MAY18-1.pdf"
+vote = 8
+minute = "P2023-0518-4.0"
+date = "2023-05-18"
+amount = "$2.0M"
+lot = "Increment from $2.3M to $4.3M"
+
+# One joint submission resulted in separate authorizations for two physicians.
+[calls.1600330-23]
+title = "Medical Advisory Services"
+package = "download-manager-files/19public_minutes_march18.pdf"
+staff = 67
+minute = "P2024-0318-8.0"
+vote = 11
+date = "2024-03-18"
+notice = "https://www.merx.com/torontopolice/solicitations/Medical-Advisory-Services/0000253313"
+portal_ref = "1600330-23"
+posted = "2023-08-01"
+closed = "2023-09-06"
+submissions = 2
+bids = [
+    {name="Drs. Ronald Dykeman and Michael Schweigert", page=69, status="compliant", stage="One joint proposal, highest-scored meeting all requirements in occupational medicine"},
+]
+awards = [
+    {name="Dr. Ronald Dykeman", lot="Occupational medicine, Apr 1, 2024 to Mar 31, 2027"},
+    {name="Dr. Michael Schweigert", lot="Occupational medicine, Apr 1, 2024 to Mar 31, 2027"},
+]
+
+# The East bid failed. The Board approved a separately negotiated contract for that zone.
+[calls.1698623-24]
+title = "Vehicle Towing & Storage Services"
+package = "download-manager-files/4epublic_board_meeting_minutes_-_april_10_2025.pdf"
+staff = 87
+minute = "P2025-0410-6.0"
+vote = 5
+date = "2025-04-10"
+notice = "https://www.merx.com/torontopolice/solicitations/Vehicle-Towing-Storage-Services/0000283468"
+portal_ref = "1698623-24"
+posted = "2024-12-06"
+closed = "2025-01-20"
+submissions = 5
+bids = [
+    {name="1512081 Ontario Ltd. O/A Abrams Towing", page=87, stage="Highest ranked Central", lot="Central"},
+    {name="1105729 Ontario Inc. O/A Classic Towing", page=87, stage="Highest ranked West", lot="West"},
+    {name="J.P. Towing Service & Storage Ltd.", page=87, stage="Highest ranked Downtown", lot="Downtown"},
+    {name="Williams Towing Service Ltd.", page=87, status="non_compliant", stage="Only East proposal, deemed non-compliant and not evaluated", lot="East"},
+]
+awards = [
+    {name="1512081 Ontario Ltd. O/A Abrams Towing", lot="Central"},
+    {name="1105729 Ontario Inc. O/A Classic Towing", lot="West"},
+    {name="J.P. Towing Service & Storage Ltd.", lot="Downtown"},
+    {name="Williams Towing Service Ltd.", lot="East, separate non-competitive negotiations following non-compliant proposal"},
+]
+
+# Scored prequalifications. MERX result names guard against changed portal records.
+# Only the named respondents in the staff papers supply bid rows.
+
+# Nine scored respondents due to a tie for eighth. The issue month precedes the MERX posting.
+[calls.1145170-14]
+title = "Prequalification for architectural design services"
+package = "download-manager-files/792015-02-19.pdf"
+staff = 107
+minute = "P44"
+vote = 107
+date = "2015-02-19"
+notice = "https://www.merx.com/public/supplier/interception/view-notice/879617891"
+portal_ref = "RFPQ 1145170-14"
+portal_title = "Request for Prequalification"
+posted = "2014-09-08"
+closed = "2014-10-03"
+submissions = 19
+prequalification_stage = "Selected on prequalification score"
+bids = [
+    {name="Dialogue Ontario Inc.", page=108},
+    {name="Cannon Design Ltd", page=108},
+    {name="OneSpace Architecture", page=108},
+    {name="Parkin Architects Ltd.", page=108},
+    {name="Dutra Architects", page=108},
+    {name="Rebanks Pepper Littlewood Architects", page=108},
+    {name="Mallen Gowing Berzins Architecture", page=108},
+    {name="Green Propeller Design", page=108},
+    {name="CS&P Architects", page=108},
+]
+awards = []
+
+# The six firms met the technical threshold. Future assignments still require competition.
+[calls.1180844-17]
+title = "Prequalification for interior design services"
+package = "download-manager-files/61minutes_july27_public.pdf"
+staff = 67
+minute = "P161"
+vote = 7
+date = "2017-07-27"
+notice = "https://www.merx.com/public/supplier/interception/view-notice/879469819"
+portal_ref = "REQUEST FOR PRE-QUALIFICATION (RFPQ) # 1180844-17"
+portal_title = "REQUEST FOR PREQUALIFICATION:Professional Services for Interior design services"
+posted = "2017-03-27"
+closed = "2017-04-13"
+submissions = 13
+prequalification_stage = "Selected on prequalification score"
+bids = [
+    {name="Kasian Architecture Ontario Incorporated", page=67},
+    {name="Stantec Architecture Limited", page=67},
+    {name="Bennett Design Associates Incorporated", page=67},
+    {name="Intercede Facility Management Limited", page=67},
+    {name="I.B.I. Group Architects (Canada) Incorporated", page=67},
+    {name="Infrastructure Interior Design", page=67},
+]
+awards = []
+
+# Nine respondents qualified after a tie. See the staff date discrepancy in P77.
+[calls.1142842-18]
+title = "Prequalification for general contractors for facilities renovations and construction"
+package = "download-manager-files/d2minutes_public_april18.pdf"
+staff = 178
+minute = "P77"
+vote = 11
+date = "2018-04-18"
+notice = "https://www.merx.com/torontopolice/solicitations/MISCELLANEOUS-RENNOVATION-AND-CONSTRUCTION-PROJECTS/0000074969"
+portal_ref = "1142842-18"
+portal_title = "MISCELLANEOUS RENNOVATION AND CONSTRUCTION PROJECTS"
+posted = "2018-01-05"
+closed = "2018-01-29"
+submissions = 22
+prequalification_stage = "Selected on prequalification score"
+bids = [
+    {name="A.G. Reat Construction Company Limited", page=178},
+    {name="Aquicon Construction Company Limited", page=178},
+    {name="Brown Daniels Associates Incorporated", page=178},
+    {name="Harbridge + Cross Limited", page=178},
+    {name="Mettko Limited", page=178},
+    {name="M.J. Dixon Construction Limited", page=178},
+    {name="Stracor Incorporated", page=178},
+    {name="Shurway Contracting Limited", page=178},
+    {name="West Metro Contracting Incorporated", page=178},
+]
+awards = []
+
+# The paper and vote agree on six respondents. Check MERX separately and leave the dates unlinked.
+[calls.1254865-18]
+title = "Prequalification for architectural services"
+package = "download-manager-files/84minutes_public_june21.pdf"
+staff = 98
+minute = "P118"
+vote = 7
+date = "2018-06-21"
+notice = "https://www.merx.com/torontopolice/solicitations/Request-for-RFPQ-for-Architectural-Services-for-various-assignments/0000077780"
+portal_ref = "1254865-18"
+portal_title = "Request for RFPQ for Architectural Services for various assignments"
+conflicting_dates = ["2018-02-05", "2018-03-05"]
+closed = "2018-02-23"
+submissions = 18
+prequalification_stage = "Selected on prequalification score"
+bids = [
+    {name="Rebanks Pepper Littlewood Architects Inc.", page=98},
+    {name="W.H.Z.M. Architects", page=98},
+    {name="Parkin Architects Limited", page=98},
+    {name="Aecom Canada Ltd.", page=98},
+    {name="C.S.&P. Architects", page=98},
+    {name="Stantec", page=98},
+]
+awards = []
+
+# The $3M to $15M figures describe eligibility for future projects.
+[calls.1313148-19]
+title = "Prequalification for general contractors for large facilities renovations and construction"
+package = "download-manager-files/fbpublic_minutes_nov21_v2.pdf"
+staff = 68
+minute = "P221"
+vote = 9
+date = "2019-11-21"
+notice = "https://www.merx.com/torontopolice/solicitations/Prequalification-for-General-Contractors/0000156700"
+portal_ref = "TPS-1313148-19"
+portal_title = "Prequalification for General Contractors"
+posted = "2019-07-30"
+closed = "2019-08-29"
+submissions = 11
+prequalification_stage = "Selected on prequalification score"
+bids = [
+    {name="Steelcore Construction Limited", page=68},
+    {name="Aquicon Construction Company Limited", page=68},
+    {name="Brown Daniels Associates Incorporated", page=68},
+    {name="Elite Construction", page=68},
+    {name="Varcon Construction Corporation", page=68},
+    {name="M.J. Dixon Construction Limited", page=68},
+    {name="Buttcon Limited", page=68},
+]
+awards = []
+
+# The Board identifies 12 of 28 by evaluation. Preserve spelling differences in MERX.
+[calls.1344302-19]
+title = "Request for Pre-Qualification for Information Technology Professional Services"
+package = "download-manager-files/aapublic_minutes_june19.pdf"
+staff = 80
+minute = "P94"
+vote = 11
+date = "2020-06-19"
+notice = "https://www.merx.com/torontopolice/solicitations/Request-for-Pre-Qualification-for-Information-Technology-Professional-Services/0000167131"
+portal_ref = "1344302-19"
+posted = "2019-12-20"
+closed = "2020-02-18"
+submissions = 28
+prequalification_stage = "Selected on prequalification score"
+portal_awards = [
+    "Archipelago Alliance Inc.",
+    "BEVERTEC CST INC.",
+    "Buchanan Technologies",
+    "Computacenter Canada",
+    "Eagle Professional Resources Inc.",
+    "Gartner Canada",
+    "Mindwire Systems Ltd",
+    "PricewaterhouseCoopers LLP - MAIN PwC NATIONAL ACCT",
+    "Procom Consultants Group Ltd-PROCOM",
+    "RS Tec Systems Inc",
+    "Raise",
+    "SRA STAFFING SOLUTIONS LTD.",
+]
+portal_amount = "Undisclosed"
+portal_report = "https://www.merx.com/public/solicitations/1218742755/abstract/award"
+portal_award_date = "2020-07-24"
+bids = [
+    {name="Ian Martin Limited", page=80},
+    {name="PricewaterhouseCoopers LLP", page=80},
+    {name="SRA Staffing Solutions Ltd", page=80},
+    {name="Gartner Canada Co", page=80},
+    {name="RS Tec Systems Inc.", page=80},
+    {name="Eagle Professional Resources Inc.", page=80},
+    {name="Procom Consultants Group Ltd", page=80},
+    {name="Mindwire Systems Ltd", page=80},
+    {name="Buchanan Technologies Ltd", page=80},
+    {name="Archipelago Alliance Inc.", page=80},
+    {name="Bevertec CST Inc.", page=80},
+    {name="TeraMach Technologies Inc.", page=80},
+]
+awards = []
+
+# Three of ten respondents were disqualified. Use the seven Board names and retain raw MERX aliases.
+[calls.1453585-21]
+title = "Architectural Services related to Interior Renovations and Retro-fit Projects"
+package = "download-manager-files/18public_minutes_dec13.pdf"
+staff = 46
+minute = "P2021-1213-5.0"
+vote = 6
+date = "2021-12-13"
+notice = "https://www.merx.com/torontopolice/solicitations/Architectural-Services-related-to-Interior-Renovations-and-Retro-fit-Projects/0000200169"
+portal_ref = "1453585-21"
+posted = "2021-05-19"
+closed = "2021-06-09"
+submissions = 10
+prequalification_stage = "Selected on prequalification score"
+portal_awards = [
+    "+VG Architects",
+    "AECOM Canada ULC",
+    "Bortolotto Design",
+    "DUTRA ARCHITECT",
+    "Kasi DO NOT SUE an",
+    "Rebanks Pepper Littlewood Architects Inc.",
+    "WZMH Architects",
+]
+portal_amount = "Undisclosed"
+portal_report = "https://www.merx.com/public/solicitations/1814774326/abstract/award"
+bids = [
+    {name="Rebanks Pepper Littlewood Architects Inc.", page=46},
+    {name="W.H.Z.M. Architects", page=46},
+    {name="The Ventin Group Limited", page=46},
+    {name="AECOM Canada Ltd.", page=46},
+    {name="Bortolotto Design Architect Inc.", page=46},
+    {name="Dutra Architect Inc.", page=46},
+    {name="Kasian Architectural Ontario Inc.", page=46},
+]
+awards = []
+
+# Seventeen of 20 met mandatory criteria. MERX discloses no suppliers.
+[calls.1446535-21]
+title = "RFPQ for Interior Commercial Renovations between $100,000 and $3,000,000"
+package = "download-manager-files/a1public_minutes_march31.pdf"
+staff = 57
+minute = "P2022-0331-4.0"
+vote = 5
+date = "2022-03-31"
+notice = "https://www.merx.com/torontopolice/solicitations/RFPQ-for-Interior-Commercial-Renovations-between-100-000-and-3-000-000/0000197488"
+portal_ref = "1446535-21"
+posted = "2021-04-21"
+closed = "2021-05-03"
+submissions = 20
+prequalification_stage = "Selected on prequalification score"
+portal_awards = [
+    "Undisclosed",
+]
+portal_amount = "Undisclosed"
+portal_report = "https://www.merx.com/public/solicitations/1783017357/abstract/award"
+bids = [
+    {name="Elite Construction Inc.", page=57},
+    {name="B.D.A. Inc.", page=57},
+    {name="Buttcon Limited", page=57},
+    {name="Gen-eer Construction Limited", page=57},
+    {name="Chart Construction Management Inc.", page=57},
+    {name="Magil Construction Ontario Inc.", page=57},
+]
+awards = []
+
+# Eight responses include a no bid. This is distinct from the audio visual RFP 2022-01.
+[calls."R.F.P.Q. # 2022-01"]
+title = "Security Penetration Testing Services"
+package = "download-manager-files/10public_minutes_sep13.pdf"
+staff = 41
+minute = "P2022-0913-5.0"
+vote = 7
+date = "2022-09-13"
+notice = "https://www.merx.com/torontopolice/solicitations/Security-Penetration-Testing-Services/0000222334"
+portal_ref = "RFPQ# 2022-01"
+posted = "2022-04-22"
+closed = "2022-05-17"
+submissions = 7
+declines = 1
+prequalification_stage = "Selected on prequalification score"
+portal_awards = [
+    "ISA Cybersecurity Inc.",
+    "Packetlabs Ltd.",
+]
+portal_amount = "Undisclosed"
+portal_report = "https://www.merx.com/public/solicitations/2179721243/abstract/award"
+bids = [
+    {name="Packetlabs", page=43},
+    {name="ISA Cybersecurity", page=43},
+]
+awards = []
+
+# The sole qualified proponent passed three stages. The April 2023 purchase is a later decision.
+[calls."R.F.P.Q. # 2021-05"]
+title = "Supply and delivery of software, maintenance, and professional services for the acquisition and implementation of a new Records Management System (R.M.S.)"
+package = "download-manager-files/10public_minutes_sep13.pdf"
+staff = 28
+minute = "P2022-0913-4.1"
+vote = 6
+date = "2022-09-13"
+notice = "https://www.merx.com/torontopolice/solicitations/Records-Management-System/0000212164"
+portal_ref = "2021-05"
+portal_title = "Records Management System"
+posted = "2021-11-15"
+closed = "2021-12-10"
+submissions = 5
+prequalification_stage = "Passed mandatory criteria and reference checks at prequalification"
+portal_awards = [
+    "Niche Technology Inc",
+]
+portal_amount = "$1.00"
+portal_report = "https://www.merx.com/public/solicitations/2022800951/abstract/award"
+bids = [
+    {name="Niche Technologies", page=28, status="compliant"},
+]
+awards = []
+
+# The staff paper names all 28 above threshold. The vote reprints only 16. Exclude one no bid.
+[calls."R.F.P.Q. # 2023-01"]
+title = "Information Technology Professional Services"
+package = "2026/04/PUBLIC_MINUTES_MAY18-1.pdf"
+staff = 139
+minute = "P2023-0518-6.0"
+vote = 9
+date = "2023-05-18"
+notice = "https://www.merx.com/torontopolice/solicitations/Information-Technology-Professional-Services/0000239592"
+portal_ref = "RFPQ 2023-01"
+posted = "2023-01-19"
+closed = "2023-03-06"
+submissions = 42
+declines = 1
+prequalification_stage = "Met the 75 percent prequalification threshold"
+portal_awards = [
+    "01 Millennium Consulting",
+    "22nd Century Technologies Canada Inc",
+    "Akkodis Canada Inc.",
+    "Amyantek Inc",
+    "Attain Insight Solutions Inc",
+    "BEVERTEC CST INC.",
+    "Buchanan Technologies",
+    "Calian Ltd.",
+    "DLS Technology Corporation",
+    "FinneyTaylor Consulting Group Ltd.",
+    "ISA Cybersecurity Inc.",
+    "IT/IQ Group",
+    "Kairos IT Corporation",
+    "Maplesoft Consulting",
+    "Mindwire Systems Ltd",
+    "OXARO Inc.",
+    "OnX Enterprise Solutions Ltd.",
+    "PrecisionERP Incorporated",
+    "PricewaterhouseCoopers LLP - MAIN PwC NATIONAL ACCT",
+    "Raise",
+    "Randstad Canada",
+    "S.i. Systems ULC",
+    "TEEMA Solutions Group Inc.",
+    "TEKsystems Canada Corp.",
+    "TES CONTRACT SERVICES",
+    "Tundra Technical Solutions",
+    "Workiy Inc.",
+    "vTGroup Solution",
+]
+portal_amount = "$1.00"
+portal_report = "https://www.merx.com/public/solicitations/2389941092/abstract/award"
+portal_award_dates = { "IT/IQ Group"="2023-05-01", "TES CONTRACT SERVICES"="2023-05-01" }
+bids = [
+    {name="01 Millennium Consulting Incorporated", page=139},
+    {name="22nd Century Technologies Canada, Incorporated", page=139},
+    {name="Amyantek Incorporated", page=139},
+    {name="Attain Insight Solutions Incorporated", page=139},
+    {name="Bevertec CST Incorporated", page=139},
+    {name="Buchanan Technologies Limited", page=139},
+    {name="Calian Limited", page=139},
+    {name="D.L.S. Technology Corporation", page=139},
+    {name="Finney Taylor Consulting Group Limited", page=139},
+    {name="ISA Cybersecurity Incorporated", page=139},
+    {name="I.T./I.Q. Tech Recruiters Incorporated", page=139},
+    {name="Kairos I.T. Corporation", page=139},
+    {name="Maplesoft Consulting Incorporated", page=139},
+    {name="Mindwire Systems Limited", page=139},
+    {name="Modis Canada Incorporated", page=139},
+    {name="OnX Enterprise Solutions Limited", page=139},
+    {name="Precision ERP Incorporated", page=140},
+    {name="PricewaterhouseCoopers .L.L.P.", page=140},
+    {name="Raise (formerly Ian Martin)", page=140},
+    {name="Randstad Interim Incorporated", page=140},
+    {name="Raymond Chabot Grant Thornton Consulting Incorporated", page=140},
+    {name="S.i. Systems U.L.C.", page=140},
+    {name="TEEMA Solutions Group, Incorporated", page=140},
+    {name="TEKsystems Canada Corp.", page=140},
+    {name="The Employment Solutions Contract Services Incorporated", page=140},
+    {name="Tundra Technical Solutions Incorporated", page=140},
+    {name="vTech Solution Incorporated", page=140},
+    {name="Workiy Incorporated", page=140},
+]
+awards = []
+
+# Eleven of 16 met mandatory requirements. MERX dates its results to the roster start.
+[calls.1765908-25]
+title = "Architectural Services (Pre-Qualification)"
+package = "2026/09/Public-Board-Minutes-April-13-2026.pdf"
+staff = 204
+minute = "P2026-0413-13.0"
+vote = 12
+date = "2026-04-13"
+notice = "https://www.merx.com/torontopolice/solicitations/Architectural-Services-Pre-Qualification/0000305730"
+portal_ref = "1765908-25"
+posted = "2025-10-27"
+closed = "2025-12-01"
+submissions = 16
+prequalification_stage = "Selected on prequalification score"
+portal_awards = [
+    "AECOM Canada ULC",
+    "Gow Hastings Architects",
+    "Kasian Architecture Interior Design and Planning",
+    "NORR Architects & Engineers Limited",
+    "RDH Architects Inc.",
+    "Stantec",
+]
+portal_amount = "$1.00"
+portal_report = "https://www.merx.com/public/solicitations/3647211252/abstract/award"
+portal_award_date = "2026-04-15"
+bids = [
+    {name="AECOM Canada Ltd.", page=204},
+    {name="Gow Hastings Architects", page=204},
+    {name="Kasian Architecture Interior Design & Planning Ltd.", page=204},
+    {name="NORR Architects & Engineering Ltd.", page=204},
+    {name="RDH Architects Inc.", page=204},
+    {name="Stantec Architecture Ltd.", page=204},
+]
+awards = []
+
+# Forty of 44 met mandatory requirements. The ten approved names are on pp. 13, 209 and 212.
+[calls.1831516-25]
+title = "General Contractor Services (Pre-Qualification)"
+package = "2026/09/Public-Board-Minutes-April-13-2026.pdf"
+staff = 209
+minute = "P2026-0413-14.0"
+vote = 13
+date = "2026-04-13"
+notice = "https://www.merx.com/torontopolice/solicitations/General-Contractor-Services-Pre-Qualification/0000306568"
+portal_ref = "1831516-25"
+posted = "2025-11-05"
+closed = "2025-12-11"
+submissions = 44
+prequalification_stage = "Selected on prequalification score"
+portal_awards = [
+    "Compass Construction Resources Ltd.",
+    "Frontier Group of Companies Inc.",
+    "H N Construction Limited",
+    "M.J. Dixon Construction Ltd.",
+    "Matheson Constructors",
+    "Mavcor Inc.",
+    "Renokrew",
+    "Ritestart Limited",
+    "Rutherford Contracting Ltd.",
+    "ZGEMI INC.",
+]
+portal_amount = "$1.00"
+portal_report = "https://www.merx.com/public/solicitations/3659415524/abstract/award"
+portal_award_date = "2026-04-15"
+bids = [
+    {name="Compass Construction Resources Limited", page=209},
+    {name="Frontier Group of Companies Incorporated", page=209},
+    {name="H. N. Construction Limited", page=209},
+    {name="M.J. Dixon Construction Limited", page=209},
+    {name="Matheson Constructors Limited", page=209},
+    {name="Mavcor Incorporated", page=209},
+    {name="Renokrew", page=209},
+    {name="Ritestart Limited", page=209},
+    {name="Rutherford Contracting Limited", page=209},
+    {name="ZGEMI Incorporated", page=209},
+]
+awards = []
+
+# P2023-0428-7.0 confirms the acquisition after the separate 2022 prequalification.
+[[changes]]
+ref = "R.F.P.Q. # 2021-05"
+path = "2026/04/PUBLIC_MINUTES_APRIL28.pdf#page=207"
+sha256 = "88073a82993956edc842f743015f2745bdea82270e55a96bdfeffdd1011ac855"
+parent_sha256 = "34d9173ae894d9a94375973ae331e45b9666cc5a09b8318e752a7b7d869d2fd0"
+vote = 12
+date = "2023-04-28"
+title = "Supply and delivery of software, maintenance, and professional services for the acquisition and implementation of a new Records Management System (R.M.S.)"
+supplier = "Niche Technology Inc."
+amount = "$12.4 million (M)"
+reference = "R.F.P.Q. # 2021-05"
+lot = "Initial five-year term excluding taxes"
+
+[[changes]]
+ref = "1185778-16"
+path = "download-manager-files/b6public_minutes_june24.pdf#page=223"
+sha256 = "dd0b14b6d0b19d91da630ae47ddebaddc47fa906244f021fb29eb2275474c8bf"
+parent_sha256 = "0db5ea2071064c2b5a1905d167cb53eaeb3ed4edd53374bf702d8e6d58d18567"
+vote = 7
+date = "2021-06-24"
+title = "Contract Increase for ACCEO Solutions Inc. for Wireless Parking Ticket Issuance System Enhancement and Integrated Vehicle Impound Parking Module"
+supplier = "ACCEO Solutions Inc."
+amount = "$1.53M"
+lot = "System enhancement, June 2021"
+
+[[changes]]
+ref = "1185778-16"
+path = "2026/04/PUBLIC_MINUTES_JUNE22.pdf#page=35"
+sha256 = "73df241bed98f8841103add148cc292d9c6121ef8c4b9f579bf5e8d15e988801"
+parent_sha256 = "d874cd07b39a1fa5b0f4e560afaf501bf9c904e280c5ea55dd608d601a325069"
+vote = 7
+date = "2023-06-22"
+title = "Contract extension and increase for Wireless Parking Ticket Issuance System (W.I.P.S.) support, maintenance and system updates, September 1, 2023 to August 31, 2025"
+supplier = "ACCEO Solutions Inc."
+amount = "$646K"
+reference = "1185778-16"
+lot = "Support and updates, September 2023 to August 2025"
+
+[[changes]]
+ref = "1295458-18"
+path = "download-manager-files/19public_minutes_march18.pdf#page=71"
+sha256 = "5d34accc29587788926622009432259605f3c0ad4505fde6760a642335ce9d63"
+parent_sha256 = "1ad69fd84590b4f7f2d8c27d9c073cf7d36a3c71e6dae0b0b50238c3358f6074"
+vote = 12
+date = "2024-03-18"
+title = "Contract extension and increase for electrical services (electrical and data repairs, renovations, upgrading and modifications at Service facilities)"
+supplier = "Stevens & Black Electrical Contractors Ltd."
+amount = "$4.5M"
+lot = "Amended ceiling through December 2024"
+
+[[changes]]
+ref = "10000109-26"
+path = "2026/07/Public-Meeting-Minutes-May-14-2026.pdf#page=498"
+sha256 = "23a0a3820ec23b722305b76fd54f6199c342653b29cd48a990dce917ff3d8b59"
+parent_sha256 = "6d2abc8754df5caab06703dd2474ec639811b8b1a366f537f2a0be750982184b"
+vote = 18
+date = "2026-05-14"
+title = "Lifecycle Replacement of Electronic Parking System (E.P.S.) Hardware"
+supplier = "ACCEO Solutions Inc."
+amount = "$2.81 Million"
+reference = "10000109-26"
+lot = "Estimated cost for five years and two optional one-year extensions"
+hardware = true
+
+[calls."1116072-11"]
+# P245, pp. 110–111 identifies the winning quotation and both earlier approvals. P284, pp. 70–71 confirms a further single-source extension. Rates exclude taxes.
+title = "Dry cleaning, pressing and laundering services"
+package = "download-manager-files/bc2015-09-17.pdf"
+staff = 110
+minute = "P269/11"
+vote = 110
+date = "2011-10-20"
+posted = "2011-08-26"
+submissions = 3
+bids = [
+  { name = "The Dry Cleaner", page = 111 },
+]
+awards = [
+  { name = "The Dry Cleaner-1639181 Ontario Inc.", lot = "Initial term, 2012–14" },
+]
+extensions = [
+  { package = "download-manager-files/bc2015-09-17.pdf", vote = 110, minute = "P206/14", date = "2014-09-11", lot = "First extension, 2015" },
+  { package = "download-manager-files/bc2015-09-17.pdf", vote = 111, minute = "P245/15", date = "2015-09-17", lot = "Second extension, 2016", amount = "$2.95 per voucher (plus applicable taxes)" },
+  { package = "download-manager-files/3aminutes_dec19_public.pdf", vote = 71, minute = "P284/16", date = "2016-12-19", lot = "Single-source extension, 2017", amount = "$3.10 per voucher (plus applicable taxes)" },
+]
+
+[calls."1121881-11"]
+# P247, pp. 115–117 identifies the original vendor and three authorizations. Capital program and annual maintenance estimates are budgets.
+title = "Networking hardware, software, professional services and Cisco SMARTnet maintenance"
+package = "download-manager-files/bc2015-09-17.pdf"
+staff = 116
+minute = "P297/11"
+vote = 116
+date = "2011-11-24"
+awards = [
+  { name = "OnX Enterprise Solutions Ltd.", lot = "Initial term, 2012–14" },
+]
+extensions = [
+  { package = "download-manager-files/bc2015-09-17.pdf", vote = 116, minute = "P258/14", date = "2014-11-13", lot = "First extension, 2015" },
+  { package = "download-manager-files/bc2015-09-17.pdf", vote = 117, minute = "P247/15", date = "2015-09-17", lot = "Second extension, 2016, including Cisco SMARTnet" },
+]
+
+[calls."1133598-13"]
+# P87, pp. 252–253 confirms Morneau over four other proposals. The $325,000 estimate for 2016 is not a price for the extension through July 2017.
+title = "Employee and Family Assistance Program services"
+package = "download-manager-files/baminutes_apr20_public.pdf"
+staff = 252
+minute = "P179/13"
+vote = 252
+date = "2013-06-20"
+submissions = 5
+portal_ref = "RFP#1133598-13"
+portal_title = "RFP#1133598-13 (Professional Services For: Employee & Family Assistance Program)"
+posted = "2013-03-01"
+closed = "2013-03-25"
+notice = "https://www.merx.com/public/supplier/interception/view-notice/879455394"
+bids = [
+  { name = "Morneau Shepell", page = 252 },
+]
+awards = [
+  { name = "Morneau Shepell", lot = "Initial term, August 2013 to July 2016" },
+]
+extensions = [
+  { package = "download-manager-files/baminutes_apr20_public.pdf", vote = 253, minute = "P87/16", date = "2016-04-20", lot = "Extension, August 2016 to July 2017" },
+]
+
+[calls."1274522-18"]
+# Six proposals on p. 29. The July 2019 MERX result has no price. The Board subsequently approved a ceiling on pp. 5–6, distinct from the cost breakdown on p. 28.
+title = "Innovation Partnership for Automated Business Process Re-Engineering and Collaboration"
+package = "download-manager-files/36public_minutes_feb25.pdf"
+staff = 27
+minute = "P21/20"
+vote = 6
+date = "2020-02-25"
+submissions = 6
+later_limit = true
+portal_ref = "1274522-18"
+portal_title = "Innovation Partnership for Automated Business Process Re-Engineering and Collabo"
+posted = "2018-06-18"
+closed = "2018-08-13"
+notice = "https://www.merx.com/torontopolice/solicitations/Innovation-Partnership-for-Automated-Business-Process-Re-Engineering-and-Collabo/0000101474"
+portal_awards = ["PricewaterhouseCoopers LLP - MAIN PwC NATIONAL ACCT"]
+portal_amount = "Undisclosed"
+portal_report = "https://www.merx.com/public/solicitations/783762975/abstract/award"
+portal_award_date = "2019-07-05"
+bids = [
+  { name = "PwC", page = 29 },
+]
+awards = [
+  { name = "Price Waterhouse Coopers", lot = "Revised contract ceiling, excluding taxes", amount = "$1.9 Million" },
+]
+
+[calls."1323392-20"]
+# June report pp. 45, 50–51 and 216. July p. 162 explicitly names MNP and 1323392-20. The reports differ on RFP versus RFQ. Exclude the similarly titled 2019 listing.
+title = "Use of Force Review"
+package = "download-manager-files/b6public_minutes_june24.pdf"
+staff = 51
+minute = "Independent review of conducted energy weapons"
+vote = 162
+date = "2021-07-29"
+prior = true
+vote_package = "download-manager-files/ccpublic_minutes_july29.pdf"
+portal_ref = "1323392-20"
+portal_title = "USE OF FORCE REVIEW"
+posted = "2020-07-31"
+closed = "2020-09-11"
+notice = "https://www.merx.com/torontopolice/solicitations/USE-OF-FORCE-REVIEW/0000180777"
+awards = [
+  { name = "MNP LLP" },
+]
+
+[calls."1339353-19"]
+# Page 493 names Randstad on the competitive 2020 engagement, completed in 2021. Page 494 reports spend. The later G2S authority is separate.
+title = "Geographic information system professional services"
+package = "2026/07/Public-Meeting-Minutes-May-14-2026.pdf"
+staff = 493
+minute = "P2026-0514-12.0, background"
+vote = 493
+date = "2026-05-14"
+prior = true
+awards = [
+  { name = "Randstad Technologies" },
+]
+
+[calls."1452763-22"]
+# Page 137 confirms the June 2022 Moon-Matz award already on MERX. The maintenance extension with Nex and the 2021 notice are separate.
+title = "Site audits of overhead doors, gates and parking arms"
+package = "2026/04/PUBLIC_MINUTES_MAY18-1.pdf"
+staff = 137
+minute = "P2023-0518-5.0, background"
+vote = 137
+date = "2023-05-18"
+prior = true
+portal_ref = "1452763-22"
+portal_title = "Site Audits - Overhead Doors, Gates & Parking Arms at TPS Locations"
+posted = "2022-03-25"
+closed = "2022-04-21"
+notice = "https://www.merx.com/torontopolice/solicitations/Site-Audits-Overhead-Doors-Gates-Parking-Arms-at-TPS-Locations/0000220490"
+portal_awards = ["Moon-Matz Ltd."]
+portal_amount = "Undisclosed"
+portal_report = "https://www.merx.com/public/solicitations/2156280230/abstract/award"
+portal_award_date = "2022-06-01"

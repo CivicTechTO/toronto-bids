@@ -1,0 +1,775 @@
+# Public Toronto Zoo reports and decisions. Each key is year / City backgroundfile number.
+# "omit" matches only these native references. An empty string means the report URL,
+# and #N is its one-based contract suffix. "requires" makes omission depend on
+# the original report being present. Unpriced updates and unsupported claims
+# cannot establish additional awards or bids on their own.
+# A report carries the award. Its separately listed "table_for" attachment supplies bids.
+
+["2015/76755"]
+sha256 = "43842bca76de00e5534fb2d49c2008a06dc1b7ba46666d58a525960fdab7c404"
+omit = ["#2", "#3", "#4"]
+
+["2015/78554"]
+sha256 = "745be1f0cbf997eb2c6d4e5dead7c1259f94b430991b1d99f73996c6bcfba780"
+omit = ["#1", "#2"]
+
+["2015/80382"]
+sha256 = "dcec82a8d82b5c16a76599c04d306fe934c99e512d71abb7308a7d9ee32fb7e3"
+omit = ["RFP 02 (2015-03)"]
+requires = "2015/81238"
+
+["2015/81238"]
+sha256 = "dcec82a8d82b5c16a76599c04d306fe934c99e512d71abb7308a7d9ee32fb7e3"
+item = "2015.ZB4.4"
+title = "Master Plan - Consulting Services"
+old_title = "A Request for Proposal – RFP 02 (2015-03) for Master Plan - Consulting Services was issued on"
+date = 2015-06-19
+ref = "RFP 02 (2015-03)"
+award = ["MMM Group Limited", "$380,686.00"]
+header = "BULK PROPOSAL PRICE (includes disbursements and applicable taxes)"
+
+["2015/83331"]
+sha256 = "3e8ca1a190a5c83a2e243715983d1e709501b50912af30acb837a03b8aac9475"
+omit = ["#1", "#2", "#3"]
+
+["2015/83357"]
+old_keys = [["unknown", "Shared Service Study"], ["RFP", "CATS/TASS project implementation"]]
+sha256 = "a566fdb85810f415c9a447832ac3bf5d7738fb4dde7d5c221ca027c90e6ba1c2"
+omit = ["#1", "#3", "#4"]
+
+["2016/90640"]
+sha256 = "5048b3e12e107f247dc6af96c0b581366a923f6f4957a6547687de92381ba508"
+omit = ["#1", "#2"]
+
+["2016/90658"]
+sha256 = "f2f17b6b65099e663b57401b35e2365c265e4c227cb4e83e1095c825ec1ddba3"
+omit = [""]
+
+["2016/90659"]
+sha256 = "ac2fada4a0635a9921575a78cf43bb0b6b5fac6372b4d7e64ce5b392d743bae8"
+omit = ["#1", "#2"]
+
+# 2016.ZB9.8 p. 1. The earlier authority to procure a search firm
+# and the later presentation to the Board do not date the selection.
+["2016/93485"]
+sha256 = "200769adcc798fa02ee9820ac9e78b3f07b439c6cb9b673bc8cea63165255ca3"
+prior_supplier = "Boyden Ltd."
+title = "Recruitment for the Toronto Zoo fundraising board"
+
+["2017/103389"]
+sha256 = "b616130fcc0c38005804e2554595814b23cfaae4f2d04e661922429a8959f313"
+omit = ["#1", "#2"]
+
+["2018/112655"]
+sha256 = "3f29dcbee54e8d442ebfb14b52445c3b42b351930e25bb9203e3cfc670844ca7"
+omit = ["#1", "#2"]
+
+["2018/120507"]
+sha256 = "c5d52ab6ebcb37e39ab20d3267ebf0330f47943a2e32621953cef7d17ab74ef5"
+omit = ["RFQ #27 (2018-07)"]
+requires = "2018/121943"
+
+["2018/121687"]
+sha256 = "fc9418f774a2b82d1172ca83ffd784c7ea1ade7f00ad900702aeb88756f4e100"
+omit = ["RFQ #27 (2018-07)"]
+requires = "2018/121943"
+
+["2018/121842"]
+sha256 = "93f64d8c762cf135c644f0944e2030814426d6426bfab3295264bd307b0cf6ec"
+item = "2018.ZB24.10"
+date = 2018-11-29
+ref = "RFP #21 (2018-04)"
+award = ["Precise ParkLink", "$307,149"]
+header = "PROPOSAL PRICE (excluding applicable taxes)"
+
+["2018/121943"]
+old_keys = [["RFQ 27 (2018-07)", "Appendix I – Schedule of Tenders Received"]]
+sha256 = "c99eb74ee46c94bb0cde02af8ca883df97ade0e6715dcfec96c23e3ee865654a"
+item = "2018.ZB24.4"
+date = 2018-11-29
+ref = "RFQ #27 (2018-07)"
+award = ["Tri-Unite Systems", "$410,563.00"]
+header = "BULK TENDER (incl. applicable taxes)"
+
+["2018/122143"]
+sha256 = "9dabf326859f99c50c443f9d54aa72d858d3cd42487240e6b5d4f4ed6492c774"
+item = "2018.ZB24.17"
+title = "Consulting Services – Outdoor Orangutan Exhibit"
+old_title = "Orangutan Exhibit, RFP 58 (2018-10)."
+date = 2018-11-29
+ref = "RFP 58 (2018-10)"
+award = ["Zeidler Partnership Architects", "$350,075.00"]
+header = "PROPOSAL PRICE (excluding applicable taxes)"
+
+["2019/124291"]
+old_keys = [["Not stated", "Remaining design work for the Orangutan III Outdoor Exhibit"]]
+sha256 = "6dd54ba0f19e2c8402be512ceae4dbf833abaceac698562cd3102e42c2d33099"
+omit = ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8", "#9", "#10"]
+
+["2019/124311"]
+sha256 = "cfcaf5853739866184b1c294f5d764dbeac5cd47ce1aff067c82dae1334fdf11"
+omit = ["#1", "#2"]
+
+["2019/124312"]
+sha256 = "33cd214ce9a59183ef4f02b5a5d65d6b5da5d74312e28d9f75743310134b19bc"
+omit = ["RFT 47 (2018-10)"]
+requires = "2019/126679"
+
+# ZB1.16 p. 1. Confidential proposal, repeated at ZB2.16.
+["2019/124335"]
+sha256 = "d4f2c6bc13b9cb48e1f3f9ad9452947d3c720ea5cf14e1151e7507ab916d1fbe"
+["2019/124335".unnamed]
+ref = "2019 SPECIAL EXHIBIT"
+title = "multi-year special exhibit at the Toronto Zoo"
+
+["2019/126677"]
+sha256 = "509ceabe3c44257a9e269fe2d5f6fef7b18e5145196d058d21c1659966ca13d8"
+omit = ["#1", "#2"]
+
+["2019/126678"]
+old_keys = [["RFP 03 (2018-10)", "Subject: PEOPLE MOVER VEHICLE (ZOOMOBILE) RFP"]]
+sha256 = "f08015fa60e7220539667c11d726ed4a2154e5c47771b0de47701b2693e87f7e"
+item = "2019.ZB2.4"
+date = 2019-02-15
+ref = "RFP #03 (2018-10)"
+award = ["TDI Production Services", "$1,993,500"]
+header = "PROPOSAL PRICE (per tram excluding taxes)"
+# Page 1 identifies one anonymous disqualified response to the earlier RFP.
+["2019/126678".unnamed]
+ref = "RFP 03 (2018-02)"
+title = "Winterized People Mover (Zoomobile)"
+posted_date = "2018-03-23"
+
+["2019/126679"]
+sha256 = "2b9273879c4d6f83094703e822e07ceab2a984c7d49ab810351ef506176350f8"
+item = "2019.ZB2.5"
+title = "Wayfinding Fabrication & Installation"
+old_title = "This report recommends the award of the Request for Tender for the Wayfinding"
+date = 2019-02-15
+ref = "RFT 47 (2018-10)"
+award = ["Atec Signs Inc.", "$491,997.00"]
+# Appendix I, p. 3. The smaller scope was selected. Each partial price is
+# an alternative to the bulk price, not an amount to add to it.
+price_stage = "Full and partial tender alternatives"
+columns = [
+    ["Full tender", "BULK TENDER (excl. applicable taxes)"],
+    ["Partial tender", "PARTIAL PRICE TO AWARD (excl. applicable taxes)"],
+]
+prices = [
+    ["Atec Signs", "$2,125,611.20", "$491,997.00"],
+    ["Knight Signs", "$2,517,629.00", "$578,130.00"],
+    ["Zip Signs", "$2,972,025.00", "$667,701.00"],
+    ["Steel Art Signs", "$3,488,143.70", "$1,311,703.48"],
+]
+no_bid = ["Provincial Sign Systems", "WSI Sign"]
+
+["2019/126705"]
+sha256 = "9c76da715f9eee5e4eb4fe533bc5b0c5a2ef569fb5c6dad04ea7b5e230f4e0f5"
+omit = ["#1", "#6", "#9", "#12"]
+
+["2019/138924"]
+sha256 = "5724ab4e57d75dd5f7939dee83c6d42fc7867c52542661b7d882b2d1f8063cd4"
+item = "2014.ZB36.3"
+date = 2014-11-27
+ref = "2014.ZB36.3"
+award = ["Compass Group Canada Ltd.", "$3.0 million"]
+# The contribution was due from Compass. The original contract fee was percentage-based.
+call = "RFP #40 (2014-10)"
+
+# 2022.ZB20.5 pp. 15–16. The RFP selection followed the livecam pilot.
+["2022/199184"]
+sha256 = "defb5df1fb5773dce4e74821e09f5a867ba6a4862655a0648273dee3a823169a"
+prior_supplier = "Brizicam"
+title = "Zoolife Livecam Program"
+
+["2022/223798"]
+sha256 = "7c27909c238ac89cba5bb49e341b93b9674a286585a276da27f1ab3bfa22525d"
+item = "2022.ZB21.10"
+date = 2022-04-14
+ref = "TZC T 11 (2022-02)"
+award = ["Twin Contracting", "$674,000.00"]
+
+["2022/223799"]
+sha256 = "98b5812e14512b0608cfb07b7a030eeb83d5f94ded4d15097043c51b14d87045"
+table_for = "2022/223798"
+count = 4
+header = "BULK TENDER (HST Extra)"
+ref = "TZC T 11-2022-02"
+excluding_hst = true
+
+["2023/234270"]
+sha256 = "b841f551e536bd8ac5bd76669da02dae3793862ac798b63a0937121b44807c00"
+item = "2023.ZB2.3"
+date = 2023-02-17
+ref = "RFT-56"
+old_title = "Africa Restaurant, Hyena, Hippo - Tender Award"
+title = "Roof Replacement & Skylight Repairs at Caribou Café, Africa Restaurant, Hyena, Hippo"
+award = ["Provincial Industrial Roofing and Sheet Metal Co Ltd.", "$737,050.00"]
+
+["2023/234271"]
+sha256 = "fa3a7944b2eee3c935c50cbaec4aca3cdd3663c2017410caf5c10b4c88790cd1"
+table_for = "2023/234270"
+count = 5
+header = "BULK TENDER (HST Extra)"
+excluding_hst = true
+
+["2023/234273"]
+sha256 = "3fcc636b0f8848cf1e9c754300fd9edd37af3dbe92c7affbb2088d503beb46f7"
+item = "2023.ZB2.5"
+title = "Design-Build Greenhouse Retrofit"
+old_title = "Design-Build Greenhouse Retrofit - RFP Award"
+date = 2023-02-17
+ref = "RFP-44"
+award = ["Twin Contracting", "$870,000.00"]
+
+["2023/234274"]
+sha256 = "d9ea8d20d29d183d3a2db084cde10abedacb4353b2731d1a31671356bc06f3b2"
+table_for = "2023/234273"
+count = 2
+header = "TOTAL PRICE (HST Extra)"
+excluding_hst = true
+
+["2023/234278"]
+sha256 = "305ebe829259d503ef8dff54584941135463ca162b67959bfef9599ca5e57322"
+item = "2023.ZB2.4"
+title = "Design-Build Wildebeest Building"
+old_title = "Design-Build Wildebeest Building - RFP Award"
+date = 2023-02-17
+ref = "RFP-68"
+award = ["Twin Contracting", "$1,042,000.00"]
+
+["2023/234282"]
+sha256 = "941f25ea9771a991a5030ba73dc33227c7929d23caba76343a5f6664595e2c51"
+table_for = "2023/234278"
+count = 1
+header = "TOTAL PRICE (HST Extra)"
+excluding_hst = true
+
+["2023/235741"]
+sha256 = "e7ea28a2563974f9004485b081471c08e0defdf5177da9739694f53eef7446ee"
+item = "2023.ZB3.3"
+date = 2023-04-20
+ref = "NRFP-08"
+award = ["PCL Constructors Canada Inc.", "$2,713,909.15"]
+
+["2023/235742"]
+sha256 = "2134401626dfb6abcc90033e3fb08b2c52be3c70a8e3b2e0260a01de1228ee60"
+table_for = "2023/235741"
+count = 6
+header = "TOTAL PRICE (HST Extra)"
+ref = "NRFP-52"
+excluding_hst = true
+
+["2023/239177"]
+sha256 = "686ee348f32aa52367f86a7230e1143622f675322e308061207bd205db19cc49"
+item = "2023.ZB5.3"
+date = 2023-09-22
+ref = "RFT-17"
+award = ["Provincial Industrial Roofing and Sheet Metal Co Ltd.", "$1,119,950.00"]
+
+["2023/239178"]
+sha256 = "30a1d21071fe6626933cd5fad2640b1c862ecabb8072b502ae154711e8e6d39e"
+table_for = "2023/239177"
+count = 6
+excluding_hst = true
+# Attachment 1, p. 1. The last price in each row guards the cached total.
+# The two components sum to that total. Only the components become bid rows.
+price_stage = "Components of the submitted roof price"
+columns = [["Base work", "BASE"], ["Recommended extras", "RECOMMENDED EXTRAS"]]
+prices = [
+    ["Provincial", "$771,300", "$390,150", "$1,161,450"],
+    ["Trio", "$794,000", "$490,600", "$1,284,600"],
+    ["Semple Gooder", "$816,211", "$437,652", "$1,253,863"],
+    ["Triumph", "$817,000", "$365,500", "$1,182,500"],
+    ["Solar", "$846,000", "$450,700", "$1,296,700"],
+    ["Flynn", "$869,000", "$462,000", "$1,331,000"],
+]
+
+["2023/239180"]
+sha256 = "8ac67223882a9bdc9de8487d9ee98506088f6849840e615592b6c5a03f32d2ad"
+item = "2023.ZB5.5"
+date = 2023-09-22
+ref = "RFT-27"
+old_title = "Relocation - Tender Award"
+title = "Buried Utilities Relocation at Toronto Zoo"
+award = ["Clearway Utilities Inc.", "$1,046,005.00"]
+
+["2023/239181"]
+sha256 = "77da1c0499640c100ab340dd3efa74b23bd10304856c4bd96edfd26ef74b0551"
+table_for = "2023/239180"
+count = 3
+header = "BULK TENDER (HST Extra)"
+excluding_hst = true
+
+["2023/240008"]
+sha256 = "96e839e11bc9451207b4eb7519b32cd4dbe1b973baf35789a685328a8dd5ce9b"
+item = "2023.ZB6.7"
+date = 2023-10-23
+ref = "RFT-39"
+old_title = "Zoomobile Station - Tender Award"
+title = "Washroom Renovation - Simba and Canadian Domain Zoomobile Station"
+award = ["Norfield Construction Inc.", "$642,773.05"]
+
+["2023/240009"]
+sha256 = "06ff76948aaf1623f738ff8b9964a51897c2980e79d920ddb280b89e9a457a0e"
+table_for = "2023/240008"
+count = 8
+excluding_hst = true
+# Attachment 1, p. 1. The last price is the bulk total, used only for validation.
+price_stage = "Components of the submitted washroom price"
+columns = [["Simba washroom", "SIMBA W/C"], ["Canadian Domain Zoomobile washroom", "CD ZOOMOBILE W/C"]]
+prices = [
+    ["Norfield", "$344,553.00", "$298,220.05", "$642,773.05"],
+    ["Mega Group", "$412,614.00", "$332,779.00", "$745,393.00"],
+    ["Twin", "$385,000.00", "$368,500.00", "$753,500.00"],
+    ["PCL", "$422,115.52", "$336,516.71", "$758,632.23"],
+    ["MJK", "$557,814.00", "$508,261.00", "$1,066,075.00"],
+]
+non_compliant = ["Androus", "Chang Xin", "TGV"]
+
+["2024/244292"]
+sha256 = "cad5a85a75149dd02743059869f810f78181247700b3db689e6038d23a9ab0f7"
+item = "2024.ZB9.3"
+date = 2024-03-28
+ref = "RFP-23"
+old_title = "Design and Contract Administration - African Savanna"
+title = "Design and Construction Contract Administration of the African Savanna Indoor Viewing and Holding Project"
+award = ["Stantec Architecture Ltd.", "$3,439,913"]
+
+["2024/244293"]
+sha256 = "a88d6944ff12b1cee52db91b9e2db5a9ed62fab168c5c6e572f22eb4bd2300f9"
+table_for = "2024/244292"
+count = 4
+header = "PROPOSAL PRICE (excluding applicable taxes)"
+# This table specifies applicable taxes without identifying HST.
+
+["2024/246019"]
+sha256 = "fea9d43df83357cd5aa461f52a06b70b705d940b4d70ae89f7665f663682cd4e"
+omit = ["ROUGE VALLEY EROSION CONTROL - BURIED UTILITIES RELOCATION PROJECT"]
+requires = "2023/239180"
+
+["2024/247615"]
+sha256 = "32bbe06adb694f134d6e87c85c2431468007f05ada2b66e3a24e360ca059428e"
+item = "2024.ZB11.3"
+date = 2024-07-19
+ref = "RFT 70"
+old_title = "Support System (LSS) and Redirection of the Tundra Trail project (RFT#70) to complete"
+title = "Construction of the Polar Bear Life Support System (LSS) and Redirection of Tundra Trail Project"
+award = ["Pine Valley Corporation", "$1,874,416.70"]
+
+["2024/247616"]
+sha256 = "47938e5c2da0f6bcd15e24ec370139df0ac973103c964b76adc44071d9acbaa8"
+table_for = "2024/247615"
+count = 3
+header = "TOTAL PRICE (Including Allowances, Excluding HST)"
+excluding_hst = true
+
+["2024/247617"]
+sha256 = "fd90979bc41d5b14e07e9b1aeed854d02b33b9092037f1869c74f6ace2a41c22"
+item = "2024.ZB11.4"
+date = 2024-07-19
+ref = "RFT 56"
+award = ["KP Construction", "$900,000.00"]
+
+["2024/247618"]
+sha256 = "4cba8164f6c04382c2f37749aa8cda8b11ee7f346098760776625142f7b45e65"
+table_for = "2024/247617"
+count = 11
+header = "TOTAL PRICE (Including Allowances, Excluding HST)"
+excluding_hst = true
+
+["2024/249990"]
+sha256 = "978b1f0eb13e11db01c9b3c8ed3b6ed8413cf106a895a670a3489d46ba8b0e8e"
+item = "2024.ZB13.3"
+date = 2024-11-18
+ref = "RFT-80"
+award = ["Norfield Construction Inc.", "$1,241,678.75"]
+
+["2024/249991"]
+sha256 = "d09282c59486c296227af027880fd93688ad23f18ab1925ebf5e7c136560168d"
+table_for = "2024/249990"
+count = 9
+excluding_hst = true
+# Attachment 1, p. 1. Three shops make up the total. West Metro's printed
+# total has one decimal place. All three shop prices have two.
+price_stage = "Components of the submitted shop price"
+columns = [
+    ["Welding Shop", "Welding Shop"],
+    ["Paint Shop", "Paint Shop"],
+    ["Exhibit Design Shop", "Exhibit Design Shop"],
+]
+prices = [
+    ["Norfield Construction", "$704,549.25", "$276,209.50", "$260,920.00", "$1,241,678.75"],
+    ["Canadian Tech Air Systems Inc.", "$572,000.00", "$387,000.00", "$285,000.00", "$1,244,000.00"],
+    ["Twin Contracting", "$377,400.00", "$251,600.00", "$629,000.00", "$1,258,000.00"],
+    ["Cypruss", "$650,700.00", "$295,000.00", "$325,000.00", "$1,270,700.00"],
+    ["Frontier", "$618,250.94", "$329,733.84", "$425,906.20", "$1,373,890.98"],
+    ["West Metro", "$865,500.00", "$346,800.00", "$359,300.00", "$1,571,600.0"],
+    ["Silver Birch", "$774,500.00", "$440,300.00", "$523,000.00", "$1,737,800.00"],
+    ["Maracon", "$1,263,235.00", "$540,250.00", "$680,250.00", "$2,483,735.00"],
+    ["Mavcor", "$1,497,000.00", "$794,000.00", "$691,000.00", "$2,982,000.00"],
+]
+
+["2025/255700"]
+sha256 = "cde9ea6c7f84551a7131a61b4f666bed7a30d1788225ff2bd05e98b9b939dbbb"
+omit = [""]
+requires = "2024/247615"
+
+["2025/256048"]
+sha256 = "ed11a79983f34ce61db9034bbfb65cc63fd8960c359b25067af8d4509562972e"
+omit = [""]
+
+["2025/259130"]
+sha256 = "6e23305f4ad112ac6a7765ec18ea8e50ce6961b472a61a02a0dc5ae9cb88029d"
+omit = ["RFT#70"]
+
+["2025/260182"]
+sha256 = "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6"
+item = "2025.ZB19.6"
+date = 2025-12-01
+ref = "RFT-42"
+old_title = "Tenders Award"
+title = "Construction of Perimeter Fence Project"
+award = ["Imperial Fence, Inc.", "$1,639,615.00"]
+
+["2025/260183"]
+sha256 = "adec476963f3900dd1456e07df8be392f67a54d29d2dbafb25181c120637a02f"
+table_for = "2025/260182"
+count = 4
+header = "TOTAL PRICE (Including Allowances, Excluding HST)"
+excluding_hst = true
+
+["2026/264838"]
+sha256 = "e600bfb5848caf577f4bf4c3d959615fc24e44a89ba3188f41b1ce1819389be5"
+item = "2026.ZB20.6"
+date = 2026-02-25
+ref = "RFQ 04"
+award = ["Wesco Distribution Canada LP", "$531,362.00"]
+
+["2026/284556"]
+sha256 = "a3cec47ba5feaf51fdb8a1cef4fbcce6ffa10c286129354ede87bf92f402c88f"
+table_for = "2026/264838"
+count = 6
+header = "TOTAL PRICE (Including Allowances, Excluding HST)"
+ref = "RFQ-04"
+excluding_hst = true
+
+["2026/287998"]
+sha256 = "712adacc809e73887e33d1c3d61402377e847153052ac1368ae7376f412a77ea"
+omit = [""]
+
+# Additional Board decisions and updates. An omitted claim remains in the raw extraction.
+
+# 2015.ZB2.5. The only bid is priced. The motion approves the purchase in principle without naming the recipient.
+["2015/78756"]
+bid_only = true
+sha256 = "06f9eb5bdf0f598c0edbaa1f92a668007cc5af9d14c478e972e4d432a94fe698"
+item = "2015.ZB2.5"
+date = 2015-04-02
+ref = "RFP 13 (2015-03-03)"
+# The PDF prints the issue month only on page 2.
+call = "RFP 13 (2015-03)"
+award = ["INDE AppShaker", "$108,000 plus HST"]
+
+# 2015.ZB3.9. Same capital update as 81245. No quorum on May 27.
+["2015/80353"]
+sha256 = "0b8354a4299fb735f571991155b30901b6ea073f2325c91d86a5f402cf399977"
+omit = [""]
+requires = "2015/81245"
+
+# 2015.ZB4.9. December 2014 capital update, received June 19. The project was awarded in 2014.
+["2015/81245"]
+sha256 = "0b8354a4299fb735f571991155b30901b6ea073f2325c91d86a5f402cf399977"
+obsolete = [""]
+
+# 2015.ZB5.12. The annual figure is sponsorship, commissions and incentives payable to the Zoo.
+["2015/83363"]
+sha256 = "ee6f367c695792db78bcdfa9519099f77501de95b10114eba0fe27fd992c9faa"
+item = "2015.ZB5.12"
+date = 2015-09-10
+ref = "RFP #117 (2010-07)"
+title = "Beverage Supply and Sponsorship Agreement"
+award = ["Coca-Cola Bottling Company", "$156.0 thousand annually"]
+
+# The October 18 information report confirms an agreement without dating it.
+["2017/108053"]
+sha256 = "9388df45391c7be940b3c8f6647eb9ff5ca269385c974161abd2a883950fea2f"
+
+# 2018.ZB24.7. Installation depended on regulatory approvals and future negotiation of acceptable terms.
+["2018/121837"]
+sha256 = "f98edd0aa0d5340550005ece0a40e5a94c97a0b484e8f8165bbbcad661392c7c"
+omit = ["ZB24.07"]
+
+# The January 28 recommendation precedes the February decision.
+["2019/124313"]
+sha256 = "04cf30191f3481ffdef06cb19c5a200a2f81db70a35684f34d2dee1b4d44b57a"
+
+# 2019.ZB2.6. The Board awarded the Energy Retrofit contract without an award price.
+["2019/126680"]
+sha256 = "f96c4ec7eac24147900b85e5c6746037fff822c81f919caf71c09214308fd0a5"
+item = "2019.ZB2.6"
+title = "Energy Retrofit Project"
+old_title = "Subject: ENERGY RETROFIT PROJECT – RFP 18 (2018-03)"
+date = 2019-02-15
+ref = "RFP 18 (2018-03)"
+award = ["Ecosystem Energy Services Inc."]
+
+# 2019.ZB4.5. Five compliant proposals. The approved amount includes contingency.
+["2019/133810"]
+sha256 = "8fcf18614166368de810da91d3199a75ba03d813702e0f18f8c923520b117914"
+item = "2019.ZB4.5"
+date = 2019-06-13
+ref = "RFP#02 (2019-04)"
+award = ["Zeidler Architect Inc.", "$1,535,312.64"]
+header = "BULK PROPOSAL PRICE (includes disbursements and applicable taxes, excludes contingency)"
+
+# 2020.ZB8.5 p. 2. Four bids. The public report does not identify the contractors.
+["2020/146120"]
+sha256 = "9c3eb019ec98c552d40e14c69267d7097ad7b00826404bf3294d09158aaec0ec"
+["2020/146120".unnamed]
+ref = "TZC T-57-2019-12"
+title = "Orangutan Outdoor Exhibit project"
+posted_date = "2019-12-19"
+closing_date = "2020-01-24"
+
+# 2020.ZB9.4. The owner’s contingency is included only in the award.
+["2020/147308"]
+sha256 = "f0a9232052be0a37b9fee449953745c3e7484d0e4991bae1a29ca16bab54ad5d"
+item = "2020.ZB9.4"
+date = 2020-05-25
+ref = "TZC T 03-2020-01"
+award = ["Midome Construction Services Ltd.", "$638,000"]
+header = "BULK TENDER PRICE (excludes HST)"
+excluding_hst = true
+
+# 2021.ZB14.4. Network equipment, licenses and services from the City vendor of record.
+["2021/164250"]
+sha256 = "a31cba6332ad233a5b086847cdfc4b2d34cd7cff82d788ed0eaf63dece66c99c"
+item = "2021.ZB14.4"
+date = 2021-03-01
+award = ["OnX", "$1.95 million dollars"]
+
+# 2021.ZB15.4. Five prices for the whole tender and a separate approval for Giraffe House.
+["2021/165225"]
+sha256 = "c7b0767e096ebc750f446c98dffd084fb3f559e7af06c94bf0f5529b05c4b957"
+item = "2021.ZB15.4"
+date = 2021-04-13
+ref = "TZC T 39-2020-10"
+award = ["Provincial Roofing", "$313,558.05"]
+header = "BULK TENDER (HST Extra)"
+excluding_hst = true
+
+# 2021.ZB17.3. The Board approved the modified project cost without specifying a supplier award.
+["2021/167646"]
+sha256 = "51776e70f21e77e67e5d1d18af5acaeeb7ca63903bb7c0660c5162c6ac5f924b"
+omit = ["RFP 18 (2018-03)"]
+
+# 2021.ZB18.8. The decision cites the Welcome Area design contract. Retain the printed decimal comma.
+["2021/171421"]
+sha256 = "e1b103acc3d82fdc59427c4b975363ca73101604eb719984587910337b379bdd"
+item = "2021.ZB18.8"
+date = 2021-10-07
+ref = "TZC3"
+award = ["Zeidler Architect Inc.", "$2,85 million"]
+call = "RFP#02 (2019-04)"
+
+# 2021.ZB19.8. Heat pump modifications. Page 2 names a submitted proposal with an estimated cost up to $4.7 million.
+["2021/173883"]
+bid_only = true
+sha256 = "b844be58b95e2359edead49799d1037e814f97ebc65262a4bb6868c674cbc8de"
+bidder = "Ecosystem Energy Services Inc."
+item = "2021.ZB19.8"
+date = 2021-12-09
+ref = "RFP 18 (2018-03)"
+award = ["Ecosystems Energy Services Inc.", "$4.7 million"]
+
+# 2022.ZB21.6. ZB21.6 authorizes a financing agreement with the City. The supplier was selected in 2019.
+["2022/223794"]
+sha256 = "adce0574a7e79577ae16685517e2da2a4430c9cf8853c63f88516f6526cfb7ab"
+omit = ["RFP 18 (2018-03)"]
+
+# 2023.ZB6.6. The budget report repeats the original construction management award.
+["2023/239848"]
+sha256 = "56b4cf4d8c59e45c1f4b1c94c97972b8f5f8f42642ef1d135840ec415e0e25ea"
+omit = ["NRFP"]
+requires = "2023/235741"
+
+# 2023.ZB6.10. The amended motion concerns RFQ-43 only. Earlier RFT-30 was unsuccessful.
+["2023/240153"]
+sha256 = "1d682842e2434a6e56ec1b18296d57ea8a6b77da66edde2cca366df6a1c58b2d"
+old_title = "Expansion Project - Award"
+title = "Winter Accessibility - Tiger Boardwalk & Habitat Expansion Project"
+item = "2023.ZB6.10"
+date = 2023-10-23
+ref = "RFQ-43"
+award = ["TDI International Ag. Inc.", "$2,853,861.36"]
+["2023/240153".unnamed]
+ref = "RFT-30"
+title = "Tiger Boardwalk and Habitat Expansion Project"
+old_title = "Tiger Boardwalk & Habitat Winter Accessibility - Tiger Boardwalk & Habitat Expansion Project"
+posted_date = "2023-09-12"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/34958036-b363-4c2d-99ea-f49ee7dbcccb"
+portal_title = "RFT-30 - TIGER BOARDWALK AND HABITAT PROJECT"
+portal_posted_date = "2023-09-13T03:30:00+00:00"
+portal_closing_date = "2023-10-02T16:00:00+00:00"
+portal_status = "Terminated"
+
+# 2024.ZB8.4. The approval was subject to the capital budget. Page 2 names the only bidder without a bid price.
+["2024/242623"]
+sha256 = "56841dfc1b583091a04439b7cd63f0ad423e8baedd292506a220245a3e6346ba"
+bidder = "Twin Contracting"
+item = "2024.ZB8.4"
+title = "African Pavilion Sprinkler Retrofit Project"
+old_title = "This report recommends the award of the Request for Proposals (RFP) for African"
+date = 2024-02-09
+ref = "RFP-33"
+award = ["Twin Contracting", "$1,449,500"]
+
+# 2024.ZB9.4. The vote occurred on March 28. March 14 was the report date.
+["2024/244466"]
+sha256 = "fcdb4499bfe66a924d42994fd7c99c1852d56689a1dad582d63954fcbf32b520"
+item = "2024.ZB9.4"
+date = 2024-03-28
+ref = "PO0100379"
+award = ["TDI International Ag. Inc.", "$4,800,000.00"]
+call = "RFQ-43"
+
+# 2024.ZB12.5. Page 4 gives the value of all construction work under management.
+["2024/248822"]
+sha256 = "98f7e9a7c40fa32d30e309f74e05e965ca0f681c1c33997f8d3577383e50e67e"
+omit = [""]
+
+# 2025.ZB14.5. Board adjustments for the Welcome Area, Wildebeest Building and Red Panda design.
+["2025/253273"]
+sha256 = "8f50dde0e38cf50135332b0290cb751b2a11191a485af1b3645582995b5a377b"
+obsolete = ["#1", "#2", "RFP 68"]
+item = "2025.ZB14.5"
+date = 2025-02-28
+
+# 2025.ZB15.3. The body repeats the 2023 award. Use the newly authorized ceiling under the original call.
+["2025/253961"]
+sha256 = "c7a662227d0ec998012eb757dbc20b45a393df2b4e23b8878ebdc0846921f583"
+item = "2025.ZB15.3"
+date = 2025-04-04
+ref = "RFQ 43"
+award = ["TDI International Ag. Inc.", "$2,853,861.36"]
+call = "RFQ-43"
+approved = "$5,521,708.18"
+
+# 2025.ZB17.6. Page 2 gives the original PO and the 2025 design amendment. Construction has a different scope.
+["2025/257571"]
+sha256 = "6ea6f29ef527c0cdb4f577a8466c299b2ee7684c38af9122050863e4bda57de2"
+obsolete = ["PO0100644"]
+ref = "RFP38"
+old_title = "Tender Award"
+title = "Design Consulting and Construction Contract Administration for Red Panda Habitat Project"
+requires = "2025/253273"
+
+# 2025.ZB18.8. Lantern Festival commercial agreement. No disclosed payment.
+["2025/259132"]
+sha256 = "408c5946c4224ae5698e0ad099d66c4bd8249d414eb0641379b450a5beb6cffd"
+item = "2025.ZB18.8"
+date = 2025-10-15
+ref = "RFP 07.2025.02"
+award = ["Zigong Lantern Culture Industry Group Co."]
+
+# 2025.ZB18.7. SkyPod commercial agreement. No disclosed payment.
+["2025/259201"]
+sha256 = "20e1ace666d3b3d5e8afa121d5cba82240b82a16077294c6b4d6c90428ee7ec6"
+item = "2025.ZB18.7"
+date = 2025-10-15
+ref = "RFP 07 2025-03"
+award = ["EcoTrek Adventure Group"]
+
+# 2026.ZB20.5. Supply and installation of audio visual equipment.
+["2026/264837"]
+sha256 = "af2740af7a9114bf62ac0b82466d8e0252d5349dcba1a83c751599ae8dfe9bd3"
+item = "2026.ZB20.5"
+date = 2026-02-25
+award = ["Solotech", "$950,000.00 excluding HST"]
+
+# 2026.ZB21.4. The September 2025 commitment and the 2026 revised total are separate approvals.
+["2026/286133"]
+old_keys = [["RFP- 28", "This report recommends an increased commitment to Holman Exhibits Limited for RFP-"]]
+original = "$457,000.00"
+original_date = "2025-09"
+sha256 = "0b2b633f04d7c10943a17aae5e73adfafda5d65392b4a948a440cfdca6e7b8ec"
+item = "2026.ZB21.4"
+date = 2026-04-29
+ref = "RFP-28"
+award = ["Holman Exhibits Limited", "$570,298.22"]
+
+# 2026.ZB21.5. BlackJet was the lead proponent. The two service providers share a single limit.
+["2026/286162"]
+old_keys = [["RFP 09", "Award"]]
+sha256 = "db2ff94b91057d7d6fcba366d8519db94f17f82ad941492ab51bc8ba393c49ea"
+old_title = "Creative and Media Buying Services"
+title = "Creative and media buying services, shared limit of $650,000 excluding HST"
+item = "2026.ZB21.5"
+date = 2026-04-29
+ref = "RFP 09.2026.01"
+award = ["BlackJet Inc. and TrueMedia", "$650,000.00"]
+
+# 2026.ZB21.11. Electrical construction RFP-12. The same lantern festival agreement is already documented.
+["2026/286247"]
+sha256 = "c67e708f61eeb9f5736d0b977318e89085ca84e20bcb21236cb5539f7a1d1669"
+omit = ["RFP 07.2025.02"]
+requires = "2025/259132"
+["2026/286247".unnamed]
+ref = "RFP-12"
+title = "Electrical Infrastructure Improvements for the Lantern Festival Project"
+old_title = "Festival Project - Request for Proposal Award"
+portal_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/9713083d-23e7-488e-ac58-0a128f49180b"
+portal_title = "RFP-12 - THE DESIGN-BUILD OF THE LANTERN FESTIVAL PROJECT"
+portal_posted_date = "2026-04-08T03:45:00+00:00"
+portal_closing_date = "2026-04-27T16:00:00+00:00"
+portal_status = "Awarded"
+# The terminated 2023 Red Panda design competition reused the same printed number.
+other_notice_url = "https://torontozoo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/3b13b6e7-5d9f-474e-bf07-89fa0b08ff3a"
+
+# 2026.ZB22.11. ZB22.11 cites RFP 26AC01. The staff report also uses RFP-01. Only Scope A was approved.
+["2026/287813"]
+sha256 = "e1d928192fa2862c6851380caaad497784466440a2f132fe0b9a7178bd208264"
+bidder = "Ecosystem Energy Services Inc."
+item = "2026.ZB22.11"
+title = "Net Zero Transition Project – Scope A"
+old_title = "Net Zero Transition Project - Scope A RFP Award"
+date = 2026-06-22
+ref = "RFP-01"
+award = ["Ecosystem Energy Services Inc.", "$45,037,625 excluding HST"]
+
+# 2026.ZB22.10. Page 2 gives the original PO and issue date for the Savanna walkway. This RFQ is independent of Tiger Boardwalk.
+["2026/287827"]
+sha256 = "a5f678d251d42d106043138362985f696e26b9b2d74deb6be21312ed05366ed9"
+original = "$249,774.57"
+original_date = 2025-12-08
+old_title = "Winter Accessibility - Tiger Boardwalk & Habitat Expansion Project"
+title = "Construction of Concrete Walkway and Stairs at Savanna Herd Barn"
+item = "2026.ZB22.10"
+date = 2026-06-22
+ref = "RFQ 43"
+award = ["Esposito Bros. Construction Ltd", "$327,295.20"]
+
+# 2026.ZB24.4. Uniform program commitment.
+["2026/290545"]
+sha256 = "d5b67049f135185e35b73cff2b31c2e8f3cc16185fb136a4c02952064d2b2289"
+item = "2026.ZB24.4"
+date = 2026-10-16
+award = ["Genumark Promotional Merchandise Inc.", "$550,000.00"]
+
+# 2027.ZB1.4. The 2027 term began in December 2026. This date comes from the vote.
+["2027/291148"]
+sha256 = "ca4f3c19963ed69b9257999359ae38516a7b4f0c47ab59c7a597cf2f22e786bf"
+item = "2027.ZB1.4"
+date = 2026-12-04
+award = ["Enterprise Fleet Management Canada", "$2,500,000.00"]
+
+# ZB12.1 p. 3 records a contract. The consultant's study, 101531 p. 11,
+# gives the RFP identifier. April 2015 is the start of the work.
+["2017/101530"]
+sha256 = "36cfce9b50a3f30fb20f0cc3034d746b3061fc79f2dcbc95e1175d36966477d0"
+obsolete = [""]
+
+# ZB20.2 p. 2 identifies the lead of a contracted design consortium.
+["2022/198938"]
+sha256 = "313383b4dfefa387a0a9503a2f92e45486b445145c106ac515098f3787550dc3"

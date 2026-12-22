@@ -1,0 +1,399 @@
+# Summer reports document awards made by the City Librarian. Receipt by
+# the Board supplies no award date. A numbered fragment is a report entry.
+# Bids give name, price, result and optionally lot. Awards give name,
+# authorised amount and optionally lot. Only explicit tender prices are priced bids.
+
+# pp. 1–2. Seven applications, three named qualifiers, two tenders.
+[[reports]]
+path = "2025/11/20-Extended-Authority-TRL-Cooling-Tower-Replacement-1.pdf"
+sha256 = "eb43d39bbdce34db99d8bd1441040867ac72e3ee328486cdd534f9e178ac8a0b"
+[[reports.calls]]
+entry = 1
+title = "Toronto Reference Library cooling tower replacement, mechanical contractor prequalification"
+stage = "Prequalification application"
+bids = [
+    ["Bird Mechanical", "", "not_stated"],
+    ["Gimco Limited", "", "not_stated"],
+    ["Van Mechanical", "", "not_stated"],
+]
+[[reports.calls]]
+entry = 2
+title = "Toronto Reference Library cooling tower replacement, installation tender"
+excluding_hst = ["$796,868"]
+stage = "Tender submissions"
+bids = [
+    ["Bird Mechanical", "$796,868", "compliant"],
+    ["Gimco Limited", "", "not_stated"],
+]
+awards = [["Bird Mechanical", "$796,868"]]
+
+# p. 1. Five submissions. Only the lowest compliant bidder is identified.
+[[reports]]
+path = "2025/05/22-extended-authority.pdf"
+sha256 = "46eeee64f1b145539d4dac339ffc585dd407098a2948546f61c2049d001059e0"
+[[reports.calls]]
+title = "Lillian H. Smith Library boiler plant and humidification system"
+stage = "Tender submissions"
+bids = [["Geo. A. Kelson Company Limited", "", "compliant"]]
+awards = [["Geo. A. Kelson Company Limited", "$903,000"]]
+
+# Attachment 2, pp. 7–9. The February qualification preceded the May tender.
+[[reports]]
+path = "2025/05/22-extended-authority-awards-combined.pdf"
+sha256 = "79b168545263c815950fd595d1984f361e928dd9a639e8f1e1a33697b5365138"
+[[reports.calls]]
+entry = 2
+title = "Maryvale Branch relocation and expansion, construction tender"
+stage = "Tender submissions"
+issued = "2021-05-26"
+closed = "2021-06-28"
+bids = [["MJ Dixon Construction Limited", "", "compliant"]]
+awards = [["MJ Dixon Construction Limited", "$1,793,000"]]
+
+# Attachments 1 and 3, pp. 3–5 and 10–11. These are separate from the
+# later multi-year Dell award and the original annual HVAC maintenance fee.
+[[reports.calls]]
+ref = "RFP #2016-261"
+title = "Supply of end user computing devices, accessories and professional services (via OECM End-User Computing Devices and Services contract)"
+related = [
+    ["2025/05/11-IT-computing-devices-award-of-contract.pdf", "baf2776d652c9124b65dceddf93cd1fc6c6b061afdb12176b412be2d248208f5"],
+]
+awards = [["Dell Canada", "$1,684,787", "Public desktop rollout, summer 2021"]]
+
+[[reports.calls]]
+ref = "TPL 006-2019"
+title = "Comprehensive Heating, Ventilation, Air-Conditioning and Chiller Maintenance Service"
+issued = "2019-02-27"
+closed = "2019-03-26"
+related = [
+    ["2025/05/13-comp-hvac-chiller.main-award.pdf", "141098d807918ad2a49a2dd33acfd7fe899cb49f36fd3980b157ebcec74cd7ee"],
+    ["2026/02/15-hvac-and-chiller-maintenance-service-award20of20contract.pdf", "1b72f55f180ecd2f628910da8395b052beba717221842410793030ecb35be2bd"],
+    ["2026/04/18-comprehensive-HVAC-chiller-maintenance-service-extension-of-contract.pdf", "0444f52c2affdd189c3b6d4b666e2c93b69d6ad9d541b73145ed8b6afd88ecfd"],
+]
+awards = [["Smith & Long", "$588,705", "Additional air filter services, June 2021 to May 2022"]]
+
+# pp. 1 and 3. The RFP describes only the contract value.
+[[reports]]
+path = "2025/05/17-extended-authority-awards.pdf"
+sha256 = "af8245e161386c856ca56aa198dfec9ade3009cbb5d797b252292383bfb2d2b9"
+[[reports.calls]]
+ref = "227-22-TPL-RFT"
+title = "Armour Heights Branch interior renovation"
+excluding_hst = ["$682,300"]
+stage = "Tender submissions"
+bids = [["Direct Construction Company Ltd.", "$682,300", "compliant"]]
+awards = [["Direct Construction Company Ltd.", "$682,300"]]
+[[reports.calls]]
+ref = "176-22-TPL-RFP"
+title = "Toronto Reference Library elevated platforms"
+stage = "RFP evaluation"
+bids = [["Damane Construction", "", "not_stated"]]
+awards = [["Damane Construction", "$517,500"]]
+
+# pp. 1 and 3–4. Eight compliant bids, one named price before contingency.
+[[reports]]
+path = "2025/05/22-extended-authority-awards.pdf"
+sha256 = "7704073b69c78abefcbe307397870828ac798b54e4bcbe12fbdcadcaa899ba96"
+[[reports.calls]]
+ref = "201-23-TPL-RFT"
+title = "Fairview Branch interior renovation"
+issued = "2023-06-29"
+excluding_hst = ["$2,848,000"]
+stage = "Tender submissions"
+bids = [["Trisect Construction Corporation", "$2,848,000", "compliant"]]
+awards = [["Trisect Construction Corporation", "$2,848,000"]]
+
+# pp. 2 and 4. These are the reported incremental approvals, not the later competitive RFP.
+[[reports.calls]]
+entry = 2
+title = "Youth Hub Snack Program supply and extensions"
+awards = [
+    ["FoodReach", "$345,000", "Original Youth Hub supply, March 2022 to April 2023"],
+    ["FoodReach", "$120,000", "May to August 2023 extension"],
+    ["FoodReach", "$57,500", "September and October 2023 extension"],
+]
+
+# pp. 1–2 and 4. Fifteen compliant proposals. Board motion 26-154, p. 7.
+[[reports]]
+path = "2026/09/17-northern-district-branch-award-of-architect-contract.pdf"
+sha256 = "db8d0bb48c34811fd75ea5ba027c0a854efda58c025b71a5c97c7b3f778391ca"
+minutes = "2026/10/04-september-28-minutes-1.pdf"
+minutes_sha256 = "01f3399c0f1c21e3a58cbc3144d00487f502cd0e4907bbb0e9d70ed036bb860b"
+decision = "2026-09-28"
+[[reports.calls]]
+title = "Northern District Branch renovation, architectural services"
+issued = "2026-04-30"
+closed = "2026-06-11"
+stage = "RFP evaluation"
+bids = [["LGA Architectural Partners", "", "compliant"]]
+awards = [["LGA Architectural Partners", "$2,205,324"]]
+
+# pp. 2 and 4 show the winning firms and branch commitments. No separate tender prices.
+[[reports]]
+path = "2026/09/21-extended-authority-awards.pdf"
+sha256 = "e62e106f92a263d13f2159c864598ba5aabee78f28ba764fc777bb27f3e2a990"
+[[reports.calls]]
+entry = 1
+ref = "168-26-TPL-RFT"
+title = "Roofing and window construction at Amesbury Park, Main Street and Sanderson"
+issued = "2026-05-05"
+closed = "2026-06-18"
+stage = "Tender submissions"
+# The Scadding Court addition is a separate November motion on the Sanderson contract.
+related = [
+    ["2026/10/16-sanderson-branch-roofing-project-increase-to-construction-contract.pdf", "8a3156f8afc9b6004a5cc9d6b8ddb4b3f59ca86c89f54f386c20c026e5a78c83"],
+]
+bids = [
+    ["H.N. Construction Limited", "", "compliant", "Amesbury Park"],
+    ["MJ. K. Construction Inc.", "", "compliant", "Main Street"],
+    ["MJ. K. Construction Inc.", "", "compliant", "Sanderson"],
+]
+awards = [
+    ["H.N. Construction Limited", "$390,000", "Amesbury Park"],
+    ["MJ. K. Construction Inc.", "$389,007", "Main Street"],
+    ["MJ. K. Construction Inc.", "$1,139,170", "Sanderson"],
+]
+
+# pp. 2 and 5. The third branch received a separate decision after the initial two.
+# The $540,000 includes a cash allowance. Only the $51,500 contingency is separate.
+[[reports.calls]]
+ref = "123-26-TPL-RFT"
+title = "2026 Grounds Construction – rehabilitation and upgrade of the grounds at Cedarbrae and Humber Bay library branches (RFT covered three TPL branches)"
+issued = "2026-03-04"
+closed = "2026-04-14"
+related = [
+    ["2026/05/16-grounds-construction-award-of-contract-1.pdf", "e7383cb88b26c41986063fad1954eed007e655c8099195855108159b2ebe28fd"],
+]
+stage = "Tender submissions"
+bids = [["H.N. Construction Limited", "", "compliant", "Gerrard/Ashdale"]]
+awards = [["H.N. Construction Limited", "$540,000", "Gerrard/Ashdale"]]
+
+# pp. 1–3. Motion 15-208, p. 7. City Planning funds this additional construction.
+[[reports]]
+path = "2025/11/13-scarborough-civic-centre-green.pdf"
+sha256 = "dfc34edb946b6f5e33e9dddd0a7b330a2f3dfd5c31ef88179b088a2b37374938"
+minutes = "2025/11/04-minutes-november-23.pdf"
+minutes_sha256 = "3f541d4dbd75e84341fce6bb365a552e479755fddff0a9ee7316892d08c89161"
+decision = "2015-11-23"
+[[reports.calls]]
+continues = "2025/05/10-8.pdf"
+agreement = 2
+title = "Construction work for the Scarborough Civic Centre Branch streetscape improvements"
+awards = [["Aquicon Construction", "$1,006,817", "Scarborough Civic Green construction increase"]]
+
+# pp. 1–2. The City ran the RFP. Only the Library's two fee decisions belong here.
+# Motion 16-014, p. 7, concerns the second allocation alone.
+[[reports]]
+path = "2025/11/13-bayview-branch-increase-for-architect-fees.pdf"
+sha256 = "ff4cbf1b8ea0080cf930b6bc69a141cabbea7ab1fd0fcbdb150d5ddd0573d378"
+minutes = "2025/05/04-minutes-january-25.pdf"
+minutes_sha256 = "2656c691ea9286541244558e5497954f3094ebaba722b3aeba13370030bcdf4d"
+decision = "2016-01-25"
+[[reports.calls]]
+title = "Bayview Branch architectural services, Library share"
+staff_award = true
+awards = [["MacLennan Jaunkalns Miller Architect Ltd.", "approximately $193,000", "Initial design fees"]]
+[[reports.calls]]
+title = "Bayview Branch architectural services, Library share"
+awards = [["MacLennan Jaunkalns Miller Architect Ltd.", "approximately $450,000", "Interior and shared facilities increase"]]
+
+# pp. 1–3. Motion 23-147, p. 7. Distinct from the subsequent hosting agreement.
+[[reports]]
+path = "2025/05/15-software-license-renewal-integrated-library-system-02.pdf"
+sha256 = "cf61fc35ee6aff2ce774b22815a25d8e1d9e24b8bf22e47d9c9b0571b55ba25e"
+minutes = "2025/05/04-september-18-minutes.pdf"
+minutes_sha256 = "573aae48ac522fbd86e3df4f376ec60dc1e2f701903320fd8f067cd854d41ac6"
+decision = "2023-09-18"
+[[reports.calls]]
+# p. 3 expressly identifies the February 20, 2006 award and ongoing licence.
+continues = "2025/05/13-19.pdf#2"
+title = "Integrated Library System software licence"
+awards = [["SirsiDynix", "up to $2,540,000", "Five-year licence renewal, 2023 to 2027"]]
+
+# pp. 1–4. Motion 24-044, p. 7. Retain the original RFP and the separate later increase.
+[[reports]]
+path = "2025/05/17-ceridian-dayforce-renewal-of-services-combined.pdf"
+sha256 = "6d4346c4ce2145888f7d9b3de5af5c6459c1a7b02fdfa99a9279d37daec8df41"
+minutes = "2025/05/04-february-26-minutes.pdf"
+minutes_sha256 = "f64f244fb66b6b1c780d8a69cc4d9a7bd3d5c183af1934b85d5dd9a43cd46a99"
+decision = "2024-02-26"
+[[reports.calls]]
+ref = "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/16-human-capital-management-award-of-contract.pdf"
+title = "Human Capital Management (HCM) system (Ceridian Dayforce HRIS, time & attendance and payroll)"
+related = [
+    ["2025/05/16-human-capital-management-award-of-contract.pdf", "18920fd5a128419cc38230c335f23594a13eb4912201a8a113c0f50da1bb4554"],
+    ["2026/04/18-ceridian-dayforce-increase-to-contract.pdf", "b751289006613b643c074398642f07ad4a11a29313152f7513a9ce9742e25721"],
+]
+awards = [["Ceridian Canada Services Ltd.", "up to $1,809,883", "Five-year Dayforce renewal, 2024 to 2028"]]
+
+# December 7, 2026. Accept only these named figures as staff proposals
+# if a later cache contains them. Only earlier commitments and actual
+# tender submissions belong in the calls below.
+
+# Item 16, pp. 1–3. Dayforce’s five-year proposal has no recorded vote.
+# The three earlier decisions on p. 4 already have their own records.
+[[reports]]
+path = "2026/12/16-dayforce-award-of-contract-combined.pdf"
+sha256 = "cafb4bba7e4175b6a6d27c4845772e23c68420cfa74f2649e9a7fbb6fcadd9b8"
+calls = []
+[reports.pending]
+supplier = "Dayforce Services Canada Ltd."
+awards = ["$5,044,633"]
+
+# Item 18, pp. 1 and 3. Two one-year terms were already awarded under
+# delegated authority. Keep USD and exclude proposed extensions and any
+# CAD conversions, including the ambiguous $587.911 in Table 1.
+[[reports]]
+path = "2026/11/18-branch-sorters-maintenance-and-support-agreement-extension-of-contract.pdf"
+sha256 = "722463a769735f23f6639f7a7991cea20d64c481b3d07f3c045f2d6d706e96db"
+[reports.pending]
+supplier = "Lyngsoe Systems"
+awards = ["$1,257,748 USD", "$1,674,706 USD", "$1,257,748", "$1,674,706", "$1,773,425", "$2,361,335"]
+[[reports.calls]]
+title = "Maintenance and support for sorters at 14 branches, 2025 to 2026"
+staff_award = true
+awards = [["Lyngsoe Systems", "$416,958 USD", "January 2025 to December 2026"]]
+
+# Item 21, pp. 1–4. One contract. The slash label does not resolve
+# the counterparty or establish separate amounts for the two names.
+[[reports]]
+path = "2026/11/21-fire-and-security-alarm-monitoring-increase-to-contract.pdf"
+sha256 = "a73917e8d9b3236501cc11524132b1d3ffc1c34cd626b141749c93f7877e6b3e"
+calls = []
+[reports.pending]
+supplier = "ADT Security Services Canada Inc./Telus Communications Inc."
+awards = ["$145,000", "$640,699", "$495,699"]
+
+# pp. 2 and 4. Seven compliant bids. The three branch low bids total $865,790.
+# December 7 staff recommendation only. Exclude the proposed $86,579 contingency.
+[[reports]]
+path = "2026/11/19-2026-lighting-retrofits-award-of-contracts.pdf"
+sha256 = "8ffd424f448d5698d821fd0121fdd7254aa913d5a4a509ab723fc3c0a292ad3e"
+[reports.pending]
+ref = "221-26-TPL-RFT"
+supplier = "Struct-Con Construction Limited"
+bids = ["$865,790"]
+awards = ["$865,790", "$952,369"]
+[[reports.calls]]
+ref = "221-26-TPL-RFT"
+title = "Lighting retrofits at Leaside, North York Central Library and Scarborough Civic Centre"
+issued = "2026-08-31"
+closed = "2026-10-08"
+stage = "Lowest compliant bid by branch"
+excluding_hst = ["$458,016", "$152,839", "$254,935"]
+bids = [
+    ["Struct-Con Construction Limited", "$458,016", "compliant", "Leaside"],
+    ["Struct-Con Construction Limited", "$152,839", "compliant", "North York Central Library"],
+    ["Struct-Con Construction Limited", "$254,935", "compliant", "Scarborough Civic Centre"],
+]
+
+# The March 2014 report, p. 2, identifies both of the original contracts, the
+# 2011 increase and the 2013 decision. Keep existing March keys when verified.
+[agreements]
+related = [
+    ["2025/05/13-38.pdf", "398e4c8877c88b039765405ba20b2f4bc4b23c7b5e3dc58ee94459076641c645"],
+    ["2025/05/12-37.pdf", "2500649bd33b00598a0928f8350ff2a58ea6a82858066550c095a31fc9cf6f7a"],
+]
+
+[[agreements.calls]]
+original = "2025/05/15-40.pdf"
+prior_title = "Architectural services for the Scarborough Civic Centre Branch streetscape improvements"
+
+[[agreements.calls]]
+original = "2025/05/10-8.pdf"
+prior_title = "Construction work for the Scarborough Civic Centre Branch streetscape improvements"
+
+# Supporting records cited by the ordinary Library cache. These files establish
+# provenance only. Importing minutes alone adds no tenders, bids or commitments.
+[minutes]
+"2025/05/04-22.pdf" = "cd943c227cfbf76779a9b9d4663e9779b61c3278755b8948b71ada68e04e61d4"  # 2014-03-24
+"2025/05/04-12.pdf" = "f29307613e2f3caa97eb805fb00e1775ea142e48ea413e7fcc9eeee6c9395b37"  # 2014-04-28
+"2025/05/04-30.pdf" = "662ccf789b52adcec9556015d4d1f273a34cb6371634cbc93b4b5034662e193d"  # 2015-03-23
+"2025/05/04-minutes-may-25.pdf" = "7f9e27a3b4887bcc3cd058a5aa175b6f1b113d706ba3359df36559010c92fade"  # 2015-05-25
+"2025/11/04-Minutes-June-22.pdf" = "92cde18e83f02ced16c7c0d1520073f65de7dc06697fb8f54e20060e4b04c254"  # 2015-06-22
+"2025/05/04-minutes-september-21.pdf" = "44e42d24afb56e6bfdb39bbdc36dbc4c83acac9f49433c6ce41331a938c4ab5f"  # 2015-09-21
+"2025/05/04-minutes-february-22.pdf" = "ec381c32ff1ed520177f97650d058de1e79080d405dbb896132b776252ed88b8"  # 2016-02-22
+"2025/11/04-minutes-march-21.pdf" = "ef6cc3643f42e60d985f8fdb47eb3ee4d9f0f8d1766a2600d0c7da1a01ddce5e"  # 2016-03-21
+"2025/05/06-minutes-april-25.pdf" = "08d48366c4e919b39cc178255a98006e4d97226f2841869b87dddc16ab9e0c76"  # 2016-04-25
+"2025/05/04-minutes-may-30.pdf" = "4c67ee601d13b58938cc34eb7d55eb8439d4e783567c36db8c43e1ce57f50f2b"  # 2016-05-30
+"2025/05/04-minutes-june-27.pdf" = "22408f2f15418180477a64b4ce78ec3430d03bff4edec91aa577676ab24b21ce"  # 2016-06-27
+"2025/05/04-minutes-november-21.pdf" = "50a56092cf4b3e4d2b110ca3416d1cc25051780dfa149020aff76ba940f77dd5"  # 2016-11-21
+"2025/05/04-minutes-january-30.pdf" = "2bc87c158b5182582ae6477985285218e6e62bb5effbc3c502e63081be258871"  # 2017-01-30
+"2025/05/04-minutes-february-21.pdf" = "6f3a0b6eb9615cc5843205e05a3c7248ce4437e004a63ae67d16b0e3915451f5"  # 2017-02-21
+"2025/05/06-minutes-april-18-tplb-mtg.pdf" = "e0866b358dc0bda0e2be79b6499f202deda84d2fcc3771ee11021cdb0e535baf"  # 2017-04-18
+"2025/05/04-minutes-may-15.pdf" = "af98e0129b12b634d834211c3590745ebc5c6f47f56e745a3d431f5be10da985"  # 2017-05-15
+"2025/05/04-minutes-june-19.pdf" = "6ae8292b8ea5231717e6b73abe181603e6499eba2120da025474e2d6f64b1b00"  # 2017-06-19
+"2025/05/04-minutes-september-25.pdf" = "2dd4047fdfc6a12e9b409971804d78c26f767cdf6feae038640e81a07bc1b20c"  # 2017-09-25
+"2025/05/04-minutes-october-23.pdf" = "f929d4fdf5fbd7b625c30f8b5a48d9ba280b961f7350a17343a15a758ab3907c"  # 2017-10-23
+"2025/05/07-minutes-november-20.pdf" = "cb4104e3e26fb2b515783d95b895ce46d6b8c43e22306ec16fca80ddb009e584"  # 2017-11-20
+"2025/05/07-minutes-december-11.pdf" = "d9721a6c97763eeb584d5bbb7353a4426e0c82ef715f22a6bec92642eb6cc7df"  # 2017-12-11
+"2025/05/04-minutes-january-29.pdf" = "a5fae8ff179360f30826409179304434c9d320ce27350a192bfb0e3a9daa4aa1"  # 2018-01-29
+"2025/05/04-minutes-february-26.pdf" = "5e206ab4e15b87381328c9f80773ee225a8ffcf932838e7d4ba738ee8379f9bf"  # 2018-02-26
+"2025/05/06-minutes-april-30.pdf" = "1939ef99cb2be429c7261893f0fed29ea1c65a3174f0a7e303ae10d00946ae56"  # 2018-04-30
+"2025/05/04-minutes-may-28.pdf" = "9f4deda3ccc0d50ab7b4764a0c7ea6379f3f70bf1c598452f40f35e64b0a173e"  # 2018-05-28
+"2025/05/04-minutes-june-18.pdf" = "5c7724798479dc9e8e59dd6ade12c67d4f93f9816f882e90ae68f4cda7657936"  # 2018-06-18
+"2025/05/06-minutes-august-16-special-mtg.pdf" = "492663e946d89d02d3b541653f5b481cd2a90ad9c8487c25cad582520c45eb12"  # 2018-08-16
+"2025/05/04-minutes-october-29.pdf" = "59b4e5c2360f5b16f7eaac20975c38c915511216f93c9549e71e1e656dee4b4b"  # 2018-10-29
+"2025/05/04-minutes-november-19.pdf" = "4b09b8d9efc68314d1ec22151a8effa6b8b7781d08d8f4bf462317510787f3e8"  # 2018-11-19
+"2025/05/04-minutes-december-10.pdf" = "10233bd54fa988a9184281da3aa0f65886264038e79ec28e832b28a414dd4473"  # 2018-12-10
+"2025/05/04-minutes-february-25-revised.pdf" = "b2be304b8b440a1d14af09f9a2b4381b97415dcce1f260b0b932b3cabdc735ac"  # 2019-02-25
+"2025/05/04-minutes-march-25.pdf" = "8f203efb8d71cc3c38d489327ddd75fcbd7a90780e356627457bf8926972a884"  # 2019-03-25
+"2025/05/06-minutes-april-29.pdf" = "26e93a231158a2c4baf3b2ca866222bd9a885784ff96c6461a461215bd3a2b45"  # 2019-04-29
+"2025/05/04-minutes-sep-23.pdf" = "d136f8b5a9f1d7dfe83d3171a8edbbc26607fffe2a11e5820ec3c49c9bfb2525"  # 2019-09-23
+"2025/05/04-minutes-oct-22.pdf" = "fdd4fb04a0c3edd0185bd070e46c774eaabfdf050490fb870719bf751f613b28"  # 2019-10-22
+"2025/05/04-minutes-nov-25.pdf" = "95d04d7b8678134eaf030b46607e20fef8a611cd7845bc45e43bf6e43aac2c44"  # 2019-11-25
+"2025/05/07-minutes-dec-16.pdf" = "a11be41cd582907747959fbba167e58231827267135745fa579308490a4c1f6b"  # 2019-12-16
+"2025/05/04-minutes-feb-24.pdf" = "037b784987aada51b03cd011baeea4f97969c573c48920594a82e1a84a635fac"  # 2020-02-24
+"2025/05/05-minutes-apr-27-regular-mtg.pdf" = "efb646fcd0e8391c2b5382de95452554867292e7a705e5d2ceeea586b5fc40ea"  # 2020-04-27
+"2025/05/06-minutes-sep-21-regular-mtg.pdf" = "fa7c67e5422e1fe5666f8661a255c6ef39bceca8300f7bfac689ebd28c73d452"  # 2020-09-21
+"2025/05/04-minutes-oct-19-mtg.pdf" = "175cb7cf0b4feb5ceabbee99b7c0baa60281ed0fc555ecf065fa53b994379da3"  # 2020-10-19
+"2025/05/07-minutes-nov-16-mtg.pdf" = "ee5568f566520e3a49a727d8cb7a9d2387bbfae1d81ef6078a7352321842036d"  # 2020-11-16
+"2025/05/04-minutes-Feb-22-mtg-draft.pdf" = "adc3531a437be22f5d0a0a4fdca60533452a96b55ca746c85ccd9f58bfc6f893"  # 2021-02-22  draft, confirmed 21-048
+"2025/05/06-minutes-april-26-mtg-draft.pdf" = "4be041b14e128d3e27b31dc509809329ec4757b2da84ca0d447beb2e790e0ae7"  # 2021-04-26  draft, confirmed 21-089
+"2025/05/04-minutes-May-25-mtg-draft.pdf" = "a4b7f8590486975af3b73a7717cda7f6694358f2665284f4fda82989ca2ee430"  # 2021-05-25  draft, confirmed 21-110
+"2025/05/04-minutes-June-22-mtg-DRAFT.pdf" = "cf299a3329f566385cd36143b3c8730b407fa638f9958c3511bc69573598660d"  # 2021-06-22  draft, confirmed 21-129
+"2025/05/04-minutes-September2027-mtg.pdf" = "9b5d08629dc369324af8f4edbaa6c17e84a73330989ae9ad918fe707b0ca2cc0"  # 2021-09-27  draft, confirmed 21-156
+"2025/05/04-minutes-October2025-mtg-DRAFT.pdf" = "f31d7e578b4b2b667a0d622764746ee9805234d465b66695de1ebd321070db9c"  # 2021-10-25  draft, confirmed 21-182
+"2025/05/07-minutes-December-06-mtg-DRAFT.pdf" = "1bcff04c16a05e578f5a1e2dd866aaabced9e8516ba0659e53d20d9a64a1b648"  # 2021-12-06  draft, confirmed 22-007
+"2025/05/04-minutes-January-24-mtg-draft.pdf" = "60864241ec2103cea9855aa2be633c21e7bc0f03484370a044c1f26c5a9d7a6e"  # 2022-01-24  draft, confirmed 22-033
+"2025/05/04-minutes-february-28-mtg-draft.pdf" = "fe2d1eba5df1742e711f0f9a3b9d578c29b6f172a1177c00f9d12df6b3c4ec97"  # 2022-02-28  draft, confirmed 22-057
+"2025/05/06-minutes-March2028-mtg-draft.pdf" = "77d1133e45ef7a92607c0ffc9c0023cfc0376fd5ccc27cd94b1e18f7b9e50fac"  # 2022-03-28  draft, confirmed 22-077
+"2025/05/04-minutes-April202520-mtg-draft.pdf" = "8c44567bc00380c95af44d548392f30815dab11aa80e634b27d7c5671ba4456c"  # 2022-04-25  draft, confirmed 22-102
+"2025/05/04-minutes-May2024-mtg-draft.pdf" = "929c2475f3779b99c3d8311f159c945e40cba466c856f9a74a81ee6b8e02dad4"  # 2022-05-24  draft, confirmed 22-131
+"2025/05/04-minutes-June2020-mtg-draft.pdf" = "b67c4410c9dbc2f2434ddf8058fdad1d81eeab4b90bc63e02838a72d63fb21e2"  # 2022-06-20  draft, confirmed 22-153
+"2025/05/04-minutes-september-19-draft.pdf" = "975410908829562596e701f5b4c86a6533163be1c2c01e51844f22d9d71e2434"  # 2022-09-19  draft, confirmed 22-176
+"2025/05/04-minutes-october-25-draft.pdf" = "82e31707702c5fdc39cfa39e572a5be6a75f303d66f010e5ff5a6920fdbb1bf7"  # 2022-10-25  draft, confirmed as amended 22-202
+"2025/05/04-march-27-minutes-draft.pdf" = "166f2377d16a84d51723b641972c91441c91c4e942273a276867dfee3e428028"  # 2023-03-27  draft, confirmed 23-071
+"2025/05/04-april-24-minutes.pdf" = "c36138333ad77ed8ea0d211040fb8d19d92db8a4dae3b3e8da34ac7295235323"  # 2023-04-24  draft, confirmed 23-092
+"2025/05/4-may-23-minutes.pdf" = "b74fbe1d2591e9f9ab3491fd526cbeb1ebd18ed66f5777e8c63e0811f2cd7fcc"  # 2023-05-23  draft, confirmed 23-112
+"2025/05/04-june-19-minutes.pdf" = "6d7a843ef9327bf53b9d713f8b2aed3b9a31202e310fd796f750cbeffcbafd12"  # 2023-06-19  draft, confirmed 23-135
+"2025/10/04-october-30-minutes.pdf" = "0dd1606fa302a1b78994f5fd8879856e020890c34fa7ff3f07a2a46beeb502e2"  # 2023-10-30  draft, confirmed 23-196
+"2025/05/04-january-29-minutes.pdf" = "884848dcb25b21021e3ac5683feb800d5401f1810c76e0316f7d5b733cbe3467"  # 2024-01-29  draft, confirmed 24-031
+"2025/05/04-march-25-minutes.pdf" = "d1062c5f33743ac133f64e271ef451614e60ad2e236be6bda667af55411a3dd5"  # 2024-03-25  draft, confirmed 24-079
+"2025/05/04-april-29-minutes.pdf" = "00c08f3a746918700243c9b024833029f98b60e79346dc4c6fb3de3086efc938"  # 2024-04-29  draft, confirmed 24-098
+"2025/05/4-june-24-minutes.pdf" = "74993ee53de7b75a2be32157a4c85404d7de8074df77100c2f884bc273cdb2b6"  # 2024-06-24  draft, confirmed 24-149
+"2026/04/04-october-28-minutes.pdf" = "f095532f2f78eda4abf50fe41a00bd5a0cfb26681720b203a8a25dfa20554a36"  # 2024-10-28  draft, confirmed 24-204
+"2025/05/07-december-02-minutes.pdf" = "782510ae3e9e032dcb143164984001ad32e7231e8c3922dc9bfa8211362c74be"  # 2024-12-02  draft, confirmed 25-007
+"2025/05/04-january-27-minutes.pdf" = "2cba6bc4a6733f6ea70895504f943ef1cfa632eef01f5b4a4766b512e2164f3d"  # 2025-01-27  draft, confirmed 25-035
+"2025/05/04-february-24-minutes.pdf" = "e2a55300d12eeadd54704b770ff8275b5968650e7ec320c7560dd9ab179308a5"  # 2025-02-24  draft, confirmed 25-065
+"2025/05/04-march-24-minutes.pdf" = "c61975c143a005d05eb3450ae85485b4920fa030e9112e8ce75306fb5f5e91de"  # 2025-03-24  draft, confirmed 25-100
+"2025/11/04-april-22-minutes.pdf" = "370d1b9ef196b5ec99c42e114f10187efd67476491e7cb785cf4f659a05b73d5"  # 2025-04-22  draft, confirmed 25-124
+"2025/11/4-may-26-minutes.pdf" = "ba5df94b4deca848104a55fe96f7e0d67a1e705d21f9c6cb189a897d118f4193"  # 2025-05-26  draft, confirmed 25-149
+"2025/11/2025-09-29-04-june-23-minutes.pdf" = "a41529d9c3af98768bf8712ded01a7c7687e4008c8f45da93cd351f5018aad07"  # 2025-06-23  draft, confirmed 25-177
+"2025/11/4-september-29-minutes.pdf" = "bdd94c29e713fb76bb5c6286ea7f9ead1bf335360ef932e3f7a3d8fda16609b9"  # 2025-09-29  draft, confirmed 25-204
+"2025/11/4-october-27-minutes.pdf" = "34ad40d4a8eb0126cd9a3e617e7ec3e5a5e28d36eefe315216fa273475c55cce"  # 2025-10-27  draft, confirmed 25-228
+"2026/01/07-december-minutes.pdf" = "7c795fba63a4fa85f42165c6c249005d602c033d030deabb2831493566e5dd5d"  # 2025-12-01  draft, confirmed 26-007
+"2026/02/04-january-26-minutes.pdf" = "a7d766215ae9aac492e027265e8749406c8804c02f8823458a07c5080dad3e46"  # 2026-01-26  draft, confirmed 26-026
+"2026/03/4-february-23-minutes.pdf" = "8f0828143d18e7651f6c9dcdcfe2bc58957bb3261ef90f60ef217da3da008174"  # 2026-02-23  draft, confirmed 26-050
+"2026/04/04-march-23-minutes.pdf" = "5f18adda9942f61899e31b121dfa141829de7e20e412e096cb101cd9a3c25eb0"  # 2026-03-23  draft, confirmed 26-070
+"2026/05/04-april-20-minutes.pdf" = "977e6bccc65f9c7f4d81fb64cc3b0bd65b238e651a94d3f3af896c52af2f1093"  # 2026-04-20  draft, confirmed 26-096
+"2026/06/05-may-25-minutes.pdf" = "2cbdc2c513402d17e57085fb069ec3d205fd04aed36cadf8c67cc118694fb65b"  # 2026-05-25  draft, confirmed 26-127
+"2026/09/04-june-22-minutes.pdf" = "3515cd0f9e0de7aeeca9fd17c708402bfd2980fd0c61cf06a7a7958c87bb94a8"  # 2026-06-22  draft, confirmed 26-141
+"2026/11/04-november-02-minutes.pdf" = "22264dd30fa7cfcf377b1929133fa1b4f7d31a59d92d03bbf10a2f2698f99708"  # 2026-11-02  draft, confirmation pending
+
+# Confirmation motions in meetings without other reviewed decisions.
+"2025/05/04-minutes-March-22-mtg.pdf" = "367209fdc423af45a8ade64a4ac6d849c4752dfae8de7e274b667c0fac00fdb3"  # 21-048, p. 2 confirms 2021-02-22
+"2025/05/04-minutes-dec-5-draft.pdf" = "31ac3b43b13a213c0182d3823c7e94b039dc90149a54ee823b280240ab1fd532"  # 22-202, p. 3 confirms 2022-10-25
+"2025/05/07-december-04-minutes.pdf" = "b01033e50d434be295dff81767db6b33c1a82afa7aa2b61b775c2be843f5eb81"  # 23-196, p. 3 confirms 2023-10-30
+"2025/05/04-may-27-minutes.pdf" = "81d300ad23652fae31219d0d1448762b7b4fbb57dcfd749cc191a99e6e77a43e"  # 24-098, p. 2 confirms 2024-04-29
+"2025/05/04-september-23-minutes.pdf" = "2c39e8140cf699ffda258d20020e251bb565eff68b5280f693ddb924c478dc5a"  # 24-149, p. 3 confirms 2024-06-24

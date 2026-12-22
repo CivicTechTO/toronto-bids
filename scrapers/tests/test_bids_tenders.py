@@ -1,3 +1,4 @@
+import hashlib
 import json
 import pathlib
 import sqlite3
@@ -253,6 +254,29 @@ def test_malformed_or_incomplete_pages_cannot_look_empty(conn, monkeypatch, payl
     assert all(str(v).startswith('FAILED') for v in bt.run_portal_capture(conn).values())
 
 
+@pytest.mark.parametrize('success', [0, 'false', None, 2])
+def test_explicit_failure_cannot_publish_a_populated_snapshot(conn, monkeypatch, success):
+    import httpx
+    rows = _real_trca_records()
+    bt = _fake_portal(monkeypatch, lambda *_: httpx.Response(
+        200, json={'success': success, 'total': len(rows), 'data': rows}))
+    assert bt.run_portal_capture(conn, only={'trca'})['trca'].startswith('FAILED')
+    assert not conn.execute('SELECT 1 FROM portal_listing').fetchone()
+    assert not (bt.config.PORTAL_RECORDINGS_DIR / 'snapshots').exists()
+
+
+@pytest.mark.parametrize('change', [{'Id': '../..'}, {'Id': ' '}, {'Title': None}, {'Title': '  '}, {'Title': 123}])
+def test_malformed_live_listing_cannot_publish_a_snapshot(conn, monkeypatch, change):
+    import httpx
+    rows = _real_trca_records()
+    rows[-1].update(change)
+    bt = _fake_portal(monkeypatch, lambda *_: httpx.Response(
+        200, json={'success': 1, 'total': len(rows), 'data': rows}))
+    assert bt.run_portal_capture(conn, only={'trca'})['trca'].startswith('FAILED')
+    assert not conn.execute('SELECT 1 FROM portal_listing').fetchone()
+    assert not (bt.config.PORTAL_RECORDINGS_DIR / 'snapshots').exists()
+
+
 def test_incomplete_pagination_is_a_failure(conn, monkeypatch, tmp_path):
     import httpx
     rows = _real_trca_records()
@@ -262,6 +286,82 @@ def test_incomplete_pagination_is_a_failure(conn, monkeypatch, tmp_path):
     bt = _fake_portal(monkeypatch, reply)
     assert all(str(v).startswith('FAILED') for v in bt.run_portal_capture(conn).values())
     assert len(list((tmp_path / 'recordings').glob('*.json'))) == 2 * len(rows)
+    assert not (tmp_path / "recordings" / "snapshots").exists()
+
+
+def test_snapshot_covers_exactly_one_complete_capture(conn, monkeypatch, tmp_path):
+    import httpx
+    from toronto_bids import cli, config, nightly
+
+    rows = _real_trca_records()
+    bt = _fake_portal(monkeypatch, lambda *_: httpx.Response(
+        200, json={"total": len(rows), "data": rows}))
+    root = config.PORTAL_RECORDINGS_DIR
+    bt.record_listings([dict(rows[0], status_filter="All", Status="Old")], root)
+    monkeypatch.setattr(config, "DB_PATH", tmp_path / "test.sqlite")
+    monkeypatch.setattr(nightly, "capture_agency_bodies", lambda *a, **kw: pytest.fail("board capture"))
+    assert cli.main(["capture-bids-tenders", "--only", "trca"]) == 0
+    snapshot, = (root / "snapshots").glob("trca-*.sha256")
+    assert snapshot.stem.endswith(f"-{len(rows)}-{hashlib.sha256(snapshot.read_bytes()).hexdigest()}")
+    records = []
+    for line in snapshot.read_text().splitlines():
+        digest, name = line.split("  ")
+        data = (root / name).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == digest
+        records.append(json.loads(data))
+    assert records == [dict(r, status_filter="All") for r in rows]
+    with db.connect(config.DB_PATH) as archive:
+        assert archive.execute("SELECT count(*) FROM portal_listing").fetchone()[0] == len(rows)
+
+
+def test_corrupt_raw_file_is_reported_before_claiming_success(conn, monkeypatch):
+    import httpx
+    from toronto_bids import config
+
+    rows = _real_trca_records()
+    bt = _fake_portal(monkeypatch, lambda *_: httpx.Response(
+        200, json={"total": len(rows), "data": rows}))
+    root = config.PORTAL_RECORDINGS_DIR
+    bt.record_listings([dict(rows[0], status_filter="All")], root)
+    raw, = root.glob("*.json")
+    raw.write_text("truncated")
+    assert "SHA-256" in bt.run_portal_capture(conn, only={"trca"})["trca"]
+    assert not (root / "snapshots").exists()
+    assert raw.read_text() == "truncated"
+    assert not conn.execute("SELECT 1 FROM portal_listing").fetchone()
+
+
+def test_empty_reply_after_previously_seen_listings_is_reported(conn, monkeypatch):
+    import httpx
+    from toronto_bids import config
+
+    store_listings(conn, [_legacy_sample()], seed_buyers(conn))
+    bt = _fake_portal(monkeypatch, lambda *_: httpx.Response(200, json=_EMPTY))
+    result = bt.run_portal_capture(conn, record=True)
+    assert result["trca"].startswith("FAILED") and "empty" in result["trca"]
+    assert result["toronto-zoo"] == 0
+    assert not (config.PORTAL_RECORDINGS_DIR / "snapshots").exists()
+    assert conn.execute("SELECT count(*) FROM portal_listing").fetchone()[0] == 1
+
+
+def test_redirect_cannot_forward_search_to_a_successor_portal(conn, monkeypatch):
+    import httpx
+    from toronto_bids.sources import bids_tenders as bt
+
+    requests = []
+    def respond(req):
+        requests.append(req)
+        if req.method == "GET":
+            return httpx.Response(200, text=_LANDING_HTML)
+        return httpx.Response(307, headers={"Location": "https://successor.example/search"})
+
+    client_factory = httpx.Client
+    monkeypatch.setattr(bt.httpx, "Client", lambda **kw: client_factory(
+        transport=httpx.MockTransport(respond), **kw))
+    monkeypatch.setattr(bt.time, "sleep", lambda _: None)
+    result = bt.run_portal_capture(conn, only={"trca"})
+    assert result["trca"].startswith("FAILED") and "307" in result["trca"]
+    assert [r.url.host for r in requests] == ["trca.bidsandtenders.ca"] * 2
 
 
 def test_repeated_pages_are_refused_instead_of_inflating_recall(conn, monkeypatch):
@@ -445,3 +545,13 @@ def test_reused_references_are_preserved_alongside_unique_references(conn):
     conflicts = [r for r in ZOO_ROWS if r['Title'].startswith('RFP-38 - ')]
     assert store_listings(conn, [control, *conflicts], seed_buyers(conn)) == 3
     assert conn.execute('SELECT COUNT(DISTINCT portal_url) FROM portal_listing').fetchone()[0] == 3
+
+
+def test_enabled_portal_needs_recorded_permission_before_opening_a_session(monkeypatch):
+    from toronto_bids import config
+    from toronto_bids.sources import bids_tenders as bt
+
+    portal = dict(next(p for p in config.BIDS_TENDERS_PORTALS if p["slug"] == "trca"), permission=None)
+    monkeypatch.setattr(bt.httpx, "Client", lambda **kwargs: pytest.fail("Unexpected HTTP session"))
+    with pytest.raises(PermissionError):
+        list(bt.fetch_listings(portal))
