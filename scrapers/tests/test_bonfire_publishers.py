@@ -206,6 +206,15 @@ def test_annual_references_reuse_the_exact_housing_listing_and_keep_repeated_yea
     assert len(pages) == 85
     # Page 4 has a different procurement under VAC 19207. The elevator RFQ is on page 7.
     assert pages["23725"] == {"2019": 7}
+    # Page 1 uses 20142 for a renovation. The training RFP is on page 4.
+    assert pages["32795"] == {"2020": 4}
+    # 2022 covers OUW. The Bonfire solicitation covers OUX and OUY.
+    assert pages["46521"] == {"2021": 3}
+    excluded = {
+        ("37654", "2020"), ("46229", "2021"), ("46229", "2022"),
+        ("47760", "2022"), ("51034", "2022"), ("46521", "2022"),
+    }
+    assert all(year not in pages.get(number, {}) for number, year in excluded)
     assert pages["27841"] == {"2020": 3, "2021": 1, "2022": 3}
 
 
@@ -356,38 +365,38 @@ def _separate_meetings(housing, documents):
     # Each entry names a different proceeding from the ones already attached to
     # that notice's staff reports. Keep deferrals and committee votes distinct.
     actions = {
-        ("2021-03-26", "36632"): "BIFAC:2021-27",
-        ("2021-11-03", "41637"): "BIFAC:2021-109",
-        ("2021-11-03", "41636"): "BIFAC:2021-112",
-        ("2022-01-27", "45856"): "BIFAC:2022-18",
-        ("2022-01-27", "43109"): "BIFAC:2022-19",
-        ("2022-03-08", "24910"): "BIFAC:2022-35",
-        ("2022-03-08", "23725"): "BIFAC:2022-36",
-        ("2022-04-08", "24910"): "BIFAC:2022-35",
-        ("2022-06-17", "48544"): "BIFAC:2022-70",
-        ("2022-06-17", "48209"): "BIFAC:2022-74",
-        ("2022-09-29", "50626"): "TCHC:2022-57",
-        ("2022-12-08", "49870"): "TCHC:2022-71R",
-        ("2022-12-08", "52333"): "TCHC:2022-73",
-        ("2023-06-23", "62474"): "BIFAC:2023-51",
-        ("2023-07-17", "62875"): "BIFAC:2023-76",
-        ("2023-07-17", "62480"): "BIFAC:2023-77",
-        ("2023-09-08", "65534"): "BIFAC:2023-91R",
-        ("2026-03-24", "49870"): "BIFAC:2026-26",
-        ("2026-07-10", "41636"): "BIFAC:2026-66",
-        ("2026-07-10", "65534"): "BIFAC:2026-67",
-        ("2026-07-10", "104188"): "BIFAC:2026-68",
-        ("2026-07-27", "65534"): "TCHC:2026-37",
-        ("2026-09-09", "104870"): "BIFAC:2026-84",
-        ("2026-09-09", "104890"): "BIFAC:2026-85",
+        ("2021-03-26", "36632"): {"BIFAC:2021-27", "TCHC:2021-15"},
+        ("2021-11-03", "41637"): {"BIFAC:2021-109", "BIFAC:2021-110", "TCHC:2021-67", "TCHC:2021-68"},
+        ("2021-11-03", "41636"): {"BIFAC:2021-112", "TCHC:2021-70"},
+        ("2022-01-27", "45856"): {"BIFAC:2022-18", "TCHC:2022-03"},
+        ("2022-01-27", "43109"): {"BIFAC:2022-19", "TCHC:2022-04"},
+        ("2022-03-08", "24910"): {"BIFAC:2022-35", "TCHC:2022-25"},
+        ("2022-03-08", "23725"): {"BIFAC:2022-36", "BIFAC:2022-37"},
+        ("2022-04-08", "24910"): {"BIFAC:2022-35", "TCHC:2022-25"},
+        ("2022-06-17", "48544"): {"BIFAC:2022-70", "TCHC:2022-32"},
+        ("2022-06-17", "48209"): {"BIFAC:2022-74", "TCHC:2022-33"},
+        ("2022-09-29", "50626"): {"TCHC:2022-57"},
+        ("2022-12-08", "49870"): {"TCHC:2022-71R"},
+        ("2022-12-08", "52333"): {"TCHC:2022-73"},
+        ("2023-06-23", "62474"): {"BIFAC:2023-51", "TCHC:2023-31"},
+        ("2023-07-17", "62875"): {"BIFAC:2023-76", "TCHC:2023-46"},
+        ("2023-07-17", "62480"): {"BIFAC:2023-77", "TCHC:2023-47"},
+        ("2023-09-08", "65534"): {"BIFAC:2023-91R", "TCHC:2023-55"},
+        ("2026-03-24", "49870"): {"BIFAC:2026-26", "TCHC:2026-15"},
+        ("2026-07-10", "41636"): {"BIFAC:2026-66"},
+        ("2026-07-10", "65534"): {"BIFAC:2026-67", "TCHC:2026-37"},
+        ("2026-07-10", "104188"): {"BIFAC:2026-68", "TCHC:2026-38"},
+        ("2026-07-27", "65534"): {"TCHC:2026-37"},
+        ("2026-09-09", "104870"): {"BIFAC:2026-84", "TCHC:2026-50"},
+        ("2026-09-09", "104890"): {"BIFAC:2026-85", "TCHC:2026-51"},
     }
-    meetings = {(housing["minutes"][date][1], number): ref for (date, number), ref in actions.items()}
+    meetings = {(housing["minutes"][date][1], number): refs for (date, number), refs in actions.items()}
     for doc in documents:
         if doc["url"].endswith("/2025-09-29-04-june-23-minutes.pdf"):
-            meetings[doc["sha256"], "92209"] = "25-163"
-            meetings[doc["sha256"], "45981"] = "25-164"
+            meetings[doc["sha256"], "92209"] = {"25-163"}
+            meetings[doc["sha256"], "45981"] = {"25-164"}
         if doc["url"].endswith("/05-may-25-minutes.pdf"):
-            meetings[doc["sha256"], "103174"] = "26-108"
+            meetings[doc["sha256"], "103174"] = {"26-108"}
     assert len(meetings) == 27
     return meetings
 
@@ -431,6 +440,7 @@ def test_decision_register_preserves_reviewed_report_and_motion_pairs():
     covered = Counter()
     without_pair = Counter()
     separate = _separate_meetings(housing, bonfire_publishers.DECISIONS)
+    housing_urls = {digest: tchc_decisions.BASE + path for path, digest in housing["minutes"].values()}
     pleasant_view = {}
     for doc in bonfire_publishers.DECISIONS:
         if doc["collection"] not in ("tpl_minutes", "tchc_votes"):
@@ -438,9 +448,12 @@ def test_decision_register_preserves_reviewed_report_and_motion_pairs():
         for notice in doc["notices"]:
             portal = notice["opportunity"]
             matches = {url for digest in reports[portal] for url in minutes[digest]}
-            other_action = separate.pop((doc["sha256"], portal.rsplit("/", 1)[1]), None)
-            if other_action:
-                assert re.search(rf"\b{re.escape(other_action)}\b", notice["citation"])
+            if doc["sha256"] in housing_urls:
+                assert doc["url"] == housing_urls[doc["sha256"]]
+            other_actions = separate.pop((doc["sha256"], portal.rsplit("/", 1)[1]), None)
+            if other_actions:
+                pattern = r"\b(?:BIFAC|TCHC):20\d\d-\d+[A-Z]*\b" if doc["collection"] == "tchc_votes" else r"\b\d\d-\d+\b"
+                assert set(re.findall(pattern, notice["citation"])) == other_actions
                 assert doc["url"] not in matches
             elif matches:
                 assert doc["url"] in matches
@@ -475,6 +488,31 @@ def test_decision_register_matches_the_original_library_sources():
     assert len(pairs) == 76
     assert len({url for _, url in pairs}) == 55
     assert len({portal for portal, _ in pairs}) == 47
+
+
+def test_library_links_keep_both_grounds_reports_and_the_earlier_calls():
+    from toronto_bids.linking.agency_portal import reviewed_links
+    from toronto_bids.sources import bonfire_publishers, tpl_review
+
+    staff = {link["portal_url"].rsplit("/", 1)[1]: link for link in reviewed_links("tpl_board")}
+    pairs = {
+        (notice["opportunity"], doc["url"], doc["sha256"], notice["report_sha256"])
+        for doc in bonfire_publishers.DECISIONS if doc["collection"] == "tpl"
+        for notice in doc["notices"]
+    }
+
+    def check(number, url, digest):
+        link = staff[number]
+        assert (link["portal_url"], url, digest, link["sha256"]) in pairs
+
+    grounds = tpl_review._CDN + "2026/05/16-grounds-construction-award-of-contract"
+    assert staff["103174"]["report_url"] == grounds + "-1.pdf"
+    assert staff["103174"]["sha256"] == "e7383cb88b26c41986063fad1954eed007e655c8099195855108159b2ebe28fd"
+    check("103174", grounds + ".pdf", "a5c5b42afb66f6e98d57df8a3d5e8a05f25730fccbfcec1539f0b5aa68a6094f")
+    check("45981", tpl_review._CDN + "2026/04/19-pleasant-view-branch-expansion-and-renovation-project-"
+          "increase-to-architect-contract.pdf", "bcb9192079fee3e502ffd50ccc9d1992569677e0fd0893d96aad55c07f166287")
+    for earlier, later in [("103174", "106139"), ("92209", "96820"), ("19450", "42236")]:
+        check(earlier, staff[later]["report_url"], staff[later]["sha256"])
 
 
 def test_decision_register_separates_exhibition_place_letters_from_their_appendices():
