@@ -9,7 +9,7 @@ import pytest
 from toronto_bids.buyers import seed_buyers
 from toronto_bids.linking.agency_portal import reviewed_links
 from toronto_bids.linking.supplier import build_supplier_dimension
-from toronto_bids.models import AgencyAward, AgencyBid, BackgroundPdf, PortalListing
+from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation, BackgroundPdf, PortalListing
 from toronto_bids.sources import council, ttc_confirmations, ttc_submissions
 from toronto_bids.store import db
 
@@ -90,9 +90,10 @@ def staged(conn, tmp_path, monkeypatch):
                 if kind != "city_clause":
                     db.upsert_row(conn, BackgroundPdf(url, kind=kind, sha256=doc[1]), overwrite=False)
     for report in reports:
-        if "capacity" in report:
+        if "capacity" in report or "fleet" in report:
             docs = [report["staff"], report["decision"], *report["related"]]
-            for doc, excerpts in zip(docs, report["capacity"]["evidence"], strict=True):
+            evidence = report["fleet_evidence"] if "fleet" in report else report["capacity"]["evidence"]
+            for doc, excerpts in zip(docs, evidence, strict=True):
                 pages = [""] * max(page for page, _ in excerpts)
                 for page, quote in excerpts:
                     pages[page - 1] += " " + quote
@@ -249,7 +250,7 @@ def rows(conn, query):
 
 def test_archive_decisions_do_not_turn_recommendations_or_options_into_bids(conn, staged, tmp_path):
     result = ttc_submissions.import_history(conn, tmp_path)
-    assert result == {"agency_solicitation": 258, "agency_bid": 1548, "agency_award": 491, "portal_links": 0}
+    assert result == {"agency_solicitation": 258, "agency_bid": 1548, "agency_award": 496, "portal_links": 0}
     assert rows(conn, "SELECT count(bid_price_numeric),count(DISTINCT native_ref) FROM agency_bid") == [(988, 247)]
     assert rows(conn, "SELECT count(*) FROM agency_bid WHERE status='no_bid' AND bid_price IS NULL") == [(89,)]
     assert rows(conn, """SELECT bid_price_numeric,award_amount_numeric FROM agency_bid b
@@ -2113,3 +2114,104 @@ def test_bloor_yonge_does_not_block_an_independent_equal_limit_in_another_year(c
     ttc_submissions.import_history(conn, tmp_path)
     assert rows(conn, """SELECT count(*) FROM agency_award WHERE native_ref IN ('OTHER','S85-42')
                          AND award_amount_numeric=4000000""") == [(3,)]
+
+
+def test_fleet_increases_stay_with_the_two_original_merx_calls(conn, staged, tmp_path):
+    ttc_submissions.import_history(conn, tmp_path)
+    bus, = [r[0] for r in conn.execute(
+        "SELECT native_ref FROM agency_award WHERE award_date='2014-04-30' AND award_amount_numeric=32638072.50"
+    )]
+    query = """
+        SELECT native_ref,award_date,supplier_name_raw,award_amount_numeric FROM agency_award
+        WHERE native_ref IN (?,?) AND award_date > '2014-06-01' AND staff_report_url<>report_url
+        ORDER BY award_date, supplier_name_raw
+    """
+    assert list(map(tuple, conn.execute(query, (bus, "P34PZ13766")))) == [
+        (bus, "2015-02-25", "Nova Bus, a Division of Volvo Group Canada Inc. (Nova)", 30010975),
+        (bus, "2015-07-29", "Nova Bus, a Division of Volvo Group Canada Inc. (Nova)", 67215995.56),
+        (bus, "2016-05-31", "Nova Bus, a Division of Volvo Group Canada Inc. (Nova)", 65203067.68),
+        ("P34PZ13766", "2017-07-12", "Associated Toronto Taxi-Cab Co-operative Limited", 26000000),
+        ("P34PZ13766", "2017-07-12", "Beck Taxi Ltd.", 41000000),
+    ]
+    assert conn.execute(
+        "SELECT count(*) FROM agency_bid WHERE native_ref IN (?,?)", (bus, "P34PZ13766")
+    ).fetchone()[0] == 6
+    assert conn.execute("""
+        SELECT count(*) FROM agency_award WHERE native_ref IN (?,?)
+        AND award_amount_numeric IN (66000000,81000000,96000000,216000000,185602800.97)
+    """, (bus, "P34PZ13766")).fetchone()[0] == 0
+    existing = rows(conn, "SELECT id, first_seen FROM agency_award ORDER BY id")
+    conn.execute("DELETE FROM agency_award WHERE award_date='2017-07-12' AND native_ref='P34PZ13766'")
+    assert ttc_submissions.import_history(conn, tmp_path)["agency_award"] == 2
+    assert len(set(existing) & set(rows(conn, "SELECT id, first_seen FROM agency_award"))) == len(existing) - 2
+
+
+@pytest.mark.parametrize("issue", [
+    "total", "extra increase", "wrong option", "lost allowance", "wrong date", "wrong supplier",
+    "withdrawn", "earlier deferral", "missing contract", "reassigned", "pooled amount",
+    "reused vote", "repeated supplier", "C32PM13774", "C34PZ14798", "other supplier spelling",
+    "new solicitation", "repeat bid", "other bid reference", "omitted schedule", "omitted evidence",
+])
+def test_fleet_changes_stop_on_reused_or_conflicting_evidence(conn, staged, tmp_path, issue):
+    bus, taxi = (i for i in ttc_submissions.reports() if "fleet" in i)
+    if issue == "total":
+        bus["fleet"][1][2] = "$63,447,995.56"
+    elif issue == "extra increase":
+        bus["fleet"].append(bus["fleet"][0])
+    elif issue == "wrong option":
+        bus["fleet"][1][1] = 50
+    elif issue == "lost allowance":
+        bus["fleet"][2][3].pop()
+    elif issue == "wrong date":
+        bus["fleet"][0][0] = "2015-02-24"
+    elif issue == "wrong supplier":
+        bus["calls"][0]["awards"][0][0] = "Other"
+    elif issue == "withdrawn":
+        bus["fleet_evidence"][3][0][1] = bus["fleet_evidence"][3][0][1].split("adopted ")[1]
+    elif issue == "earlier deferral":
+        taxi["fleet_evidence"][3].pop(0)
+    elif issue == "missing contract":
+        taxi["fleet"].pop()
+    elif issue == "reassigned":
+        taxi["fleet"][1][2] = taxi["fleet"][0][2]
+    elif issue == "pooled amount":
+        taxi["fleet"][1][3] = "$96,000,000"
+    elif issue == "omitted schedule":
+        del taxi["fleet"]
+    elif issue == "omitted evidence":
+        del bus["fleet_evidence"]
+    elif issue == "new solicitation":
+        db.upsert_row(conn, AgencySolicitation(
+            staged, "Contract C34PZ14797", source="ttc_board",
+        ), overwrite=False)
+    elif issue in ("repeat bid", "other bid reference"):
+        db.upsert_row(conn, AgencyBid(
+            staged, "P34PZ13766" if issue == "repeat bid" else "C34PZ14798", "Beck",
+            report_url=taxi["related"][-2][0] if issue == "repeat bid" else "unrelated", source="ttc_board",
+        ), overwrite=False)
+    elif issue == "reused vote":
+        db.upsert_row(conn, AgencyAward(
+            staged, "other reference", "Other", "$1", report_url=bus["related"][1][0], source="ttc_board",
+        ), overwrite=False)
+    elif issue == "repeated supplier":
+        db.upsert_row(conn, AgencyAward(
+            staged, "other reference", "Beck Taxi Ltd.", "$41,000,000", award_date="2017-07-12", source="ttc_board",
+        ), overwrite=False)
+    elif issue == "other supplier spelling":
+        db.upsert_row(conn, AgencyAward(
+            staged, "earlier reference", "Beck Taxi Limited (Beck)", "$41,000,000", award_date="2017-07-12",
+            source="ttc_board",
+        ), overwrite=False)
+    else:
+        item = bus if issue == "C32PM13774" else taxi
+        award = item["fleet"][0 if item is bus else 1]
+        db.upsert_row(conn, AgencyAward(
+            staged, issue, "Nova" if item is bus else "Beck Taxi", award[2 if item is bus else 3],
+            award_date=award[0], source="ttc_board",
+        ), overwrite=False)
+    for item in bus, taxi:
+        item["review"] = ttc_confirmations.fingerprint(item, [])
+    before = conn.total_changes
+    with pytest.raises(ValueError):
+        ttc_submissions.import_history(conn, tmp_path)
+    assert before == conn.total_changes

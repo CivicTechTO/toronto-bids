@@ -4153,6 +4153,55 @@ awards = [
 staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/April-30/Reports/40ft_Low_Floor_Clean_Diesel_Buses.pdf?rev=52b3207b48834342af0e2b9ad83e7bc1&hash=76823229DD8750A108B9E8C0543BE76D", "d478727d70cb019b2662574c85822d9ca1ba7387d139cf8222522fcf21f2642b", "ttc_archive_report"]
 decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/April-30/Decisions/PA_Purchase_of_40_Foot_Buses.pdf?rev=6104c880b9f94627b41254c8fe348cd2&hash=FBFCFE93CAB18FDFB5B66CFF2812730E", "810fd27fb0df68f3a343536b91eeedae478ea980453ced6530952e1aa0655e81", "ttc_archive_decision"]
 date = "2014-04-30"
+related = [
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/February-25/Supplementary_Reports/Procurement_Authorization_Amendment_Purchase_50_Buses.pdf?rev=4800790688884d45ad41324585c9948e&hash=6730B8E6D28774C482DB91B924C229F5", "fc82f7446fde875587d0653f8558345d80fd93cb1cb1e19b225db8a8133b54c4", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/February-25/Supplementary_Decisi/PAA_50_Forty_Low_Floor_Buses.pdf?rev=bac21845bc9841afbe421444469cee26&hash=9FFFDAE924339C30D43227BB6CACF58A", "282557d9f55ebe045b27f141e84cc81700625e5caed0b98d1ea1d4f1f1312985", "ttc_archive_decision"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/July-29/Reports/Purchase-108_Fourty_Foot_Low_Floor-Clean_Diesel-Buses.pdf?rev=0a7ea3561a25463380924764fc9aa514&hash=D7F19FE09BF58F934D28992BE1C9F754", "c55b2020779a15a8c71c34ac1f950687dece95998afaefc66bc6e93fcd71d198", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/July-29/Decisions/PA_Purchase_of_108_Buses.pdf?rev=9b63bc2e21b3448d8d9974c6960cc3a1&hash=F66A182BC7171FFD5716F6D947D91CF4", "2ef019a321e467901d053e92af82b906d8a258205fbf121aaac8c9e62579e512", "ttc_archive_decision"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/May-31/Reports/19_PAA_Purchase_97_Forty_Foot_Low_Floor_Clean_Diesel_City_Bu.pdf?rev=d00c8ed4b62944ba94be6ebf20967211&hash=3FD5DB904BC8A23995742E64B7F381CB", "037891c88d716b7fdbde84c6ce9d435f5eaf20dc575b19a0a39635c624c240d1", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/May-31/Decisions/PAA_Purchase_97_Forty_Foot_-Low_Floor_Buses.pdf?rev=f9bec7d068ee4fc484fb8c1e1ab21036&hash=C5D2ABC96C95962C34AA347154D4938C", "ca051f1353c4ce1491218d6eb41df8422efbf9cae79a29419cfe52b0bf929535", "ttc_archive_decision"],
+]
+fleet = [
+  ["2015-02-25", 50, "$30,010,975.00", ["$29,670,975.00", "$340,000.00"]],
+  ["2015-07-29", 108, "$67,215,995.56", ["$63,447,995.56", "$3,768,000.00"]],
+  ["2016-05-31", 97, "$65,203,067.68", ["$58,010,227.68", "$6,643,830.00", "$286,000.00", "$263,010.00"]],
+]
+fleet_evidence = [
+  [
+    [1, "The award of a contract to Nova Bus, a Division of Volvo Group Canada Inc. (Nova) in the amount of $32,638,072.50 in Canadian funds including all applicable taxes for the purchase of 55 Forty Foot Low Floor Clean Diesel Buses"],
+  ],
+  [
+    [1, "The Board at its April 30, 2014 meeting adopted the following: “It is recommended that the Board authorize: 1. The award of a contract to Nova Bus, a Division of Volvo Group Canada Inc. (Nova) in the amount of $32,638,072.50 in Canadian funds including all applicable taxes for the purchase of 55 Forty Foot Low Floor Clean Diesel Buses (Buses) for delivery in 2015."],
+  ],
+  [
+    [1, "Date: February 25, 2015"],
+    [1, "the amendment to contract C32PM13774 (Supplying of 55 Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $30,010,975.00 as follows: a. $29,670,975.00 inclusive of all applicable taxes for the purchase of 50 additional buses for delivery in 2015 and early 2016. b. $340,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [3, "a contract was awarded to Nova on April 30, 2014 for the 55 buses"],
+  ],
+  [
+    [1, "The Board adopted the recommendation in the staff report, as follows: “It is recommended that the Board: 1. authorize the amendment to contract C32PM13774 (Supplying of 55 Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $30,010,975.00 as follows: a) $29,670,975.00 inclusive of all applicable taxes for the purchase of 50 additional buses for delivery in 2015 and early 2016. b) $340,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+  ],
+  [
+    [1, "Date: July 29, 2015"],
+    [1, "the amendment to contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova Bus, a Division of Volvo Group Canada Inc. (Nova), in the amount of $67,215,995.56 as follows: a. $63,447,995.56 inclusive of all applicable taxes to exercise an option for the purchase of 108 additional buses for delivery in 2016 and early 2017 which includes options, alternatives, and changes as a result of the design review process. b. $3,768,000 inclusive of all applicable taxes as an upset limit change allowance"],
+    [3, "a contract was awarded to Nova on April 30, 2014 for the 55 buses"],
+  ],
+  [
+    [1, "At its meeting of July 29, 2015, the Board approved the recommendation in the staff report, as follows: “It is recommended that the Board: 1. Authorize the amendment to contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova Bus, a Division of Volvo Group Canada Inc. (Nova), in the amount of $67,215,995.56 as follows: a) $63,447,995.56 inclusive of all applicable taxes to exercise an option for the purchase of 108 additional buses for delivery in 2016 and early 2017 which includes options, alternatives, and changes as a result of the design review process. b) $3,768,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+  ],
+  [
+    [1, "Date: May 31, 2016"],
+    [1, "the amendment to Contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $65,203,067.68, as follows: 1. $58,010,227.68 inclusive of all applicable taxes for the purchase of 97 additional 40 foot buses for delivery in 2017, which includes options, alternatives, and changes already incorporated into the previous bus deliveries. 2. $6,643,830.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [2, "a contract was awarded to Nova on April 30, 2014 for the 55 buses"],
+    [2, "3. $286,000.00 inclusive of all applicable taxes as an upset limit change allowance to purchase the remaining contract spares and manuals pertaining to the 105 buses delivered in 2015. 4. $263,010.00 inclusive"],
+    [3, "approved at the February 25, 2015 Board meeting to exercise the option for the supply of an additional 50 buses"],
+  ],
+  [
+    [1, "At its meeting of May 31, 2016, the Board approved the recommendation in the staff report, as follows: “It is recommended that the Board: Authorize the amendment to Contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $65,203,067.68, as follows: 1. $58,010,227.68 inclusive of all applicable taxes for the purchase of 97 additional 40 foot buses for delivery in 2017, which includes options, alternatives, and changes already incorporated into the previous bus deliveries. 2. $6,643,830.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [1, "3. $286,000.00 inclusive of all applicable taxes as an upset limit change allowance to purchase the remaining contract spares and manuals pertaining to the 105 buses delivered in 2015. 4. 263,010.00 inclusive"],
+  ],
+]
+review = "59ad5442868646129f191e23d647258e726d62cf7f97924c71bca969321eb09b"
 
 [[reports.calls]]
 # Staff pp. 3–5. New Flyer failed a mandatory requirement. Exclude the separate allowance.
@@ -4174,7 +4223,39 @@ date = "2014-05-28"
 related = [
   ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/April-30/Decisions/PA_Sedan_Meter_Based_Taxi_Service_for_Wheel_Trans.pdf?rev=c8219693cddf48a49aea37fe875abe3c&hash=AFE788C2C50502C7A52723A4AC15E0AF", "b0619f7042806ef7bdba18ce161c4aeb8abcd574c114849ce27ebed237f3a714", "ttc_archive_decision"],
   ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/May_28/Supplementary_Reports/Sedan_TaxivReport.pdf?rev=4face0905ceb493590550d46a598dfc4&hash=9897A10A4F3BAF45C464117769879CCD", "e3ce3865587355c766b2c4124aafbe95a44945de67ee07890db7d2f14a6cb268", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/July-12/8_PA_Amendments_Wheel_Trans_Sedan_Meter_Basesd_Accessible_Ta.pdf?rev=d518f58f1df840f89de75a3c46a99289&hash=D44594E99ABA57F97BDB9A1E65B3FF1A", "4433620e2f4bd5f6181e615429db71820b6ee380979d49f8b45010418895fc8d", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/July-12/8_PAA_Wheel-Trans_Sedan_Meter-Based_Accessible_Taxi_Contract.pdf?rev=2e0754c165df4acf967d4e730769d8d9&hash=0EBD6BEFBA5767EC071D645EAC8D2C13", "00b7f3bda96d8882ae46bc67f99e0b49e2b156a21e372014d8206821b47f1fb9", "ttc_archive_decision"],
 ]
+fleet = [
+  ["2017-07-12", "C34PZ14797", "Associated Toronto Taxi-Cab Co-operative Limited", "$26,000,000", "$66,000,000"],
+  ["2017-07-12", "C34PZ14798", "Beck Taxi Ltd.", "$41,000,000", "$81,000,000"],
+]
+fleet_evidence = [
+  [
+    [1, "Beck Taxi Limited (Beck) $ 40,000,000 Associated Toronto Taxi Cab Co-Operative Limited (Co-Op) $ 40,000,000"],
+    [7, "REQUEST FOR BIDS (RFB) NO. P34PZ13766"],
+  ],
+  [
+    [1, "The Board at its meeting of Wednesday, May 28, 2014 adopted the recommendation"],
+    [1, "Approve the recommendation in the deferred report Attachment ‘A’"],
+  ],
+  [
+    [1, "The Board at its April 30, 2014 meeting deferred this item to the next regular meeting of the Board on May 28, 2014."],
+  ],
+  [
+    [1, "At its meeting of April 30, 2014, Attachment ‘A’ was deferred."],
+    [1, "As set out in Attachment ‘A’ only two compliant and acceptable bids were received"],
+  ],
+  [
+    [2, "Authorize amendments to increase the upset limits of the two Sedan Meter-Based Taxi Service Contracts as follows: a. Contract No. C34PZ14797, Associated Toronto Taxi-Cab Co-operative Limited, in the amount of $26,000,000 inclusive of all applicable taxes, increasing the total upset limit from $40,000,000 to $66,000,000; and b. Contract No. C34PZ14798, Beck Taxi Ltd., in the amount of $41,000,000 inclusive of all applicable taxes, increasing the total upset limit from $40,000,000 to $81,000,000."],
+    [3, "A competitive bid process was conducted in early 2014 for the Sedan Meter-Based Taxi Service Contracts. As a result of this competitive bid process, two contracts were awarded for a five- year term to July 4, 2019, with an option to extend for up to two additional one-year terms at the TTC’s sole discretion. http://www.ttc.ca/About_the_TTC/Commission_reports_and_information/Commission_meeting s/2014/April_30/Reports/Procurement_Authorization_Sedan_MeterBased_Taxi_Service_for_.pd f"],
+  ],
+  [
+    [1, "At its meeting of July 12, 2017, the Board approved the recommendations in the staff report, amended as follows: 1. Authorize amendments to increase the upset limits of the two Sedan Meter-Based Taxi Service Contracts as follows: a. Contract No. C34PZ14797, Associated Toronto Taxi-Cab Co-operative Limited, in the amount of $26,000,000 inclusive of all applicable taxes, increasing the total upset limit from $40,000,000 to $66,000,000; and b. Contract No. C34PZ14798, Beck Taxi Ltd., in the amount of $41,000,000 inclusive of all applicable taxes, increasing the total upset limit from $40,000,000 to $81,000,000."],
+    [1, "the four Wheel-Trans Accessible Taxi Services Contracts in the total amount of $96,000,000 inclusive of all applicable taxes, increasing the total upset limit from $120,000,000 to $216,000,000 and delegate authority to the Chief Executive Officer (CEO) to distribute the subject increases"],
+  ],
+]
+review = "f8f6759d38bbbe1100080a124f91a7aa8421b3d87ad7e31ab38ee3e63dd27baa"
 
 [[reports.calls]]
 # Staff pp. 1–5, 7. Use Able Atlantic (2013) from the submission and rejection narrative. Appendix A instead says (1992). The April decision deferred the report. The May decision adopted the deferred recommendation.
