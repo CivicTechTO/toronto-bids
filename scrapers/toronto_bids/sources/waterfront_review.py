@@ -1,13 +1,15 @@
-"""Attach documented competition submissions to Waterfront Toronto ledger entries."""
+"""Attach reviewed Waterfront Toronto submissions and roster appointments to their original calls."""
 
 from collections import Counter
 from dataclasses import dataclass
+import json
 from pathlib import Path
+import re
 
 from lxml import html
 
 from toronto_bids.linking.agency_reference import comparison_reference
-from toronto_bids.models import AgencyBid
+from toronto_bids.models import AgencyAward, AgencyBid
 from toronto_bids.sources import waterfront
 from toronto_bids.sources.reviewed import missing_rows, verify_pdf
 from toronto_bids.store import db
@@ -469,3 +471,164 @@ def import_history(conn, data_dir):
     for row in additions:
         db.upsert_row(conn, row, overwrite=False)
     return {"agency_bid": len(additions)}
+
+
+_ROSTER_URL = "https://www.waterfrontoronto.ca/node/6573"
+_ROSTER_ARTICLE = "2c1a48abb3aed3914ccb1c30aa7722dc1672021d4ab9a7e0edd6b9e90ea5469b"
+# Printed RFP -> archived Bonfire ID, closing time and exact title.
+_ROSTERS = {
+    "RFP #2026-03": (
+        "102151", "2026-02-25T19:00:00+00:00",
+        "RFP #2026-03: Professional Land Surveying Services  - Vendor of Record",
+    ),
+    "RFP #2024-12": (
+        "85020", "2024-11-14T19:00:00+00:00",
+        "RFP #2024-12: Innovation and Sustainability Consulting Services  - Vendor of Record",
+    ),
+    "RFP #2024-09": (
+        "81755", "2024-08-09T18:00:00+00:00",
+        "RFP #2024-09 Cost Consulting and Quantity Surveying Services (Vendor of Record)",
+    ),
+    "RFP #2023-18": (
+        "71207", "2023-11-09T19:00:00+00:00",
+        "RFP #2023-18: Environmental, Geotechnical and Hydrogeological Services Vendor of Record",
+    ),
+    "RFP #2023-09": (
+        "67169", "2023-06-15T18:00:00+00:00",
+        "RFP #2023-09: Communication Services Vendor of Record ",
+    ),
+    "RFP #2022-30": (
+        "61493", "2023-01-30T19:00:00+00:00",
+        "RFP #2022-30: Operations and Maintenance Construction Services Vendor of Record (VOR) ",
+    ),
+    "RFP #2022-28": (
+        "58470", "2022-10-25T18:00:00+00:00",
+        "RFP #2022-28: Rendering and Visual Content Services (VOR)",
+    ),
+    "RFP #2022-17": (
+        "54242", "2022-06-28T18:00:00+00:00",
+        "RFP #2022-17 : Media Monitoring Services",
+    ),
+    "RFP #2022-11": (
+        "53883", "2022-06-20T18:00:00+00:00",
+        "RFP #2022-11: Scheduling Consulting Services",
+    ),
+    "RFP #2021-04": (
+        "45460", "2021-09-29T18:00:00+00:00",
+        "RFP #2021-04: Legal Services Vendor of Record",
+    ),
+}
+
+
+_RFP = re.compile(r"(?<![A-Z0-9])RFP\s*(?:No\.?\s*)?#?\s*(\d{4})\s*-\s*(\d{2})(?!\d)", re.I)
+
+
+def _roster_refs(text):
+    text = re.sub(r"[\u2010-\u2015\u2212]", "-", text or "").strip()
+    # A bare solicitation number may be an alias. Do not conflate the
+    # monthly award ledger's YYYY-MM#position keys with these numbers.
+    if re.fullmatch(r"\d{4}-\d{2}", text):
+        return {"RFP #" + text}
+    return {f"RFP #{year}-{number}" for year, number in _RFP.findall(text)}
+
+
+def _roster_url(text):
+    return re.split(r"[?#]", (text or "").strip(), maxsplit=1)[0].rstrip("/").lower()
+
+
+def _roster_portals(conn, buyer):
+    # Weaken spacing and punctuation only to detect possible reposts.
+    # Each accepted record still needs the exact archived listing.
+    portals = {ref: "https://waterfrontoronto.bonfirehub.ca/opportunities/" + entry[0]
+               for ref, entry in _ROSTERS.items()}
+    by_url = {url: ref for ref, url in portals.items()}
+    found = {}
+    for row in conn.execute("""
+        SELECT portal_url,native_ref,title,closing_date,status,source,buyer_label
+        FROM portal_listing WHERE buyer_id=?
+    """, (buyer,)):
+        keys = _roster_refs(row[1]) | _roster_refs(row[2])
+        if ref := by_url.get(_roster_url(row[0])):
+            keys.add(ref)
+        for ref in keys:
+            found.setdefault(ref, set()).add(tuple(row))
+    for ref, (_, close, title) in _ROSTERS.items():
+        if found.get(ref) != {(portals[ref], ref, title, close, "Closed", "bonfire", None)}:
+            raise ValueError(f"Missing or conflicting Waterfront roster listing for {ref}")
+    return portals
+
+
+def _check_roster_aliases(conn, buyer, portals):
+    urls = set(portals.values())
+    for table, columns in (("agency_award", "report_url,staff_report_url"),
+                           ("agency_solicitation", "portal_url"), ("agency_bid", "report_url")):
+        for key, source, *links in conn.execute(
+            f"SELECT native_ref,source,{columns} FROM {table} WHERE buyer_id=?", (buyer,)
+        ):
+            if key in urls and table == "agency_award":
+                continue  # missing_rows compares every field at these exact keys.
+            evidence = {_roster_url(link) for link in links if link}
+            conflict = source == "waterfront_roster" or _ROSTER_URL in evidence
+            if key in urls:
+                if table == "agency_solicitation" and evidence and evidence != {key}:
+                    conflict = True
+            elif (_roster_refs(key) & portals.keys() or _roster_url(key) in urls | {_ROSTER_URL}
+                  or evidence & urls):
+                conflict = True
+            if conflict:
+                raise ValueError(f"Conflicting Waterfront roster reference {key} in {table}")
+
+
+def _placements(page):
+    ref = service = None
+    articles = page.xpath('//main//article//div[@class="formatted-text"]')
+    if len(articles) != 2:
+        raise ValueError("Missing Waterfront roster section")
+    roster = articles[1]
+    for block in roster:
+        label = waterfront._clean(block.text_content())
+        # The first RFP is a paragraph. Later agreements use headings,
+        # including provincial lists with no matching Waterfront notice.
+        if block.tag == "h3" or (block.tag == "p" and label.startswith("RFP")):
+            ref = re.sub(r"\s*#\s*", " #", label.partition(":")[0])
+            service = None
+        elif ref in _ROSTERS and block.tag == "p":
+            service = label
+        elif ref in _ROSTERS and block.tag == "ul":
+            for li in block.xpath("./li"):
+                supplier = waterfront._clean(li.text_content())
+                if ref == "RFP #2021-04":
+                    # Legal specialties follow individual names in the same line.
+                    supplier, service = re.split(r" [–-] ", supplier)
+                yield ref, supplier, "Vendor of Record" + (f" – {service}" if service else "")
+
+
+def import_rosters(conn, data_dir):
+    """Add unpriced appointments without inferring bids, orders or renewals."""
+    buyer = conn.execute("SELECT id FROM buyer WHERE slug='waterfront-toronto'").fetchone()
+    if not buyer:
+        raise ValueError("The Waterfront Toronto buyer is missing")
+    path = Path(data_dir) / "waterfront" / "vendors-of-record.html"
+    page = _verify_article(path, _ROSTER_URL, _ROSTER_ARTICLE, "roster")
+    portals = _roster_portals(conn, buyer[0])
+    # The article digest excludes list boundaries. Bind each placement to
+    # its category and exact notice as well, including the Bonfire ID.
+    placements = list(_placements(page))
+    signed = [(ref, *_ROSTERS[ref], firm, lot) for ref, firm, lot in placements]
+    if waterfront._sha(json.dumps(signed, ensure_ascii=False)) != (
+        "57dd9142d4d48a9bedb5b64d69d7da7b9cdca33897d292a92ac758ed6901e075"
+    ):
+        raise ValueError("Waterfront roster placements changed")
+    rows = [
+        AgencyAward(buyer[0], portals[ref], supplier, lot=lot, source="waterfront_roster", report_url=_ROSTER_URL)
+        for ref, supplier, lot in placements
+    ]
+    urls = set(portals.values())
+    _check_roster_aliases(conn, buyer[0], portals)
+    marks = ",".join("?" for _ in urls)
+    additions = missing_rows(
+        conn, "agency_award", rows, f"buyer_id=? AND native_ref IN ({marks})", (buyer[0], *urls),
+    )
+    for row in additions:
+        db.upsert_row(conn, row, overwrite=False)
+    return {"agency_award": len(additions)}

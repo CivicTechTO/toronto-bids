@@ -143,6 +143,12 @@ def _store_awards(conn, listing, observations):
     identity = (listing["buyer_id"], url)
     with conn:
         conn.execute("BEGIN IMMEDIATE")
+        # A roster can name the same supplier once per service category.
+        # Preserve the published table for review before adding another award.
+        if rows and conn.execute("""
+            SELECT 1 FROM agency_award WHERE buyer_id=? AND native_ref=? AND source='waterfront_roster'
+        """, identity).fetchone():
+            raise ValueError("Bonfire award overlaps a Waterfront roster appointment")
         prior = {tuple(r) for r in conn.execute(f"""SELECT supplier_name_raw,award_amount,award_date
                                                      FROM agency_award WHERE {scope}""", identity)}
         incoming = {(r.supplier_name_raw, r.award_amount, r.award_date) for r in rows}

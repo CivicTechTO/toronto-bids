@@ -183,3 +183,31 @@ On a copy of the December 18, 2026 release, the ledger-linked review added 39 re
 With the December 22 release and all earlier submissions in place, adding the Block A pages inserted five rows. A second run inserted zero. The export contained 53 submissions. All 48 earlier records, 81 notices, 508 calls and 516 award records stayed unchanged.
 
 After import, the monthly capture checks that each linked competition still has the same reference, title, recipients, amounts and month. The four Port Lands awards can appear in any order. A duplicate, changed or missing entry stops that month's replacement. A malformed extraction also leaves the prior awards in place. The affected month is reported for review and the other months continue independently.
+
+
+## Vendor of Record appointments
+
+Waterfront Toronto’s [Vendors of Record](https://www.waterfrontoronto.ca/node/6573) page names firms retained through a competitive process for recurring services. The [second-stage qualification list](https://www.waterfrontoronto.ca/node/6574) serves a different purpose. Count each named firm once per service category on its RFP. For example, Rutherford Contracting Ltd. appears under three separate maintenance categories. The legal services entry prints the specialty after each firm’s name.
+
+| Bonfire opportunity | RFP | Service | Appointments | Firms on this RFP |
+| --- | --- | --- | ---: | ---: |
+| [102151](https://waterfrontoronto.bonfirehub.ca/opportunities/102151) | 2026-03 | Land surveying | 4 | 4 |
+| [85020](https://waterfrontoronto.bonfirehub.ca/opportunities/85020) | 2024-12 | Innovation and sustainability | 8 | 8 |
+| [81755](https://waterfrontoronto.bonfirehub.ca/opportunities/81755) | 2024-09 | Cost consulting and quantity surveying | 5 | 5 |
+| [71207](https://waterfrontoronto.bonfirehub.ca/opportunities/71207) | 2023-18 | Environmental, geotechnical and hydrogeological | 6 | 6 |
+| [67169](https://waterfrontoronto.bonfirehub.ca/opportunities/67169) | 2023-09 | Communications | 5 | 3 |
+| [61493](https://waterfrontoronto.bonfirehub.ca/opportunities/61493) | 2022-30 | Operations and maintenance | 8 | 6 |
+| [58470](https://waterfrontoronto.bonfirehub.ca/opportunities/58470) | 2022-28 | Rendering and visual content | 3 | 3 |
+| [54242](https://waterfrontoronto.bonfirehub.ca/opportunities/54242) | 2022-17 | Media monitoring | 1 | 1 |
+| [53883](https://waterfrontoronto.bonfirehub.ca/opportunities/53883) | 2022-11 | Scheduling | 1 | 1 |
+| [45460](https://waterfrontoronto.bonfirehub.ca/opportunities/45460) | 2021-04 | Legal services | 6 | 6 |
+
+The roster prints `RFP# 2022-30` where Bonfire has `RFP #2022-30`. The other nine references agree literally. The [risk assessment notice](https://waterfrontoronto.bonfirehub.ca/opportunities/63305) adds the suffix `-NDA` and work on Quayside. Leave it unresolved. No archived notice matches either insurance RFP from 2016 and 2017. External procurement arrangements also fall outside this review.
+
+For [#376](https://github.com/CivicTechTO/toronto-bids/issues/376) keep the original Bonfire record unchanged. All ten notices have the listing flag `no_public_award`. The issuer’s page supplies a separate source for 47 appointments under 43 printed names. Each `agency_award` row uses `source=waterfront_roster`, the exact opportunity URL as `native_ref`, the issuer page as `report_url` and the designation and service group in `lot`. The term start is not an award date. The page establishes neither a renewal nor a purchase. Exclude these rows when counting orders. No amounts, payment dates, submission counts or bids can be recovered from this list.
+
+### Replay the standing arrangements
+
+Use a copy of the December 22 archive. Save the [issuer page](https://www.waterfrontoronto.ca/node/6573) as `waterfront/vendors-of-record.html` under the copy’s `TB_DATA_DIR`. The December 22 copy has byte SHA-256 `6f7a7bf59bb308b823e8c1e91e4857eb579724746dfec2e9e1eb747f7431162d`. The [importer](../../scrapers/toronto_bids/sources/waterfront_review.py) checks the canonical URL, normalized article text and structured placements to allow changes outside the article. It requires the archived references, exact titles, deadlines and URLs. Review a changed roster, competing notice or earlier conflicting result before applying any of the ten lists. If a later Bonfire capture shows an award at a roster notice, the receipt keeps the new table for review in `conflicting_award_rows`. An empty table leaves the roster in place.
+
+Run `uv run tb import-reviewed waterfront-rosters` from `scrapers/`. On a release copy and one with the design submissions already imported, this added 47 rows and then zero. On each copy, repeating both imports produced an identical fixed-time export. The 516 monthly awards, 508 ledger headings, 53 design submissions and 81 notices stayed unchanged.
