@@ -46,16 +46,24 @@ def _document(conn, folder, number):
     return ("verified" if isinstance(text, str) and text.strip() else "missing_transcript"), digest
 
 
-def verify(calendars, database, folder):
+def _load(path):
+    raw = path.read_bytes()
+    match = re.fullmatch(r"(?:calendar-)?([0-9]{4})", path.stem)
+    year = int(match[1]) if match else None
+    entries = trca_board.calendar_entries(json.loads(raw), year=year)
+    return entries, dict(file=path.name, sha256=hashlib.sha256(raw).hexdigest(), meetings=len(entries))
+
+
+def verify(calendars, database, folder, *, compare=()):
     """Report the exact calendars and all available minutes, including packet-only meetings."""
     report = {"calendars": [], "meetings": 0, "without_minutes": [], "documents": []}
     seen = set()
+    meetings = []
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
         for path in calendars:
-            raw = path.read_bytes()
-            entries = trca_board.calendar_entries(json.loads(raw))
-            report["calendars"].append(dict(file=path.name, sha256=hashlib.sha256(raw).hexdigest(),
-                                            meetings=len(entries)))
+            entries, source = _load(path)
+            meetings.extend(entries)
+            report["calendars"].append(source)
             for meeting in entries:
                 mid = meeting["ID"]
                 if mid in seen:
@@ -63,13 +71,13 @@ def verify(calendars, database, folder):
                 seen.add(mid)
                 start = trca_board.meeting_start(meeting)
                 detail = dict(meeting_id=mid, date=start.date().isoformat(), name=meeting["MeetingName"])
-                links = [link for link in meeting.get("MeetingDocumentLink") or [] if link.get("Format") == ".pdf"]
-                minutes = [link for link in links if link["Type"] == "PostMinutes"]
-                if not minutes:
-                    minutes = [link for link in links if link["Type"] == "MinutesWithAttachments"]
+                standalone, packets, extras = trca_board.calendar_pdfs(meeting)
+                minutes = standalone or packets
                 has_minutes = bool(minutes)
-                for link in minutes + [link for link in links if link["Type"] == "AdditionalDocuments"]:
+                for link in standalone + packets + extras:
                     number = trca_board._trca_document_id(trca_board._absolute(link["Url"]))
+                    if link in packets and standalone:
+                        continue
                     supplementary = (link["Type"] == "AdditionalDocuments" and _SUPPLEMENTARY_MINUTES.get(number)
                                      == (mid, detail["date"], detail["name"], link.get("Title")))
                     has_minutes |= supplementary
@@ -78,5 +86,12 @@ def verify(calendars, database, folder):
                                                     supplementary_minutes=supplementary, sha256=digest, state=state))
                 if not has_minutes:
                     report["without_minutes"].append(detail)
+    for earlier in compare:
+        entries, source = _load(earlier)
+        trca_board.check_calendar_coverage(entries, meetings)
+        report.setdefault("compared_with", []).append(source)
     report["meetings"] = len(seen)
+    report["verified"] = (bool(seen) and all(item["meetings"] for item in report["calendars"])
+                          and not report["without_minutes"]
+                          and all(doc["state"] == "verified" for doc in report["documents"]))
     return report

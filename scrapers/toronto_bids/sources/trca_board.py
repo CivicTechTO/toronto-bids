@@ -86,32 +86,60 @@ def calendar_entries(calendar, *, year=None):
         for link in links or []:
             if not all(isinstance(link.get(k), str) and link[k] for k in ("Type", "Format")):
                 raise ValueError("Missing eSCRIBE document type or format")
-            if link["Format"] == ".pdf" and not isinstance(link.get("Url"), str):
-                raise ValueError("Invalid eSCRIBE PDF link")
+            if link["Format"] in (".pdf", "HTML") and not isinstance(link.get("Url"), str):
+                raise ValueError("Invalid eSCRIBE document link")
         mid = meeting.get("ID")
         if not isinstance(mid, str) or not re.fullmatch(r"[A-Za-z0-9-]+", mid) or mid in seen:
             raise ValueError("Duplicate or invalid eSCRIBE meeting ID")
         seen.add(mid)
         start = meeting_start(meeting)
-        if year is not None and start.year != year:
+        if year is None:
+            year = start.year
+        if start.year != year:
             raise ValueError("Meeting date is outside the requested calendar year")
     return calendar["d"]
 
 
+def calendar_pdfs(meeting):
+    """Keep short minutes when available and identify all related PDFs."""
+    links = [link for link in meeting.get("MeetingDocumentLink") or [] if link["Format"] == ".pdf"]
+    short = [link for link in links if link["Type"] == "PostMinutes"]
+    packets = [link for link in links if link["Type"] == "MinutesWithAttachments"]
+    extras = [link for link in links if link["Type"] == "AdditionalDocuments"]
+    return short, packets, extras
+
+
+def check_calendar_coverage(earlier, current):
+    def documents(meeting):
+        return {(link["Type"], _trca_document_id(_absolute(link["Url"])))
+                for group in calendar_pdfs(meeting) for link in group}
+
+    indexed = {m["ID"]: m for m in current}
+    for meeting in earlier:
+        mid = meeting["ID"]
+        if mid not in indexed:
+            raise ValueError(f"Previously listed meeting missing: {mid}")
+        lost = documents(meeting) - documents(indexed[mid])
+        if lost:
+            raise ValueError(f"Previously listed PDFs missing at meeting {mid}: {sorted(lost)}")
+
+
 def _save_calendar(year, calendar):
-    meetings = calendar["d"]
     folder = config.TRCA_REPORTS_DIR / "calendars"
     current = folder / f"{year}.json"
-    if not meetings and current.exists() and calendar_entries(json.loads(current.read_bytes())):
-        raise ValueError("Calendar is empty after an earlier response listed meetings")
     # Keep the decoded public response. Do not replace earlier versions when
     # the publisher posts minutes, moves attachments or retires a calendar.
     data = (json.dumps(calendar, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
     history = folder / str(year) / (hashlib.sha256(data).hexdigest() + ".json")
     history.parent.mkdir(parents=True, exist_ok=True)
     for target in (history, current):
-        if target.exists() and target.read_bytes() == data:
-            continue
+        if target.exists():
+            old = target.read_bytes()
+            if old == data:
+                continue
+            if target == history:
+                raise ValueError("Saved calendar hash mismatch")
+            check_calendar_coverage(calendar_entries(json.loads(old), year=year), calendar["d"])
         with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as tmp:
             tmp.write(data)
         pathlib.Path(tmp.name).replace(target)
@@ -222,14 +250,7 @@ def download_reports(conn, http, log=lambda _m: None, *, failures=None) -> int:
         for meeting in entries:
             links = meeting.get("MeetingDocumentLink") or []
             minutes_id = None
-            # Some meetings publish only a combined set of minutes and reports.
-            # Prefer the short copy whenever possible. A later agenda can still
-            # supply the same document as an agency_board report.
-            packets = [link for link in links if link.get("Type") == "MinutesWithAttachments"
-                       and link.get("Format") == ".pdf"]
-            standalone = [link for link in links if link.get("Type") == "PostMinutes"
-                          and link.get("Format") == ".pdf"]
-            extras = [link for link in links if link["Type"] == "AdditionalDocuments" and link["Format"] == ".pdf"]
+            standalone, packets, extras = calendar_pdfs(meeting)
             for link in standalone + packets + extras:
                 try:
                     doc_id = _trca_document_id(_absolute(link["Url"]))

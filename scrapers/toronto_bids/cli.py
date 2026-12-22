@@ -103,6 +103,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_calendar = sub.add_parser("verify-trca-calendar", help="Check eSCRIBE minutes against local archived PDFs")
     p_calendar.add_argument("calendars", nargs="+", type=Path, help="Saved GetCalendarMeetings JSON files")
+    p_calendar.add_argument("--compare", type=Path, action="append", default=[],
+                            help="Earlier calendar whose meetings and PDF links must remain present (repeatable)")
     p_calendar.add_argument("--database", type=Path, default=config.DB_PATH, help="SQLite archive to read")
     p_calendar.add_argument("--reports-dir", type=Path, default=config.TRCA_REPORTS_DIR, help="Local TRCA document folder")
 
@@ -630,13 +632,12 @@ def _cmd_verify_calendar(args) -> int:
     from toronto_bids.sources.trca_calendar import verify
 
     try:
-        report = verify(args.calendars, args.database, args.reports_dir)
+        report = verify(args.calendars, args.database, args.reports_dir, compare=args.compare)
     except (OSError, ValueError, TypeError, KeyError, sqlite3.Error) as exc:
         print(f"TRCA calendar verification failed: {exc}", file=sys.stderr)
         return 1
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    return int(any(not item["meetings"] for item in report["calendars"]) or bool(report["without_minutes"])
-               or any(doc["state"] != "verified" for doc in report["documents"]))
+    return int(not report["verified"])
 
 
 def _cmd_verify_snapshot(args) -> int:

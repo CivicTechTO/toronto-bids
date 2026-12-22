@@ -176,6 +176,8 @@ def test_bad_year_or_link_cannot_displace_a_good_calendar(conn, tmp_path, monkey
 
 def test_reviewed_supplementary_minutes_distinguish_same_day_from_prior_meeting(archive, capsys):
     path, database, root = archive
+    path = path.with_name("calendar-2022.json")
+    archive = path, database, root
     with db.connect(database) as conn:
         _register(conn, 9554, "trca_minutes_attachment")
     title = "Partners in Project Green Committee Minutes March 22, 2022"
@@ -194,3 +196,59 @@ def test_reviewed_supplementary_minutes_distinguish_same_day_from_prior_meeting(
         path.write_text(json.dumps({"d": [variant]}))
         assert cli.main(_command(archive)) == 1
         assert len(json.loads(capsys.readouterr().out)["without_minutes"]) == 1
+
+
+def test_lost_meetings_and_documents_cannot_replace_an_earlier_capture(conn, tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "TRCA_REPORTS_DIR", tmp_path)
+    monkeypatch.setattr(config, "TRCA_ESCRIBE_YEARS", [2026])
+    monkeypatch.setattr(trca_board, "_store_pending_pdfs", lambda *a, **k: 0)
+    first = dict(_meeting("first", _link(21107, "PostMinutes")), HasAgenda=False)
+    last = dict(_meeting("last", _link(21126, "PostMinutes")), HasAgenda=False)
+
+    class Source:
+        current = [first, last]
+
+        def post_json(self, url, json):
+            return {"d": self.current}
+
+    source = Source()
+    trca_board.download_reports(conn, source)
+    held = tmp_path / "calendars" / "2026.json"
+    before = held.read_bytes()
+    for reduced in ([last], [dict(first, MeetingDocumentLink=[]), last],
+                    [dict(first, MeetingDocumentLink=[dict(_link(21107, "PostMinutes"), Format="HTML", Url=7)]), last]):
+        source.current = reduced
+        failures = []
+        trca_board.download_reports(conn, source, failures=failures)
+        assert held.read_bytes() == before
+        assert len(failures) == 1 and "2026" in failures[0][1]
+
+
+def test_compare_rejects_omitted_meeting_even_with_all_remaining_pdfs(archive, capsys):
+    path, _, _ = archive
+    earlier = path.with_name("earlier.json")
+    earlier.write_bytes(path.read_bytes())
+    current = json.loads(path.read_bytes())
+    current["d"].pop()
+    path.write_text(json.dumps(current))
+    assert cli.main([*_command(archive), "--compare", str(earlier)]) == 1
+    assert "second" in capsys.readouterr().err
+
+
+def test_verifier_rejects_mixed_years_mislabeled_calendars_and_bad_unselected_links(archive, capsys):
+    path, _, _ = archive
+    current = json.loads(path.read_bytes())
+    wrong = path.with_name("2027.json")
+    wrong.write_bytes(path.read_bytes())
+    assert cli.main(_command((wrong, *archive[1:]))) == 1
+    assert "year" in capsys.readouterr().err
+    other = path.with_name("mixed.json")
+    current["d"][0]["StartDate"] = "2027/01/22 09:30:00"
+    other.write_text(json.dumps(current))
+    assert cli.main(_command((other, *archive[1:]))) == 1
+    assert "year" in capsys.readouterr().err
+    current = json.loads(path.read_bytes())
+    current["d"][0]["MeetingDocumentLink"][1]["Url"] = "https://other.test/foreign.pdf"
+    path.write_text(json.dumps(current))
+    assert cli.main(_command(archive)) == 1
+    assert "verification failed" in capsys.readouterr().err

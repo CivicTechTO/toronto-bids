@@ -35,7 +35,7 @@ Twenty entries lacked both standard minutes fields. The 2022 calendar lists [Mar
 
 ## Replaying saved calendars
 
-The collector saves each decoded public calendar under `$TB_DATA_DIR/agencies/trca/calendars/YYYY.json` and retains earlier versions in a subdirectory for the year. Each filename there is the SHA-256 of the saved JSON. The file represents the decoded public data and can differ byte-for-byte from the original HTTP body. Calendar preservation makes no extra network requests. An empty response cannot replace a nonempty year. Malformed dates, meeting lists and document links require investigation.
+The collector saves each decoded public calendar under `$TB_DATA_DIR/agencies/trca/calendars/YYYY.json` and retains earlier versions in a subdirectory for the year. Each filename there is the SHA-256 of the saved JSON. The file represents the decoded public data and can differ byte-for-byte from the original HTTP body. Calendar preservation makes no extra network requests. A response that drops a meeting or a previously published minutes or supplement ID cannot replace the current calendar. Compare the new response in the history folder with the current copy and investigate removals before accepting a change. Malformed dates, meeting lists and document links require investigation.
 
 Run from `scrapers/` against a copy of the release and its original local PDFs. Include only the years under review and use one calendar per year.
 
@@ -45,7 +45,9 @@ uv run --locked tb verify-trca-calendar "$reports"/calendars/20??.json \
   --database "$TB_DATA_DIR/bids.sqlite" --reports-dir "$reports" > "$OUT/trca-calendar.json"
 ```
 
-The command opens SQLite read-only and reports each expected document by meeting and ID. It prefers standalone minutes over a combined packet. It checks supplementary PDFs separately and skips video files. It requires an unambiguous source URL, an archived PDF whose bytes match the stored SHA-256 and a nonempty transcript. An empty year, a meeting with no identified minutes or a document gap returns status 1. Inspect the JSON alongside stderr. A gap alone does not establish that minutes were withheld. Agenda attachments and changes to a meeting page still require a separate check.
+Keep a separate copy of the last known complete calendar. To check later captures, add `--compare "$earlier"` for each earlier year file. The verifier reports a missing meeting or document ID as an error. The 2026 source in this review had 22 entries, including the November 6 meeting and minutes 21107. Without an earlier calendar the command can verify only the supplied entries. The verifier checks the year in filenames such as `2026.json` and rejects a file containing several years.
+
+The command opens SQLite read-only and reports each expected document by meeting and ID. It prefers standalone minutes over a combined packet. It checks supplementary PDFs separately and skips video files. It requires an unambiguous source URL, an archived PDF whose bytes match the stored SHA-256 and a nonempty transcript. An empty year, a meeting with no identified minutes or a document gap returns status 1. Inspect the JSON alongside stderr. A gap alone does not establish that minutes were withheld. Review each new supplementary PDF at the publisher and retain the original bytes if accessible. The calendar check does not download those files. Leave access barriers unresolved until an authorized capture is available. Agenda attachments and changes to a meeting page still require a separate check.
 
 Two offline runs against each copy produced the same results for the 2019–2026 calendars.
 
