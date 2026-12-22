@@ -14,6 +14,21 @@ def verify_pdf(path, digest):
             raise ValueError(f"Reviewed PDF hash mismatch at {path}")
 
 
+def verify_council_reports(conn, folder, ref, doc, files):
+    """Match the complete City panel file set, including links awaiting indexing."""
+    expected = dict(files)
+    held = conn.execute("""
+        SELECT url, sha256, kind, http_status, document_number FROM background_pdf
+        WHERE reference=? OR document_number=?
+    """, (ref, doc)).fetchall()
+    if ({row[0] for row in held} != expected.keys() or len(held) != len(files)
+            or any(digest not in (None, expected[url]) or kind != "bgrd" or status is not None or linked is not None
+                   for url, digest, kind, status, linked in held)):
+        raise ValueError(f"Conflicting City panel sources for {ref}")
+    for url, digest in files:
+        verify_pdf(folder / url.rsplit("/", 1)[1], digest)
+
+
 def verified_reports(conn, folder, reports, source):
     """Stage signed-off PDFs only if the held bytes and any archive record agree."""
     for url, digest in reports.items():
