@@ -432,7 +432,8 @@ def _report_check(conn, corpus, rows, buyer_id):
     def available(url, digest, *, award=None, bids=False, combined_with=None, cached_only=False):
         if url in cached:
             if cached[url] != digest:
-                label = {"tchc": "TCHC report", "zoo": "Zoo source", "ep": "Exhibition Place report"}[corpus]
+                label = {"tchc": "TCHC report", "zoo": "Zoo source", "ep": "Exhibition Place report",
+                         "ttc_tmmis": "TTC report"}[corpus]
                 raise RuntimeError(f"Reviewed {label} changed at {url}")
             return True
         if cached_only:
@@ -477,9 +478,11 @@ def _check_plain_rebuild(conn, source):
 
 def _agency_review(corpus, conn, rows, buyer_id):
     """Pair each document review with its post-rebuild solicitation corrections."""
-    from toronto_bids.sources import ep_review, tchc_review, tpa_review, tpl_review, tpsb_review, zoo_review
+    from toronto_bids.sources import (
+        ep_review, tchc_review, tpa_review, tpl_review, tpsb_review, ttc_tmmis_review, zoo_review,
+    )
 
-    available = _report_check(conn, corpus, rows, buyer_id) if corpus in ("tchc", "zoo", "ep") else None
+    available = _report_check(conn, corpus, rows, buyer_id) if corpus in ("tchc", "zoo", "ep", "ttc_tmmis") else None
     reviews = {
         "zoo": (partial(zoo_review.review_contracts, available=available, conn=conn), zoo_review.cleanup_solicitations),
         "tchc": (partial(tchc_review.review_contracts, available=available), tchc_review.cleanup_solicitations),
@@ -488,6 +491,8 @@ def _agency_review(corpus, conn, rows, buyer_id):
         "tpsb": (partial(tpsb_review.review_contracts, conn=conn), tpsb_review.clean_solicitations),
         "tpa": (partial(tpa_review.review_contracts, conn=conn), tpa_review.clean_solicitations),
         "ep": (partial(ep_review.review_contracts, available=available), ep_review.cleanup_solicitations),
+        "ttc_tmmis": (partial(ttc_tmmis_review.review_contracts, conn=conn, available=available),
+                      partial(ttc_tmmis_review.cleanup_solicitations, rows=rows)),
     }
     if corpus in reviews:
         return reviews[corpus]

@@ -1,0 +1,573 @@
+# TTC Board approvals outside the named competitions. Source, decision, submission and limit checks are per report.
+# Bids name the responding firm and any explicit result. Awards are supplier limits, not total expenditure.
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/December_15/Reports/11_Supply_of_Prevost_Parts.pdf?rev=845b018d7a2349b68cbf2b8ba30c27e3&hash=43ED8C1890D36B84F648BECA76216E48", "33f0c9cd37cc5145b66d4fa42e9be1f054421fbb2560f1562fec59efa3a09a64", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2020/December_15/Reports/Decisions/2049_11_Supply_of_Prevost_Parts_Decision.pdf?rev=719b154adcdb414d975607ecdd188b78&hash=83BF63B371BAD05F2B51D6627388464E", "c98add8ada8aff8fdb86bb8b5e4a45f78263d44a5bd7db98ca4b9837894f59ea", "ttc_archive_decision"]
+title = "Supply of Prevost Parts – three years from notification in December 2020"
+date = "2020-12-15"
+awards = [
+  ["Prevost, a Division of Volvo Group Canada Inc.", "$15,150,000"],
+]
+bids = [
+  ["Prevost, a Division of Volvo Group Canada Inc.", "not_stated"],
+]
+approval = [1, "The TTC Board, at its meeting on December 15, 2020, adopted the following: It is recommended that the TTC Board: 1. Authorize the contract award to Prevost, a Division of Volvo Group Canada Inc. (Prevost) in the total upset limit amount of $15,150,000 inclusive of HST for the supply of Prevost parts for a three-year period commencing upon notification of award (December 2020)."]
+support = [
+  [3, "A Request for Bid (RFB) was issued on September 11, 2020 for the supply of Prevost parts to Prevost on a sole source basis. The RFB requested pricing for 351 parts for a three-year term out of which 343 items are being recommended for award."],
+  [3, "A price comparison of Prevost’s bid prices with the last purchase prices of the recommended items was conducted"],
+]
+review = "75f6ea73b10090edca0b9414e696faf7966f3316e02cc7292fa6e05c8a49f31d"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/April_14/9_Supply_of_Microsoft_Software.pdf?rev=3784997eea724a5cbc191f0c4ff4249e&hash=3B39CA228D92213671A16EFC7026A863", "d3c06bc16115941fcd3c7b1661e6b6c05ef7783a4900a658b3447dd91005f4c7", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2021/April_14/2052_9_Supply_of_Microsoft_Software_Decision.pdf?rev=67e12bb5cfc140a3aaa7cad53187406f&hash=6E1922D14518F663471389F21E455B99", "c12c7100b89e406d20350c31412d3a083aeabbfc7efa5b549b2b1a4a8c90adae", "ttc_archive_decision"]
+title = "Supply of Microsoft Software – Ontario reseller contract through December 2023"
+date = "2021-04-14"
+awards = [
+  ["Softchoice LP", "$9,519,000"],
+]
+bids = []
+approval = [1, "The TTC Board, at its meeting on April 14, 2021, adopted the following: It is recommended that the Board: 1. Authorize the award of the contract to Softchoice LP in the upset limit amount of $9,519,000 in Canadian funds, inclusive of taxes, for an approximate three-year term from Notification of Award to December 31, 2023, as a result of a competitive process conducted by the Ontario Ministry of Government and Consumer Services."]
+support = [
+  [1, "This contract uses the Province of Ontario’s Microsoft Reseller Agreement with the Vendor of Record, Softchoice LP, which allows broader public-sector entities to leverage the same terms, conditions and preferred pricing discount."],
+]
+review = "f654e514fc30ffd92a20bc09793320db5eb6c42357dbe736f22af54880d4bd9f"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2023/Sep-26/7_Procurement_Authorization_Supply_of_Prevost_Parts.pdf?rev=a2be3eefeaed48afba90121e1905e051&hash=CC89B199A345289DF288079453039196", "83c1d8f318f299dfa83674788b11010c4f116b10f9a81f4d0c132ba72f97fc6d", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2023/Sep-26/2075_7_Decision_Procurement_Authorization_Supply_of_Prevost_Parts.pdf?rev=b612dc4af65f442bb205f749cf65b5f1&hash=AFC4C5DAB164FE8BC6F9D739D78CBD18", "af93c260e66875fecdaabf1255e50313eced4936983c655546d3d9fee435ba70", "ttc_archive_decision"]
+title = "Supply of Prevost Parts – two years from December 2023"
+date = "2023-09-26"
+awards = [
+  ["Prevost, a Division of Volvo Group Canada Inc.", "$8,200,000"],
+]
+bids = [
+  ["Prevost, a Division of Volvo Group Canada Inc.", "compliant"],
+]
+approval = [1, "The TTC Board, at its meeting on September 26, 2023, adopted the following: It is recommended that the TTC Board: 1. Authorize the contract award to Prevost, a Division of Volvo Group Canada Inc. (Prevost) in the total upset limit amount of $8,200,000 inclusive of HST for the supply of Prevost parts for a two-year period commencing December 1, 2023."]
+support = [
+  [3, "A Request for Bid (RFB) was issued on May 25, 2023 for the supply of the required parts to Prevost on a sole source basis. The RFB requested pricing for 704 parts for a two-year term out of which 659 items are being recommended for award. Prevost submitted pricing on 668 items and did not state any exceptions or qualifications to the TTC's terms and conditions and Prevost’s bid is considered commercially and technically compliant."],
+]
+review = "5e8f2dc40f60a26c8602fef00cc1105b9c3f7ad67256c1bfaf5773382be7f6d8"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2023/November-22/13_Supply_of_Microsoft_Software_and_Subscriptions.pdf?rev=a77ce6a5af7f4dc4b979266313e5a657&hash=1025C886C689D134F231B46E8FA90EA4", "ac3d160e370f42c273389d62e9a747503be7846eb73d5a6f3c2773cd039b8246", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2023/November-22/2077_13_Supply_of_Microsoft_Software_and_Subscriptions.pdf?rev=d9c4e3236b7c4d7daa918da673e861b9&hash=48B2D7E29FE9D5ABFDAF9AE67BE56F84", "d07e462f3347de9133e19d06b29269a50aeb6258da649853cfb297c92cceeb6c", "ttc_archive_decision"]
+title = "Supply of Microsoft Software and Subscriptions – agreements commencing in 2024"
+date = "2023-11-22"
+awards = [
+  ["Microsoft Canada", "$15,959,000", "Enterprise Subscription Agreement – cloud subscriptions"],
+  ["CDW Canada Corp.", "$5,660,000", "Select Plus Agreement – software"],
+]
+bids = []
+approval = [1, "The TTC Board, at its meeting on November 22, 2023, adopted the following: It is recommended that the TTC Board: 1. Authorize the award of the Enterprise Subscription Agreement (ESA) contract to Microsoft Canada for the Supply of Microsoft Cloud Subscriptions in the amount of $15,959,000 inclusive of HST for a three year term, commencing February 1, 2024. 2. Authorize the award of the Select Plus Agreement contract for the Supply of Microsoft Software to CDW Canada Corp. as the licensing solution reseller selected by the competitive process conducted by Supply Ontario in the amount of $5,660,000 inclusive of HST for a three year term, commencing January 1, 2024."]
+support = [
+  [2, "Authorize the award of the Enterprise Subscription Agreement (ESA) contract to Microsoft Canada for the Supply of Microsoft Cloud Subscriptions in the amount of $15,959,000 inclusive of HST for a three year term, commencing February 1, 2024. 2. Authorize the award of the Select Plus Agreement contract for the Supply of Microsoft Software to CDW Canada Corp. as the licensing solution reseller selected by the competitive process conducted by Supply Ontario in the amount of $5,660,000 inclusive of HST for a three year term, commencing January 1, 2024."],
+]
+review = "67b24a7a836402a55cffc447fba64d008b9c941a9f758180ecb89c7c7750ad00"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/January-25/10_Procurement_Authorization_Personal_Computing_Devices_and_Services.pdf?rev=0e1c5cb543c04dd58215a1cdebca6c94&hash=7A68AD7473E522C23C0AA82CE03A5D03", "b7afea0472a136776ee43ca0eb604629b1a766387c5e75e4f96b72d3fa26a77c", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/January-25/Decision-Items/2080_10_Procurement_AuthorizationPersonal_Computing_Devices_Decision.pdf?rev=8c60d77d22054210be4620cd92d982b4&hash=58658D130E79634166036D42D8788979", "977d2019e75018b468cb354d87680c7f089f553b7e123ae7a2ffadbeabbc4003", "ttc_archive_decision"]
+title = "Personal Computing Devices and Services – provincial hardware roster through May 2025"
+date = "2024-01-25"
+awards = [
+  ["CompuCom Canada Company", "$7,650,000"],
+]
+bids = [
+  ["CompuCom Canada Company", "compliant"],
+]
+approval = [1, "The TTC Board on January 25, 2024, adopted the following: It is recommended that the TTC Board: 1. Authorize the award of a contract for the non-exclusive supply of personal computing devices and services for desktops, laptops, tablets, monitors and other associated accessories to CompuCom Canada Company in the amount of $7,650,000, inclusive of HST, to commence upon notification of award and until May 15, 2025"]
+support = [
+  [5, "The TTC issued a Request for Quotation (RFQ) to CompuCom on October 4, 2023"],
+  [6, "In accordance with the VOR Agreement No. 14952, CompuCom submitted a quote to the TTC on November 20, 2023"],
+  [6, "CompuCom’s submission is considered commercially acceptable and is recommended for award."],
+]
+review = "94f587ec2e4ddf49b477ac07c32b08fb56c6e82d4b6b3b1f8dfaca80cbc114af"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/May-16/7_Procurement_Authorization_Supply_of_March_Networks_Camera_Parts.pdf?rev=19ff1985538d4b578e26bfc553c54855&hash=1F78C012F5CAEB1BE538208F3FD6DF1F", "eaf2dd93a68ae9a5b978dd8a7bc417450dd9a3c0fd8fec48e2d15c7d05c5b852", "ttc_archive_document"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/May-16/2086_7_Procurement_Authorization-Supply_of_March_Networks_Camera_Parts_Decision.pdf?rev=54282e74b92b44518b4a5c63ba628944&hash=32611CB3FFC31A92E2F67A131EA10972", "7be0d0e3694e8f1ae930b06538db0eb7788bee052b5801b54a9164d6260a325b", "ttc_archive_decision"]
+title = "Supply of March Networks Camera Parts – 24 parts from October 2024"
+date = "2024-05-16"
+awards = [
+  ["March Networks Corporation", "$11,412,000 CAD"],
+]
+bids = [
+  ["March Networks Corporation", "not_stated"],
+]
+approval = [1, "The TTC Board on May 16, 2024, adopted the following: That the TTC Board: 1. Authorize the award of a contract to March Networks Corporation for the supply of 24 camera parts for a period of three years commencing October 1, 2024, in the total upset limit amount of $11,412,000 CAD, inclusive of HST, on a sole-source basis."]
+support = [
+  [3, "March Networks was requested to provide pricing, on a sole source basis, for the supply of 26 camera parts over a three-year period."],
+  [4, "March Networks provided pricing on 26 parts, the pricing for two of those parts was based on alternatives. Staff are currently reviewing the two alternate parts and therefore these parts are not recommended for award at this time."],
+]
+review = "728e8984e49968a138413e471d95461c8de40ed8a277e0d4d115a8165af3f673"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/July-17/13_Procurement_Authorization_Telecommunication_and_Network_Connectivity_Services.pdf?rev=e0beccac36c643c7a3fda8d6a5b656e6&hash=9B48916A6FAB760217E1D8EA5A1DE4AA", "a5c0c675ab596690726ffae30d43d219e1075a4c0284262aa76428e9723fda80", "ttc_archive_document"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/July-17/Decisions/2088_13_Procurement_AuthorizationTelecommunication_and_Network_Connectivity_Services_Decision.pdf?rev=d31c3b07d00845349e7d61a896790790&hash=6364CE9DF8764B4638B729EE8A5966B0", "676636d7ef8a8bbd68436aab39ab55d9c11bc81cdccf0931083a9f88c5cc0a82", "ttc_archive_decision"]
+title = "Telecommunication and Network Connectivity Services – five years from September 2024"
+date = "2024-07-17"
+awards = [
+  ["Bell Canada", "$18,159,000"],
+]
+bids = []
+approval = [1, "The TTC Board on July 17, 2024, adopted the following: That the TTC Board: 1. Authorize the award of a contract for Telecommunication and Network Connectivity Services to Bell Canada in the amount of $18,159,000, inclusive of HST, on a sole source basis, for a five-year term, commencing on September 27, 2024"]
+support = [
+  [1, "The TTC has negotiated a new agreement with Bell Canada."],
+]
+review = "492dfe7e4df8fa57ed8fb9eaec47d8343cfbf2731d9c5bae486e4c1d77fc4c38"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/December-3/14_Procurement_Authorization_SAP_Infrastructure_Services_and_Software_Subscriptions.pdf?rev=02715696ebd840c09bf4fb4aa53977de&hash=DB20F8C1362A91DA94D940436311632F", "6ff087a03b7e6d9e6462785a047bdf318abaa7e89debf16d42776ce617fc8a14", "ttc_archive_document"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/December-3/Decisions/209314ProcurementAuthorizationSAPManagedInfrastructureServicesandSoftwareSubscriptionsDecision.pdf?rev=3f7ab537a16f414eb38911520037d899&hash=416CEDA0CA919D7A43A57936D4A77ABA", "514711d9b7b2a7b0d6b8d01a29dc577747ea1b210676302090ffa89af92596c8", "ttc_archive_decision"]
+title = "SAP Managed Infrastructure Services and Software Subscriptions – five years from January 2025"
+date = "2024-12-03"
+awards = [
+  ["SAP Canada Inc.", "$20.498 million"],
+]
+bids = []
+approval = [1, "The TTC Board on December 3, 2024, adopted the following: That the TTC Board: 1. Authorize the award of a contract for SAP Managed Infrastructure Services and Software Subscriptions to SAP Canada Inc. in the amount of $20.498 million, inclusive of HST, for a five-year term, commencing January 1, 2025."]
+support = [
+  [7, "the TTC initiated direct negotiations with SAP Canada Inc., the developer of the proprietary SAP – ERP software, to procure the latest version of the platform and the necessary software subscriptions."],
+]
+review = "6a8383c5b68a1a488ba7eeedc2d4ba2edbca8e0fb2f5f135db28dcfba5400b68"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/September-28/Reports/Procurement_Authorization_Supply_of_OBI_Parts.pdf?rev=a4d1cc1298b04f67ace59b069f56f9be&hash=B651A59B2EB3834DD2D06571778D0223", "4fe0768f3fa4f18330cdfabadb023f1bc405a3cb59653edaf28815115aac2ffc", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/September-28/Decisions/PA_Supply_of_OBI_Parts.pdf?rev=058e01ed77e74ecab73cafd539faacf8&hash=543D3306B798A1CF5F26CE8C67CBE3C8", "78cb9f8636d577235ea9a33e0afad3b2948b081be37bd5c519b23724ede46a4e", "ttc_archive_decision"]
+title = "Supply of OBI parts – October 2015 to October 2018"
+date = "2015-09-28"
+awards = [
+  ["New Flyer Industries Canada ULC", "$29,327,000"],
+]
+bids = [
+  ["New Flyer Industries Canada ULC", "not_stated", "$25,613,046.30", "Initial bid for 815 parts", "Initial total bid value"],
+]
+approval = [1, "At its September 28, 2015 meeting the Board approved the recommendation in the staff report, as follows: It is recommended that the Board: 1. Authorize the award of a contract for the supply of OBI parts for the period of approximately October 2015 to October 2018 to New Flyer Industries Canada ULC for an upset limit amount of $29,327,000 including applicable taxes."]
+support = [
+  [2, "A Request for Bid (RFB) was issued on February 25, 2015 for the supply of OBI parts to New Flyer Industries Canada ULC (New Flyer) on the basis of single source."],
+  [2, "The RFB requested pricing for 819 parts for a Three-year term out of which 805 of the items are being recommended for award. Five parts are not being recommended for award as New Flyer is not able to provide pricing for them at this time. These parts may be added on to the contract based on a future request. Nine parts were deselected from the evaluation as these parts are no longer single source to New Flyer. The initial total bid value was $25,613,046.30 for 815 parts."],
+  [2, "Staff contacted New Flyer and negotiated reduced pricing."],
+]
+review = "f13bfbfd869bd21c477727f1746c604015f519213ec116d5dcb6ca8e0739dc84"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/November-23/Reports/PA_Supply_of_External_Route_Announcements_ERA_Kits.pdf?rev=0ae38c2df1ef4c44a2d7d1c653beabc5&hash=15F0B84DADAE6931ED708349F0A79A40", "c4bdd2f476ec7f4094fdf8abf3690934afe1057bd9b655de0c248e806d7a4243", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/November-23/Decisions/PA_to_Implement_PBA_on_TTC_Buses.pdf?rev=96b5e8fa52634b2ea64c2db007ec884f&hash=73CEA72FAAF54425CB37515E3DBF38BF", "2e73f61d383501fe769071932ada642701cd0930af4b41a7fcba1d0473c497be", "ttc_archive_decision"]
+title = "Pre-Boarding Announcement kits for the TTC bus fleet"
+date = "2015-11-23"
+awards = [
+  ["Luminator Holding, L.P.", "$4,271,934.75 USD ($5,565,049.40 CAD)", "Balance of the kit order"],
+]
+bids = [
+  ["Luminator Holding, L.P.", "compliant"],
+]
+approval = [1, "Decision: Procurement Authorization to Implement Pre-Boarding Announcements (PBA) on _______ TTC Buses. Meeting Date: November 23, 2015 The Board approved the recommendation in the staff report, as follows: It is recommended that the Board approve: 1. The award of a contract to Luminator Holding, L.P for the supply of Pre-Boarding Announcement kits in the total amount of $4,271,934.75 U.S (USD), which converts to $5,565,049.40 Canadian (CAD) based on an exchange rate of 1.3027 dated October 20, 2015 and is inclusive of HST, brokerage, duty fees, etc., on the basis of sole source. This amount is in addition to the $331,343.75 USD (which converts to $431,641.50 CAD) for a partial delivery of 125 kits for the Orion VII 1201 and 1274 model buses that has already been authorized by the Chief Executive Officer (CEO)."]
+support = [
+  [1, "Luminator Holding, L.P. for the supply of Pre-Boarding Announcement (PBA) kits on the basis of sole source, for installation on the TTC’s entire bus fleet."],
+  [4, "Staff issued a Request for Bid (RFB) to Luminator on the basis of sole source for the supply of four types of PBA kits to be suitable for installation on the entire TTC bus fleet."],
+  [4, "Luminator did not state any exceptions or qualifications to the TTC's terms and conditions, and is considered compliant."],
+  [4, "Staff obtained authorization from the CEO for a partial order of 125 of the 812 kits for the Orion VII 1201 and 1274 model buses listed above ($331,343.75 USD, which converted to $431,641.50 CAD)"],
+]
+review = "16f9a9c06b9c900dea0627fa086a2f703590b4f24e2ca7935428309391cb66b3"
+prior = ["Luminator Holding, L.P.", "$331,343.75 USD ($431,641.50 CAD)", "CEO authorization for 125 Orion VII kits"]
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/January-21/Reports/Procurement_Authorization_Supply_of_Bombardier_Propulsion_Sy.pdf?rev=01daa2c97ede456bbe5c0cf0d3c03e63&hash=B46C9A38299C449C431DD43D884489FD", "021711016df4e36f32ef79a39058e033a1f3071267ef389cdd0fc062e6d1c244", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/January-21/Decisions/PA_Supply_of_Bombardier_Propulsion_System_Parts.pdf?rev=e49b2843b0e049e4bddb9c168a544e7e&hash=597C29F026F91C6B174027138DDE3CA0", "3f922c9bcfa02063416098d77599a8299d854ecf6a0c0626bde3f6d4b49db479", "ttc_archive_decision"]
+title = "Supply of Bombardier Propulsion System Parts – three years through December 2018"
+date = "2016-01-21"
+awards = [
+  ["Bombardier Transportation (Holdings) USA, Inc.", "$6,825,000 USD (approximately $8,891,000 CAD)"],
+]
+bids = [
+  ["Bombardier Transportation (Holdings) USA, Inc.", "compliant", "$6,080,096.90 USD", "Initial bid", "Initial total bid value"],
+  ["Bombardier Transportation (Holdings) USA, Inc.", "compliant", "$5,686,929.53 USD", "Negotiated bid", "Revised total bid"],
+]
+approval = [1, "Decision: Procurement Authorization: Supply of Bombardier Propulsion System Parts Meeting Date: January 21, 2016 The Board adopted the recommendation in the staff report, as follows: “It is recommended that the Board authorize the award of a contract for the supply of Bombardier propulsion system parts for a three (3) year period ending December 31, 2018 to Bombardier Transportation (Holdings) USA, Inc. (Bombardier) in the upset limit amount of $6,825,000 USD including applicable taxes (which is equivalent to approximately $8,891,000 CAD)”."]
+support = [
+  [1, "Date: December 16, 2015 Resubmitted January 21, 2016"],
+  [2, "Bombardier was requested to submit pricing on165 items out of which 163 items were quoted."],
+  [2, "The initial total bid value was $6,080,096.90 USD."],
+  [2, "Negotiations resulted in a revised total bid value of $5,686,929.53 USD based on the 162 items being recommended for award."],
+  [2, "Bombardier did not state any exceptions or qualifications to the TTC’s terms and conditions and was considered commercially and technically compliant."],
+]
+review = "c02c77de2221ae68f443f02288c1578bfdd69605d67f432696d1c08cfaae76e7"
+related = [
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/December-16/Reports/Procurement_Authorization_Supply_of_Bombardier_Propulsion_Sy.pdf?rev=2c180e8122204e4c9c08b9188390a8b3&hash=17DB0529AD7D612FA4D6E9EAA75A6BF6", "8990b4377234932059c62dcb40e039e1728fc6c9107d069b4180fabf47712fdc", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/December-16/Decisions/PA_Supply_of_Bombardier_Propulsion_Parts.pdf?rev=83b8bf18e7944a968b0f31c0bfff96af&hash=589D4E897B1F362CF0094119F9D3BDCA", "4b8acc4a57bacfbf218be09b3b69aa7b5db3804e72d63f0f733337573272569e", "ttc_archive_decision"],
+]
+deferred = [[1, "It is recommended that the Board authorize the award of a contract for the supply of Bombardier propulsion system parts for a three (3) year period ending December 31, 2018 to Bombardier Transportation (Holdings) USA, Inc. (Bombardier) in the upset limit amount of $6,825,000 USD including applicable taxes (which is equivalent to approximately $8,891,000 CAD)"], [1, "Meeting Date: December 16, 2015 The Board deferred this item to the next meeting of the Board"]]
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/February-25/Reports/PA_-_Supply_of_Rail_Track_Switch_Parts.pdf?rev=e7e928067bee4f08b35e6f926ae9c607&hash=56EC5950CF7C970A6DF1C0ED8A401130", "d06b9dc56b4dbf546a077a5fa83adaa3c83d0ef15512d122d3b94c6fd9bbbb51", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/February-25/Decisions/PA_Supply_of_Rail_Track_Switch_Parts.pdf?rev=cc824e2801644b61830849b34e7f2e1f&hash=41AD80D0CDDFD25E6799253B98B7F791", "c2d0f7fcd7b2f5dad54fb922753032fd2ac25680bb22595df57fb6dafbb84242", "ttc_archive_decision"]
+title = "Supply of Rail Track Switch Parts – 22 items for three years"
+date = "2016-02-25"
+awards = [
+  ["Irwin Transportation Products", "$5,154,000 USD (approximately $6,910,000 CAD)"],
+]
+bids = [
+  ["Irwin Transportation Products", "compliant", "$4,373,013.33 USD", "Initial bid", "Initial total bid value"],
+  ["Irwin Transportation Products", "compliant", "$4,295,139.55 USD", "Negotiated bid", "Revised total bid"],
+]
+approval = [1, "Decision: Purchase Authorization – Supply of Rail Track Switch Parts Meeting Date: February 25, 2016 The Board approved the recommendation in the staff report, as follows: “It is recommended that the Board authorize the award of a contract for the supply of rail track switch parts to Irwin Transportation Products (Irwin) for a three year period in the upset limit amount of $5,154,000 USD including applicable taxes (which is equivalent to approximately $6,910,000 CAD using the exchange rate of 1.00 USD = $1.3407 CAD which was in effect at the time of bid evaluation on December 10, 2015)”."]
+support = [
+  [2, "Irwin was requested to submit pricing on 22 items out of which all items were quoted."],
+  [2, "Irwin’s initial total bid value was $4,373,013.33 USD."],
+  [3, "Negotiations resulted in a revised total bid value of $4,295,139.55 USD based on the 22 items being recommended for award."],
+  [3, "Irwin did not state any exceptions or qualifications to the TTC’s terms and conditions and was considered commercially and technically compliant."],
+]
+review = "b4880f7f48745e740ca807d6f80eb8116d4532374f72dc6fbda05117024c2959"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/March-23/Reports/Procurement-Authorization_Supply_of_Various_OBI_Bus_Parts_fo.pdf?rev=b860f66af6094cc2898a7fef4920f00a&hash=4944BEF7DD09653B7FE86B0CFFB267AD", "fec2fb51406011a6ce0fac43c461007efb86ca13bc941d0c2884f416e26a4ad4", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/March-23/Decisions/19-PASupplyofOBIBusPartsfortheHybridBusFleet.pdf?rev=b722326dcb5c45a3bde272d347672c53&hash=270C716BB8B2D4835FE28580B78724FF", "636500da940194cc753e230643507840f8c970d9020e6f08aa3ba1c0af54f81e", "ttc_archive_decision"]
+title = "Supply of OBI bus parts for the Orion Hybrid fleet – March 2016 to March 2019"
+date = "2016-03-23"
+awards = [
+  ["New Flyer Industries Canada ULC", "$9,969,000"],
+]
+bids = [
+  ["New Flyer Industries Canada ULC", "compliant", "$8,326,281.65", "Initial bid", "Initial total bid value"],
+  ["New Flyer Industries Canada ULC", "compliant", "$8,307,182.89", "Negotiated bid", "Revised total bid"],
+]
+approval = [1, "Decision: Procurement Authorization – Supply of OBI Bus Parts for the Hybrid Bus Fleet Meeting Date: March 23, 2016 The Board approved the recommendation in the staff report, as follows: “It is recommended that the Board authorize the award of an inventory contract for the supply of various OBI bus parts for the Orion Hybrid bus fleet for the period of approximately March 2016 to March 2019 to New Flyer Industries Canada ULC (New Flyer) in the upset limit amount of $9,969,000 including applicable taxes on the basis of single source”."]
+support = [
+  [3, "A Request for Bids (RFB) was issued to New Flyer on November 10, 2015 for the supply of various OBI bus parts for the hybrid bus fleet for up to a three-year term on the basis of single source. The RFB requested firm pricing for 256 parts out of which 254 items were quoted."],
+  [3, "New Flyer’s initial total bid value was $8,326,281.65."],
+  [3, "This negotiation resulted in a revised total bid of $8,307,182.89."],
+  [4, "New Flyer did not state any exceptions or qualifications to the TTC’s terms and conditions and was considered commercially and technically compliant."],
+]
+review = "c89565123325567a5ea711389c26ca4c47dc066272cde87da218ce0e995c7232"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/March-23/Reports/Procurement_Authorization_Supply_of_Various_Detroit_Diesel_a.pdf?rev=d18a28d75e0d4f058b4351774fe0f97d&hash=779A1742C6277BC4C7E6C30D9243548B", "b3da33f0f496174fed85bf003dd5fe2fd3bfbb9a6c4378a8917e7dda61326a72", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/March-23/Decisions/20-PASupplyofVariousDetroitDieselAllisonTransmi.pdf?rev=1bcc7a700c344b42b76d3dc843f499da&hash=08B506EE4577D6E7D29A96680ADEC269", "c14a1b7b4ffc61ddd8e4d95061c5be0f6adf10fb3b8565c3afe70b3b3bd5896c", "ttc_archive_decision"]
+title = "Supply of Detroit Diesel and Allison Transmission bus parts – April 2016 to April 2019"
+date = "2016-03-23"
+awards = [
+  ["Wajax Power Systems", "$34,329,000"],
+]
+bids = [
+  ["Wajax Power Systems", "compliant", "$30,668,566.30", "Initial bid", "Initial total bid value"],
+  ["Wajax Power Systems", "compliant", "$28,606,696.94", "Negotiated bid", "Revised total bid"],
+]
+approval = [1, "Decision: Procurement Authorization – Supply of Various Detroit Diesel and Allison Transmission Bus Parts Meeting Date: March 23, 2016 The Board approved the recommendation in the staff report, as follows: “It is recommended that the Board authorize the award of an inventory contract for the supply of genuine OEM Detroit Diesel and Allison Transmission bus parts for the period of approximately April 2016 to April 2019 to Wajax Power Systems in the upset limit amount of $34,329,000 including applicable taxes on the basis of single source”."]
+support = [
+  [2, "A Request for Bids (RFB) was issued on January 4, 2016 for the supply of Detroit Diesel and Allison Transmission parts for up to a three-year term, to Wajax on the basis of single source. The RFB requested firm pricing for 375 parts out of which 375 items were quoted."],
+  [3, "Wajax’s initial total bid value was $30,668,566.30."],
+  [3, "This negotiation resulted in a revised total bid of $28,606,696.94"],
+  [3, "Wajax did not state any exceptions to the TTC’s terms and conditions and was considered commercially and technically compliant."],
+  [3, "Wajax’s offer included a qualification on 7 parts noting revised part numbers, with no change in fit, form or function. As these are merely administrative changes, staff deems them as acceptable."],
+]
+review = "75d7fdb28d8660b224e7d234e435607dccff23947afd7478f5c1524ce513da66"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/July-11/Reports/21_PA_-_Supply_of_BAE_Propulsion_Parts_for_the_Hybrid_Bus_Fl.pdf?rev=8ad5ae64973a486599cff1bc135bdc8f&hash=03D5E5EA17279CAF589A98A481C8BC06", "3f24d6124047e4ff69fc66a1682e45a51c8a8055ef0b49b03196be9d0817988b", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/July-11/Decisions/PA_Supply_of_BAE_Propulsion_Parts_for_the_Hybrid_Bus_Fleet.pdf?rev=4b56ee94e76f4ebca343ec63e2edac2d&hash=999D3C0D9CD1BC2357CEFFD7B366CEE4", "f586b731950e6939361f623c66a9480d32e533e4d489c9d607aecb3ed806edc0", "ttc_archive_decision"]
+title = "Supply of BAE Propulsion Parts for the Orion Hybrid bus fleet through December 2018"
+date = "2016-07-11"
+awards = [
+  ["BAE Systems Control Inc.", "$32,810,500 USD (approximately $43,178,600 CDN)"],
+]
+bids = [
+  ["BAE Systems Control Inc.", "no_bid", "", "Original request of November 11, 2014"],
+  ["BAE Systems Control Inc.", "not_stated", "", "Revised quantities requested May 2, 2016"],
+]
+approval = [1, "Decision: Procurement Authorization – Supply of BAE Propulsion Parts for the Hybrid Bus Fleet Meeting Date: July 11, 2016 The Board approved the recommendation in the staff report, as follows: It is recommended that the Board authorize: The award of an inventory supply contract for various BAE propulsion and associated parts for the TTC’s Orion Hybrid bus fleet for a thirty (30) month period (approximately July 2016 to December 31, 2018) to BAE Systems Control Inc. (BAE) in the total upset limit amount of $32,810,500 USD including applicable taxes (which is equivalent to approximately $43,178,600 CDN, based on the exchange rate of 1.316 dated May 25, 2016) on the basis of sole source."]
+support = [
+  [3, "The original Request for Bids (RFB) was issued to BAE on November 11, 2014 for the supply of BAE propulsion parts for the hybrid bus fleet for up to a three-year term on the basis of sole source, however, BAE did not submit a bid. Subsequently, BAE was again requested to submit a bid based on revised estimated quantities on May 2, 2016 due to the time that had elapsed. The RFB requested firm pricing for 34 items out of which 33 items were quoted."],
+  [3, "As a result, 32 items are recommended for award."],
+  [3, "BAE submitted pricing in US funds"],
+  [4, "BAE’s bid submission included its own terms and conditions. These terms have been reviewed previously by the TTC's Legal Department and are considered acceptable."],
+]
+review = "b62fac9732c235060d0f6118d82815e5532a6d6fcbbf4a8cc598fb6466adb653"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/20_Procurement_Authorization_Supply_of_Knorr_Brake_Parts_for.pdf?rev=53f3e985b3f7430d93cbd63df79c3304&hash=9F4F4A32517E1E39A0BC75A7EE8B8B6C", "b920368bc896869ec70ebfeb8408d4dbb96dbcc204cbb6b8d4bb9092db85ff6f", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Decisions/PA_Supply_of_Knorr_Brake_Parts.pdf?rev=1ce0f2fc0ef5431cbeccb43e8b98ff04&hash=F8395211BBFAD47E1C60636F2F757EF5", "1e58c7ad9fb4bb6343c92ed505abe01b38db38bb937ce2012012872ffca92735", "ttc_archive_decision"]
+title = "Supply of Knorr brake parts for streetcars – December 2016 to December 2019"
+date = "2016-11-30"
+awards = [
+  ["Knorr Brake Limited", "$6,080,000 CDN"],
+]
+bids = [
+  ["Knorr Brake Limited", "not_stated"],
+]
+approval = [1, "Decision: Procurement Authorization – Supply of Knorr Brake Parts for up to a 3 Year Term The Board approved the recommendation in the staff report, as follows: ”It is recommended that the Board authorize: 1. The award of an inventory supplier blanket contract to various Knorr Brake parts for a period of three (3) years (approximately December 2016 to December 2019) to Knorr in the total upset limit amount of $6,080,000 CDN including applicable taxes on the basis of sole source”."]
+support = [
+  [1, "Knorr Brake Limited (Knorr) is the original equipment manufacturer (OEM) and the only source of supply for these parts."],
+  [2, "A Request for Bid (RFB) was issued to Knorr on July 18, 2016 for the supply of Knorr brake parts for TTC’s streetcars for up to a 3 year term on the basis of sole source. The RFB requested firm pricing for 125 items out of which 74 items were quoted."],
+  [3, "Staff contacted Knorr to negotiate price reductions and Knorr was able to reduce pricing on various items."],
+]
+short_name = "Knorr"
+related = [
+  ["https://www.ttc.ca/All-public-meetings/board/2016/board-meetings-nov-30", "85ac547318eb69c12fb3f7065963ffb7900b36af1d2f1eb7a1bdeb0bfb95d6b0", "inline"],
+]
+meeting = ["1. The award of an inventory supplier blanket contract to various Knorr Brake parts", 2]
+review = "934807766a7f1ff582542fa8f3171b8452e051c1e5ac2cedbe3920b9eb6a9c25"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/21_Procurement_Authorization_Supply_of_Westcode_HVAC_Parts_f.pdf?rev=886b19b150e74e5ba0e5da94d300e9ed&hash=8872E1028C74C3730D4A7A33DDAD9720", "ef5e092f4b3e0170a2c9c30f6322b0d28da3fc3eabea0c999186f65b27c12c75", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Decisions/PA_Supply_of_Westcode_HVAC_Parts.pdf?rev=55078c5b1aa84686a3fc3a5f42fed2e8&hash=22FC9C01E30271868915CE5B23868873", "1f6e2eb73ec4b1c54e2ef5e50bd0f055a91550d49061605407e6422f29af6727", "ttc_archive_decision"]
+title = "Supply of Westcode HVAC parts for T1 subway cars"
+date = "2016-11-30"
+awards = [
+  ["Westcode", "$4,869,081.13 USD (approximately $6,380,930.81 CDN)"],
+]
+bids = [
+  ["Westcode", "not_stated", "$4,869,081.13 USD", "", "Total Bid USD (HST Included)"],
+]
+approval = [1, "Decision: Procurement Authorization – Supply of Westcode HVAC Parts for T1 Subway Cars The Board approved the recommendation in the staff report, as follows: “It is recommended that the Board: 1. Authorize the award of a contract to Westcode on the basis of Sole Source in the total amount of $4,869,081.13 USD including applicable taxes (which is equivalent to approximately $6,380,930.81 CDN, based on the exchange rate of 1.3105 dated September 29, 2016). Westcode is the original equipment manufacturer (OEM) and the only source of supply for these items”."]
+support = [
+  [2, "A Request for Bid (RFB) was issued to Westcode on September 16, 2016 for the supply of Westcode HVAC parts on the basis of Sole Source as follows:"],
+  [3, "Total Bid USD $4,308,921.35 Total Bid USD (HST Included) $4,869,081.13 Total Bid CDN $6,380,930.81 The RFB requested firm pricing for the 12 items to be delivered on scheduled delivery dates of various lot sizes per month commencing upon award."],
+  [3, "Westcode’s Bid was quoted in US Funds, FOB – Destination, freight included in the price"],
+]
+hst_basis = "including"
+related = [
+  ["https://www.ttc.ca/All-public-meetings/board/2016/board-meetings-nov-30", "85ac547318eb69c12fb3f7065963ffb7900b36af1d2f1eb7a1bdeb0bfb95d6b0", "inline"],
+]
+meeting = ["1. Authorize the award of a contract to Westcode", 2]
+review = "199d2cade9636d52c16535716a0b658d7bceb552a80bfac893284425a1341229"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/July-12/6_Procurement_Authorization_VoIP_Upgrade_Program.pdf?rev=f3490bd23d7d4f0698948396f6f6ff9f&hash=C4CD16AE65CD591BFE7105C8D009C541", "d40391a0ae8c5164b6ebc756ef5d91d725a227faa9bc789103deb26ac3eddca3", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/July-12/6_PA_VoIP_Upgrade_Program.pdf?rev=db32aef293fd4465b168a3ee8c1a08b2&hash=984605BC8505105193F765218555EEA8", "7459023a884e5844eab75b72d33f1b76ff5a9dc8a97eef7f8baab18fc622740b", "ttc_archive_decision"]
+title = "VoIP upgrade and legacy Centrex voice services from October 2017"
+date = "2017-07-12"
+awards = [
+  ["Bell Canada", "$19.5 million"],
+]
+bids = [
+  ["Bell Canada", "not_stated", "$21.00 per month per line", "Centrex 1.0 (Legacy)", "Final Proposal"],
+  ["Bell Canada", "not_stated", "$14.00 per month per line", "Centrex 2.0 (VoIP)", "Final Proposal"],
+  ["Bell Canada", "not_stated", "$25.00 per month per line", "Legacy 1FL", "Final Proposal"],
+  ["Bell Canada", "not_stated", "$500.00 per month per T1 voice line", "MegaLink", "Final Proposal"],
+  ["Bell Canada", "not_stated", "$0.75 per month per line", "Voice Mail", "Final Proposal"],
+]
+approval = [1, "Decision: Procurement Authorization – VoIP Upgrade Program At its meeting of July 12, 2017, the Board approved the recommendations in the staff report, as follows: It is recommended that the Board: 1. Authorize the award of a single source contract for voice communications services, for Centrex 1.0 (Legacy) and Centrex 2.0 (VoIP) to Bell Canada in the total amount of $19.5 million, inclusive of applicable taxes."]
+support = [
+  [1, "The purpose of this report is to obtain procurement authorization for the award of a single source contract for the provision of voice communication services consisting of legacy voice services (Centrex 1.0) and Voice over Internet Protocol (VoIP) telephony (Centrex 2.0) services, in the upset limit of $19,500,000 for a 5 year term with an option for two extensions of 1 year, effective October 1, 2017."],
+  [2, "Contract Cost Comparison Telephony Services – 7 Year Outlook VoIP (50% implemented) Legacy Monthly Cost $170,778 $221,217 7 Year Cost $14,345,352 $18,582,296 ($2,049,336 annually) ($2,654,613 annually) Growth and Contingency $2,869,070 $3,716,459 Sub-Total $17,214,422 $22,298,755 HST $2,237,874 $2,898,838 Total $19,452,297 $25,197,593 Savings $5,745,296"],
+  [4, "TTC undertook discussions with Bell to negotiate reasonable costs. Upgrade to VoIP allows for approximately 40% per line reduction over the current contract. Over the course of negotiations the following reductions were realized: Final Item Current $ Savings Proposal Centrex 1.0 (Legacy) $23.88 $21.00 $2.88 (Per month / per line) Centrex 2.0 (VoIP) N/A $14.00 N/A (Per month / per line) Legacy 1FL $26.22 $25.00 $1.22 (Per month / per line) MegaLink $547.81 $500.00 $47.81 (Per month / per T1 voice line) Voice Mail N/A ($12.50) $0.75 N/A (Per month / per line)"],
+]
+stage = "Negotiated proposal"
+review = "27bec4bcb9819330de04bafdd2a6f683eeb975d3982cd489c73657ae8b4cf6a7"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/October-16/18_Supply_of_Subway_Parts_Procurement_Authorization.pdf?rev=7d94372afa4245bb91bcb969c2af818b&hash=CA00E09DF0B674BF68C527314D6D5ED2", "3350009854d64d034f6b847a36974b3f9365900b35144c86e6a10083785351ca", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/October-16/18_Supply_of_Subway_Parts_Procurement_Authorization_Decision.pdf?rev=9e3586ef0680449e96ceed3361b4b155&hash=41194BF1A02F65A6B3E9DC2F0D3E83C9", "27f4bd7a2a77ab8288601eb48673fe4e267aa98d9c2edbcfdea5948b24ab021f", "ttc_archive_decision"]
+title = "Supply of Wabtec subway parts – November 2017 to November 2020"
+date = "2017-10-16"
+awards = [
+  ["Wabtec Passenger Transit", "$8,942,722.77 CDN ($7,045,397.28 USD)"],
+]
+bids = [
+  ["Wabtec Passenger Transit", "not_stated"],
+]
+approval = [1, "Decision: Supply of Subway Parts – Procurement Authorization At its meeting of October 16, 2017, the Board approved the recommendations in the staff report, as follows: It is recommended that the Board authorize: 1. The award of an inventory supplier blanket contract for various Wabtec parts for a period of three years (approximately November 2017 to November 2020) to Wabtec in the total upset limit amount of $8,942,722.77 CDN ($7,045,397.28 USD) including applicable taxes on the basis of sole source."]
+support = [
+  [1, "Wabtec Passenger Transit (Wabtec) is the original equipment manufacturer (OEM) and the only source of supply for these parts."],
+  [2, "A Request for Bid (RFB) was issued to Wabtec on July 5, 2017 for the supply of various Wabtec parts for up to a 3 year term on the basis of sole source. The RFB requested firm pricing for 222 items out of which 208 items were quoted."],
+  [3, "This contract includes a contingency of approximately 5% for freight and 20% for variances between forecasted and actual usage over the contract period and new parts not yet identified which may be added during the contract."],
+]
+short_name = "Wabtec"
+review = "352130ffd5f52d614d3a0101aa257a300b776900554b18d72f7b88ffa946b3cd"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/December-11/15_Supply_of_Subway_Streetcar_and_SRT_Parts.pdf?rev=8b4954c5ec444ff5b68f28820b41b259&hash=F4E521B4F7761E6D3B6935AC4FA5B3E9", "6442edbc46c816be4901c200fd4bb2d32905271975d977b374c2328d76bc8414", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/December-11/15_Supply_of_Subway_Streetcar_SRT_Parts_Decision.pdf?rev=15136313b2354e0491777337b08d1d21&hash=F9541010CA31617B055135E4B4309036", "bc76b6562bfcc0557ab19ba4c1ed571eaf3d253c3bc7ffabac123c12f436cc84", "ttc_archive_decision"]
+title = "Supply of subway, streetcar and SRT parts – 2018 through 2020"
+date = "2017-12-11"
+awards = [
+  ["Bombardier Transportation Canada Inc.", "$18,760,013.07"],
+]
+bids = [
+  ["Bombardier Transportation Canada Inc.", "not_stated"],
+]
+approval = [1, "Decision: Supply of Subway, Streetcar and SRT Parts At its meeting of December 11, 2017, the Board approved the recommendations in the staff report, as follows: It is recommended that the Board authorize: 1. The award of an inventory supplier blanket contract for various OEM parts for a period of three years (January 1, 2018 to December 31, 2020) to Bombardier in the total upset limit amount of $18,760,013.07 including applicable taxes on the basis of sole source."]
+support = [
+  [1, "Bombardier Transportation Canada Inc. is the original equipment manufacturer and the only source of supply for these parts."],
+  [2, "A Request for Bid (RFB) was issued to Bombardier on June 19, 2017 for the supply of various Bombardier vehicle parts for up to a 3 year term on the basis of sole source. The RFB requested firm pricing for 544 items out of which 402 items were quoted. Bombardier was unable to commit to three year pricing for 142 items, and could only provide year one pricing for 5 items. Consequently, these items will not be included on this supplier blanket and will be purchased as required. As a result, 397 items are recommended for award."],
+  [3, "This contract includes a contingency of approximately 20% for variances between forecasted and actual usage over the contract period and new parts not yet identified which may be added during the contract."],
+]
+short_name = "Bombardier"
+review = "829e93fedd64a30e3df91d370685c16c56ac44c6af6e464731d1dc5bc2b52c36"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/January-18/9_Purchasing_Cards.pdf?rev=debb49cee5884ecf886e2a2b5893e4a3&hash=7666CD216894C369810EFA719CE7B0FE", "3700f7fe161ae340a43146a318b6358ecbb47401487e3478f9e37b432d77b32b", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/January-18/9_Purchasing_Cards_Decision.pdf?rev=bff64102552d4f1699fd4b323cab6ce0&hash=31E569E8A69F3FAE36BF51A4FCA18B29", "23a84e48ef9c8035e6b4d1c604afafa033484b197e6223d8bdc50e12b9f4ca78", "ttc_archive_decision"]
+title = "Purchasing Card Program – TTC agreement through March 31, 2023"
+date = "2018-01-18"
+awards = [
+  ["Bank of Montreal", ""],
+]
+bids = []
+approval = [1, "Decision: Purchasing Cards The Board approved the recommendations in the staff report as follows: It is recommended that the Board authorize: 1. The TTC to enter into a Provincially Funded Organizations Consortium Agreement with the Province of Ontario and the Bank of Montreal for the use of Ontario’s Vendor of Record Agreement (#OSS-00559105); and 2. The TTC to enter into an agreement with the Bank of Montreal, the Province of Ontario’s Vendor of Record, in the total upset limit amount of $16,000,000 including applicable taxes for the delivery of services relating to the Purchasing Card Program for approximately five years (from the date of approval to March 31, 2023), with two extension options of two years each, on the same or similar terms and conditions as the Province of Ontario’s Agreement, and in a form satisfactory to TTC’s General Counsel."]
+support = [
+  [1, "The purpose of this report is to obtain authorization to enter into a Provincially Funded Organizations Consortium Agreement with the Province of Ontario and the Bank of Montreal; and enter into a separate agreement with the Province of Ontario’s Vendor of Record, the Bank of Montreal, for the delivery of services relating to the Purchasing Card (PCard) Program, for an approximate five year term, with two extension options each for an additional two years."],
+  [2, "The total award value of $16 million over a five-year period ($14.41 million, net of HST rebate) reflects the upset limit amount for the Bank of Montreal (BMO) PCard contract for the purchase of non-repetitive, low dollar value, non-stock, goods and services by appropriate and authorized TTC staff."],
+  [3, "In April 2016, Ontario’s Ministry of Government and Consumer Services (MGCS) issued a competitive Request for Bids (RFB) for a new provider of PCard Services which resulted in the award of a contract to BMO as the new VOR for a period of 6 years, from April 1, 2017 to March 31, 2023, with two extension options of two-years each. The award to BMO was on the basis of highest scoring proponent from the MGCS’ competitive bid process."],
+]
+card_limit = "$16,000,000"
+related = [
+  ["https://www.ttc.ca/All-public-meetings/board/2018/board-meetings-jan-18", "b7264b56013ce6becc9816d2eac8b77bbc8d3eb5f0918ec5951601a03529e82c", "inline"],
+]
+meeting = ["9. Purchasing Cards It is recommended that the Board authorize:", 1]
+review = "ca4c15ed91c4bd3caea362fce022dcbeb7e05cb3b595774ef309df3b3e7be71d"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/February-15/7_Follow_Up_Contract_for_Extension_of_Bechtel_Staff_for_Proj.pdf?rev=9c044cf6a9f34572a6528e164d5c46c4&hash=BD052D00412B00DFC6EDCE19078EFA2C", "352a21b6fc91818b9a3f7682b8b5ec522dffb4294485145d84a21517689b45df", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/February-15/7_Follow_Up_Contract_For_Extension_of_Bechtel_Staff_Decision.pdf?rev=1b93708f473d40599861f3b6c64e0b42&hash=0F13695E802F863370DC23405657C2F7", "5593d405dc86071c4ecb37d50adc8318f1630d7d99ab19229e08001ab085215f", "ttc_archive_decision"]
+title = "Toronto–York Spadina Subway Extension – new six-month project closeout contract"
+date = "2018-02-15"
+awards = [
+  ["Bechtel Canada Co.", "$3,000,000 plus HST"],
+]
+bids = []
+approval = [1, "Decision: Follow Up Contract for Extension of Bechtel Staff for Project Closeout At its meeting on February 15, 2018, the TTC Board adopted the recommendations in the staff report as follows: It is recommended that: 1. The Board authorize the CEO to enter into a new contract with Bechtel with an upset limited of $3,000,000 plus applicable HST for a 6 month term with the option to extend commencing on April 1, 2018."]
+support = [
+  [1, "This report requests the Board’s approval to enter into a further contract with Bechtel Canada Co. (\"Bechtel\") for additional project management services as of April 1, 2018. The current Bechtel contract for placement of personnel expires as of March 31, 2018."],
+  [1, "The Board authorize the CEO to enter into a new contract with Bechtel with an upset limit of $3,000,000, plus applicable HST, for a 6 month term, with the option to extend, commencing on April 1, 2018."],
+  [2, "In April 2015, the Board authorized retaining Bechtel as the third party project management firm to support the project delivery by the end of 2017. The Bechtel contract provided that Bechtel would provide personnel services, as part of an integrated TTC delivery team, with the objective of opening the TYSSE on or before December 31, 2017. The Bechtel contract expires on March 31, 2018."],
+]
+short_name = "Bechtel"
+review = "e2c572a7c807258fb781cebfb0df6490ba0a92fe89e006ab0ffc219024219cb9"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/May-8/14_Procurement_of_Workcar.pdf?rev=b6c75d6f45bc496eb57dae2a312ca105&hash=DC4E2730A0B35369D81A670DD3433817", "e39e186c96c4937d3c74e284d7e5da34490cf537d65102c20f29a16267ffd81e", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/May-8/14_Procurement_of_Workcar_Decision.pdf?rev=97c2dd0686cc4436833e5aa42dbaccfc&hash=36ED2AF53EB074309F8421E3EE676091", "db109c9499643fe90110450b14eccef13cda368154199ff91cccc7329bcdf9a2", "ttc_archive_decision"]
+title = "Design and supply of a tri-mode workcar locomotive for Line 3 Scarborough"
+date = "2018-05-08"
+awards = [
+  ["Arva Industries Inc.", "$6,766,871.66"],
+]
+bids = []
+approval = [1, "Decision: Procurement of Workcar At its meeting on May 8, 2018, the TTC Board adopted the recommendations in the staff report as follows: It is recommended that: 1. The Board approve a single source order to Arva Industries Inc. for design, fabrication, testing, assembly and commissioning of a diesel-electric-battery tri-mode workcar locomotive for Line 3 Scarborough for a total contract amount of $6,766,871.66."]
+support = [
+  [1, "single source order to Arva Industries (Arva) for design, fabrication, testing, assembly and commissioning support of a diesel-electric-battery tri-mode workcar locomotive for Line 3 Scarborough."],
+  [1, "The Board approve a single source order to Arva Industries Inc. for design, fabrication, testing, assembly and commissioning of a diesel-electric-battery tri-mode workcar locomotive for Line 3 Scarborough for a total contract amount of $6,766,871.66."],
+  [3, "Similar Work Arva has been the successful bidder on recent similar workcar contracts that were subject to competitive procurement such as the Track Vacuum Car (C32PZ15730), Vacuum Excavator Workcar (C31PW16794) and Dual Cab Electric Flatcar"],
+  [4, "(C31PW14835). These projects have many similarities in scope and complexity to the tri-mode locomotive. Based on the bid submittals for the above contracts, the TTC does not expect that any lower bids would be received if this requirement were sent out competitively."],
+]
+previous_supplier = "Arva"
+previous = [["C32PZ15730", "Track Vacuum Car"], ["C31PW16794", "Vacuum Excavator Workcar"], ["C31PW14835", "Dual Cab Electric Flatcar"]]
+review = "364d1bb79dc211fbf36fc1ab515b93eb153858e7c63086c618aac440a9dab3a7"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2003/December-17/Other/VoiceDataTelecomm.pdf?rev=14537ee19c13463e96af07a4aecbbdf5&hash=3044112CB2E60963A39CC7DEC87284F1", "47d3e61b662fbcf21667d62a8c443f4eb25464027b08563b1dd588a3fd010d15", "ttc_archive_document"]
+title = "Voice and data telecommunications under the City agreement – January 2004 to January 2009"
+date = "2003-12-17"
+bids = []
+awards = [
+  ["Bell Canada", "$12,370,000", "Voice communication services"],
+  ["Bell Canada", "$4,020,000", "Data telecommunication services"],
+]
+support = [
+  [1, "It is recommended that the Commission authorize a contract to Bell Canada, in the upset limit of; a. $12,370,000, for voice communication services for a period of five (5) years from January 15, 2004 up to January 14, 2009; and, b. $4,020,000, for data telecommunication services for a period of five (5) years from January 15, 2004 up to January 14, 2009."],
+  [2, "The City of Toronto, who is the \"parent\" of the METNET / TORNET Federations, had issued a proposal in July 2002 for Telecommunication Services, and at their September 22, 23, 24 and 25, 2003 Council meeting, approved entering into a five-year contract to continue with Bell Canada voice and data telecommunication services. Only one vendor, Bell Canada, responded to the City’s proposal for voice services and based on the City’s evaluation process which included staff from various Municipal Agencies, Boards and Commissions, including a representative from the TTC, Bell has been recommended for the award of a five-year contract for voice services. It is believed that the cost associated with infrastructure changes to allow a change in providers prevents others from bidding competitively. Three submissions were received for data telecommunication services, Bell Canada, EDS and Telus. Based on the City’s evaluation process, EDS did not meet the mandatory requirements and Telus was unable to provide financial security. Therefore, Bell is being recommended on the basis of being the only compliant submission for the award of a five-year contract for data services."],
+]
+decision = ["https://www.ttc.ca/All-public-meetings/board/2003/board-meetings-dec-17", "9c23533efdb01f05fad04ac00d787f00e2d48f5ab3c5441cf47da0bc6adbeee0", "inline"]
+motion = ["6. Procurement Authorization - Voice/Data Telecommunication Services", 5]
+approval = "6. Procurement Authorization - Voice/Data Telecommunication Services It is recommended that the Commission authorize a contract to Bell Canada, in the upset limit of: a) $12,370,000 for voice communication services for a period of five (5) years from January 15, 2004 up to January 14, 2009; and b) $4,020,000 for data telecommunication services for a period of five (5) years from January 15, 2004 up to January 14, 2009. Approved"
+review = "1ab0fa4f23f9fe32a415347aaa9b8c6f978c223e9655f39b290dfa7ba69f79e0"
+related = [
+  ["https://www.ttc.ca/All-public-meetings/board/2000/board-meetings-oct-18", "55c483dfe88a7418cb4d8d142d9b64598f9af0d9d79015774852770a99e07b1f", "inline"],
+  ["https://www.ttc.ca/All-public-meetings/board/2000/board-meetings-nov-22", "879be4d6ea66b2260abe25eeac1f1fa6482e9d4f741a0b14d05872c56b0009ed", "inline"],
+  ["https://www.ttc.ca/All-public-meetings/board/2001/board-meetings-dec-19", "cb66a1919ec52079b77ac6425914f4b7f25ec727dcce43d7b25ed417ddb18c71", "inline"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2009/May-28/Reports/Procurement_Authoriz.pdf?rev=792d52c9e1f6464fbd329fe23bdf919a&hash=D96FDC3C454F0D94BAE28D55081FFFD0", "e1cfe0761de564f3249fbd4df1a436d4e460fabc169881503c0a8b27a65028a9", "ttc_archive_document"],
+  ["https://www.ttc.ca/All-public-meetings/board/2009/board-meetings-may-28", "59821e466dcb973c7ed78368d4b707cc5f142b98c0f4aaf3c7b5d6fed267c6b0", "inline"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2011/June-8/Reports/PA_Voice_Data_Teleco.pdf?rev=e8e4a50f555e4d5eae3c5b1d11efcb29&hash=19D3CE020DD7CFBAB2C3193EF6ABE70E", "cbafa3e8389fa35079be2bc3e5a3712353a65ab187485c76e79d5b2dcc545704", "ttc_archive_document"],
+]
+
+[reports.bell]
+title = "Bell Canada voice and data services under the 1996 agreement and its two-year extension"
+earlier = [1, "In 1996 the Commission entered into a five-year agreement with Bell Canada for the period January 15, 1997 to January 14, 2002. On October 18, 2000, the Commission approved funds for annual Bell Canada voice services in the amount of $2,290,500 and $671,650 for annual data telecommunication services, for the period January 1, 2001 to January 14, 2002. On December 19, 2001, the Commission approved funds in the amount of $4,568,800 for voice services and $1,152,000 for data telecommunication services to continue with a two-year extension of the Bell contract for the period January 15, 2002 to January 14, 2004."]
+votes = [
+  ["11. Procurement Authorization - Annual Bell Voice Services", "It is recommended that the Commission approve funds in the amount of $2,290,500 for voice communications services provided by Bell Canada for the period January 1, 2001 to January 14, 2002.", "Approved"],
+  ["10. Purchase Authorization - Annual Bell Data Communication Services", "It is recommended that the Commission approve funds in the amount of $671,650 for data communication services provided by Bell Canada for the period January 1, 2001 to January 14, 2002.", "Approved"],
+  ["7. Procurement Authorization - Bell Voice Services", "It is recommended that the Commission approve funds in the upset limit amount of $4,568,800 for voice communications services provided by Bell Canada for the period from January 15, 2002 up to January 14, 2004.", "Approved"],
+  ["8. Purchase Authorization - Bell Data Communication Services", "It is recommended that the Commission approve funds in the upset limit amount of $1,152,000 for data communication services provided by Bell Canada for the period from January 15, 2002 up to January 14, 2004.", "Approved"],
+]
+limits = [
+  ["2000-10-18", "$2,290,500", "Voice communications, January 1, 2001 to January 14, 2002"],
+  ["2000-11-22", "$671,650", "Data communications, January 1, 2001 to January 14, 2002"],
+  ["2001-12-19", "$4,568,800", "Voice extension, January 15, 2002 to January 14, 2004"],
+  ["2001-12-19", "$1,152,000", "Data extension, January 15, 2002 to January 14, 2004"],
+]
+motion = ["b)Procurement Authorization Amendment – Voice/Data Telecommunications Services It is recommended that the Commission authorize the extension of our existing contracts with Bell Canada for an additional nineteen months, in the upset limit of;", "a) $4,865,000, for voice communication services from June 15, 2009 to January 14, 2011; and,", "b) $1,336,264 for data telecommunication services from June 15, 2009 to January 14, 2011.", "Approved"]
+extension = [1, "It is recommended that the Commission authorize the extension of our existing contracts with Bell Canada for an additional nineteen months, in the upset limit of; a) $4,865,000, for voice communication services from June 15, 2009 to January 14, 2011; and, b) $1,336,264 for data telecommunication services from June 15, 2009 to January 14, 2011."]
+original = [1, "In 2003, the Commission entered into a five-year agreement with Bell Canada for the period Jan 15, 2004 to January 14, 2009 which was approved by the Commission, and the contract included an option to extend for an additional two years."]
+bridge = [2, "The Commission processed amendments for both voice and data services to extend the contracts to June 14, 2009, with no dollar amount increases."]
+table = [3, "Total for 2-Year Extension Contract $5,365,000 Less Remaining on existing PO 500,000 ------------------- TOTAL FUNDS REQUIRED $4,865,000 Summary of Data Telecommunication Services 2009 Budget Data Services $434,749 CIS Data Services $233,045 IP Services $28,154 ---------------- Total $695,948 Estimated 2010 Requirement 640,316 ------------------- Total for 2-Year Extension Contract $1,336,264"]
+history = [2, "At its December 17, 2003 meeting the Commission approved entering into a five-year agreement for telecommunication services with Bell for the period January 15, 2004 until January 14, 2009 based on the five-year COTTI agreement. At its May 28, 2009 meeting, the Commission approved exercising the two-year extension until January 14, 2011. Subsequently, Staff extended the contract until June 30, 2011 in order to allow time for Staff to evaluate and prepare a recommendation for the Commission to enter into a new agreement with Bell by joining onto the City’s ITI agreement with Bell."]
+date = "2009-05-28"
+increases = [
+  ["$4,865,000", "Voice extension, June 15, 2009 to January 14, 2011"],
+  ["$1,336,264", "Data extension, June 15, 2009 to January 14, 2011"],
+]
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2011/June-8/Reports/PA_Voice_Data_Teleco.pdf?rev=e8e4a50f555e4d5eae3c5b1d11efcb29&hash=19D3CE020DD7CFBAB2C3193EF6ABE70E", "cbafa3e8389fa35079be2bc3e5a3712353a65ab187485c76e79d5b2dcc545704", "ttc_archive_document"]
+title = "Voice, data and legacy data telecommunications – July 2011 to September 2015"
+date = "2011-06-08"
+bids = []
+awards = [
+  ["Bell Canada", "$20,582,000", "Voice telecommunication services"],
+  ["Bell Canada", "$3,404,000", "Data telecommunication services"],
+  ["Bell Canada", "$1,625,000", "Legacy data telecommunication services"],
+]
+support = [
+  [1, "It is recommended that the Commission approve the issuance of contracts for a period of 51 months from July 1, 2011 until September 30, 2015 to Bell Canada (Bell), on the basis of Bell submitting the highest scoring and lowest cost proposal to the City of Toronto (City), in the upset limits of: a) $20,582,000 for voice telecommunication services; and, b) $3,404,000 for data telecommunication services; and, c) $1,625,000 for legacy data telecommunication services."],
+  [2, "A total of 8 bids were received, and at their January 13, 2010 Government Management Committee meeting, the City selected Bell as the successful bidder for each category on the basis of highest scoring and lowest cost proposal submission and approved entering into a five-year ITI agreement effective October 1, 2010. The ITI agreement includes an option for a five-year contract term extension, and allows the City’s ABC’s to enter into separate agreements with Bell at the same terms and conditions and pricing (i.e. join onto the contract as was the case with the COTTI agreement)."],
+  [3, "The recommended upset limits include a 20% contingency for variation in usage over the 51 month contract term (July 1, 2011 to September 30, 2015) and include estimated costs for the services required by the Commission that are not included in the City’s ITI agreement."],
+]
+decision = ["https://www.ttc.ca/All-public-meetings/board/2011/board-meetings-jun-8", "debe1c6d19b5cd82600342a44200c76e468e3aceff049ad522aa7f58a8406675", "inline"]
+motion = ["c) Procurement Authorization – Voice/Data Telecommunication Services", 6]
+approval = "c) Procurement Authorization – Voice/Data Telecommunication Services It is recommended that the Commission approve the issuance of contracts for a period of 51 months from July 1, 2011 until September 30, 2015 to Bell Canada (Bell), on the basis of Bell submitting the highest scoring and lowest cost proposal to the City of Toronto (City), in the upset limits of: a) $20,582,000 for voice telecommunication services; and, b) $3,404,000 for data telecommunication services; and, c) $1,625,000 for legacy data telecommunication services. Approved"
+review = "b0e08f5d60bbb4571285bee335eef630197fa06fc4a34ec7284792a6342b8fb1"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2011/July-6/Reports/PA_Information_Techn.pdf?rev=998a7fadcddb44bc9c511779a932b243&hash=DE0873DA99EE76AFBC7FE47EC4648E2A", "0c64e9867d0142298fd1ec3cc852b407ab9eb27c97cfb58662d4390cf980b80a", "ttc_archive_document"]
+title = "IT placement firms for technical service assistance under the City roster – September 2011 to December 2013"
+date = "2011-07-06"
+bids = []
+awards = [
+  ["Adga IT Systems Inc. (formerly IT/Net – Toronto Inc.).", "$1,350,000", "Standard services, Data warehousing and business intelligence"],
+  ["Bevertec CST Inc.", "$1,582,000", "Standard services, Document and information management, Data warehousing and business intelligence, Geospatial services"],
+  ["Calian Ltd.", "$1,275,000", "Standard services"],
+  ["Deloitte Inc.", "$182,000", "Document and information management, Data warehousing and business intelligence"],
+  ["Eagle Professional Resources Inc.", "$1,350,000", "Standard services, Data warehousing and business intelligence"],
+  ["ESRI Canada Limited", "$125,000", "Geospatial services"],
+  ["GSI International Consulting Group", "$1,275,000", "Standard services"],
+  ["Ian Martin I.T.", "$1,582,000", "Standard services, Document and information management, Data warehousing and business intelligence, Geospatial services"],
+  ["Imex Systems Inc.", "$75,000", "Data warehousing and business intelligence"],
+  ["iVedha Inc.", "$125,000", "Geospatial services"],
+  ["KPMG", "$182,000", "Document and information management, Data warehousing and business intelligence"],
+  ["Open Text", "$107,000", "Document and information management"],
+  ["ProCom", "$1,350,000", "Standard services, Data warehousing and business intelligence"],
+  ["Sani International Technology Advisors Inc.", "$125,000", "Geospatial services"],
+  ["S.I. Systems Partnership", "$1,275,000", "Standard services"],
+  ["Sierra Systems Group Inc.", "$1,582,000", "Standard services, Document and information management, Data warehousing and business intelligence, Geospatial services"],
+  ["T.E.S. Contract Services Inc.", "$1,457,000", "Standard services, Document and information management, Data warehousing and business intelligence"],
+]
+support = [
+  [1, "It is recommended that the Commission approve the issuance of contracts to the following seventeen companies for the period from September 1, 2011 to December 31 2013, in the upset limit amounts indicated: 1. Adga IT Systems Inc. (formerly IT/Net - Toronto Inc.). $ 1,350,000 2. Bevertec CST Inc. $ 1,582,000 3. Calian Ltd. $ 1,275,000 4. Deloitte Inc. $ 182,000 5. Eagle Professional Resources Inc. $ 1,350,000 6. ESRI Canada Limited $ 125,000 7. GSI International Consulting Group $ 1,275,000 8. Ian Martin I.T. $ 1,582,000 9. Imex Systems Inc. $ 75,000 10. iVedha Inc. $ 125,000 11. KPMG $ 182,000 12. Open Text $ 107,000 13. ProCom $ 1,350,000 14. Sani International Technology Advisors Inc. $ 125,000 15. S.I. Systems Partnership $ 1,275,000 16. Sierra Systems Group Inc. $ 1,582,000 17. T.E.S. Contract Services Inc $ 1,457,000 Total Upset Limit Amount all contracts $ 15,000,000"],
+  [2, "In September 2010 the City began a Request for Expression of Interest (REOI) process, which was publicly advertised on the City’s website and concluded in March 2011. The purpose of the REOI was to establish a roster of technical resources to supply professional services for individual IT projects up to a maximum of ten of the highest technical scoring respondents per category. The required work was divided into six categories of which the TTC only requires services in four of the categories (e.g. Standard Services, Document /Information Management Services, Data Warehousing and Geospatial Service). The approach used by the City is similar to the process the Commission has been using for approximately ten years. As a result it was decided not to proceed with a TTC RFP, rather staff is recommending joining with the City for the supply of the required services."],
+  [2, "Staff has contacted the 17 recommended companies that met the qualification requirements for the four categories of services required by the Commission and all have agreed to contract with the Commission for these services."],
+  [3, "Funds cannot be expended unless a company receives a Work Assignment."],
+  [3, "Inteqna responded to the City’s REOI however, they were not selected for any of the categories. Computer Horizons (Canada) Corp. did not submit a proposal."],
+  [4, "RECOMMENDED CONTRACT AWARDS APPENDIX ‘A’ Categories of Work Required by TTC Recommended Companies Document Data Management (DM) Warehousing and Standard Geospatial Upset Limit Number of Categories and Information Business Services* Services Amount Recommended Management (IM) Intelligence Services Services Adga IT Systems Inc. (formerly IT/Net - Toronto Inc.) $1,275,000 $75,000 $1,350,000 2 Bevertec CST Inc. $1,275,000 $107,000 $75,000 $125,000 $1,582,000 4 Calian Ltd $1,275,000 $1,275,000 1 Deloitte Inc. $107,000 $75,000 $182,000 2 Eagle Professional Resources Inc. $1,275,000 $75,000 $1,350,000 2 ESRI Canada Limited $125,000 $125,000 1 GSI International Consulting Group $1,275,000 $1,275,000 1 Ian Martin I.T. $1,275,000 $107,000 $75,000 $125,000 $1,582,000 4 Imex Systems Inc. $75,000 $75,000 1 iVedha Inc. $125,000 $125,000 1 KPMG $107,000 $75,000 $183,000 2 Open Text $107,000 $107,000 1 ProCom $1,275,000 $75,000 $1,350,000 2 S.I. Systems Partnership $1,275,000 $1,275,000 1 Sani International Technology Advisors Inc. $125,000 $125,000 1 Sierra Systems Group Inc. $1,275,000 $107,000 $75,000 $125,000 $1,582,000 4 T.E.S. Contact Services Inc. $1,275,000 $107,000 $75,000 $1,457,000 3 TOTAL VALUE OF AWARDS $15,000,000"],
+]
+decision = ["https://www.ttc.ca/All-public-meetings/board/2011/board-meetings-jul-6", "7002e2ad9067825e778edc51e0d32144fd48a127f6717a04bba695c7fdac2e3c", "inline"]
+motion = ["b) Procurement Authorization – Information Technology Placement Firms for Technical Service Assistance", 5]
+approval = "b) Procurement Authorization – Information Technology Placement Firms for Technical Service Assistance It is recommended that the Commission approve the issuance of contracts to the following seventeen companies for the period from September 1, 2011 to December 31, 2013, in the upset limit amounts indicated: 1. Adga IT Systems Inc. (formerly IT/Net – Toronto Inc.). / $1,350,000 2. Bevertec CST Inc. / $1,582,000 3. Calian Ltd. / $1,275,000 4. Deloitte Inc. / $ 182,000 5. Eagle Professional Resources Inc. / $1,350,000 6. ESRI Canada Limited / $ 125,000 7. GSI International Consulting Group / $1,275,000 8. Ian Martin I.T. / $1,582,000 9. Imex Systems Inc. / $ 75,000 10. iVedha Inc. / $ 125,000 11. KPMG / $ 182,000 12. Open Text / $ 107,000 13. ProCom / $1,350,000 14. Sani International Technology Advisors Inc. / $ 125,000 15. S.I. Systems Partnership / $1,275,000 16. Sierra Systems Group Inc. / $1,582,000 17. T.E.S. Contract Services Inc. / $1,457,000 Total Upset Limit Amount all contracts / $15,000,000 Approved"
+related = [
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2013/November-18/Reports/Procurement_Authoriz.pdf?rev=7d84c349b3f8445ea01e73d1d8a64d9b&hash=1465030EEF672EAFEA8F21AA0AF6DC3F", "8b172dc30fa65ec5ccf1fdced20315c175a238b78799a25e0dc9a3b6cca82595", "ttc_archive_document"],
+]
+corroboration = [[1, "Based on the City's competitive process, the TTC received approval at the July 2011 Board meeting to award"], [2, "contracts to seventeen information technology firms in the upset limit amounts based on anticipated service requirements at the time. (Please refer to Board meeting #1938, Item 4 b)"], [3, "KPMG $182,000 -$177,000 $0 $5,000"], [3, "Total $14,999,000 $10,218,000 $6,500,000 $31,717,000"]]
+review = "90b3fff0ae94065a4e5057607782845b811ccc8bcc04a9c4fcc8fb523626f5f8"

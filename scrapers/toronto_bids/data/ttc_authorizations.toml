@@ -1,0 +1,866 @@
+# TTC votes on individually numbered contracts, tenders and proposals.
+# Calls give the ID, scope, firm, approved amount and evidence in the vote.
+# Agenda items require the exact heading immediately before the motion.
+# For an unpriced submission, only the contract has a stated amount.
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2000/board-meetings-jan-12"
+date = "2000-01-12"
+sha256 = "b32c89ad530ed08979a397a5f87595e5990c6d49a0b0d2a30eeea956fd2a9673"
+review = "a4235f41f9abfbf0730a196d3539d1597cc7cdcc69444a3218e52ce53718999c"
+calls = [
+  ["E4-1", "Comstock Bus Garage facility", "Bondfield Construction Co.", "$22,127,600", "tender"],
+  ["M6-1", "D.W. Harvey Shop paint spray booth", "Century Group Inc.", "$1,583,000", "proposal"],
+  ["SH-00-P07", "Uninterruptible power supplies, static inverters and automatic transfer switches", "Powerware Canada Inc.", "$1,549,906.00", "proposal"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2000/board-meetings-feb-9"
+date = "2000-02-09"
+sha256 = "b5281712eb41d9eabdf3a8c31b124d5c07272b8e8561a3aba1ce1377128c398e"
+review = "01445eec5b48bebe174346c4dac24a81840f156d20495d7e6de3684e5cffa17a"
+calls = [
+  ["SH-00-X05", "Subway antenna installation", "Futurecom Systems Group Inc.", "$4,530,280.49", "unpriced proposal"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2000/board-meetings-may-31"
+date = "2000-05-31"
+sha256 = "844fdcde02619cf84a109df4ef3a8d777e7c4719b4d58a033f221b76ed26c0a8"
+review = "e2e5c37951ef3ca1df2651cc47194af94d7c1c0b48612353b3ceb756637a3abf"
+calls = [
+  ["WT1-10", "Wheel-Trans Garage HVAC modifications", "Servocraft Limited", "$217,852.00", "proposal"],
+  ["U45-1", "Queen’s Park Station accessibility", "Struct-Con Construction Ltd.", "$2,277,000.00", "tender"],
+  ["D3-3", "Rosedale Valley Bridge structural rehabilitation", "Bob Hendricksen Construction", "$1,073,000", "tender"],
+  ["SH-00-X03", "Public address, closed circuit television and intercom systems", "Intercon Security Limited", "$1,392,366", "proposal"],
+  ["AW-18-J7", "Wheel spinning and auxiliary power requirements", "Black & McDonald Limited", "$413,400", "proposal"],
+]
+
+[[reports.agenda]]
+reference = "F35-2"
+title = "Queensway Bus Garage paving and culvert replacement"
+heading = "6. Procurement Authorization Queensway Bus Garage Paving & Culvert Replacement Contract F35-2"
+kind = "tender"
+awards = [["Brennan Paving & Construction Ltd.", "$370,733.80"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2000/board-meetings-jul-26"
+date = "2000-07-26"
+sha256 = "982e033acd6eed1d3f50c9f5f713a4a29eb6fe99338a59de19013baf620c0113"
+review = "dad454036d21f4f28ac68f40935f14bd666e2c74127966f04087840a55fee262"
+calls = [
+  ["S5-20", "McBrien Building roof rehabilitation", "Provincial Industrial Roof", "$299,130.16", "tender"],
+  ["E35-1", "Pharmacy and Victoria Park Avenue bridges rehabilitation", "Underground Services Ltd.", "$667,493.00", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2000/board-meetings-nov-22"
+date = "2000-11-22"
+sha256 = "879be4d6ea66b2260abe25eeac1f1fa6482e9d4f741a0b14d05872c56b0009ed"
+review = "534759af3a57734f513f82178a0a1b8be0afdd47847e1195a419de915e94ccd8"
+calls = [
+  ["B45-1", "Dundas West Station accessibility", "1031644 Ontario Inc O/A Consolidated Canadian Contractors", "$2,796,000.00", "tender"],
+  ["M4-8", "D.W. Harvey Shop ventilation upgrade", "Servocraft Ltd.", "$3,230,000.00", "tender"],
+  ["SH-00-X10", "Sheppard Subway emergency trip systems", "McDowell Electric Inc.", "$624,828.13", "proposal"],
+  ["SH-00-N01", "Supply and installation of illuminated signage", "Transworld Signs Inc.", "$674,640", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2001/board-meetings-mar-21"
+date = "2001-03-21"
+sha256 = "f62b230de895d8f5605d061d5e7c7de89ed83fb58759e8a3414383fabcfbbc61"
+review = "8d2401550e6e6fe98aef9823107bb3da39fdf1cbd638b74fecc957c378397fec"
+calls = [
+  ["N80-2", "Transit Control Centre integrated communication system", "Trak Com Wireless Inc.", "$3,155,784.38", "award"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2001/board-meetings-sep-25"
+date = "2001-09-25"
+sha256 = "a65f250e606d8dad76150691d9e96024f5d4628d9ccd9811107879d9ad25958a"
+review = "189edefdf4adc9c3391e2c3deaec046e5191d50e25b465f278b172910911e326"
+calls = [
+  ["G60-121", "Vent shaft rehabilitation at various locations", "Underground Services (1983) Ltd.", "$748,765.00", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2001/board-meetings-nov-28"
+date = "2001-11-28"
+sha256 = "d52bdb374ab772addadda5147241d85cba7bec554446dbd3e1c75295032c0f00"
+review = "786a65a0df950cdfb76edda135f56e3b754d260d962058cef2197d80465d1d99"
+calls = [
+  ["AW-18-E2", "Electrical upgrades", "The State Group Limited", "$611,700.00", "proposal"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2001/board-meetings-dec-19"
+date = "2001-12-19"
+sha256 = "cb66a1919ec52079b77ac6425914f4b7f25ec727dcce43d7b25ed417ddb18c71"
+review = "6c81421df1b9f756be2dc686b57447dc68d574725b4aad95cb826e57debc4ea4"
+calls = [
+  ["D8-12", "Danforth Garage soil and groundwater remediation", "Advice Contracting Limited", "$2,782,000.00", "unpriced tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2002/board-meetings-jun-12"
+date = "2002-06-12"
+sha256 = "71117d98587a4926babde286d03894691dbceb3aca89092f114b86277a204628"
+review = "49b23c8e65f0fa20b1bd53dff5f87f48d47ac041bc6dc7edd92fac460efd9b22"
+calls = []
+
+[[reports.agenda]]
+reference = "P11PC02715"
+title = "Mechanical engineering technologist services"
+heading = "3. Procurement Authorization Triennial Mechanical Design Services Proposal No.: P11PC02715"
+kind = "limit"
+awards = [["ATS Reliance Technical Group", "$430,000.00"]]
+
+[[reports.agenda]]
+reference = "P31PW01904"
+title = "Structural condition surveys"
+heading = "8. Procurement Authorization Engineering Services for Structural Condition Surveys Proposal No. P31PW01904"
+kind = "split"
+awards = [["McCormick Rankin Corporation", "$175,000.00"], ["SNC Lavalin Engineers & Constructors Inc.", "$175,000.00"]]
+total = "$350,000.00"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2002/board-meetings-jul-10"
+date = "2002-07-10"
+sha256 = "f41e5d28ed3f793488d21867bdeaeaee96503bb3020e9760bb4d793bad87a602"
+review = "7103b46dadb5c467b6fc720f566e8b7582acedc0d8f90772e42338a38feeed4e"
+calls = [
+  ["AW-18-J10", "Davisville Carhouse elevated floor slab rehabilitation", "Ross Clair/Division of R.O.M. Contractors Inc.", "$270,000", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2002/board-meetings-aug-28"
+date = "2002-08-28"
+sha256 = "fe011b15acebd445aa90fc65192942cee9d66e5eabdf2c703c6b97015588445e"
+review = "1aa7bda2992804c8cfa4bd0110b10ec631d4df54abcadd90132519a3aa882fe4"
+calls = []
+
+[[reports.agenda]]
+reference = "P11PF02803"
+title = "Triennial electrical consultant services"
+heading = "4. Procurement Authorization Triennial Electrical Consultant Services Proposal No. P11PF02803"
+kind = "split"
+paragraphs = 8
+awards = [["Hatch Mott MacDonald Ltd.", "$500,000.00"], ["The Employment Solution", "$250,000.00"], ["ATS Reliance Technical Group", "$200,000.00"], ["1428380 Ontario Inc.", "$650,000.00"]]
+total = "$1,600,000.00"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2002/board-meetings-sep-30"
+date = "2002-09-30"
+sha256 = "8321b602a6595926e02e1b89402b0c98f4de526c3173b489f9f3a92397c4d64a"
+review = "401167794c3eab3c3221371bf73b51619596d365ef406fffa1a817d424060b11"
+calls = [
+  ["P8-2", "New bus loop at Avenue Road and Bombay Avenue", "Warren Bitulithic Limited", "$223,971.00", "tender"],
+  ["G80-14A", "Data nodes for the Subway Communications Cable Installation Project", "General Electric Multilin Inc.", "$2,063,920.00", "proposal"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2003/board-meetings-mar-19"
+date = "2003-03-19"
+sha256 = "a9cdb7ecb6bdfcdc963b4f19c4a87fa628b8ec1c1b2079a90beaf83216ecbd4a"
+review = "0ab998c8b374b5e1004e01f694815410c2f9f21eb91a018ded004984684e35eb"
+calls = []
+
+[[reports.agenda]]
+reference = "G85-162"
+title = "Triennial surveying and mapping services"
+heading = "4. Procurement Authorization Contract No. G85-162 Triennial Surveying and Mapping Services"
+kind = "limit"
+awards = [["Marshall Macklin Monaghan Ontario Limited", "$200,000"]]
+
+[[reports.agenda]]
+reference = "G85-20"
+title = "Queensway Garage modification design and construction support"
+heading = "7. Procurement Authorization Queensway Garage Design and Construction Support for Garage Modifications Contract G85-20"
+kind = "limit"
+awards = [["Marshall Macklin Monaghan Limited", "$700,000"]]
+
+[[reports.agenda]]
+reference = "G85-168"
+title = "Structural engineering services for three years"
+heading = "5. Procurement Authorization Structural Engineering Services Contract G85-168"
+kind = "split"
+paragraphs = 7
+awards = [["SNC Lavalin Inc.", "$600,000"], ["Morrison Hershfield", "$600,000"], ["McCormick Rankin Corporation", "$600,000"]]
+total = "$1,800,000"
+
+[[reports.agenda]]
+reference = "G85-164"
+title = "Commuter parking expansion design services for two years"
+heading = "6. Procurement Authorization Consultant Design Services - Commuter Parking Expansion Contract G85-164"
+kind = "split"
+paragraphs = 5
+awards = [["LEA Consulting Limited", "$280,000"], ["John Emery Geotechnical Engineering Limited", "$280,000"]]
+total = "$560,000"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2003/board-meetings-apr-9"
+date = "2003-04-09"
+sha256 = "3f9c0e835edc156d344c62de25c71571407608da9858be441dc69b21f316515c"
+review = "b96da88628a22380210e2c3dc67b6f45cc59dbd9fd17ab7e164006ec01f607e0"
+calls = []
+
+[[reports.agenda]]
+reference = "P32PJ02910"
+title = "Six two-speed powershift transmissions and four spare parts sets"
+heading = "4. Procurement Authorization - Purchase of Transmissions - Contract P32PJ02910"
+kind = "award"
+awards = [["General Gear (division of General Donlee)", "$314,934.40"]]
+
+[[reports.agenda]]
+reference = "P11PI03721"
+title = "Triennial architectural design services"
+heading = "2. Procurement Authorization ProposalNo. P11PI03721 Architectural Design Services Triennial Contract"
+kind = "limit"
+awards = [["Richard Stevens Architect Ltd.", "$750,000"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2003/board-meetings-may-14"
+date = "2003-05-14"
+sha256 = "710d7c2d8fe9bef1341c306fbfa246f55431e60e0b4abe783b08abadce05d7af"
+review = "3f9f9bfecb3ce981e97eb66dc210dd07e2fe29fa0ffa247490c2c59374b1979d"
+calls = []
+
+[[reports.agenda]]
+reference = "G85-154"
+title = "Triennial construction management services"
+heading = "4. Procurement Authorization - Construction Management Services Triennial Contract - Contract G85-154"
+kind = "split"
+paragraphs = 7
+awards = [["Stantec + UMA Joint Venture", "$2,000,000"], ["McCormick Rankin Corporation", "$1,000,000"], ["SNC-Lavalin Engineers & Constructors Incorporated", "$1,000,000"]]
+total = "$4,000,000"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2003/board-meetings-jun-18"
+date = "2003-06-18"
+sha256 = "673079c97a6e281b8d0e8a43c709dd1bae3921d369dfcaa0676b6e532c249440"
+review = "b7972bb699690e5d25f80064cdd32d48f62d4e7894e54937eedfa34ce5e9ae0c"
+calls = [
+  ["E3-19", "Birchmount Bus Garage repair bay modifications, Phase 1", "RossClair/Division of R.O.M. Contractors Inc.", "$4,314,000", "tender"],
+]
+
+[[reports.agenda]]
+reference = "G85-166"
+title = "Miscellaneous mechanical design services"
+heading = "Mechanical Design Services Contract G85-166"
+kind = "split"
+awards = [["Morrison Hershfield Limited", "$260,000"], ["Giffels Associates Limited", "$165,000"]]
+total = "$425,000.00"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2003/board-meetings-jul-16"
+date = "2003-07-16"
+sha256 = "35293889da3d69740e62849a81a0e3c5a7fd10f6c7eb42d0c5125a100f3f4c2d"
+review = "ac5f812ef3fa1588acd5c646ff542366dfb6d0ad6465950db47fbf6c9a407231"
+calls = [
+  ["A23-9", "Downsview Station remediation", "1031644 Ontario Inc. o/a Consolidated Canadian Contractors", "$359,000", "tender"],
+]
+
+[[reports.agenda]]
+reference = "G85-177"
+title = "Triennial architectural design services"
+heading = "7. Procurement Authorization Contract No. G85-177 Architectural Design Services - Triennial Contract"
+kind = "limit"
+awards = [["Cole, Sherman Engineers & Architects Inc.", "$750,000"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2003/board-meetings-oct-22"
+date = "2003-10-22"
+sha256 = "7204bcedd135a820e6be02697670ebfed134a76a52ffa8b4dec09e843add5e55"
+review = "fc792ec12993cd6dd99950c281f789fbb9f80d9bf2fb44c6435b3a69cbc4814d"
+calls = [
+  ["WT60-4", "Lakeshore Complex uninterruptible power supply and backup generator", "1031644 Ontario Inc. o/a Consolidated Canadian Contractors", "$463,000.00", "tender"],
+]
+
+[[reports.agenda]]
+reference = "U85-2"
+title = "Triennial project scheduler and cost analyst services"
+heading = "5. Procurement Authorization Consultant Services - Project Scheduler/Cost Analyst Triennial Contract - Contract U85-2"
+kind = "proposal limit"
+awards = [["The Employment Solution", "$250,000"]]
+
+[[reports.agenda]]
+reference = "G85-178"
+title = "Triennial project management services"
+heading = "3. Procurement Authorization - Project Management Services Triennial Contract - Contract G85-178"
+kind = "split"
+paragraphs = 6
+awards = [["Marshall Macklin Monaghan Limited", "$250,000"], ["Jane A. Murray, P.Eng.", "$250,000"], ["Giffels Associates Limited", "$250,000"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2003/board-meetings-nov-19"
+date = "2003-11-19"
+sha256 = "e33ebb7ff5196a000c7a438e6ffdc18a9a56f8483f4fe2d9ebb0f1f31727109e"
+review = "8eb62f269e34f2c88c05a918b37a69835bf20161244feaec458db728992be19e"
+calls = [
+  ["G85-179", "Consulting services to investigate thin-spray-on tunnel liners", "K.Y. Lo Inc.", "$320,000", "limit"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2004/board-meetings-mar-24"
+date = "2004-03-24"
+sha256 = "b99893bf4c5f78e6ea3a0c57b74e906080eedc21d7aab133c00d3b13700003b8"
+review = "811be0d87aa9aa74a4a9a33be62fc825f7969b3d52a4d2d02649421f57525b76"
+calls = [
+  ["A23-8", "Downsview Station commuter parking lot expansion", "Fermar Paving Limited", "$1,704,500.00", "tender"],
+  ["A85-60", "Lawrence West Station Easier Access Phase II design services", "Giffels Associates Limited", "$400,000.00", "limit"],
+  ["G45-40", "High Park, Dundas West and Wellesley Station escalator controls replacement, electrical work", "Somerville Construction (A Division of 671860 Ontario Inc.)", "$356,000", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2004/board-meetings-may-12"
+date = "2004-05-12"
+sha256 = "bb066f4c3d1818e9a4eaa488c5c134c69844b2e19bd1f452c3787f1930bc841b"
+review = "63eb207be12154c416f8cdeb905db1dc1f51f3d2c396e801ef60168eebd7c8b3"
+calls = [
+  ["W1-5", "High Park Station structural paving rehabilitation", "Anscon Contracting Inc.", "$692,375.00", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2004/board-meetings-jun-16"
+date = "2004-06-16"
+sha256 = "5dbc43baf8a5750d63b35fbbb05e35bc8099f317899f310ee3e122a41ccf9f97"
+review = "aecb1167955b3e153dd58f230f91d5a4abc6082d364f52c9cb6aad29082354ef"
+calls = [
+  ["G85-183", "Facility modifications consultant design services", "Totten Sims Hubicki Associates", "$250,000", "limit"],
+]
+
+[[reports.agenda]]
+reference = "T31PJ04757"
+title = "Subway station power breaker and transfer scheme replacements"
+heading = "8. Procurement Authorization – Environmental Replacement of Subway Station Breakers Tender No. T31PJ04757"
+kind = "unpriced tender"
+awards = [["Eaton Electrical Canada, Division of Eaton Yale Ltd.", "$651,254.40"]]
+
+[[reports.agenda]]
+reference = "G85-187"
+title = "Triennial facilities design services at multiple locations"
+heading = "3. Procurement Authorization – Facilities Design Services Multiple Locations Contract G85-187"
+kind = "split"
+paragraphs = 8
+awards = [["URS Canada Inc.", "$350,000"], ["Giffels Associates Limited", "$350,000"], ["Totten Sims Hubicki Associates (1997) Limited", "$150,000"], ["Earth Tech Canada Inc.", "$150,000"]]
+total = "$1,000,000"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2004/board-meetings-jul-14"
+date = "2004-07-14"
+sha256 = "c38785a8a108e419aeff0d8d636e79ed42b8c928d9f48db2ff88539ce8034c44"
+review = "bc0393f8d8647fbe0b960d222c5025caa2051d27fc664bca4509dc0617a9acd1"
+calls = []
+
+[[reports.agenda]]
+reference = "P31PJ03880"
+title = "Maintenance of AC and DC traction power distribution systems"
+heading = "9. Procurement Authorization – Maintenance of A/C Power and D/C Traction Power Cable System Proposal #P31PJ03880"
+kind = "award"
+awards = [["Black & McDonald Limited", "$1,654,604.48"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2004/board-meetings-sep-22"
+date = "2004-09-22"
+sha256 = "961cf67c5d00625925671995a6782243a9fb1fb845a86c81c00aeb7483e3d111"
+review = "7e5e0e5bde481047b2983a6d5ed997c1ad18d8a276e34eb2d08bd327cf4637a4"
+calls = [
+  ["WT1-15", "Lakeshore Garage service pit rehabilitation", "ICL Construction Limited", "$274,990.00", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2004/board-meetings-oct-20"
+date = "2004-10-20"
+sha256 = "9988950c9bd38cd4f5daff5aa8cd7e4be93c305b2bc6ff44a447cb2b97402b7c"
+review = "f032d0f6ef469e5a5780d9a9375859adee9e19decceddc9f54106a3143531352"
+calls = []
+
+[[reports.agenda]]
+reference = "A85-63"
+title = "Spadina Subway Extension environmental assessment"
+heading = "4. Procurement Authorization Spadina Subway Extension Environmental Assessment Study Contract A85-63"
+kind = "proposal limit"
+awards = [["URS Canada Inc.", "$2,000,000"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2004/board-meetings-nov-17"
+date = "2004-11-17"
+sha256 = "c59cb170f47fe635d4f06b42b2c7a26f574c161df03865d4c6ef11ac207fb4d6"
+review = "0f77de97be936bce500ea5a5fe45764d929c9a7248be866af2aaead7b5633b4a"
+calls = [
+  ["H1-6", "Malvern Garage overhead speed doors", "Ross Clair/Div. of R.O.M. Contractors Inc.", "$448,786.00", "proposal"],
+  ["AW-18-E5", "Davisville Carhouse electrical equipment supply for T1 maintenance", "ABB Inc.", "$309,600.00", "proposal"],
+]
+
+[[reports.agenda]]
+reference = "G85-194"
+title = "Building and fire code consulting, November 18, 2004 to November 18, 2007"
+heading = "9. Procurement Authorization Contract No. G85-194 Building/Fire Code Consultants – Triennial Contract"
+kind = "split"
+paragraphs = 5
+awards = [["Morrison Hershfield Limited", "$250,000.00"], ["Leber Rubes Inc.", "$150,000.00"]]
+total = "$400,000"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2005/board-meetings-jan-12"
+date = "2005-01-12"
+sha256 = "3d92d1fbdce0ef2b7019445049c8bad4de0de5f4b388b4a667e10add97173819"
+review = "f53594a3b077ce9ad628238f91e6d1d3da4ee4b1f9366c4a2184d6dc9dc7ff35"
+calls = []
+
+[[reports.agenda]]
+reference = "G85-197"
+title = "Design consultant services for the Fire Ventilation Second Exit Program"
+heading = "4. Procurement Authorization Design Consultant Services - Fire Ventilation Contract G85-197"
+kind = "split"
+paragraphs = 5
+awards = [["Hatch Mott MacDonald Ltd.", "$2,500,000"], ["Marshall Macklin Monaghan Limited", "$2,500,000"]]
+total = "$5,000,000"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2005/board-meetings-feb-9"
+date = "2005-02-09"
+sha256 = "22bc8f592520cdf7a09bc7a3254a048ca986b061fe407d1b544b2f3bc90cfc86"
+review = "bd26b1189cb8e5fa608f304ff520d0322e77bf307c301c4b2eacaaa6d8e5d0c6"
+calls = []
+
+[[reports.agenda]]
+reference = "D85-9"
+title = "Fire Ventilation Upgrade Project design consultant services"
+heading = "4. Procurement Authorization Fire Ventilation Upgrade Project – Consultant Services Contract D85-9"
+kind = "split"
+paragraphs = 5
+awards = [["Arup Canada Inc.", "$2,500,000"], ["Earth Tech Canada Inc.", "$2,500,000"], ["Hatch Mott MacDonald Ltd.", "$2,500,000"]]
+total = "$7,500,000"
+stages = ["Stage 4", "Stages 2&5", "Stage 6"]
+
+[[reports.agenda]]
+reference = "P11PV04890"
+title = "Biennial structural engineering services"
+heading = "5. Procurement Authorization Structural Engineering Services – Biennial Contract Proposal No. P11PV04890"
+kind = "proposal limits"
+paragraphs = 8
+awards = [["Delcan Corporation", "$312,500"], ["LEA Consulting Ltd.", "$312,500"], ["Morrison Hershfield Limited", "$312,500"], ["SNC-Lavalin Engineers & Constructors Inc", "$312,500"]]
+total = "$1,250,000"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2005/board-meetings-apr-6"
+date = "2005-04-06"
+sha256 = "6a1265d65a86ad7b0f03fdf2bf9faf5f2acacd67ab128a432dbf8659a7f863dd"
+review = "4471fe59ef6cbcbb60571aea705b20c2733f8bf34f4cd68021c7699c1e283407"
+calls = []
+
+[[reports.agenda]]
+reference = "G85-199"
+title = "Fire safety system design services"
+heading = "7. Procurement Authorization Fire Safety System Design Services Contract G85-199"
+kind = "limit"
+awards = [["Giffels Associates Limited", "$400,000.00"]]
+
+[[reports.agenda]]
+reference = "E85-17"
+title = "Birchmount Garage consultant design services"
+heading = "19. Procurement Authorization Consultant Design Services Birchmount Garage Contract E85-17"
+kind = "limit"
+awards = [["Totten Sims Hubicki Associates (1997) Limited", "$1,100,000"]]
+
+[[reports.agenda]]
+reference = "P31PV05713"
+title = "Rebuild and overhaul of transformers"
+heading = "26. Procurement Authorization – Rebuild and Overhaul of Transformers Proposal #P31PV05713"
+kind = "limit"
+awards = [["Ainsworth Inc.", "$500,000.00"]]
+
+[[reports.agenda]]
+reference = "G85-198"
+title = "Triennial structural assessment and design services"
+heading = "8. Procurement Authorization Structural Assessment and Design Services Contract G85-198"
+kind = "split"
+paragraphs = 6
+awards = [["McCormick Rankin Corporation", "$2.1M"], ["SNC-Lavalin Engineers & Constructors Inc.", "$2.1M"], ["Totten Sims Hubicki Associates (1997) Limited", "$2.1M"]]
+total = "$6,300,000"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2005/board-meetings-may-11"
+date = "2005-05-11"
+sha256 = "2c4d42d64bc6fcf14dde3c19fa766c45752cb6ee77360b4fc9e9f47d9abcc7d7"
+review = "1545fdf96c9501b6d22aa23c7c894b34f8fba52f40978e92065556b37ffd3c9e"
+calls = [
+  ["G85-202", "Facility modifications design for the CLRV Life Extension Program", "Totten Sims Hubicki Associates (1997) Limited", "$800,000.00", "limit"],
+  ["M1-55", "Hillcrest sand silo upgrades", "Ross Clair/Div. of R.O.M. Contractors Inc.", "$254,800.00", "award"],
+  ["A9-8", "Eglinton West Station paving rehabilitation", "Bridgecon Construction Ltd.", "$540,782.00", "award"],
+  ["WT85-7", "Wheel-Trans renewal project consultant design services", "Richard Stevens Architect Ltd.", "$420,000.00", "limit"],
+  ["M1-53", "Duncan Shop steam jenny upgrade", "Bomben Plumbing & Heating Ltd.", "$445,357.00", "award"],
+  ["AW-18-J11", "Davisville Carhouse wing pits", "G.C. Romano Sons (Toronto) Limited", "$920,000.00", "award"],
+]
+
+[[reports.agenda]]
+reference = "G85-201"
+title = "Triennial design services for facility renewal at multiple locations"
+heading = "6. Procurement Authorization Design Services for Facility Renewal Projects Multiple Locations Contract G85-201"
+kind = "split"
+paragraphs = 6
+awards = [["Giffels Associates Limited", "$700,000.00"], ["Totten Sims Hubicki Associates Limited", "$400,000.00"], ["Marshall Macklin Monaghan Ltd.", "$400,000.00"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2005/board-meetings-jun-22"
+date = "2005-06-22"
+sha256 = "2542ec15f7ec26ef2c573fa50472e03bd3a7e7a81200f219d757b49e1caba17a"
+review = "c78676e1727b19948350ce2cbef63fda06b876ccda91193272bebef39822f3cc"
+calls = [
+  ["G85-204", "Consultant design services", "Giffels Associates Limited", "$325,000.00", "limit"],
+  ["A8-15", "Glenayr Substation leak remediation", "Acme Restoration Inc.", "$204,000.00", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2005/board-meetings-jul-13"
+date = "2005-07-13"
+sha256 = "5d5dd999b9fb9af35088b4306cfe70acd553d2f78feb7ef22e8d0aef928512c1"
+review = "4895cb0d95b63029f254393dc177300ed9626ee4e137059a7dceec28025ccf7c"
+calls = [
+  ["G85-207", "Underground storage tank replacement design services", "MacViro Consultants Inc.", "$480,000.00", "limit"],
+  ["Y17-7", "Finch Station new bus exit", "Land Construction Company Ltd.", "$826,200.00", "award"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2005/board-meetings-sep-21"
+date = "2005-09-21"
+sha256 = "39514c7cbd0fda50ff9c46eaecc830e8a44202352df4888b901210277118bcbb"
+review = "6150d513cd26256af97c52bbba33844e60d701e8802e79ef11fc546f558c3716"
+calls = [
+  ["AW-18-E6", "Davisville Carhouse electrical capacity upgrade", "The State Group Inc.", "$641,800", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2005/board-meetings-oct-19"
+date = "2005-10-19"
+sha256 = "55d55ab7f7ebe31a05a71a338cd07b496dc295bea28a2ea56b1935ee8183aa14"
+review = "8b490e22b5d69007f6971f23257abc22db4a6ac076141941961b750e1c964f0d"
+calls = []
+
+[[reports.agenda]]
+reference = "P31PV05866"
+title = "Station stop announcement system design and supply"
+heading = "6. Procurement Authorization Station Stop Announcement System Proposal No.: P31PV05866"
+kind = "unpriced proposal"
+awards = [["Trak Com Wireless Inc.", "$522,594.73"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2005/board-meetings-nov-28"
+date = "2005-11-28"
+sha256 = "4bf55bbc2eb12ebf87d03a36107f9a3bebbe7f3f23c806dd1cbb9ab8ad16a87b"
+review = "88d6a9499f90c1e1607a4906558812eaadb196da51470c7191529eaedea1a240"
+calls = [
+  ["G85-175", "Fall prevention design services at multiple locations", "Hatch Mott MacDonald", "$600,000.00", "limit"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2005/board-meetings-dec-16"
+date = "2005-12-16"
+sha256 = "3eb12c9faeef21d2f7bd20a1092c4572df25908d049b613b518618653ed17429"
+review = "b39de6b9e7f671d67fd788904bb7839e933fe8c6e679b3f7e756834e7496f232"
+calls = [
+  ["D5-4", "Broadview Station second exit", "Dineen Construction Corporation", "$2,987,700", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2006/board-meetings-jan-25"
+date = "2006-01-25"
+sha256 = "f3face9347b370c619b8fdec1f98d7b57e9e558f65951614d7408289eb60a3a2"
+review = "f051f3d6dd85d5f5cffb2bd8a53201683c3c4e8ed9bf29140bd8a7b7406cff37"
+calls = [
+  ["GR1-23", "Greenwood Carhouse wheel spinning facility", "Black & McDonald Limited", "$389,450", "award"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2006/board-meetings-feb-22"
+date = "2006-02-22"
+sha256 = "c21c8fefd024f6ae4c140a723f7ddd0224598561b228960369184a62020a6d2b"
+review = "4324a9ee06ff41529ea4162e10fb07357dcb61b9c560bd6485e52fd41d2ad11f"
+calls = [
+  ["Y85-8", "North York Centre Station elevator design services", "Page + Steele Incorporated", "$321,535.00", "sole-source limit"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2006/board-meetings-apr-19"
+date = "2006-04-19"
+sha256 = "5e3be115899fa9f230798b245dc4717fbbe1076a6277427ca71fa51e9c006ba7"
+review = "d3b2b286f516a997f1e626a9bc2558df211ae80671d80f753c1d94e016d12e01"
+calls = [
+  ["U2-2", "Union Station sewer relocation, low level interceptor", "Clearway Construction Inc.", "$4,050,000.00", "tender"],
+]
+
+[[reports.agenda]]
+reference = "G85-215"
+title = "Geotechnical and geo-environmental engineering services"
+heading = "6. Procurement Authorization Contract No.: G85-215 Geotechnical and Geo-Environmental Engineering Services Contract"
+kind = "limit"
+awards = [["Conestoga-Rovers & Associates Limited", "$700,000.00"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2006/board-meetings-may-17"
+date = "2006-05-17"
+sha256 = "4c756aecf5d68201995b77c12e25eacbb0feca203cc453df7c457dd0d833880c"
+review = "7b3b87d08c5293bb6d4c8f40ec799ba6601cbaaf2b8f60a56b3dc2f3ed046166"
+calls = [
+  ["G60-154", "Arrow Road and Wilson bus garage overhead speed doors", "428686 Ontario Inc. o/b as Superior Door and Gate Systems", "$667,680.00", "tender"],
+]
+
+[[reports.agenda]]
+reference = "W4-15"
+title = "Islington Station bus transfer facility structural rehabilitation"
+heading = "8. Procurement Authorization Islington Station Bus Transfer Facility Structural Rehabilitation Contract W4-15"
+kind = "unpriced tender"
+awards = [["Marbridge Construction Ltd.", "$303,333.00"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2006/board-meetings-jun-21"
+date = "2006-06-21"
+sha256 = "85874026c2169ace40765433f8719c2fe87057ab79d0b30bd32fdef975cec622"
+review = "89e65912000c329fda1465901c5f43b9e24e5aab28a442b4901c895855c25aeb"
+calls = [
+  ["G85-218", "Waterfront West Streetcars environmental assessment", "Lea Consulting Ltd.", "$1,200,000.00", "limit"],
+]
+
+[[reports.agenda]]
+reference = "G85-219"
+title = "Consultant design services for office renovations"
+heading = "4. Procurement Authorization Consultant Design Services Office Renovations Contract G85-219"
+kind = "limit"
+awards = [["Freeman + Freeman Design Inc.", "$450,000.00"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2006/board-meetings-jul-19"
+date = "2006-07-19"
+sha256 = "70bf3bf305e405b5de83b336bccda46d2f4a129435a005073d7df20def37dae7"
+review = "17f40a63c16ab6b510ba110ddd3d82c898b155074f830fc447b322ebc9de0fb2"
+calls = []
+
+[[reports.agenda]]
+reference = "G60-161"
+title = "Miscellaneous construction services, triennial contract"
+heading = "7. Procurement Authorization Miscellaneous Construction Services – Triennial Contract G60-161"
+kind = "proposal limit"
+awards = [["Black & McDonald Limited", "$750,000.00"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2006/board-meetings-aug-30"
+date = "2006-08-30"
+sha256 = "ab6ea354f8992987aa6530963ed0dd02ae18065f191ee5dd78c10ddf0b3e7ee4"
+review = "2d84e89339a16655ceadd80f7528c9ce8a818fa03a2ebfea792e89138c97510c"
+calls = [
+  ["U85-6", "Union Subway Station second platform and concourse improvements design", "Earth Tech Canada Inc.", "$7,000,000", "limit"],
+]
+
+[[reports.agenda]]
+reference = "G85-221"
+title = "Provision of administrative services staff"
+heading = "12. Procurement Authorization Contract No. G85-221 Administrative Services Contract"
+kind = "limit"
+awards = [["ATS Reliance Technical Group", "$1,700,000"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2006/board-meetings-sep-20"
+date = "2006-09-20"
+sha256 = "d118ae287294962ce2b3793eb06d662541b8912e521a9a40160413596a7cac9e"
+review = "2a2b03ee37360abeea501df3f0fe380442d4aff74c2493889f9ea1f3661e8dd9"
+calls = [
+  ["C85-10", "Wilson Carhouse expansion and training facility design for new subway trains", "Totten Sims Hubicki Associates (1997) Limited", "$4,000,000.00", "limit"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2006/board-meetings-oct-25"
+date = "2006-10-25"
+sha256 = "cebdfc9b0fc22e3ba9bfa8958e557190174f54e1ad5c11dc44939ff2899f6823"
+review = "21c5d80aae74de1ea3edbd824b04fb86983eb8ce6e5f8c1ffe319750c62a29a6"
+calls = []
+
+[[reports.agenda]]
+reference = "G85-224"
+title = "Easier Access Phase III design services"
+heading = "3. Procurement Authorization Design Services Easier Access Phase III Contract G85-224"
+kind = "each"
+paragraphs = 7
+awards = [["Earth Tech Canada Inc.", "$5,000,000.00"], ["Giffels Associates Limited", "$5,000,000.00"], ["Hatch Mott MacDonald Ltd.", "$5,000,000.00"], ["NORR Limited", "$5,000,000.00"]]
+total = "$20,000,000.00"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2006/board-meetings-dec-13"
+date = "2006-12-13"
+sha256 = "46f7c6af5b5c049e117e18e61717bffa9aedff06da6183bb2d252ae813c4930e"
+review = "2153247ea81289b71770e72a2d19e071bc6327fcaea4e24f2748ce626eedf0b5"
+calls = [
+  ["G60-146", "Gas detection systems at Duncan Shop, Greenwood Carhouse and Queensway Garage", "Johnson Controls L.P.", "$1,249,900.00", "award"],
+  ["T31PJ06857", "Keele and Sherbourne Station high entrance turnstiles", "Martinway Contracting Ltd.", "$381,600.00", "award"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2007/board-meetings-jan-31"
+date = "2007-01-31"
+sha256 = "562c50081275e910e8d5431110d52e9ae95b2dc60dc689e0d4263a748310069a"
+review = "dca69cf859aff57d6899ec8a63b5bc9bdd6b45e2cfecf6a00cf848566856d3dd"
+calls = [
+  ["V1-10", "Arrow Road Garage air piping upgrades", "Servocraft Limited", "$250,950.00", "award"],
+]
+
+[[reports.agenda]]
+reference = "G85-225"
+title = "Triennial testing and inspection services"
+heading = "f) Procurement Authorization Testing & Inspection Services – Triennial Contract Contract G85-225"
+kind = "split"
+paragraphs = 5
+awards = [["Davroc Testing Laboratories Inc.", "$1,000,000.00"], ["DBA Engineering Ltd.", "$1,000,000.00"]]
+total = "$2,000,000.00"
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2007/board-meetings-mar-21"
+date = "2007-03-21"
+sha256 = "39ff3678635cee0e912edae1592cf33614d44bd73e01e47e865ec79232b5d2bc"
+review = "2d7498ca9328b949053123d667c6b05c7d048bdf955d4b3da266c1bcfcd31201"
+calls = [
+  ["D6-12", "Russell Carhouse platform track modifications", "Rama-Con Inc.", "$394,800.00", "unpriced tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2007/board-meetings-apr-18"
+date = "2007-04-18"
+sha256 = "2fc9a2ec33441f748d597f7d7ad5e7cabb04a49823cbeb8c9300c98f0355dc67"
+review = "f782794ef6fa1f2a556b43a443d45d5e01efa28bbaeec2f6d8a264dd5b929a8b"
+calls = [
+  ["E85-21", "Warden Station parking replacement consultant design services", "Marshall Macklin Monaghan Limited", "$855,000", "limit"],
+  ["G85-231", "Streetcar maintenance and repair facilities master plan", "Parker & Associates Inc.", "$350,000", "limit"],
+]
+
+[[reports.agenda]]
+reference = "P31AT07057"
+title = "Rubber encapsulation for special streetcar trackwork"
+heading = "q) Procurement Authorization – Supply of Rubber Encapsulation for Special Trackwork – Proposal No. P31AT07057"
+kind = "award"
+awards = [["Polycorp Ltd.", "$1,655,000"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2007/board-meetings-may-8"
+date = "2007-05-08"
+sha256 = "b77bbd9cd947eb8b6933e086a606d45729292916c058264a69c2bdbf1582f85a"
+review = "a942f2d588f0a62bf057a529914863d1bfb4eb57b7bd08eb9a49661e0e905976"
+calls = [
+  ["G45-43", "Easier Access Phase III fare gates bulk purchase", "WCH Access Systems", "$396,720.00", "award"],
+  ["U3-8", "Museum Station finishes, University Subway Stations Renaissance", "Jeviso Construction Corporation", "$3,078,937", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2007/board-meetings-jun-13"
+date = "2007-06-13"
+sha256 = "db9c951db7588bd317b408c5afde2f4b2fa3c46d075dea295606199cd4f211c3"
+review = "ab62c08bda3ce998f8a9a0b717e73121449f447be468223db30af8448af36298"
+calls = []
+
+[[reports.agenda]]
+reference = "P31BN07097"
+title = "Cafeteria services and vending machines at TTC properties"
+heading = "q) Procurement Authorization – Provision of Cafeteria Services and Vending Machines – Proposal No. P31BN07097"
+kind = "revenue"
+awards = [["Mr. Vending Inc.", "$269,200"]]
+
+[[reports.agenda]]
+reference = "P31PY07758"
+title = "Triennial miscellaneous construction assignments"
+heading = "u) Procurement Authorization Miscellaneous Construction Assignments – Triennial – Proposal No. P31PY07758"
+kind = "each"
+awards = [["Black & McDonald Limited", "$250,000"], ["Land Construction Company Ltd.", "$250,000"]]
+total = "$500,000"
+
+[[reports.agenda]]
+reference = "G85-238"
+title = "Triennial design services for one-time work orders"
+heading = "f) Procurement Authorization Contract G85-238 Triennial Design Services Various Work Assignments"
+kind = "split"
+paragraphs = 6
+awards = [["Marshall Macklin Monaghan Ltd.", "$300,000.00"], ["Stevens Group Architects Inc.", "$300,000.00"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2007/board-meetings-nov-14"
+date = "2007-11-14"
+sha256 = "d2c794bb7cd59128e38d77ac5467a788beb46685b40eb479a6c8b0e0de1789d8"
+review = "7d29e6c9f560e938b2508ba7049b256942e3da39e798e921a0afbed7033ae94c"
+calls = [
+  ["G60-144", "Overhead doors at Duncan Shop, Eglinton and Lakeshore garages and Greenwood Shop", "428686 Ontario Inc. o/a Superior Door & Gate Systems", "$775,313.15", "award"],
+  ["A60-16", "York University Busway", "Brennan Paving & Construction Ltd.", "$17,100,788.00", "award"],
+  ["N1-12", "Inglis Building fourth floor interior renovations", "Samson Management and Solutions Ltd.", "$1,750,000.00", "award"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2008/board-meetings-may-21"
+date = "2008-05-21"
+sha256 = "2b4a98f6f59154fa714f09eb774c482660e51221b508aa500410903f17bf747e"
+review = "08379a78cc777f7ded70d7d406edc0028cd6012980eb3f75226fb39ffe02894c"
+calls = [
+  ["S5-52", "McBrien Building sixth floor interior renovations including two specified options", "Tapa Construction Inc.", "$510,050.00", "award"],
+  ["M1-59", "Patten Building Access Control Centre modifications", "Alpeza General Contracting Inc.", "$822,348.00", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2008/board-meetings-jun-18"
+date = "2008-06-18"
+sha256 = "99b44d1ac66897df004991722a72e2881a89b27a3e4bcb72d413991e788a319d"
+review = "2b94059df195e47e0bf117e63448f0998fa0417f1a7d0087fe82228b7087249d"
+calls = [
+  ["G60-189", "Arrow Road and Malvern bus garages ventilation upgrade, Part A", "State Group Inc.", "$2,432,600.00", "award"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2008/board-meetings-aug-27"
+date = "2008-08-27"
+sha256 = "2e31c020b56cfccd654c51bf41600d32d97c49e74ad5c4cf0a599c5fa0320d29"
+review = "e90ca6f8a90c7c5d4e2d10bbd481b3809448622154f4ee3f7dc8093ce43dfbc6"
+calls = [
+  ["A9-10", "Eglinton West Station roof rehabilitation", "Flynn Canada Ltd.", "$1,929,346.00", "tender"],
+]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2008/board-meetings-oct-23"
+date = "2008-10-23"
+sha256 = "aa6d48236dd9b12612eaab96a409bb7b1298e8710cd2a455a2aec9d8b4e242ca"
+review = "e39519665e59fdce187e43779ca81a8b36ba1e56583b103a62dd3ef85c12cbbf"
+calls = []
+
+[[reports.agenda]]
+reference = "A85-78"
+title = "First geotechnical consultant for Toronto-York Spadina Subway Extension"
+heading = "Consultant for Toronto-York Spadina Subway Extension Contract A85-78"
+kind = "limit"
+awards = [["Inspec-Sol Inc.", "$3,500,000.00"]]
+
+[reports.tabulation]
+# The scanned December 2008 report distinguishes the first contract on p. 2 from the later list on p. 4.
+reference = "A85-78"
+document = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2008/December-17/Supplementary_Reports/Geotechnical-Enginee.pdf", "b651159ea3e178d79a2859f56416eb781d7d53fff4965ca1c075dc8e0248908f", "ttc_archive_document"]
+page = 2
+stage = "Original request for proposals"
+bids = [["Inspec-Sol Inc.", "compliant"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2008/board-meetings-dec-17"
+date = "2008-12-17"
+sha256 = "bbd4ccde9786e9a7b900cab69a4dc7705929a47e28990ee7423720d5d49fde95"
+review = "6d2c44bdf2d1c3a05cf400dd4d8921ae005ebf7eb223d8a3d284a052919356d5"
+calls = [
+  ["A85-83", "Toronto-York Spadina Subway Extension geotechnical engineering consultant", "Coffey Geotechnics Inc.", "$3,500,000", "limit"],
+]
+
+[reports.tabulation]
+# The scanned December 2008 report distinguishes the first contract on p. 2 from the later list on p. 4.
+reference = "A85-83"
+document = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2008/December-17/Supplementary_Reports/Geotechnical-Enginee.pdf", "b651159ea3e178d79a2859f56416eb781d7d53fff4965ca1c075dc8e0248908f", "ttc_archive_document"]
+page = 4
+stage = "Restricted proposals, qualified proponents"
+bids = [["Peto MacCallum Ltd.", "not_stated"], ["Coffey Geotechnics Inc.", "not_stated"], ["Trow Associates Inc.", "not_stated"]]
+
+[[reports]]
+url = "https://www.ttc.ca/All-public-meetings/board/2012/board-meetings-oct-24"
+date = "2012-10-24"
+sha256 = "ed0e3211fa3814b663c2b19e06a1baa62e82b90d18d69eea59dc69e8ecac01d3"
+review = "45e1f7c2d94f89b97ae429f071617cdf44be63116f35a6fd106e18a3645c6791"
+calls = [
+  ["C1-39", "Wilson Complex wheel lathe", "Buttcon Limited", "$8,168,770.00", "award"],
+]

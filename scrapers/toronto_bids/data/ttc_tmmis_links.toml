@@ -1,0 +1,91 @@
+# Reviewed Board records and the corresponding archived portal notices.
+# A link identifies the notice. MERX and the Board can independently report the same award.
+
+[[links]]
+native_ref = "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-285843.pdf"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P25PN24819-Mobile-Data-Terminal-and-Automatic-Vehicle-Location-Solution/0000287356"
+portal_ref = "P25PN24819"
+portal_title = "P25PN24819 - Mobile Data Terminal and Automatic Vehicle Location Solution"
+title = "Wheel-Trans Mobile Data Terminal and Automatic Vehicle Location Solution and Support Services"
+closing_date = "2025-04-09"
+posted_date = "2025-02-12"
+portal_posted_date = "2025-02-12"
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-285843.pdf"
+sha256 = "f7101f58cef26516ac3cbf632ef307534365185866984071df6a19cc82983a5b"
+
+[[links]]
+native_ref = "R01AD22728"
+portal_url = "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/REQUEST-FOR-INFORMATION-IN-TUNNEL-ADVERTISING-RFI-NO-R01AD22728/0000236622"
+portal_ref = "R01AD22728"
+portal_title = "REQUEST FOR INFORMATION – IN-TUNNEL ADVERTISING RFI NO. R01AD22728"
+title = "Request for information on in-tunnel advertising"
+closing_date = "2022-12-08"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-260684.pdf"
+sha256 = "d9f4e01d6bdf73c2ee2e1bc716bbfd193add91cb63d4d81afc09ab52726758d9"
+
+[[links]]
+native_ref = "M06BF25909"
+portal_url = "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/REQUEST-FOR-BIDS-FOR-THE-SUPPLY-OF-VARIOUS-CHRYSLER-PARTS-BID-NO-M06BF25909/0000311619"
+portal_ref = "M06BF25909"
+portal_title = "REQUEST FOR BIDS FOR THE SUPPLY OF VARIOUS CHRYSLER PARTS BID NO. M06BF25909"
+title = "Supply of Chrysler Parts for regular maintenance of Wheel Trans Buses."
+closing_date = "2026-02-18"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf"
+sha256 = "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21"
+
+[[links]]
+native_ref = "P25PN25571"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P25PN25571-TEXT-MESSAGING-SERVICES/0000305989"
+portal_ref = "P25PN25571"
+portal_title = "P25PN25571 - TEXT MESSAGING SERVICES"
+title = "Text Messaging Solution providing a centralized platform for delivering SMS notifications to TTC riders"
+closing_date = "2025-11-26"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2027/ttc/bgrd/backgroundfile-291411.pdf"
+sha256 = "542555b4bb3418295b3b3232cb84a53f1fa27f60cf30ac6db06588b351ada602"
+
+[[links]]
+native_ref = "P25SU25573"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P25SU25573-Supply-of-Extreme-Networking-Products-and-Services/0000303126"
+portal_ref = "P25SU25573"
+portal_title = "P25SU25573-Supply of Extreme Networking Products and Services"
+title = "Supply of Information Technology network infrastructure products and services"
+closing_date = "2025-10-15"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf"
+sha256 = "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21"
+
+[[links]]
+native_ref = "P77PW25002"
+portal_url = "https://www.merx.com/ttc/torontotransitcommission/solicitations/P77PW25002-NEGOTIABLE-REQUEST-FOR-PROPOSAL-LINE-2-AUTOMATED-TRAIN-CONTROL/0000283599"
+portal_ref = "P77PW25002"
+portal_title = "P77PW25002 - NEGOTIABLE REQUEST FOR PROPOSAL – LINE 2 AUTOMATED TRAIN CONTROL"
+title = "Line 2 Automated Train Control"
+closing_date = "2025-01-27"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf"
+sha256 = "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21"
+
+[[links]]
+native_ref = "R01AD25638"
+portal_url = "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/ACAN-IN-TUNNEL-MOTION-ADVERTISING-ACAN-NO-R01AD25638/0000301314"
+portal_ref = "R01AD25638"
+portal_title = "ACAN - IN-TUNNEL MOTION ADVERTISING - ACAN NO. R01AD25638"
+title = "In-tunnel motion advertising concession (Tunnel Advertising Systems) within the TTC subway network, 15-year term"
+closing_date = "2025-09-10"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-260684.pdf"
+sha256 = "d9f4e01d6bdf73c2ee2e1bc716bbfd193add91cb63d4d81afc09ab52726758d9"
+
+[[links]]
+native_ref = "T56BL25704"
+portal_url = "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/REQUEST-FOR-BIDS-FOR-THE-FABRICATION-AND-SUPPLY-OF-CUSTOM-STEEL-ESCALATOR-PANELS/0000306994"
+portal_ref = "T56BL25704"
+portal_title = "REQUEST FOR BIDS FOR THE FABRICATION AND SUPPLY OF CUSTOM STEEL ESCALATOR PANELS"
+title = "Supply of custom fabricated steel escalator panels and parts to support TTC 's rebuilds and/or overhauls of escalators."
+closing_date = "2025-12-09"
+missing_board_date = true
+report_url = "https://www.toronto.ca/legdocs/mmis/2026/ttc/bgrd/backgroundfile-289561.pdf"
+sha256 = "e1fb68bba4275a6e62fa0dec37ad231260b42df66cfa9b4006e75fbd56746c21"

@@ -1,0 +1,858 @@
+# One entry per reviewed meeting. Archive identifies the held HTML file. The review digest binds
+# the adopted paragraphs, extracted suppliers and amounts, decision date and original source URLs.
+# Items with individually checked wording pin the heading and the full passage through the vote.
+# Explicit awards record checked allocations when the ordinary one-price or parts parser cannot.
+
+["2000-11-22"]
+page = "2000/board-meetings-nov-22"
+archive = "879be4d6ea66b2260abe25eeac1f1fa6482e9d4f741a0b14d05872c56b0009ed"
+review = "609a65051c307cff28241b40d3a7e0f73e8fa4836af5274ce72aa847ffb5146e"
+reports = [
+    "ee4acdcaf9e65e548de27271e61cf95055a29365ffc5f432b6d0370c39bdf9b9",  # Direct Supply Of Miscellaneous Hand And Cutting Tools
+    "5721ff22191e7dfe02fdbe475ec6a411b33110f55476ddb4f450bb21d78cde27",  # N70-7
+]
+
+[["2000-11-22".items]]
+sha256 = "93daee5a8d9b333ed8f1496afd5220cf60823782bd95a8a218dc695efbb1fcea"
+heading = "16. Procurement Authorization - Escalator Step Refurbishment"
+paragraphs = 3
+
+["2000-12-13"]
+page = "2000/board-meetings-dec-13"
+archive = "ce88a1619d9104e51906a83b2257fdceeee6e3618ad0559e8d1f611213a5a417"
+review = "058452b7656209df1228127720ad608452f0f2dad4a1ee3a02cae8ace14fb67d"
+reports = [
+    "077c6c1fd09c2589d9548f569393b8ccf9479848f06c9ce9193e85ed43859b4c",  # Purchase Of Luminator Parts
+]
+
+["2001-01-25"]
+page = "2001/board-meetings-jan-25"
+archive = "0be7e44ae9f3ebf107131f8dd273755af9f2ba3ac2699e5c66abf2d2fad0f392"
+review = "5777138305c61a992af35e8edb3034092b2a279e491c368040fcc99e13f08bc6"
+reports = []
+
+[["2001-01-25".items]]
+sha256 = "c52b5eae798d8111c3c3a27b07168fca5ee8d03c4ae68f0e6f67b6fe150a58f6"
+heading = "10. Procurement Authorization Birchmount Bus Garage - Outdoor Bus Storage Contract E3-15"
+paragraphs = 4
+outcome = "The Motion Therefore Carried On A 7 - 2 Vote."
+awards = [["Gottardo Construction Limited", "$4,811,000.00"]]
+
+["2001-02-27"]
+page = "2001/board-meetings-feb-27"
+archive = "172153d6fa883dc383b881e641183f5515863812e223333a0115e85a95f4ede6"
+review = "d3bc3c096fe1fd8c2f56f8502b3fdca26070a0350a31d2990bc16ef20f152f12"
+reports = [
+    "ce31ae2fa01009078dc3f1c6fe898814a0bdbf440d69aa0f6ac394f78bdaa4b1",  # Supply Of Diesel Fuel For The Period Of April 1, 2001 To March 31, 2002
+]
+
+["2001-03-21"]
+page = "2001/board-meetings-mar-21"
+archive = "f62b230de895d8f5605d061d5e7c7de89ed83fb58759e8a3414383fabcfbbc61"
+review = "9597e29cd3624120919ffce7a20b33be5dc3805cade1a3ecd4419599eee309db"
+reports = [
+    "13d25c8b68ae6cba4ae8185da7e6bad833273f10236a4f18687a5f8eb3dd00f1",  # M31T01018
+    "33e15e7a8ce26f575330ff5b6441a94b1beda62df835b938d74f163a54ee3541",  # Supply of Escalator Handrails and installation
+    "48c8a329e10835ddab42dcdeea484d3360fd7a2970cb5be97a5ddd743b5cce28",  # Supply of Service Bureau Data Entry Services
+]
+
+["2001-04-11"]
+page = "2001/board-meetings-apr-11"
+archive = "272f0bb6fc366bc08ee07a8d2213821f6cd810b393d1a70c0baef3bb33b24ec4"
+review = "0c0387c4bcf4240ab6ada23b7d72c351768edd61be59fd900f0c4efe7f568de2"
+reports = [
+    "0ecf7ace8d1e61a750fc5ba56877de0bfe02949fad4cec932a407694f5709749",  # T31W01751
+]
+
+["2001-05-14"]
+page = "2001/board-meetings-may-14"
+archive = "0df066e4786eb4c826dadfe84e7bbe5cffbc805e0787551adfa63a19694b9fc2"
+review = "1255e839e5229bf200cce315d01c4aa55b307f9db0057ca7827a56b8395ee644"
+reports = []
+
+[["2001-05-14".items]]
+sha256 = "68465009218eb042356d11cd4ea7e05873a9a63edd3afa6bdcd18e370e7a11f4"
+heading = "14. Procurement Authorization - Technical Assistance for Maximo Project"
+paragraphs = 3
+awards = [["Asset Computer Personnel", "$225,000"]]
+
+["2001-06-20"]
+page = "2001/board-meetings-jun-20"
+archive = "6dc8b4e36e525cf4dc7f58681f9fd37242dfaa423b365f5497703a642879c906"
+review = "8037d3c5452ef727df07ae305d123dde90e534de7c53dd91d522a06b1cb2d644"
+reports = [
+    "e8b398715350a55320abddbadfd6d52c7dc6ec5f51f1eddef7994dfb07eb3489",  # Stationery and Office Supplies
+    "8d6e103295e2ce57f5abb9401e9f5bcc85a8e593d66989d4e6609b8d2f973277",  # Y3-2
+]
+
+["2001-07-18"]
+page = "2001/board-meetings-jul-18"
+archive = "1d04a2cf59d4f593739aeae1d8de0a0e7d56ed20c6ac0caf2a8b0cc03606214a"
+review = "9ce6004884f5762307bbb06ab77713e607a9c0dfc6ee27ae238f7c2b90b287cf"
+reports = [
+    "4e85523a48e3a80c5751fbde976c494b94d606804f4326e386663055a6bd8f01",  # T31J01789
+]
+
+["2001-08-29"]
+page = "2001/board-meetings-aug-29"
+archive = "bd529a00bbd69f9d7aa3f09724809950063cca99cd61b83d27c23d3e82651973"
+review = "a2c6e795190b02a54545697c19d563bdbc28f124d3e6793a577e937572653e67"
+reports = [
+    "e1f782b593f4419e6c15a50685b4ea448436c5706724e4840ad8c50bac4c85ec",  # V60-3
+    "80d2f19e9fb7593a01a308ac896d563d7b503dc9f48b31d698fcf27202a99602",  # M1-40
+    "1d1347dccdacf18f87d4ee3ada7da3ea3cb40c7bb0faf37ff1e8e140c70a9753",  # S2-15
+]
+
+[["2001-08-29".items]]
+sha256 = "40bb65bfe07d284317d1ea31339780fd6ab7994d59816f17b42121c42a2d0355"
+heading = "10. Procurement Authorization - Technical Assistance for Information Technology Services"
+paragraphs = 15
+outcome = "The Commission Approved Commission Miller's Motion."
+awards = [
+    ["GE Capital Information Technology Solutions", "$650,000"],
+    ["IT/Net Consultants Inc.", "$650,000"],
+    ["Qlogitek Technology Limited", "$650,000"],
+    ["Ajilon Canada", "$650,000"],
+    ["Ian Martin Information Technology Inc.", "$650,000"],
+    ["Pinstripe Personnel", "$650,000"],
+    ["TES The Employment Solution", "$650,000"],
+    ["Project Management Recruiting Inc.", "$650,000"],
+]
+
+["2001-10-31"]
+page = "2001/board-meetings-oct-31"
+archive = "755c7a3b20eb87218cfdf73be0fb7d1b5a359872c082c32ee0e61b93bb94de62"
+review = "019a0795a7d254b171ab752b765909ddd1e1047bfd7b6dd6f9720355e8d090a4"
+reports = [
+    "6efd2e6397fe52def723c4c63170f073874aaf70a5b771cf3234399741883ab0",  # Divisional Operations Support System
+    "0770b4a18e28b8d5ed5c848708a6b093ac5ec459429bad1812e1a876cf5c636b",  # Rental of Cranes with Operators
+]
+
+["2001-11-28"]
+page = "2001/board-meetings-nov-28"
+archive = "d52bdb374ab772addadda5147241d85cba7bec554446dbd3e1c75295032c0f00"
+review = "b46cf11cccf356c525c8b394437afdc5a38d3db07b9bcc997af14f55b4a6165d"
+reports = [
+    "a3a9d8cdde63090a0195490084d8f5ed800f20e74d8be429f28863691bd558c0",  # G35-18
+]
+
+["2001-12-19"]
+page = "2001/board-meetings-dec-19"
+archive = "cb66a1919ec52079b77ac6425914f4b7f25ec727dcce43d7b25ed417ddb18c71"
+review = "897b1291a9b08cf49e743f9f2aa2505ae6c0c0334c2e3fe356c84145e22b8cc4"
+reports = [
+    "d98680f96ff83bb6afd8c7a33692a27455aebb37630fcb9ced5d81823083a8de",  # Sheppard Subway Provision Of Security Services For Construction Sites
+]
+
+["2002-02-20"]
+page = "2002/board-meetings-feb-20"
+archive = "4bd02a8dc7e5109df12f56b5b609d691cd485cc2ae29193f9b91a98efff67c9a"
+review = "a8a486d8f0856a1db66f592445fecd5771d6a5d2e2dfe45cb7f6ca8d5aa92644"
+reports = [
+    "15d39905e02c8ff37fdbbe721d50487788a71af520fe03baecdb24b66a9b80d1",  # F3-20
+    "237f9871156c86aa1c4ea5b3f4afbd9c2382d55e16aac722b8ad6ff7bd8d4d19",  # F3-19
+]
+
+[["2002-02-20".items]]
+sha256 = "15f03a28a19b705a2674e191adb696850e72913ce994ebd1cb0bc28d5c902070"
+heading = "3. Procurement Authorization Easier Access Phase II Kipling Station - Remote Entrance Upgrades Contract F45-2"
+paragraphs = 3
+
+["2002-03-20"]
+page = "2002/board-meetings-mar-20"
+archive = "dab3846c4f70bdb912c2371d66bf8caa9025df5ed28faa4ed5e3e8ce756c56a0"
+review = "63eeeeff2bdd276a365688a9e74a4336fcba02ed2a89c0f8ab70568036252533"
+reports = [
+    "8eafb5d740a9e20a50218d09eac30479393381f468530de1cbb1039d2ee2ba23",  # G35-19
+]
+
+["2002-04-10"]
+page = "2002/board-meetings-apr-10"
+archive = "7705b0173cc313b760c8fbf1c18c363cbc6f31f0ceb2c67f59340826f1e0b918"
+review = "e289f5d83b0fd8d057964a27778b05d9d65bdd8f15af0906a86385c5a5be0e23"
+reports = [
+    "4ccf0cd00a145c1a6c7c476a144a3734786c89c8e9f942ec0d713c415d6f26aa",  # P32AT02020
+]
+
+["2002-06-12"]
+page = "2002/board-meetings-jun-12"
+archive = "71117d98587a4926babde286d03894691dbceb3aca89092f114b86277a204628"
+review = "3fed980250e713a35c643f80c592938a9b9eaa9ec4fc62396abd65f40715c635"
+reports = [
+    "77cf58f7df644917d6a5c480938cee97fd659e337e656dd0cb251f548561ef6a",  # P32PC02716
+    "f0d0a481fdbd7ebf79802ba76e628d08d35e43345016b1214d73fcc1366c42ee",  # J35-6
+    "c7eeb3fc14b500fa884dd1fb15e1923a34c925dc26b9b30636331ee5707aa766",  # E35-2
+]
+
+["2002-07-10"]
+page = "2002/board-meetings-jul-10"
+archive = "f41e5d28ed3f793488d21867bdeaeaee96503bb3020e9760bb4d793bad87a602"
+review = "6a81b4b72053ac17bdb1fa1f5f3adee55539bb5d5013a4052f2c2352ed94d93c"
+reports = [
+    "6e84cc8f5e6b7179fd17ed794ddd9f735ebab770580319880c01613a6151f662",  # M1-42
+    "626b11d6e9d5e784b2ea3208be136684ff23a9df92d0197fa2fa423661dd0842",  # E1-5
+]
+
+["2002-09-30"]
+page = "2002/board-meetings-sep-30"
+archive = "8321b602a6595926e02e1b89402b0c98f4de526c3173b489f9f3a92397c4d64a"
+review = "63760729b6cbd4233e32bad56017599970a42dbcca1f3baae08eab966cf89624"
+reports = [
+    "91b6f2ef55d2704d790cf871403c9c897d2576c153481581235145300dead559",  # F7-16
+]
+
+["2002-11-20"]
+page = "2002/board-meetings-nov-20"
+archive = "f114c1017dfea3c7d75a20f030ae379437f321aa99409fe601eb5c384272eabd"
+review = "a7ed4c1829d008b87c0e907cf380a64570b401aaf3b4e189fe4250b8265da550"
+reports = []
+
+[["2002-11-20".items]]
+sha256 = "97bef0e97599212fe4a6eaeaec0f20edae761510e61c268313a03f0ae6a10d26"
+heading = "6. Procurement Authorization Testing and Inspection Services for 2003-2005 Contract G85-160"
+paragraphs = 5
+awards = [
+    ["Davroc Testing Laboratories Inc.", "$1,000,000"],
+    ["Intratech Engineering Laboratories Limited", "$1,000,000"],
+]
+
+["2002-12-09"]
+page = "2002/board-meetings-dec-9"
+archive = "38b97472837eb91040c401b8e381b890d63672ed8678a7b46b84586acb90be25"
+review = "41c4148f0b71cc3461f0434bb0c05d4b30a1d863bc78ff83b306f65f0c70183c"
+reports = [
+    "4611c9b689a3a040f6cfac0252bf9269cfadbb4ac3ea6b9770ccfc9bdd0529df",  # W3-5
+    "e1c315ab4493caaf6e97e3d264a91ac1a21bc8b05316cc21c0b6fc7167ffaa02",  # Supply of Laundering Services for Maintenance Work Clothing
+]
+
+["2003-01-24"]
+page = "2003/board-meetings-jan-24"
+archive = "728d7d3ad3685417ddb912db6ab0cc79f94a9eb17eff3d184addd53992857e0e"
+review = "7e55683b531f2951e94768a7b13d1ca2f752da9520e361344ebb437aa8e68502"
+reports = [
+    "112343498d2b4b9daf0d9502eeaf0b6f4e2be194da4851963b3a698e489b0728",  # Receiving, hauling and disposal of hazardous liquid waste
+    "07f38082ccbd2532473cb83464df3ff282477cbdbdd07f4c7cd7a8c200875d63",  # S6-19
+    "6440739f215c6d4abffa97a1e79769e92647e6fe0f1d505be5fe57698e130c9b",  # Supply, Installation, Disposal And Replacement Of Glass And Glass Hardware At Various Commission Locations
+]
+
+["2003-03-19"]
+page = "2003/board-meetings-mar-19"
+archive = "a9cdb7ecb6bdfcdc963b4f19c4a87fa628b8ec1c1b2079a90beaf83216ecbd4a"
+review = "087d0f60c30f5156fdc7d5d32091dfbe0656f93e16516cddaf26cb4cdf6bfd27"
+reports = [
+    "fa9623b4a1bc2d73c3e38699d088fa5e9bfc0518e7cd3be6b6656d61e3882b71",  # Purchase Of Lubricating Products
+]
+
+["2003-04-09"]
+page = "2003/board-meetings-apr-9"
+archive = "3f9c0e835edc156d344c62de25c71571407608da9858be441dc69b21f316515c"
+review = "66bd43f4185a423acefc44d776a7dcaf7a7617934ff4844fba8fbeabc729ca42"
+reports = [
+    "3bbe6145ff39f44c71f23cda7e2f00048d48a8f181b84e390ba88836982cc509",  # Asphalt Repairs And Maintenance
+]
+
+["2003-05-14"]
+page = "2003/board-meetings-may-14"
+archive = "710d7c2d8fe9bef1341c306fbfa246f55431e60e0b4abe783b08abadce05d7af"
+review = "0487138544bded0039fc49bb5acb6785de50c13a5f37cdef98b2106cf8d51de8"
+reports = [
+    "d618f041a7a6b09864986eb881f7c172c405a77e482cae72a6d3d5ca0f083042",  # S5-27
+]
+
+["2003-06-18"]
+page = "2003/board-meetings-jun-18"
+archive = "673079c97a6e281b8d0e8a43c709dd1bae3921d369dfcaa0676b6e532c249440"
+review = "de4c44053e073aace2315e2290becdc1bf691b1a2cf069f6e61d1e995b35d6b8"
+reports = [
+    "11ee3e9e59ded05efc4e36c7a367b594197dfe66c2628372154ec0418c9b8ab4",  # W45-1
+    "e4271a3951c1871da648949b432b72ed1cf0a7d5eb59b9df8c49f7c4cd36c732",  # A18-8
+]
+
+[["2003-06-18".items]]
+sha256 = "aa987d2e0c8e676ae7bf3a55ed1ce74216f67b921d41de61a2ed547f3df513b1"
+heading = "13. Procurement Authorization - Elevator Maintenance Service Contract"
+paragraphs = 3
+
+["2003-07-16"]
+page = "2003/board-meetings-jul-16"
+archive = "35293889da3d69740e62849a81a0e3c5a7fd10f6c7eb42d0c5125a100f3f4c2d"
+review = "20ff5197389fec85b15d04ad5905db84b45c53d0c1ab37e16e75cc10b5845daa"
+reports = [
+    "5dc4932cd035c1723b9f5011a806a9947c580efb068aec2a598ec50456fcc1f3",  # A45-4
+]
+
+[["2003-07-16".items]]
+sha256 = "045c2a7d1b05c214244ba19cccf248fb634b750e41fc3e8213774f1d92de53d3"
+heading = "6. Procurement Authorization - Employee Family Assistance Program"
+paragraphs = 3
+
+["2003-08-27"]
+page = "2003/board-meetings-aug-27"
+archive = "7fd3efc873c26547229ded0e359b619d08ba77b9ad8b0791bcc2f29e452824bc"
+review = "262a771b0685bd1e1bbe6a9a2bfa1664ef2e0c65b7fabcadb589bfec8fdb3c01"
+reports = [
+    "d15caf57baf37855edaf12875b674f0ce3c907af6559cc787b34dc6265aa0967",  # Supply of Surface Transfers for the period January 1, 2004, to December 31, 2006
+]
+
+["2003-09-22"]
+page = "2003/board-meetings-sep-22"
+archive = "52e90bc9f8c50f000438e005f1801034f6a9c9c43f68b904ca1e89597747cd11"
+review = "c771134aab5c6742f49e780dbed903a90260e28249c55d5458d5e2b9fee1d407"
+reports = [
+    "a8c4a62df33209e5fb1b378bc4601a5dcc8ca13234eb15dfd37e723a6d09783b",  # P31PJ03824
+]
+
+["2003-10-22"]
+page = "2003/board-meetings-oct-22"
+archive = "7204bcedd135a820e6be02697670ebfed134a76a52ffa8b4dec09e843add5e55"
+review = "53c93ec6958b07719b66c055a0962f251a7587588471a77218fc33483831b3ae"
+reports = [
+    "8a9fb41b0248726ca119b9a317a9cb3a60e823c0d77bfce01ff5eee4f4a05f0f",  # Supply of Uniform Shirts
+]
+
+["2003-11-19"]
+page = "2003/board-meetings-nov-19"
+archive = "e33ebb7ff5196a000c7a438e6ffdc18a9a56f8483f4fe2d9ebb0f1f31727109e"
+review = "1f70b6350273b1deac05e26e8d8e4e4565adefc381c40f2e3d0845c7f212f7dd"
+reports = [
+    "8c105ce4b312b1194579a8425864448054cec76b3fe24aa9cb001abbcd6c17c7",  # Purchase Of Steel Ties
+]
+
+["2004-01-21"]
+page = "2004/board-meetings-jan-21"
+archive = "258ab62189207f88879b3225bff8e2fe385998adaf028504c701ec5e20252f8f"
+review = "8a6329261d9e1f28a208db64cdc5c927c167393a598097664294c8f7c5326aec"
+reports = [
+    "d1176369f622678f296501f9befe5d4ea3e18a747e107edce92928ad8eea9364",  # F3-21
+    "92a415184e2cecc92bf94f4a39a043c8809ab56f9af192d6239aea200cff4bff",  # CONTRACT D1-1
+]
+
+["2004-02-25"]
+page = "2004/board-meetings-feb-25"
+archive = "eb7fd703b43277d9ef8fda99c46329401568b722603eaf0a8adfa5b9a896629d"
+review = "73c7c967678bd27c20dbf63874363b71f5d39e8764621f8840b2a0ba69457d44"
+reports = [
+    "d57e562c66f6771bd420b8592fe0448673b9b8e198326543adbd429cd69fc397",  # Procurement Of Six
+]
+
+["2004-04-14"]
+page = "2004/board-meetings-apr-14"
+archive = "93c4166cccd7298981a2f9ae6a93795dc192a402635075d245d837c1a46b7a7c"
+review = "d7f37fdc9a19e032d17f8461020e8278494d973b806abc9b4fdf871dc2491e0c"
+reports = [
+    "82cc1340b2b1999545b44bc5cc000cb58d2af38ad51f0290336904616c79dfd0",  # Purchase of Bearings and Seals
+]
+
+["2004-07-14"]
+page = "2004/board-meetings-jul-14"
+archive = "c38785a8a108e419aeff0d8d636e79ed42b8c928d9f48db2ff88539ce8034c44"
+review = "3849c7c74c37352d7f7b813f107f7fd042bf870a4927a06c7fb7d24ab6459401"
+reports = [
+    "e0cbcd961ba1edd1aeead335fb750acdb5dbdc5fc8d56744c8c101140dc06f16",  # Credit Card Services For The Supply Of Fuel For Non-Revenue Vehicles
+    "c52caa074aab92054c3f87e503ac8dba97dc4f62d504781e18a2fcf6214e8083",  # M1-50
+]
+
+[["2004-07-14".items]]
+sha256 = "8dfb9b7c231ca332f3bd458838892a9eebf8fd91ecbcb59a41f61afa287280ea"
+heading = "16. Purchase of Sprague Parts"
+paragraphs = 7
+
+[["2004-07-14".items]]
+sha256 = "ef3fc11f4de8aeb450cc9569d29e3b55f96edc5f5b222fe54ec2e841c14ef570"
+heading = "6. Procurement Authorization – Supply of Currency Packaging for a Three-Year Contract Term"
+paragraphs = 4
+awards = [
+    ["Grand and Toy", "$240,000"],
+    ["Corporate Express Canada, Inc.", "$185,000"],
+]
+
+["2004-09-22"]
+page = "2004/board-meetings-sep-22"
+archive = "961cf67c5d00625925671995a6782243a9fb1fb845a86c81c00aeb7483e3d111"
+review = "d3d2c6d5fae7eb7a06933dff9a67db8e757ee9906333c8b72755cbe01d90f249"
+reports = [
+    "8451b51437ef0d852c67c9f96fb5414d0007c428c8ce7e5b4fd6efe42fdcf9cb",  # Preventive and corrective maintenance of the compressed natural gas
+]
+
+["2004-10-20"]
+page = "2004/board-meetings-oct-20"
+archive = "9988950c9bd38cd4f5daff5aa8cd7e4be93c305b2bc6ff44a447cb2b97402b7c"
+review = "b191596f5a32a5c481175021d0b5e0b5b5ac6ab5f1ba71468e7f2b1fd9c3e928"
+reports = [
+    "fee2cf182374403fc3692ec69e598400db8d373283830d468d439cff71cbe2db",  # RFP #P31PK04852
+    "684a788cc8c1889d7346fb1ad9e9c670c13eeb87725fdbecc8d4f875b7365ac3",  # Supply of five
+]
+
+["2004-11-17"]
+page = "2004/board-meetings-nov-17"
+archive = "c59cb170f47fe635d4f06b42b2c7a26f574c161df03865d4c6ef11ac207fb4d6"
+review = "859ba619d2ce81e7cf672e34fe68362050bbd46cd64b4fb175bd10d4c2895e48"
+reports = [
+    "9190563d6d464f1196637d3ffa3ed48be0684dbddec56b55d213ec38453cabd5",  # S5-32
+    "be5700546658528b48767ba8a5e0792f4679ef5300e222a2ec5df4357fc26512",  # Purchase Of Bus Mirror Assembly And Components
+    "cc38340185214964505795a9a1ed6ee43a811835d6f56edede735942ff4a9f1e",  # Purchase Of Steel Wheels
+]
+
+["2004-12-15"]
+page = "2004/board-meetings-dec-15"
+archive = "71d2eb4aa199bedc9c87051482d33529b787f214e56e02f12305a2ae0d224372"
+review = "163b1b95dbd6976a5e980104584f096df5426680b445e52c8d9d78100f39b00a"
+reports = [
+    "b198352fff7c2717c5ee4a4c2418e5d023c933696bd26a66b97b4ccddbedbb6b",  # P31PK04891
+    "dae00200b2e25d928545c04e43fb925c783cf1d2fc365db25914bfdb0c531577",  # U45-2
+]
+
+["2005-01-12"]
+page = "2005/board-meetings-jan-12"
+archive = "3d92d1fbdce0ef2b7019445049c8bad4de0de5f4b388b4a667e10add97173819"
+review = "8ee789b09b0344e14e8925d8a55cadcfdb7745e725293c35c9339839f555f7f7"
+reports = [
+    "95c33e3944dda7f811dda872b3bc1b37896654969b77e1ef10fb614885d8baa1",  # G35-27
+]
+
+[["2005-01-12".items]]
+sha256 = "bc4cb78e99a221ed131d898ce491d464919922dd674218197c9f89c55ab108be"
+heading = "7. Procurement Authorization – Key Station Accessibility York Mills Station Contract Y45-1"
+paragraphs = 2
+
+[["2005-01-12".items]]
+sha256 = "1c2a55aee3b81c3e82d269e3d520ed27b619c4870d780d836fc712074526b73b"
+heading = "11. Procurement Authorization – Additional Information Supply of Crew Cab Pickup Trucks"
+paragraphs = 5
+deferred = "2004-12-15"
+earlier_heading = "8. Procurement Authorization – Supply of Crew Cab Pickup Trucks"
+awards = [["Humberview Trucks", "$230,687.15"]]
+
+["2005-04-06"]
+page = "2005/board-meetings-apr-6"
+archive = "6a1265d65a86ad7b0f03fdf2bf9faf5f2acacd67ab128a432dbf8659a7f863dd"
+review = "d54927bf18514106de7e8d6ba154830533547bf0771c3751b0f138beba1595c6"
+reports = [
+    "bd57271a3d4afadddb126087a716439278b0892c8b56a4bd20e778e7d2e8e322",  # Asphalt Repairs And Maintenance
+    "0bd58ec2ad22d30894ebdaf20b86676981abfd44596af7dabc39b9e4161d1e1d",  # J60-18
+    "7c9df395b1f4c139bc804b4e1485c52de675a30d15793fb2e04babbab35758f2",  # GR75-11
+]
+
+["2005-06-22"]
+page = "2005/board-meetings-jun-22"
+archive = "2542ec15f7ec26ef2c573fa50472e03bd3a7e7a81200f219d757b49e1caba17a"
+review = "10aad16be3e667da0cac2addd2a29fb9f24b3b4053783a43a68a35a1827851f1"
+reports = [
+    "fe3d866b08bce72aa224d4325b73d69bc2b78b139e5998b93af44c53bf4d577b",  # P03CH05110
+    "cd29ddd60a6daba7ab202be50b4c270427d92ee2195eaedcb04e0cc39654a692",  # Purchase of Recaro seat parts
+    "957fa67d5f3332248ae4516599382d55f6d9d70e99ace0a7cfd5943651a26338",  # Purchase Of Rotron Parts
+    "69bdcdb4ceb9495ba6d90ed4357657f9b6daa6e113023834116d08ba7996b4b1",  # Purchase Of Rubber Flooring Parts
+    "1b514de80053d2dd8c77f57f5ec12ebb2477428b03b85704b3dcc195a3245774",  # Purchase of UWE Parts
+]
+
+["2005-07-13"]
+page = "2005/board-meetings-jul-13"
+archive = "5d5dd999b9fb9af35088b4306cfe70acd553d2f78feb7ef22e8d0aef928512c1"
+review = "70063868e5e7c748d4713c3dac4461bdca728097543374f67e9206779e5dc387"
+reports = [
+    "8ab2cb0e0c30bdbce2c60a9767b92bd8a9baacaeaae2cfafddeadf033d835673",  # S45-5
+    "f76d67cdea83ea5959aaa74aae4e214326def01069a7fc84bf151f217947ca89",  # Y60-12
+]
+
+["2005-08-31"]
+page = "2005/board-meetings-aug-31"
+archive = "77f118964699fd1d721638f05176580fd7afe01cab7079a3c4f8a3df9d003efe"
+review = "da99d786912101a8bdd49ec020c489ff0b9c7bed7ed948250c0e1d4d805cf72f"
+reports = [
+    "8486f38ab85bb54b17fcd83faa87564b42d34b932d309f6ba317c44efe5822b5",  # S5-24
+    "cdcc5bd6ef2dcf2e13a3dd07de3e5aecd08c16277773f703897169e8a77e3607",  # D5-14
+    "3ee208c9d7a6403fbdd1eb0e50b9742f0fe2d344f94a3d5db6cf562c6c9fa101",  # Purchase Of Vehicle Paint Supplies
+    "d374724ba4a9f0624a809e483be8d819b5588facdf1b48587acca36b64a23870",  # Supply Of GM Truck Parts
+]
+
+["2005-09-21"]
+page = "2005/board-meetings-sep-21"
+archive = "39514c7cbd0fda50ff9c46eaecc830e8a44202352df4888b901210277118bcbb"
+review = "4949d4d81cc55e9430aebd84d5d592828c1aaecbe49b36abd4f64dc6d44a022b"
+reports = [
+    "72de57a40b3dcad13d06a7efc62893ea92537858c5e5b1bde2f34960658af410",  # Preventive and corrective maintenance of the compressed natural gas
+    "d04b17f65560e1abf03e418ef76a54d7d24c2091cee4aea2cb90bb35814147b7",  # Purchase Of Electronic Parts
+    "04656621210024cdbcd5e5c6dccf625bec68a3fb5c577c0ec659ef4fd884e69d",  # P31AT05211
+]
+
+["2005-10-19"]
+page = "2005/board-meetings-oct-19"
+archive = "55d55ab7f7ebe31a05a71a338cd07b496dc295bea28a2ea56b1935ee8183aa14"
+review = "0acc8dc279a83b87e646bc0d570f379f22d138b4da82a6c16f53643c2b21bdc7"
+reports = [
+    "9a4a8b360328864c102b502fac0f2f6ace0829d81f6d034c07d62d8ff90d72b5",  # Purchase of ALRV streetcar axles
+]
+
+["2005-11-28"]
+page = "2005/board-meetings-nov-28"
+archive = "4bf55bbc2eb12ebf87d03a36107f9a3bebbe7f3f23c806dd1cbb9ab8ad16a87b"
+review = "2eed5ec75f7cc9cfd65bc9f2d18c40ac91c58e11c2bc4392d5716b760dd8c128"
+reports = [
+    "c48ca59fd4ddc84768307d937af7cd4a0899d09cb632af3199ebc152831c51a2",  # Supply of Safety Footwear
+]
+
+["2005-12-16"]
+page = "2005/board-meetings-dec-16"
+archive = "3eb12c9faeef21d2f7bd20a1092c4572df25908d049b613b518618653ed17429"
+review = "704606fc6970621a1e6c27576573f343e5425ab7c8dc39cdfc21ab539d68127b"
+reports = [
+    "9549beff14f3d5074d97f47a5233088ef80a02279f65e63fdb69996451517231",  # Purchase of Adhesive Parts
+]
+
+["2006-01-25"]
+page = "2006/board-meetings-jan-25"
+archive = "f3face9347b370c619b8fdec1f98d7b57e9e558f65951614d7408289eb60a3a2"
+review = "70043f701bdf35cded3a74369d4457f83fe64551700eb1d9df8d12dc8fb8964f"
+reports = [
+    "f46b0b25c23dcd1a0cfa5d5fb0621204b36c95918ef406ec76f00d7b62a1dbe8",  # Purchase Of Carbon Brush Parts
+    "2b45599875595a5c70a1c9c70ed93c7423fc89bb292f7392a5be687cfa2a0eb5",  # Purchase of Weatherhead Parts
+    "a743e314e13d27096e079410e5ef25a10c4e9eeb312a8b55a4d866c755ff11db",  # Supply of Union Made Uniform Shirts
+]
+
+["2006-02-22"]
+page = "2006/board-meetings-feb-22"
+archive = "c21c8fefd024f6ae4c140a723f7ddd0224598561b228960369184a62020a6d2b"
+review = "d87edbd551c3c8e4fae75adc070cfd404ab312580b85cc6feba1a00ea0861ea6"
+reports = []
+
+[["2006-02-22".items]]
+sha256 = "004b76881b55fa6a7d694de6e908f8c2419ad06b8ce4d5a9d64b9bdee641a821"
+heading = "6. Purchase of Subway Car Air Filters"
+paragraphs = 5
+awards = [
+    ["Puraire Incorporated", "$561,000"],
+    ["Camfil Farr (Canada) Incorporated", "$200,000"],
+]
+
+["2006-03-22"]
+page = "2006/board-meetings-mar-22"
+archive = "6130d9cee7e1e2f7bc13782dab3ab6e50525742d0b605732011e2a645b126ec4"
+review = "edc15dbb01819cb5660d086490ccd7b9e3e55941edef59556d1f362157a9cba5"
+reports = [
+    "747a08dcc164eb4bb093fedb2af35eab4974c82634cb7a05a1b86588f8c8ccab",  # Supply, Installation, Disposal And Replacement Of Glass And Glass Hardware At Various Commission Locations
+    "4be1add0ad5139f73d474b2d1b86adf08dc5d92c1aeb4c19c19ad832f2109890",  # Disposal of hazardous liquid waste from various Commission facilities
+    "3c9e9ed730be4dc53dd60ba2f5830051ea0c3f50e9d6f844112aa89380ab7e54",  # Purchase Of Aeroquip Parts
+    "89263badae791738b21ad9a62b66fad85ce496b913ea4c4a59acf65dabf88c60",  # Purchase Of Ingersoll-Rand Parts
+    "a768278031d0a692b1bd744f58842634b11777254574a8ab89ad79cab9203f2b",  # Purchase Of Switch Lock Box Parts
+]
+
+["2006-04-19"]
+page = "2006/board-meetings-apr-19"
+archive = "5e3be115899fa9f230798b245dc4717fbbe1076a6277427ca71fa51e9c006ba7"
+review = "9ca6b15d36d4a49cd543b4effaeebfa2f9e582f9198f6b3199777051fdfc70be"
+reports = [
+    "e1ae316834decbfb17b373368c290991e60bbdbb03fcf91fd326eb6fd3027014",  # P23PF06718
+    "4be1f2b472b52eb1022a2815a522c58c54530ebf8b3a2829e2bb30d6b36df632",  # Purchase Of Brake Component Parts
+    "cbeb0ec32365c4fcd845f3a50d4c302fbb87971b81f18abdf241c15464e37ec4",  # Purchase Of Chemicals
+    "0815b057322ed23b9e7505957d6621d9e75111ff167f5b797ba8ea159e040cef",  # Purchase of Filters
+]
+
+["2006-05-17"]
+page = "2006/board-meetings-may-17"
+archive = "4c756aecf5d68201995b77c12e25eacbb0feca203cc453df7c457dd0d833880c"
+review = "811a4779ab2ecf4293ad425e99005b14d8febe357b29b12d5a6a16c672a22ee9"
+reports = [
+    "2442eb375190cbf98d3e3f70803ee1f87cb1e1d8c8f4774e89a0967a4ad0decb",  # G85-216
+    "f0829e7e5ddc0323a688d60a12ec363402f298b963ffc6917e3fcf13b83aab8f",  # Purchase Of Bus Wheels
+    "01abca6a00b08ba00c0456761033ae3f5c9c33c26b56f4a770d9f61f603289fc",  # Purchase Of Communication Equipment Parts
+    "a11a0241e1bfcb78a615695141bdda1a30c69ec4027d0ac62b540940ca6c3565",  # Purchase of Delco Parts
+]
+
+[["2006-05-17".items]]
+sha256 = "6e54ac70c81d6f51b82e2cdbc217a694136ad4cbe90f60e94c95a9e9057a11e5"
+heading = "10. Procurement Authorization Harvey Shop Divisional Stores – Structural Rehabilitation of the Suspended Slab Contract M1-66"
+paragraphs = 3
+
+["2006-06-21"]
+page = "2006/board-meetings-jun-21"
+archive = "85874026c2169ace40765433f8719c2fe87057ab79d0b30bd32fdef975cec622"
+review = "8c7599c652526063ed077b6d02dad9ec043a56c8c22b86fab95c156a3c55b30d"
+reports = [
+    "053e57c935fdf29b6bcb2e99252ac076978240ed513a57b76f2812457bf4f375",  # M1-65
+    "2c677bb897adde18dc4f3b9c4c60ab54d1a73931a87ac2967be8977fbb5a2952",  # A35-11
+    "11b1a4541cbc5f3443da55283046fd7c91555d53b2a61aa3c7941c815021d8cf",  # C1-27
+    "86ee15cfeba8a10743999d8235fa6046bcfed579732d9d7c470f9210d92d1aa2",  # A17-24
+    "8ab7933b89f996ace212656ee890f4f267b0281ddf09f11e1b42ca640b3b1929",  # Purchase Of Various Communication Components
+]
+
+["2006-07-19"]
+page = "2006/board-meetings-jul-19"
+archive = "70bf3bf305e405b5de83b336bccda46d2f4a129435a005073d7df20def37dae7"
+review = "f06756c9b9583da9823435d412fbac1f3fc15300abbe912ab849cc4246015fa3"
+reports = [
+    "c7f75c4aad634338486ff8de83a3bf1ba9466cd7b28bfe7c4df13ef3b94d8f59",  # Supply of Surface Transfers for the period January 1, 2007 to December 31, 2009
+    "3b210542f7eab3fa6fbaa3b4de94003abc3a104a2756ade23e4ac9bdaee994ea",  # Supply of Miscellaneous Electronic Components
+    "0cf58a98d19af9e5f6c8d234f710b114a32892174a459a5a55c6dddabd8a931f",  # Supply of Subway Transfer Paper
+]
+
+[["2006-07-19".items]]
+sha256 = "681bab6c028f8d460fd764c350d2c1f201b21f3563b2ded9bfc897bf2fd4d2d2"
+heading = "6. Procurement Authorization Lakeshore Garage – Public Address and Intercom System Contract WT1-16"
+paragraphs = 3
+
+["2006-08-30"]
+page = "2006/board-meetings-aug-30"
+archive = "ab6ea354f8992987aa6530963ed0dd02ae18065f191ee5dd78c10ddf0b3e7ee4"
+review = "4cdf6b3783217bdc55d22ff6b71ff3bf567a8142eccc3e07a113886e2788ba77"
+reports = [
+    "79e1ce0a7255124e15b91b448091023cc81720dee550096d747e1d499878e70b",  # P31AT06095
+    "a10954ef9d460fd496b4ae2e5e050507e92729bfbc9b61d46564abf0f3e3a4e6",  # AY-29-D3
+    "fd21b2cd664af003b1c20895836e16faf6ca0ba2dc50c352698aecb2f24cddc2",  # G60-155
+    "d47da0ec6155443bcfa9fcc78b61bee17be2a659cd71a647cbcbf872635d8102",  # G60-164
+    "f6ca999e3cf9e4f5027e887b13e20973541c28842a05b261737ee3cf2b45ab77",  # Purchase Of Rail
+    "34d685ddf5d6a0dd34068bef2e208bbc7f6e122c03a82e1cd69af523946f9a04",  # Purchase Of Various Brake Parts
+    "e8e036c769ae1ce463bcc35a19cfc57ce052c2bad25b49df7bbe5896028850fb",  # P08AE6109
+]
+
+["2006-09-20"]
+page = "2006/board-meetings-sep-20"
+archive = "d118ae287294962ce2b3793eb06d662541b8912e521a9a40160413596a7cac9e"
+review = "488eeb58537d6ee25b36c092c582006a54a666a65f411bcc26f1cd7f700dac25"
+reports = [
+    "cecef45e947bbb7d53788a7edf2bc91929e29c16056b52a8e8f82da531d2d49b",  # Y3-9
+]
+
+["2006-10-25"]
+page = "2006/board-meetings-oct-25"
+archive = "cebdfc9b0fc22e3ba9bfa8958e557190174f54e1ad5c11dc44939ff2899f6823"
+review = "b5e33ca13d87b893d681f0c9e05a944271c1572bdfe8ecd760d69e9375b809c0"
+reports = [
+    "f100b80e80c98489d2ad04a3d31850238ca71ba33c19499f21dcf12bf7b88ba8",  # Supply of uniform shirts for a three year term from January 1, 2007 to December 31, 2009
+]
+
+["2006-12-13"]
+page = "2006/board-meetings-dec-13"
+archive = "46f7c6af5b5c049e117e18e61717bffa9aedff06da6183bb2d252ae813c4930e"
+review = "06a6537ec749ababd2f02bea45e21031fb45c4b4b12830f12b723b718aeaf7bc"
+reports = [
+    "c6367904e3b350f11f4a94e9403a031d2b579548c6d39ac4260199cf0c97407d",  # S5-42
+    "3db2afcc69f6e1666ea96fb269fb62dc23c2693395af357da38fd81eaec47af4",  # Purchase of Haldex Parts
+]
+
+["2007-01-31"]
+page = "2007/board-meetings-jan-31"
+archive = "562c50081275e910e8d5431110d52e9ae95b2dc60dc689e0d4263a748310069a"
+review = "1eb1bb64659ffa8828ea0656ed0041619ff0409a2f7b81161a5aa9326d360b0f"
+reports = [
+    "3e4f009fed5196e0318e40592b2765abe9f74e5559dd06babd98bdecbf2e8aa5",  # Dry cleaning of uniform garments for a three year period
+    "25207ff982835c3207b34c7c9127f541adc32772a9d147f9d173ca0117734aac",  # Purchase of Rail Enclosures
+]
+
+["2007-02-27"]
+page = "2007/board-meetings-feb-27"
+archive = "e70a9df8d7fac8b6c38e71a453eaa96ff601da064ea08f08f45b6e8bd29ea480"
+review = "96d8c02ce020150dfdfafdaacdebe7d2889eb5cd1ed33ede3d0166a2e9e1db8a"
+reports = [
+    "5c85f640681b8cd1b76c2e14fb630664de7f2a065c37cd4713551ac9de1b3c5a",  # Purchase of Bus Brake Drums
+    "9f6290c27dad7c2b1c16cc9e38a997074bb71fdecd4d96f7a7d9242ca2a06f44",  # Purchase of Track Coverboards
+    "1d037de5c33683d86dc6d4fe39bc2dc2bea0faee2995a4fa7296ddfbbf92aed8",  # Supply and Disposal of Rectifier Transformers – Delaware Substation
+]
+
+[["2007-02-27".items]]
+sha256 = "89dcd4ceb2ed4cdc780c9bd2c5e6f233432a3af027f5538d80a34498209917ab"
+heading = "a) Procurement Authorization Consultant Design Services - Masonry Structures Restoration Contract No. G85-229"
+paragraphs = 5
+awards = [
+    ["Yolles Partnership Inc.", "$300,000.00"],
+    ["Morrison Hershfield Limited", "$300,000.00"],
+]
+
+["2007-03-21"]
+page = "2007/board-meetings-mar-21"
+archive = "39ff3678635cee0e912edae1592cf33614d44bd73e01e47e865ec79232b5d2bc"
+review = "832a39a303b1743d24e4170fa6a6eceb8a6e6ff066ee9bd645a022507e1df450"
+reports = [
+    "15c1b9a40bd91034469abe399ffe5c3a925f74defd60971848c4899a9b497486",  # M1-82
+    "94e152b154f72698fb8fa90c088a595fd8b151ad779b8e9033dc95a1163dbfd0",  # N45-1
+    "177f2cab172fcfc2aebeb9332430965cc5c296f18dd318c82181e6b0e77e090f",  # Supply of Bus Brake Blocks
+    "4b37cb2331af92d793dfc977d7119e28e257df41014864576eca86becc27a860",  # Supply of MCI/RTS bus parts
+    "d152206bbb56ba6e5060bd107d18d6709a98b0747b7bb5cd0ba49fd0cedf5069",  # Supply of Steel Cross Ties
+    "d4a4af30a4fbbe48c83175fa728c610c9613f31e608b05c01c160712dba4a31f",  # Supply of Subway Car Cleaner for exterior washes
+]
+
+[["2007-03-21".items]]
+sha256 = "36d83f478fc6387a083fcedf86eac9bf824e386ffcbbea89d4a27f0cdce9ed0f"
+heading = "y) Supply of Lubricants"
+paragraphs = 5
+awards = [
+    ["Safety-Kleen Systems Inc.", "$4,580,000.00"],
+    ["Petro-Canada", "$160,000.00"],
+]
+
+# Both staff reports give the same five bids. The corrected currency
+# conversion changed only the authorization for Np4aMOD enclosures.
+[["2007-03-21".corrections]]
+prior = "2007-01-31"
+original = "25207ff982835c3207b34c7c9127f541adc32772a9d147f9d173ca0117734aac"
+sha256 = "81fe7852020f91d1d9ad415e1aa317a8651e3cb014c69696cd5417c3dd1e74dc"
+heading = "i) Procurement Authorization – Supply of Track Enclosures"
+rescinded = ["Iron Horse Engineering", "$332,000"]
+approved = ["International Track Systems Incorporated", "$294,000"]
+
+["2007-04-18"]
+page = "2007/board-meetings-apr-18"
+archive = "2fc9a2ec33441f748d597f7d7ad5e7cabb04a49823cbeb8c9300c98f0355dc67"
+review = "6f22b11a351225eb904f212deed9217cf644fb574570a132e5a334c72b6fc5e8"
+reports = [
+    "402dc87afa2f5b1fdfe793e5cbd8ec8109f92c9ac250d671d1a0c99b86538b7e",  # CONTRACT X1-5
+    "71df8812599a3065e9313f24d7602194fc151ca3c72d673a3a1936b3db45b25a",  # A7-7
+    "ca887419f47ab5863ce0b366131f1dd0876641625a9e6290388d28737f16f3ce",  # Supply of Transit Shelters for St. Clair Avenue West Transit Improvements Project
+    "1ae9f918d6fed60eccc81a6bc467ceb7d76f5ff1066c96112654ec01b0600c9f",  # A17-23
+]
+
+["2007-06-13"]
+page = "2007/board-meetings-jun-13"
+archive = "db9c951db7588bd317b408c5afde2f4b2fa3c46d075dea295606199cd4f211c3"
+review = "d202c478c1e96b498a85c9a9d54fdf98d8dea9322d9bab17fcd73fd46472a5a7"
+reports = [
+    "41802e15176ab0df0456de4338afaa7cc4ba8540971dba30748b738bce374e37",  # CONTRACT M1-84
+    "96104fee7a253a8f38ed51c8bb7149bd7fe888127692e38b3e77dde5342ec160",  # F3-23
+    "e78b4d7d5f7ccbfb9809b2b7a35aef1933ce2c4c49d57a429ff8c25a7d256d54",  # Supply of autojobber parts
+    "027ff913a7b97a684024e7f240a0c8702a86082b1fcbb0c2a0b0df053aa9bbc7",  # Supply of SRT Splice Plate Kits and Conductors
+]
+
+["2007-09-19"]
+page = "2007/board-meetings-sep-19"
+archive = "e7bba36dfc2575e1824131cb96b14a08c26c297aad3f7369d3c5c37cdddb6b0c"
+review = "e3e67da2d813b977c4c109f9a8d2e4637c9c65d6e0c55290ddffb5c402cba5ad"
+reports = [
+    "5f1f912198247d80b9c1e26ae6e98a0fcdd39c9ee826307156f246bade3f44df",  # Supply of Sprague Parts
+]
+
+["2007-11-14"]
+page = "2007/board-meetings-nov-14"
+archive = "d2c794bb7cd59128e38d77ac5467a788beb46685b40eb479a6c8b0e0de1789d8"
+review = "669e1db152cdc30321a2ac305136faa1d13e1356e07b48ce53235a988f127f16"
+reports = [
+    "66eee217351e005dd16c7ccb3da810242ced6666b069e204469099a020228fa2",  # Purchase of Rockwell Meritor Brake Parts
+]
+
+["2007-12-06"]
+page = "2007/board-meetings-dec-6"
+archive = "317bb0336fece0da0cd73af3fbf7c8f48c145c8eac58620c15df265afd031851"
+review = "60caef587bfd55bab7bec83e5e7730f00ac97f2c9ae08ee15bed1e0abdac3e28"
+reports = [
+    "f0acfd51b98da6e8f6566d8b7f3d624410f5364713d77edeaf261c6edb23c8c2",  # C1-19
+]
+
+["2009-07-09"]
+page = "2009/board-meetings-jul-9"
+archive = "41b16cc2341a098df426a2158fb1d797d6a16e87c8f8e301de062bf9dbde7410"
+review = "019ce2e7c9123c9ff79e694e99e197f50372f4414fe610f893b516dffb47eb27"
+reports = [
+    "59ef9fe8a81c82bddaada934d9a169167d465f7f06d4cce8d3cc53c7a5bc1645",  # Supply of office supplies, toner and copier paper for a 5 year period
+    "76c487dec5509c51be06964d28aa4229ca825abc38c326dfed8dd8e075460aef",  # A35-16
+]
+
+["2009-09-24"]
+page = "2009/board-meetings-sep-24"
+archive = "653f603c3952d5f7b99d7141847631755c42a1e3e1d90d09e8bf6d91dee35f97"
+review = "733dbd7c274e84f03948e0ef0fe8fdb6f2b8c790a534726780d2efdc54ac5853"
+reports = [
+    "390aa9868a9f933bb1af2c233c2e93c07db7e244b2dc6048fd080b010f181bef",  # CONTRACT A24-1
+]
+
+["2010-08-23"]
+page = "2010/board-meetings-aug-23"
+archive = "3895091a579ce89d1620c6531ec1b097ca5e63143d0477303b3040399f0d69fa"
+review = "2b651e7e07868ad25d067c516b23f5abb5d62b9fd5688164396fa5120f23476e"
+reports = [
+    "5dbed833d22f55811910a253dd06d174ec4054557cd6e4bf1a9aad2f0e1813bf",  # F7-21
+]
+
+["2010-12-15"]
+page = "2010/board-meetings-dec-15"
+archive = "6b5b806b4baa5c1dd5faa40d817bb726da00bfbed7794ab182222dfdc2da26b1"
+review = "766efe831ea8358e20300171885c0535b1d16080159ebdba1987166ecedf9904"
+reports = [
+    "4811042170b6a0c309df15ed6b6c61c9a07fb940e68a12f9efb0b27a7ab46ecb",  # P31PV10861
+]
+
+["2011-02-02"]
+page = "2011/board-meetings-feb-2"
+archive = "4007f664492d0b7f823cd2c3a2ee7b62a8f98ce573561e398c656b432923c982"
+review = "d9258395d429e92e2c470dae1c3dbd529163204eea1b75b59a199202e80d866e"
+reports = []
+
+[["2011-02-02".items]]
+sha256 = "7d1e6b427907e94984622a155384181cee6d734a38be1f8351b26043564d96c8"
+heading = "Follow Up – Procurement Authorization Low Floor Light Rail Vehicle Maintenance and Storage Facilities Fleet Replacement – Ashbridges Bay Site Soil Removal and Capping Contract No. WM60-1"
+paragraphs = 4
+deferred = "2010-12-15"
+earlier_heading = "b) Procurement Authorization – Low Floor Light Rail Vehicle Maintenance and Storage Facilities Fleet Replacement Ashbridges Bay Site Soil Removal and Capping Contract WM60-1"
+attachment = "5627a98240fcc27177a132b21eacf1b4bd0b3fb5075c36d432bcd496ebc84451"
+awards = [["EllisDon Corporation & GFL Waste and Recycling Solutions Corp.", "$51,357,735.36"]]
+
+["2011-03-01"]
+page = "2011/board-meetings-mar-1"
+archive = "10e3e07ce3d594bed93729027caf7f18a1c6536057f549c9ce9fb60484ecbac7"
+review = "23638723b8c94706c122eb81c3cb732acc718def882a8a9a4026c5e2e71f3cc3"
+reports = []
+
+[["2011-03-01".items]]
+sha256 = "c115a0c8bee86d54e0999e5c50aafe84c88c7568c043c248067c3b21aaeacedd"
+heading = "c) Procurement Authorization – Armed Guard Services"
+paragraphs = 4
+outcome = "2. Authorized the award of a contract to Intercon Security Limited (intercon) in the total upset limit amount of $9,600,000 to provide armed guards for a five-year period commencing upon notification of award."
+awards = [["Intercon Security Limited", "$9,600,000"]]
+
+["2011-06-08"]
+page = "2011/board-meetings-jun-8"
+archive = "debe1c6d19b5cd82600342a44200c76e468e3aceff049ad522aa7f58a8406675"
+review = "383fbfdf3619d0b326b526f458c0bd7d5c9feb2bd83a769f1ee7f686a988bae2"
+reports = [
+    "d0c52b85f8ccacf9dbed35fb167f277304ca2c10edf65d961d68cc6921e55435",  # AW85-2
+]
+
+["2012-01-31"]
+page = "2012/board-meetings-jan-31"
+archive = "1eab4fdba313e5a395f09ee220d8f566fb20bed3c047fceb1678fa87e4d25d53"
+review = "a7eaa33854f472a8863cb9e3b7ab514fc46bfdfcf6136a1317d97a57bb0b5946"
+reports = [
+    "f2d88c3676233e44fa1ac788a38891255660bf0d51df737180664df0567adab3",  # B4-24
+]
+
+["2012-11-21"]
+page = "2012/board-meetings-nov-21"
+archive = "0b9e8012450873aca1bc391eb3c006925ae75711d12ede319556a3123b254d2f"
+review = "5f9c49ba29ee6386226116756fee65724abbb40bb4b287d346f9f06e5e3faaba"
+reports = [
+    "006c29e5dcce65e259169a93ce94ce0bc42e3e53352f60871959c8a5fb256d62",  # A18-15
+]
+
+["2012-12-19"]
+page = "2012/board-meetings-dec-19"
+archive = "d0947059e8c8a052fb518c78a5207eb5bc13e6c533a45de066427c73d479ca04"
+review = "2051cb367d5835496cc01093f3446c912fe6fd885b45da0908c90e3a5e88fc27"
+reports = []
+
+[["2012-12-19".items]]
+sha256 = "1cb5052a6d98dda554dcf1e454f45a0565e899de05c018a8c34e46cb09f65fdc"
+heading = "a) Procurement Authorization – Miscellaneous Construction Services Triennial Contract G60-210"
+paragraphs = 5
+awards = [
+    ["Bridgecon Construction Ltd.", "$7,500,000.00"],
+    ["The State Group Inc.", "$7,500,000.00"],
+    ["Servocraft Limited", "$7,500,000.00"],
+    ["Trist Construction Limited", "$7,500,000.00"],
+]
+
+["2013-11-18"]
+page = "2013/board-meetings-nov-18"
+archive = "24d037a0248d6c84406dbf5fa815ea9f1ec491685bf3b240112fac2a3ef13fc3"
+review = "27d8d54e1edfd0856125c3dc1d0de8d43d3580667101f87ee20fe3b6324bac94"
+reports = [
+    "e99caa9599c6e75527bed405090ae33cb9ce123c1a1b308d2f5b6d4b1fd9d8fb",  # A60-23
+]
+
+["2018-04-11"]
+page = "2018/board-meetings-apr-11"
+archive = "281c9ada72265e9a6cc7cda9b21ed7c3c6a4160f584e65cec5bb841021ce1082"
+review = "19dfc81708a4fddcf3132c7f5381b3892abd9baa121e49b63a1179ef664fc75c"
+reports = [
+    "f7fe66799b73495eee0e6c95fb952410aab7ee7a5f5832a8f40cb7a383287899",  # D5-16
+    "8cf1a54dee2aa9848af8668252ce96c9612aa259db259397a3bc7822b0404c4e",  # A13-11
+    "0856c894b437d42287a62421d85cf3a3f435d201e7ead22add228784822594c9",  # G85-360
+    "697131af0b9a3d104ce4e9eafa435982b709a4c855bc68da52a2e1c642812adf",  # G85-358
+    "6d96e758f50f5083f1c210b29e2ee1be66a8e629aa04c8492183618d296617ca",  # G85-357
+]

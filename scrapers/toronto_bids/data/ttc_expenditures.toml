@@ -1,0 +1,192 @@
+# TTC management approvals, in physical PDF page and pdftotext -layout line order.
+# Each row has page, first line, last line, printed ID, supplier, amount and scope.
+# Order numbers identify purchases only. They do not identify tenders.
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2011/December-14/Reports/Summary_of_Authorize.pdf?rev=a2d3002ee1094f1e953957ce1e755c92&hash=46E1C88D6A97F13307BE7A3ECAB9C8DC"
+sha256 = "0888e0d765d0f252b451f80549ab0843e58aefc4001cae47f3c66b8ef5591ec9"
+approval = "approved by Management"
+review = "8082c877d051f75cb84456e1956e22bcd15a97c97eb09903a61b81511318afba"
+contracts = [
+  [2, 23, 27, "D8-18", "Triumph Roofing & Sheet Metal", "$1,740,607.77", "Danforth Garage roof rehabilitation"],
+  [2, 29, 38, "M60-76", "Elite Construction Inc.", "$1,491,000.00", "Hillcrest Complex, Harvey Shops interim prototype facility"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2011/July-6/Reports/Summary_of_AE_100000.pdf?rev=7b9eb2b5506d40bdb1efd3ae547d7d10&hash=EB6CAFA294E1501849D0D4352A1ACFC0"
+sha256 = "634194e3dd0959ac647acf1844dec6b13891c9ed11b0c7cacfc57ee3a70eb1db"
+approval = "approved by Senior Management"
+review = "edde7d8b541332d48e6c1f4d9b7048896e7df9d21e42c93553456e6714c8d876"
+orders = [
+  [2, 9, 12, "PM1807000", "Daimler Buses North America Ltd.", "$1,072,000.00", "Lift-U parts for Wheel-Trans buses"],
+  [2, 14, 17, "PM1816000", "Donway Ford Sales Ltd.", "$1,733,500.00", "Ford parts for Wheel-Trans and revenue vehicles"],
+  [2, 19, 22, "PM1815000", "Yonge-Steeles Ford Lincoln Sales", "$2,568,000.00", "Ford parts for Wheel-Trans and revenue vehicles"],
+  [2, 24, 27, "PM1803000", "Vapor Rail Inc.", "$1,700,000.00", "Vapor parts for subway cars and streetcars"],
+  [2, 29, 32, "PM1805000", "Penn Machine Company LLC", "$4,791,000.00", "Steel wheels for subway cars, streetcars and SRT"],
+  [2, 34, 37, "PM1806000", "Ronsco Inc.", "$3,472,000.00", "Steel wheels for subway cars, streetcars and SRT"],
+  [2, 39, 42, "PM1835000", "Bombardier Transportation Canada Inc.", "$1,700,000.00", "Bombardier parts for subway cars and streetcars"],
+  [3, 32, 37, "C31PI11758", "HNTB Corporation", "$1,500,000.00", "Overhead contact system design services"],
+  [4, 7, 11, "C31PZ10910", "V. Silva Global Consulting Group S.A. de C.V.", "$1,193,584.00", "Light rail vehicle resident inspection services"],
+  [4, 20, 25, "PC0059453", "Bombardier Transportation (Holdings)", "$1,483,690.00", "T1 subway car inverter development and retrofit trays"],
+  [5, 11, 15, "C11PM11710", "IBI Group", "$2,000,000.00", "Design for Keele Yard and Greenwood Yard CN tail track retrofit"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2010/December-15/Reports/Summary_of_Authorize.pdf?rev=9328e9a314644fe9bcfcb8c7d3ce249d&hash=905B0E6487518F9AB05B370AB3DAAD52"
+sha256 = "5ef84f23087a1d45f67dbdff77c679e39e851238bda8bfe4e49c7258d7102245"
+approval = "approved by Senior Management"
+review = "0bceae49c194d6e68f1a88b370064fbfbc142edb9b22c8cffca6496c8c319f31"
+contracts = [
+  [7, 25, 32, "G60-185", "Servocraft Ltd.", "$1,180,000.00", "Inglis Building computer room air conditioning upgrades"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2009/October-29/Reports/Summary_of_Authorize.pdf?rev=1b4511b089b6441883b3d98643ee9b52&hash=6C5341F450B657FD308A377D63E169C5"
+sha256 = "24f3078bf5a3952bfd5cc0b87e9fadab3a42c6749514d91359dc5af6f799c9b0"
+approval = "approved by the Chief General Manager"
+review = "32cf6902f5cba2d3a220bcde5ec5840e1a2c09ade81709d258be41d359047103"
+contracts = [
+  [4, 24, 27, "G60-167", "T.A.C. Controls & Automation", "$1,239,000.00", "Gas detection system at Malvern, Arrow and Lakeshore"],
+  [4, 36, 40, "G60-194A", "Cosar General Contracting", "$2,500,000.00", "Miscellaneous construction services on a work assignment basis"],
+  [5, 7, 11, "G60-194B", "The State Group", "$2,500,000.00", "Miscellaneous construction services on a work assignment basis"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2009/April-3/Reports/Summary_of_Authorize.pdf?rev=aa8505490b1f492682a6b981b5d90ba1&hash=E183E75F2343D7F0AA26B43D12BDDE17"
+sha256 = "df9e9fdee8134fef6ae38fd3e241207f2ac4078f3bee91c5eb5a7111c1a21993"
+approval = "approved by the Chief General Manager"
+review = "c0df11df202a61cfed9e5820eaf7c4b41650a518d9f1a684923f82d41633937a"
+orders = [
+  [2, 9, 12, "PM1325000", "International Power Systems Inc.", "$1,227,000.00", "Webasto passenger heating parts for buses"],
+  [2, 15, 18, "PM1326000", "CBM N.A. Inc.", "$2,519,000.00", "Webasto passenger heating parts for buses"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2008/December-17/Reports/Summary_of_Authorize.pdf?rev=4fed7429ca324746bdd1b0f479c2f86d&hash=23F0E86EDAE38584D64A8D32F90465D1"
+sha256 = "0ea6fa4cc08c8f33b0a6776d3649ca7372be23a0de27e5c9726b3ea714a810c5"
+approval = "approved by the Chief General Manager"
+review = "42b72e3c62d206c40f72025d095fd1a39cf090243d016bce07f2354e4a6e0307"
+orders = [
+  [2, 14, 16, "PB0307700", "Porta-Flex Manufacturing", "$326,796.00", "240 escalator step assemblies"],
+  [2, 19, 21, "PC0053693", "Tait Radio Communications", "$356,726.31", "50 repeaters for CIS radio base stations"],
+  [2, 25, 28, "PC0053517", "Alstom Signalling Inc.", "$436,325.86", "Maintenance of Central Office Signalling software"],
+  [2, 30, 35, "PC0053605", "Westin Harbour Castle Hotel", "$200,000.00", "Catering for two safety dinners"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2008/September-18/Reports/Summary_of_Authorize.pdf?rev=41a1ab029c534982ab8fc56de687449f&hash=E2D1E75842D08DAA910B19763EC15865"
+sha256 = "fc83c1111232692946cb9baff66c16725b3ac2ec33627c70889983540e561da8"
+approval = "approved by the Chief General Manager"
+review = "b6a275e5b3c32d5815a5c85b05772bacaa594162b837d88c82393242ed711900"
+orders = [
+  [2, 34, 37, "PM1239000", "W.C. Environmental", "$337,000.00", "Vehicle cleaners"],
+  [2, 38, 41, "PM1240000", "Johnson Diversey Canada Inc.", "$300,000.00", "Vehicle cleaners"],
+  [3, 6, 7, "PB0307100", "Holdsworth North America, Inc.", "$294,875.16", "Vandal-resistant fabric upholstery"],
+  [3, 9, 13, "PC0053041", "Pizza Pizza", "$375,000.00", "United Way fundraising campaign"],
+  [3, 15, 17, "PC0053169", "Richards-Wilcox Door Systems Ltd.", "$390,000.00", "Overhead door maintenance and repair parts"],
+  [3, 19, 24, "PC0053029", "Viking Engine & Tool Co. Ltd.", "$410,000.00", "Mechanical components for signalling systems"],
+  [3, 26, 27, "P32PY08774", "Hewlett Material Handling", "$358,768.22", "Turret lift truck for Duncan Warehouse"],
+  [3, 30, 32, "T31PJ08756", "Eaton Yale", "$353,832.84", "Power breakers for Royal York, Kipling, Old Mill and Islington"],
+  [4, 15, 20, "T31PZ08761", "T&T Diesel Power Limited", "$202,864.38", "Three diesel auxiliary power units for subway workcars"],
+  [4, 25, 26, "T11PN07885", "GRCE Construction Ltd.", "$353,832.84", "Donlands Station bus loop pavement reconstruction"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2007/May-8/Other/Summary_Of_Authorize.pdf?rev=10a120d11bbf42158088656aaf027846&hash=F3E7B0E816D6DEEEC09995221B35A5FE"
+sha256 = "643eef437f33f2dc6529ff5768e7377fd7951b742e1efdbc4c0423707b20123c"
+approval = "approved by the Interim Chief General Manager"
+review = "36d49c7bc3945435dc5d96ed3d14ce15892c5dacb54ea6368fa1830745be7fe6"
+orders = [
+  [2, 4, 6, "PB0299200", "Harper Power Products Inc.", "$169,632.00", "80 cylinder heads for Orion buses"],
+  [2, 9, 12, "PB0299300", "Metro Transmission Ltd.", "$114,000.00", "80 rebuilt transmissions for Wheel-Trans buses"],
+  [2, 15, 18, "PB0299500", "Automotive Undercar Products", "$135,660.00", "700 rebuilt chambers for Wheel-Trans buses"],
+  [2, 21, 24, "PB0299100", "W.C. Environmental", "$105,284.84", "Engine cleaner and degreaser"],
+  [2, 27, 30, "PM00928000", "Griffin Chemical Co., LLC", "$101,000.00", "Wipe Away Cleaner"],
+  [3, 4, 8, "PM00947000", "Niagara Track and Casting Limited", "$200,000.00", "Surface track drains"],
+  [3, 12, 15, "PM00946000", "Daimlerchrysler Comm. Buses North America", "$137,000.00", "Silicone hose parts for buses"],
+  [3, 18, 21, "PM0920000", "Barber Glass Industries Inc.", "$185,000.00", "Subway and SRT glass"],
+  [3, 23, 24, "PC0049803", "Enterprise Group", "$194,700.00", "Computer stock tab paper"],
+  [3, 27, 31, "PC0049642", "Toronto Police Credit Union", "$116,600.00", "Paid duty traffic control at Finch Station"],
+  [4, 3, 5, "PC0049808", "Novax Industries Corporation", "$137,763.30", "King Street signal priority demonstration"],
+  [4, 8, 10, "PC0049779", "Futuretek-Bathurst Tool Inc.", "$145,000.00", "Prototype machine shop parts for streetcars"],
+  [4, 13, 16, "PC0049768", "Mikon Graphic Technology", "$160,000.00", "Sign printer ribbons"],
+  [4, 19, 22, "PC0049770", "ND Graphic Products Limited", "$130,000.00", "Thermal resin printer foils"],
+  [4, 26, 29, "C31PK07708", "State Group Ltd.", "$156,552.00", "Downsview Substation bus ducts"],
+  [5, 7, 10, "PP0179967", "Ferraz Shawmut Canada Inc.", "$174,784.80", "DC fuse cutouts and contactor for train stop heaters"],
+  [5, 13, 17, "C32PX07716", "Drakar Engineering Limited", "$199,329.46", "Bucket truck"],
+  [5, 24, 27, "C11PC07700", "Giffels Associates", "$185,000.00", "Industrial facility feasibility study and needs analysis"],
+  [6, 15, 20, "C11PI06919", "Environmental Artworks Inc.", "$100,000.00", "Art consultant for multiple facilities"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2005/August-31/Other/Summary_Of_Authorize.pdf?rev=7c017c77a49f4c198aa15584bfe07ec4&hash=EE6D3C60F7C92571985A253F715A382C"
+sha256 = "70087404515921225b06ae87ee6d61bdac651b6cb046438bf5d250db7e6c5264"
+approval = "approved by Senior Management"
+review = "dab2112cb319796f5ace871f13f58159484b61a7459252bfa488419ab169c984"
+# The published page clips the value column. Retain the printed order as an alias.
+order_numbers = { "G35-23" = "C11PF05706", "X85-4" = "C11PK05760" }
+contracts = [
+  [3, 39, 40, "G35-23", "Bomben Plumbing & Heating Ltd.", "", "Subway pumps at Union and St. George stations"],
+  [3, 43, 50, "X85-4", "M. Naqvi and Associates Inc.", "", "Mount Dennis bus garage pre-start safety review"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2005/January-12/Other/Summary_Of_Authorize.pdf?rev=e1c7874e01fb4e7e8fcd5f4201f97d97&hash=092B7A9C3F8479D92B3C1709BF19F37F"
+sha256 = "aad9f3b2c3518aae859b6fa95caf8ac43a7f525cc144e6e91dcdbce9434d0d0c"
+approval = "approved by Senior Management"
+review = "7c6beb7a0f3ba591d1cc6f265d1d7b5ffb17a2ae4f417ef3665f1ce9bf579635"
+orders = [
+  [2, 4, 7, "PC0043294", "Mercer Human Resource Consulting Ltd.", "$107,500.00", "Actuarial services for 2005"],
+  [2, 24, 27, "PC0043306", "Spec-Sec Inc.", "$147,512.30", "Prince Edward Viaduct west pit inspection platform materials"],
+  [2, 29, 32, "PC0043204", "Davies Auto Electric Ltd.", "$190,000.00", "Jobber parts for non-revenue vehicles"],
+  [2, 34, 35, "PC0043341", "ABB Inc.", "$147,200.00", "DC circuit breaker retrofit kits"],
+  [3, 4, 7, "PC0043237", "The Braegen Group", "$144,455.59", "Industrial computers for the communications and information system"],
+  [3, 27, 29, "PC0043340", "Alcast Technologies Ltd.", "$192,855.00", "Escalator floor plates"],
+  [3, 31, 34, "PC0043240", "Modern Track Machinery", "$124,579.50", "Rental of two rail threaders"],
+  [4, 4, 6, "C31PK04866", "Arva Industries Inc.", "$113,024.00", "Flatcar for the subway tunnel liner project"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2004/September-22/Other/Summary_Of_Authorize.pdf?rev=6a94e3e5ac0342cdbac12e3f9af11b04&hash=378F8E29B897058AE951F92F6AEDEB0B"
+sha256 = "54694e647f00c1698904a8e3ee294365626adf92d917f0969aa425c7d5dbc098"
+approval = "approved by Senior Management"
+review = "747ffc70d004987815373910b207a6fc8ded419d26d9ddba60074193d9d24135"
+orders = [
+  [2, 5, 6, "PB0284200", "Fulton Engineered Specialities Inc.", "$135,976.00", "160 CLRV auxiliary air tanks"],
+  [2, 10, 13, "PB0284300", "Bombardier Inc. TEG", "$181,318.20", "120 CLRV track brake assembly frames"],
+  [2, 18, 19, "PP0151843", "Orx", "$178,861.80", "78 ALRV axles"],
+  [2, 22, 25, "PP0151213", "Harper Detroit Diesel", "$103,500.00", "50 bus engine cylinder heads"],
+  [2, 29, 32, "PP0152319", "Polycorp", "$179,326.40", "Rail enclosure for surface track rehabilitation"],
+  [2, 35, 39, "PP0152586", "Novax Industries Corp.", "$133,331.00", "220 traffic signal priority transponders"],
+  [2, 43, 46, "PC0042078", "SSA Global Technologies Inc.", "$189,225.60", "Maintenance of CAS mainframe software"],
+  [3, 8, 14, "PC0042302", "Atlus Realty Management Corporation", "$100,000.00", "Property tax assessment appeals"],
+  [3, 19, 24, "PC0042311", "CareerEdge Organization", "$175,000.00", "Youth internship program"],
+  [3, 37, 41, "PC0041997", "W.S. Bell Cartage", "$140,000.00", "Low boy trailers for streetcar track rehabilitation"],
+  [4, 7, 12, "PC0042466", "Magnum Protective Services", "$161,730.07", "Security at remote sites"],
+  [4, 22, 25, "PC0042221", "600 Group Equipment Ltd.", "$106,732.65", "Lathe for Harvey Shops"],
+  [4, 32, 36, "PC0042082", "Portec, Rail Products Ltd.", "$113,792.50", "Ten lubricator units"],
+  [4, 44, 48, "PC0042045", "Technical Standards & Safety Authority", "$100,000.00", "Elevating device licensing and inspection"],
+  [5, 4, 9, "PC0042099", "Otis Canada Inc.", "$198,000.00", "Maintenance of two McBrien Building elevators"],
+  [5, 13, 17, "PC0042252", "Canadian Refrigeration Supply Co.", "$150,000.00", "HVAC parts"],
+  [5, 22, 26, "PC0042174", "Specton Construction Chemicals Ltd.", "$112,987.30", "Three chemical grout pumps"],
+  [5, 32, 36, "PC0042140", "Ferraz Shawmut Canada Inc.", "$188,528.70", "Three off-load isolation switch stands"],
+  [5, 39, 44, "PC0042139", "Trak-Com Wireless Inc.", "$180,000.00", "Subway radio system service, repair and parts"],
+  [6, 7, 12, "C32PY04799", "Design Space Trailers Inc.", "$117,606.75", "Three crew trailers"],
+]
+
+[[reports]]
+url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2004/July-14/Other/Summary_Of_Authorize.pdf?rev=ec0b04aa44464f5e92b5bdadb93cd6b3&hash=C02876AB088113073F7C49CB044A3FBB"
+sha256 = "b6ad08205b8ad6811de2c3744516ba3408646ad2bbea78612008325b71e435e0"
+approval = "approved by Senior Management"
+review = "651ea1546771cb69c91a1e06a252b0c20e589512a1abb1486fb2ae697b89bd04"
+orders = [
+  [2, 4, 10, "PC41923", "1077096 Ontario Ltd.", "$130,000.00", "Mechanical and electrical parts for Goldstar escalators"],
+  [2, 14, 19, "PP150421", "Robertson Electric Wholesale", "$194,628.30", "6,000 metres of 1000 MCM cable"],
+  [2, 24, 32, "PC41774", "Computer Associates Canada", "$111,885.80", "Ingres and Openroad maintenance renewal"],
+  [2, 39, 43, "PC41844", "Pat’s Driveline", "$118,000.00", "Rebuilding subway vehicle driveshafts"],
+  [3, 4, 9, "PC41834", "Dell Computer Operation", "$139,750.30", "Dell 360 CADD workstations"],
+  [3, 13, 17, "C11P104719", "The Employment Solution (T.E.S. Contract Services Inc.)", "$190,000.00", "Mechanical drafting services"],
+  [3, 20, 24, "C11P104752", "Acres International Ltd.", "$110,000.00", "Subway pump replacement design services"],
+  [3, 27, 31, "C11PW04754", "McCormick Rankin", "$185,000.00", "Wilson Complex parking and drainage design services"],
+  [3, 34, 36, "C11PW04762", "Underground Services Ltd.", "$197,000.00", "Islington Station concourse repairs"],
+]

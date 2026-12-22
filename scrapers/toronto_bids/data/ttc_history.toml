@@ -1,0 +1,534 @@
+# TTC Commission minutes and corresponding staff reports. Paths are relative to the Board archive.
+# A missing reference means the held procurement uses the exact report URL. Pages refer to the minutes.
+
+["2008-02-27"]
+minutes = "2008/March-26/Minutes/MinutesFebruary27.pdf?rev=d8943afa1e6b4ef5b7652c1afad480b2"
+sha256 = "a8323451d55d7fc6268c20bdabe025483e47ab93f73f81281734a46762ae9481"
+
+[["2008-02-27".items]]
+reference = "D1-5"
+report = "2008/February-27/Other/Bay_Station_Cumberla.pdf"
+sha256 = "aa4a7fe7a304fadf48acbfe62dc682af64371d7721563f0e6e875ae05f34945b"
+pages = "11"
+awards = [["Aplus General Contractors Corp.", "$560,000.00"]]
+
+[["2008-02-27".items]]
+# Only the contract amount, excluding the $250,000 funding adjustment.
+reference = "E3-28"
+report = "2008/February-27/Other/Birchmount_Bus_Garag.pdf?rev=22c2ca85d1764edaa82480a4eafc7f45&hash=0A0DABE2957EAB930CB18D2455E7B0A7"
+sha256 = "7862c970aa3e60b9cda1ec7b960631f4bcc1f006cad1897472bceb875777f71f"
+pages = "4-5"
+awards = [["Yukon Construction Inc.", "$1,489,300.00"]]
+
+[["2008-02-27".items]]
+# Full approved ceiling. Initial releases on A85-70 and A85-69 are part of the respective ceilings.
+reference = "A85-70"
+report = "2008/February-27/Other/Project_Control_Serv1.pdf"
+sha256 = "abac5d522f551dbb7c772ad8bed39a61a6ab8812a7a35e67ffeda42285c4ed71"
+pages = "13"
+awards = [["Stantec Consulting Ltd.", "$30,000,000"]]
+
+[["2008-02-27".items]]
+reference = "A85-69"
+report = "2008/February-27/Other/Project_Management_S.pdf"
+sha256 = "6fa2aa5e63eb859970eb49b7237abfd16a467edf70ebf304e1c2a10d95d76583"
+pages = "13-14"
+awards = [["Spadina Link Project Managers (a joint venture of Hatch Mott MacDonald Ltd., Delcan Corporation and MMM Group Limited)", "$100,000,000"]]
+
+[["2008-02-27".items]]
+report = "2008/February-27/Other/Purchase_of_Bombardi.pdf"
+sha256 = "059d0190096a6cf17a20b477271ac756e8e643252ac3f560ce3aa6a1797093e6"
+pages = "5"
+awards = [["Bombardier Transportation Canada Inc.", "$7,716,000"]]
+
+[["2008-02-27".items]]
+reference = "A40-11"
+report = "2008/February-27/Other/Steeles_West_Station1.pdf"
+sha256 = "f90e52eb547417d748eca4085beaa8519fe8a1d45511a3890b855deaf2d1dfeb"
+pages = "13"
+awards = [["Dufferin Construction Company, a Business Unit of St. Lawrence Cement Inc.", "$1,595,000"]]
+
+[["2008-02-27".items]]
+# Preserve the four printed $2.5M limits. The $10M total is not a fifth award.
+reference = "G85-246"
+report = "2008/February-27/Other/Structural_Assessmen.pdf?rev=db77e8a3d0e44316bed5f0caccf90d65&hash=41211724A4052CA2E382CC8CC6A39B2D"
+sha256 = "e05a00090be3e346b5d0f704738d5dbf72820b4f1042c4d50ceb1d43d46140a9"
+pages = "5"
+awards = [
+    ["Delcan Corporation", "$2.5M"],
+    ["LEA Consulting Ltd.", "$2.5M"],
+    ["Morrison Hershfield Limited", "$2.5M"],
+    ["Totten Sims Hubicki Associates (1997) Limited", "$2.5M"],
+]
+
+["2008-04-23"]
+minutes = "2008/May-21/Minutes/MinutesApril2320.pdf?rev=2f829bdb9d984ddfb906de4eba93f8b7"
+sha256 = "b069ba051dc6be316d35424dd9b079534a23cc7d8275272111d8e29392c2ad00"
+
+[["2008-04-23".items]]
+reference = "G85-249"
+report = "2008/April-23/Procurement_Authorization_Contract_No_G85_249.pdf?rev=0b81d2b7242240779e26be3a6ad15bf4&hash=15909CB111F7844EBB207991AFBF5417"
+sha256 = "15f2f30bd2d66df9d7922d7f44a1118625b94b1845f93c374b71e61719583dfc"
+pages = "5"
+awards = [
+    ["Donevan Fleischmann Petrich Ltd.", "$600,000.00"],
+    ["MMM Geomatics Ontario Limited", "$600,000.00"],
+]
+
+[["2008-04-23".items]]
+reference = "G60-187"
+report = "2008/April-23/Procurement_Authorization_Underground_Storage_Tanks_Replacement.pdf?rev=653f95771f2b4cc2b80150d270159c88&hash=3F75BD14912DC54E5EAEE7FE7355D90B"
+sha256 = "f86c8f1b3e7983511a33e56d9f5940ef5451bf81c2deaa988d22ccf8c5ffbe6f"
+pages = "5"
+awards = [["The Cannington Group Inc.", "$4,466,417.80"]]
+
+[["2008-04-23".items]]
+reference = "T31PJ08713"
+report = "2008/April-23/Rental_Of_Pre_Fabricated_Site_Trailers_For_Davisville_Yard.pdf?rev=0b074886db504c3a81ae89dd1700fa6c&hash=510422A997618F67BC701919B9EE1191"
+sha256 = "55078fe9ac51322e62ae194b3315e4bab3909906c13c665fd2630acb22f272e1"
+pages = "5"
+awards = [["NRB Inc.", "$350,220.00"]]
+
+["2008-06-18"]
+minutes = "2008/July-10/Minutes/MinutesJune18200.pdf?rev=07d9ec80c4f64d46b26ea14d638d06f9"
+sha256 = "fb3ec6e91c3479495de884a25af2ab8ebd9a343dbe3378b6e21465969d5aca8f"
+
+[["2008-06-18".items]]
+reference = "W1-11"
+report = "2008/June-18/ProcurementAuthorizationHighParkStationFenceWallsReconstructionAndMasonryRepairsContractNoW111.pdf?rev=836a87601d7c4b0db2b562d02c81559a&hash=77F8E442C9A37E720FB90CEB79153473"
+sha256 = "2dbd3897552977eca760b427aac923abe8a14e2dc3acb359f213b5e4377a37de"
+pages = "6"
+awards = [["Phoenix Restoration Inc.", "$1,141,683.00"]]
+
+[["2008-06-18".items]]
+reference = "G60-150"
+report = "2008/June-18/ProcurementAuthorizationWindBarrierAndAdditionalHeatersForWilsonGarageAndArrowRoadGarage.pdf?rev=20b0bae9dc334c6b984188eff7645645&hash=36AA104A89E34770E1D6D0265279C237"
+sha256 = "52c7c39255f6d3b267131330da809f748e44ac58a66ca8ee99d85fd930f19989"
+pages = "5"
+awards = [["Varcon Construction Corporation", "$1,096,415.25"]]
+
+["2008-07-10"]
+minutes = "2008/August-27/Minutes/MinutesJuly1008.pdf?rev=03ee1b8a6a054359af5eb5d0210d3ea6"
+sha256 = "b9f6c17fa720e7f4c1430565751ec71d4a19e0431882903bc38bd551aa145b2c"
+
+[["2008-07-10".items]]
+reference = "A1-3"
+report = "2008/July-10/ProcurementAuthorizationStGeorgeStationBedfordEntranceBusLoopStructuralAndPavementRehabilitationCont.pdf?rev=d05464f6ead345639403d4c21328b139&hash=D6D81557F2BB1D5D758D692A8AB9AE19"
+sha256 = "234b5b1cdd3229f59ee6442e223b69aacfaa2ea070161b0a13b12564cc9d3f71"
+pages = "6"
+awards = [["Duron Ontario Ltd.", "$874,500.00"]]
+
+[["2008-07-10".items]]
+reference = "Y5-1"
+report = "2008/July-10/ProcurementAuthorizationYorkMillsStationBusTransferFacilityStructuralRepairsContractNoY51.pdf?rev=f4f85ab0f29b4fb8b584af57a25aca15&hash=45E761F83BD0B5A81E6359ED3F7331FF"
+sha256 = "a4a9a57187b1aca3391657507e11a6899cd27d464182e773e5291fcd33ebe03c"
+pages = "6"
+awards = [["Structural Contracting Ltd.", "$658,000.00"]]
+
+[["2008-07-10".items]]
+reference = "M1-85"
+report = "2008/July-10/Procurement_Authorization_Duncan_Building_2ND_Floor_M_and_P_Office_Renovation_Contract_M1_85.pdf?rev=db760cdd2aa1406bb255347093148055&hash=FD4F0E0791A78D55D5BBD2D0094A292A"
+sha256 = "90c917a581492c83b635ffbc20d972682170bf00204f10e758edb88f4c4d9ed3"
+pages = "6"
+awards = [["Coreplan Construction Inc.", "$ 567,000.00"]]
+
+[["2008-07-10".items]]
+reference = "M1-67"
+report = "2008/July-10/Procurement_Authorization_Duncan_Shops_Non_Revenue_Vehicle_Repair_Bay_Hoist_Upgrades_Contract_M1_67.pdf?rev=7a07fb0b832d4604a9f79c01d4fdc68c&hash=467A7ECE138233B09EA94873CC4DB3B8"
+sha256 = "94d4fcd5240eabbce1ec5fc87767aa32e11a6e99a5897f3cd1db886d7c1b815a"
+pages = "5"
+awards = [["Grenwitch General Contracting Inc.", "$1,697,850.00"]]
+
+[["2008-07-10".items]]
+report = "2008/July-10/Procurement_Authorization_Rental_Of_Various_Cranes.pdf"
+sha256 = "b5b0e70ebaa682d747ad42eb28795272f4104178d12fa886e60f29ee82baf498"
+pages = "7"
+awards = [["Heavy Lifting Crane Services Ltd.", "$2,000,000"]]
+
+["2008-08-27"]
+minutes = "2008/September-18/Minutes/MinutesAugust272.pdf?rev=e9d92f72ce694c7da2bcd3abf32af376"
+sha256 = "045db5214b02259fa04f03f8ffb640926ced902a9a22c9166bf0df0ea52d5bf9"
+
+[["2008-08-27".items]]
+report = "2008/August-27/Procurement_Authorization_Rental_Of_Delineators_Signs_And_Crowd_Control_Barricades.pdf?rev=d790f1f6c1884779b295a1a10f14878c&hash=6E529B258739AD56807201E4B034F6CA"
+sha256 = "cd9d20b635d9edcfb0e63a3fc71c44324b73e2fe1bb3a678f21988eac4a64367"
+pages = "6"
+awards = [["Owl-Lite Rentals & Sales", "$1,000,000"]]
+
+[["2008-08-27".items]]
+reference = "S5-44"
+report = "2008/August-27/Procurement_Authorization_St_Clair_Station_Structural_Paving_Rehabilitation_Contract_No_S5_44.pdf?rev=53d85c7d8df54ddcbf5baa16f0863866&hash=41BE187943491ADDA31A41A2FA67F7B5"
+sha256 = "b4a6c541a36e232bb20404335581c853f6f4648524c8e2ae16ff31ca0683c28f"
+pages = "7"
+awards = [["Bridgecon Construction Ltd.", "$649,759.25"]]
+
+["2008-09-18"]
+minutes = "2008/October-23/Minutes/Minutes_September_18.pdf?rev=87eb936138424e3fb41984785971bced"
+sha256 = "6c8eb935cde4f502fd97bf7888376b288989d629aad91596f0e92c2f38501fb1"
+
+[["2008-09-18".items]]
+reference = "G60-171"
+report = "2008/September-18/Reports/Easier_Access_Phase_.pdf?rev=d527a554907f4b638d5abf8e8b81b2a7&hash=E7D549B8FC5AB13CD4028C88698879BF"
+sha256 = "8d3df27f29467fd9af67dc7e2beecd69a201eb997e127eb752e734c5d0e29b8a"
+pages = "9"
+awards = [["Struct-Con Construction Ltd.", "$2,100,000.00"]]
+
+[["2008-09-18".items]]
+reference = "E2-9"
+report = "2008/September-18/Reports/Victoria_Park_Bus_Te.pdf"
+sha256 = "249b51ea32632e1ba87cafaa528e3ace689a94231095138d85c970756aa585b1"
+pages = "9"
+awards = [["EllisDon Corporation", "$37,601,400.00"]]
+
+[["2008-09-18".items]]
+report = "2008/September-18/Supplementary_Reports/Supply_of_Waste_Rece.pdf"
+sha256 = "a37dfda20823089264795b979363f9e559b4c6e0b9d00e59f180bf60dbb68185"
+pages = "13"
+awards = [["Custom Components", "$210,887.38"]]
+
+["2008-10-23"]
+minutes = "2008/November-26/Minutes/MinutesOctober23.pdf?rev=1f50d0d9a82c434c8d3060d03ee2c51a"
+sha256 = "b9669443ffb96b4948af6d3ec9582fd2c3d7657f8c454ee24306906fde477d30"
+
+[["2008-10-23".items]]
+reference = "G85-254 / PROPOSAL NO. P11PI08795"
+report = "2008/October-23/Reports/Contract_G85-254_Tec.pdf"
+sha256 = "9e6457593ac28882c68ba9edd7660cfd016aa5e4158a51d3172dc8c3c43e8050"
+pages = "4"
+awards = [
+    ["The Employment Solution (T.E.S.)", "$700,000"],
+    ["ATS Reliance Technical Group", "$700,000"],
+]
+
+[["2008-10-23".items]]
+reference = "S5-41"
+report = "2008/October-23/Reports/Davisville_Carhouse_.pdf?rev=fb19fadd8bcf430db8d1a3b0bbe20393&hash=33D51E35CE31008FF0D5862A3DB46FC8"
+sha256 = "87d50dae90cf79e171321df928b4d535b4864a8123b46f8b75c1a2f90d18a7ae"
+pages = "4-5"
+awards = [["G. C. Romano Sons (Toronto) Limited", "$670,000.00"]]
+
+[["2008-10-23".items]]
+report = "2008/October-23/Reports/Supply_of_Various_El.pdf"
+sha256 = "893b4b5004451e45acffe5ccc8c9bac931590d0b15a8149eb725bd6c78e68549"
+pages = "5"
+awards = [
+    ["CEA Telecom Incorporated", "$680,000"],
+    ["Newark", "$558,000"],
+    ["Electro Sonic Incorporated", "$395,000"],
+    ["Wesco Distribution Canada LP", "$192,000"],
+    ["Richardson Electronics Canada Limited", "$45,000"],
+    ["Anixter Canada Incorporated", "$13,000"],
+]
+
+[["2008-10-23".items]]
+reference = "A85-77"
+report = "2008/October-23/Supplementary_Reports/Principal_Geo-Engine.pdf"
+sha256 = "f9186633ce2bbbe380713ec9f61088344cee639db95fdb4e4f17fd6d3aa8c633"
+pages = "11"
+awards = [["Golder Associates Ltd.", "$8,000,000.00"]]
+
+[["2008-10-23".items]]
+# Six station assignments with separate team allocations.
+reference = "A85-75"
+report = "2008/October-23/Supplementary_Reports/Subway_Station_Desig.pdf"
+sha256 = "d6614fa95f6ee866e8ff60812306075943b2d6034d176b2a6fa8af24eb1e221f"
+pages = "10-11"
+awards = [
+    ["The Spadina Group Associates (Team A)", "$15,000,000"],
+    ["The Spadina Group Associates (Team B)", "$12,000,000"],
+    ["Arup Canada Inc. (Team A)", "$12,000,000"],
+    ["Earth Tech Canada Inc. (Team A)", "$12,000,000"],
+    ["Arup Canada Inc. (Team B)", "$11,000,000"],
+    ["Earth Tech Canada Inc. (Team B)", "$8,000,000"],
+]
+
+["2008-11-26"]
+minutes = "2008/December-17/Minutes/1903M-November_26-08.pdf?rev=949035487856477f90b24074ecec7f82"
+sha256 = "13f14600eb7a1b8fe913c6b4af85b3893dc8a43aefdca6e280de2298ff544f4c"
+
+[["2008-11-26".items]]
+# Two explicit allocations of the single $38M ceiling.
+report = "2008/November-26/Reports/Award_of_Contracts_f.pdf"
+sha256 = "16ee78c0b120ec9ed571bd3118673e736307a2d80c56346952924a2f02652b3d"
+pages = "7-8"
+awards = [
+    ["Associated Toronto Taxi-Cab Co-Operative Limited", "$19,000,000.00"],
+    ["Beck Taxi Limited", "$19,000,000.00"],
+]
+
+[["2008-11-26".items]]
+reference = "A85-80"
+report = "2008/November-26/Reports/Consultant_Design_Se1.pdf"
+sha256 = "1e0201dc32ef00218c5c21f940dc30d7b736ddc17512c3fee067f48e38a88a4d"
+pages = "5"
+awards = [["Hatch Mott MacDonald Ltd.", "$12,000,000"]]
+
+[["2008-11-26".items]]
+reference = "P31PJ08813"
+report = "2008/November-26/Reports/Maintenance_of_AC_Po.pdf"
+sha256 = "8db55a6518334eb77a551cac5a86191fcfed1b9346fc5e142468ce6eb09b368a"
+pages = "6"
+awards = [["Black & McDonald Limited", "$1,500,000.00"]]
+
+[["2008-11-26".items]]
+reference = "C1-36"
+report = "2008/November-26/Reports/Wilson_Complex_Train.pdf"
+sha256 = "10cf5d6467b929f9be2c420f05751fbf02185c0ac30b2862f84c2cd7cd847772"
+pages = "5"
+awards = [["Struct-Con Construction Ltd.", "$5,600,000.00"]]
+
+[["2008-11-26".items]]
+# The three supplier limits sum to $375M.
+reference = "TC85-3"
+report = "2008/November-26/Supplementary_Reports/Transit_City_Light_R.pdf?rev=2ad968f64e96430a9213b6d85fb9c58a&hash=E5DD35655EF1DD8CC1287AD1DAE899D9"
+sha256 = "ec996c40d5208bb2df749781be72c5806603a26071c4905c70efcb67293664eb"
+pages = "13"
+awards = [
+    ["Transit City Partners (A joint venture of AECOM Ltd., Parsons Brinckerhoff and Giffels Associates Ltd./IBI Group)", "$125,000,000.00"],
+    ["4Transit (A joint venture of Delcan Corporation, Hatch Mott MacDonald Ltd., MMM Group Limited and McCormick Rankin Corporation)", "$125,000,000.00"],
+    ["STV Incorporated", "$125,000,000.00"],
+]
+
+["2008-12-17"]
+minutes = "2009/January-21/Minutes/MinutesDecember17.pdf?rev=7984e91ea4bd4d9fab062df536ac3c45"
+sha256 = "b273f7d39ff95a474822f57dd1b98bbdfd1de58ad3ca44962bb851feac19ac9c"
+
+[["2008-12-17".items]]
+reference = "A85-81"
+report = "2008/December-17/Reports/Fire_Ventilation_Con.pdf"
+sha256 = "bd82a4a78f1946beacb19a40c6f98cf90cb3f62a7f154a443e470d6998e021e1"
+pages = "5"
+awards = [["Earth Tech Canada Inc., doing business as AECOM (Earth Tech)", "$3,000,000"]]
+
+[["2008-12-17".items]]
+report = "2008/December-17/Reports/Supply_of_Various_Ad.pdf"
+sha256 = "5f472de3b6d4c380cbb4ad9b8f1ff2d85293b40d89c1622529b80ec13b125e58"
+pages = "6"
+awards = [
+    ["Reliable Bearing Co. Ltd", "$680,000"],
+    ["Hansler Smith Limited", "$300,000"],
+    ["Motion Industries Canada", "$92,000"],
+    ["Wolseley Industrial Products Group", "$85,000"],
+    ["Charles Jones Industrial", "$23,000"],
+    ["Electro Sonic", "$10,000"],
+    ["Davies Auto Electric Ltd", "$3,500"],
+    ["S.B Simpson Group Inc.", "$2,500"],
+]
+
+[["2008-12-17".items]]
+# One supplier total includes both department allocations.
+report = "2008/December-17/Supplementary_Reports/Consultant-Services.pdf?rev=bf70c887ab3043b692771df3e020d056&hash=D5950C7AAF3E0DBFD1E444F99134F541"
+sha256 = "27a14b9fb94bc813a66706ee106b3a3eb9f9804c99b140474f3b01c02c846569"
+pages = "11-12"
+awards = [["Pinchin Environmental Ltd.", "$630,000"]]
+
+["2009-01-21"]
+minutes = "2009/February-18/Minutes/1905M-January_21-09.pdf?rev=322d887a92864868bc3b60c06fd0d3d3"
+sha256 = "989bc08c8a88ad16711736bd1f27320c5658e27111325152c3dea2ce1a4004d5"
+
+[["2009-01-21".items]]
+reference = "TC85-5"
+report = "2009/January-21/Supplementary_Reports/TransitCityLight_R.pdf"
+sha256 = "b9011ed7497fef55c57689176caf595b58e876ae993637dd4a19cbe1e3afbd0e"
+pages = "10"
+awards = [["P B Americas, Inc.", "$46 million"]]
+
+["2009-04-03"]
+minutes = "2009/April-27/Minutes/1907M-April_3-09.pdf?rev=c90e0970c7be4888b52c52e0f3812a28"
+sha256 = "f3ab9b49a4755484e500acaecea57bea34f27f12a83360bde93806da6b8047e1"
+
+[["2009-04-03".items]]
+reference = "F7-25"
+report = "2009/April-3/Reports/Kipling_Station_East.pdf"
+sha256 = "ca7659d401e2ba58e6aa5421ca3ff3a5878f0bcabc806e6744ecb7fd8953a7df"
+pages = "4-5"
+awards = [["Bondfield Construction Company Limited", "$8,708,750.00"]]
+
+["2010-02-17"]
+minutes = "2010/March-24/Minutes/1917M_Feb_17_2010.pdf?rev=935b8f318a274638bcf625c118bae03d"
+sha256 = "b713fa139395c0cb5b7d4a6be7e310b0a23c298857bdff3985fd6afbc7a29ddd"
+
+[["2010-02-17".items]]
+# Only elevator E2. The additional E1 option remained conditional on property issues.
+reference = "U45-3"
+report = "2010/February-17/Reports/Contract_U45_3_Easie.pdf?rev=9c20fc7efb6c4c79bf105f447520e84e&hash=C159167D3818CEDC1E0EC9C83EB8BE83"
+sha256 = "8df80b3ae3d29baccaf59d0e23e99f775a91429a7bba97defc03c65ff0f93f78"
+pages = "10"
+awards = [["J.J. McGuire General Contractors Inc.", "$3,290,700.00"]]
+
+[["2010-02-17".items]]
+reference = "TC85-20"
+report = "2010/February-17/Reports/PA_Geotechnica_Geo_E.pdf?rev=b22885ce05e54f308657c23ff4a639b7&hash=05F43817E4CDE4019F79F8DCB62D8F0C"
+sha256 = "00f96253ec50bb7ad1dcea9f839f3c6169b059024293461427b7edf2dbb600d4"
+pages = "9"
+awards = [
+    ["Coffey Geotechnics", "$15,000,000.00"],
+    ["SPL Consultants Limited", "$15,000,000.00"],
+    ["AMEC Earth Environmental (A Division of AMEC Americas Limited)", "$ 6,000,000.00"],
+]
+
+["2010-03-24"]
+minutes = "2010/May-6/Minutes/1918M_Mar_24_2010.pdf?rev=74c11da011564baca837e79bd7433232"
+sha256 = "921d9bbf18560320b1b08fd6a66643982364cd77f22f962ff367435104ef89be"
+
+[["2010-03-24".items]]
+report = "2010/March-24/Reports/PA_Supply_of_Steel_C.pdf"
+sha256 = "4f97e83f615b24838c0d2d4d15eb8670fce4c00276d92c79821f73290db8c29d"
+pages = "5"
+awards = [["Ronsco Incorporated", "$5,400,000"]]
+
+["2010-05-06"]
+minutes = "2010/June-2/Minutes/1919M-May_6-2010.pdf?rev=6e96cc28b9704cf8b064afc98850b6af"
+sha256 = "e2b40a4e8c5fbd2797dbf20c20eedf1507bb5d6dcc2625a3272ccfcbbe57221b"
+
+[["2010-05-06".items]]
+reference = "TC85-23"
+report = "2010/May-6/Reports/Procurement_Authoriz.pdf?rev=8d383763560f412da2e414bce06b9fce&hash=D4D989ADF084924DC806DD626218EEDC"
+sha256 = "5f2c9ffcd7dbf9d69e4147dc2bc72c3247cb2ad99b7eb68dd21894a30c00adcb"
+pages = "8"
+awards = [["Hatch Mott MacDonald Ltd.", "$10,000,000.00"]]
+
+["2010-06-02"]
+minutes = "2010/July-14/Minutes/1920M-June_2-2010.pdf?rev=2e1d35dde82b4d4aba609f7a089c08b0"
+sha256 = "569da160335565ffe160b33d6e690d1499a897bb8d470de407ed9a7fbfa935b6"
+
+[["2010-06-02".items]]
+reference = "ECLM6-1"
+report = "2010/June-2/Reports/_Procurement_Authori.pdf"
+sha256 = "0f82d476d80bfa8a6631e06a3682c68f501440b8df7681d7c0dcaede5f62d08f"
+pages = "8"
+awards = [["Lovat Inc.", "$53,853,912.90"]]
+
+["2010-07-14"]
+minutes = "2010/August-23/Minutes/1921M_July_14_2010.pdf?rev=b40582bc916b47e0973f6125a7bfaecc"
+sha256 = "b53b9f94c2a9c7fc438e51f6498600ba2fe0c02ea7cc42ed3d15d2693c87ede3"
+
+[["2010-07-14".items]]
+reference = "TC85-25"
+report = "2010/July-14/Reports/Procurement_Authoriz.pdf?rev=9c6b722e5ea44ce6af1c12dbde6265ee&hash=A7C840FF6ED33991A914B37421121F28"
+sha256 = "27b7d0c7223e4d7093d52e7884b036ed553e453d51134de10164f4af6909c33b"
+pages = "8"
+awards = [["URS/Parsons, a Joint Venture (URS JV)", "$85,000,000"]]
+
+[["2010-07-14".items]]
+reference = "SH35-4"
+report = "2010/July-14/Supplementary_Reports/Procurement_Authoriz.pdf?rev=b0de3ed43f5a475daebd3c2757192d7b&hash=4E1B02A5204D2FD37BE6D4704207AE1F"
+sha256 = "122777f6fdcbc17b7a9d890afa014be8250cc5fbce00cb96604365e03c89145a"
+pages = "17"
+awards = [["Dufferin Construction Company, A Division of Holcim (Canada) Inc.", "$28,673,126.61"]]
+
+["2011-04-06"]
+minutes = "2011/May-11/Minutes/1934M-April_6-2011.pdf?rev=bc0da77ba6ef491081b7e5308b28e0bf"
+sha256 = "6b1e927d6454b43417f2607062a009bc7ab070af65e74b0e4e35203a61000abd"
+
+[["2011-04-06".items]]
+reference = "A65-31"
+report = "2011/April-6/Reports/TYSSE_Supply_of_Prec.pdf?rev=d4a5fef5315546418f877ff4e7cb27f1&hash=42CE958BF403E746996538C0306A185D"
+sha256 = "63dbe6af42fc3b086c7a95f32f98381e9493b82d8894a87c9de0ca08c404276c"
+pages = "5"
+awards = [["Munro Concrete Products Ltd.", "$20,457,834.00"]]
+
+["2012-09-27"]
+minutes = "2012/October-24/Minutes/Minutes_-_September_.pdf?rev=231274f65778465bb171254c08aaf873"
+sha256 = "0456158061d629bb2358bf6f7dddafd8d357245abd780c915a583770d1018a51"
+
+[["2012-09-27".items]]
+# The January 2013 update confirms the two awards. Exclude the $15.9M allowance for six more garages.
+reference = "P32PZ11836"
+report = "2012/September-27/Reports/Procurement_Authoriz.PDF?rev=6a37dcdf0e1d4436aed5d947a492fecb&hash=CE5B0D80AA1E66EB9548A035D693EE57"
+sha256 = "13ae6e542854032f3c8d31cf295eb79e94ce10086df92cd473726cc1c55b73c8"
+pages = "6-7"
+awards = [["Hallcon Corporation", "$4,000,000"], ["Topnotch Building Maintenance Ltd.", "$3,250,000"]]
+
+["2012-10-24"]
+minutes = "2012/November-21/Minutes/Minutes_-_October_24.pdf?rev=286667d15bfe4e37aff1dc081fcab2ca"
+sha256 = "2e2db617c1ead5e1af303ace18f591fb6b828a376996542f8355800a2628f740"
+
+[["2012-10-24".items]]
+reference = "A75-21"
+report = "2012/October-24/Reports/Procurement_Authoriz1.pdf?rev=6837c647a61d4285a5d4b60ab3b5f561&hash=DE8D85BFDDE6B1372989CE0EEBC4E2AB"
+sha256 = "eca04871d10541c144596107b35b42ae56cdf15eec392c10d5fa360a98b902bd"
+pages = "6"
+awards = [["NEDCO, a Division of Rexel Canada Electrical", "$7,256,963.96"]]
+
+["2013-02-25"]
+minutes = "2013/February-25/Minutes/1955M-January_21__20.pdf?rev=8d05a72da5814945a9600a03fe23dcec"
+sha256 = "00de5122e57d85a44af10df1db912d58f47d88873e4d7d9af3521d80dd9cbaf8"
+
+[["2013-02-25".items]]
+reference = "P31CA12184"
+report = "2013/February-25/Reports/Procurement_Authoriz.pdf?rev=b3f2a4413b6e4d918bb38437d78a4807&hash=2BAE51C190E76E4584FC9DD00C008AED"
+sha256 = "2465be26c8afacaed12ae77d15771f0f3f7e0f581a81ace2600e8d3352676096"
+pages = "5"
+awards = [["Voestalpine Nortrak Ltd.", "$23,500,000"]]
+
+["2013-03-27"]
+minutes = "2013/March-27/Minutes/1956M-February_25__2.pdf?rev=def528eb9eec4494b743f2127c641a1e"
+sha256 = "12eb37274879d6d4ccf663f3b2dba9f786813b9b4a2af20516c53e0eac169370"
+
+[["2013-03-27".items]]
+reference = "C1-38"
+report = "2013/March-27/Reports/Procurement_Authoriz.pdf?hash=336EDF47FFB9E73695D735CA9A1DDAF9&rev=0d82a1f0bfff4780b9d04fbbd6b802d8"
+sha256 = "f0f485096b6a3836281bfddf0a62f36426e509b48e84ab74abbbe8c4b55ff110"
+pages = "6"
+awards = [["Buttcon Limited", "$37,700,190.00"]]
+
+["2013-07-24"]
+minutes = "2013/September-25/Minutes/1961M_July_24_2013.pdf?rev=c9242beb25c041f88e9e226839217fd8"
+sha256 = "deab99c52536f88ac845da74c91d1b342960b1404a1ad35180cfad56dbd914cb"
+
+[["2013-07-24".items]]
+# Separate award motion carried. Exclude the $3.5M amendment allowance.
+reference = "G85-314"
+report = "2013/July-24/Reports/Procurement_Authoriz.pdf?rev=788804edd08b4d58a6a926507b529b97&hash=1CBB2CDF7F2305F9F62568EAB51B1427"
+sha256 = "e140d4a91211998082ddc189ed521e9e93f31432b77015e12964b89ad2510859"
+pages = "5-6"
+awards = [["Stantec Consulting Ltd.", "$11,500,000"]]
+
+[["2013-07-24".items]]
+# Separate award motion carried. The additional motion requests reporting.
+reference = "G85-313"
+report = "2013/July-24/Reports/Procurement_Authoriz1.pdf?rev=49ea6302d25d4621b734d9320ce0a95b&hash=E99AEAF74FC5C220BA10EFCFC115DCDF"
+sha256 = "4da0adddeb846194589d850421aac17d3db14971ffd8ed754c94c4615869fd0d"
+pages = "5"
+awards = [["MMM Group Limited", "$30,000,000.00"]]
+
+["2013-09-25"]
+minutes = "2013/October-23/Minutes/Minutes_September_25.pdf?rev=a60ce1c7678c4e8f8240a15cae86c325"
+sha256 = "3bb28ab0990858ce807d267a0f29b4dabe922ac2febfcd3edfae47f08f2894c2"
+
+[["2013-09-25".items]]
+report = "2013/September-25/Reports/Procurement_Authoriz1.pdf?rev=4141691b7ac5418893ffbb15f9d1fe4d&hash=B379DD25B5CA2A2BF5EDD1B1AAA16D29"
+sha256 = "c25fbc10c003b4347ea26ba06184d7f0de5b9ab3ed263cdaf0f1028aa0fd3776"
+pages = "5"
+awards = [["March Networks Corporation", "$8,301,200"]]
+
+[["2013-09-25".items]]
+reference = "A70-15"
+report = "2013/September-25/Reports/TYSSE_Supply_of_Sign.pdf?rev=243a2253726443ea8dd7a3b8d16bd6d2&hash=04FE4B5C8CB0CBDF5EE6F70C2D553337"
+sha256 = "b0884dfaa2ef6cf89438eb5d24bd051da4532d3c5da914a024cc19ce6c114339"
+pages = "6"
+awards = [["Ansaldo STS Canada Inc.", "$9,519,404.00"]]
+
+["2013-12-19"]
+minutes = "2014/January-28/Minutes/Minutes_December_19_.pdf?rev=828e00302353460186c1397e92b2ae09"
+sha256 = "be9ff97c948ae030b4ca363fc991fdf8663cc25ced8c7fbbeaf13a8f9a7f8eff"
+
+[["2013-12-19".items]]
+reference = "P25BF13119"
+report = "2013/December-19/Reports/Procurement_Authoriz.pdf?rev=17b53672dea043e38b2112b13d6857f9&hash=AF167918707E39A5861B6EE791A3188D"
+sha256 = "aa894ec24663c4e11da3f301def35122d37ef6901dc681508986890a0eeafcd0"
+pages = "5"
+awards = [["CompuCom Canada Co.", "$11,100,000"]]
+
+["2021-09-15"]
+minutes = "2021/November_29/Minutes_TTC_Board_2057_September_15_2021.pdf?rev=e573677fbaff4e5c96919d06c0cef367"
+sha256 = "157a247a7198513f8cf48dfabcf78994465a033e1b950f41287b63158df23bf6"
+
+[["2021-09-15".items]]
+# Item 11 in the full minutes includes the amount omitted from the individual decision.
+reference = "M60-88"
+report = "2021/September_15/Reports/11_Duncan_Shop-_Bus_Hoist_Replacement_in_Revenue_Repair_Area.pdf?rev=e9a7ad2941284fada71846b082388328&hash=4484CC47B2AE4BB1F7A6479DAEC8B8C0"
+sha256 = "b74cac87d485b4167991b8b2b50167508dca45e19d98f5a82d40a2648155ecd4"
+pages = "8"
+awards = [["Maystar General Contractors Inc.", "$19,221,300"]]

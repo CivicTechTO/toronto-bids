@@ -325,6 +325,8 @@ def _cmd_enrich_ariba_attachments(args) -> int:
 def _reviewed_collections():
     from toronto_bids.linking import archived_calls, ep_city
     from toronto_bids.sources import (
+        ttc_authorizations, ttc_changes, ttc_confirmations, ttc_direct, ttc_expenditures, ttc_review, ttc_schedules,
+        ttc_submissions,
         tchc_awards, tchc_consulting, tchc_pac, tchc_votes, tshc_review,
         ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
         city_panel, city_prices, city_submissions, createto_history, createto_review, highland_creek, joint_fuel,
@@ -346,6 +348,15 @@ def _reviewed_collections():
         "city-bid-prices": (None, city_prices.import_prices),
         "city-panel-review": (None, city_panel.import_review),
         "city-submissions": (None, city_submissions.import_submissions),
+        "ttc-history": ("toronto-transit-commission", ttc_review.import_history),
+        "ttc-minutes": ("toronto-transit-commission", ttc_review.import_minutes),
+        "ttc-confirmations": ("toronto-transit-commission", ttc_confirmations.import_history),
+        "ttc-changes": ("toronto-transit-commission", ttc_changes.import_history),
+        "ttc-direct": ("toronto-transit-commission", ttc_direct.import_history),
+        "ttc-submissions": ("toronto-transit-commission", ttc_submissions.import_history),
+        "ttc-schedules": ("toronto-transit-commission", ttc_schedules.import_history),
+        "ttc-expenditures": ("toronto-transit-commission", ttc_expenditures.import_history),
+        "ttc-authorizations": ("toronto-transit-commission", ttc_authorizations.import_history),
         "tshc": ("toronto-community-housing", tshc_review.import_history),
         "tchc-awards": ("toronto-community-housing", tchc_awards.import_awards),
         "tchc-history": ("toronto-community-housing", tchc_awards.import_legacy),

@@ -3,6 +3,7 @@
 from collections import defaultdict
 from functools import cache
 from importlib import resources
+import re
 import tomllib
 
 from toronto_bids.linking.agency_reference import comparison_reference
@@ -14,8 +15,12 @@ _PORTALS = {
     "tpa_board": "merx",
     "tpl_board": "bonfire",
     "tpsb_board": "merx",
+    "ttc_board": "merx",
+    "ttc_tmmis_board": "merx",
     "zoo_board": "bids_tenders",
 }
+
+_TTC_NUMBER = re.compile(r"\b[A-Z]\d{2}[\s–—-]*[A-Z]{2}[\s–—-]*\d{5}\b", re.I)
 
 
 @cache
@@ -30,6 +35,17 @@ def reviewed_links(source):
         if len({link[field] for link in links}) != len(links):
             raise ValueError(f"Duplicate {field} in {filename}")
     for link in links:
+        if "kind" in link and (source != "ttc_board" or link["kind"] not in {
+            "ttc_archive_report", "ttc_archive_document",
+        }):
+            raise ValueError(f"Unexpected report type for {link['native_ref']}")
+        # Some archived MERX notices print the purchasing reference only in
+        # the title. Require the exact title, posting date and a unique number.
+        if "title_ref" in link:
+            if (source != "ttc_board" or "portal_ref" in link or not link.get("posted_date")
+                    or _TTC_NUMBER.findall(link["portal_title"]) != [link["title_ref"]]):
+                raise ValueError(f"Invalid MERX title reference for {link['native_ref']}")
+            link["portal_ref"] = None
         # Police pages are extracted sections. A replaced meeting package
         # can leave an otherwise matching section in the archive.
         parent, page, _ = link["report_url"].partition("#page=")
@@ -77,13 +93,16 @@ def _without_reposts(conn, buyer_id, links):
             return raw
 
     notices = defaultdict(set)
-    for ref, url in conn.execute(
-        "SELECT native_ref, portal_url FROM portal_listing WHERE buyer_id=?", (buyer_id,)
+    for ref, url, title in conn.execute(
+        "SELECT native_ref, portal_url, title FROM portal_listing WHERE buyer_id=?", (buyer_id,)
     ):
         notices[key(ref)].add(url)
+        if slug == "toronto-transit-commission":
+            for code in _TTC_NUMBER.findall(title or "") + _TTC_NUMBER.findall(ref or ""):
+                notices[re.sub(r"[\s–—-]", "", code).upper()].add(url)
     for link in links:
         reviewed = {link["portal_url"], link["other_notice_url"]}
-        candidates = notices[key(link["portal_ref"])]
+        candidates = notices[key(link.get("title_ref", link["portal_ref"]))]
         if slug == "toronto-parking-authority":
             # A Parking memo can give a different project number from MERX.
             # A competing notice under either number calls for a new review.
@@ -124,6 +143,7 @@ def apply_reviewed_links(conn, buyer_id, source):
     links = reviewed_links(source)
     if not links:
         return 0
+    kind = "ttc_board" if source == "ttc_board" else "agency_board"
     return conn.executemany(
         """UPDATE agency_solicitation SET portal_url=:portal_url
            WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
@@ -154,6 +174,6 @@ def apply_reviewed_links(conn, buyer_id, source):
                             WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
                               AND COALESCE(staff_report_url, report_url)=:report_url)
              )""",
-        (dict(link, buyer=buyer_id, source=source, portal=_PORTALS[source], kind="agency_board")
+        (dict(link, buyer=buyer_id, source=source, portal=_PORTALS[source], kind=link.get("kind", kind))
          for link in _supporting_reports(_without_reposts(conn, buyer_id, links))),
     ).rowcount
