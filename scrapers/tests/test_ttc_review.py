@@ -92,8 +92,10 @@ def test_title_only_merx_numbers_need_matching_dates_and_a_unique_notice(conn, s
 def test_archived_merx_links_require_the_reviewed_dates_and_documents(conn):
     seed_buyers(conn)
     buyer = conn.execute("SELECT id FROM buyer WHERE slug='toronto-transit-commission'").fetchone()[0]
-    review = reviewed_links("ttc_board")
-    assert len(review) == 74
+    # The SAP advisor has no Board dates and requires two award reports.
+    # test_exact_sap_proposal_number exercises that separate case.
+    review = [r for r in reviewed_links("ttc_board") if not r["confirmation_url"]]
+    assert len(review) == 76
     assert all(link["posted_date"] == link["portal_posted_date"][:10] for link in review)
     assert not {"S45-8", "A11-5", "A13-11", "P34PE19792"} & {link["native_ref"] for link in review}
     for link in review:
@@ -109,7 +111,7 @@ def test_archived_merx_links_require_the_reviewed_dates_and_documents(conn):
         ):
             db.upsert_row(conn, row, overwrite=False)
     # Rosedale and Summerhill share a staff report but have different procurement days.
-    assert conn.execute("SELECT count(*) FROM background_pdf").fetchone()[0] == 73
+    assert conn.execute("SELECT count(*) FROM background_pdf").fetchone()[0] == 75
     for change in (
         "UPDATE agency_solicitation SET posted_date=NULL",
         "UPDATE agency_solicitation SET closing_date='2025-01-01'",
@@ -126,7 +128,7 @@ def test_archived_merx_links_require_the_reviewed_dates_and_documents(conn):
     db.upsert_row(conn, PortalListing(
         buyer, "repost", title="T11-SA-21079 revised Rosedale Station notice", source="merx",
     ), overwrite=False)
-    assert apply_reviewed_links(conn, buyer, "ttc_board") == 73
+    assert apply_reviewed_links(conn, buyer, "ttc_board") == 75
     assert [row[0] for row in conn.execute(
         "SELECT native_ref FROM agency_solicitation WHERE portal_url IS NULL"
     )] == ["S45-12"]

@@ -74,6 +74,16 @@ def reviewed_links(source):
         # A report may explicitly identify a revised deadline after an addendum.
         link["board_date"] = (None if link.get("missing_board_date")
                               else link.get("revised_board_date", closing))
+        # Where the Board gives only the year, require the exact printed
+        # proposal code and an award corroborated by two distinct reports.
+        link.setdefault("confirmation_url", None)
+        link.setdefault("confirmation_sha256", None)
+        if link["confirmation_url"] or link["confirmation_sha256"]:
+            if (source != "ttc_board" or link.get("title_ref") != link["native_ref"]
+                    or not link.get("missing_board_date") or link.get("kind") != "ttc_archive_report"
+                    or not link["confirmation_url"] or link["confirmation_url"] == link["report_url"]
+                    or not link["confirmation_sha256"] or link["confirmation_sha256"] == link["sha256"]):
+                raise ValueError(f"Invalid TTC award confirmation for {link['native_ref']}")
         link.setdefault("portal_buyer_label", None)
         link.setdefault("alternate_title", None)
         # Two Zoo tenders can share the printed number. Only disregard a
@@ -149,7 +159,14 @@ def apply_reviewed_links(conn, buyer_id, source):
         """UPDATE agency_solicitation SET portal_url=:portal_url
            WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
              AND title IN (:title, :alternate_title) AND closing_date IS :board_date AND portal_url IS NULL
-             AND (:posted_date IS NULL OR posted_date IN (:posted_date, :alternate_posted_date))
+             AND ((:confirmation_url IS NULL
+                   AND (:posted_date IS NULL OR posted_date IN (:posted_date, :alternate_posted_date)))
+                  OR (:confirmation_url IS NOT NULL AND posted_date IS NULL AND EXISTS (
+                      SELECT 1 FROM agency_award a JOIN background_pdf d ON d.url=a.report_url
+                      WHERE a.buyer_id=:buyer AND a.source=:source AND a.native_ref=:native_ref
+                        AND a.staff_report_url=:report_url AND a.report_url=:confirmation_url
+                        AND d.kind='ttc_board' AND d.sha256=:confirmation_sha256 AND d.http_status IS NULL
+                  )))
              AND NOT EXISTS (SELECT 1 FROM agency_solicitation taken
                              WHERE taken.buyer_id=:buyer AND taken.portal_url=:portal_url)
              AND EXISTS (

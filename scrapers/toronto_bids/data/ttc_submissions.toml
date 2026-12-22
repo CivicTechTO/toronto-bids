@@ -5901,3 +5901,83 @@ awards = [
   ["Procom (Procom Consultants Group Limited)", "$5,100,000"],
   ["TES Contract Services inc. O/S The Employment Solution", "$5,100,000"],
 ]
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/December-9/Reports/BR_17122_Procurement_Authorization_Tunnel_Design_Contract_FE.pdf?rev=289fae5c671943989e8d4c5ca53186ac&hash=DB7F51EBDB5B7EF1054DEFAC1C64E79D", "b59d41aba8d09c8fd6368b6e3e8a95a0463a3a3bbf2cdaea2a5d8139d4b296cc", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/December-9/Decisions/4c_PA_Scarborough_Subway_Extension_Tunnel_Dsign_Services_Con.pdf?rev=9be1777b9bea46c19fa52fe8cfd7740d&hash=C486F04D49C8F08C0DD1A025E9A02148", "106d7026b2f3003edfa2b9e0d5908bf1387ad5e5855ca83da0f3bdd28adb569a", "ttc_archive_decision"]
+related = [["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/April_11/Reports/10_Line_2-East_Extension_Purchase_Order_Authorization_Amendm.pdf?rev=9c8d544d5b0143f8a219a3541e1915aa&hash=334F3433C3BCCCF24CF7C243E2BEB2CC", "d0b95c98bfbabbfacd65e3d550ac71ad8bb9675613207d79f5c6439ed8752a66", "ttc_archive_report"], ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2019/April_11/Reports/Decisions/10_Line_2_East_Extension_Purchase_Order_Authorization_Amendm.pdf?rev=b2fc49bba2d441438b0fada23a6c6349&hash=416EB2A51E85E9E675557108E5872BE6", "7ff90888ee6efacc9427826e8a833f32a408214a03733133554157648eb4c826", "ttc_archive_decision"]]
+review = "b6719338c4dda23c64dfb12c48246672c10f05441d72e4161813c1d751ab7a0c"
+date = "2014-12-09"
+
+[reports.tunnel_changes]
+# April 11 staff pp. 1–2 identify Hatch and changes 4–6. The subsequent vote adds $7.5M.
+supplier = "Hatch Corporation"
+history = [
+  ["Contract Amendment no.4", "$ 477,388.35"],
+  ["Contract Amendment no.5", "$ 118,650.00"],
+  ["Contract Amendment no.6", "$ 2,000,000.00"],
+]
+date = "2019-04-11"
+increase = "$ 7,500,000.00"
+
+[[reports.calls]]
+# Page 2 lists three proposals. Only AECOM and Hatch reached the pricing step. No rates are printed.
+reference = "FE85-2"
+title = "Tunnel Design Services for the Scarborough Subway Extension"
+posted_date = "2014-09-23"
+closing_date = "2014-10-28"
+stage = "Tunnel design proposals"
+bids = [
+  ["AECOM Canada Limited", "compliant"],
+  ["Hatch Mott MacDonald Limited", "compliant"],
+  ["MMM Group – Jacobs Associates Joint Venture", "not_stated"],
+]
+awards = [
+  ["Hatch Mott MacDonald Limited", "$30 million", "Five-year upset limit"],
+]
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/October-27/Reports/6_Deferred_PA_Project_Controls_Services_Contract_FE85-7.pdf?rev=93a5fe81679c4719adc239ca0539f31d&hash=6B91B2522215D06F3D06235F55E75661", "3eb1e820f096e9a1e7725a545ce7085a0c8b7ce4bcde03e9790c5b873f9fb9e6", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/October-27/Decisions/PA_SSE_Project_Controls_Services.pdf?rev=7ae6604f6cc546af8174604ca587832e&hash=D0AE3C9EC969AA9F8C80951EBE8B4289", "3a9495be913d0d6a1a9933f027fbe68c6776e3a3baa383cfc8c2f40853758125", "ttc_archive_decision"]
+related = [["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/July-11/Decisions/PA_SSE_Project_Controls_Services.pdf?rev=7d6ef779617747b387a31e2d3140bc4c&hash=56BC5DDCB6E82EA02293789AE805B2D0", "46ab181d6e897c2eda50aefba062c629c5f45f62a00089a76201c83597f4e5a2", "ttc_archive_decision"]]
+date = "2016-10-27"
+
+[[reports.calls]]
+# The July deferral preceded the October decision. Page 6 lists four proposals. No price entered this evaluation.
+reference = "FE85-7"
+title = "Project Controls Services for the Scarborough Subway Extension"
+posted_date = "2015-10-05"
+closing_date = "2015-10-29"
+stage = "Qualitative evaluation only"
+bids = [
+  ["Comtech Group Inc.", "compliant"],
+  ["RCM Technologies Canada Corp.", "not_stated"],
+  ["Stantec Consulting Ltd.", "compliant"],
+  ["Turner & Townsend cm2r Inc., operating as Turner & Townsend", "compliant"],
+]
+awards = [
+  ["Comtech Group Inc.", "$10 Million", "Ten-year upset limit including taxes"],
+  ["Stantec Consulting Ltd.", "$10 Million", "Ten-year upset limit including taxes"],
+  ["Turner & Townsend cm2r Inc., operating as Turner & Townsend", "$10 Million", "Ten-year upset limit including taxes"],
+]
+
+[[reports]]
+# The 2016 systems integration paper and the 2015 program management report
+# independently confirm two earlier contracts. The later budgets belong to neither.
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/March-23/Reports/PA-_System_Integrator_Services_for_SAP_ERP_Implementation_Pr.pdf?rev=e528e1ccec0742f4ad39857c599e79d5&hash=0095F0857023B92346D013027141B0E1", "7ea5ebd5cab03bc431007c83844b2b8fba6eb9431be68fc51188c6f3901e6dab", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/June-22/Reports/Procurement_Authorization_Program_Management_Services_for_SA.pdf?rev=34902b9e18bc4121a68dd39a2bd742d8&hash=4F9C22BE8D6849733F8EA321DB458B09", "4464a29634b10f4a84fc1023ad9b083bb0fe664da71e38693a08a6eb964836c0", "ttc_board"]
+review = "04c69aab490bb6123326b4cc4ac1104296f0ffc3d75fa6ff6958bf62351dee31"
+
+[[reports.calls]]
+reference = "P25PW12844"
+title = "Readiness assessment and Enterprise Resource Planning strategy"
+bids = []
+awards = [["Software AG (Canada) Inc.", ""]]
+earlier_contract = [[3, "In 2013 a contract was awarded by TTC to Software AG (Canada) Inc. (Proposal No. P25PW12844)"], [3, "In 2013 a contract was awarded by TTC to Software AG (Canada) Inc. later acquired by itelligence Business Solutions Canada, Inc. (Proposal No. P25PW12844)"]]
+
+[[reports.calls]]
+reference = "P25PL14793"
+title = "Consultant Advisor to the SAP-ERP Implementation program"
+bids = []
+awards = [["itelligence Business Solutions Canada, Inc.", ""]]
+earlier_contract = [[5, "In 2014 a contract was awarded to ‘itelligence Group’ (Proposal No. P25PL14793)"], [4, "In 2014 a second contract was awarded to itelligence Business Solutions Canada, Inc. (Proposal No. P25PL14793)"]]

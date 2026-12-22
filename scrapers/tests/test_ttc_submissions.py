@@ -186,6 +186,13 @@ def staged(conn, tmp_path, monkeypatch):
                              ("\f".join(pages), report["decision"][0]))
             for doc, (page, quote) in zip(report.get("related", []), report.get("corroboration", [])):
                 conn.execute("UPDATE background_pdf SET text=? WHERE url=?", ("\f" * (page - 1) + quote, doc[0]))
+            if "earlier_contract" in call:
+                for doc, (page, quote) in zip((report["staff"], report["decision"]), call["earlier_contract"], strict=True):
+                    old, = conn.execute("SELECT text FROM background_pdf WHERE url=?", (doc[0],)).fetchone()
+                    pages = (old or "").split("\f")
+                    pages.extend([""] * (page - len(pages)))
+                    pages[page - 1] += " " + quote
+                    conn.execute("UPDATE background_pdf SET text=? WHERE url=?", ("\f".join(pages), doc[0]))
             if "confirmation" in call:
                 sources = [report["decision"], *report["related"]]
                 for doc, (page, quote) in zip(sources, call["confirmation"], strict=True):
@@ -214,8 +221,8 @@ def rows(conn, query):
 
 def test_archive_decisions_do_not_turn_recommendations_or_options_into_bids(conn, staged, tmp_path):
     result = ttc_submissions.import_history(conn, tmp_path)
-    assert result == {"agency_solicitation": 243, "agency_bid": 1535, "agency_award": 455, "portal_links": 0}
-    assert rows(conn, "SELECT count(bid_price_numeric),count(DISTINCT native_ref) FROM agency_bid") == [(988, 243)]
+    assert result == {"agency_solicitation": 247, "agency_bid": 1542, "agency_award": 465, "portal_links": 0}
+    assert rows(conn, "SELECT count(bid_price_numeric),count(DISTINCT native_ref) FROM agency_bid") == [(988, 245)]
     assert rows(conn, "SELECT count(*) FROM agency_bid WHERE status='no_bid' AND bid_price IS NULL") == [(89,)]
     assert rows(conn, """SELECT bid_price_numeric,award_amount_numeric FROM agency_bid b
                        JOIN agency_award USING(native_ref) WHERE native_ref IN ('A70-14','A70-18')
@@ -258,15 +265,20 @@ def test_parts_and_benefit_categories_preserve_repeated_suppliers(conn, staged, 
     ]
     assert rows(conn, """SELECT count(*),count(DISTINCT lot) FROM agency_bid
                        WHERE bidder_name_raw='M. F. Wirth Rail Corporation'""") == [(3, 3)]
-    # Only two earlier staff approvals lack a second source. Require the review of the exact history.
+    # Two earlier medical approvals and three tunnel amendments are
+    # itemized in later histories. Pin the exact rows without separate votes.
     history, = [item["staff"][0] for item in ttc_submissions.reports() if "medical" in item]
+    changes, = [item["related"][0][0] for item in ttc_submissions.reports() if "tunnel_changes" in item]
     assert rows(conn, """
         SELECT native_ref,report_url,staff_report_url,supplier_name_raw,award_amount,award_date
         FROM agency_award WHERE report_url IS NULL OR staff_report_url IS NULL OR report_url=staff_report_url
         ORDER BY award_amount_numeric
     """) == [
         (history, history, None, "MDS Executive Health Services", "$30,000", None),
+        ("FE85-2", changes, None, "Hatch Corporation", "$ 118,650.00", None),
         (history, history, None, "MDS Executive Health Services", "$125,000", None),
+        ("FE85-2", changes, None, "Hatch Corporation", "$ 477,388.35", None),
+        ("FE85-2", changes, None, "Hatch Corporation", "$ 2,000,000.00", None),
     ]
     assert rows(conn, """SELECT lot, count(*) FROM agency_bid
                        WHERE native_ref='TC85-1' GROUP BY lot ORDER BY lot""") == [("Category 1", 6), ("Category 2", 7)]
@@ -1657,5 +1669,123 @@ def test_refurbishment_preserves_the_superseded_authority_only_as_context(conn, 
     item["review"] = ttc_confirmations.fingerprint(item, [])
     before = conn.total_changes
     with pytest.raises(ValueError):
+        ttc_submissions.import_history(conn, tmp_path)
+    assert conn.total_changes == before
+
+
+def test_scarborough_consultants_link_the_two_notices_and_keep_pricing_out_of_the_proposals(
+    conn, staged, tmp_path, monkeypatch,
+):
+    base = "https://www.merx.com/public/supplier/interception/view-notice/"
+    for number, title, posted, closing in [
+        ("879703465", "P11PT14862 - FE85-2 - SCARBOROUGH SUBWAY EXTENSION TUNNEL DESIGN", "2014-09-23", "2014-10-28"),
+        ("879555137", "P11PN15883 - FE85-7 - Scarborough Subway Extension - Project Controls", "2015-10-05", "2015-10-29"),
+    ]:
+        db.upsert_row(conn, PortalListing(staged, base + number, source="merx", title=title,
+                                         posted_date=posted, closing_date=closing), overwrite=False)
+    notices = list(conn.execute("SELECT * FROM portal_listing"))
+    links = [link.copy() for link in reviewed_links("ttc_board") if link["native_ref"] in ("FE85-2", "FE85-7")]
+    for link in links:
+        link["sha256"], = conn.execute("SELECT sha256 FROM background_pdf WHERE url=?", (link["report_url"],)).fetchone()
+    monkeypatch.setattr("toronto_bids.linking.agency_portal.reviewed_links", lambda source: links)
+    assert ttc_submissions.import_history(conn, tmp_path)["portal_links"] == 2
+    assert rows(conn, """SELECT native_ref,portal_url FROM agency_solicitation
+                         WHERE native_ref IN ('FE85-2','FE85-7') ORDER BY native_ref""") == [
+        ("FE85-2", base + "879703465"), ("FE85-7", base + "879555137"),
+    ]
+    assert rows(conn, """SELECT native_ref,count(*),count(bid_price) FROM agency_bid
+                         WHERE native_ref IN ('FE85-2','FE85-7') GROUP BY native_ref ORDER BY native_ref""") == [
+        ("FE85-2", 3, 0), ("FE85-7", 4, 0),
+    ]
+    assert rows(conn, """SELECT bidder_name_raw,status FROM agency_bid WHERE native_ref IN ('FE85-2','FE85-7')
+                         AND status='not_stated' ORDER BY bidder_name_raw""") == [
+        ("MMM Group – Jacobs Associates Joint Venture", "not_stated"), ("RCM Technologies Canada Corp.", "not_stated"),
+    ]
+    assert rows(conn, """SELECT supplier_name_raw,award_amount_numeric,award_date FROM agency_award
+                         WHERE native_ref IN ('FE85-2','FE85-7') AND lot LIKE '%upset limit%'
+                         ORDER BY native_ref,supplier_name_raw""") == [
+        ("Hatch Mott MacDonald Limited", 30000000, "2014-12-09"),
+        ("Comtech Group Inc.", 10000000, "2016-10-27"),
+        ("Stantec Consulting Ltd.", 10000000, "2016-10-27"),
+        ("Turner & Townsend cm2r Inc., operating as Turner & Townsend", 10000000, "2016-10-27"),
+    ]
+    assert list(conn.execute("SELECT * FROM portal_listing")) == notices
+    assert not any(ttc_submissions.import_history(conn, tmp_path).values())
+
+
+def test_fe85_2_applies_each_increase_once_without_reissuing_the_balance(conn, staged, tmp_path):
+    ttc_submissions.import_history(conn, tmp_path)
+    assert rows(conn, """SELECT award_amount_numeric,award_date FROM agency_award
+                          WHERE native_ref='FE85-2' ORDER BY award_amount_numeric""") == [
+        (118650, None), (477388.35, None), (2000000, None), (7500000, "2019-04-11"), (30000000, "2014-12-09"),
+    ]
+    assert rows(conn, """SELECT supplier_name_raw FROM agency_award
+                         WHERE native_ref='FE85-2' AND award_date='2019-04-11'""") == [("Hatch Corporation",)]
+    assert rows(conn, "SELECT count(*) FROM agency_bid WHERE native_ref='FE85-2'") == [(3,)]
+    assert not any(ttc_submissions.import_history(conn, tmp_path).values())
+
+
+def test_earlier_sap_contracts_keep_the_original_providers_and_separate_the_implementation_budget(
+    conn, staged, tmp_path,
+):
+    ttc_submissions.import_history(conn, tmp_path)
+    assert rows(conn, """SELECT native_ref,supplier_name_raw,award_amount,award_date
+                         FROM agency_award WHERE native_ref IN ('P25PW12844','P25PL14793','P25PX15779')
+                         ORDER BY native_ref""") == [
+        ("P25PL14793", "itelligence Business Solutions Canada, Inc.", None, None),
+        ("P25PW12844", "Software AG (Canada) Inc.", None, None),
+        ("P25PX15779", "IBM", "$9,095,370.00", "2016-03-23"),
+    ]
+    assert rows(conn, """SELECT native_ref,status,posted_date,closing_date,portal_url FROM agency_solicitation
+                         WHERE native_ref IN ('P25PL14793','P25PW12844') ORDER BY native_ref""") == [
+        ("P25PL14793", "awarded", None, None, None),
+        ("P25PW12844", "awarded", None, None, None),
+    ]
+    assert not rows(conn, "SELECT 1 FROM agency_bid WHERE native_ref IN ('P25PL14793','P25PW12844')")
+    assert sum(ttc_submissions.import_history(conn, tmp_path).values()) == 0
+
+
+def test_exact_sap_proposal_number_needs_both_reports_and_one_unchanged_merx_notice(
+    conn, staged, tmp_path, monkeypatch,
+):
+    url = "https://www.merx.com/public/supplier/interception/view-notice/879549598"
+    title = "P25PL14793 - CONSULTANT ADVISOR - SAP PROGRAM"
+    db.upsert_row(conn, PortalListing(staged, url, source="merx", title=title,
+                                     posted_date="2014-06-12", closing_date="2014-07-29"), overwrite=False)
+    links = [link.copy() for link in reviewed_links("ttc_board") if link["native_ref"] == "P25PL14793"]
+    for link in links:
+        for key in ("report", "confirmation"):
+            digest, = conn.execute("SELECT sha256 FROM background_pdf WHERE url=?", (link[key + "_url"],)).fetchone()
+            link["sha256" if key == "report" else "confirmation_sha256"] = digest
+    monkeypatch.setattr("toronto_bids.linking.agency_portal.reviewed_links", lambda source: links)
+    db.upsert_row(conn, PortalListing(staged, "repost", title="P25-PL-14793 amended", source="merx"), overwrite=False)
+    assert ttc_submissions.import_history(conn, tmp_path)["portal_links"] == 0
+    conn.execute("DELETE FROM portal_listing WHERE portal_url='repost'")
+    for statement in (
+        "UPDATE agency_solicitation SET posted_date='2014-06-12'",
+        "UPDATE agency_solicitation SET closing_date='2014-07-29'",
+        "UPDATE portal_listing SET posted_date='2014-06-11'",
+        "UPDATE portal_listing SET closing_date='2014-07-30'",
+        "UPDATE portal_listing SET title='P25PL14793 - DIFFERENT PROJECT'",
+        "UPDATE agency_award SET report_url='unrelated' WHERE native_ref='P25PL14793'",
+        "UPDATE background_pdf SET sha256='replaced' WHERE url IN "
+        "(SELECT report_url FROM agency_award WHERE native_ref='P25PL14793')",
+    ):
+        conn.execute("SAVEPOINT changed")
+        conn.execute(statement)
+        assert ttc_submissions.agency_portal.apply_reviewed_links(conn, staged, "ttc_board") == 0
+        conn.execute("ROLLBACK TO changed")
+        conn.execute("RELEASE changed")
+    assert ttc_submissions.import_history(conn, tmp_path)["portal_links"] == 1
+    assert rows(conn, """SELECT portal_url,posted_date,closing_date FROM agency_solicitation
+                         WHERE native_ref='P25PL14793'""") == [(url, None, None)]
+    assert sum(ttc_submissions.import_history(conn, tmp_path).values()) == 0
+
+
+@pytest.mark.parametrize("pattern", ["%Program_Management_Services_for_SA.pdf%", "%System_Integrator_Services%"])
+def test_two_earlier_sap_contracts_require_both_accounts(conn, staged, tmp_path, pattern):
+    conn.execute("UPDATE background_pdf SET text=replace(text,'P25PL14793','OTHER') WHERE url LIKE ?", (pattern,))
+    before = conn.total_changes
+    with pytest.raises(ValueError, match="Missing TTC confirmation"):
         ttc_submissions.import_history(conn, tmp_path)
     assert conn.total_changes == before

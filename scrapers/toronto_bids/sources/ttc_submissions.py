@@ -672,8 +672,43 @@ def _prior_award(conn, buyer, item, call):
     )
 
 
+def _tunnel_increases(conn, buyer, item):
+    """The 2019 history itemizes three earlier changes before the separate April vote."""
+    call, = item["calls"]
+    account, vote = item["related"]
+    changes = item["tunnel_changes"]
+    ref = call["reference"]
+    if (account[2] != "ttc_archive_report" or vote[2] != "ttc_archive_decision"
+            or len({doc[1] for doc in (account, vote, item["staff"], item["decision"])}) != 4
+            or ttc_confirmations.fingerprint(item, []) != item["review"]):
+        raise ValueError(f"Changed TTC amendment history for {ref}")
+    supplier = changes["supplier"]
+    _check_award_overlap(conn, buyer, ref, supplier, set(), sources=(account[0], vote[0]))
+    rows = [AgencyAward(buyer, ref, supplier, amount, lot=label, source=SOURCE, report_url=account[0])
+            for label, amount in changes["history"]]
+    rows.append(AgencyAward(buyer, ref, supplier, changes["increase"], lot="April 2019 increase",
+                            award_date=changes["date"], report_url=vote[0], staff_report_url=account[0], source=SOURCE))
+    return rows
+
+
 def _award_source(conn, item, call):
     decision, approval_sha, role = item["decision"]
+    if "earlier_contract" in call:
+        # Both later SAP reports explicitly identify the earlier competition
+        # and year. Neither supplies the contract value or exact award day.
+        staff, first = call["earlier_contract"]
+        later = _passage(conn, item["staff"], staff)
+        original = _passage(conn, item["decision"], first)
+        (provider, amount), = call["awards"]
+        ref = call["reference"]
+        if (role != "ttc_board" or item["staff"][1] == approval_sha or "date" in item
+                or ttc_confirmations.fingerprint(item, []) != item["review"]
+                or amount or call["bids"] or provider not in original
+                or original.split()[:2] != later.split()[:2]
+                or any("contract was awarded" not in text or f"(Proposal No. {ref})" not in text
+                       for text in (original, later))):
+            raise ValueError(f"Changed TTC contract history for {ref}")
+        return decision, None
     if "propulsion" in item:
         return decision, item["date"]  # The executed contract is verified against both stages below.
     if "history" in item:
@@ -712,6 +747,8 @@ def import_history(conn, data_dir):
     for item in review:
         staff = item["staff"][0]
         bidding = staff
+        if "tunnel_changes" in item:
+            groups["agency_award"].extend(_tunnel_increases(conn, buyer, item))
         if "refurbishment" in item:
             bidding = _refurbishment(conn, buyer, root, item)
         if "medical" in item:
