@@ -8,6 +8,23 @@ The [collection permission](permissions/2026-10-22-bonfire.md) covers six config
 
 `portal_listing.result_notice` records an explicit `IsPublicAward` flag as `public_award` or `no_public_award`. A missing flag remains null. A listing can be Closed even with a public award flag. None of these observations identifies a supplier or proves that the buyer made no award.
 
+## Verify and compare saved listings
+
+Run from `scrapers/` with the original portal directory. The verification reads the local response files and makes no network requests.
+
+```sh
+uv run tb verify-bonfire-listings "$TB_DATA_DIR/agencies/bonfire/toronto-community-housing" \
+    --on 2026-12-22 --compare 2026-12-18 --database /path/to/bids.sqlite
+```
+
+Use the UTC date of the landing response. If more than one run started on that date, the command lists the possible landing manifest hashes. Use the full hash in place of the date. Omit `--compare` to inspect one capture. Omit `--database` to compare only what the portal published.
+
+Each new listing capture adds the same `capture_id` to the response manifests for that run, including retries. Older files lack that ID. The verifier labels these `legacy_sequence` and takes only a consecutive, strictly ordered landing, Open and Past sequence on the same UTC day before the next landing. That order cannot prove the files came from one process. TTC has only the Open section. The verifier checks the buyer, endpoints, HTTP status, manifests and raw response hashes, then applies the collector's listing checks at the final response time.
+
+The comparison uses the opportunity URL. `added` and `removed` describe only what appeared in those two captures. A removal from the Open feed does not establish a cancellation. Check `changed` for shifts in department, dates, publication flags or status. A missing department stays unlabelled. A missing award flag is `unspecified`. Neither supplies a supplier or price.
+
+The optional release opens read-only. Every later listing must agree with its saved fields. Older listings outside the later capture appear in `database_only`. A database can retain an earlier label when the latest response omits it. Investigate a mismatch using the two saved captures before changing any buyer assignment. A failed check exits nonzero. Keep landing pages and raw responses in the local archive.
+
 ## Check the current archive offline
 
 ```sh
