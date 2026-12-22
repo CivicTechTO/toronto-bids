@@ -467,6 +467,54 @@ def _evaluate(doc, attempt, base, *, projection=None):
     return row
 
 
+def _compare_modes(profile, extended):
+    """Compare the parsed response separately from the two scored projections."""
+    known = all(profile['configuration'].values())
+    modes = {}
+    paired = known
+    identities = set()
+    variants = {}
+    for mode in ('sync', 'batch'):
+        samples = profile[mode]
+        ids = {r['provenance'].get('response_id') for r in samples} - {None, ''}
+        paired &= bool(samples) and not any(r.get('provenance_issues') for r in samples)
+        paired &= len(ids) == len(samples) and ids.isdisjoint(identities)
+        identities.update(ids)
+        variants[mode] = {
+            'raw_extraction': {r['provenance']['response_sha256'] for r in samples
+                               if r['provenance'].get('response_sha256')},
+            # All repeats have the same labels. Deviations from that fixed
+            # multiset describe contract multiplicity without inventing row IDs.
+            'contract': {identity([sorted(r['contract_omissions'], key=repr), sorted(r['contract_extras'], key=repr)])
+                         for r in samples if 'contracts_match' in r},
+            'relationship': {r['response_identity'] for r in samples if 'response_identity' in r},
+        }
+        modes[mode] = {'observations': len(samples), 'distinct_response_ids': len(ids),
+                       **{name + '_variants': len(values) for name, values in variants[mode].items()}}
+
+    # Preserve the original v1 relationship-only metric and frozen report shape.
+    if not extended:
+        for mode in modes.values():
+            mode.pop('contract_variants')
+        a, b = variants['sync']['relationship'], variants['batch']['relationship']
+        return {'configuration': profile['configuration'], 'modes': modes, 'request_identity_known': known,
+                'sync_batch_exact_agreement': len(a) == 1 and a == b if known and a and b else None}
+
+    def agree(name):
+        sync, batch = variants['sync'][name], variants['batch'][name]
+        unavailable = name != 'raw_extraction' and any(
+            r['state'] != 'success' for mode in modes for r in profile[mode]
+        )
+        if not paired or not sync or not batch or unavailable:
+            return None
+        return len(sync) == len(batch) == 1 and sync == batch
+
+    return {'configuration': profile['configuration'], 'modes': modes, 'request_identity_known': known,
+            'sync_batch_exact_agreement': agree('raw_extraction'),
+            'sync_batch_contract_agreement': agree('contract'),
+            'sync_batch_relationship_agreement': agree('relationship')}
+
+
 def qualification_report(cohort_path, run_paths):
     cohort_path = Path(cohort_path)
     cohort = load_cohort(cohort_path)
@@ -533,27 +581,10 @@ def qualification_report(cohort_path, run_paths):
                                                      'sync': [], 'batch': []})
                 if p.get('mode') in ('sync', 'batch'):
                     profile[p['mode']].append(r)
-            comparisons_by_profile = []
-            for profile in profiles.values():
-                modes_summary = {}
-                mode_variants = {}
-                for mode in ('sync', 'batch'):
-                    samples = profile[mode]
-                    variants = {r['response_identity'] for r in samples if 'response_identity' in r}
-                    mode_variants[mode] = variants
-                    modes_summary[mode] = {'observations': len(samples),
-                                           'distinct_response_ids': len({r['provenance'].get('response_id')
-                                                                        for r in samples if r['provenance'].get('response_id')}),
-                                           'raw_extraction_variants': len({r['provenance'].get('response_sha256')
-                                                                         for r in samples if r['provenance'].get('response_sha256')}),
-                                           'relationship_variants': len(variants)}
-                known = all(profile['configuration'].values())
-                paired = known and all(mode_variants.values())
-                comparisons_by_profile.append({'configuration': profile['configuration'], 'modes': modes_summary,
-                                               'request_identity_known': known,
-                                               'sync_batch_exact_agreement': (
-                                                   len(mode_variants['sync']) == len(mode_variants['batch']) == 1
-                                                   and mode_variants['sync'] == mode_variants['batch']) if paired else None})
+            extended = cohort['version'] >= 2 or any(
+                r.get('provenance', {}).get('provider') == 'openai' for r in observations
+            )
+            comparisons_by_profile = [_compare_modes(profile, extended) for profile in profiles.values()]
             comparisons.append({"document": doc["id"], "proven_modes": dict(modes),
                                 "required_per_mode": repeats, "covered": coverage,
                                 'relationship_evaluation_complete': bool(observations) and all(
