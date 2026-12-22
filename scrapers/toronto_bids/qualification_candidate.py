@@ -651,6 +651,12 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
         'production_qualified': report['qualified'],
         'limitations': manifest['limitations'],
     }
+    if manifest.get('provider') == 'openai':
+        # Only comparison profiles and aggregate usage belong in public output.
+        # A full run includes request text and private response identifiers.
+        summary['thresholds'] = report['thresholds']
+        summary['usage'] = report['usage']
+        summary['comparisons'] = {name: data['comparisons'] for name, data in report['corpora'].items()}
     if price_rule == BID_ROW:
         summary['price_rule'] = price_rule
         summary['submitted_prices'] = priced_bids

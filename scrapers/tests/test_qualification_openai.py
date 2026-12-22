@@ -105,6 +105,12 @@ def test_pilot_stops_after_one_and_replay_accounts_for_it_once(campaign, tmp_pat
         summary = summarize_candidate_campaign(tmp_path)
         assert summary['prompt_only']['total']['states'] == {'success': 1, 'pending': 7}
         assert summary['unique_response_ids'] == 1
+        assert summary['usage']['known_charged_microdollars'] == 11
+        assert summary['thresholds']['ep']['difficult_repeats'] == 2
+        first, second = summary['comparisons']['ep']
+        assert not first['covered'] and first['proven_modes'] == {'sync': 1}
+        assert not second['covered'] and not second['proven_modes']
+        assert first['profiles'][0]['sync_batch_exact_agreement'] is None
         for view in ('prompt_only', 'evidence_validated'):
             modes = summary[view]['by_corpus']['ep']['by_mode']
             assert modes['sync']['states'] == {'success': 1, 'pending': 3}
@@ -445,6 +451,11 @@ def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_me
     assert [r['exact_documents'] for r in summary['prompt_only']['by_run'].values()] == [2] * 4
     assert not summary['production_qualified']
     assert all(d['covered'] for d in report['corpora']['ep']['comparisons'])
+    assert summary['comparisons']['ep'] == report['corpora']['ep']['comparisons']
+    assert summary['thresholds'] == report['thresholds']
+    assert summary['usage'] == report['usage']
+    assert all(d['profiles'][0]['sync_batch_exact_agreement'] for d in summary['comparisons']['ep'])
+    assert all(d['distinct_relationship_outputs'] == 1 for d in summary['comparisons']['ep'])
     assert json.dumps(public) == before
     receipts, reviews = tmp_path / 'public.json', tmp_path / 'reviews.json'
     receipts.write_text(before)
