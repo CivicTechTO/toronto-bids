@@ -571,3 +571,92 @@ related = [
 ]
 corroboration = [[1, "Based on the City's competitive process, the TTC received approval at the July 2011 Board meeting to award"], [2, "contracts to seventeen information technology firms in the upset limit amounts based on anticipated service requirements at the time. (Please refer to Board meeting #1938, Item 4 b)"], [3, "KPMG $182,000 -$177,000 $0 $5,000"], [3, "Total $14,999,000 $10,218,000 $6,500,000 $31,717,000"]]
 review = "90b3fff0ae94065a4e5057607782845b811ccc8bcc04a9c4fcc8fb523626f5f8"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2012/June-29/Reports/Procurement_Authoriz1.pdf?rev=5c7dc86837474072b0de03090eaeec8a&hash=BA8BC53384DB4B1F372C86C7CB99EAD3", "f67246a49e5570f67ab3cf12413aadd5feeab0c73a5bc934b3fb2c8bd6d74c4c", "ttc_archive_document"]
+decision = ["https://www.ttc.ca/All-public-meetings/board/2012/board-meetings-jun-29", "ea3b733d14bc8fae25f177fe8448400c0878c980c86ea949c8f3be59e4e817c4", "inline"]
+title = "Supply of Orion bus parts, July 2012 to July 2015"
+date = "2012-06-29"
+inventory = 1118
+awards = [
+  ["Daimler Buses North America Limited", "$20,921,600.00"],
+]
+bids = [
+  ["Daimler Buses North America Limited", "not_stated", "$17,576,865.20", "Initial proposal, 1,119 types, superseded", "Initial total proposed value"],
+  ["Daimler Buses North America Limited", "not_stated", "", "Revised bid"],
+]
+motion = ["b) Procurement Authorization – Supply of Orion Bus Parts", 3]
+approval = "b) Procurement Authorization – Supply of Orion Bus Parts It is recommended that the Commission authorize the award of a three-year inventory supply contract for the supply of Orion Bus parts for the period of July 2012 to July 2015 to Daimler Buses North America Limited for an upset limit of $20,921,600.00 including applicable taxes. Approved"
+support = [
+  [1, "It is recommended that the Commission authorize the award of a three-year inventory supply contract for the supply of Orion Bus parts for the period of July 2012 to July 2015 to Daimler Buses North America Limited for an upset limit of $20,921,600.00 including applicable taxes."],
+  [1, "Daimler Buses North America Limited (Daimler) was invited to submit a proposal on April 30, 2012 on the basis of single source as they are the only approved supplier of the subject parts. The proposal called for 1,236 pre-approved part types of which 1,118 part types are being recommended for award."],
+  [2, "Their initial total proposed value was $17,576,865.20 based on 1,119 part types."],
+  [2, "their original submission contained numerous and significant errors and as a result, Daimler reviewed the pricing for the entire requirement and submitted a revised bid."],
+]
+review = "67781147dfb50782a91ea2746d9d27fab8dc49808fe3d49c43028b50fa13b313"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2012/November-21/Reports/Procurement_Authoriz2.pdf?rev=e2ea58de6864420fa1a485ba28348642&hash=85C1DC2E1DFA7248FF8D2F75F0DABD09", "364b19889a70ff6c6676739b5617e1b5d15b4853a2cc7aab3a71a250fe70cd63", "ttc_archive_document"]
+decision = ["https://www.ttc.ca/All-public-meetings/board/2012/board-meetings-nov-21", "0b9e8012450873aca1bc391eb3c006925ae75711d12ede319556a3123b254d2f", "inline"]
+title = "Supply of Orion Hybrid Next Generation bus parts, January 2013 to January 2016"
+date = "2012-11-21"
+inventory = 314
+awards = [
+  ["Daimler Buses North America Limited", "$7,400,000.00"],
+]
+bids = [
+  ["Daimler Buses North America Limited", "not_stated"],
+]
+motion = ["b) Procurement Authorization – Supply of Orion Hybrid Next Generation Bus Parts", 3]
+approval = "b) Procurement Authorization – Supply of Orion Hybrid Next Generation Bus Parts It is recommended that the Commission authorize the award of a three-year inventory supply contract for the supply of Orion Hybrid Next Generation (NG) Bus parts for the period of January 2013 to January 2016 to Daimler Buses North America Limited (Daimler) for an upset limit of $7,400,000.00 including applicable taxes. Approved"
+support = [
+  [1, "It is recommended that the Commission authorize the award of a three-year inventory supply contract for the supply of Orion Hybrid Next Generation (NG) Bus parts for the period of January 2013 to January 2016 to Daimler Buses North America Limited (Daimler) for an upset limit of $7,400,000.00 including applicable taxes."],
+  [1, "Daimler Buses North America Limited (Daimler) was invited to submit a proposal on September 13, 2012 on the basis of single source as they are the only approved supplier of the subject parts. The proposal called for 320 pre-approved part types of which 314 part types are being recommended for award."],
+  [2, "As a result of negotiations, the revised pricing is approximately 18% lower in the first year of the contract based on current pricing."],
+]
+review = "19c869f506d6463e3ce5a7a55da1e3108a3e0ce81e2837af9c27e7b216569a31"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2013/April-24/Reports/Procurement_Authoriz.pdf?rev=c75aa9755ed64310b6b5eb7744dc329e&hash=802AC4D2258BA8C3128A8A71AE4CD1DB", "c814a49e05d13d92c15d0fadd2ec8589bf999035a65a40e9a1e6f2df28c1bccd", "ttc_archive_document"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2013/April-24/Decisions---Reports/Procurement_Authorization_Supply_of_Bombardier_Rail_Vehicle_.pdf?rev=5a5f0801b7ea433eba9493fc82f1a124&hash=C18284C915F16D5A6074C0D4B64C6A6B", "b10624d76c6fe8949f100f10dbd75f501d46952b17e6b71aa8e113a4d54ad8bb", "ttc_archive_document"]
+title = "Supply of Bombardier rail vehicle parts, April 29, 2013 to April 28, 2016"
+date = "2013-04-24"
+inventory = 206
+awards = [
+  ["Bombardier Transportation Canada Inc.", "$13,700,000"],
+]
+bids = [
+  ["Bombardier Transportation Canada Inc.", "not_stated"],
+]
+approval = [1, "The Board on April 24, 2013 adopted the following: 1. It is recommended that the Board authorize the award of a three-year inventory supply contract for the supply of Bombardier rail vehicle parts for the period April 29, 2013 to April 28, 2016 to Bombardier Transportation Canada Inc. in the upset limit amount of $13,700,000 including applicable taxes"]
+support = [
+  [1, "It is recommended that the Board authorize the award of a three-year inventory supply contract for the supply of Bombardier rail vehicle parts for the period April 29, 2013 to April 28, 2016 to Bombardier Transportation Canada Inc. in the upset limit amount of $13,700,000 including applicable taxes."],
+  [1, "Bombardier Transportation Canada Inc. (Bombardier) was invited to submit a proposal on January 11, 2013 as they are the car builder and only source of supply for these parts. The proposal called for various pre-approved part types and 206 items are being recommended for award. Bombardier provided a proposal and TTC staff contacted Bombardier to negotiate price reductions."],
+]
+review = "72d6aebc2d3890ed731682030ca0a1f6beead47bf92d5985f3592b4b65940105"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/September-5/8_PA__Purchase_60_Low_Floor_Wheel-Trans_Mini_Buses.pdf?rev=49236750202f4dfaa5530af53d8e6482&hash=945FF601B1C41EAED84F2E16699136F6", "136462c1f4deb5189096e55813827b806b7ed274c7f50b9b807bc2ab0390b832", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/September-5/8_PA_60_Low_Floor_Wheel-Trans_Mini_Buses_Decision.pdf?rev=6f84f298f5e14336901bdc1e17b44f7d&hash=903A88FA15B3EE43F640164434BFF487", "e511035a2ae1945837b7bc8058c37f91273b3c44bce5e50edef660a6851a4f9d", "ttc_archive_decision"]
+title = "Wheel-Trans mini-buses under the Metrolinx master agreement RFP-2016-TPI-009"
+date = "2017-09-05"
+awards = [
+  ["Creative Carriage Ltd.", "$11,400,000.00", "60 Wheel-Trans mini-buses including change allowance"],
+]
+bids = []
+approval = [1, "At its meeting of September 5, 2017, the Board approved the recommendations in the staff report, as follows: It is recommended that the Board: 1. Authorize the procurement of 60 new low floor Wheel-Trans mini-buses to Creative Carriage Ltd. in the amount of $11,400,000.00 inclusive of all applicable taxes, as follows: a. $11,100,000.00 inclusive of all applicable taxes for the purchase of 60 new low floor Wheel-Trans mini-buses for delivery in 2018, which includes options and alternatives. b. $300,000.00 inclusive of all applicable taxes as an upset limit change allowance for potential contract amendments for the 2018 purchases."]
+support = [
+  [1, "The TTC is currently contracted with Creative Carriage for the procurement of 20 new low floor Wheel-Trans mini-buses"],
+  [1, "It is recommended that the Board: 1. Authorize the procurement of 60 new low floor Wheel-Trans mini-buses to Creative Carriage Ltd. in the amount of $11,400,000.00 inclusive of all applicable taxes, as follows:"],
+  [2, "a. $11,100,000.00 inclusive of all applicable taxes for the purchase of 60 new low floor Wheel-Trans mini-buses for delivery in 2018, which includes options and alternatives. b. $300,000.00 inclusive of all applicable taxes as an upset limit change allowance for potential contract amendments for the 2018 purchases."],
+  [5, "Metrolinx released RFP-2016-TPI-009 on September 19, 2016. The RFP was issued publicly via MERX. The RFP closed on October 27, 2016. There were 15 proponents that downloaded the specifications, however only one proposal was received."],
+  [6, "Metrolinx signed the master agreement with Creative Carriage Ltd on December 29, 2016."],
+]
+related = [
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/June-12/11_Draft_Consolidated_Financial_Statements_of_TTC_for_Year_E.pdf?rev=104e52e027ae49b5bbee96415f2876e5&hash=50F1F141AD716FC9F09DC3688B2A4595", "2f111de57666abb87b0406353f5dcb0589273f5fc830e85277d6433b0fc6798c", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/September-5/Minutes_September_5_2017.pdf?rev=b0ca7c7991e2464a994d96549458d6bc", "5b1c0b502e34d4b3ffc512353b9296f43b9072dedd24665397e2bcef71236069", "ttc_archive_minutes"],
+]
+wheel_trans = ["2017-03-16", "20 Wheel-Trans mini-buses"]
+statement = [45, "On March 16, 2017, Creative Carriage Ltd. was awarded a contract for the purchase of 20 low floor Wheel‐Trans mini buses. The procurement of the new low floor Wheel‐Trans mini buses will be partially funded through the Federal Government Public Transit Infrastructure Fund (PTIF). On September 5, 2017, the Board authorized the procurement of an additional 60 low floor Wheel‐Trans mini buses for delivery in 2018, and the contract was awarded to Creative Carriage. As of December 31, 2017, the contract values for Creative Carriage are in total $14.8 million with 11 buses delivered to TTC at a cost of $2.1 million and the outstanding commitment is $12.7 million"]
+minutes = [5, "the Board adopted the recommendations in the staff report, as follows: It is recommended that the Board: 1. Authorize the procurement of 60 new low floor Wheel-Trans mini-buses to Creative Carriage Ltd. in the amount of $11,400,000.00 inclusive of all applicable taxes, as follows: a. $11,100,000.00 inclusive of all applicable taxes for the purchase of 60 new low floor Wheel-Trans mini-buses for delivery in 2018, which includes options and alternatives. b. $300,000.00 inclusive of all applicable taxes as an upset limit change allowance for potential contract amendments for the 2018 purchases. Approved"]
+review = "7ba87f7b88c878ec572ae2f0a5dcbfff4e577c00e090d3f261f89d8b8168ecc9"

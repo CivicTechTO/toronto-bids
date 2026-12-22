@@ -4153,6 +4153,85 @@ awards = [
 staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/April-30/Reports/40ft_Low_Floor_Clean_Diesel_Buses.pdf?rev=52b3207b48834342af0e2b9ad83e7bc1&hash=76823229DD8750A108B9E8C0543BE76D", "d478727d70cb019b2662574c85822d9ca1ba7387d139cf8222522fcf21f2642b", "ttc_archive_report"]
 decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/April-30/Decisions/PA_Purchase_of_40_Foot_Buses.pdf?rev=6104c880b9f94627b41254c8fe348cd2&hash=FBFCFE93CAB18FDFB5B66CFF2812730E", "810fd27fb0df68f3a343536b91eeedae478ea980453ced6530952e1aa0655e81", "ttc_archive_decision"]
 date = "2014-04-30"
+related = [
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/February-25/Supplementary_Reports/Procurement_Authorization_Amendment_Purchase_50_Buses.pdf?rev=4800790688884d45ad41324585c9948e&hash=6730B8E6D28774C482DB91B924C229F5", "fc82f7446fde875587d0653f8558345d80fd93cb1cb1e19b225db8a8133b54c4", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/February-25/Supplementary_Decisi/PAA_50_Forty_Low_Floor_Buses.pdf?rev=bac21845bc9841afbe421444469cee26&hash=9FFFDAE924339C30D43227BB6CACF58A", "282557d9f55ebe045b27f141e84cc81700625e5caed0b98d1ea1d4f1f1312985", "ttc_archive_decision"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/July-29/Reports/Purchase-108_Fourty_Foot_Low_Floor-Clean_Diesel-Buses.pdf?rev=0a7ea3561a25463380924764fc9aa514&hash=D7F19FE09BF58F934D28992BE1C9F754", "c55b2020779a15a8c71c34ac1f950687dece95998afaefc66bc6e93fcd71d198", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/July-29/Decisions/PA_Purchase_of_108_Buses.pdf?rev=9b63bc2e21b3448d8d9974c6960cc3a1&hash=F66A182BC7171FFD5716F6D947D91CF4", "2ef019a321e467901d053e92af82b906d8a258205fbf121aaac8c9e62579e512", "ttc_archive_decision"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/May-31/Reports/19_PAA_Purchase_97_Forty_Foot_Low_Floor_Clean_Diesel_City_Bu.pdf?rev=d00c8ed4b62944ba94be6ebf20967211&hash=3FD5DB904BC8A23995742E64B7F381CB", "037891c88d716b7fdbde84c6ce9d435f5eaf20dc575b19a0a39635c624c240d1", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/May-31/Decisions/PAA_Purchase_97_Forty_Foot_-Low_Floor_Buses.pdf?rev=f9bec7d068ee4fc484fb8c1e1ab21036&hash=C5D2ABC96C95962C34AA347154D4938C", "ca051f1353c4ce1491218d6eb41df8422efbf9cae79a29419cfe52b0bf929535", "ttc_archive_decision"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Reports/12_PAA_-_Purchase_285.pdf?rev=6b577351aaf142818c24023522d1d0e0&hash=F7790DA53AE81517258E17E0071EA571", "7aab07cf3ffe9694bea275f4d1f20d0d212ece79e598fe01ef3e8e01fedf8651", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/November-30/Decisions/PAA_Purchase_285_Buses.pdf?rev=bbec249577ea4f6288505ccc0ade1014&hash=B7C3FF240C547C89586EFA5FB9F549BB", "b2a59cbb9ffdbfff776767868b65c0febcb43d83784d3022e893fb490031dab6", "ttc_archive_decision"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/September-5/9_PA_Purchase_440_Low_Floor_Clean_Diesel_Buses.pdf?rev=5c0f757b610c493399d1aa0eeedbfe86&hash=2DDEF8F2B6764280399B5F7C14D11234", "b3f192ade7100b74c361902dafe9fe28ed2a77214ff80c2afed3227f161a564e", "ttc_board"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/June-12/11_Draft_Consolidated_Financial_Statements_of_TTC_for_Year_E.pdf?rev=104e52e027ae49b5bbee96415f2876e5&hash=50F1F141AD716FC9F09DC3688B2A4595", "2f111de57666abb87b0406353f5dcb0589273f5fc830e85277d6433b0fc6798c", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/May-8/1_Chief_Executive_Officers_Report_May_Update.pdf?rev=e9043bf1ef5b442cb01fc7b4efa6203b&hash=7FFA33F63F32DB307664439FCDC45A1A", "0401b82a2ca0431a78c6f6be1298a770f4c756dcf5bf6e017d901e549ea7a854", "ttc_archive_report"],
+]
+fleet = [
+  ["2015-02-25", 50, "$30,010,975.00", ["$29,670,975.00", "$340,000.00"]],
+  ["2015-07-29", 108, "$67,215,995.56", ["$63,447,995.56", "$3,768,000.00"]],
+  ["2016-05-31", 97, "$65,203,067.68", ["$58,010,227.68", "$6,643,830.00", "$286,000.00", "$263,010.00"]],
+]
+conditional = ["2016-11-30", 285, "$185,602,800.97", ["$170,505,800.97", "$12,241,000.00", "$2,676,000.00"]]
+fleet_evidence = [
+  [
+    [1, "The award of a contract to Nova Bus, a Division of Volvo Group Canada Inc. (Nova) in the amount of $32,638,072.50 in Canadian funds including all applicable taxes for the purchase of 55 Forty Foot Low Floor Clean Diesel Buses"],
+  ],
+  [
+    [1, "The Board at its April 30, 2014 meeting adopted the following: “It is recommended that the Board authorize: 1. The award of a contract to Nova Bus, a Division of Volvo Group Canada Inc. (Nova) in the amount of $32,638,072.50 in Canadian funds including all applicable taxes for the purchase of 55 Forty Foot Low Floor Clean Diesel Buses (Buses) for delivery in 2015."],
+  ],
+  [
+    [1, "Date: February 25, 2015"],
+    [1, "the amendment to contract C32PM13774 (Supplying of 55 Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $30,010,975.00 as follows: a. $29,670,975.00 inclusive of all applicable taxes for the purchase of 50 additional buses for delivery in 2015 and early 2016. b. $340,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [3, "a contract was awarded to Nova on April 30, 2014 for the 55 buses"],
+  ],
+  [
+    [1, "The Board adopted the recommendation in the staff report, as follows: “It is recommended that the Board: 1. authorize the amendment to contract C32PM13774 (Supplying of 55 Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $30,010,975.00 as follows: a) $29,670,975.00 inclusive of all applicable taxes for the purchase of 50 additional buses for delivery in 2015 and early 2016. b) $340,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+  ],
+  [
+    [1, "Date: July 29, 2015"],
+    [1, "the amendment to contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova Bus, a Division of Volvo Group Canada Inc. (Nova), in the amount of $67,215,995.56 as follows: a. $63,447,995.56 inclusive of all applicable taxes to exercise an option for the purchase of 108 additional buses for delivery in 2016 and early 2017 which includes options, alternatives, and changes as a result of the design review process. b. $3,768,000 inclusive of all applicable taxes as an upset limit change allowance"],
+    [3, "a contract was awarded to Nova on April 30, 2014 for the 55 buses"],
+  ],
+  [
+    [1, "At its meeting of July 29, 2015, the Board approved the recommendation in the staff report, as follows: “It is recommended that the Board: 1. Authorize the amendment to contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova Bus, a Division of Volvo Group Canada Inc. (Nova), in the amount of $67,215,995.56 as follows: a) $63,447,995.56 inclusive of all applicable taxes to exercise an option for the purchase of 108 additional buses for delivery in 2016 and early 2017 which includes options, alternatives, and changes as a result of the design review process. b) $3,768,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+  ],
+  [
+    [1, "Date: May 31, 2016"],
+    [1, "the amendment to Contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $65,203,067.68, as follows: 1. $58,010,227.68 inclusive of all applicable taxes for the purchase of 97 additional 40 foot buses for delivery in 2017, which includes options, alternatives, and changes already incorporated into the previous bus deliveries. 2. $6,643,830.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [2, "a contract was awarded to Nova on April 30, 2014 for the 55 buses"],
+    [2, "3. $286,000.00 inclusive of all applicable taxes as an upset limit change allowance to purchase the remaining contract spares and manuals pertaining to the 105 buses delivered in 2015. 4. $263,010.00 inclusive"],
+    [3, "approved at the February 25, 2015 Board meeting to exercise the option for the supply of an additional 50 buses"],
+  ],
+  [
+    [1, "At its meeting of May 31, 2016, the Board approved the recommendation in the staff report, as follows: “It is recommended that the Board: Authorize the amendment to Contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $65,203,067.68, as follows: 1. $58,010,227.68 inclusive of all applicable taxes for the purchase of 97 additional 40 foot buses for delivery in 2017, which includes options, alternatives, and changes already incorporated into the previous bus deliveries. 2. $6,643,830.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [1, "3. $286,000.00 inclusive of all applicable taxes as an upset limit change allowance to purchase the remaining contract spares and manuals pertaining to the 105 buses delivered in 2015. 4. 263,010.00 inclusive"],
+  ],
+  [
+    [1, "Date: November 30, 2016"],
+    [1, "To date a total of 310 forty-foot diesel buses have been approved by the Board for purchase and 97 are scheduled for delivery in 2017."],
+    [1, "Authorize the amendment to Contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $185,602,800.97, as follows: 1. $170,505,800.97 inclusive of all applicable taxes for the purchase of 285 additional 40 foot buses for delivery in 2017 and 2018"],
+    [1, "2. $12,241,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [2, "3. $2,676,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [2, "4. The procurement authorization amendment for the purchase of 285 forty foot low floor clean diesel city buses is subject to City Council approval"],
+  ],
+  [
+    [1, "The Board approved the recommendations in the staff report"],
+    [1, "Authorize the amendment to Contract C32PM13774 (Supply of Forty Foot Low Floor Clean Diesel City Buses) with Nova in the amount of $185,602,800.97, as follows: 1. $170,505,800.97 inclusive of all applicable taxes for the purchase of 285 additional 40 foot buses for delivery in 2017 and 2018"],
+    [1, "2. $12,241,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [1, "3. $2,676,000.00 inclusive of all applicable taxes as an upset limit change allowance"],
+    [1, "4. The procurement authorization amendment for the purchase of 285 forty foot low floor clean diesel city buses is subject to City Council approval"],
+  ],
+  [
+    [3, "At its November 30, 2016 meeting, the Board approved the purchase of 285 buses and all are eligible for PTIF funding: https://www.ttc.ca/About_the_TTC/Commission_reports_and_information/Commission_ meetings/2016/November_30/Reports/12_PAA_-_Purchase_285.pdf"],
+  ],
+  [
+    [44, "the Board authorized the purchase of an additional 97 40‐foot low floor clean diesel buses and 285 40‐foot low floor clean diesel buses in November 2016 for delivery in 2017 and 2018."],
+  ],
+  [
+    [58, "Bus Maintenance received 342 to correct high level of no heat new Nova buses in 2017 and 40 conditions. new Nova buses in Q1-2018"],
+  ],
+]
+review = "74c217cd40477a6ecd6d7f605e2e39679bc8d71ea2b6f1a084cb2db9d4d7c583"
 
 [[reports.calls]]
 # Staff pp. 3–5. New Flyer failed a mandatory requirement. Exclude the separate allowance.
@@ -4174,7 +4253,39 @@ date = "2014-05-28"
 related = [
   ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/April-30/Decisions/PA_Sedan_Meter_Based_Taxi_Service_for_Wheel_Trans.pdf?rev=c8219693cddf48a49aea37fe875abe3c&hash=AFE788C2C50502C7A52723A4AC15E0AF", "b0619f7042806ef7bdba18ce161c4aeb8abcd574c114849ce27ebed237f3a714", "ttc_archive_decision"],
   ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/May_28/Supplementary_Reports/Sedan_TaxivReport.pdf?rev=4face0905ceb493590550d46a598dfc4&hash=9897A10A4F3BAF45C464117769879CCD", "e3ce3865587355c766b2c4124aafbe95a44945de67ee07890db7d2f14a6cb268", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/July-12/8_PA_Amendments_Wheel_Trans_Sedan_Meter_Basesd_Accessible_Ta.pdf?rev=d518f58f1df840f89de75a3c46a99289&hash=D44594E99ABA57F97BDB9A1E65B3FF1A", "4433620e2f4bd5f6181e615429db71820b6ee380979d49f8b45010418895fc8d", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/July-12/8_PAA_Wheel-Trans_Sedan_Meter-Based_Accessible_Taxi_Contract.pdf?rev=2e0754c165df4acf967d4e730769d8d9&hash=0EBD6BEFBA5767EC071D645EAC8D2C13", "00b7f3bda96d8882ae46bc67f99e0b49e2b156a21e372014d8206821b47f1fb9", "ttc_archive_decision"],
 ]
+fleet = [
+  ["2017-07-12", "C34PZ14797", "Associated Toronto Taxi-Cab Co-operative Limited", "$26,000,000", "$66,000,000"],
+  ["2017-07-12", "C34PZ14798", "Beck Taxi Ltd.", "$41,000,000", "$81,000,000"],
+]
+fleet_evidence = [
+  [
+    [1, "Beck Taxi Limited (Beck) $ 40,000,000 Associated Toronto Taxi Cab Co-Operative Limited (Co-Op) $ 40,000,000"],
+    [7, "REQUEST FOR BIDS (RFB) NO. P34PZ13766"],
+  ],
+  [
+    [1, "The Board at its meeting of Wednesday, May 28, 2014 adopted the recommendation"],
+    [1, "Approve the recommendation in the deferred report Attachment ‘A’"],
+  ],
+  [
+    [1, "The Board at its April 30, 2014 meeting deferred this item to the next regular meeting of the Board on May 28, 2014."],
+  ],
+  [
+    [1, "At its meeting of April 30, 2014, Attachment ‘A’ was deferred."],
+    [1, "As set out in Attachment ‘A’ only two compliant and acceptable bids were received"],
+  ],
+  [
+    [2, "Authorize amendments to increase the upset limits of the two Sedan Meter-Based Taxi Service Contracts as follows: a. Contract No. C34PZ14797, Associated Toronto Taxi-Cab Co-operative Limited, in the amount of $26,000,000 inclusive of all applicable taxes, increasing the total upset limit from $40,000,000 to $66,000,000; and b. Contract No. C34PZ14798, Beck Taxi Ltd., in the amount of $41,000,000 inclusive of all applicable taxes, increasing the total upset limit from $40,000,000 to $81,000,000."],
+    [3, "A competitive bid process was conducted in early 2014 for the Sedan Meter-Based Taxi Service Contracts. As a result of this competitive bid process, two contracts were awarded for a five- year term to July 4, 2019, with an option to extend for up to two additional one-year terms at the TTC’s sole discretion. http://www.ttc.ca/About_the_TTC/Commission_reports_and_information/Commission_meeting s/2014/April_30/Reports/Procurement_Authorization_Sedan_MeterBased_Taxi_Service_for_.pd f"],
+  ],
+  [
+    [1, "At its meeting of July 12, 2017, the Board approved the recommendations in the staff report, amended as follows: 1. Authorize amendments to increase the upset limits of the two Sedan Meter-Based Taxi Service Contracts as follows: a. Contract No. C34PZ14797, Associated Toronto Taxi-Cab Co-operative Limited, in the amount of $26,000,000 inclusive of all applicable taxes, increasing the total upset limit from $40,000,000 to $66,000,000; and b. Contract No. C34PZ14798, Beck Taxi Ltd., in the amount of $41,000,000 inclusive of all applicable taxes, increasing the total upset limit from $40,000,000 to $81,000,000."],
+    [1, "the four Wheel-Trans Accessible Taxi Services Contracts in the total amount of $96,000,000 inclusive of all applicable taxes, increasing the total upset limit from $120,000,000 to $216,000,000 and delegate authority to the Chief Executive Officer (CEO) to distribute the subject increases"],
+  ],
+]
+review = "f8f6759d38bbbe1100080a124f91a7aa8421b3d87ad7e31ab38ee3e63dd27baa"
 
 [[reports.calls]]
 # Staff pp. 1–5, 7. Use Able Atlantic (2013) from the submission and rejection narrative. Appendix A instead says (1992). The April decision deferred the report. The May decision adopted the deferred recommendation.
@@ -6180,3 +6291,43 @@ reference = "S85-42"
 title = "Bloor-Yonge Station Capacity Enhancement"
 bids = []
 awards = [["AECOM Canada Ltd.", "$4,000,000", "July 2022 increase"]]
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/April-20/7_PA_SRT_Repairs.pdf?rev=3c0c1fecec8841c780ff8eb88a3c0446&hash=495138C5AC31BCB9CEFB49A75E44EFD6", "db8f9a14ee56c45c6fc5d7c61e84e49af4cfadb9351c0983e87dae191aa97f1a", "ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/April-20/7_PA_SRT_Vehicle_Structural_Repairs_Decision.pdf?rev=b1ac0783d5494fda83385d871b386951&hash=40F87F98763989901B43E1E09550DD2F", "69b8382e94cb07b825b352e8cc8f9cf9fb0e31af7e47339cb62fba4d827ffa82", "ttc_archive_decision"]
+date = "2017-04-20"
+related = [
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/May-8/13_Fleet_Life_Extension_Line_3_Scarborough.pdf?rev=18c5f34047404d4d85b96739a28dc881&hash=F29A1814799B8442598FB4275E1AA16E", "0b7e12817a15500b06cf0fb4ecfa9dfff59c3c0b9f0a7ef38ba8b3b4fbf0d946", "ttc_archive_report"],
+  ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/May-8/13_Fleet_Life_Extension_Line_3_Scarborough_Decision.pdf?rev=6780aca083444c1cad17eb1ae9fae9f9&hash=C908B75466BDA7E87981B6C77C489C2B", "5833211a84ad91abf57e6cf6fff5ca27d3881cc0af7d42671fe419266e5cd04c", "ttc_archive_decision"],
+]
+fleet = [
+  ["2018-05-08", "Bombardier Transportation", "$5,303,979.88", "XL5004 increase, 58 trucks including HST"],
+]
+fleet_evidence = [
+  [
+    [1, "Date: April 20, 2017"],
+    [1, "Contract amendment to Bombardier for Repair and Replacement Contract XL5004, increasing the amount by $6,040,671.52 for the repair of the remaining 26 SRT"],
+    [2, "vehicles, bringing the total contract price to $6,773,127.35 and extending the contract expiry date to December 19, 2019 on the basis of sole source of which: i. $4,996,211.38 is set as base repair work for the fleet which includes the removal of the vehicle floors and door corner post structural components, performing a condition assessment of the frames, re-assembly of the vehicle, installation of new floor substructure and installation of new flooring material. ii. $1,044,460.14 has been included in the above contract price as an allowance for additional condition based repairs"],
+    [4, "Bombardier has provided three repair prices for varying degrees of deterioration in the frames."],
+    [4, "A Request for Quotation (RFQ) was issued to Bombardier on January 25, 2017 for structural repair services of 26 Line 3 vehicles on the basis of sole source"],
+  ],
+  [
+    [1, "At its meeting of April 20, 2017, the Board approved the recommendations in the staff report, as follows: It is recommended that the Board authorize 1. Contract amendment to Bombardier for Repair and Replacement Contract XL5004, increasing the amount by $6,040,671.52 for the repair of the remaining 26 SRT vehicles, bringing the total contract price to $6,773,127.35 and extending the contract expiry date to December 19, 2019 on the basis of sole source of which: 1. $4,996,211.38 is set as base repair work for the fleet which includes the removal of the vehicle floors and door corner post structural components, performing a condition assessment of the frames, re-assembly of the vehicle, installation of new floor substructure and installation of new flooring material. 2. $1,044,460.14 has been included in the above contract price as an allowance for additional condition based repairs"],
+  ],
+  [
+    [1, "Date: May 08, 2018"],
+    [1, "The Board authorize an amendment to the Bombardier Transportation Contract XL5004 \"Repair and Replacement of SRT Carbody\", by $5,303,979.88 (Incl. HST) to complete reconditioning of the fleet's 58 trucks, bringing the overall contract price to $13,942,448.33. This will also extend the contract expiry date to December 31, 2020 on the basis of an amendment to TTC PO C31PA16912 (OEM Bombardier Transportation contract XL5004) of which: i. $3,566,023.49 is set as base repair costs including the machining, welding, and mechanical repair of the truck components by the OEM approved vendor; ii. $482,393.05 is set as condition dependant repair costs by OEM vendor"],
+    [2, "iii. $1,255,563.34 is set for component evaluation, project oversight"],
+  ],
+  [
+    [1, "At its meeting on May 8, 2018, the TTC Board adopted the recommendations in the staff report as follows: It is recommended that: 1. The Board authorize an amendment to the Bombardier Transportation Contract XL5004 “Repair and Replacement of SRT Carbody”, by $5,303,979.88 (Incl. HST) to complete reconditioning of the fleet’s 58 trucks, bringing the overall contract price to $13,942,448.33. This will also extend the contract expiry date to December 31, 2020 on the basis of an amendment to TTC PO C31PA16912 (OEM Bombardier Transportation contract XL5004) of which: a. $3,566,023.49 is set as base repair costs including the machining, welding, and mechanical repair of the truck components by the OEM approved vendor; b. $482,393.05 is set as condition dependent repair costs by OEM vendor; c. $1,255,563.34 is set for component evaluation, project oversight"],
+  ],
+]
+review = "c893350d822fca1b5dac2638b6b3514699239fbb57016e995ecb68cbdc17aab2"
+
+[[reports.calls]]
+reference = "C31PA16912"
+title = "Repair and Replacement of SRT Carbody (XL5004)"
+stage = "Sole-source RFQ for 26 SRT vehicles"
+bids = [["Bombardier", "not_stated"]]
+awards = [["Bombardier", "$6,040,671.52", "XL5004 increase, 26 SRT vehicles including allowance"]]

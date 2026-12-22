@@ -10,7 +10,7 @@ from toronto_bids.linking.agency_reference import normalize_agency_reference
 from toronto_bids.linking.supplier import supplier_key
 from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation
 from toronto_bids.sources import ttc_confirmations, ttc_minutes, ttc_submissions
-from toronto_bids.sources.reviewed import import_agency_rows
+from toronto_bids.sources.reviewed import import_agency_rows, report_references, report_urls
 
 BUYER = "toronto-transit-commission"
 SOURCE = "ttc_board"
@@ -140,16 +140,56 @@ def _check_city_roster(conn, item, support, vote):
         raise ValueError("Changed TTC roster total")
 
 
-def _check_city_contracts(conn, root, item, support):
-    """These City competitions led to distinct TTC contracts, with the votes in the minutes."""
+def _inline_vote(root, item):
     _, digest, _ = item["decision"]
     page = (root / "pages" / (digest + ".html")).read_text(encoding="utf-8")
     body = ttc_minutes._meeting(page, item["date"])
     vote = ttc_minutes._passage(body, *item["motion"])
-    if (item["staff"][0] not in body.xpath("//a/@href") or item["bids"]
-            or vote != item["approval"] or "It is recommended that the Commission" not in vote
-            or not vote.endswith(" Approved")):
-        raise ValueError("Missing TTC vote on City-based contracts")
+    if (item["staff"][0] not in body.xpath("//a/@href") or vote != item["approval"]
+            or "It is recommended that the Commission" not in vote or not vote.endswith(" Approved")):
+        raise ValueError("Missing TTC vote in meeting minutes")
+    return vote
+
+
+def _check_inventory(item, support, vote):
+    """An approved inventory limit and a negotiated offer have different amounts."""
+    (name, limit), = item["awards"]
+    if item["decision"][2] == "inline":
+        motion = vote.removeprefix(item["motion"][0]).strip().removesuffix(" Approved")
+    else:
+        day = date.fromisoformat(item["date"])
+        heading = f"The Board on {day:%B} {day.day}, {day.year} adopted the following: 1. "
+        if not vote.startswith(heading):
+            raise ValueError("Missing TTC rail parts approval")
+        motion = vote.removeprefix(heading)
+    if (not motion or motion not in support or "three-year inventory supply contract" not in motion
+            or "including applicable taxes" not in motion
+            or ttc_minutes._allocations(motion, []) != [(name, limit)]
+            or not re.search(rf"(?<![\d,]){item['inventory']:,} (?:part types|items) are being recommended", support)
+            or f"{name} (" not in support or "was invited to submit a proposal" not in support):
+        raise ValueError(f"Conflicting TTC inventory approval for {name}")
+
+    bids = [[name, "not_stated"]]
+    if "initial total proposed value" in support:
+        initial = re.search(r"initial total proposed value was (\$[\d,]+\.\d\d) based on ([\d,]+) part types", support)
+        if (not initial or "original submission contained numerous and significant errors" not in support
+                or "submitted a revised bid" not in support):
+            raise ValueError("Missing TTC initial proposal correction")
+        amount, types = initial.groups()
+        bids = [
+            [name, "not_stated", amount, f"Initial proposal, {types} types, superseded", "Initial total proposed value"],
+            [name, "not_stated", "", "Revised bid"],
+        ]
+    elif "the revised pricing" not in support and "provided a proposal" not in support:
+        raise ValueError(f"Missing TTC inventory proposal from {name}")
+    if item["bids"] != bids or item.get("hst_basis"):
+        raise ValueError(f"Conflicting TTC inventory proposal from {name}")
+
+
+def _check_city_contracts(conn, item, support, vote):
+    """These City competitions led to distinct TTC contracts, with the votes in the minutes."""
+    if item["bids"]:
+        raise ValueError("Unexpected City bids on TTC contracts")
     if "corroboration" in item:
         _check_city_roster(conn, item, support, vote)
         return
@@ -162,24 +202,60 @@ def _check_city_contracts(conn, root, item, support):
             raise ValueError(f"Unconfirmed TTC telecommunications order for {lot}")
 
 
+def _wheel_trans(conn, item, vote, support):
+    """The master agreement has two TTC orders. Only the second has its own published ceiling."""
+    statement, minutes = item["related"]
+    accounts = ttc_submissions._passage(conn, statement, item["statement"])
+    resolution = ttc_submissions._passage(conn, minutes, item["minutes"])
+    first, lot = item["wheel_trans"]
+    (name, amount, scope), = item["awards"]
+    motion = vote.partition("as follows: ")[2]
+    if (statement[2] != "ttc_archive_report" or minutes[2] != "ttc_archive_minutes"
+            or len({doc[1] for doc in (item["staff"], item["decision"], statement, minutes)}) != 4
+            or item["bids"] or item["date"] != "2017-09-05" or first != "2017-03-16"
+            or lot != "20 Wheel-Trans mini-buses"
+            or scope != "60 Wheel-Trans mini-buses including change allowance"
+            or "Metrolinx released RFP-2016-TPI-009" not in support
+            or "Metrolinx signed the master agreement with Creative Carriage Ltd on December 29, 2016" not in support
+            or "currently contracted with Creative Carriage for the procurement of 20" not in support
+            or f"On March 16, 2017, {name} was awarded a contract for the purchase of 20" not in accounts
+            or "On September 5, 2017, the Board authorized the procurement of an additional 60" not in accounts
+            or "the contract was awarded to Creative Carriage" not in accounts
+            or "$14.8 million with 11 buses delivered to TTC at a cost of $2.1 million" not in accounts
+            or "the Board adopted the recommendations" not in resolution or not resolution.endswith(" Approved")
+            or not motion or motion not in resolution or motion not in support
+            or f"procurement of 60 new low floor Wheel-Trans mini-buses to {name} in the amount of {amount}" not in motion
+            or amount != "$11,400,000.00" or "$11,100,000.00 inclusive" not in motion
+            or "$300,000.00 inclusive" not in motion or "upset limit change allowance" not in motion):
+        raise ValueError("Conflicting TTC and Metrolinx orders for Wheel-Trans")
+
+
 def _check_vote(conn, root, item):
     staff, decision = item["staff"], item["decision"]
+    vote_kind = "ttc_archive_document" if "inventory" in item else "ttc_archive_decision"
     if (staff[2] not in {"ttc_archive_document", "ttc_archive_report"}
-            or decision[2] not in {"ttc_archive_decision", "inline"} or decision[1] == staff[1]
+            or decision[2] not in {vote_kind, "inline"} or decision[1] == staff[1]
             or "reference" in item or not item["support"] or not item["awards"]
             or ttc_confirmations.fingerprint(item, []) != item["review"]):
         raise ValueError(f"Changed TTC purchase review for {staff[0]}")
     support = " ".join(ttc_submissions._passage(conn, staff, quote) for quote in item["support"])
-    if decision[2] == "inline":
-        _check_city_contracts(conn, root, item, support)
+    vote = (_inline_vote(root, item) if decision[2] == "inline" else
+            ttc_submissions._passage(conn, decision, item["approval"]))
+    if "inventory" in item:
+        _check_inventory(item, support, vote)
         return support
-    vote = ttc_submissions._passage(conn, decision, item["approval"])
+    if decision[2] == "inline":
+        _check_city_contracts(conn, item, support, vote)
+        return support
     day = date.fromisoformat(item["date"])
     if "meeting" in item:
         _check_meeting(root, item, vote)
     elif f"{day:%B} {day.day}, {day.year}" not in vote:
         raise ValueError(f"Missing dated TTC approval for {staff[0]}")
     action = ("award", "enter into an agreement", "enter into a new contract", "approve a single source order")
+    if "wheel_trans" in item:
+        _wheel_trans(conn, item, vote, support)
+        action = ("Authorize the procurement of",)
     if ("Board" not in vote or not re.search(r"\b(?:adopted|approved) the", vote)
             or not any(text in vote for text in action)):
         raise ValueError(f"Missing TTC approval for {staff[0]}")
@@ -295,8 +371,13 @@ def _prior_workcars(conn, buyer, item, support, groups):
 def _check_overlap(conn, buyer, review, awards):
     """Guard the reviewed papers and flag unresolved supplier and award collisions."""
     expected = {}
+    shared_orders = {}
     for item in review:
         papers = [item["staff"]]
+        if "wheel_trans" in item:
+            # The minutes and accounts cover many orders. Reserve only this supplier's two purchases.
+            for alias in ("Creative Carriage", "Creative Carriage Ltd.", "Creative Carriage Limited"):
+                shared_orders[supplier_key(alias)] = (item["staff"][0], {doc[0] for doc in item["related"]})
         if item["decision"][2] != "inline":  # A meeting can approve several unrelated purchases.
             papers.append(item["decision"])
         if "bell" in item:
@@ -310,9 +391,9 @@ def _check_overlap(conn, buyer, review, awards):
         expected[item["staff"][0]].update(ref for ref, _ in item.get("previous", []))
         if "bell" in item:
             expected[item["staff"][0]].add(item["staff"][0] + "#page=1")
-    for ref, report in conn.execute("SELECT native_ref,report_url FROM agency_bid WHERE buyer_id=?", (buyer,)):
-        if report in expected and ref not in expected[report]:
-            raise ValueError(f"Conflicting TTC submission for {report}")
+    for table, ref, _, urls in report_references(conn, buyer):
+        if any(url in expected and ref not in expected[url] for url in urls):
+            raise ValueError(f"Conflicting TTC purchase reference {ref} in {table}")
     by_supplier = {}
     for award in awards:
         by_supplier.setdefault(supplier_key(award.supplier_name_raw), []).append(award)
@@ -320,9 +401,12 @@ def _check_overlap(conn, buyer, review, awards):
         SELECT native_ref,report_url,staff_report_url,supplier_name_raw,award_amount,award_amount_numeric,award_date
         FROM agency_award WHERE buyer_id=?
     """, (buyer,)):
-        if any(url in expected and ref not in expected[url] for url in (decision, staff)):
-            raise ValueError(f"Conflicting TTC decision for {ref}")
-        for award in by_supplier.get(supplier_key(supplier), []):
+        key = supplier_key(supplier)
+        if key in shared_orders:
+            reference, papers = shared_orders[key]
+            if ref != reference and report_urls(ref, decision, staff) & papers:
+                raise ValueError(f"Possible duplicate TTC order for {supplier}")
+        for award in by_supplier.get(key, []):
             if ref == award.native_ref:
                 continue
             # An equal cap on a separately documented earlier purchase is not a collision.
@@ -356,6 +440,12 @@ def import_history(conn, data_dir):
         ))
         for bid in item["bids"]:
             groups["agency_bid"].append(ttc_submissions._bid(buyer, ref, ref, item, *bid))
+        if "wheel_trans" in item:
+            first, lot = item["wheel_trans"]
+            groups["agency_award"].append(AgencyAward(
+                buyer, ref, item["awards"][0][0], None, source=SOURCE, report_url=item["related"][0][0],
+                staff_report_url=ref, award_date=first, lot=lot,
+            ))
         limits = [(award, item["date"]) for award in item["awards"]]
         if "prior" in item:
             limits.append((item["prior"], None))
