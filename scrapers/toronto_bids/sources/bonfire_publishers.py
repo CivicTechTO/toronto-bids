@@ -10,23 +10,79 @@ from toronto_bids.sources.reviewed import verify_pdf
 FILES = json.loads(resources.files("toronto_bids").joinpath("data/bonfire_publishers.json").read_text())
 
 
+def _check_listing(conn, portal, expected):
+    row = conn.execute(
+        """SELECT b.slug,p.native_ref,p.title,p.closing_date,p.buyer_label
+           FROM portal_listing p JOIN buyer b ON b.id=p.buyer_id
+           WHERE p.source='bonfire' AND p.portal_url=?""", (portal,)
+    ).fetchone()
+    if not row or tuple(row) != expected:
+        raise ValueError(f"Missing or conflicting Bonfire listing for {portal}")
+
+
+def _verify_source(conn, path, url, digest, kind=None):
+    verify_pdf(path, digest)
+    held = conn.execute("SELECT kind, sha256, http_status FROM background_pdf WHERE url=?", (url,)).fetchone()
+    if held and (tuple(held[1:]) != (digest, None) or (kind and held[0] != kind)):
+        raise ValueError(f"Conflicting publisher report at {url}")
+
+
+def _archive(conn, data_dir, sources):
+    before = conn.total_changes
+    for portal, url, kind, path, digest in sources:
+        receipt = archive_document(conn, data_dir, portal, url, kind, path, publisher_filename=True)
+        if receipt["sha256"] != digest:
+            raise ValueError(f"Source changed during archive of {url}")
+    return {"bonfire_document": conn.total_changes - before}
+
+
 def import_files(conn, data_dir):
     root = Path(data_dir) / "agencies/bonfire/publisher"
     sources = []
     for entry in FILES:
         digest = entry["sha256"]
-        path = root / digest / entry["source_url"].rsplit("/", 1)[1]
-        verify_pdf(path, digest)
-        listing = conn.execute(
-            """SELECT b.slug, p.native_ref FROM portal_listing p JOIN buyer b ON b.id=p.buyer_id
-               WHERE p.source='bonfire' AND p.portal_url=?""", (entry["opportunity"],)
-        ).fetchone()
-        if not listing or tuple(listing) != (entry["buyer"], entry["reference"]):
-            raise ValueError(f"Missing or conflicting Bonfire listing for {entry['reference']}")
-        sources.append((entry, path))
-    before = conn.total_changes
-    for entry, path in sources:
-        receipt = archive_document(conn, data_dir, entry["opportunity"], entry["source_url"], entry["kind"], path)
-        if receipt["sha256"] != entry["sha256"]:
-            raise ValueError(f"Source changed during archive of {path.name}")
-    return {"bonfire_document": conn.total_changes - before}
+        portal, url = entry["opportunity"], entry["source_url"]
+        path = root / digest / url.rsplit("/", 1)[1]
+        _verify_source(conn, path, url, digest)
+        _check_listing(conn, portal, (entry["buyer"], entry["reference"], entry["title"],
+                                      entry["closing_date"], entry["buyer_label"]))
+        sources.append((portal, url, entry["kind"], path, digest))
+    return _archive(conn, data_dir, sources)
+
+
+def _reports():
+    """Use the reviewed portal identities and publisher hashes, including shared schedules."""
+    from toronto_bids.linking.agency_portal import reviewed_links
+    from toronto_bids.sources import tchc_awards
+
+    for folder, slug in (("ep", "exhibition-place"), ("tpl", "toronto-public-library"),
+                         ("tchc", "toronto-community-housing")):
+        for link in reviewed_links(folder + "_board"):
+            notice = (slug, link["portal_ref"], link["portal_title"], link["portal_closing_date"],
+                      link["portal_buyer_label"])
+            yield notice, link["portal_url"], folder, link["report_url"], link["sha256"]
+            if original := link.get("original_report"):
+                yield notice, link["portal_url"], folder, original["url"], original["sha256"]
+
+    for item in tchc_awards.AWARDS:
+        notice = ("toronto-community-housing", item["portal_ref"], item["portal_title"], item["closing_date"],
+                  "Toronto Community Housing")
+        portal = "https://torontohousing.bonfirehub.ca/opportunities/" + item["notice"]
+        year = item["year"]
+        yield notice, portal, "tchc_awards", tchc_awards.url(year), tchc_awards.REPORTS[year]["sha256"]
+
+
+def import_reports(conn, data_dir):
+    paths = {}
+    sources = []
+    for expected, portal, folder, url, digest in _reports():
+        _check_listing(conn, portal, expected)
+        path = Path(data_dir) / "agencies" / folder / (digest + ".pdf")
+        if url not in paths:
+            kind = "tchc_awards" if folder == "tchc_awards" else "agency_board"
+            _verify_source(conn, path, url, digest, kind)
+            paths[url] = path
+        elif paths[url] != path:
+            raise ValueError(f"Inconsistent publisher report for {url}")
+        sources.append((portal, url, "supporting", path, digest))
+    return _archive(conn, data_dir, sources)

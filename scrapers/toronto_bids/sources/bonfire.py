@@ -307,7 +307,7 @@ def validate_document_pdf(path):
         raise ValueError("Supporting PDF has no readable pages")
 
 
-def archive_document(conn, data_dir, opportunity, source_url, kind, file):
+def archive_document(conn, data_dir, opportunity, source_url, kind, file, *, publisher_filename=False):
     """Keep original supporting bytes with provenance on an existing Bonfire listing."""
     origin = urlsplit(source_url)
     if (origin.scheme != 'https' or not origin.hostname or origin.username or origin.password
@@ -317,6 +317,9 @@ def archive_document(conn, data_dir, opportunity, source_url, kind, file):
         raise ValueError('Unknown Bonfire document kind')
 
     path = Path(file)
+    filename = origin.path.rsplit("/", 1)[-1] if publisher_filename else path.name
+    if publisher_filename and (not filename.lower().endswith(".pdf") or path.suffix.lower() != ".pdf"):
+        raise ValueError("A publisher report needs a PDF filename")
     # A reviewed set of files shares the importer's transaction.
     with nullcontext() if conn.in_transaction else conn:
         if not conn.in_transaction:
@@ -342,7 +345,7 @@ def archive_document(conn, data_dir, opportunity, source_url, kind, file):
                 digest = hashlib.file_digest(staged, 'sha256').hexdigest()
                 prior = conn.execute("""SELECT kind, size_bytes, archive_path FROM bonfire_document
                     WHERE buyer_id=? AND portal_url=? AND source_url=? AND filename=? AND sha256=?""",
-                                     (buyer_id, opportunity, source_url, path.name, digest)).fetchone()
+                                     (buyer_id, opportunity, source_url, filename, digest)).fetchone()
                 target = root / (digest + '.bin')
                 archive_path = target.relative_to(data_dir).as_posix()
                 if prior and tuple(prior) != (kind, size, archive_path):
@@ -357,8 +360,8 @@ def archive_document(conn, data_dir, opportunity, source_url, kind, file):
                     conn.execute("""INSERT INTO bonfire_document
                         (buyer_id, portal_url, source_url, filename, kind, sha256, size_bytes, archive_path)
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-                                 (buyer_id, opportunity, source_url, path.name, kind, digest, size, archive_path))
+                                 (buyer_id, opportunity, source_url, filename, kind, digest, size, archive_path))
             finally:
                 temporary.unlink(missing_ok=True)
-    return dict(opportunity=opportunity, filename=path.name, kind=kind, sha256=digest,
+    return dict(opportunity=opportunity, filename=filename, kind=kind, sha256=digest,
                 size_bytes=size, archive_path=archive_path)

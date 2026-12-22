@@ -5,7 +5,10 @@
     "opportunity": "https://explace.bonfirehub.ca/opportunities/62685",
     "source_url": "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-235063.pdf",
     "sha256": "c5878cd823892e5d938b7d76f38abe104c07a8c1436002bb9302329c6ceb495b",
-    "kind": "supporting"
+    "kind": "supporting",
+    "title": "Enercare Centre - Cooling Tower Replacement",
+    "closing_date": "2023-03-07T17:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -13,7 +16,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/89992",
     "source_url": "https://taf.ca/custom/uploads/2025/02/RFP-Creative-Services.pdf",
     "sha256": "514bd42d3fe5d3ae2efc5e7d11fb73a0ec21e04b532c5e869359172b59022819",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Creative & Website Services",
+    "closing_date": "2025-03-24T21:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -21,7 +27,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/91419",
     "source_url": "https://taf.ca/custom/uploads/2025/04/Addendum-No-1-Development-of-a-Public-EV-Charging-Action-Plan.pdf",
     "sha256": "52d4a73b80cb7a3cfd3e4b199584280d1a5946d51a8426ef045128b6f81acc17",
-    "kind": "addendum"
+    "kind": "addendum",
+    "title": "Development of a Public EV Charging Action Plan",
+    "closing_date": "2025-05-05T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -29,7 +38,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/91419",
     "source_url": "https://taf.ca/custom/uploads/2025/04/Addendum-No-2-Revision-of-RFP.pdf",
     "sha256": "05e42573adeb0ed7cde1ae8aace754af00acba0d72bf0134b3b1f9111800262d",
-    "kind": "addendum"
+    "kind": "addendum",
+    "title": "Development of a Public EV Charging Action Plan",
+    "closing_date": "2025-05-05T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -37,7 +49,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/91419",
     "source_url": "https://taf.ca/custom/uploads/2025/03/Development-of-a-Public-EV-Charging-Action-Plan.pdf",
     "sha256": "e8481309d46a843674a6d53e46c01723fbd055efbcb6028338f361de67535c77",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Development of a Public EV Charging Action Plan",
+    "closing_date": "2025-05-05T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -45,7 +60,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/91498",
     "source_url": "https://taf.ca/custom/uploads/2025/04/RFP-Grant-Writing-Services.pdf",
     "sha256": "7f90990b67a5ff1be9d1c518506610c6f3236fe24f17196a3407312f9a2bbaa6",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Grant Writing Services",
+    "closing_date": "2025-04-28T21:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -53,7 +71,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/94259",
     "source_url": "https://taf.ca/custom/uploads/2025/06/RFP-Government-Relations-Support-1.pdf",
     "sha256": "83c53537a8dc45fcf82f81878e7f8e0dc1216e817e6d12aab9f4ed0c1958b1a4",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Government Relations Support",
+    "closing_date": "2025-07-02T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -61,7 +82,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/94259",
     "source_url": "https://taf.ca/custom/uploads/2025/06/RFP-Government-Relations-Support.pdf",
     "sha256": "e1f3d67f378f7979e90c55e6eab9d5d0d397f5a7239628ddd8792bee31c55fac",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Government Relations Support",
+    "closing_date": "2025-07-02T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -69,7 +93,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/93470",
     "source_url": "https://taf.ca/custom/uploads/2025/05/RFP-EV-ready-MURBs-Electrical-Engg-Firms.pdf",
     "sha256": "1138f8db62dd670633c7906cb94984665a322359afaf7935bd816cf55d2a2987",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Electrical Infrastructure assessment and design for Comprehensive EV-readiness in multi-family buildings",
+    "closing_date": "2025-06-11T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -77,7 +104,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/94784",
     "source_url": "https://taf.ca/custom/uploads/2025/07/Addendum-No-1.pdf",
     "sha256": "2cf92a6a948409823be22f71f02d95b8d18e557574f198d13bf352b112267a85",
-    "kind": "addendum"
+    "kind": "addendum",
+    "title": "EV Charging System supply and management in GTHA multi-family buildings",
+    "closing_date": "2025-07-23T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -85,7 +115,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/94784",
     "source_url": "https://taf.ca/custom/uploads/2025/06/RFP-EV-Charging-System-supply-and-management-in-GTHA-multi-family-buildings.pdf",
     "sha256": "4f5bdbc4cabc73f340d95611d26d6dd4b50ce84438197e8acf7029b3d80f2aa4",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "EV Charging System supply and management in GTHA multi-family buildings",
+    "closing_date": "2025-07-23T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -93,7 +126,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/94784",
     "source_url": "https://taf.ca/custom/uploads/2025/07/Questions-Answers.pdf",
     "sha256": "8ab6464d495d00c321655edbbb98e9d938be9e4dc40193d83d133eb7e726ff58",
-    "kind": "supporting"
+    "kind": "supporting",
+    "title": "EV Charging System supply and management in GTHA multi-family buildings",
+    "closing_date": "2025-07-23T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -101,7 +137,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/96729",
     "source_url": "https://taf.ca/custom/uploads/2025/08/RFP-Solar-and-Storage.pdf",
     "sha256": "3764a08175750efe928a78db62a6c69b4c3da3ac96a048ca17e85c263a7bfb21",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Solar and Storage",
+    "closing_date": "2025-09-19T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -109,7 +148,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/96990",
     "source_url": "https://taf.ca/custom/uploads/2025/08/RFP-EDI-Survey-and-Reporting.pdf",
     "sha256": "fcfbac6d94e7de71de0333b24597673fef6b3e4e8d5b6b7b533f8d8629ece9d1",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "EDI Survey and Reporting",
+    "closing_date": "2025-09-19T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -117,7 +159,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/100946",
     "source_url": "https://taf.ca/custom/uploads/2025/12/RFSQ_Electrical-Contractors_EV-Ready-MURBS.pdf",
     "sha256": "0320f453eebd70fe893094b510497651c7e9c85906441828b8e68f275926372e",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Electrician for EV Charger Installations  across GTHA Condos & Apartments",
+    "closing_date": "2026-01-23T18:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -125,7 +170,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/94117",
     "source_url": "https://taf.ca/custom/uploads/2025/06/Addendum-No-1-Submission-Deadline-Extension.pdf",
     "sha256": "8deb94d4dda47617a620315c52906b14c144b54977416c4370627d893b09b42b",
-    "kind": "addendum"
+    "kind": "addendum",
+    "title": "Enhanced Reserve Fund Study (ERFS)",
+    "closing_date": "2025-07-07T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -133,7 +181,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/94117",
     "source_url": "https://taf.ca/custom/uploads/2025/06/RFSQ-Enhanced-Reserve-Fund-Studies-ERFS.pdf",
     "sha256": "750b37187f283f5136b5dab70e3daff6fd81065db575b19e4364446bbcab97a3",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Enhanced Reserve Fund Study (ERFS)",
+    "closing_date": "2025-07-07T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -141,7 +192,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/98590",
     "source_url": "https://taf.ca/custom/uploads/2025/11/Addendum-No-1.pdf",
     "sha256": "f2dfa00b7462323515091b963cb6e9dd35f7b67f719cb007319a54c6f5af8253",
-    "kind": "addendum"
+    "kind": "addendum",
+    "title": "Engineering Feasibility Study Requirements",
+    "closing_date": "2025-11-24T22:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -149,7 +203,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/98590",
     "source_url": "https://taf.ca/custom/uploads/2025/10/RFSQ-Engineering-Feasibility-Study-Requirements.pdf",
     "sha256": "6619f8b991195cb5b2aa299af67c47e2e9f6f2e6a20f733d6f893f72e1d3c9f2",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Engineering Feasibility Study Requirements",
+    "closing_date": "2025-11-24T22:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -157,7 +214,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/94820",
     "source_url": "https://taf.ca/custom/uploads/2025/06/RFSQ-Prefabricated-Overcladding-Panels.pdf",
     "sha256": "0bb42fe0557f28fca24efc55096cd3df6034e32feb1457814365c67df3c3778b",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Prefabricated Overcladding Panels",
+    "closing_date": "2025-09-17T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "the-atmospheric-fund",
@@ -165,7 +225,10 @@
     "opportunity": "https://taf.bonfirehub.ca/opportunities/97473",
     "source_url": "https://taf.ca/custom/uploads/2025/10/RFP-Social-Contracting-Guide-for-Construction-and-Retrofits.pdf",
     "sha256": "521df387ebdebe426d1b52a93232652dfb32f97bef3e6db0f5a535f5a6716a95",
-    "kind": "solicitation"
+    "kind": "solicitation",
+    "title": "Social Contracting Guide for Construction and Retrofits",
+    "closing_date": "2025-10-29T19:00:00+00:00",
+    "buyer_label": null
   },
   {
     "buyer": "toronto-community-housing",
@@ -173,7 +236,10 @@
     "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/61960",
     "source_url": "https://torontohousing.ca/sites/default/files/2023-11/item_9b_-_2023-54_-_vendor_award_supply_delivery_and_installation_of_appliances_r_-_updated.pdf",
     "sha256": "d5bf44509028160b3856ab82edec0490f7d2916338241ba7cbdd29ac5559f961",
-    "kind": "supporting"
+    "kind": "supporting",
+    "title": "RFP 22278 – Supply, Delivery, and Installation of New Appliances – West Group",
+    "closing_date": "2023-02-24T19:00:00+00:00",
+    "buyer_label": "Toronto Community Housing"
   },
   {
     "buyer": "toronto-public-library",
@@ -181,6 +247,240 @@
     "opportunity": "https://torontopubliclibrary.bonfirehub.ca/opportunities/78178",
     "source_url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/18-deer-park-branch-general-contractor-award-of-contract.pdf",
     "sha256": "557dc18c307e2a489bf9ece5a340111d614786152e70a0e32961b6c698511c9f",
-    "kind": "supporting"
+    "kind": "supporting",
+    "title": "DEER PARK LIBRARY RENOVATION & RTU REPLACEMENT",
+    "closing_date": "2025-01-15T16:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "exhibition-place",
+    "reference": "EP109-2024",
+    "opportunity": "https://explace.bonfirehub.ca/opportunities/82793",
+    "source_url": "https://www.toronto.ca/legdocs/mmis/2024/ep/bgrd/backgroundfile-249268.pdf",
+    "sha256": "954c64c66c8f710b544af179b67d12ee51e2d9699d51a267671f0b036c3a2764",
+    "kind": "supporting",
+    "title": "Renovations to Security Office",
+    "closing_date": "2024-08-14T16:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "exhibition-place",
+    "reference": "EP103-2026",
+    "opportunity": "https://explace.bonfirehub.ca/opportunities/102694",
+    "source_url": "https://www.toronto.ca/legdocs/mmis/2026/ep/bgrd/backgroundfile-287714.pdf",
+    "sha256": "e7901fe70949f72c86fa58621b0280a0d8801528c4079bdb0fa044ecd290b7b7",
+    "kind": "supporting",
+    "title": "Parking Lot CP853 Rehabilitation",
+    "closing_date": "2026-03-10T16:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 20033-PP",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/30623",
+    "source_url": "https://torontohousing.ca/sites/default/files/2023-04/bifac-20package-20-20-20public-20nov-2016-202020-20-20-20web-20posting-202020-11-14-200824.pdf",
+    "sha256": "34ffd950a9b5d27197b5a4d7de7fa0f700288519c7480d4745536abfa7a18df0",
+    "kind": "supporting",
+    "title": "RFP 20033-PP Construction - Common Area Accessibility Upgrades - 444 Lumsden Ave",
+    "closing_date": "2020-04-03T18:00:00+00:00",
+    "buyer_label": "Toronto Community Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFQ 20031",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/30406",
+    "source_url": "https://torontohousing.ca/sites/default/files/2023-04/bifac-20package-20-20-20public-20nov-2016-202020-20-20-20web-20posting-202020-11-14-200824.pdf",
+    "sha256": "34ffd950a9b5d27197b5a4d7de7fa0f700288519c7480d4745536abfa7a18df0",
+    "kind": "supporting",
+    "title": "RFQ 20031 Protective Body Armour and Use of Force Equipment",
+    "closing_date": "2020-05-15T18:00:00+00:00",
+    "buyer_label": "Toronto Community Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 20137-PP",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/32157",
+    "source_url": "https://torontohousing.ca/sites/default/files/2023-04/bifac-20package-20-20-20public-20nov-2016-202020-20-20-20web-20posting-202020-11-14-200824.pdf",
+    "sha256": "34ffd950a9b5d27197b5a4d7de7fa0f700288519c7480d4745536abfa7a18df0",
+    "kind": "supporting",
+    "title": "RFP 20137-PP Construction – Roof Replacement at 175 Cummer Avenue ",
+    "closing_date": "2020-06-15T18:00:00+00:00",
+    "buyer_label": "Toronto Community Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFQ 20176",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/32877",
+    "source_url": "https://torontohousing.ca/sites/default/files/2023-04/bifac-20package-20-20-20public-20nov-2016-202020-20-20-20web-20posting-202020-11-14-200824.pdf",
+    "sha256": "34ffd950a9b5d27197b5a4d7de7fa0f700288519c7480d4745536abfa7a18df0",
+    "kind": "supporting",
+    "title": "RFQ 20176 - Supply of March NVR’s, Axis Lens Covers, Hard Drives, UPS’s",
+    "closing_date": "2020-07-06T18:00:00+00:00",
+    "buyer_label": "Toronto Community Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFQ 20126",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/32464",
+    "source_url": "https://torontohousing.ca/sites/default/files/2023-04/bifac-20package-20-20-20public-20nov-2016-202020-20-20-20web-20posting-202020-11-14-200824.pdf",
+    "sha256": "34ffd950a9b5d27197b5a4d7de7fa0f700288519c7480d4745536abfa7a18df0",
+    "kind": "supporting",
+    "title": "RFQ 20126 - ServiceNow Software Subscription and Professional Services",
+    "closing_date": "2020-07-29T18:00:00+00:00",
+    "buyer_label": "Toronto Community Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFPQ 20147",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/32247",
+    "source_url": "https://torontohousing.ca/sites/default/files/2023-04/bifac-20package-20-20-20public-20nov-2016-202020-20-20-20web-20posting-202020-11-14-200824.pdf",
+    "sha256": "34ffd950a9b5d27197b5a4d7de7fa0f700288519c7480d4745536abfa7a18df0",
+    "kind": "supporting",
+    "title": "RFPQ 20147 - Foundation Wall Waterproofing at Symington Place",
+    "closing_date": "2020-06-26T18:00:00+00:00",
+    "buyer_label": "Toronto Community Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 19173",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/24995",
+    "source_url": "https://torontohousing.ca/sites/default/files/2023-03/pdf_-_2020_public_rfxs_report.pdf",
+    "sha256": "98fdaba5d5fcd42062013a676b7102d7853d88dd9d8891f700cfa73f775d386a",
+    "kind": "supporting",
+    "title": "RFP 19173 - Termite Treatment Services",
+    "closing_date": "2019-08-07T18:00:00+00:00",
+    "buyer_label": "Toronto Community Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 20045",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/29892",
+    "source_url": "https://torontohousing.ca/sites/default/files/2023-03/pdf_-_2020_public_rfxs_report.pdf",
+    "sha256": "98fdaba5d5fcd42062013a676b7102d7853d88dd9d8891f700cfa73f775d386a",
+    "kind": "supporting",
+    "title": "RFP 20045 - Plumbing Sanitary Replacement at 275, 285 & 295 Shuter Street",
+    "closing_date": "2020-03-17T18:00:00+00:00",
+    "buyer_label": "Toronto Community Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "PP RFP 20098 – Water Efficiency Programs at Various TCHC Locations",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/31520",
+    "source_url": "https://torontohousing.ca/sites/default/files/2023-03/pdf_-_2020_public_rfxs_report.pdf",
+    "sha256": "98fdaba5d5fcd42062013a676b7102d7853d88dd9d8891f700cfa73f775d386a",
+    "kind": "supporting",
+    "title": "PP RFP 20098 – Water Efficiency Programs at Various TCHC Locations                                               ",
+    "closing_date": "2020-05-12T18:00:00+00:00",
+    "buyer_label": "Toronto Community Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 23-001",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/61573",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2023/12/PUBLIC-TSHC-Board-Meeting-Package-December-8-2023-Updated.pdf",
+    "sha256": "290d7495f873d67a8acf9e2a929012479a329ce8e57c62fb5c3a9abc16b2b8c2",
+    "kind": "supporting",
+    "title": "Development of Tenant Engagement Model Framework for Toronto Seniors Housing Corporation (TSHC) ",
+    "closing_date": "2023-02-06T19:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 23-005",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/69181",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2024/07/TSHC-Public-Board-of-Directors-Meeting-Package-July-18-2024-1.pdf",
+    "sha256": "ddd7efe686abd82366520a6ebd70f95ab6987b8b1f82ce7b0505d012eb3d1080",
+    "kind": "supporting",
+    "title": "Senior Tenant Experience Survey",
+    "closing_date": "2023-08-16T18:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 23-005",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/69181",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2023/08/PUBLIC-TSHC-Board-Meeting-Package-2023.08.03.pdf",
+    "sha256": "c8a9a76c31a7872c454e2faa02d17704632a3bf880372b279ad0ed69ba492967",
+    "kind": "supporting",
+    "title": "Senior Tenant Experience Survey",
+    "closing_date": "2023-08-16T18:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 25-008",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/98427",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/02/TSHC-Board-of-Directors-Material-Package-February-23-2026.pdf",
+    "sha256": "dc4c7a85471139cdf3e1e7894fe337d14269aa7d5c78d3209b9f65f0dbf55bcf",
+    "kind": "supporting",
+    "title": "Holiday Meals - As Required",
+    "closing_date": "2025-10-17T18:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 25-008",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/98427",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/03/TSHC-Board-of-Directors-Public-Material-Package-April-2-2026.pdf",
+    "sha256": "ed376eed3566387c44cca6f38c79e4274038f2f26b94c40a3afda58abc209c45",
+    "kind": "supporting",
+    "title": "Holiday Meals - As Required",
+    "closing_date": "2025-10-17T18:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 25-008",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/98427",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/04/TSHC-Board-Public-Material-Package-April-28-2026-Version-2.pdf",
+    "sha256": "508382124d3073a3ed529457c3657ea4bd6572a607ee5324b6dcab9356b252e9",
+    "kind": "supporting",
+    "title": "Holiday Meals - As Required",
+    "closing_date": "2025-10-17T18:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 23063",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/66307",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/07/TSHC-Board-Public-Material-Package-July-8-2026.pdf",
+    "sha256": "b406d45bb0dd942c23aa9a4a09a4ad79d5b10f0b4de6c98903d08b344e8a4e54",
+    "kind": "supporting",
+    "title": "RFP 23063 - Employee Benefits Carrier Services Program",
+    "closing_date": "2023-10-05T18:00:00+00:00",
+    "buyer_label": "TCHC/TSHC"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 23063",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/66307",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/09/TSHC-Board-Public-Package-September-8-2026.pdf",
+    "sha256": "fdddf2d5f08c71078f828285dafeff2888f21a683d745dc4970b67d81d07b28b",
+    "kind": "supporting",
+    "title": "RFP 23063 - Employee Benefits Carrier Services Program",
+    "closing_date": "2023-10-05T18:00:00+00:00",
+    "buyer_label": "TCHC/TSHC"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 23063",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/66307",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/11/TSHC-Board-Public-Package-November-10-2026-v2.pdf",
+    "sha256": "7be9e08ee2c51b5fedffb50dc0b95fb38ff347586f2f8f1786bf60299b264f78",
+    "kind": "supporting",
+    "title": "RFP 23063 - Employee Benefits Carrier Services Program",
+    "closing_date": "2023-10-05T18:00:00+00:00",
+    "buyer_label": "TCHC/TSHC"
+  },
+  {
+    "buyer": "waterfront-toronto",
+    "reference": "RFQ #2020-14",
+    "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/39388",
+    "source_url": "https://www.waterfrontoronto.ca/sites/default/files/2022-04/Quayside%20Request%20for%20Qualifications%20%2B%20Addenda%201-8%20%282021%29.pdf",
+    "sha256": "2033accf3bd2694cb58c133bfeb7ab17f346dfb50bfa6b6e26b823504b874179",
+    "kind": "solicitation",
+    "title": "RFQ #2020-14: Quayside Development Opportunity",
+    "closing_date": "2021-05-28T18:00:00+00:00",
+    "buyer_label": null
   }
 ]

@@ -27,7 +27,9 @@ def archive(tmp_path, monkeypatch):
         buyers = seed_buyers(conn)
         for index, entry in enumerate(bonfire_publishers.FILES):
             db.upsert_row(conn, PortalListing(buyers[entry["buyer"]], entry["opportunity"],
-                                             native_ref=entry["reference"], source="bonfire"), overwrite=False)
+                                             native_ref=entry["reference"], source="bonfire",
+                                             title=entry.get("title"), closing_date=entry.get("closing_date"),
+                                             buyer_label=entry.get("buyer_label")), overwrite=False)
             content = tiny + b"\n" * index
             digest = hashlib.sha256(content).hexdigest()
             monkeypatch.setitem(entry, "sha256", digest)
@@ -46,12 +48,15 @@ def _profiles():
 def test_replay_retains_both_government_relations_versions_without_inventing_awards(archive, capsys):
     args = ["import-reviewed", "bonfire-files"]
     assert cli.main(args) == 0
-    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 23}
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 44}
     profiles = _profiles()
     assert {k: len(p["bonfire_documents"]) for k, p in profiles.items()} == {
-        "the-atmospheric-fund": 20, "toronto-community-housing": 1,
-        "toronto-public-library": 1, "exhibition-place": 1,
+        "the-atmospheric-fund": 20, "toronto-community-housing": 19,
+        "toronto-public-library": 1, "exhibition-place": 3, "waterfront-toronto": 1,
     }
+    quay, = profiles["waterfront-toronto"]["bonfire_documents"]
+    assert quay["kind"] == "solicitation" and quay["portal_url"].endswith("/39388")
+    assert "%2B%20Addenda%201-8" in quay["filename"]
     items = profiles["the-atmospheric-fund"]["bonfire_documents"]
     versions = [d for d in items if d["portal_url"] == "https://taf.bonfirehub.ca/opportunities/94259"]
     assert len(versions) == 2 and len({d["sha256"] for d in versions}) == 2
@@ -75,3 +80,114 @@ def test_a_damaged_registration_cannot_pass_replay_and_an_earlier_insert_rolls_b
     assert cli.main(args) == 1
     assert "Conflicting" in capsys.readouterr().err
     assert _profiles() == before
+
+
+@pytest.fixture
+def board_archive(tmp_path, monkeypatch):
+    from toronto_bids.linking.agency_portal import reviewed_links
+    from toronto_bids.sources import tchc_awards
+
+    database = tmp_path / "bids.sqlite"
+    monkeypatch.setattr(config, "DB_PATH", database)
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path)
+    tiny = (Path(__file__).parent / "fixtures/tiny.pdf").read_bytes()
+    files = {}
+
+    def hold(folder, report):
+        code = report["sha256"]
+        if code not in files:
+            content = tiny + b"\n" + code.encode() + b"\n"
+            digest = hashlib.sha256(content).hexdigest()
+            path = tmp_path / "agencies" / folder / (digest + ".pdf")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+            files[code] = (digest, path)
+        monkeypatch.setitem(report, "sha256", files[code][0])
+
+    with db.connect(database) as conn:
+        db.init_db(conn)
+        buyers = seed_buyers(conn)
+        for folder, slug in (("ep", "exhibition-place"), ("tpl", "toronto-public-library"),
+                             ("tchc", "toronto-community-housing")):
+            for link in reviewed_links(folder + "_board"):
+                db.upsert_row(conn, PortalListing(
+                    buyers[slug], link["portal_url"], link["portal_ref"], link["portal_title"],
+                    closing_date=link["portal_closing_date"], buyer_label=link["portal_buyer_label"], source="bonfire",
+                ), overwrite=False)
+                hold(folder, link)
+                if "original_report" in link:
+                    hold(folder, link["original_report"])
+        for report in tchc_awards.REPORTS.values():
+            hold("tchc_awards", report)
+        for item in tchc_awards.AWARDS:
+            db.upsert_row(conn, PortalListing(
+                buyers["toronto-community-housing"], "https://torontohousing.bonfirehub.ca/opportunities/" + item["notice"],
+                item["portal_ref"], item["portal_title"], closing_date=item["closing_date"],
+                buyer_label="Toronto Community Housing", source="bonfire", status="Closed",
+            ), overwrite=False)
+    return [path for _, path in files.values()]
+
+
+def test_board_reports_are_publisher_files_and_one_schedule_can_support_many_notices(board_archive, capsys):
+    args = ["import-reviewed", "bonfire-reports"]
+    assert cli.main(args) == 0
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 474}
+    profiles = _profiles()
+    files = [f for buyer in profiles.values() for f in buyer["bonfire_documents"]]
+    assert len({f["portal_url"] for f in files}) == 471
+    assert len({f["sha256"] for f in files}) == len(board_archive)
+    for f in files:
+        assert f["filename"] == f["source_url"].rsplit("/", 1)[1]
+        assert f["kind"] == "supporting"
+    annual = [f for f in files if f["filename"] == "pdf_-_2019_public_rfxs_report_final.pdf"]
+    assert len(annual) > 1
+    assert len({f["archive_path"] for f in annual}) == 1
+    assert any(f["portal_url"].endswith("/23187") for f in annual)
+    assert all(not b["awards"] and not b["bids"] for b in profiles.values())
+    assert not list(config.DATA_DIR.glob("agencies/bonfire/*/details/*.json"))
+    assert cli.main(args) == 0
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 0}
+    assert _profiles() == profiles
+
+
+def test_board_report_replacement_invalidates_review_before_registering_any_files(board_archive, capsys):
+    from toronto_bids.models import BackgroundPdf
+    from toronto_bids.sources import tchc_awards
+
+    with db.connect(config.DB_PATH) as conn:
+        db.upsert_row(conn, BackgroundPdf(
+            tchc_awards.url("2022"), kind="tchc_awards", sha256="f" * 64,
+        ), overwrite=False)
+    assert cli.main(["import-reviewed", "bonfire-reports"]) == 1
+    assert "Conflicting" in capsys.readouterr().err
+    assert _profiles() == {}
+    assert not list(config.DATA_DIR.glob("agencies/bonfire/documents/*"))
+
+
+@pytest.mark.parametrize("column", ["buyer_label", "native_ref", "closing_date", "title"])
+def test_board_report_needs_the_reviewed_listing_including_its_department(board_archive, capsys, column):
+    with db.connect(config.DB_PATH) as conn:
+        conn.execute(f"UPDATE portal_listing SET {column}='changed' WHERE portal_url LIKE '%/23187'")
+    assert cli.main(["import-reviewed", "bonfire-reports"]) == 1
+    assert "conflicting Bonfire listing" in capsys.readouterr().err
+    assert _profiles() == {}
+    assert not list(config.DATA_DIR.glob("agencies/bonfire/documents/*"))
+
+
+def test_joint_housing_report_cannot_migrate_to_a_different_department(archive, capsys):
+    with db.connect(config.DB_PATH) as conn:
+        conn.execute("UPDATE portal_listing SET buyer_label='Toronto Community Housing' WHERE portal_url LIKE '%/66307'")
+    assert cli.main(["import-reviewed", "bonfire-files"]) == 1
+    assert "conflicting Bonfire listing" in capsys.readouterr().err
+    assert _profiles() == {}
+
+
+def test_publisher_report_needs_the_same_digest_as_the_archived_board_copy(archive, capsys):
+    from toronto_bids.models import BackgroundPdf
+
+    url = "https://www.toronto.ca/legdocs/mmis/2023/ep/bgrd/backgroundfile-235063.pdf"
+    with db.connect(config.DB_PATH) as conn:
+        db.upsert_row(conn, BackgroundPdf(url, kind="agency_board", sha256="d" * 64), overwrite=False)
+    assert cli.main(["import-reviewed", "bonfire-files"]) == 1
+    assert "Conflicting" in capsys.readouterr().err
+    assert _profiles() == {}

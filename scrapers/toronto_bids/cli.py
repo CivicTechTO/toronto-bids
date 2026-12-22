@@ -360,6 +360,7 @@ def _reviewed_collections():
         "createto-history": ("createto", createto_history.import_history),
         "tplc-history": ("createto", tplc_history.import_history),
         "bonfire-files": (None, bonfire_publishers.import_files),
+        "bonfire-reports": (None, bonfire_publishers.import_reports),
         "taf": (taf_review.BUYER, taf_review.import_history),
         "taf-rosters": (taf_review.BUYER, taf_review.import_rosters),
         "tpasc": ("toronto-pan-am-sports-centre", tpasc_review.import_history),
