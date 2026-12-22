@@ -1795,6 +1795,12 @@ def test_exact_sap_proposal_number_needs_both_reports_and_one_unchanged_merx_not
         "UPDATE portal_listing SET closing_date='2014-07-30'",
         "UPDATE portal_listing SET title='P25PL14793 - DIFFERENT PROJECT'",
         "UPDATE agency_award SET report_url='unrelated' WHERE native_ref='P25PL14793'",
+        "UPDATE agency_award SET supplier_name_raw='Different' WHERE native_ref='P25PL14793'",
+        "UPDATE agency_award SET award_amount='$1' WHERE native_ref='P25PL14793'",
+        "UPDATE agency_award SET award_date='2024-01-01' WHERE native_ref='P25PL14793'",
+        "UPDATE agency_award SET lot='Other contract' WHERE native_ref='P25PL14793'",
+        "INSERT INTO agency_award(buyer_id,native_ref,source,supplier_name_raw,report_url) "
+        "SELECT buyer_id, native_ref, source, 'Other', report_url FROM agency_award WHERE native_ref='P25PL14793'",
         "UPDATE background_pdf SET sha256='replaced' WHERE url IN "
         "(SELECT report_url FROM agency_award WHERE native_ref='P25PL14793')",
     ):

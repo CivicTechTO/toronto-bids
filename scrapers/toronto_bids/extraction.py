@@ -728,6 +728,10 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
                 from toronto_bids.sources.tpl_history import upgrade_extensions
 
                 upgrade_extensions(conn, buyer_id, rows)
+            elif corpus == "ttc_tmmis":
+                from toronto_bids.sources.ttc_tmmis_review import align_sap_reference
+
+                align_sap_reference(conn, buyer_id, bids, awards)
         for table, derived in rebuilt:
             if derived:
                 scope, params = _sweep_scope(corpus, source, table)

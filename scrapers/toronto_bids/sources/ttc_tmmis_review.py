@@ -157,12 +157,37 @@ def _sap_reference(conn, buyer_id, contract):
         return
     dates = contract.get("posted_date"), contract.get("closed_date")
     prior = conn.execute(
-        "SELECT posted_date, closing_date, source FROM agency_solicitation WHERE buyer_id=? AND native_ref=?",
+        "SELECT posted_date, closing_date, source, title, portal_url FROM agency_solicitation "
+        "WHERE buyer_id=? AND native_ref=?",
         (buyer_id, _SAP_REF),
     ).fetchone()
-    if dates != _SAP_DATES or (prior and tuple(prior) != (*_SAP_DATES, _SOURCE)):
+    if dates != _SAP_DATES or (prior and tuple(prior) != (*_SAP_DATES, _SOURCE, contract.get("title"), None)):
         raise RuntimeError(f"Conflicting TTC competition for {_SAP_REF}")
     contract["reference"] = _SAP_REF
+
+
+def align_sap_reference(conn, buyer_id, bids, awards):
+    """Keep row identity and any curated supplier IDs when the appendix appears or disappears."""
+    url = _REPORTS[254393]["url"]
+    keys = {b.native_ref for b in bids if b.report_url == url}
+    keys.update(a.native_ref for a in awards if a.staff_report_url == url)
+    if not keys:
+        return
+    if len(keys) != 1 or not keys <= {url, _SAP_REF}:
+        raise RuntimeError(f"Inconsistent TTC keys for {_SAP_REF}")
+    target, = keys
+    original = url if target == _SAP_REF else _SAP_REF
+    for table, report in (("agency_bid", "report_url"), ("agency_award", "coalesce(staff_report_url,report_url)")):
+        found = conn.execute(
+            f"""SELECT DISTINCT native_ref, {report} FROM {table}
+                WHERE buyer_id=? AND source=? AND native_ref IN (?,?)""",
+            (buyer_id, _SOURCE, url, _SAP_REF),
+        ).fetchall()
+        if len(found) > 1 or (found and found[0][1] != url):
+            raise RuntimeError(f"Conflicting TTC records for {_SAP_REF}")
+        if found and found[0][0] == original:
+            conn.execute(f"UPDATE {table} SET native_ref=? WHERE buyer_id=? AND source=? AND native_ref=?",
+                         (target, buyer_id, _SOURCE, original))
 
 
 def review_contracts(row, contracts, *, conn, available, buyer_id):

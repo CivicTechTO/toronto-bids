@@ -323,3 +323,62 @@ def test_sap_preserves_edited_heading_and_rejects_conflicting_reference(conn):
     with pytest.raises(RuntimeError, match="P25SY23276"):
         _replay(conn)
     assert len(_get(conn, "agency_bid")) == 4
+
+
+def test_sap_key_changes_keep_existing_supplier_links_and_row_identity(conn):
+    from toronto_bids.linking.supplier import build_supplier_dimension
+
+    url = _sap(conn)
+    _replay(conn)
+    build_supplier_dimension(conn)
+    conn.commit()
+
+    def retained():
+        return [
+            rows
+            for table in ("agency_bid", "agency_award")
+            for rows in map(tuple, conn.execute(f"SELECT id, supplier_id, first_seen FROM {table} ORDER BY id"))
+        ]
+
+    before = retained()
+    assert len(before) == 5 and all(supplier for _, supplier, _ in before)
+    db.upsert_row(conn, BackgroundPdf(_SAP_URL, kind="agency_board", sha256=_SAP_SHA), overwrite=False)
+    for ref in ("P25SY23276", url):
+        for _ in range(2):
+            _replay(conn)
+            assert {r[0] for r in conn.execute("SELECT native_ref FROM agency_award")} == {ref}
+            assert retained() == before
+        conn.execute("UPDATE background_pdf SET http_status=403 WHERE url=?", (_SAP_URL,))
+
+
+def test_sap_reference_conflict_rolls_back_all_key_changes(conn):
+    url = _sap(conn)
+    _replay(conn)
+    db.upsert_row(conn, BackgroundPdf(_SAP_URL, kind="agency_board", sha256=_SAP_SHA), overwrite=False)
+    conn.execute("""INSERT INTO agency_award(buyer_id,native_ref,source,supplier_name_raw,report_url)
+                    SELECT buyer_id, 'P25SY23276', source, 'Unrelated supplier', 'unrelated'
+                    FROM agency_award WHERE native_ref=?""", (url,))
+    conn.commit()
+    before = [_get(conn, t) for t in ("agency_solicitation", "agency_bid", "agency_award")]
+    with pytest.raises(RuntimeError, match="P25SY23276"):
+        _replay(conn)
+    assert [_get(conn, t) for t in ("agency_solicitation", "agency_bid", "agency_award")] == before
+
+
+@pytest.mark.parametrize("modified", ["title='Bus garage work'", "portal_url='unverified'"])
+def test_sap_does_not_adopt_an_unrelated_heading_with_coincident_dates(conn, modified):
+    url = _sap(conn)
+    _replay(conn)
+    db.upsert_row(conn, BackgroundPdf(_SAP_URL, kind="agency_board", sha256=_SAP_SHA), overwrite=False)
+    conn.execute("""
+        INSERT INTO agency_solicitation(buyer_id,native_ref,source,title,posted_date,closing_date)
+        SELECT buyer_id, 'P25SY23276', source, title, posted_date, closing_date
+        FROM agency_solicitation WHERE native_ref=?
+    """, (url,))
+    conn.execute(f"UPDATE agency_solicitation SET {modified} WHERE native_ref='P25SY23276'")
+    conn.commit()
+    prior = _get(conn, "agency_solicitation")
+    with pytest.raises(RuntimeError, match="P25SY23276"):
+        _replay(conn)
+    assert _get(conn, "agency_solicitation") == prior
+    assert {r[0] for r in conn.execute("SELECT native_ref FROM agency_award")} == {url}

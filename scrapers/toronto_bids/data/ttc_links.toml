@@ -1023,6 +1023,7 @@ sha256 = "7ea5ebd5cab03bc431007c83844b2b8fba6eb9431be68fc51188c6f3901e6dab"
 kind = "ttc_archive_report"
 confirmation_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/June-22/Reports/Procurement_Authorization_Program_Management_Services_for_SA.pdf?rev=34902b9e18bc4121a68dd39a2bd742d8&hash=4F9C22BE8D6849733F8EA321DB458B09"
 confirmation_sha256 = "4464a29634b10f4a84fc1023ad9b083bb0fe664da71e38693a08a6eb964836c0"
+confirmation_supplier = "itelligence Business Solutions Canada, Inc."
 
 # Exact printed references. Only the notices give precise procurement dates.
 [[links]]

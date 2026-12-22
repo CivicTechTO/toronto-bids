@@ -86,10 +86,12 @@ def reviewed_links(source):
         # proposal code and an award corroborated by two distinct reports.
         link.setdefault("confirmation_url", None)
         link.setdefault("confirmation_sha256", None)
-        if link["confirmation_url"] or link["confirmation_sha256"]:
+        link.setdefault("confirmation_supplier", None)
+        if link["confirmation_url"] or link["confirmation_sha256"] or link["confirmation_supplier"]:
             if (source != "ttc_board" or link.get("title_ref") != link["native_ref"]
                     or not link.get("missing_board_date") or link.get("kind") != "ttc_archive_report"
                     or not link["confirmation_url"] or link["confirmation_url"] == link["report_url"]
+                    or not link["confirmation_supplier"]
                     or not link["confirmation_sha256"] or link["confirmation_sha256"] == link["sha256"]):
                 raise ValueError(f"Invalid TTC award confirmation for {link['native_ref']}")
         link.setdefault("portal_buyer_label", None)
@@ -174,6 +176,12 @@ def apply_reviewed_links(conn, buyer_id, source):
                       SELECT 1 FROM agency_award a JOIN background_pdf d ON d.url=a.report_url
                       WHERE a.buyer_id=:buyer AND a.source=:source AND a.native_ref=:native_ref
                         AND a.staff_report_url=:report_url AND a.report_url=:confirmation_url
+                        AND a.supplier_name_raw=:confirmation_supplier AND a.award_date IS NULL
+                        AND a.award_amount IS NULL AND a.award_amount_numeric IS NULL
+                        AND a.lot IS NULL AND a.value_confidential=0
+                        AND NOT EXISTS (SELECT 1 FROM agency_award extra
+                                        WHERE extra.buyer_id=a.buyer_id AND extra.native_ref=a.native_ref
+                                          AND extra.id!=a.id)
                         AND d.kind='ttc_board' AND d.sha256=:confirmation_sha256 AND d.http_status IS NULL
                   )))
              AND NOT EXISTS (SELECT 1 FROM agency_solicitation taken
