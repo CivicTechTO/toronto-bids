@@ -76,6 +76,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_bonfire = sub.add_parser("capture-bonfire-listings", help="Capture public Bonfire portal listings")
     p_bonfire.add_argument("--only", choices=[p["slug"] for p in config.BONFIRE_PORTALS])
 
+    p_bt = sub.add_parser("capture-bids-tenders", help="Snapshot a permitted bids&tenders portal without Board extraction")
+    p_bt.add_argument("--only", required=True, choices=[p["slug"] for p in config.BIDS_TENDERS_PORTALS if p["enabled"]])
+
+    p_verify = sub.add_parser("verify-bids-tenders", help="Verify a completed public listing snapshot offline")
+    p_verify.add_argument("manifest", type=Path)
+    p_verify.add_argument("--database", type=Path, help="Also compare with a saved SQLite release read-only")
+
+    sub.add_parser("backfill-portal-metadata", help="Fill missing buyer labels and result notices from held portal responses")
+
     p_merx = sub.add_parser("capture-merx", help="Capture public MERX listings and award/bid result tabs")
     p_merx.add_argument("--only", choices=[p["slug"] for p in config.MERX_PORTALS])
     p_merx.add_argument("--backfill", action="store_true", help="Walk full history instead of recent window")
@@ -413,15 +422,46 @@ def _cmd_enrich_committee_awards(args) -> int:
     return 1 if failures else 0
 
 
-def _cmd_capture_bonfire(args) -> int:
-    from toronto_bids.sources.bonfire import run_bonfire_capture
+def _cmd_capture_listings(args) -> int:
+    if args.command == "capture-bids-tenders":
+        from toronto_bids.sources.bids_tenders import run_portal_capture as capture
+    else:
+        from toronto_bids.sources.bonfire import run_bonfire_capture as capture
 
     conn = _open_db()
     try:
-        results = run_bonfire_capture(
+        results = capture(
             conn, only=[args.only] if args.only else None, log=lambda m: print(m, flush=True)
         )
+        if args.command == "capture-bids-tenders" and not results.get(args.only):
+            print(f"No listings to snapshot for {args.only}", file=sys.stderr)
+            return 1
         return int(any(isinstance(v, str) and v.startswith("FAILED") for v in results.values()))
+    finally:
+        conn.close()
+
+
+def _cmd_verify_snapshot(args) -> int:
+    from toronto_bids.sources.bids_tenders import verify_snapshot
+
+    try:
+        print(json.dumps(verify_snapshot(args.manifest, args.database), indent=2))
+        return 0
+    except (OSError, ValueError, TypeError, OverflowError, sqlite3.Error) as exc:
+        print(f"Snapshot verification failed: {exc}", file=sys.stderr)
+        return 1
+
+
+def _cmd_backfill_portal_metadata(args) -> int:
+    from toronto_bids.sources.portal_metadata import backfill
+
+    conn = _open_db()
+    try:
+        print(json.dumps(backfill(conn), indent=2))
+        return 0
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        print(f"Portal metadata: {exc}", file=sys.stderr)
+        return 1
     finally:
         conn.close()
 
@@ -633,7 +673,10 @@ def main(argv: list[str] | None = None) -> int:
         "enrich-committee-awards": _cmd_enrich_committee_awards,
         "enrich-ariba-attachments": _cmd_enrich_ariba_attachments,
         "enrich-agencies": _cmd_enrich_agencies,
-        "capture-bonfire-listings": _cmd_capture_bonfire,
+        "capture-bonfire-listings": _cmd_capture_listings,
+        "capture-bids-tenders": _cmd_capture_listings,
+        "verify-bids-tenders": _cmd_verify_snapshot,
+        "backfill-portal-metadata": _cmd_backfill_portal_metadata,
         "extract": _cmd_extract,
         "extraction-batches": _cmd_extraction_batches,
     }
