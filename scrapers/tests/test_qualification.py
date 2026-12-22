@@ -80,6 +80,30 @@ def cohort(tmp_path):
 
 _response_ids = count()
 
+def test_current_cohort_reports_each_active_corpus_and_preserves_legacy_coverage(cohort):
+    path, data = cohort
+    original = qualification_report(path, [])
+    legacy = {"award_summary", "ba_report", "bd_report", "committee", "composite",
+              "ep", "trca", "ttc", "waterfront", "zoo"}
+    assert set(original["corpora"]) == legacy
+    active = legacy - {"ba_report", "bd_report", "composite", "ttc"} | {"ttc_tmmis", "tpa", "tchc", "tpl", "tpsb"}
+    data["version"] = 2
+    data["thresholds"] = {name: data["thresholds"]["ep"] for name in active}
+    data["documents"][0]["corpus"] = "tpsb"
+    path.write_text(json.dumps(data))
+    report = qualification_report(path, [run_file(path, "empty", {})])
+    assert set(report["corpora"]) == active
+    assert report["corpora"]["tpsb"]["states"] == {"missing": 1}
+    assert not report["qualified"] and not any(c["qualified"] for c in report["corpora"].values())
+    data["thresholds"].pop("ttc_tmmis")
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="corpora"):
+        load_cohort(path)
+    data["thresholds"]["ttc"] = data["thresholds"]["ep"]
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="corpora"):
+        load_cohort(path)
+
 
 def attempt(doc, *, mode="sync", effort="high"):
     request = {"model": "claude-sonnet-5-5", "output_config": {"effort": effort, "format": {"schema": {}}},
@@ -225,6 +249,29 @@ def test_independent_source_count_finds_shortfall_when_model_omits_declaration(c
     assert row['count_declaration_errors'] == [{'reference': '123', 'expected': 3, 'model_declaration': None}]
     assert row['count_discrepancies'][0]['declared'] == 3
     assert row['count_discrepancies'][0]['basis'] == 'independent_source'
+
+
+@pytest.mark.parametrize("submissions", [2, 3])
+def test_independent_submission_count_excludes_an_explicit_no_bid(cohort, submissions):
+    path, data = cohort
+    doc = data["documents"][0]
+    count_quote = f"{submissions} submissions received."
+    text = f"Supplier Ltd. submitted $10. {count_quote} Other supplier No Bid."
+    (path.parent / "source.txt").write_text(text)
+    doc["text_sha256"] = digest(text.encode())
+    doc["source_counts"] = [{"reference": "123", "submissions": submissions, "evidence": [count_quote]}]
+    path.write_text(json.dumps(data))
+    result = extraction()
+    contract = result["contracts"][0]
+    contract["declared_submissions"] = submissions
+    contract["bids"].append({"supplier_name": "Other supplier", "status": "no_bid",
+                             "amount_raw": None, "amount_basis": None})
+    run = run_file(path, "count", {"sample": {"state": "success", "extraction": result}})
+    row = qualification_report(path, [run])["runs"][0]["documents"][0]
+    assert row["metrics"]["observed"] == 2
+    assert row["source_count_checks"][0]["actual"] == 1
+    flag, = row["count_discrepancies"]
+    assert flag["delta"] == 1 - submissions
 
 
 def test_trial_count_review_cannot_clear_a_second_identical_shortfall(cohort):

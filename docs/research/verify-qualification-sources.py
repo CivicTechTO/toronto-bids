@@ -44,8 +44,9 @@ def pdf_text(path, sha):
     return list(zip(pages('-layout'), pages(), strict=True))
 
 
-def matches(quote, pages):
-    return [i for i, versions in enumerate(pages, 1) if quote and any(quote in s for s in versions)]
+def matches(quote, pages, scope=None):
+    return [i for i, versions in enumerate(pages, 1)
+            if (scope is None or i in scope) and quote and any(quote in s for s in versions)]
 
 
 def locate_publication(doc, key, quote, rows, books):
@@ -86,7 +87,7 @@ def verify(groups, directory):
                         if is_publication:
                             found = locate_publication(doc, label['contract'], quote, rows, books)
                         else:
-                            numbers = matches(quote, books[source])
+                            numbers = matches(quote, books[source], doc.get('pages'))
                             if not numbers:
                                 raise ValueError(f"Unlocated quotation in {doc['id']}: {quote}")
                             found = {'pages': numbers}

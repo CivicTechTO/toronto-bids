@@ -1,0 +1,616 @@
+{
+  "previous_sha256": "6024baeb0c81df79ec2a0c19aeeda0fb7ef4d2d7a4f97fe0cd45cbf4ee022638",
+  "regression": [
+    "held-award-summary",
+    "held-committee",
+    "held-waterfront-2017-04",
+    "award-summary",
+    "ep-bus-duct",
+    "ep-negative",
+    "zoo-fence",
+    "committee",
+    "trca-D01",
+    "trca-D02",
+    "trca-D04",
+    "held-ep-status"
+  ],
+  "documents": [
+    {
+      "id": "ttc-washer-fluid",
+      "corpus": "ttc_tmmis",
+      "source_url": "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-254414.pdf",
+      "document_sha256": "92f9313a3f87fcac6e1069db0928d4d5f39d41884fbe8f06c296a7ebe1091412",
+      "text_sha256": "7555fe5f5e35c2389870f94bbe43ed755fc9cec9ef598891b3dd215eeff0ee88",
+      "text_path": "sources/ttc-washer-fluid.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [
+        null
+      ],
+      "relations": [
+        {
+          "supplier": "Ultra Clear Engine Fluids Inc.",
+          "contract": null,
+          "stage": "single_stage",
+          "role": "bid",
+          "amount": null,
+          "basis": null,
+          "status": "compliant",
+          "evidence": [
+            "Ultra Clear submitted the lowest-priced compliant bid for both items."
+          ]
+        },
+        {
+          "supplier": "Safety-Kleen Canada Inc.",
+          "contract": null,
+          "stage": "single_stage",
+          "role": "bid",
+          "amount": null,
+          "basis": null,
+          "status": "not_stated",
+          "evidence": [
+            "Safety-Kleen Canada Inc. was not the lowest Bidder for any item"
+          ]
+        },
+        {
+          "supplier": "Univar Solutions Canada",
+          "contract": null,
+          "stage": "single_stage",
+          "role": "bid",
+          "amount": null,
+          "basis": null,
+          "status": "non_compliant",
+          "evidence": [
+            "Univar Solutions Canada was not the lowest Bidder for any item and their bid was deemed commercially non-compliant"
+          ]
+        },
+        {
+          "supplier": "Ultra Clear Engine Fluids Inc.",
+          "contract": null,
+          "stage": "single_stage",
+          "role": "award",
+          "amount": "$2,657,000",
+          "basis": "including_HST",
+          "status": null,
+          "evidence": [
+            "Authorize the award of a contract to Ultra Clear Engine Fluids Inc. in the total amount of $2,657,000, inclusive of HST"
+          ]
+        }
+      ],
+      "review_notes": "Three firms bid after 15 downloaded the documents. The report gives an initial award recommendation, a prior purchase and a ceiling with extensions. No submitted price is printed. The two products share one bid and an aggregate recommendation.",
+      "source_counts": [
+        {
+          "reference": null,
+          "submissions": 3,
+          "evidence": [
+            "three companies submitted a bid by the closing date"
+          ]
+        }
+      ],
+      "supplier_aliases": [
+        {
+          "alias": "Ultra Clear",
+          "canonical": "Ultra Clear Engine Fluids Inc.",
+          "evidence": [
+            "contract to Ultra Clear Engine Fluids Inc.",
+            "Ultra Clear submitted the lowest-priced compliant bid for both items."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ttc-pilot-update",
+      "corpus": "ttc_tmmis",
+      "source_url": "https://www.toronto.ca/legdocs/mmis/2025/ttc/bgrd/backgroundfile-259613.pdf",
+      "document_sha256": "72fb0ec4ed21fbe6235f7129a28aaa88a4dd17194fb1a0fb80ea64a870e4caa5",
+      "text_sha256": "7f89b96ad501231dad8fa07859c80251ec344c1253ee7339afc818129fbc23bf",
+      "text_path": "sources/ttc-pilot-update.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [],
+      "relations": [],
+      "review_notes": "A notice of a future service pilot update contains no procurement outcome."
+    },
+    {
+      "id": "tpa-sprinklers",
+      "corpus": "tpa",
+      "source_url": "https://www.toronto.ca/legdocs/mmis/2018/pa/bgrd/backgroundfile-116762.pdf",
+      "document_sha256": "fe26dccd9a942f1e61ae895a5a94f3d1e2fce5d1e95413af3d9a90bc78f17c20",
+      "text_sha256": "f1e69c8c9a926f47a17642dffa07eeb421ae360da9d4b27a7f1c8e62ea998525",
+      "text_path": "sources/tpa-sprinklers.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [
+        null
+      ],
+      "relations": [
+        {
+          "supplier": "General Sprinklers Inc.",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "invited_to_tender",
+          "amount": null,
+          "basis": null,
+          "status": null,
+          "evidence": [
+            "tendered the work on behalf of TPA to five (5) pre-qualified general contractors",
+            "General Sprinklers Inc. $599,000.00"
+          ]
+        },
+        {
+          "supplier": "Classic Fire Protection Inc.",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "invited_to_tender",
+          "amount": null,
+          "basis": null,
+          "status": null,
+          "evidence": [
+            "tendered the work on behalf of TPA to five (5) pre-qualified general contractors",
+            "Classic Fire Protection Inc. $620,000.00"
+          ]
+        },
+        {
+          "supplier": "Paul and Douglas Automatic Sprinklers Ltd.",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "invited_to_tender",
+          "amount": null,
+          "basis": null,
+          "status": null,
+          "evidence": [
+            "tendered the work on behalf of TPA to five (5) pre-qualified general contractors",
+            "Paul and Douglas Automatic Sprinklers Ltd. $649,000.00"
+          ]
+        },
+        {
+          "supplier": "Superior Sprinkler Co. Ltd.",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "invited_to_tender",
+          "amount": null,
+          "basis": null,
+          "status": null,
+          "evidence": [
+            "tendered the work on behalf of TPA to five (5) pre-qualified general contractors",
+            "Superior Sprinkler Co. Ltd. $659,000.00"
+          ]
+        },
+        {
+          "supplier": "Forest City Fire Protection",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "invited_to_tender",
+          "amount": null,
+          "basis": null,
+          "status": null,
+          "evidence": [
+            "tendered the work on behalf of TPA to five (5) pre-qualified general contractors",
+            "Forest City Fire Protection No Bid"
+          ]
+        },
+        {
+          "supplier": "Forest City Fire Protection",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "bid",
+          "amount": null,
+          "basis": null,
+          "status": "no_bid",
+          "evidence": [
+            "tendered the work on behalf of TPA to five (5) pre-qualified general contractors",
+            "Forest City Fire Protection No Bid"
+          ]
+        },
+        {
+          "supplier": "General Sprinklers Inc.",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "bid",
+          "amount": "$599,000.00",
+          "basis": "net_of_taxes",
+          "status": "compliant",
+          "evidence": [
+            "Table 1: Summary of Bids Received (net of applicable taxes)",
+            "General Sprinklers Inc. $599,000.00",
+            "General Sprinklers Inc., having submitted the lowest compliant bid"
+          ]
+        },
+        {
+          "supplier": "Classic Fire Protection Inc.",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "bid",
+          "amount": "$620,000.00",
+          "basis": "net_of_taxes",
+          "status": "not_stated",
+          "evidence": [
+            "Table 1: Summary of Bids Received (net of applicable taxes)",
+            "Classic Fire Protection Inc. $620,000.00"
+          ]
+        },
+        {
+          "supplier": "Paul and Douglas Automatic Sprinklers Ltd.",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "bid",
+          "amount": "$649,000.00",
+          "basis": "net_of_taxes",
+          "status": "not_stated",
+          "evidence": [
+            "Table 1: Summary of Bids Received (net of applicable taxes)",
+            "Paul and Douglas Automatic Sprinklers Ltd. $649,000.00"
+          ]
+        },
+        {
+          "supplier": "Superior Sprinkler Co. Ltd.",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "bid",
+          "amount": "$659,000.00",
+          "basis": "net_of_taxes",
+          "status": "not_stated",
+          "evidence": [
+            "Table 1: Summary of Bids Received (net of applicable taxes)",
+            "Superior Sprinkler Co. Ltd. $659,000.00"
+          ]
+        },
+        {
+          "supplier": "General Sprinklers Inc.",
+          "contract": null,
+          "stage": "prequalification_then_tender",
+          "role": "award",
+          "amount": "$625,000.00",
+          "basis": "net_of_taxes",
+          "status": null,
+          "evidence": [
+            "$625,000.00 net of all taxes and charges, to General Sprinklers Inc."
+          ]
+        }
+      ],
+      "review_notes": "One tender covers two carparks. Five contractors were prequalified and four submitted. The table heading governs the four prices. Only the recommended firm is explicitly compliant. The stated total includes the contingency. Table 1 names all five invitees. Forest City is an explicit non-response and does not increase the four submitted tenders.",
+      "source_counts": [
+        {
+          "reference": null,
+          "submissions": 4,
+          "evidence": [
+            "four (4) bids were received"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpa-pending-report",
+      "corpus": "tpa",
+      "source_url": "https://www.toronto.ca/legdocs/mmis/2021/pa/bgrd/backgroundfile-166291.pdf",
+      "document_sha256": "4db3fb29a8cd0b0f5cc623dc50f69c9150b40760437b0eca414bff30c0f49e91",
+      "text_sha256": "49f6f58442f297314016fb52719e610577bec7197c474e54d89f17a02dbbc286",
+      "text_path": "sources/tpa-pending-report.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [],
+      "relations": [],
+      "review_notes": "Notice of a pending PMO2021-01 report. The title says Contract Award but recommendations will follow at another meeting. No completed competition is described."
+    },
+    {
+      "id": "housing-uniforms",
+      "corpus": "tchc",
+      "source_url": "https://torontohousing.ca/sites/default/files/2023-04/item-205-20-20contractor-20award-20uniforms-20and-20apparel-20cw-20revised1.pdf",
+      "document_sha256": "f6b704e8896da3d27982c64cee5dd8ead742ce75fb390fdf0fcd10b64dd98b7d",
+      "text_sha256": "2675b1f1427bfdbb715a81323d800e8f2edf7f55b4e25330c23d470309523e70",
+      "text_path": "sources/housing-uniforms.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [
+        "20118"
+      ],
+      "relations": [
+        {
+          "supplier": "More Uniforms Inc.",
+          "contract": "20118",
+          "stage": "single_stage",
+          "role": "bid",
+          "amount": null,
+          "basis": null,
+          "status": "compliant",
+          "evidence": [
+            "More Uniforms Inc.’s submission satisfied all mandatory requirements"
+          ]
+        },
+        {
+          "supplier": "More Uniforms Inc.",
+          "contract": "20118",
+          "stage": "single_stage",
+          "role": "award",
+          "amount": "$1,100,000.00",
+          "basis": "unknown",
+          "status": null,
+          "evidence": [
+            "Approve the award of the work to More Uniforms Inc. up to $1,100,000.00 (exclusive of taxes)"
+          ]
+        }
+      ],
+      "review_notes": "The title and solicitation narrative identify RFP 20118 despite inconsistent wording about quotations. Only the recommended bidder is named. The submission summary is confidential. The four-year limit does not identify HST.",
+      "source_counts": [
+        {
+          "reference": "20118",
+          "submissions": 10,
+          "evidence": [
+            "Ten submissions were received."
+          ]
+        }
+      ],
+      "reference_aliases": [
+        {
+          "alias": "RFP 20118",
+          "canonical": "20118",
+          "evidence": [
+            "Uniforms and Apparel (RFP 20118)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "housing-shuter",
+      "corpus": "tchc",
+      "source_url": "https://torontohousing.ca/sites/default/files/2026-05/item_7b_-_2026-36_-_vendor_award_plumbing_and_sanitary_retrofit_at_285_shuter_street.pdf",
+      "document_sha256": "769a9831e4c01c6e13023d270d7ba75262bc7d034f844713ea3cc69f9b87bd56",
+      "text_sha256": "3f1fd6fff408f05e37f5e6c3836d6312db10018b97af37764b3f6d8496df3667",
+      "text_path": "sources/housing-shuter.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [
+        "25306"
+      ],
+      "relations": [
+        {
+          "supplier": "Martinway Contracting Ltd.",
+          "contract": "25306",
+          "stage": "single_stage",
+          "role": "bid",
+          "amount": null,
+          "basis": null,
+          "status": "compliant",
+          "evidence": [
+            "Martinway Contracting Ltd. submitted the lowest priced qualified submission."
+          ]
+        },
+        {
+          "supplier": "Martinway Contracting Ltd.",
+          "contract": "25306",
+          "stage": "single_stage",
+          "role": "award",
+          "amount": "$5,136,962.75",
+          "basis": "net_of_taxes",
+          "status": null,
+          "evidence": [
+            "Approve the award of work to Martinway Contracting Ltd. for $5,136,962.75",
+            "$5,136,962.75 net of all applicable taxes and charges"
+          ]
+        }
+      ],
+      "review_notes": "RFP 25306 had two evaluation steps within one call. One qualified bidder is named. The financial section labels the same recommended amount net of taxes. The inclusive cost and the net cost after rebates are alternate bases.",
+      "source_counts": [
+        {
+          "reference": "25306",
+          "submissions": 4,
+          "evidence": [
+            "The four submissions received"
+          ]
+        }
+      ],
+      "reference_aliases": [
+        {
+          "alias": "RFP 25306",
+          "canonical": "25306",
+          "evidence": [
+            "RFP 25306 was subsequently issued"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "housing-site-photos",
+      "corpus": "tchc",
+      "source_url": "https://torontohousing.ca/sites/default/files/2023-04/item_2d_-_attachment_1-change_order-additional_compliance_measures_for_-project_at_mornelle_ellsemere_0.pdf",
+      "document_sha256": "a144f9267155a6edd77b21ac0aca0ff7125e636a2e488e2c00e983877535bef7",
+      "text_sha256": "9fcf540cd645fe67ca687e52701c6bd18f97ac92591e5095d96e005f5326b3ea",
+      "text_path": "sources/housing-site-photos.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [],
+      "relations": [],
+      "review_notes": "Site photos attached to a change order describe building conditions only."
+    },
+    {
+      "id": "library-locke",
+      "corpus": "tpl",
+      "source_url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/19-locke-branch-roof-replacement-award-of-contract.pdf",
+      "document_sha256": "75b59763ba5f061f68d64e2b6393dcfd5e0e39c0b4fd8401beb05f66266c8394",
+      "text_sha256": "2d2110e0c524b87304112161f077672cf0d30eecc7cca492d82fabe5e87ce659",
+      "text_path": "sources/library-locke.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [
+        null
+      ],
+      "relations": [
+        {
+          "supplier": "Nortex Roofing Ltd.",
+          "contract": null,
+          "stage": "single_stage",
+          "role": "bid",
+          "amount": null,
+          "basis": null,
+          "status": "compliant",
+          "evidence": [
+            "Nortex Roofing Ltd. was the lowest bidder meeting all requirements"
+          ]
+        },
+        {
+          "supplier": "Nortex Roofing Ltd.",
+          "contract": null,
+          "stage": "single_stage",
+          "role": "award",
+          "amount": "$490,720",
+          "basis": "plus_HST",
+          "status": null,
+          "evidence": [
+            "The total value of the contract with Nortex Roofing Ltd. is $490,720, excluding HST"
+          ]
+        }
+      ],
+      "review_notes": "The six compliant bids are a subset count. The only named bidder has no published bid price. The proposed contract value is separate from the Board approval threshold."
+    },
+    {
+      "id": "library-cooling",
+      "corpus": "tpl",
+      "source_url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/15-lillian-h-smith-new-cooling-plant-award-of-tender.pdf",
+      "document_sha256": "7a36f47c9affb67cbb645fd468cd687f1224847152e5da9674decb00a2d66ecf",
+      "text_sha256": "1fa43555053f3a93c78366dbfa77a4fea7b6ff5c247f8c1ae4796b4589404bee",
+      "text_path": "sources/library-cooling.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [
+        null
+      ],
+      "relations": [
+        {
+          "supplier": "Ambient Mechanical Ltd.",
+          "contract": null,
+          "stage": "single_stage",
+          "role": "bid",
+          "amount": "$1,026,696.03",
+          "basis": "plus_HST",
+          "status": "compliant",
+          "evidence": [
+            "Ambient Mechanical Ltd. is the lowest bidder meeting all tender requirements",
+            "tender amount of $1,026,696.03 plus a contingency of $102,669.60 (excluding HST)"
+          ]
+        },
+        {
+          "supplier": "Ambient Mechanical Ltd.",
+          "contract": null,
+          "stage": "single_stage",
+          "role": "award",
+          "amount": "$1,129,365.63",
+          "basis": "plus_HST",
+          "status": null,
+          "evidence": [
+            "awards the contract to the lowest bidder, Ambient Mechanical Ltd.",
+            "The contract award in the amount of $1,129,365.63, is made up of the tender amount of $1,026,696.03 plus a contingency of $102,669.60 (excluding HST)"
+          ]
+        }
+      ],
+      "review_notes": "The financial breakdown prints the base tender separately from the total including contingency. Both exclude HST. The engineering consultant prepared the documents."
+    },
+    {
+      "id": "police-wagons",
+      "corpus": "tpsb",
+      "source_url": "https://tpsb.ca/wp-content/uploads/download-manager-files/aeminutes_feb24_public.pdf#page=158",
+      "document_sha256": "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada",
+      "text_sha256": "7c9a9ad6c22db97a539b40179fb2c7ad373f1c1f34bc5f31fe347de9e4cd1b4f",
+      "text_path": "sources/police-wagons.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [
+        "1159509"
+      ],
+      "relations": [
+        {
+          "supplier": "Weldexperts",
+          "contract": "1159509",
+          "stage": "single_stage",
+          "role": "bid",
+          "amount": null,
+          "basis": null,
+          "status": "compliant",
+          "evidence": [
+            "Weldexperts was the lowest bid meeting all specifications."
+          ]
+        },
+        {
+          "supplier": "Weldexperts",
+          "contract": "1159509",
+          "stage": "single_stage",
+          "role": "award",
+          "amount": "$582,515",
+          "basis": "unknown",
+          "status": null,
+          "evidence": [
+            "compartments from Weldexperts at a cost of $582,515, inclusive of taxes.",
+            "The Board approved the foregoing report."
+          ]
+        }
+      ],
+      "review_notes": "Minute P36 gives four responses and eight document requests. One bidder met specifications at the lowest price. The approved expenditure includes unspecified taxes. No submitted amount is separately quoted.",
+      "source_counts": [
+        {
+          "reference": "1159509",
+          "submissions": 4,
+          "evidence": [
+            "four submissions were received."
+          ]
+        }
+      ],
+      "reference_aliases": [
+        {
+          "alias": "RFQ #1159509",
+          "canonical": "1159509",
+          "evidence": [
+            "Request for Quotation (RFQ) #1159509"
+          ]
+        }
+      ],
+      "input_scope": "Minutes excerpt, PDF pages 158–159",
+      "pages": [
+        158,
+        159
+      ]
+    },
+    {
+      "id": "police-ratification",
+      "corpus": "tpsb",
+      "source_url": "https://tpsb.ca/wp-content/uploads/download-manager-files/aeminutes_feb24_public.pdf#page=198",
+      "document_sha256": "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada",
+      "text_sha256": "9edf46dfe711bb99a679b8fd448451a9dc907df33d24e26c0f40fb82fc30489e",
+      "text_path": "sources/police-ratification.txt",
+      "evaluation_partition": "held_out_new_corpora",
+      "difficult": true,
+      "review_status": "reviewed",
+      "contracts": [
+        null
+      ],
+      "relations": [
+        {
+          "supplier": "KPMG LLP",
+          "contract": null,
+          "stage": "single_stage",
+          "role": "award",
+          "amount": null,
+          "basis": null,
+          "status": null,
+          "evidence": [
+            "retention of KPMG LLP, on a single-source basis",
+            "The Board approved the foregoing report."
+          ]
+        }
+      ],
+      "review_notes": "Minute P42 ratifies a single-source retention. No tender, bid or amount appears in this excerpt. Both Police items are from the same minutes and stay in the same partition.",
+      "input_scope": "Minutes excerpt, PDF page 198",
+      "pages": [
+        198
+      ]
+    }
+  ]
+}

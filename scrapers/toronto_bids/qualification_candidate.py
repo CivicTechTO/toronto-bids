@@ -449,7 +449,9 @@ def prepare_candidate_campaign(cohort_path, output_dir, *, campaign_id, prior_co
             'ongoing_procurement_scope': 'empty_contracts_array',
         },
         'limitations': [
-            'Purposive source-level holdout across the seven previously absent corpora, not a random archive sample.',
+            ('Purposive source-level holdout across the seven previously absent corpora, not a random archive sample.'
+             if cohort['version'] == 1 else
+             'Five new Board sources selected for coverage. This sample cannot estimate archive-wide accuracy.'),
             'Agent-reviewed source labels, not independent human adjudication.',
             'Experimental candidate prompt and schema cannot confer production qualification without promotion review.',
         ],

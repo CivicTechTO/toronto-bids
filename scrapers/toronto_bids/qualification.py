@@ -11,12 +11,18 @@ from pathlib import Path
 import re
 
 from toronto_bids.extract import validate_extraction
-from toronto_bids.extraction import CORPORA, check_declared_counts
+from toronto_bids.extraction import check_declared_counts
 
 
 FIELDS = ("supplier", "contract", "stage", "role", "amount", "basis", "status")
 STATES = {"success", "pending", "failed", "skipped", "missing"}
-REQUIRED_CORPORA = set(CORPORA) | {"waterfront"}
+# Freeze both inventories. Updating the production registry must not rescore old trials.
+REQUIRED_CORPORA = frozenset({"award_summary", "ba_report", "bd_report", "committee", "composite",
+                              "ep", "trca", "ttc", "waterfront", "zoo"})
+# Main at 2cd267b, plus the separately published Waterfront ledger.
+CURRENT_CORPORA = frozenset({"award_summary", "committee", "ep", "tchc", "tpa", "tpl", "tpsb",
+                             "trca", "ttc_tmmis", "waterfront", "zoo"})
+_COHORT_CORPORA = {1: REQUIRED_CORPORA, 2: CURRENT_CORPORA}
 
 
 class QualificationEvidenceError(ValueError):
@@ -173,13 +179,17 @@ def _amount_values(relations):
 def load_cohort(path):
     path = Path(path)
     cohort = json.loads(path.read_text())
-    if cohort.get("version") != 1:
+    version = cohort.get("version")
+    if type(version) is not int or version not in _COHORT_CORPORA:
         raise ValueError("Unsupported qualification cohort version")
+    required = _COHORT_CORPORA[version]
+    if version == 2 and set(cohort["thresholds"]) != required:
+        raise ValueError("Version 2 requires thresholds for all current corpora")
     ids = [d["id"] for d in cohort["documents"]]
     if len(ids) != len(set(ids)) or not ids:
         raise ValueError("Cohort document IDs must be unique and nonempty")
     for name, threshold in cohort["thresholds"].items():
-        if name not in REQUIRED_CORPORA or threshold != {
+        if name not in required or threshold != {
             "precision": 1.0, "recall": 1.0, "modes": ["sync", "batch"], "difficult_repeats": 2,
         }:
             raise ValueError("Qualification requires exact relations, both modes and difficult repeats")
@@ -385,7 +395,8 @@ def _evaluate(doc, attempt, base, *, projection=None):
                                                  'state': 'contract_missing_or_ambiguous'})
                 continue
             index, contract = contracts[0]
-            actual = len(contract.get('bids', []))
+            # An explicit non-response is a relationship but cannot fill a submission.
+            actual = sum(bid.get('status') != 'no_bid' for bid in contract.get('bids', []))
             declaration = contract.get('declared_submissions')
             row['source_count_checks'].append({'reference': reference, 'expected': expected,
                                              'actual': actual, 'model_declaration': declaration, 'state': 'checked'})
@@ -393,8 +404,11 @@ def _evaluate(doc, attempt, base, *, projection=None):
                 row['count_declaration_errors'].append({'reference': reference,
                                                        'expected': expected, 'model_declaration': declaration})
             flag = {'reference': reference, 'declared': expected, 'actual': actual, 'delta': actual - expected}
-            already_flagged = any(aliases.get(_text(f['reference']), _text(f['reference'])) == reference
-                                  and f['declared'] == expected and f['actual'] == actual for _, f in flags)
+            # A raw row count can include a "no_bid". Replace that shortfall once,
+            # retaining any separate discrepancy with the model's own declaration.
+            flags = [(i, f) for i, f in flags
+                     if i != index or f['declared'] != expected or f['actual'] == actual]
+            already_flagged = any(i == index and f['declared'] == expected for i, f in flags)
             if actual < expected and not already_flagged:
                 flags.append((index, {**flag, 'basis': 'independent_source'}))
         for index, flag in flags:
@@ -445,7 +459,7 @@ def qualification_report(cohort_path, run_paths):
                              'reason': 'outside predeclared trial membership', 'charged_microdollars': None})
         runs.append({"id": run["id"], "artifact_sha256": digest(raw), "documents": rows})
     corpora = {}
-    for corpus in sorted(REQUIRED_CORPORA):
+    for corpus in sorted(_COHORT_CORPORA[cohort["version"]]):
         selected = [d for d in docs.values() if d["corpus"] == corpus]
         rows = [r for run in runs for r in run["documents"] if r["corpus"] == corpus]
         metrics = [r["metrics"] for r in rows if "metrics" in r and r["state"] == "success"]
