@@ -191,9 +191,11 @@ def test_only_the_original_portal_identity_can_share_a_project(conn, tmp_path, p
 
 
 def test_beam_consultant_is_distinct_from_the_community_housing_25009_competition(conn, tmp_path, projects):
-    db.upsert_row(conn, PortalListing(projects, "https://torontohousing.bonfirehub.ca/opportunities/99999",
-                  "RFP 25009-PP", "Repairs", "Awarded", source="bonfire", buyer_label="Toronto Community Housing"),
-                  overwrite=False)
+    db.upsert_row(conn, PortalListing(
+        projects, "https://torontohousing.bonfirehub.ca/opportunities/89334", "PP RFP 25009",
+        "Foundation Wall Repairs at 2-50 Cataraqui Crescent", "Awarded", source="bonfire",
+        buyer_label="Toronto Community Housing",
+    ), overwrite=False)
     review.import_history(conn, tmp_path)
     row, = conn.execute("""
         SELECT a.native_ref,a.award_amount,a.award_date,a.report_url,a.staff_report_url,s.portal_url
