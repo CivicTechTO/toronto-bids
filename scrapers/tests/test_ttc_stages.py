@@ -563,3 +563,21 @@ def test_green_bus_update_cannot_move_other_purchases_to_the_existing_diesel_ord
     with pytest.raises(ValueError):
         stages.import_history(conn, tmp_path)
     assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()
+
+
+@pytest.mark.parametrize("wrong_report", [False, True])
+def test_only_the_reviewed_diesel_conversion_can_reuse_the_bus_update(conn, archive, tmp_path, wrong_report):
+    buyer, records = archive
+    update = records["R32PH17912"]["related"][1][0]
+    staff = records["R32PL16911"]["staff"][0]
+    conversion = AgencyAward(
+        buyer, "P32PL17757", "Nova Bus, a Division of Volvo Group Canada Inc.", "$15.9 million",
+        lot="January 2018 change – 54 of 325 diesel buses to hybrids", report_url=update + "#page=12",
+        staff_report_url=update if wrong_report else staff, source="ttc_board",
+    )
+    db.upsert_row(conn, conversion, overwrite=False)
+    if wrong_report:
+        with pytest.raises(ValueError):
+            stages.import_history(conn, tmp_path)
+    else:
+        assert stages.import_history(conn, tmp_path)["agency_award"] == 19

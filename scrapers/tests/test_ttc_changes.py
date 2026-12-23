@@ -452,3 +452,13 @@ def test_train_doors_alternate_links_to_the_same_ttc_report_stop_import(conn, tm
     with pytest.raises(ValueError, match="duplicate"):
         changes.import_history(conn, tmp_path)
     assert not conn.execute("SELECT 1 FROM agency_award WHERE native_ref='C31PA15794'").fetchone()
+
+
+def test_train_doors_check_intercepted_titles_for_the_exact_order_number(conn, tmp_path, doors):
+    buyer, item = doors
+    db.upsert_row(conn, PortalListing(buyer, "https://www.merx.com/public/supplier/interception/view-notice/1",
+                                     title="C31PA15794 - TRAIN DOOR MONITORING EQUIPMENT", source="merx"),
+                  overwrite=False)
+    with pytest.raises(ValueError, match="duplicate"):
+        changes.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()

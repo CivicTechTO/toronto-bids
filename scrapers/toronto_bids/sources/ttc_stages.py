@@ -69,13 +69,14 @@ def _check_conflicts(conn, buyer, review, groups):
             # The update also changes the existing diesel contract. The
             # financial statements cover unrelated suppliers on the same page.
             papers[_notice_key(update[0])] = set()
+            original = next((r["staff"][0] for r in review if r["reference"] == "R32PL16911"), None)
             conversion = conn.execute("""
                 SELECT id FROM agency_award WHERE buyer_id=? AND native_ref='P32PL17757'
-                  AND report_url=? AND source='ttc_board' AND award_date IS NULL
+                  AND report_url=? AND staff_report_url=? AND source='ttc_board' AND award_date IS NULL
                   AND supplier_name_raw='Nova Bus, a Division of Volvo Group Canada Inc.'
                   AND award_amount='$15.9 million' AND award_amount_numeric=15900000
                   AND lot='January 2018 change – 54 of 325 diesel buses to hybrids'
-            """, (buyer, update[0] + "#page=12")).fetchone()
+            """, (buyer, update[0] + "#page=12", original)).fetchone()
             aliases = ("BYD Canada Company Limited", "New Flyer Industries Canada ULC")
             names = [*item["battery"], *aliases, *(name for name, _, _ in item["bids"] if name != "Nova Bus")]
             shared_accounts[_notice_key(accounts[0])] = {_supplier(name) for name in names}

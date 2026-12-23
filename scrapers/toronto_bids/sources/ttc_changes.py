@@ -223,12 +223,12 @@ def _check_order_overlap(conn, buyer, item, rows):
     doors = item["change"] == "train_doors"
     urls = {document_path(doc[0]) for doc in documents([item])}
     ref = item["reference"]
-    for other, field, kind in conn.execute("""
-        SELECT native_ref,title,'heading' FROM agency_solicitation WHERE buyer_id=?
-        UNION ALL SELECT native_ref,report_url,'bid' FROM agency_bid WHERE buyer_id=?
-        UNION ALL SELECT native_ref,portal_url,'listing' FROM portal_listing WHERE buyer_id=?
+    for other, field, title, kind in conn.execute("""
+        SELECT native_ref,title,'','heading' FROM agency_solicitation WHERE buyer_id=?
+        UNION ALL SELECT native_ref,report_url,'','bid' FROM agency_bid WHERE buyer_id=?
+        UNION ALL SELECT native_ref,portal_url,title,'listing' FROM portal_listing WHERE buyer_id=?
     """, (buyer,) * 3):
-        text = re.sub("[^A-Z0-9]", "", f"{other} {field}".upper())
+        text = re.sub("[^A-Z0-9]", "", f"{other} {field} {title}".upper())
         if kind == "heading" and other == ref:
             continue  # The exact row will be checked by missing_rows.
         if (any(document_path(value) in urls for value in (other, field)) or ref in text
