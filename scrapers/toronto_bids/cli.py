@@ -107,6 +107,10 @@ def build_parser() -> argparse.ArgumentParser:
                             help="Earlier calendar whose meetings and PDF links must remain present (repeatable)")
     p_calendar.add_argument("--database", type=Path, default=config.DB_PATH, help="SQLite archive to read")
     p_calendar.add_argument("--reports-dir", type=Path, default=config.TRCA_REPORTS_DIR, help="Local TRCA document folder")
+    p_calendar.add_argument("--attachments-dir", type=Path,
+                            help="Also check the PDFs linked from saved Agenda, Merged and PostMinutes HTML pages")
+    p_calendar.add_argument("--compare-attachments-dir", type=Path,
+                            help="Earlier meeting pages corresponding to --compare, for use with --attachments-dir")
 
     p_verify = sub.add_parser("verify-bids-tenders", help="Verify a completed public listing snapshot offline")
     p_verify.add_argument("manifest", type=Path)
@@ -634,7 +638,8 @@ def _cmd_verify_calendar(args) -> int:
     from toronto_bids.sources.trca_calendar import verify
 
     try:
-        report = verify(args.calendars, args.database, args.reports_dir, compare=args.compare)
+        report = verify(args.calendars, args.database, args.reports_dir, compare=args.compare,
+                        attachments_dir=args.attachments_dir, compare_attachments_dir=args.compare_attachments_dir)
     except (OSError, ValueError, TypeError, KeyError, sqlite3.Error) as exc:
         print(f"TRCA calendar verification failed: {exc}", file=sys.stderr)
         return 1

@@ -3,13 +3,14 @@
 from collections import defaultdict
 from contextlib import closing
 from datetime import date
+from functools import partial
 import hashlib
 import json
 import re
 import sqlite3
 import subprocess
 
-from toronto_bids.sources import trca_board
+from toronto_bids.sources import trca_board, trca_meeting_pages
 
 # Two March 2022 meetings link their own minutes as supplements. A draft
 # under another meeting (e.g. 8729) cannot count as that meeting's minutes.
@@ -128,13 +129,16 @@ def _meeting_detail(meeting):
                 name=meeting["MeetingName"])
 
 
-def verify(calendars, database, folder, *, compare=()):
+def verify(calendars, database, folder, *, compare=(), attachments_dir=None, compare_attachments_dir=None):
     """Report the exact calendars and all available minutes, including packet-only meetings."""
     report = {"calendars": [], "meetings": 0, "without_minutes": [], "documents": []}
     seen = {}
     report["meeting_changes"] = []
     other_packets = []
     meetings = []
+    baseline = [_load(path) for path in compare]
+    if compare_attachments_dir is not None and (attachments_dir is None or not baseline):
+        raise ValueError("--compare-attachments-dir requires --attachments-dir and --compare")
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
         for path in calendars:
             entries, source = _load(path)
@@ -165,8 +169,13 @@ def verify(calendars, database, folder, *, compare=()):
                                                     supplementary_minutes=supplementary, sha256=digest, state=state))
                 if not has_minutes:
                     report["without_minutes"].append(detail)
-    for earlier in compare:
-        entries, source = _load(earlier)
+        if attachments_dir is not None:
+            earlier = [m for entries, _ in baseline for m in entries]
+            report["attachments"] = trca_meeting_pages.verify(
+                meetings, attachments_dir, partial(_document, conn, folder),
+                earlier=earlier, earlier_folder=compare_attachments_dir,
+            )
+    for entries, source in baseline:
         trca_board.check_calendar_coverage(entries, meetings)
         for prior in entries:
             before = _meeting_detail(prior)
@@ -179,6 +188,7 @@ def verify(calendars, database, folder, *, compare=()):
     report["shared_packets"] = [p for p in other_packets if p["shared_with"]]
     report["meetings"] = len(seen)
     report["verified"] = (bool(seen) and all(item["meetings"] for item in report["calendars"])
+                          and (attachments_dir is None or report["attachments"]["verified"])
                           and not report["without_minutes"] and not report["meeting_changes"] and not report["shared_packets"]
                           and all(doc["state"] == "verified" and not doc.get("shared_with")
                                   and doc.get("date_check", "match") == "match" for doc in report["documents"]))

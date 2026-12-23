@@ -60,6 +60,213 @@ def _command(archive):
     return ["verify-trca-calendar", str(path), "--database", str(database), "--reports-dir", str(root)]
 
 
+def _page(folder, stage, *entries, mid="first"):
+    action = f"./Meeting.aspx?Id={mid}&amp;Agenda={stage}&amp;lang=English"
+    links = "".join(
+        f'<div class="AgendaItemAttachment AgendaItemAttachment{item}"><span class="Sequence">1.</span>'
+        f'<a href="filestream.ashx?DocumentId={doc}">{title}</a></div>' for item, doc, title in entries
+    )
+    # The mobile and desktop versions repeat each attachment.
+    path = folder / f"{mid}-{stage}.html"
+    path.write_text(f'<html><form action="{action}"><div class="AgendaItem AgendaItem1">'
+                    f'{links}{links}</div></form></html>')
+    return path
+
+
+@pytest.fixture
+def attachment_pages(archive):
+    path, _, root = archive
+    calendar = json.loads(path.read_bytes())
+    meeting = calendar["d"][0]
+    for stage in ("Agenda", "Merged", "PostMinutes"):
+        meeting["MeetingDocumentLink"].append(dict(
+            Type=stage, Format="HTML", Url=f"/Meeting.aspx?Id=first&Agenda={stage}&lang=English",
+        ))
+        _page(root, stage, (48, 20909, "Map.pdf"))
+    path.write_text(json.dumps({"d": [meeting]}))
+    return _command(archive) + ["--attachments-dir", str(root)]
+
+
+@needs_poppler
+def test_attachment_check_includes_late_reports_even_when_a_packet_is_listed(archive, attachment_pages, capsys):
+    _, database, folder = archive
+    before = database.read_bytes()
+    assert cli.main(attachment_pages) == 0
+    assert json.loads(capsys.readouterr().out)["verified"]
+    _page(folder, "Merged", (48, 20909, "Map.pdf"), (49, 12888, "Asphalt.pdf"))
+    _page(folder, "PostMinutes", (48, 20909, "Map.pdf"), (49, 12932, "Asphalt.pdf"))
+    assert cli.main(_command(archive)) == 0
+    assert "attachments" not in json.loads(capsys.readouterr().out)
+    assert cli.main(attachment_pages) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert not report["verified"] and not report["attachments"]["verified"]
+    positions = report["attachments"]["positions"]
+    assert [(row["item"], row["title"], row["state"]) for row in positions] == [
+        ("48", "Map.pdf", "verified"), ("49", "Asphalt.pdf", "not_indexed"),
+    ]
+    assert positions[1]["ids"] == {"Merged": 12888, "PostMinutes": 12932}
+    assert database.read_bytes() == before
+
+
+@pytest.mark.parametrize("later, state", [
+    (20812, "verified"),            # New ID, byte-identical file.
+    (20636, "changed"),             # Same filename, different document.
+    (21069, "partial"),             # Original held, later ID unseen.
+    (21314, "unverified"),          # Indexed PDF with no matching file.
+])
+def test_attachment_equivalence_needs_the_files(archive, attachment_pages, capsys, later, state):
+    _, database, folder = archive
+    with db.connect(database) as conn:
+        _register(conn, 21314, digest="a" * 64)
+    for stage in ("Agenda", "Merged", "PostMinutes"):
+        number = later if stage == "PostMinutes" or later == 21314 else 20909
+        _page(folder, stage, (25, number, "Roster.pdf"))
+    cli.main(attachment_pages)
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    position, = report["positions"]
+    assert position["state"] == state
+    assert report["verified"] == (state == "verified")
+    if later == 21314:
+        assert report["documents"] == [{"id": 21314, "sha256": "a" * 64, "state": "missing_file"}]
+
+
+@pytest.mark.parametrize("change, expected", [
+    ("absent", "missing_page"), ("wrong_meeting", "invalid_page"), ("wrong_stage", "invalid_page"),
+    ("challenge", "invalid_page"), ("malformed_url", "invalid_page"), ("no_html_link", "unlisted"),
+    ("missing_href", "invalid_page"), ("renamed_endpoint", "invalid_page"), ("missing_title", "invalid_page"),
+    ("no_action_target", "invalid_page"),
+])
+def test_unseen_attachment_pages_are_distinct_from_unindexed_reports(
+        archive, attachment_pages, capsys, change, expected):
+    path, _, folder = archive
+    page = folder / "first-Merged.html"
+    if change == "absent":
+        page.rename(folder / "first-Merged-old.html")
+    elif change == "no_html_link":
+        data = json.loads(path.read_bytes())
+        meeting = data["d"][0]
+        meeting["MeetingDocumentLink"] = [l for l in meeting["MeetingDocumentLink"] if l["Type"] != "Merged"]
+        meeting["MeetingDocumentLink"].append(_link(12892, "Merged"))
+        path.write_text(json.dumps(data))
+    elif change == "wrong_meeting":
+        page.write_text(page.read_text().replace("Id=first", "Id=other"))
+    elif change == "wrong_stage":
+        page.write_text(page.read_text().replace("Agenda=Merged", "Agenda=Agenda"))
+    elif change == "malformed_url":
+        page.write_text(page.read_text().replace("filestream.ashx", "https://other.test/filestream.ashx"))
+    elif change == "missing_href":
+        page.write_text(page.read_text().replace("href=", "data-ref="))
+    elif change == "renamed_endpoint":
+        page.write_text(page.read_text().replace("filestream.ashx", "moved"))
+    elif change == "missing_title":
+        page.write_text(page.read_text().replace("Map.pdf", ""))
+    elif change == "no_action_target":
+        page.write_text(page.read_text().replace('action="', 'action="" data-original="'))
+    else:
+        page.write_text("<html>Please sign in</html>")
+    assert cli.main(attachment_pages) == 1
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    assert [(p["stage"], p["state"]) for p in report["pages"]] == [
+        ("Agenda", "observed"), ("Merged", expected), ("PostMinutes", "observed"),
+    ]
+    assert [r["state"] for r in report["positions"]] == ["verified"]
+    assert not report["verified"]
+
+
+def test_attachment_check_requires_an_advertised_agenda_even_when_only_minutes_are_linked(
+        archive, attachment_pages, capsys):
+    path = archive[0]
+    data = json.loads(path.read_bytes())
+    meeting = data["d"][0]
+    meeting["MeetingDocumentLink"] = [
+        link for link in meeting["MeetingDocumentLink"] if link["Type"] == "PostMinutes"
+    ]
+    path.write_text(json.dumps(data))
+    assert cli.main(attachment_pages) == 1
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    assert [(p["stage"], p["state"]) for p in report["pages"]] == [
+        ("Agenda", "unlisted"), ("PostMinutes", "observed"),
+    ]
+    assert not report["verified"]
+
+
+def test_attachment_slots_keep_reused_ids_and_show_later_omissions(archive, attachment_pages, capsys):
+    folder = archive[2]
+    # Same map under two different items, then only the second link survives.
+    _page(folder, "Agenda", (48, 20909, "Map.pdf"), (49, 20909, "Map.pdf"))
+    _page(folder, "Merged", (49, 20909, "Map.pdf"))
+    _page(folder, "PostMinutes", (49, 20909, "Map.pdf"))
+    assert cli.main(attachment_pages) == 1
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    assert [(r["item"], r["missing_from"]) for r in report["positions"]] == [
+        ("48", ["Merged", "PostMinutes"]), ("49", []),
+    ]
+    assert len(report["documents"]) == 1
+    assert not report["verified"]
+
+
+def test_attachment_comparison_detects_retired_agenda_links(archive, attachment_pages, capsys):
+    path, _, folder = archive
+    data = json.loads(path.read_bytes())
+    meeting = data["d"][0]
+    links = meeting["MeetingDocumentLink"]
+    links.extend([_link(12878, "Agenda"), _link(12892, "Merged")])
+    previous = folder / "previous.json"
+    previous.write_text(json.dumps(data))
+    meeting["HasAgenda"] = False
+    meeting["MeetingDocumentLink"] = [link for link in links if link["Type"] not in ("Merged", "Agenda")]
+    path.write_text(json.dumps(data))
+    assert cli.main(attachment_pages + ["--compare", str(previous)]) == 1
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    assert {(link["stage"], link["format"]) for link in report["lost_links"]} == {
+        ("Agenda", ".pdf"), ("Agenda", "HTML"), ("Merged", ".pdf"), ("Merged", "HTML"),
+    }
+    assert not report["verified"]
+
+
+@pytest.mark.parametrize("previous, state", [
+    ((49, 20812, "Lost.pdf"), "removed"),
+    ((48, 20812, "Map.pdf"), "identical"),
+    ((48, 20636, "Map.pdf"), "changed"),
+    ((48, 21069, "Map.pdf"), "partial"),
+])
+def test_compare_attachment_links_inside_unchanged_calendar_pages(
+        archive, attachment_pages, capsys, previous, state):
+    path, _, folder = archive
+    old = folder / "previous"
+    old.mkdir()
+    for stage in ("Agenda", "Merged", "PostMinutes"):
+        _page(old, stage, previous if stage == "Merged" else (48, 20909, "Map.pdf"))
+    cli.main(attachment_pages + ["--compare", str(path), "--compare-attachments-dir", str(old)])
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    assert report["verified"] == (state == "identical")
+    assert report["lost_links"] == []
+    change, = [r for r in report["changes"] if r["before"]]
+    assert (change["stage"], change["title"], change["before"], change["after"], change["state"]) == (
+        "Merged", previous[2], previous[1], None if state == "removed" else 20909, state,
+    )
+
+
+def test_attachment_review_flags_a_meeting_with_only_a_combined_packet(archive, attachment_pages, capsys):
+    path = archive[0]
+    data = json.loads(path.read_bytes())
+    data["d"].append(_meeting("second", _link(20636, "MinutesWithAttachments")))
+    path.write_text(json.dumps(data))
+    assert cli.main(attachment_pages) == 1
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    assert report["without_pages"] == ["second"]
+    assert not report["verified"]
+
+
+@pytest.mark.parametrize("second", [(48, 20812, "Map.pdf"), (48, 20909, "Other.pdf")])
+def test_attachment_check_rejects_disagreement_at_one_sequence(archive, attachment_pages, capsys, second):
+    _page(archive[2], "Merged", (48, 20909, "Map.pdf"), second)
+    assert cli.main(attachment_pages) == 1
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    assert report["pages"][1]["state"] == "invalid_page"
+    assert not report["verified"]
+
+
 @needs_poppler
 def test_calendar_checks_standalone_then_packet_and_also_checks_supplementary_pdfs(archive, capsys):
     path, database, root = archive

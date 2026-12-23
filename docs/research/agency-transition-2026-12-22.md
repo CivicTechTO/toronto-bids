@@ -49,7 +49,7 @@ Keep a separate copy of the last known complete calendar. To check later capture
 
 The [meeting date review](trca-minute-dates.md) checks each minutes file against the calendar and flags shared documents. It covers the four disputed or missing dates and the 18 entries without identified minutes links. Install Poppler so the verifier can read the original PDF openings. A changed name or day under an existing meeting ID in `--compare` also needs review.
 
-The command opens SQLite read-only and reports each expected document by meeting and ID. It prefers standalone minutes over a combined packet. It checks supplementary PDFs separately and skips video files. It requires an unambiguous source URL, an archived PDF whose bytes match the stored SHA-256 and a nonempty transcript. An empty year, a meeting with no identified minutes or a document gap returns status 1. Inspect the JSON alongside stderr. A gap alone does not establish that minutes were withheld. Review each new supplementary PDF at the publisher and retain the original bytes if accessible. The calendar check does not download those files. Leave access barriers unresolved until an authorized capture is available. Agenda attachments and changes to a meeting page still require a separate check.
+The command opens SQLite read-only and reports each expected document by meeting and ID. It prefers standalone minutes over a combined packet. It checks supplementary PDFs separately and skips video files. It requires an unambiguous source URL, an archived PDF whose bytes match the stored SHA-256 and a nonempty transcript. An empty year, a meeting with no identified minutes or a document gap returns status 1. Inspect the JSON alongside stderr. A gap alone does not establish that minutes were withheld. Review each new supplementary PDF at the publisher and retain the original bytes if accessible. The calendar check does not download those files. Leave access barriers unresolved until an authorized capture is available. To extend the check to saved HTML, use the attachment options below.
 
 Two offline runs against each copy produced the same results for the 2019–2026 calendars.
 
@@ -71,6 +71,39 @@ The staged check verified 1,550,069,982 bytes. Two of the 20 meetings with no st
 | 18836, link to video | [April 25, 2025 minutes](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=18856#page=1) identify the meeting. |
 
 None of these alternate sources proves the identity of the five missing files.
+
+## Checking meeting attachments offline
+
+The minutes audit can pass while reports added to the agenda are missing. For a separate check within the same command, save each public HTML response in a capture directory as `<meeting-ID>-Agenda.html`, `<meeting-ID>-Merged.html` or `<meeting-ID>-PostMinutes.html`. Use the ID and HTML links in `MeetingDocumentLink`, including meetings that also have a combined PDF packet. Keep earlier and later captures in separate directories. The collector's cache of posted minutes alone cannot supply all three versions.
+
+```sh
+uv run --locked --offline tb verify-trca-calendar "$later/calendar-2026.json" \
+  --database "$TB_DATA_DIR/bids.sqlite" --reports-dir "$reports" \
+  --attachments-dir "$later" --compare "$earlier/calendar-2026.json" \
+  --compare-attachments-dir "$earlier" > "$OUT/trca-attachments.json"
+```
+
+For the first capture omit both comparison options. The command reads local files and SQLite only. With `--attachments-dir`, a gap in either check returns status 1. Inspect the JSON `attachments` section separately from the minutes.
+
+- `pages` lists each expected page, its source and the SHA-256 when available. A missing HTML link (`unlisted`), absent file or invalid response leaves the page unchecked. This includes meetings marked `HasAgenda` where the agenda links are gone. `without_pages` identifies meetings with no observed page. A missing page alone cannot establish the removal of an attachment.
+- `positions` groups links by meeting, item, sequence and printed PDF filename. The `ids` map shows exactly which versions carry each link. Mobile duplicates count once. A later observed page that drops an earlier position appears in `missing_from`. Additions to a later page are checked even if the original agenda had no such item.
+- `documents` records the index and file check for each ID. A position is `not_indexed` if none of its IDs appears in the archive. A position with some verified evidence but an unchecked counterpart is `partial`. If no copy verifies despite an index entry, it is `unverified`. Different verified digests are `changed`. A position verifies only when all observed IDs have matching PDF bytes, an unambiguous index entry each and nonempty transcripts.
+- `--compare` also checks previously listed agenda and meeting links in `lost_links`. Add `--compare-attachments-dir` to compare the actual HTML listings under unchanged URLs. `changes` records added and removed positions and replacements. A new ID with identical verified bytes passes. Keep the two JSON reports to check changes to the PDF digest under an unchanged ID. Both page sets in one invocation use the same local database and PDFs.
+
+On December 23, the saved November 6 and 18 pages reproduced 42 positions. The five [November 6 agenda](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=988cf12c-877f-4c7a-a551-7db65ca36141&Agenda=Agenda&lang=English) reports 21030, 21037, 21044, 21060 and 21063 correspond to [posted](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=988cf12c-877f-4c7a-a551-7db65ca36141&Agenda=PostMinutes&lang=English) IDs 21069, 21076, 21083, 21099 and 21102. The December 22 release indexes the original reports only. The agreement in their positions does not prove byte identity.
+
+An additional check used reconstructed links from 17 public HTML pages covering six meetings. The original HTML for those six was unavailable for replay. Of 160 observed positions, 142 appeared in the initial agendas, 17 first appeared in Merged and one first appeared in PostMinutes. None of the 18 later positions had an indexed ID in that release. These are leads for recovering reports. They do not imply additional awards.
+
+| Meeting | Agenda | Merged | Posted minutes | Later positions |
+| --- | ---: | ---: | ---: | ---: |
+| 2022-10-28 | [9](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=5d066bd6-d594-4842-8f93-f6c4925009e8&Agenda=Agenda&lang=English) | [10](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=5d066bd6-d594-4842-8f93-f6c4925009e8&Agenda=Merged&lang=English) | [10](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=5d066bd6-d594-4842-8f93-f6c4925009e8&Agenda=PostMinutes&lang=English) | 1 |
+| 2023-06-23 | [29](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=7da895b5-5308-4e95-a970-1a77a3bb11eb&Agenda=Agenda&lang=English) | [33](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=7da895b5-5308-4e95-a970-1a77a3bb11eb&Agenda=Merged&lang=English) | Unchecked | 4 |
+| 2025-11-14 Exec. | [22](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=c492d11d-5acc-416c-9265-1b7dc3d76624&Agenda=Agenda&lang=English) | [22](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=c492d11d-5acc-416c-9265-1b7dc3d76624&Agenda=Merged&lang=English) | [22](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=c492d11d-5acc-416c-9265-1b7dc3d76624&Agenda=PostMinutes&lang=English) | 0 |
+| 2025-11-28 | [17](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=7353d3c9-26b6-4a15-a06c-8ce627dcc6e5&Agenda=Agenda&lang=English) | [20](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=7353d3c9-26b6-4a15-a06c-8ce627dcc6e5&Agenda=Merged&lang=English) | [21](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=7353d3c9-26b6-4a15-a06c-8ce627dcc6e5&Agenda=PostMinutes&lang=English) | 4 |
+| 2026-01-30 | [24](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=9b4141d5-169d-4815-956f-4998b8d35ac6&Agenda=Agenda&lang=English) | [33](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=9b4141d5-169d-4815-956f-4998b8d35ac6&Agenda=Merged&lang=English) | [33](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=9b4141d5-169d-4815-956f-4998b8d35ac6&Agenda=PostMinutes&lang=English) | 9 |
+| 2026-06-26 | [41](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=262c6eb9-4ad4-4bbd-849d-78dd1544498b&Agenda=Agenda&lang=English) | [41](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=262c6eb9-4ad4-4bbd-849d-78dd1544498b&Agenda=Merged&lang=English) | [41](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=262c6eb9-4ad4-4bbd-849d-78dd1544498b&Agenda=PostMinutes&lang=English) | 0 |
+
+The October 2022 Merged page adds the asphalt report 12888, posted as 12932. [A143/22, pages 4–5](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=12936#page=4) names four contracts. The June 2023 Merged page adds Scarborough Bluffs West report 14769 and Ashbridges Bay armour stone report 14771 with maps. [A113/23 and A114/23, pages 7–9](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=14777#page=7) name three contracts. The first report returned an access challenge. Its contents and the June posted page remain unchecked. Keep the [annual summaries](trca-procurement-summaries.md) separate from any later detailed price tables.
 
 ## Winter decisions
 

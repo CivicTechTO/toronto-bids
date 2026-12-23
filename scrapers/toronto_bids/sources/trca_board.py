@@ -166,10 +166,12 @@ def _download_failure(prefix, message, log, failures):
 
 def _attachment_slots(markup):
     """Identify a PDF within its meeting item, ignoring duplicate mobile links."""
-    slots = {}
-    if not markup.strip():
-        return slots
-    for link in html.fromstring(markup).xpath("//a[@href]"):
+    return dict(attachment_links(html.fromstring(markup))) if markup.strip() else {}
+
+
+def attachment_links(tree):
+    """Yield each linked PDF and position before grouping by document or meeting item."""
+    for link in tree.xpath("//a[@href]"):
         href = link.get("href")
         title = " ".join(link.text_content().split())
         if "filestream.ashx?" not in href.lower() or not title.lower().endswith(".pdf"):
@@ -179,8 +181,7 @@ def _attachment_slots(markup):
         item = re.search(r"\bAgendaItemAttachment(\d+)\b", parent.get("class", ""))
         sequence = parent.findtext('span[@class="Sequence"]')
         # Identical filenames in different agenda items can be different files.
-        slots[doc_id] = (item[1], sequence, title) if item and sequence else None
-    return slots
+        yield doc_id, (item[1], sequence, title) if item and sequence else None
 
 
 def _late_attachments(http, url, minutes_id, agenda):
