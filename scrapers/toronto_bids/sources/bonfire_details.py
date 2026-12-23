@@ -10,13 +10,15 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from toronto_bids import config
+from toronto_bids.amount import parse_agency_amount
 from toronto_bids.models import AgencyAward
 from toronto_bids.sources.bonfire import archive_document, check_retry_deadline, defer_retry, validate_document_pdf
+from toronto_bids.sources.council import validate_pdf_file
 from toronto_bids.store import db
 
 _DOCUMENT_COLUMNS = ("file", "type", "description", "date created", "actions")
 _AWARD_COLUMNS = ("vendor", "date awarded", "value")
-_EMPTY_TABLE = {"no data available in table", "no matching records found", "no records to display"}
+_EMPTY_TABLE = {"no data available in table", "no records to display"}
 _DOWNLOAD = (
     "a[download], a[title*='download' i], button[title*='download' i], "
     "a[aria-label*='download' i], button[aria-label*='download' i]"
@@ -26,21 +28,53 @@ _DOWNLOAD = (
 # Issue #376 documents one public result whose two pieces of evidence must
 # both survive replay. Never synthesize either from the financial reports.
 _TAF_GUIDE = "https://taf.bonfirehub.ca/opportunities/97473"
-_MISSING_VENDOR = "25Pr02 award table lacks the previously recorded supplier"
+_TAF_NOTICE = "Contract Award Notification.pdf"
 
 
-def _guide_vendor_missing(opportunity, awards):
-    return opportunity == _TAF_GUIDE and not any(vendor == "Buy Social Canada" for vendor, _, _ in awards)
+def _guide_award_gap(awards):
+    if not any(vendor == "Buy Social Canada" for vendor, _, _ in awards):
+        return "25Pr02 award table lacks the previously recorded supplier"
+    if [tuple(line) for line in awards] != [("Buy Social Canada", None, None)]:
+        return "25Pr02 award table differs from the previously recorded supplier, blank date or blank value"
+    return None
 
 
-def _guide_evidence_gap(report):
+def _guide_file_conflict(conn, digest):
+    """The independently reviewed RFP is available even before it has been imported."""
+    from toronto_bids.sources.bonfire_publishers import FILES
+
+    if any(d["opportunity"] == _TAF_GUIDE and d["kind"] == "solicitation" and d["sha256"] == digest
+           for d in FILES):
+        return True
+    return conn.execute("""SELECT 1 FROM bonfire_document
+                           WHERE portal_url=? AND sha256=? AND (kind<>'award_notice' OR filename<>?)""",
+                        (_TAF_GUIDE, digest, _TAF_NOTICE)).fetchone() is not None
+
+
+def _guide_evidence_gap(conn, data_dir, report):
     if report["opportunity"] != _TAF_GUIDE:
         return None
-    if _guide_vendor_missing(report["opportunity"], report["award_rows"]):
-        return _MISSING_VENDOR
-    if not any(doc["filename"] == "Contract Award Notification.pdf" and doc["kind"] == "award_notice"
-               for doc in report["documents"]):
-        return "25Pr02 is missing the original Contract Award Notification.pdf"
+    if report["listing"]["native_ref"] != "25Pr02":
+        return "25Pr02 opportunity reference changed"
+    if reason := _guide_award_gap(report["award_rows"]):
+        return reason
+    notices = [d for d in report["documents"] if d["filename"] == _TAF_NOTICE
+               and d["kind"] == "award_notice" and d.get("current") is True]
+    if len(notices) != 1:
+        return "25Pr02 requires one current Contract Award Notification.pdf"
+    notice, = notices
+    if not re.fullmatch(r"Nov(?:ember)? 25(?:th)?,? 2025,? 3:17 PM EST", notice["created"], re.I):
+        return "25Pr02 award document posting time needs review"
+    if _guide_file_conflict(conn, notice["sha256"]):
+        return "25Pr02 award notice duplicates a different document"
+    # A filename and a valid PDF alone do not identify the enclosed award.
+    # Preserve image-only or differently worded copies for manual review.
+    try:
+        text = _normalize(validate_pdf_file(data_dir / notice["archive_path"], check_text=True) or "")
+    except (OSError, ValueError):
+        text = ""
+    if not re.search(r"\b25Pr02\b", text, re.I) or not re.search(r"\bBuy Social Canada\b", text, re.I):
+        return "Check the original PDF for 25Pr02 and Buy Social Canada"
     return None
 
 
@@ -69,21 +103,26 @@ def _rows(table, columns):
     # DataTables may only render the first page. Do not silently import that subset.
     wrapper = table.locator("xpath=ancestor::*[contains(@class,'dataTables_wrapper') "
                             "or contains(@class,'dt-container')][1]")
-    for info in wrapper.locator(".dataTables_info, .dt-info").all_inner_texts():
-        message = _normalize(info).replace(",", "").casefold()
-        count = re.fullmatch(r"showing (\d+) to (\d+) of (\d+) (?:entries|rows|records)", message)
-        if not count or int(count[1]) > 1 or count[2] != count[3]:
-            raise ValueError(f"Bonfire {columns[0]} table pagination needs review")
     rows = table.locator("tbody tr").all()
     if not rows:
         raise ValueError(f"Bonfire {columns[0]} table has no rows or empty-table message")
+    parsed = []
     for row in rows:
         cells = [_normalize(c) for c in row.locator("td").all_inner_texts()]
-        if len(cells) == 1 and cells[0].casefold() in _EMPTY_TABLE:
-            continue
+        if len(rows) == 1 and len(cells) == 1:
+            if cells[0].casefold() == "no matching records found":
+                raise ValueError(f"Bonfire {columns[0]} table filter needs review")
+            if cells[0].casefold() in _EMPTY_TABLE:
+                continue
         if len(cells) < len(columns):
             raise ValueError(f"Unrecognized Bonfire {columns[0]} table row")
-        yield row, tuple(cells[:len(columns)])
+        parsed.append((row, tuple(cells[:len(columns)])))
+    for info in wrapper.locator(".dataTables_info, .dt-info").all_inner_texts():
+        message = _normalize(info).replace(",", "").casefold()
+        count = re.fullmatch(r"showing (\d+) to (\d+) of (\d+) (?:entries|rows|records)", message)
+        if not count or tuple(map(int, count.groups())) != (int(bool(parsed)), len(parsed), len(parsed)):
+            raise ValueError(f"Bonfire {columns[0]} table pagination needs review")
+    yield from parsed
 
 
 def _nullable(text):
@@ -130,6 +169,26 @@ def _open_page(page, listing):
         raise ValueError("Rendered Bonfire opportunity identity disagrees with the archived listing")
 
 
+_AWARD_SCOPE = "buyer_id=? AND native_ref=? AND source='bonfire'"
+
+
+def _held_awards(conn, listing):
+    """Check every award in the rebuild scope, including those with conflicting provenance."""
+    identity = listing["buyer_id"], listing["portal_url"]
+    observations = []
+    for row in conn.execute(f"""
+        SELECT supplier_name_raw, award_amount, award_date, award_amount_numeric, report_url,
+               value_confidential, staff_report_url, publication_date, lot
+        FROM agency_award WHERE {_AWARD_SCOPE}
+    """, identity):
+        name, amount, date, numeric, report, confidential, staff, published, lot = row
+        if (report != listing["portal_url"] or numeric != parse_agency_amount(amount)
+                or confidential != 0 or staff is not None or published is not None or lot is not None):
+            raise ValueError("Conflicting Bonfire award source or amount")
+        observations.append((name, amount, date))
+    return observations
+
+
 def _store_awards(conn, listing, observations):
     url = listing["portal_url"]
     rows = [
@@ -139,7 +198,6 @@ def _store_awards(conn, listing, observations):
     ]
     if len(rows) != len({(r.supplier_name_raw, r.award_amount) for r in rows}):
         raise ValueError("Bonfire published ambiguous repeated award rows")
-    scope = "buyer_id=? AND native_ref=? AND source='bonfire'"
     identity = (listing["buyer_id"], url)
     with conn:
         conn.execute("BEGIN IMMEDIATE")
@@ -149,8 +207,7 @@ def _store_awards(conn, listing, observations):
             SELECT 1 FROM agency_award WHERE buyer_id=? AND native_ref=? AND source='waterfront_roster'
         """, identity).fetchone():
             raise ValueError("Bonfire award overlaps a Waterfront roster appointment")
-        prior = {tuple(r) for r in conn.execute(f"""SELECT supplier_name_raw,award_amount,award_date
-                                                     FROM agency_award WHERE {scope}""", identity)}
+        prior = set(_held_awards(conn, listing))
         incoming = {(r.supplier_name_raw, r.award_amount, r.award_date) for r in rows}
         # Match identical lines first. Only a unique, unused replacement can
         # supply a missing date or amount on a previously published line.
@@ -162,7 +219,12 @@ def _store_awards(conn, listing, observations):
                 raise ValueError("Bonfire award table omits or changes previously recorded evidence")
             available.remove(matches[0])
         if rows:
-            db.rebuild_rows(conn, rows, scope=scope, params=identity)
+            db.rebuild_rows(conn, rows, scope=_AWARD_SCOPE, params=identity)
+
+
+def _safe_filename(name):
+    return (isinstance(name, str) and name not in ("", ".", "..")
+            and not any(c in name for c in ("/", "\\", "\x00", "?")))
 
 
 def _sign_in_gap(receipt, pending):
@@ -171,25 +233,49 @@ def _sign_in_gap(receipt, pending):
     if not pending:
         receipt["gaps"].append({"reason": reason})
     for _, (name, *_) in pending:
-        if name and not any(c in name for c in ("/", "\\", "\x00", "?")):
+        if _safe_filename(name):
             receipt["gaps"].append({"filename": name, "reason": reason})
         else:
             receipt["gaps"].append({"reason": reason})
 
 
+def _download_action(row):
+    actions = row.locator(_DOWNLOAD).filter(visible=True)
+    if actions.count() == 0:
+        actions = row.get_by_role("link", name="Download", exact=True).or_(
+            row.get_by_role("button", name="Download", exact=True)).filter(visible=True)
+    if actions.count() == 1 and actions.first.is_enabled():
+        return actions.first
+    return None
+
+
 def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
+    if listing["portal_url"] == _TAF_GUIDE and listing["native_ref"] != "25Pr02":
+        raise ValueError("25Pr02 opportunity reference changed")
     _open_page(page, listing)
     if blocked:
         return
+    # A changed award or malformed table must never obscure a sign-in barrier.
+    login = page.get_by_text(re.compile(r"log in or register", re.I)).filter(visible=True)
+    download_login = page.get_by_text(re.compile(r"(?:log in|sign in|register).*?to download", re.I)).filter(visible=True)
+    restricted = bool(download_login.count())
+    if restricted or login.count():
+        receipt["sign_in_required"] = True
+    files = _table(page, _DOCUMENT_COLUMNS)
+    # A generic login link also appears on public pages. Only clear this
+    # provisional stop after checking the entire table, before reusing files.
+    if receipt.get("sign_in_required") and not restricted and files is not None:
+        if all(_download_action(row) is not None for row, _ in _rows(files, _DOCUMENT_COLUMNS)):
+            del receipt["sign_in_required"]
     table = _table(page, _AWARD_COLUMNS)
     awards = [(vendor, _nullable(date), _nullable(value))
               for _, (vendor, date, value) in _rows(table, _AWARD_COLUMNS)]
-    receipt["award_table_observed"] = table is not None
     if any(not _nullable(vendor) for vendor, _, _ in awards):
         raise ValueError("A Bonfire award row is missing its supplier")
+    receipt["award_table_observed"] = table is not None
     try:
-        if awards and _guide_vendor_missing(listing["portal_url"], awards):
-            raise ValueError(_MISSING_VENDOR)
+        if listing["portal_url"] == _TAF_GUIDE and awards and (reason := _guide_award_gap(awards)):
+            raise ValueError(reason)
         _store_awards(conn, listing, awards)
     except ValueError:
         receipt["conflicting_award_rows"] = awards
@@ -200,13 +286,9 @@ def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
     elif table is None and listing["result_notice"] != "no_public_award":
         receipt["gaps"].append({"reason": "award table missing and award indicator unknown"})
 
-    login = page.get_by_text(re.compile(r"log in or register", re.I)).filter(visible=True)
-    download_login = page.get_by_text(re.compile(r"(?:log in|sign in|register).*?to download", re.I)).filter(visible=True)
-    files = _table(page, _DOCUMENT_COLUMNS)
-    if download_login.count() or (files is None and login.count()):
+    if receipt.get("sign_in_required"):
         # Stop even when the table is paginated or fails to parse. When
         # names are visible, keep a checklist without touching any action.
-        receipt["sign_in_required"] = True
         _sign_in_gap(receipt, list(_rows(files, _DOCUMENT_COLUMNS)))
         return
     if files is None:
@@ -217,20 +299,22 @@ def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
     keys = {(name, description, created) for _, (name, _, description, created, _) in descriptors}
     if len(keys) != len(descriptors):
         raise ValueError("Bonfire published indistinguishable document rows")
+    if listing["portal_url"] == _TAF_GUIDE:
+        # Establish the hashes of the other files before accepting the notice.
+        descriptors.sort(key=lambda item: item[1][0] == _TAF_NOTICE)
     retained = {(doc["filename"], doc["description"], doc["created"]): doc
-                for doc in prior.get("documents", []) if doc["created"]}
+                for doc in prior.get("documents", []) if doc.get("current") is True and doc["created"]}
     for index, (row, (name, file_type, description, created, _)) in enumerate(descriptors):
-        if not name or name in (".", "..") or any(c in name for c in ("/", "\\", "\x00")):
+        if not _safe_filename(name):
             raise ValueError("Bonfire supporting document has an invalid filename")
         held = retained.get((name, description, created))
-        if held:
+        retry_notice = (listing["portal_url"] == _TAF_GUIDE and name == _TAF_NOTICE
+                        and prior.get("state") != "complete")
+        if held and not retry_notice:
             receipt["documents"].append(held)
             continue
-        actions = row.locator(_DOWNLOAD).filter(visible=True)
-        if actions.count() == 0:
-            actions = row.get_by_role("link", name="Download", exact=True).or_(
-                row.get_by_role("button", name="Download", exact=True)).filter(visible=True)
-        if actions.count() != 1 or not actions.first.is_enabled():
+        action = _download_action(row)
+        if action is None:
             if login.count():
                 _sign_in_gap(receipt, descriptors[index:])
                 return
@@ -243,8 +327,20 @@ def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
                 if blocked:
                     return
                 with page.expect_download(timeout=35_000) as pending:
-                    actions.first.click(timeout=8000)
-                pending.value.save_as(path)
+                    action.click(timeout=8000)
+                download = pending.value
+                if download.suggested_filename != name:
+                    # The suggested name may contain private or signed data.
+                    receipt["gaps"].append({"filename": name, "reason": "download filename differs from listing"})
+                    continue
+                download.save_as(path)
+                if listing["portal_url"] == _TAF_GUIDE and name == _TAF_NOTICE:
+                    with path.open("rb") as source:
+                        digest = hashlib.file_digest(source, "sha256").hexdigest()
+                    if _guide_file_conflict(conn, digest):
+                        receipt["gaps"].append({"filename": name,
+                                                "reason": "25Pr02 notice duplicates a different document"})
+                        continue
                 label = f"{name} {description}".casefold()
                 kind = ("award_notice" if re.search(r"award (notice|notification)|notice of award", label)
                         else "addendum" if "addendum" in label
@@ -252,20 +348,30 @@ def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
                         else "supporting")
                 archived = archive_document(conn, data_dir, listing["portal_url"],
                                             listing["portal_url"], kind, path)
-                receipt["documents"].append(dict(archived, description=description, created=created))
+                receipt["documents"].append(dict(archived, description=description, created=created, current=True))
         except Exception as error:
             # Browser exceptions can include signed attachment URLs.
             receipt["gaps"].append({"filename": name, "reason": f"download failed ({type(error).__name__})"})
 
 
+def _listing_identity(listing):
+    fields = ("native_ref", "title", "buyer_label", "posted_date", "closing_date")
+    return {key: listing[key] for key in fields}
+
+
+def _portals(only):
+    return {p["slug"]: p["portal_url"] for p in config.BONFIRE_PORTALS
+            if p["enabled"] and p.get("permission") and (not only or p["slug"] == only)}
+
+
 def _opportunities(conn, data_dir, only=None, opportunity=None):
-    portals = {p["slug"]: p["portal_url"] for p in config.BONFIRE_PORTALS if p["enabled"] and p.get("permission")}
+    portals = _portals(only)
     rows = conn.execute("""SELECT p.*, b.slug FROM portal_listing p JOIN buyer b ON p.buyer_id=b.id
                            WHERE p.source='bonfire'
                            ORDER BY p.result_notice='public_award' DESC, p.status='Awarded' DESC, p.id DESC""").fetchall()
     for row in rows:
         slug, url = row["slug"], row["portal_url"]
-        if slug not in portals or (only and slug != only) or (opportunity and url != opportunity):
+        if slug not in portals or (opportunity and url != opportunity):
             continue
         expected = re.escape(portals[slug].rstrip("/")) + r"/opportunities/([1-9]\d*)"
         match = re.fullmatch(expected, url)
@@ -278,26 +384,33 @@ def _opportunities(conn, data_dir, only=None, opportunity=None):
 def verify_details(conn, data_dir, *, only=None):
     """Audit enabled public listings without loading a browser or modifying the archive."""
     report = {"by_buyer": {}, "opportunities": []}
-    for row, path in _opportunities(conn, Path(data_dir), only):
+    data_dir = Path(data_dir)
+    for row, path in _opportunities(conn, data_dir, only):
         item = dict(opportunity=row["portal_url"], buyer=row["slug"], result_notice=row["result_notice"],
-                    listing_status=row["status"], state="missing", award_rows=None, documents=None, gaps=[])
+                    listing_status=row["status"], state="missing", award_table_observed=None,
+                    award_rows=None, documents=None, gaps=[])
         state, saved = _read_receipt(conn, data_dir, path, row)
         item["state"] = state
         if saved:
-            for name in ("award_rows", "documents", "gaps", "captured_at"):
+            for name in ("documents", "gaps", "captured_at"):
                 item[name] = saved[name]
+            item["award_table_observed"] = saved.get("award_table_observed")
             if "conflicting_award_rows" in saved:
                 item["conflicting_award_rows"] = saved["conflicting_award_rows"]
+            elif item["award_table_observed"]:
+                item["award_rows"] = saved["award_rows"]
         report["opportunities"].append(item)
         counts = report["by_buyer"].setdefault(row["slug"], {})
         counts[item["state"]] = counts.get(item["state"], 0) + 1
+    report["missing_buyers"] = sorted(_portals(only).keys() - report["by_buyer"].keys())
     return report
 
 
 def _document_matches(conn, data_dir, row, doc):
     digest = doc["sha256"]
     expected = f"agencies/bonfire/documents/{digest}.bin"
-    if (doc["opportunity"] != row["portal_url"] or not re.fullmatch("[0-9a-f]{64}", digest)
+    if (doc["opportunity"] != row["portal_url"] or not _safe_filename(doc["filename"])
+            or not re.fullmatch("[0-9a-f]{64}", digest)
             or doc["archive_path"] != expected or not isinstance(doc["created"], str)
             or not isinstance(doc["description"], str)):
         return False
@@ -317,6 +430,10 @@ def _document_matches(conn, data_dir, row, doc):
 
 
 def _awards_match(conn, row, saved):
+    observed = saved.get("award_table_observed")
+    if ((saved["state"] == "complete" or "award_table_observed" in saved) and type(observed) is not bool
+            or saved["award_rows"] and observed is not True):
+        return False
     if not saved["award_rows"] and saved["state"] != "complete":
         return True  # An access failure says nothing about earlier awards.
     if not saved["award_rows"]:
@@ -325,10 +442,8 @@ def _awards_match(conn, row, saved):
         if row["result_notice"] != "no_public_award" and saved.get("award_table_observed") is not True:
             return False
     expected = {(name, amount, _award_date(date)) for name, date, amount in saved["award_rows"]}
-    held = conn.execute("""SELECT supplier_name_raw,award_amount,award_date FROM agency_award
-                           WHERE buyer_id=? AND native_ref=? AND report_url=? AND source='bonfire'""",
-                        (row["buyer_id"], row["portal_url"], row["portal_url"])).fetchall()
-    return len(expected) == len(held) == len(saved["award_rows"]) and expected == set(map(tuple, held))
+    held = _held_awards(conn, row)
+    return len(expected) == len(held) == len(saved["award_rows"]) and expected == set(held)
 
 
 def _read_receipt(conn, data_dir, path, row):
@@ -347,16 +462,21 @@ def _read_receipt(conn, data_dir, path, row):
             return "invalid", {}
     except (OSError, ValueError):
         return "invalid", {}
+    # Older blocked receipts still record an access failure. An old success
+    # without a listing identity cannot verify the current opportunity.
+    identity = _listing_identity(row)
+    if ("listing" in saved or saved["state"] == "complete") and saved.get("listing") != identity:
+        return "stale", {}
     if (saved.get("listing_status") != row["status"]
             or (saved["state"] == "complete" or "result_notice" in saved)
             and saved.get("result_notice") != row["result_notice"]):
         return "stale", {}
     try:
-        if saved["state"] == "complete" and _guide_evidence_gap(saved):
-            return "invalid", {}
         if not _awards_match(conn, row, saved) or not all(
             _document_matches(conn, data_dir, row, doc) for doc in saved["documents"]
         ):
+            return "invalid", {}
+        if saved["state"] == "complete" and _guide_evidence_gap(conn, data_dir, saved):
             return "invalid", {}
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
         return "invalid", {}
@@ -437,14 +557,16 @@ def capture_details(conn, data_dir, *, only=None, opportunity=None, limit=20,
     with sync_playwright() as playwright, playwright.chromium.launch(headless=not headed) as browser:
         for listing, path, prior in selected:
             report = dict(opportunity=listing["portal_url"], buyer=listing["slug"], documents=[], award_rows=[],
+                          listing=_listing_identity(listing),
                           listing_status=listing["status"], result_notice=listing["result_notice"],
                           gaps=[], captured_at=datetime.now(UTC).isoformat())
             blocked = _visit(browser, state, conn, data_dir, listing, path, report, {} if refresh else prior)
-            if not report["gaps"] and (reason := _guide_evidence_gap(report)):
+            if not report["gaps"] and (reason := _guide_evidence_gap(conn, data_dir, report)):
                 report["gaps"].append({"reason": reason})
-            # Retain successful files across partial rechecks and network failures.
+            # Keep older revisions verifiable, but never let them satisfy a
+            # failed refresh or displace the version just downloaded.
             current = {(d["filename"], d["created"], d["sha256"]) for d in report["documents"]}
-            report["documents"].extend(d for d in prior.get("documents", [])
+            report["documents"].extend(dict(d, current=False) for d in prior.get("documents", [])
                                        if (d["filename"], d["created"], d["sha256"]) not in current)
             report["state"] = "blocked" if blocked else "partial" if report["gaps"] else "complete"
             path.parent.mkdir(parents=True, exist_ok=True)
