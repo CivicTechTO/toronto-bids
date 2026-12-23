@@ -3,6 +3,7 @@
 from functools import partial
 from pathlib import Path
 
+from toronto_bids.amount import parse_agency_amount
 from toronto_bids.linking.agency_reference import comparison_reference
 from toronto_bids.models import AgencyAward, AgencySolicitation, BackgroundPdf
 from toronto_bids.sources.reviewed import import_agency_rows, verify_pdf
@@ -43,8 +44,12 @@ PACKAGES = {
 
 
 # The packages name the buyer, project, RFP process and ultimate supplier.
-# The 2023 reference numbers come from the exact archived listings below.
+# Project reference numbers come from the exact archived listings below.
 PROJECT_PACKAGES = {
+    "strategy_request": (
+        _BASE + "02/TSHC-QTEC-Public-Material-Package-February-23-2026-v2.pdf",
+        "af325e5e0d244ada1a4a203bcde67387c767a8572ff535107c3ac95ad1d556a3",
+    ),
     "engagement": (
         "https://www.torontoseniorshousing.ca/wp-content/uploads/2023/12/PUBLIC-TSHC-Board-Meeting-Package-December-8-2023-Updated.pdf",
         "290d7495f873d67a8acf9e2a929012479a329ce8e57c62fb5c3a9abc16b2b8c2",
@@ -59,6 +64,10 @@ PROJECT_PACKAGES = {
     ),
 }
 PROJECTS = {
+    "RFP 25-009": (
+        _PORTAL + "99740", "Strategic Planning Consultant",
+        "2025-12-16T19:00:00+00:00", "Beam Group", "meals_minutes", 116, "strategy_request",
+    ),
     "RFP 23-001": (
         _PORTAL + "61573",
         "Development of Tenant Engagement Model Framework for Toronto Seniors Housing Corporation (TSHC) ",
@@ -96,7 +105,7 @@ def _project_listing(conn, buyer, ref, url, title, close):
                     or row[7] not in (None, "Toronto Seniors Housing")):
                 raise ValueError(f"Conflicting TSHC project notice at {url}")
             confirmed = row[7] is not None
-        elif ((row[2] or "").strip().casefold() == title.strip().casefold()
+        elif (" ".join((row[2] or "").casefold().split()) == " ".join(title.casefold().split())
               or comparison_reference(_BUYER, row[1]) == ref):
             raise ValueError(f"Conflicting TSHC project notice for {ref}")
     return confirmed
@@ -104,7 +113,9 @@ def _project_listing(conn, buyer, ref, url, title, close):
 
 def _projects(conn, buyer, folder, documents, solicitations, awards):
     for ref, (url, title, close, supplier, package, page, earlier) in PROJECTS.items():
-        proof = [PROJECT_PACKAGES[package]]
+        # The April 28 package also supports the meals decision and is
+        # already verified with the required packages on every import.
+        proof = [(PACKAGES | PROJECT_PACKAGES)[package]]
         if earlier:
             proof.append(PROJECT_PACKAGES[earlier])
         confirmed = _project_listing(conn, buyer, ref, url, title, close)
@@ -112,16 +123,31 @@ def _projects(conn, buyer, folder, documents, solicitations, awards):
         # A fresh archive can be incomplete. A previously verified project must
         # retain the notice, department and every supporting package on replay.
         for table, column in (("agency_solicitation", "portal_url"), ("agency_award", "report_url")):
-            for key, other in conn.execute(f"SELECT native_ref,{column} FROM {table} WHERE buyer_id=?", (buyer,)):
+            rows = conn.execute(f"SELECT * FROM {table} WHERE buyer_id=?", (buyer,))
+            for row in rows:
+                key, other = row["native_ref"], row[column]
+                # A separately captured award uses the opportunity URL as
+                # both the key and the source. It cannot stand in for a Board row.
+                if (table == "agency_award" and row["source"] == "bonfire" and key == other == url
+                        and row["value_confidential"] == 0 and row["staff_report_url"] is None
+                        and row["publication_date"] is None and row["lot"] is None
+                        and row["award_amount_numeric"] == parse_agency_amount(row["award_amount"])):
+                    continue
                 same_ref = comparison_reference(_BUYER, key) == ref
                 same_proof = key == url or other in (url, proof[0][0] + f"#page={page}")
+                if table == "agency_award" and row["source"] == _SOURCE and row["supplier_name_raw"] == supplier:
+                    # A package can cover other contracts. Match the supplier
+                    # too if a prior citation has lost its page or reference.
+                    urls = {u.partition("#")[0] for u in (other, row["staff_report_url"]) if u}
+                    same_proof |= any(source in urls for source, _ in proof)
                 if (same_ref or same_proof) and (pending or key != ref):
                     raise ValueError(f"Conflicting or missing evidence for TSHC project {ref}")
         if pending:
             continue
         for source, digest in proof:
-            if item := _document(conn, folder, source, digest):
-                documents.append(item)
+            if (source, digest) not in PACKAGES.values():
+                if item := _document(conn, folder, source, digest):
+                    documents.append(item)
         solicitations.append(AgencySolicitation(
             buyer, ref, title=title.strip(), status="awarded", portal_url=url, source=_SOURCE,
         ))

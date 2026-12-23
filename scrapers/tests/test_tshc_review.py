@@ -86,8 +86,8 @@ def projects(conn, staged, tmp_path, monkeypatch):
 
 
 def test_reports_and_exact_seniors_notices_identify_two_different_2023_projects(conn, tmp_path, projects):
-    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 4, "agency_award": 6}
-    assert conn.execute("SELECT count(*) FROM background_pdf WHERE kind='tshc_board'").fetchone()[0] == 9
+    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 5, "agency_award": 7}
+    assert conn.execute("SELECT count(*) FROM background_pdf WHERE kind='tshc_board'").fetchone()[0] == 10
     facts = list(conn.execute("""
         SELECT a.native_ref, a.supplier_name_raw, a.award_amount, a.award_date, s.portal_url, a.report_url,
                a.staff_report_url
@@ -116,7 +116,7 @@ def test_partial_initial_archive_defers_only_the_missing_project(conn, tmp_path,
     else:
         digest = review.PROJECT_PACKAGES["survey_request"][1]
         (tmp_path / "agencies/tshc" / (digest + ".pdf")).unlink()
-    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 3, "agency_award": 5}
+    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 4, "agency_award": 6}
     assert [r[0] for r in conn.execute("SELECT native_ref FROM agency_award WHERE native_ref LIKE 'RFP 23-%'")] == [
         "RFP 23-001"
     ]
@@ -145,5 +145,122 @@ def test_no_reuse_of_project_without_all_sources(conn, tmp_path, projects, probl
             p.write_bytes(b"changed")
     before = conn.total_changes
     with pytest.raises((ValueError, FileNotFoundError)):
+        review.import_history(conn, tmp_path)
+    assert conn.total_changes == before
+
+
+@pytest.mark.parametrize("portal_first", [False, True])
+def test_project_replay_preserves_an_independent_bonfire_award_in_either_order(conn, tmp_path, projects, portal_first):
+    if not portal_first:
+        review.import_history(conn, tmp_path)
+    for ref, (url, _, _, supplier, *_) in review.PROJECTS.items():
+        db.upsert_row(conn, AgencyAward(projects, url, supplier, report_url=url, source="bonfire"), overwrite=False)
+    portal = _portal_rows(conn)
+    for _ in range(2):
+        review.import_history(conn, tmp_path)
+        assert _portal_rows(conn) == portal
+        for ref, (url, _, _, supplier, *_) in review.PROJECTS.items():
+            results = conn.execute("""
+                SELECT a.source, a.supplier_name_raw, a.award_amount, a.award_date FROM agency_award a
+                WHERE a.buyer_id=? AND a.native_ref IN (?,?) ORDER BY a.source
+            """, (projects, ref, url))
+            assert list(map(tuple, results)) == [
+                ("bonfire", supplier, None, None), ("tshc_board", supplier, None, None),
+            ]
+    conn.execute("UPDATE portal_listing SET buyer_label=NULL WHERE native_ref='RFP 23-001'")
+    with pytest.raises(ValueError, match="missing evidence"):
+        review.import_history(conn, tmp_path)
+    assert _portal_rows(conn) == portal
+
+
+def _portal_rows(conn):
+    return list(map(tuple, conn.execute("SELECT * FROM agency_award WHERE source='bonfire' ORDER BY id")))
+
+
+@pytest.mark.parametrize("source,report", [
+    ("bonfire", None), ("bonfire", "https://example.com/other"), ("other", "same"), ("tshc_board", "same"),
+])
+def test_only_the_original_portal_identity_can_share_a_project(conn, tmp_path, projects, source, report):
+    url = review.PROJECTS["RFP 23-005"][0]
+    db.upsert_row(conn, AgencyAward(projects, url, "Forum Research Inc.", source=source,
+                                    report_url=url if report == "same" else report), overwrite=False)
+    before = conn.total_changes
+    with pytest.raises(ValueError, match="TSHC project RFP 23-005"):
+        review.import_history(conn, tmp_path)
+    assert conn.total_changes == before
+
+
+def test_beam_consultant_is_distinct_from_the_community_housing_25009_competition(conn, tmp_path, projects):
+    db.upsert_row(conn, PortalListing(
+        projects, "https://torontohousing.bonfirehub.ca/opportunities/89334", "PP RFP 25009",
+        "Foundation Wall Repairs at 2-50 Cataraqui Crescent", "Awarded", source="bonfire",
+        buyer_label="Toronto Community Housing",
+    ), overwrite=False)
+    review.import_history(conn, tmp_path)
+    row, = conn.execute("""
+        SELECT a.native_ref,a.award_amount,a.award_date,a.report_url,a.staff_report_url,s.portal_url
+        FROM agency_award a JOIN agency_solicitation s USING(buyer_id,native_ref,source)
+        WHERE a.supplier_name_raw='Beam Group'
+    """)
+    assert tuple(row) == (
+        "RFP 25-009", None, None, review.PACKAGES["meals_minutes"][0] + "#page=116",
+        review.PROJECT_PACKAGES["strategy_request"][0], "https://torontohousing.bonfirehub.ca/opportunities/99740",
+    )
+    assert not _portal_rows(conn)
+    assert not conn.execute("SELECT 1 FROM agency_bid").fetchone()
+    assert conn.execute("SELECT count(*) FROM background_pdf WHERE kind='tshc_board'").fetchone()[0] == 10
+    before = conn.total_changes
+    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 0, "agency_award": 0}
+    assert before == conn.total_changes
+
+
+def test_strategy_package_is_required_before_admitting_the_fifth_project(conn, tmp_path, projects):
+    path = tmp_path / "agencies/tshc" / (review.PROJECT_PACKAGES["strategy_request"][1] + ".pdf")
+    data = path.read_bytes()
+    path.unlink()
+    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 4, "agency_award": 6}
+    assert not _rows_for_strategy(conn)
+    path.write_bytes(data)
+    assert review.import_history(conn, tmp_path) == {"agency_solicitation": 1, "agency_award": 1}
+    before = _rows_for_strategy(conn)
+    path.write_bytes(b"changed")
+    with pytest.raises(ValueError):
+        review.import_history(conn, tmp_path)
+    assert _rows_for_strategy(conn) == before
+
+
+def _rows_for_strategy(conn):
+    return list(map(tuple, conn.execute("SELECT * FROM agency_award WHERE native_ref='RFP 25-009'")))
+
+
+@pytest.mark.parametrize("column,value", [
+    ("staff_report_url", "https://www.torontoseniorshousing.ca/evidence.pdf"),
+    ("value_confidential", 1), ("publication_date", "2026-04-28"), ("lot", "Board"),
+    ("award_amount_numeric", 100.0),
+])
+def test_do_not_exempt_a_url_key_with_conflicting_provenance(conn, tmp_path, projects, column, value):
+    url = review.PROJECTS["RFP 25-009"][0]
+    db.upsert_row(conn, AgencyAward(projects, url, "Beam Group", report_url=url, source="bonfire"), overwrite=False)
+    conn.execute(f"UPDATE agency_award SET {column}=? WHERE native_ref=?", (value, url))
+    before = conn.total_changes
+    with pytest.raises(ValueError, match="TSHC project RFP 25-009"):
+        review.import_history(conn, tmp_path)
+    assert conn.total_changes == before
+
+
+@pytest.mark.parametrize("damage", ["reassigned", "second_notice", "staff_only"])
+def test_a_reassigned_strategy_award_or_an_equivalent_title_prevents_reuse(conn, tmp_path, projects, damage):
+    review.import_history(conn, tmp_path)
+    if damage == "second_notice":
+        db.upsert_row(conn, PortalListing(projects, "https://torontohousing.bonfirehub.ca/opportunities/99998",
+                      "RFP 25-011", "STRATEGIC  Planning Consultant ", "Closed", source="bonfire"),
+                      overwrite=False)
+    else:
+        conn.execute("""
+            UPDATE agency_award SET native_ref='RFP 25-011', report_url=?
+            WHERE native_ref='RFP 25-009'
+        """, (review.PACKAGES["meals_minutes"][0] if damage == "reassigned" else None,))
+    before = conn.total_changes
+    with pytest.raises(ValueError, match="TSHC project"):
         review.import_history(conn, tmp_path)
     assert conn.total_changes == before
