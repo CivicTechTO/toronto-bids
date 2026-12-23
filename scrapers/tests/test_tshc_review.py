@@ -244,3 +244,21 @@ def test_do_not_exempt_a_url_key_with_conflicting_provenance(conn, tmp_path, pro
     with pytest.raises(ValueError, match="TSHC project RFP 25-009"):
         review.import_history(conn, tmp_path)
     assert conn.total_changes == before
+
+
+@pytest.mark.parametrize("damage", ["reassigned", "second_notice", "staff_only"])
+def test_a_reassigned_strategy_award_or_an_equivalent_title_prevents_reuse(conn, tmp_path, projects, damage):
+    review.import_history(conn, tmp_path)
+    if damage == "second_notice":
+        db.upsert_row(conn, PortalListing(projects, "https://torontohousing.bonfirehub.ca/opportunities/99998",
+                      "RFP 25-011", "STRATEGIC  Planning Consultant ", "Closed", source="bonfire"),
+                      overwrite=False)
+    else:
+        conn.execute("""
+            UPDATE agency_award SET native_ref='RFP 25-011', report_url=?
+            WHERE native_ref='RFP 25-009'
+        """, (review.PACKAGES["meals_minutes"][0] if damage == "reassigned" else None,))
+    before = conn.total_changes
+    with pytest.raises(ValueError, match="TSHC project"):
+        review.import_history(conn, tmp_path)
+    assert conn.total_changes == before

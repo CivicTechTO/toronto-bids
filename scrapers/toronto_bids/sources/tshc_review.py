@@ -105,7 +105,7 @@ def _project_listing(conn, buyer, ref, url, title, close):
                     or row[7] not in (None, "Toronto Seniors Housing")):
                 raise ValueError(f"Conflicting TSHC project notice at {url}")
             confirmed = row[7] is not None
-        elif ((row[2] or "").strip().casefold() == title.strip().casefold()
+        elif (" ".join((row[2] or "").casefold().split()) == " ".join(title.casefold().split())
               or comparison_reference(_BUYER, row[1]) == ref):
             raise ValueError(f"Conflicting TSHC project notice for {ref}")
     return confirmed
@@ -135,6 +135,11 @@ def _projects(conn, buyer, folder, documents, solicitations, awards):
                     continue
                 same_ref = comparison_reference(_BUYER, key) == ref
                 same_proof = key == url or other in (url, proof[0][0] + f"#page={page}")
+                if table == "agency_award" and row["source"] == _SOURCE and row["supplier_name_raw"] == supplier:
+                    # A package can cover other contracts. Match the supplier
+                    # too if a prior citation has lost its page or reference.
+                    urls = {u.partition("#")[0] for u in (other, row["staff_report_url"]) if u}
+                    same_proof |= any(source in urls for source, _ in proof)
                 if (same_ref or same_proof) and (pending or key != ref):
                     raise ValueError(f"Conflicting or missing evidence for TSHC project {ref}")
         if pending:
