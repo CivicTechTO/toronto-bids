@@ -485,6 +485,7 @@ def verified_batch_rows(status, files, expected):
         raise ValueError('OpenAI batch file roles conflict with counts')
     if output and errors:
         openai_responses.results({output: files[output]}, success)
+    openai_responses.verify_batch_usage(status, (rows[k]['response']['body'] for k in success))
     return rows
 
 

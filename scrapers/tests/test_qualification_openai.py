@@ -262,6 +262,24 @@ def batch_server(path, *, issue=None):
         if request.url.path == '/v1/batches/' + receipt['id']:
             result = dict(receipt, status='completed', output_file_id='file-output' + suffix, error_file_id=None,
                           request_counts=dict(total=2, completed=2, failed=0))
+            if issue in ('aggregate', 'model', 'aggregate_total', 'aggregate_cached', 'aggregate_type',
+                         'aggregate_reasoning', 'aggregate_incomplete'):
+                result['model'] = 'different' if issue == 'model' else 'gpt-6-luna'
+                result['usage'] = dict(
+                    input_tokens=102, output_tokens=20, total_tokens=122,
+                    input_tokens_details={'cached_tokens': 0}, output_tokens_details={'reasoning_tokens': 14},
+                )
+                usage = result['usage']
+                if issue == 'aggregate_total':
+                    usage.update(input_tokens=1102, total_tokens=1122)
+                elif issue == 'aggregate_cached':
+                    usage['input_tokens_details']['cached_tokens'] = 1
+                elif issue == 'aggregate_type':
+                    usage['input_tokens_details']['cached_tokens'] = False
+                elif issue == 'aggregate_reasoning':
+                    usage['output_tokens_details']['reasoning_tokens'] = 13
+                elif issue == 'aggregate_incomplete':
+                    del usage['total_tokens']
             if issue == 'file':
                 result['output_file_id'] = 'file-../../other'
             if issue in ('invalid_input', 'unclear_input'):
@@ -831,7 +849,8 @@ def test_cannot_charge_or_release_another_repeats_batch(campaign, change):
 
 
 @pytest.mark.parametrize('issue', ['counts', 'bad_expiry', 'ambiguous_count', 'missing', 'both',
-                                   'swapped_files', 'cancelled', 'duplicate_body'])
+                                   'swapped_files', 'cancelled', 'duplicate_body', 'model', 'aggregate_total',
+                                   'aggregate_cached', 'aggregate_type', 'aggregate_reasoning', 'aggregate_incomplete'])
 def test_terminal_receipts_have_to_reconcile_before_any_settlement(campaign, issue):
     paths, budget = campaign
     path = paths[2]
@@ -848,6 +867,17 @@ def test_terminal_receipts_have_to_reconcile_before_any_settlement(campaign, iss
     assert trial['submission']['state'] == 'unverified'
     assert all(a['state'] == 'failed' and 'reserved' in a['reason'] and 'charged_microdollars' not in a
                for a in trial['attempts'].values())
+
+
+def test_terminal_model_and_token_counts_can_confirm_the_individual_batch_results(campaign):
+    paths, budget = campaign
+    path = paths[2]
+    _, client = batch_server(path, issue='aggregate')
+    with client:
+        options = dict(budget=budget, http=client, api_key='test')
+        submit_batch(path, **options)
+        collect_batch(path, **options)
+    assert [row[1:] for row in ledger(budget)] == [('reported', 6)] * 2
 
 
 def test_reconcile_charged_tokens_including_nonscorable_attempts(campaign, tmp_path):

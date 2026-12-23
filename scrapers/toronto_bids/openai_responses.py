@@ -176,6 +176,38 @@ def upload(http, headers, requests):
     return data
 
 
+def verify_batch_usage(batch, responses):
+    """Reconcile optional Batch totals with the returned responses before settlement."""
+    if batch.get("model") is not None and batch["model"] != MODEL:
+        raise ValueError("Terminal OpenAI batch model differs from request")
+    totals = batch.get("usage")
+    if totals is None:
+        return
+    if not isinstance(totals, dict):
+        raise ValueError("Invalid terminal OpenAI batch usage")
+    measured = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+    reasoning = 0
+    for response in responses:
+        charge(response, batch=True)  # validates usage and requires uncached input
+        usage = response["usage"]
+        for key in measured:
+            measured[key] += usage[key]
+        tokens = usage.get("output_tokens_details", {}).get("reasoning_tokens")
+        if tokens is None:
+            raise ValueError("Missing reasoning usage in OpenAI batch result")
+        reasoning += tokens
+
+    def matches(record, counts):
+        return isinstance(record, dict) and all(
+            type(record.get(k)) is int and record[k] == v for k, v in counts.items()
+        )
+
+    if (not matches(totals, measured)
+            or not matches(totals.get("input_tokens_details"), {"cached_tokens": 0})
+            or not matches(totals.get("output_tokens_details"), {"reasoning_tokens": reasoning})):
+        raise ValueError("Terminal OpenAI batch usage differs from results")
+
+
 def check_batch(data, input_file, remote_id=None):
     key = batch_id(data.get("id"))
     if (data.get("endpoint") != ENDPOINT or data.get("input_file_id") != file_id(input_file)
