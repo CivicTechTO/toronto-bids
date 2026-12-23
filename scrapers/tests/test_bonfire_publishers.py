@@ -52,12 +52,19 @@ def _profiles():
 def test_replay_retains_both_government_relations_versions_without_inventing_awards(archive, capsys):
     args = ["import-reviewed", "bonfire-files"]
     assert cli.main(args) == 0
-    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 44}
+    from toronto_bids.sources.bonfire_publishers import FILES
+
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": len(FILES)}
     profiles = _profiles()
-    assert {k: len(p["bonfire_documents"]) for k, p in profiles.items()} == {
-        "the-atmospheric-fund": 20, "toronto-community-housing": 19,
-        "toronto-public-library": 1, "exhibition-place": 3, "waterfront-toronto": 1,
-    }
+    # Verify each attachment under its own buyer and opportunity. A total
+    # alone can hide a missing file paired with a misassigned one.
+    assert sorted(
+        (buyer, doc["portal_url"], doc["source_url"], doc["kind"], doc["sha256"])
+        for buyer, profile in profiles.items() for doc in profile["bonfire_documents"]
+    ) == sorted(
+        (entry["buyer"], entry["opportunity"], entry["source_url"], entry["kind"], entry["sha256"])
+        for entry in FILES
+    )
     quay, = profiles["waterfront-toronto"]["bonfire_documents"]
     assert quay["kind"] == "solicitation" and quay["portal_url"].endswith("/39388")
     assert "%2B%20Addenda%201-8" in quay["filename"]
@@ -71,6 +78,29 @@ def test_replay_retains_both_government_relations_versions_without_inventing_awa
     assert cli.main(args) == 0
     assert json.loads(capsys.readouterr().out) == {"bonfire_document": 0}
     assert _profiles() == profiles
+
+
+@requires_pdfinfo
+def test_social_contracting_files_document_the_work_without_marking_a_portal_visit(archive, capsys):
+    args = ["import-reviewed", "bonfire-files"]
+    assert cli.main(args) == 0
+    capsys.readouterr()
+    profile = _profiles()["the-atmospheric-fund"]
+    url = "https://taf.bonfirehub.ca/opportunities/97473"
+    items = [d for d in profile["bonfire_documents"] if d["portal_url"] == url]
+    assert len(items) == 6
+    request, = [d for d in items if d["kind"] == "solicitation"]
+    assert request["filename"] == "RFP-Social-Contracting-Guide-for-Construction-and-Retrofits.pdf"
+    assert {d["filename"] for d in items if d["kind"] == "supporting"} == {
+        "SocialContractingGuide_ConstructionRetrofits-WorkBook-Final.pdf",
+        "SocialContractingGuide-Phase1-Survey.pdf",
+        "SocialContractingGuide-Phase1-Directory.pdf",
+        "SocialContractingGuide-Phase2-Checklist.pdf",
+        "SocialContractingGuide-Phase3-Survey.pdf",
+    }
+    assert all(d["source_url"].startswith("https://taf.ca/custom/uploads/") for d in items)
+    assert not profile["awards"] and not profile["bids"]
+    assert not list(config.DATA_DIR.glob("agencies/bonfire/*/details/*.json"))
 
 
 @requires_pdfinfo
