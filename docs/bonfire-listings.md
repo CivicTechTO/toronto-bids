@@ -22,7 +22,7 @@ The verifier opens SQLite read-only and uses the files in `TB_DATA_DIR`. Keep th
 | missing | No visit receipt. Award rows and documents are unknown. |
 | blocked | A challenge, permission failure, redirect or request limit interrupted the visit. |
 | partial | Read the gaps, including sign-in requirements, unavailable files, incomplete tables and advertised awards without visible rows. |
-| stale | The listing status or award indicator changed. |
+| stale | The listing reference, title, buyer label, status or award indicator changed. Earlier successes without a listing identity need a new visit. |
 | invalid | The receipt, saved snapshot, database rows or original bytes failed verification. Inspect the archive before retrying. |
 | complete | The visit finished without recorded gaps and the evidence still verifies. An empty award table is only an observation at the time of that visit. |
 
@@ -35,7 +35,9 @@ uv run tb capture-bonfire-details --only the-atmospheric-fund \
   --opportunity https://taf.bonfirehub.ca/opportunities/97473
 ```
 
-For [25Pr02](https://taf.bonfirehub.ca/opportunities/97473), compare the rendered Award Notices table and original `Contract Award Notification.pdf` to the receipt. The [human review](https://github.com/CivicTechTO/toronto-bids/issues/376) saw Buy Social Canada with blank award date and value. November 25, 2025 at 3:17 p.m. EST is the file posting time. Keep that timestamp on the document. A complete receipt for this exact URL requires the observed supplier and the original award notice with its published filename. A missing or different result stays open for review, even if the page lists an RFP. A publisher copy of the RFP or a Board report cannot establish that the original notice was downloaded.
+For [25Pr02](https://taf.bonfirehub.ca/opportunities/97473), compare the rendered Award Notices table and original `Contract Award Notification.pdf` to the receipt. The [human review](https://github.com/CivicTechTO/toronto-bids/issues/376) saw Buy Social Canada with blank award date and value. November 25, 2025 at 3:17 p.m. EST is the file posting time. Keep that timestamp on the document. A missing or different award row stays open for review. The collector preserves a conflicting table separately from earlier awards.
+
+Compare the downloaded notification with the table before relying on the result. The browser’s suggested filename must match the displayed filename. The automatic check for this opportunity also compares the attachment time, excludes known copies of the RFP and uses Poppler’s `pdftotext` to look for both the printed reference and the supplier. It repeats those checks on the saved file during offline verification. A scan or differently worded PDF can require manual review. Check the original even if the text matches. The two names alone cannot establish what the notice says.
 
 ## Backfill in small batches
 
@@ -45,6 +47,8 @@ uv run tb capture-bonfire-details --limit 20
 ```
 
 Each run is serial and bounded. It takes the pipeline lock, prioritizes flagged awards among unseen listings and rotates incomplete visits by last attempt. Completed, verified listings are skipped. An explicit opportunity always revisits that page. Use `--refresh` to download files again, including replacements with unchanged names and timestamps. `--headed` opens a visible browser.
+
+In the receipt, `current: true` identifies a file downloaded on this visit or matched to the previous visit by filename, description and posting time. A failed refresh leaves the old bytes available with `current: false`. The next ordinary capture retries that download. A complete table must account for all the rows the portal says it displays.
 
 On sign-in requirements, access challenges or rate limits the batch stops. The detail and listing collectors share each buyer’s saved Retry-After deadline. Respect any further instructions from the publisher. Never bypass a challenge or try private projects. If the page only shows part of a table, inspect it before counting the visit as complete. A conflicting award table stays in `conflicting_award_rows` for review. A failed check does not remove earlier awards or supporting files.
 
