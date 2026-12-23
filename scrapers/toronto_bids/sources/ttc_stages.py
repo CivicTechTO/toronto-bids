@@ -68,7 +68,9 @@ def _check_conflicts(conn, buyer, review, groups):
             # The update also changes the existing diesel contract. The
             # financial statements cover unrelated suppliers on the same page.
             papers[_notice_key(update[0])] = {"P32PL17757"}
-            shared_accounts[_notice_key(accounts[0])] = {_supplier(name) for name in item["battery"]}
+            aliases = ("BYD Canada Company Limited", "New Flyer Industries Canada ULC")
+            names = [*item["battery"], *aliases, *(name for name, _, _ in item["bids"] if name != "Nova Bus")]
+            shared_accounts[_notice_key(accounts[0])] = {_supplier(name) for name in names}
         for url, _, kind in item.get("related", []):
             if kind in {"ttc_archive_decision", "ttc_archive_minutes"}:
                 papers[_notice_key(url)] = set()
@@ -76,6 +78,13 @@ def _check_conflicts(conn, buyer, review, groups):
         (row.award_date, row.award_amount_numeric, _supplier(row.supplier_name_raw)): row.native_ref
         for row in groups["agency_award"] if row.award_date and row.award_amount_numeric is not None
     }
+    # The same bus manufacturers appear under short and corporate names.
+    # Compare only this dated contract and price. Preserve the printed labels.
+    for row in groups["agency_award"]:
+        if row.lot == "200 hybrids":
+            full = "Nova Bus, a Division of Volvo Group Canada Inc."
+            for alias in ("Nova", full, full + " (Nova)"):
+                events[row.award_date, row.award_amount_numeric, _supplier(alias)] = row.native_ref
     for table, columns in (("agency_solicitation", "portal_url"), ("agency_bid", "report_url"),
                            ("agency_award", "report_url,staff_report_url")):
         for key, *sources in conn.execute(

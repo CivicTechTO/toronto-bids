@@ -527,3 +527,20 @@ def test_green_bus_orders_require_issued_quantities_and_separate_contracts(conn,
         with pytest.raises(ValueError):
             stages.import_history(conn, tmp_path)
         assert not conn.execute("SELECT 1 FROM agency_bid").fetchone()
+
+
+@pytest.mark.parametrize("name", [
+    "New Flyer", "New Flyer Industries Canada ULC", "BYD", "BYD Canada Company Limited", "Proterra",
+    "Nova", "Nova Bus, a Division of Volvo Group Canada Inc.",
+])
+def test_green_bus_duplicate_check_recognizes_other_printed_names(conn, archive, tmp_path, name):
+    buyer, records = archive
+    _, _, accounts = records["R32PH17912"]["related"]
+    if name.startswith("Nova"):
+        prior = AgencyAward(buyer, "other", name, "$178,000,000", award_date="2018-05-19", source="other")
+    else:
+        prior = AgencyAward(buyer, "other", name, "$88.2 million", report_url=accounts[0] + "#page=32", source="other")
+    db.upsert_row(conn, prior, overwrite=False)
+    with pytest.raises(ValueError, match="duplicate"):
+        stages.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()

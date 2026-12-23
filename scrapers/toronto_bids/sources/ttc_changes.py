@@ -161,6 +161,10 @@ def _on_call_rows(conn, buyer, item):
     return rows
 
 
+def _dollars(value):
+    return Decimal(value.removeprefix("$").replace(",", ""))
+
+
 def _train_door_rows(conn, buyer, item):
     """The contract prices exclude taxes the TTC separately authorized for self-assessment."""
     staff, decision = item["staff"], item["decision"]
@@ -169,9 +173,6 @@ def _train_door_rows(conn, buyer, item):
             or staff[1] == decision[1] or len(item["history"]) != 3
             or ttc_confirmations.fingerprint(item, []) != item["review"]):
         raise ValueError("Changed TTC train door review")
-
-    def dollars(value):
-        return Decimal(value.removeprefix("$").replace(",", ""))
 
     rows = []
     prior = Decimal(0)
@@ -185,7 +186,7 @@ def _train_door_rows(conn, buyer, item):
                 or re.findall(ttc_minutes._AMOUNT, history) != [price, tax]
                 or "self-assessed by" not in history or (rows and day <= rows[-1].award_date)):
             raise ValueError(f"Unconfirmed TTC train door history for {ref}")
-        prior += dollars(price) + dollars(tax)
+        prior += _dollars(price) + _dollars(tax)
         rows.append(AgencyAward(buyer, ref, supplier, price, award_date=day, lot=lot, source=SOURCE,
                                 report_url=staff[0] + f"#page={passage[0]}"))
 
@@ -204,9 +205,9 @@ def _train_door_rows(conn, buyer, item):
             or f"Contract No. {ref}, Train Door Monitoring Equipment with {name}" not in motion
             or f"in the amount of {price} plus {tax} in self-assessed taxes" not in motion
             or re.findall(ttc_minutes._AMOUNT, motion) != [price, tax, increase, previous, limit]
-            or dollars(previous) - prior != Decimal("0.01")
-            or dollars(price) + dollars(tax) != dollars(increase)
-            or dollars(previous) + dollars(increase) != dollars(limit)):
+            or _dollars(previous) - prior != Decimal("0.01")
+            or _dollars(price) + _dollars(tax) != _dollars(increase)
+            or _dollars(previous) + _dollars(increase) != _dollars(limit)):
         raise ValueError(f"Unconfirmed TTC train door option for {ref}")
     rows.append(AgencyAward(buyer, ref, name, price, award_date=day, lot="Line 1 option", source=SOURCE,
                             report_url=decision[0], staff_report_url=staff[0]))
@@ -233,6 +234,8 @@ def _check_order_overlap(conn, buyer, item, rows):
 
     prices = {row.award_amount_numeric for row in rows}
     if doors:
+        # A previous import may have included the separate TTC taxes.
+        prices.update(float(_dollars(price) + _dollars(tax)) for _, price, tax, _ in item["history"])
         prices.update(map(parse_agency_amount, item["option"][4:]))
     else:
         prices.update(parse_agency_amount(ch[3]) for ch in item["amendments"])

@@ -424,3 +424,15 @@ def test_train_doors_require_decision_prices_and_internal_taxes_to_reconcile(con
     with pytest.raises(ValueError):
         changes.import_history(conn, tmp_path)
     assert conn.total_changes == before
+
+
+@pytest.mark.parametrize("day, total", [
+    ("2015-07-15", "$1,570,224.72"), ("2016-10-14", "$218,840.83"), ("2017-01-17", "$494,111.03"),
+])
+def test_train_doors_detect_previous_approvals_including_ttc_tax(conn, tmp_path, doors, day, total):
+    buyer, item = doors
+    db.upsert_row(conn, AgencyAward(buyer, "other", item["supplier"], total, award_date=day, source="other"),
+                  overwrite=False)
+    with pytest.raises(ValueError, match="duplicate"):
+        changes.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()
