@@ -492,8 +492,11 @@ def _compare_modes(profile, extended):
         modes[mode] = {'observations': len(samples), 'distinct_response_ids': len(ids),
                        **{name + '_variants': len(values) for name, values in variants[mode].items()}}
 
-    # Preserve the original v1 relationship-only metric and frozen report shape.
-    if not extended:
+    # The v1 and December v2 reports used relationship agreement. An OpenAI
+    # repeat for the same document must not change another profile's metric.
+    if not extended and not any(
+        r["provenance"].get("provider") == "openai" for mode in modes for r in profile[mode]
+    ):
         for mode in modes.values():
             mode.pop('contract_variants')
         a, b = variants['sync']['relationship'], variants['batch']['relationship']
@@ -515,7 +518,8 @@ def _compare_modes(profile, extended):
             'sync_batch_relationship_agreement': agree('relationship')}
 
 
-def qualification_report(cohort_path, run_paths):
+def qualification_report(cohort_path, run_paths, *, compare_outputs=False):
+    """Compare parsed outputs for OpenAI profiles or by request. Keep historical reports reproducible."""
     cohort_path = Path(cohort_path)
     cohort = load_cohort(cohort_path)
     docs = {d["id"]: d for d in cohort["documents"]}
@@ -581,10 +585,7 @@ def qualification_report(cohort_path, run_paths):
                                                      'sync': [], 'batch': []})
                 if p.get('mode') in ('sync', 'batch'):
                     profile[p['mode']].append(r)
-            extended = cohort['version'] >= 2 or any(
-                r.get('provenance', {}).get('provider') == 'openai' for r in observations
-            )
-            comparisons_by_profile = [_compare_modes(profile, extended) for profile in profiles.values()]
+            comparisons_by_profile = [_compare_modes(profile, compare_outputs) for profile in profiles.values()]
             comparisons.append({"document": doc["id"], "proven_modes": dict(modes),
                                 "required_per_mode": repeats, "covered": coverage,
                                 'relationship_evaluation_complete': bool(observations) and all(

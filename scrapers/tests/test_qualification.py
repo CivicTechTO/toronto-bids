@@ -1093,7 +1093,15 @@ def test_compare_parsed_outputs_contracts_and_relationships_separately(cohort, c
     sync['provenance']['response_sha256'] = identity(value)
     sync['raw_response']['content'][0]['text'] = json.dumps(value)
     files = [run_file(path, 'sync', {'sample': sync}), run_file(path, 'batch', {'sample': batch})]
-    profile = qualification_report(path, files)['corpora']['ep']['comparisons'][0]['profiles'][0]
+    # Both existing report versions compare relationships. Keep the historical
+    # report byte-reproducible while making the additional checks explicit.
+    legacy = qualification_report(path, files)['corpora']['ep']['comparisons'][0]['profiles'][0]
+    assert 'sync_batch_contract_agreement' not in legacy
+    assert 'contract_variants' not in legacy['modes']['sync']
+    if change == 'title':
+        assert legacy['sync_batch_exact_agreement'] is True
+    report = qualification_report(path, files, compare_outputs=True)
+    profile = report['corpora']['ep']['comparisons'][0]['profiles'][0]
     if change == 'unverified':
         assert profile['sync_batch_exact_agreement'] is None
         assert profile['sync_batch_relationship_agreement'] is None
