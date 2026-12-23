@@ -225,6 +225,55 @@ def test_incomplete_work_keeps_the_response_and_known_usage(campaign, problem, b
     assert ledger(budget)[0][1:] == (('reported', 11) if billed else ('reserved', 208976))
 
 
+@pytest.mark.parametrize('change', [
+    'store', 'limit', 'truncation', 'cache', 'format', 'type', 'name', 'strict', 'schema',
+    'no_visible_tokens', 'no_generation', 'consistent',
+])
+def test_response_settings_and_usage_must_support_the_scored_answer(campaign, change):
+    paths, budget = campaign
+
+    def sync(request):
+        received = json.loads(request.content)
+        raw = response()
+        for key in ('store', 'max_output_tokens', 'truncation', 'prompt_cache_options', 'text'):
+            raw[key] = received[key]
+        fmt = raw['text']['format']
+        if change == 'store':
+            raw['store'] = 0
+        elif change == 'limit':
+            raw['max_output_tokens'] /= 1
+        elif change == 'truncation':
+            raw['truncation'] = 'auto'
+        elif change == 'cache':
+            raw['prompt_cache_options'] = {'mode': 'automatic'}
+        elif change == 'format':
+            raw['text'] = {}
+        elif change == 'type':
+            fmt['type'] = 'json_object'
+        elif change == 'name':
+            fmt['name'] = 'another'
+        elif change == 'strict':
+            fmt['strict'] = 1
+        elif change == 'schema':
+            fmt['schema']['additionalProperties'] = 0
+        elif change == 'no_visible_tokens':
+            raw['usage']['output_tokens_details']['reasoning_tokens'] = 10
+        elif change == 'no_generation':
+            raw['usage'].update(output_tokens=0, output_tokens_details={}, total_tokens=51)
+        else:
+            # Response metadata can include defaults and reordered properties.
+            fmt.update(description=None, schema=dict(reversed(list(fmt['schema'].items()))))
+            raw['prompt_cache_options']['ttl'] = '30m'
+        return httpx.Response(200, json=raw)
+
+    with httpx.Client(transport=httpx.MockTransport(sync)) as http:
+        trial = run_sync(paths[0], budget=budget, api_key='test', http=http, limit=1)
+    a = trial['attempts']['a']
+    assert a['state'] == ('success' if change == 'consistent' else 'failed')
+    assert ('extraction' in a) == (change == 'consistent')
+    assert ledger(budget)[0][1:] == ('reported', 6 if change == 'no_generation' else 11)
+
+
 def batch_server(path, *, issue=None):
     captured = []
     sent = []

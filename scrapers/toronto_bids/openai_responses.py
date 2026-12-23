@@ -116,6 +116,27 @@ def decode_json(data):
     return json.loads(data, object_pairs_hook=_unique_object)
 
 
+def _verify_echo(response, schema):
+    """A response may omit settings or add defaults, but cannot contradict the request."""
+    if (response.get("store", False) is not False
+            or type(response.get("max_output_tokens", MAX_OUTPUT)) is not int
+            or response.get("max_output_tokens", MAX_OUTPUT) != MAX_OUTPUT
+            or response.get("truncation", "disabled") != "disabled"):
+        raise ValueError("OpenAI response settings differ from request")
+    if "prompt_cache_options" in response:
+        options = response["prompt_cache_options"]
+        if not isinstance(options, dict) or options.get("mode") != "explicit":
+            raise ValueError("OpenAI cache policy differs from request")
+    if "text" in response:
+        text = response["text"]
+        fmt = text.get("format") if isinstance(text, dict) else None
+        # The server can reorder keys. JSON encoding keeps false distinct from 0.
+        if (not isinstance(fmt, dict) or fmt.get("type") != "json_schema"
+                or fmt.get("name") != "procurement_extraction" or fmt.get("strict") is not True
+                or json.dumps(fmt.get("schema"), sort_keys=True) != json.dumps(schema, sort_keys=True)):
+            raise ValueError("OpenAI response format differs from request")
+
+
 def parse_response(response, *, schema, effort):
     from toronto_bids.extract import validate_extraction
 
@@ -127,6 +148,15 @@ def parse_response(response, *, schema, effort):
             or response.get("incomplete_details") or not isinstance(response.get("id"), str)
             or not response["id"].strip()):
         raise ValueError("Incomplete OpenAI response")
+    _verify_echo(response, schema)
+    # A failed generation can be billed without yielding any visible tokens.
+    # A complete extraction must have produced text beyond its reasoning.
+    usage = response.get("usage")
+    details = usage.get("output_tokens_details", {}) if isinstance(usage, dict) else None
+    if (not isinstance(details, dict) or type(usage.get("output_tokens")) is not int
+            or type(details.get("reasoning_tokens", 0)) is not int
+            or usage["output_tokens"] <= details.get("reasoning_tokens", 0)):
+        raise ValueError("No visible OpenAI output tokens for extraction")
     output = response.get("output")
     if not isinstance(output, list) or any(not isinstance(o, dict) for o in output):
         raise ValueError("Malformed OpenAI output")
