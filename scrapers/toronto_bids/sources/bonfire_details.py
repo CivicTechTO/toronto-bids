@@ -359,14 +359,19 @@ def _listing_identity(listing):
     return {key: listing[key] for key in fields}
 
 
+def _portals(only):
+    return {p["slug"]: p["portal_url"] for p in config.BONFIRE_PORTALS
+            if p["enabled"] and p.get("permission") and (not only or p["slug"] == only)}
+
+
 def _opportunities(conn, data_dir, only=None, opportunity=None):
-    portals = {p["slug"]: p["portal_url"] for p in config.BONFIRE_PORTALS if p["enabled"] and p.get("permission")}
+    portals = _portals(only)
     rows = conn.execute("""SELECT p.*, b.slug FROM portal_listing p JOIN buyer b ON p.buyer_id=b.id
                            WHERE p.source='bonfire'
                            ORDER BY p.result_notice='public_award' DESC, p.status='Awarded' DESC, p.id DESC""").fetchall()
     for row in rows:
         slug, url = row["slug"], row["portal_url"]
-        if slug not in portals or (only and slug != only) or (opportunity and url != opportunity):
+        if slug not in portals or (opportunity and url != opportunity):
             continue
         expected = re.escape(portals[slug].rstrip("/")) + r"/opportunities/([1-9]\d*)"
         match = re.fullmatch(expected, url)
@@ -397,6 +402,7 @@ def verify_details(conn, data_dir, *, only=None):
         report["opportunities"].append(item)
         counts = report["by_buyer"].setdefault(row["slug"], {})
         counts[item["state"]] = counts.get(item["state"], 0) + 1
+    report["missing_buyers"] = sorted(_portals(only).keys() - report["by_buyer"].keys())
     return report
 
 

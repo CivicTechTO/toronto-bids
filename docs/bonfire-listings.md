@@ -15,7 +15,7 @@ uv run tb verify-bonfire-details --only the-atmospheric-fund
 uv run tb verify-bonfire-details --database /path/to/bids.sqlite > bonfire-review.json
 ```
 
-The verifier opens SQLite read-only and uses the files in `TB_DATA_DIR`. Keep the database and its files together. It reports totals by buyer and one entry per enabled listing. A nonzero exit means a gap, an empty selection or an error.
+The verifier opens SQLite read-only and uses the files in `TB_DATA_DIR`. Keep the database and its files together. It reports totals by buyer and one entry per enabled listing. The `missing_buyers` list names authorized profiles with no stored listings in the selected scope. An archive with receipts for only one profile can pass its own `--only` check while a full check still fails. A nonzero exit means a missing buyer, another gap, an empty selection or an error.
 
 | State | How to read it |
 |---|---|

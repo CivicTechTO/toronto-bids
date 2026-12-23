@@ -612,7 +612,8 @@ def _cmd_verify_bonfire_details(args) -> int:
         print(f"Bonfire verification failed: {exc}", file=sys.stderr)
         return 1
     print(json.dumps(report, indent=2))
-    return int(not report["opportunities"] or any(row["state"] != "complete" for row in report["opportunities"]))
+    return int(bool(report["missing_buyers"]) or not report["opportunities"]
+               or any(row["state"] != "complete" for row in report["opportunities"]))
 
 
 def _cmd_archive_bonfire_document(args) -> int:

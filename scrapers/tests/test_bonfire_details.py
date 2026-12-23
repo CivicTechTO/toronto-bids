@@ -210,6 +210,13 @@ def test_receipt_cannot_be_reused_for_a_second_opportunity_with_the_same_referen
     capsys.readouterr()
     assert cli.main(["verify-bonfire-details", "--only", SLUG]) == 0
     assert json.loads(capsys.readouterr().out)["by_buyer"][SLUG] == {"complete": 2}
+    capsys.readouterr()
+    assert cli.main(["verify-bonfire-details"]) == 1
+    aggregate = json.loads(capsys.readouterr().out)
+    expected = {p["slug"] for p in config.BONFIRE_PORTALS if p["enabled"] and p.get("permission")}
+    assert aggregate["missing_buyers"] == sorted(expected - {SLUG})
+    assert aggregate["by_buyer"] == {SLUG: {"complete": 2}}
+    assert len(aggregate["opportunities"]) == 2
 
 
 @pytest.mark.parametrize("damage", ["pdf", "registration", "award", "history", "listing", "broken_json", "observation"])
