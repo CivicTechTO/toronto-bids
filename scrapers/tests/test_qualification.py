@@ -677,6 +677,71 @@ def test_partial_or_invalid_sites_leave_both_warnings_visible(conn, selected_sit
         assert checked["unresolved"] == len(checked["findings"]) == 2, candidate
 
 
+@pytest.mark.parametrize("variant", [
+    "street", "location", "short_name", "price", "no_bid", "prior_row", "subtotal", "unrelated", "two_calls", "cut", "cut_location",
+])
+def test_selected_sites_require_a_bid_on_the_printed_call_and_the_actual_vendor_column(conn, selected_sites, variant):
+    key, review = selected_sites
+    row = review["evidence"][2]
+    if variant == "street":
+        row = row.replace("RFQ 42", "RFQ 73").replace("East", "42 East Street")
+    elif variant == "location":
+        row = row.replace("Supplier Ltd.   East", "Acme Co.        Supplier Ltd.")
+        review["vendor_rows"][1]["vendor_column"].update(start=67, stop=80)
+    elif variant == "short_name":
+        row = row.replace("Supplier Ltd.   East", "Supplier Ltd. II  East")
+        review["vendor_rows"][1]["vendor_column"]["stop"] = 64
+    elif variant == "price":
+        row = row.replace("$20", "$30").replace("East", "East $20")
+    elif variant == "prior_row":
+        row = "                                                                   West\n" + row
+        review["vendor_rows"][1]["vendor_column"]["last_line"] = 4
+    elif variant == "two_calls":
+        row = row.replace("RFQ 42", "RFQ 73") + "\nRFQ 42"
+        review["vendor_rows"][1]["vendor_column"]["last_line"] = 4
+    elif variant == "subtotal":
+        row += "\nTotal committee awards                   $1,000"
+        review["vendor_rows"][1]["vendor_column"]["last_line"] = 4
+    elif variant == "unrelated":
+        row = row.replace("Supplier Ltd.", "             ")
+        row += "\nRFQ 73   n/a          n/a                $30       Supplier Ltd.   North"
+        review["vendor_rows"][1]["vendor_column"]["last_line"] = 4
+    elif variant == "no_bid":
+        result = json.loads(conn.execute("SELECT result_json FROM extraction_cache").fetchone()[0])
+        result["contracts"][0]["bids"][1]["status"] = "no_bid"
+        conn.execute("UPDATE extraction_cache SET result_json=?", (json.dumps(result),))
+        review["response_sha256"] = identity(result)
+        key = count_discrepancy_report(conn)["findings"][0]["review_key"]
+    review["evidence"][2] = row
+    text = "\n".join([*review["evidence"], "RFQ 73"])
+    if variant in ("cut", "cut_location"):
+        extra = " " * 51 + "& Partners" if variant == "cut" else " " * 67 + "Crescent"
+        text = text.replace("\nRFQ 73", "\n" + extra + "\nRFQ 73")
+    review["text_sha256"] = digest(text.encode())
+    conn.execute("UPDATE background_pdf SET text=?", (text,))
+    checked = count_discrepancy_report(conn, reviews={key: review})
+    assert not checked["malformed"] and not checked["unused_review_keys"]
+    assert checked["unresolved"] == len(checked["findings"]) == 2
+
+
+def test_reprinted_selection_cannot_explain_two_priced_sites(conn, selected_sites):
+    _, review = selected_sites
+    data = json.loads(conn.execute("SELECT result_json FROM extraction_cache").fetchone()[0])
+    data["contracts"][0]["bids"][1]["amount_raw"] = "$10"
+    conn.execute("UPDATE extraction_cache SET result_json=?", (json.dumps(data),))
+    review["response_sha256"] = identity(data)
+    review["vendor_rows"][1]["opened"] = 4
+    header, row, _ = review["evidence"]
+    review.update(evidence=[header, row], evidence_pages=[1, 1])
+    text = "\n".join([header, row, row, "RFQ 73"])
+    review["text_sha256"] = digest(text.encode())
+    conn.execute("UPDATE background_pdf SET text=?", (text,))
+    key = count_discrepancy_report(conn)["findings"][0]["review_key"]
+    checked = count_discrepancy_report(conn, reviews={key: review})
+    assert not checked["malformed"] and not checked["unused_review_keys"]
+    assert checked["unresolved"] == 2
+
+
 def test_unpriced_repeated_site_rows_cannot_be_cleared_by_a_shared_name_and_count(conn):
     lines = ["RFQ 42   Supplier Ltd.   7           6           " + site for site in ("North", "South")]
     text = "RFX      Vendor          Submitted   Envelopes Opened\n" + "\n".join(lines)

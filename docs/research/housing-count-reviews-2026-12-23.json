@@ -978,7 +978,7 @@
   "26de1c9a1d6eb294b5eecc3cd5b3870588a6d2e6e037813e66676532dbbeffd0": {
     "disposition": "published_subset",
     "scope": "Selection rows only. The printed counts cannot establish participation by location or distinct firms across locations.",
-    "reason": "The 21139 PP table reports 6 submitted in both rows. It shows 5 envelopes opened for 30 & 40 Teesdale Place and 5 for 100 High Park Ave.. Each row names the selected vendor for that location.",
+    "reason": "The 21139 PP table reports 6 submitted in both rows. It shows 5 envelopes opened for 30 & 40 Teesdale Place and 5 for 100 High Park Ave. Each row names the selected vendor for that location.",
     "contract_index": 9,
     "vendor_rows": [
       {
@@ -1084,7 +1084,7 @@
   "c29e7aa6cb85ff140e130cbb3ee26ef790f3ad2949648de215e2e5ca1d70a6f2": {
     "disposition": "published_subset",
     "scope": "Selection rows only. The printed counts cannot establish participation by location or distinct firms across locations.",
-    "reason": "The 21175‐PP table reports 8 submitted in both rows. It shows 8 envelopes opened for 5005 Dundas Street W. and 57 Mabelle Ave. and 8 for 720 Trethewey Dr.. Each row names the selected vendor for that location.",
+    "reason": "The 21175‐PP table reports 8 submitted in both rows. It shows 8 envelopes opened for 5005 Dundas Street W. and 57 Mabelle Ave. and 8 for 720 Trethewey Dr. Each row names the selected vendor for that location.",
     "contract_index": 15,
     "vendor_rows": [
       {
