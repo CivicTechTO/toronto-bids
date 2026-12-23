@@ -86,7 +86,7 @@ The [Library review](research/issue-381-library.md#december-22-bonfire-follow-up
 
 On a copy of the [public release](https://github.com/CivicTechTO/toronto-bids-data/releases/tag/latest), the first two imports preserved 224 PDFs with 548 associations. Adding the third brought the total to 333 PDFs (242,389,208 bytes) with 696 associations. Running all three again inserted zero rows. The two Housing reports for RFP 22278 concern the same notice and retain distinct hashes. The combined Quayside PDF counts once.
 
-The register includes [Library application instructions and a business continuity posting](research/issue-381-library.md#library-application-deadlines-and-the-business-continuity-posting). The 51 links in step 1 use 44 distinct files.
+The register includes [Library application instructions and a business continuity posting](research/issue-381-library.md#library-application-deadlines-and-the-business-continuity-posting). The December 22 Library review added seven links to seven original files across six notices.
 
 | Buyer | Opportunities with files | Distinct PDFs | File links | Opportunities flagged for an award |
 |---|---:|---:|---:|---:|
