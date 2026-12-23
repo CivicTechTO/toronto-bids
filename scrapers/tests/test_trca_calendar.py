@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from toronto_bids import cli, config
-from toronto_bids.sources import trca_board
+from toronto_bids.sources import trca_board, trca_calendar
 from toronto_bids.store import db
 
 PDF = (Path(__file__).parent / "fixtures/agencies/trca_20812.pdf").read_bytes()
@@ -20,13 +20,14 @@ def _link(doc, kind):
 
 
 def _meeting(mid, *links):
-    return {"ID": mid, "MeetingName": "Executive Committee", "StartDate": "2026/09/18 09:30:00",
+    return {"ID": mid, "MeetingName": "Partners in Project Green Executive Management Committee",
+            "StartDate": "2026/06/16 09:30:00",
             "MeetingDocumentLink": list(links), "HasAgenda": True}
 
 
-def _register(conn, doc, kind="agency_board"):
+def _register(conn, doc, kind="agency_board", digest=DIGEST):
     conn.execute("INSERT INTO background_pdf (url,kind,sha256,text) VALUES(?,?,?,'recorded minutes')",
-                 (BASE + "filestream.ashx?DocumentId=" + str(doc), kind, DIGEST))
+                 (BASE + "filestream.ashx?DocumentId=" + str(doc), kind, digest))
 
 
 @pytest.fixture
@@ -34,17 +35,20 @@ def archive(tmp_path):
     root = tmp_path / "archive"
     root.mkdir()
     (root / (DIGEST + ".pdf")).write_bytes(PDF)
+    packet = (Path(__file__).parent / "fixtures/agencies/trca_20636.pdf").read_bytes()
+    packet_digest = hashlib.sha256(packet).hexdigest()
+    (root / (packet_digest + ".pdf")).write_bytes(packet)
     database = tmp_path / "release.sqlite"
     with db.connect(database) as conn:
         db.init_db(conn)
         _register(conn, 20812)
-        _register(conn, 20777, "trca_minutes")
+        _register(conn, 20636, "trca_minutes", packet_digest)
         _register(conn, 20909, "trca_minutes_attachment")
     path = tmp_path / "calendar-2026.json"
     path.write_text(json.dumps({"d": [
         _meeting("first", _link(20812, "PostMinutes"), _link(20813, "MinutesWithAttachments"),
                  _link(20909, "AdditionalDocuments"), {"Type": "AdditionalDocuments", "Format": ".mp4"}),
-        _meeting("second", _link(20777, "MinutesWithAttachments")),
+        dict(_meeting("second", _link(20636, "MinutesWithAttachments")), StartDate="2026/04/14 09:30:00"),
     ]}))
     return path, database, root
 
@@ -57,17 +61,22 @@ def _command(archive):
 def test_calendar_checks_standalone_then_packet_and_also_checks_supplementary_pdfs(archive, capsys):
     path, database, root = archive
     before = database.read_bytes()
-    assert cli.main(_command(archive)) == 0
+    files = set(root.iterdir())
+    assert cli.main(_command(archive)) == 1  # Second file has no meeting date in the opening.
     report = json.loads(capsys.readouterr().out)
     assert report["calendars"] == [{"file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                                     "meetings": 2}]
     assert report["meetings"] == 2 and report["without_minutes"] == []
     assert [(r["id"], r["type"], r["state"]) for r in report["documents"]] == [
         (20812, "PostMinutes", "verified"), (20909, "AdditionalDocuments", "verified"),
-        (20777, "MinutesWithAttachments", "verified"),
+        (20636, "MinutesWithAttachments", "verified"),
     ]
+    assert [d.get("date_check") for d in report["documents"]] == ["match", None, "undated"]
+    path.write_text(json.dumps({"d": json.loads(path.read_text())["d"][:1]}))
+    assert cli.main(_command(archive)) == 0
+    assert json.loads(capsys.readouterr().out)["verified"]
     assert database.read_bytes() == before
-    assert list(root.iterdir()) == [root / (DIGEST + ".pdf")]
+    assert set(root.iterdir()) == files
 
 
 def test_nonempty_calendars_survive_invalid_and_retired_endpoint_responses(conn, tmp_path, monkeypatch):
@@ -174,7 +183,8 @@ def test_bad_year_or_link_cannot_displace_a_good_calendar(conn, tmp_path, monkey
     assert held.read_bytes() == before
 
 
-def test_reviewed_supplementary_minutes_distinguish_same_day_from_prior_meeting(archive, capsys):
+def test_reviewed_supplementary_minutes_distinguish_same_day_from_prior_meeting(archive, capsys, monkeypatch):
+    monkeypatch.setattr(trca_calendar, "_first_page", lambda _: "Date: March 22, 2022")
     path, database, root = archive
     path = path.with_name("calendar-2022.json")
     archive = path, database, root
@@ -252,3 +262,83 @@ def test_verifier_rejects_mixed_years_mislabeled_calendars_and_bad_unselected_li
     path.write_text(json.dumps(current))
     assert cli.main(_command(archive)) == 1
     assert "verification failed" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("second", [20812, 20777])
+def test_two_meetings_cannot_share_a_minutes_id_or_file(archive, capsys, second):
+    path, database, _ = archive
+    with db.connect(database) as conn:
+        _register(conn, 20777, "trca_minutes")  # Same bytes as 20812 under a second document ID.
+    first = _meeting("first", _link(20812, "PostMinutes"))
+    other = dict(_meeting("other", _link(second, "MinutesWithAttachments")),
+                 MeetingName=first["MeetingName"] + " - Leadership Activities")
+    path.write_text(json.dumps({"d": [first, other]}))
+    assert cli.main(_command(archive)) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert not report["verified"] and report["without_minutes"] == []
+    assert [d["shared_with"] for d in report["documents"]] == [["other"], ["first"]]
+
+
+def test_calendar_date_must_match_the_meeting_opening_in_the_original_pdf(archive, capsys):
+    path, _, _ = archive
+    event = dict(_meeting("first", _link(20812, "PostMinutes")), StartDate="2026/04/14 09:30:00")
+    path.write_text(json.dumps({"d": [event]}))
+    assert cli.main(_command(archive)) == 1
+    item, = json.loads(capsys.readouterr().out)["documents"]
+    assert item["state"] == "verified"
+    assert item["minutes_date"] == "2026-06-16" and item["date_check"] == "mismatch"
+
+
+def test_approval_of_previous_minutes_does_not_date_the_current_minutes(archive, capsys):
+    path, database, _ = archive
+    with db.connect(database) as conn:
+        conn.execute("UPDATE background_pdf SET text=? WHERE url LIKE '%=20636'", ("Date: January 20, 2026",))
+    meeting = dict(_meeting("first", _link(20636, "PostMinutes")), StartDate="2026/01/20 09:30:00")
+    path.write_text(json.dumps({"d": [meeting]}))
+    assert cli.main(_command(archive)) == 1
+    item, = json.loads(capsys.readouterr().out)["documents"]
+    assert item["minutes_date"] is None and item["date_check"] == "undated"
+
+
+@pytest.mark.parametrize("field,value", [
+    ("StartDate", "2026/03/17 09:30:00"),
+    ("MeetingName", "Partners in Project Green Executive Management Committee - Leadership Activities"),
+])
+def test_compare_flags_a_changed_meeting_label_or_day_under_the_same_id(archive, capsys, field, value):
+    path, _, _ = archive
+    active = _meeting("same", _link(20812, "PostMinutes"))
+    earlier = path.with_name("before.json")
+    path.write_text(json.dumps({"d": [active]}))
+    earlier.write_text(json.dumps({"d": [{**active, field: value}]}))
+    assert cli.main([*_command(archive), "--compare", str(earlier)]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert not report["verified"]
+    change, = report["meeting_changes"]
+    assert change["meeting_id"] == "same" and change["file"] == earlier.name
+    assert change["before"] != change["after"]
+
+
+@pytest.mark.parametrize("heading,check,printed", [
+    ("A Special Meeting of the Board of Directors was held via videoconference on Friday, "
+     "November 8, 2024, pursuant to March 26, 2020 Minister of Environment directions.", "match", "2024-11-08"),
+    ("The meeting was held pursuant to November 8, 2024 directions.", "undated", None),
+    ("Executive Committee Meeting #9/24 was held on November 8. 2024 pursuant to section c.12.",
+     "match", "2024-11-08"),
+    ("Board of Directors Meeting #?/2? was held on Friday, ??, 202?. APPROVAL OF MINUTES OF November 8, 2024",
+     "placeholder", None),
+    ("Date: November 31, 2024", "invalid", None),
+    ("Current date unavailable. The previous meeting was held on November 8, 2024.", "undated", None),
+    ("Date: November 8, 2024 or November 9, 2024", "ambiguous", None),
+    (None, "unreadable", None),
+])
+def test_read_only_the_current_opening_date(archive, capsys, monkeypatch, heading, check, printed):
+    monkeypatch.setattr(trca_calendar, "_first_page", lambda _: heading)
+    path, _, _ = archive
+    meeting = dict(_meeting("first", _link(20812, "MinutesWithAttachments")),
+                   StartDate="2024/11/08 09:30:00")
+    path = path.with_name("calendar-2024.json")
+    path.write_text(json.dumps({"d": [meeting]}))
+    assert cli.main(_command((path, *archive[1:]))) == (0 if check == "match" else 1)
+    report = json.loads(capsys.readouterr().out)
+    doc, = report["documents"]
+    assert doc["minutes_date"] == printed and doc["date_check"] == check

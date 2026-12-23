@@ -1,10 +1,13 @@
 """Reconcile public eSCRIBE meeting calendars with archived minutes and supplements."""
 
+from collections import defaultdict
 from contextlib import closing
+from datetime import date
 import hashlib
 import json
 import re
 import sqlite3
+import subprocess
 
 from toronto_bids.sources import trca_board
 
@@ -54,10 +57,76 @@ def _load(path):
     return entries, dict(file=path.name, sha256=hashlib.sha256(raw).hexdigest(), meetings=len(entries))
 
 
+_MONTHS = ("January", "February", "March", "April", "May", "June",
+           "July", "August", "September", "October", "November", "December")
+_DATE = re.compile(r"\b(" + "|".join(_MONTHS) + r") (\d{1,2})(?:st|nd|rd|th)?[.,]? (\d{4})\b", re.I)
+
+
+def _first_page(path):
+    """Read just the opening of the verified file, independently of the saved transcript."""
+    try:
+        return subprocess.check_output(
+            ["pdftotext", "-layout", "-f", "1", "-l", "1", "-enc", "UTF-8", str(path), "-"],
+            stderr=subprocess.PIPE, timeout=30).decode()
+    except (OSError, subprocess.SubprocessError, UnicodeError):
+        return None
+
+
+def _minutes_date(path, expected):
+    page = _first_page(path)
+    if page is None:
+        return None, "unreadable"
+    # A later resolution often gives the date of the *previous* meeting.
+    opening = re.split(r"\b(?:(?:approval|adoption|confirmation) of|previous|prior|last meeting|pursuant to)\b",
+                       " ".join(page.split()), maxsplit=1, flags=re.I)[0]
+    if re.match(r"Date: |(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), ", opening, re.I):
+        heading = re.split(r"\b(?:present|absent|attendance|call to order)\b", opening, maxsplit=1, flags=re.I)[0]
+    else:
+        held = re.search(r"\bwas held\b", opening, re.I)
+        if not held:
+            return None, "undated"
+        # Some minutes print a full stop in place of the comma after the day.
+        heading = re.sub(r"(\d)\. (\d{4})\b", r"\1, \2", opening[held.end():]).split(". ")[0]
+    if "??" in heading or re.search(r"\b20\d\?", heading):
+        return None, "placeholder"
+    dates = list(_DATE.finditer(heading))
+    if not dates:
+        return None, "undated"
+    if len(dates) > 1:
+        return None, "ambiguous"
+    match = dates[0]
+    try:
+        printed = date(int(match[3]), _MONTHS.index(match[1].title()) + 1, int(match[2])).isoformat()
+    except ValueError:
+        return None, "invalid"
+    return printed, "match" if printed == expected else "mismatch"
+
+
+def _review_minutes(documents, folder):
+    minutes = [d for d in documents if d["type"] != "AdditionalDocuments" or d["supplementary_minutes"]]
+    by_id, by_hash = defaultdict(set), defaultdict(set)
+    for item in minutes:
+        by_id[item["id"]].add(item["meeting_id"])
+        if item["sha256"]:
+            by_hash[item["sha256"]].add(item["meeting_id"])
+    for item in minutes:
+        owners = by_id[item["id"]] | by_hash.get(item["sha256"], set())
+        item["shared_with"] = sorted(owners - {item["meeting_id"]})
+        if item["state"] == "verified":
+            path = folder / (item["sha256"] + ".pdf")
+            item["minutes_date"], item["date_check"] = _minutes_date(path, item["date"])
+
+
+def _meeting_detail(meeting):
+    return dict(meeting_id=meeting["ID"], date=trca_board.meeting_start(meeting).date().isoformat(),
+                name=meeting["MeetingName"])
+
+
 def verify(calendars, database, folder, *, compare=()):
     """Report the exact calendars and all available minutes, including packet-only meetings."""
     report = {"calendars": [], "meetings": 0, "without_minutes": [], "documents": []}
-    seen = set()
+    seen = {}
+    report["meeting_changes"] = []
     meetings = []
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
         for path in calendars:
@@ -68,9 +137,8 @@ def verify(calendars, database, folder, *, compare=()):
                 mid = meeting["ID"]
                 if mid in seen:
                     raise ValueError(f"Duplicate meeting in {path.name}")
-                seen.add(mid)
-                start = trca_board.meeting_start(meeting)
-                detail = dict(meeting_id=mid, date=start.date().isoformat(), name=meeting["MeetingName"])
+                detail = _meeting_detail(meeting)
+                seen[mid] = detail
                 standalone, packets, extras = trca_board.calendar_pdfs(meeting)
                 minutes = standalone or packets
                 has_minutes = bool(minutes)
@@ -89,9 +157,17 @@ def verify(calendars, database, folder, *, compare=()):
     for earlier in compare:
         entries, source = _load(earlier)
         trca_board.check_calendar_coverage(entries, meetings)
+        for prior in entries:
+            before = _meeting_detail(prior)
+            after = seen[prior["ID"]]
+            if before != after:
+                report["meeting_changes"].append(dict(file=source["file"], meeting_id=prior["ID"],
+                                                       before=before, after=after))
         report.setdefault("compared_with", []).append(source)
+    _review_minutes(report["documents"], folder)
     report["meetings"] = len(seen)
     report["verified"] = (bool(seen) and all(item["meetings"] for item in report["calendars"])
-                          and not report["without_minutes"]
-                          and all(doc["state"] == "verified" for doc in report["documents"]))
+                          and not report["without_minutes"] and not report["meeting_changes"]
+                          and all(doc["state"] == "verified" and not doc.get("shared_with")
+                                  and doc.get("date_check", "match") == "match" for doc in report["documents"]))
     return report
