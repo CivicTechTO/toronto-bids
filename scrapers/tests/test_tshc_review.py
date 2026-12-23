@@ -229,3 +229,18 @@ def test_strategy_package_is_required_before_admitting_the_fifth_project(conn, t
 
 def _rows_for_strategy(conn):
     return list(map(tuple, conn.execute("SELECT * FROM agency_award WHERE native_ref='RFP 25-009'")))
+
+
+@pytest.mark.parametrize("column,value", [
+    ("staff_report_url", "https://www.torontoseniorshousing.ca/evidence.pdf"),
+    ("value_confidential", 1), ("publication_date", "2026-04-28"), ("lot", "Board"),
+    ("award_amount_numeric", 100.0),
+])
+def test_do_not_exempt_a_url_key_with_conflicting_provenance(conn, tmp_path, projects, column, value):
+    url = review.PROJECTS["RFP 25-009"][0]
+    db.upsert_row(conn, AgencyAward(projects, url, "Beam Group", report_url=url, source="bonfire"), overwrite=False)
+    conn.execute(f"UPDATE agency_award SET {column}=? WHERE native_ref=?", (value, url))
+    before = conn.total_changes
+    with pytest.raises(ValueError, match="TSHC project RFP 25-009"):
+        review.import_history(conn, tmp_path)
+    assert conn.total_changes == before

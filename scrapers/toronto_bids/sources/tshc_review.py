@@ -3,6 +3,7 @@
 from functools import partial
 from pathlib import Path
 
+from toronto_bids.amount import parse_agency_amount
 from toronto_bids.linking.agency_reference import comparison_reference
 from toronto_bids.models import AgencyAward, AgencySolicitation, BackgroundPdf
 from toronto_bids.sources.reviewed import import_agency_rows, verify_pdf
@@ -122,11 +123,15 @@ def _projects(conn, buyer, folder, documents, solicitations, awards):
         # A fresh archive can be incomplete. A previously verified project must
         # retain the notice, department and every supporting package on replay.
         for table, column in (("agency_solicitation", "portal_url"), ("agency_award", "report_url")):
-            rows = conn.execute(f"SELECT native_ref,{column},source FROM {table} WHERE buyer_id=?", (buyer,))
-            for key, other, source in rows:
+            rows = conn.execute(f"SELECT * FROM {table} WHERE buyer_id=?", (buyer,))
+            for row in rows:
+                key, other = row["native_ref"], row[column]
                 # A separately captured award uses the opportunity URL as
                 # both the key and the source. It cannot stand in for a Board row.
-                if table == "agency_award" and source == "bonfire" and key == other == url:
+                if (table == "agency_award" and row["source"] == "bonfire" and key == other == url
+                        and row["value_confidential"] == 0 and row["staff_report_url"] is None
+                        and row["publication_date"] is None and row["lot"] is None
+                        and row["award_amount_numeric"] == parse_agency_amount(row["award_amount"])):
                     continue
                 same_ref = comparison_reference(_BUYER, key) == ref
                 same_proof = key == url or other in (url, proof[0][0] + f"#page={page}")
