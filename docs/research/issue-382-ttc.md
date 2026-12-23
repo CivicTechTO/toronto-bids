@@ -6,6 +6,10 @@ The [December 18 rehearsal and additional evidence](ttc-recovered-approvals.md) 
 
 The [earlier stage review](ttc-early-stages.md) links nine more legacy notices. They cover two original contracts with two priced changes, one cancellation, 20 named preliminary responses and two rounds without named applicants. It also records the seven individual station decisions and four authorities for a later testing contract. On the December 22 release copy the ten collections yield **91 historical TTC links** including 58 gated listings. The eight current TMMIS links bring the total to 99. The earlier counts below describe the review at each step. All 12 unconfirmed recommendations remain open.
 
+## Green bus orders and train doors
+
+The [December 23 review](ttc-green-buses-and-train-doors.md) separates four unpriced responses to `R32PH17912` from the bus purchases. It also verifies the change to 54 diesel buses and four supplier amounts on train door order `C31PA15794`. The train door tender number remains unconfirmed.
+
 ## Bloor-Yonge Station Capacity Enhancement
 
 The December 22 copy contains 1,021 MERX listings posted by the TTC from 2012 to 2017. Of those, 54 already had links. Another 138 carried a project number in the title. Setting aside 12 previously reviewed notices left 126 to check, covering 122 distinct project numbers and 117 purchasing codes. The search covered 6,122 TTC documents with indexed text and 432 other records mentioning the TTC. The archive also contains 51 TTC documents without searchable text. Only S85-42 supplied enough evidence for a new link to a supplier. This search leaves the remaining outcomes open.
