@@ -1473,6 +1473,26 @@ kind = "RFP"
 cached_amount = "$8,670,000 (exclusive of taxes) shared across the three recommended proponents"
 bidders = ["Dart Glass (1989) Corp.", "SQM Janitorial Services Inc.", "Uniqueco Building Restoration Inc."]
 
+# Page 5 gives the three allocated vendors across 28 submissions. Its Federated
+# total is three cents below the sum on pp. 1–2. Neither figure is a bid price.
+[[submission]]
+report = ["2025-03/public_item_8c_-_2025-16_-_vendor_award_-_grounds_daily_litter_pick_up_services.pdf", "934d80a71e0966e0a2fc321e5c299ed62b7769dbed1305d167dbbf576d079e89", 1, "RFP 24146", "2025-03-17"]
+pages = [1, 2, 3, 4, 5, 6]
+kind = "RFP"
+submissions = 28
+bidders = ["Federated Building Maintenance Company Inc.", "Universal Cleaning and Painting Ltd.", "Lomco Limited"]
+cached_amounts = ["$3,129,937.62", "$4,012,198.16", "$412,200.00"]
+
+# Use the title and recommendation for RFP 24073. Page 3 transposes digits
+# in the reference. Its three allocation names identify the evaluated firms.
+[[submission]]
+report = ["2024-10/item_7d_-_2024-93_-_vendor_award_-_preventive_maintenance_and_demand_repairs_for_life_safety_generators_rfp_24073_r.pdf", "b2a0d3923b64fdd482fa70f3d36138ed1123fa6f693a7b0777efdd2aee093de8", 1, "RFP 24073", "2024-11-04"]
+pages = [1, 2, 3, 4]
+kind = "RFP"
+submissions = 3
+bidders = ["Genworx Power System Inc.", "Megawatt Power Solutions Inc.", "Simson Maxwell Ltd."]
+cached_amounts = ["$2,168,701.00", "$2,797,633.99", "$1,146,700.00"]
+
 # The observed amounts and titles identify every change in the original cache.
 # The report gives the file, hash, raw reference, cached date and solicitation type.
 # Previous approvals give the physical page, known day, value, scope and any

@@ -8,6 +8,8 @@ A third review added 55 unpriced bids on 37 existing calls. The [PAC tables and 
 
 The [December 22 purchase review](issue-377-housing-history.md) then recovered earlier commitments, reconciled deferred recommendations and preserved five group prices for each of four fire services bidders. It brings the same Board corpus to 593 solicitations, 584 bid rows and 1,013 award rows.
 
+The [litter pickup and generator review](issue-377-housing.md#named-submissions-in-individual-reports) adds six unpriced submissions on two of those calls. The Board total reaches 590 bid rows. All 1,013 award rows remain unchanged.
+
 ## One limit for the water program
 
 The [March 18, 2024 committee vote, pp. 3–4](https://torontohousing.ca/sites/default/files/2024-05/item_4_-_1_public_bifac_minutes_-_march_18_2024_final.pdf#page=3) sent RFP 23154 to the Board. The [April 22 vote, item 7D, pp. 7–8](https://torontohousing.ca/sites/default/files/2024-06/item_4_-_public_board_minutes_-_april_22_2024_v1_16_jun_2024_1554.pdf#page=7) approved up to $40 million over five years for 16,000 TCHC and TSHC units. The discussion expressly describes a program limit with no guaranteed volume. The [staff report, pp. 1–3](https://torontohousing.ca/sites/default/files/2024-04/item_7d_-_2024-23_-_vendor_award_program_roster_for_the_water_efficiency_retrofits_program_at_tchc_and_tshc_r.pdf#page=1) names Greenline Renovations Plus Ltd., Joe Pace and Sons Contracting Inc., Solid General Contractors Inc. and Summit Building Solutions. The top four of eight proponents received roster offers.
