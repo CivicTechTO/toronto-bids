@@ -45,10 +45,7 @@ def test_separate_norr_agreement_and_amendment_from_ellisdon_work(conn):
     buyer = seed_buyers(conn)["exhibition-place"]
     norr = "NORR Architects & Engineers Limited"
     first = _cache(conn, 131392, _contract(None, norr, "$285,450.00"))
-    url = _cache(conn, 139154,
-                 _contract("EXP-19-085-98514", "EllisDon Civil Limited", "$4,365,534.00",
-                           [("EllisDon Civil Limited", "$4,365,534")]),
-                 _contract("unknown", norr, "$161,150.00"))
+    url = _cache(conn, 139154, *_walkway())
     db.upsert_row(conn, AgencySolicitation(buyer, url + "#2", source="ep_board"), overwrite=False)
     db.upsert_row(conn, AgencySolicitation(buyer, "EXP-19-085-98514", posted_date="2019-08-21", source="ep_board"),
                   overwrite=False)
@@ -643,3 +640,40 @@ def test_rejects_incompatible_tender_counts_or_dates_before_assigning_a_stage(co
     with pytest.raises(RuntimeError, match="2019.EP7.5"):
         backfill_from_extraction(conn, "ep")
     assert not _rows(conn, "SELECT * FROM agency_bid")
+
+
+@pytest.mark.parametrize("damage", [
+    lambda c: c.pop(1),
+    lambda c: c.append(_contract("OTHER", "Other supplier", "$1")),
+    lambda c: c[1].update(reference="EXP-19-085-98515"),
+    lambda c: c[1]["awards"][0].update(amount_raw="$0"),
+    lambda c: c[1]["awards"][0].update(supplier_name="Other"),
+    lambda c: c[1].update(bids=c[0]["bids"]),
+    lambda c: c[1]["awards"][0].update(value_confidential=True),
+    lambda c: c[1].update(title="Unrelated design contract"),
+    lambda c: c[0].pop("stage"),
+    lambda c: c[0].pop("invited_to_tender"),
+    lambda c: c[0].pop("declared_compliant"),
+    lambda c: c[0].pop("declared_submissions"),
+    lambda c: c[0].update(prequalified=["Other"]),
+    lambda c: c[0]["awards"][0].update(value_confidential=True),
+    lambda c: c[0]["bids"][0].pop("status"),
+    lambda c: c[0]["bids"][0].update(amount_basis="including_HST"),
+])
+def test_partial_or_contradictory_walkway_response_protects_both_contracts(conn, damage):
+    seed_buyers(conn)
+    contracts = _walkway()
+    _cache(conn, 139154, *contracts)
+    backfill_from_extraction(conn, "ep")
+
+    def facts():
+        return [_rows(conn, f"SELECT * FROM {table} ORDER BY id")
+                for table in ("agency_bid", "agency_award", "agency_solicitation")]
+
+    prior = facts()
+    assert len(prior[1]) == 2
+    damage(contracts)
+    conn.execute("UPDATE extraction_cache SET result_json=?", (json.dumps({"contracts": contracts}),))
+    with pytest.raises(RuntimeError, match="2019.EP7.5"):
+        backfill_from_extraction(conn, "ep")
+    assert facts() == prior

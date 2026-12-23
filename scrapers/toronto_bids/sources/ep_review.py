@@ -178,26 +178,37 @@ def _review_decision(doc, contracts, available):
 def _walkway(contracts):
     # Page 6 reports two applications and one pass. Only the firm invited
     # to tender is named. Its October price belongs to the later stage.
-    ref = _TENDERS[139154]
+    if len(contracts) != 2:
+        raise RuntimeError("Expected tender and consultancy amendment for 2019.EP7.5")
+    tender, amendment = contracts
     name = "EllisDon Civil Limited"
-    matches = [c for c in contracts if normalize_agency_reference(_BUYER, c.get("reference")) == ref]
-    if len(matches) != 1:
-        raise RuntimeError("Missing or ambiguous Exhibition Place tender for 2019.EP7.5")
-    tender = matches[0]
+    # Check both entries before modifying either. A partial extraction would
+    # otherwise retire the separate NORR amendment during the same rebuild.
     expected = {
-        "stage": "prequalification_then_tender", "invited_to_tender": [name],
-        "declared_submissions": 2, "declared_compliant": 1, "closed_date": "2019-10-15",
+        "reference": _TENDERS[139154], "solicitation_type": "RFT",
+        "title": "Construction of the Beanfield Centre Elevated Pedestrian Walkway connecting Beanfield Centre and Hotel X",
+        "stage": "prequalification_then_tender", "prequalified": [], "invited_to_tender": [name],
+        "documents_taken": 7, "declared_submissions": 2, "declared_compliant": 1, "closed_date": "2019-10-15",
+        "bids": [dict(supplier_name=name, amount_raw="$4,365,534", amount_basis="net_of_taxes",
+                      status="compliant", rank=1)],
+        "awards": [dict(supplier_name=name, amount_raw="$4,365,534.00", amount_basis="net_of_taxes",
+                        value_confidential=False, contingency_raw=None)],
     }
-    if (any(tender[key] != value for key, value in expected.items() if key in tender)
-            or tender.get("posted_date") not in (None, "2019-08-21", "2019-09-16")):
-        raise RuntimeError("Reviewed Exhibition Place stages changed for 2019.EP7.5")
-    bids = tender.get("bids", [])
-    awards = tender.get("awards", [])
-    if (len(bids) != 1 or bids[0].get("supplier_name") != name or bids[0].get("amount_raw") != "$4,365,534"
-            or bids[0].get("status") not in (None, "compliant")
-            or len(awards) != 1 or awards[0].get("supplier_name") != name
-            or awards[0].get("amount_raw") != "$4,365,534.00"):
+    if (any(tender.get(key) != value for key, value in expected.items())
+            or tender.get("posted_date") not in ("2019-08-21", "2019-09-16")):
         raise RuntimeError("Reviewed Exhibition Place tender changed for 2019.EP7.5")
+    consultancy = {
+        "reference": "unknown", "solicitation_type": "unknown", "stage": "single_stage",
+        "title": ("Additional consultancy services for construction administration, project management "
+                  "and construction of the Pedestrian Walkway Connection"),
+        "prequalified": [], "invited_to_tender": [], "bids": [],
+        "declared_submissions": None, "declared_compliant": None, "posted_date": None, "closed_date": None,
+        "awards": [dict(supplier_name="NORR Architects & Engineers Limited", amount_raw="$161,150.00",
+                        amount_basis="unknown", value_confidential=False, contingency_raw=None)],
+    }
+    if any(amendment.get(key) != value for key, value in consultancy.items()):
+        raise RuntimeError("Reviewed Exhibition Place amendment changed for 2019.EP7.5")
+    bids = tender["bids"]
     tender["posted_date"] = "2019-09-16"  # August 21 was prequalification.
     bids.append({
         "supplier_name": name, "amount_raw": None, "status": "not_stated",
