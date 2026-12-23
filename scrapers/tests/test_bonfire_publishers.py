@@ -52,12 +52,19 @@ def _profiles():
 def test_replay_retains_both_government_relations_versions_without_inventing_awards(archive, capsys):
     args = ["import-reviewed", "bonfire-files"]
     assert cli.main(args) == 0
-    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 51}
+    from toronto_bids.sources.bonfire_publishers import FILES
+
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": len(FILES)}
     profiles = _profiles()
-    assert {k: len(p["bonfire_documents"]) for k, p in profiles.items()} == {
-        "the-atmospheric-fund": 20, "toronto-community-housing": 19,
-        "toronto-public-library": 8, "exhibition-place": 3, "waterfront-toronto": 1,
-    }
+    # Verify each attachment under its own buyer and opportunity. A total
+    # alone can hide a missing file paired with a misassigned one.
+    assert sorted(
+        (buyer, doc["portal_url"], doc["source_url"], doc["kind"], doc["sha256"])
+        for buyer, profile in profiles.items() for doc in profile["bonfire_documents"]
+    ) == sorted(
+        (entry["buyer"], entry["opportunity"], entry["source_url"], entry["kind"], entry["sha256"])
+        for entry in FILES
+    )
     quay, = profiles["waterfront-toronto"]["bonfire_documents"]
     assert quay["kind"] == "solicitation" and quay["portal_url"].endswith("/39388")
     assert "%2B%20Addenda%201-8" in quay["filename"]
@@ -479,6 +486,7 @@ def test_library_calls_bind_to_the_application_link_and_preserve_both_deadlines(
     assert cli.main(["import-reviewed", "bonfire-files"]) == 0
     library = _profiles()["toronto-public-library"]
     documents = library["bonfire_documents"]
+    assert len(documents) == 8
     calls = [r for r in documents if r["kind"] == "solicitation"]
     assert len(calls) == len({r["sha256"] for r in calls}) == 6
     assert all(r["source_url"].startswith("https://cdn-web-main.bibliocms.com/") for r in calls)
