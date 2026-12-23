@@ -22,7 +22,7 @@ _SUPPLEMENTARY_MINUTES = {
 }
 
 
-def _document(conn, folder, number):
+def _document(conn, folder, number, *, index_only=False):
     url = trca_board._absolute(f"FileStream.ashx?DocumentId={number}")
     rows = conn.execute("""
         SELECT kind,sha256,http_status,text
@@ -37,6 +37,8 @@ def _document(conn, folder, number):
         return "unavailable", None
     if not digest or not re.fullmatch("[0-9a-f]{64}", digest):
         return "invalid_digest", None
+    if index_only:
+        return "indexed", digest
     path = folder / (digest + ".pdf")
     if not path.is_file() or path.is_symlink():
         return "missing_file", digest
@@ -77,33 +79,37 @@ def _minutes_date(path, expected):
     if page is None:
         return None, "unreadable"
     # A later resolution often gives the date of the *previous* meeting.
-    opening = re.split(r"\b(?:(?:approval|adoption|confirmation) of|previous|prior|last meeting|pursuant to)\b",
-                       " ".join(page.split()), maxsplit=1, flags=re.I)[0]
+    opening = re.split(r"\b(?:(?:approval|adoption|confirmation) of|minutes of|previous|prior|"
+                       r"last meeting|pursuant to)\b", " ".join(page.split()), maxsplit=1, flags=re.I)[0]
+    headings = []
     if re.match(r"Date: |(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), ", opening, re.I):
-        heading = re.split(r"\b(?:present|absent|attendance|call to order)\b", opening, maxsplit=1, flags=re.I)[0]
-    else:
-        held = re.search(r"\bwas held\b", opening, re.I)
-        if not held:
-            return None, "undated"
+        headings.append(re.split(r"\b(?:present|absent|attendance|call to order)\b",
+                                 opening, maxsplit=1, flags=re.I)[0])
+    held = re.search(r"\bwas held\b", opening, re.I)
+    if held:
         # Some minutes print a full stop in place of the comma after the day.
-        heading = re.sub(r"(\d)\. (\d{4})\b", r"\1, \2", opening[held.end():]).split(". ")[0]
-    if "??" in heading or re.search(r"\b20\d\?", heading):
-        return None, "placeholder"
-    dates = list(_DATE.finditer(heading))
+        sentence = re.sub(r"(\d)\. (\d{4})\b", r"\1, \2", opening[held.end():])
+        headings.append(sentence.split(". ")[0])
+    dates = set()
+    for heading in headings:
+        if "??" in heading or re.search(r"\b20\d\?", heading):
+            return None, "placeholder"
+        for month, day, year in _DATE.findall(heading):
+            try:
+                dates.add(date(int(year), _MONTHS.index(month.title()) + 1, int(day)).isoformat())
+            except ValueError:
+                return None, "invalid"
     if not dates:
         return None, "undated"
     if len(dates) > 1:
         return None, "ambiguous"
-    match = dates[0]
-    try:
-        printed = date(int(match[3]), _MONTHS.index(match[1].title()) + 1, int(match[2])).isoformat()
-    except ValueError:
-        return None, "invalid"
+    printed, = dates
     return printed, "match" if printed == expected else "mismatch"
 
 
-def _review_minutes(documents, folder):
+def _review_minutes(documents, other_packets, folder):
     minutes = [d for d in documents if d["type"] != "AdditionalDocuments" or d["supplementary_minutes"]]
+    minutes.extend(other_packets)
     by_id, by_hash = defaultdict(set), defaultdict(set)
     for item in minutes:
         by_id[item["id"]].add(item["meeting_id"])
@@ -112,7 +118,7 @@ def _review_minutes(documents, folder):
     for item in minutes:
         owners = by_id[item["id"]] | by_hash.get(item["sha256"], set())
         item["shared_with"] = sorted(owners - {item["meeting_id"]})
-        if item["state"] == "verified":
+        if item.get("state") == "verified":
             path = folder / (item["sha256"] + ".pdf")
             item["minutes_date"], item["date_check"] = _minutes_date(path, item["date"])
 
@@ -127,6 +133,7 @@ def verify(calendars, database, folder, *, compare=()):
     report = {"calendars": [], "meetings": 0, "without_minutes": [], "documents": []}
     seen = {}
     report["meeting_changes"] = []
+    other_packets = []
     meetings = []
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
         for path in calendars:
@@ -145,6 +152,10 @@ def verify(calendars, database, folder, *, compare=()):
                 for link in standalone + packets + extras:
                     number = trca_board._trca_document_id(trca_board._absolute(link["Url"]))
                     if link in packets and standalone:
+                        # The short minutes take precedence for file checks. A
+                        # separate meeting still cannot claim this packet.
+                        _, digest = _document(conn, folder, number, index_only=True)
+                        other_packets.append(dict(detail, id=number, sha256=digest))
                         continue
                     supplementary = (link["Type"] == "AdditionalDocuments" and _SUPPLEMENTARY_MINUTES.get(number)
                                      == (mid, detail["date"], detail["name"], link.get("Title")))
@@ -164,10 +175,11 @@ def verify(calendars, database, folder, *, compare=()):
                 report["meeting_changes"].append(dict(file=source["file"], meeting_id=prior["ID"],
                                                        before=before, after=after))
         report.setdefault("compared_with", []).append(source)
-    _review_minutes(report["documents"], folder)
+    _review_minutes(report["documents"], other_packets, folder)
+    report["shared_packets"] = [p for p in other_packets if p["shared_with"]]
     report["meetings"] = len(seen)
     report["verified"] = (bool(seen) and all(item["meetings"] for item in report["calendars"])
-                          and not report["without_minutes"] and not report["meeting_changes"]
+                          and not report["without_minutes"] and not report["meeting_changes"] and not report["shared_packets"]
                           and all(doc["state"] == "verified" and not doc.get("shared_with")
                                   and doc.get("date_check", "match") == "match" for doc in report["documents"]))
     return report

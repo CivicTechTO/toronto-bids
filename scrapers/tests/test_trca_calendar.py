@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,7 @@ from toronto_bids.store import db
 PDF = (Path(__file__).parent / "fixtures/agencies/trca_20812.pdf").read_bytes()
 DIGEST = hashlib.sha256(PDF).hexdigest()
 BASE = "https://pub-trca.escribemeetings.com/"
+needs_poppler = pytest.mark.skipif(shutil.which("pdftotext") is None, reason="requires pdftotext")
 
 
 def _link(doc, kind):
@@ -58,6 +60,7 @@ def _command(archive):
     return ["verify-trca-calendar", str(path), "--database", str(database), "--reports-dir", str(root)]
 
 
+@needs_poppler
 def test_calendar_checks_standalone_then_packet_and_also_checks_supplementary_pdfs(archive, capsys):
     path, database, root = archive
     before = database.read_bytes()
@@ -279,6 +282,7 @@ def test_two_meetings_cannot_share_a_minutes_id_or_file(archive, capsys, second)
     assert [d["shared_with"] for d in report["documents"]] == [["other"], ["first"]]
 
 
+@needs_poppler
 def test_calendar_date_must_match_the_meeting_opening_in_the_original_pdf(archive, capsys):
     path, _, _ = archive
     event = dict(_meeting("first", _link(20812, "PostMinutes")), StartDate="2026/04/14 09:30:00")
@@ -289,6 +293,7 @@ def test_calendar_date_must_match_the_meeting_opening_in_the_original_pdf(archiv
     assert item["minutes_date"] == "2026-06-16" and item["date_check"] == "mismatch"
 
 
+@needs_poppler
 def test_approval_of_previous_minutes_does_not_date_the_current_minutes(archive, capsys):
     path, database, _ = archive
     with db.connect(database) as conn:
@@ -329,6 +334,11 @@ def test_compare_flags_a_changed_meeting_label_or_day_under_the_same_id(archive,
     ("Date: November 31, 2024", "invalid", None),
     ("Current date unavailable. The previous meeting was held on November 8, 2024.", "undated", None),
     ("Date: November 8, 2024 or November 9, 2024", "ambiguous", None),
+    ("Date: November 8, 2024 PRESENT 1. CALL TO ORDER Board Meeting was held on November 9, 2024.",
+     "ambiguous", None),
+    ("Date: November 8, 2024 PRESENT 1. CALL TO ORDER Board Meeting was held on November 8, 2024.",
+     "match", "2024-11-08"),
+    ("THAT the minutes of meeting #5/24, which was held on November 8, 2024, be approved.", "undated", None),
     (None, "unreadable", None),
 ])
 def test_read_only_the_current_opening_date(archive, capsys, monkeypatch, heading, check, printed):
@@ -342,3 +352,26 @@ def test_read_only_the_current_opening_date(archive, capsys, monkeypatch, headin
     report = json.loads(capsys.readouterr().out)
     doc, = report["documents"]
     assert doc["minutes_date"] == printed and doc["date_check"] == check
+
+
+@pytest.mark.parametrize("alias", [False, True])
+def test_regular_packet_cannot_also_satisfy_a_same_day_hearing(archive, monkeypatch, capsys, alias):
+    path, database, _ = archive
+    with db.connect(database) as conn:
+        if alias:
+            conn.execute("INSERT INTO background_pdf (url,kind,sha256,text) "
+                         "SELECT ?,kind,sha256,text FROM background_pdf WHERE url LIKE '%=20636'",
+                         (BASE + "filestream.ashx?DocumentId=20777",))
+    monkeypatch.setattr(trca_calendar, "_first_page", lambda _: "Date: June 16, 2026")
+    first = _meeting("regular", _link(20812, "PostMinutes"), _link(20636, "MinutesWithAttachments"))
+    hearing = dict(_meeting("hearing"), MeetingName="HEARING - EXECUTIVE COMMITTEE")
+    earlier = path.with_name("before.json")
+    earlier.write_text(json.dumps({"d": [first, hearing]}))
+    hearing["MeetingDocumentLink"] = [_link(20777 if alias else 20636, "MinutesWithAttachments")]
+    path.write_text(json.dumps({"d": [first, hearing]}))
+    assert cli.main([*_command(archive), "--compare", str(earlier)]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert len(report["documents"]) == 2
+    assert report["documents"][1]["shared_with"] == ["regular"]
+    packet, = report["shared_packets"]
+    assert packet["id"] == 20636 and packet["shared_with"] == ["hearing"]

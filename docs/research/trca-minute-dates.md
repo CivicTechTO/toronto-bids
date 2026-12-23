@@ -4,7 +4,7 @@ The December 22 review for [#318](https://github.com/CivicTechTO/toronto-bids/is
 
 ## Check the date printed in the original PDF
 
-Follow the [calendar replay instructions](agency-transition-2026-12-22.md#replaying-saved-calendars) with Poppler installed. The verifier reads the first PDF page with `pdftotext`. It looks for a dated heading or the sentence recording when the meeting took place. A resolution approving a previous meeting cannot date the current one. An attachment has no date check unless it is one of the two reviewed minutes links.
+Follow the [calendar replay instructions](agency-transition-2026-12-22.md#replaying-saved-calendars) with Poppler installed. The verifier reads the first PDF page with `pdftotext`. It checks the heading date and the sentence recording when the meeting took place. If both give dates, they must agree. A resolution approving a previous meeting cannot date the current one. An attachment has no date check unless it is one of the two reviewed minutes links.
 
 | Calendar and document | Corroboration |
 | --- | --- |
@@ -13,7 +13,7 @@ Follow the [calendar replay instructions](agency-transition-2026-12-22.md#replay
 | September 24, 2025 · Regional Watershed Alliance · [19418, p. 1](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=19418#page=1) | The opening says September 26. [R14/25, p. 2](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=20011#page=2) gives September 24, matching the calendar. Keep both dates visible. |
 | April 14, 2026 · Partners in Project Green · [20636, p. 1](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=20636#page=1) | The first dated vote concerns January 20. The [HTML minutes](https://pub-trca.escribemeetings.com/Meeting.aspx?Id=941520ba-b029-43bd-a849-2d478db3b0bc&Agenda=PostMinutes&lang=English) and [PPG 12/26, p. 2](https://pub-trca.escribemeetings.com/FileStream.ashx?DocumentId=20812#page=2) confirm April 14. |
 
-The file `state` covers the archived bytes and transcript. For minutes, compare `minutes_date` with the calendar `date`. The check fails if the opening is unreadable, lacks a valid date, gives conflicting dates or disagrees with the calendar. Review `shared_with` for other meetings claiming the same document ID or digest. With `--compare`, `meeting_changes` flags an existing ID whose name or calendar day changed. A rescheduled or renamed meeting needs review.
+The file `state` covers the archived bytes and transcript. For minutes, compare `minutes_date` with the calendar `date`. The check fails if the opening is unreadable, lacks a valid date, gives conflicting dates or disagrees with the calendar. Review `shared_with` for other meetings claiming the same document ID or digest. The check also covers 104 packet links set aside because shorter minutes exist. `shared_packets` lists conflicts among those links. Set-aside packets do not need to be downloaded. The check uses their document IDs and any indexed PDF hashes. With `--compare`, `meeting_changes` flags an existing ID whose name or calendar day changed. A rescheduled or renamed meeting needs review.
 
 | Calendar check | December 22 release | After the nine reviewed packet imports |
 | --- | ---: | ---: |
