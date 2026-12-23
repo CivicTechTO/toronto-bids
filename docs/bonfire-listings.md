@@ -84,7 +84,7 @@ The [Library review](research/issue-381-library.md#december-22-bonfire-follow-up
 
 ### December 22, 2026 replay before the additional Board review
 
-The figures below describe the first 499 report links and 148 decision links. The [additional Board review](research/bonfire-linked-reports.md) adds 90 report links and 85 decision links on 108 of the same notices. It explains how to read the conflicting Library reports and reproduce the larger import.
+The figures below describe the first 499 report links and 148 decision links. The [additional Board review](research/bonfire-linked-reports.md) adds 90 report links and 109 decision links on 113 of the same notices. It explains how to read the conflicting Library reports and reproduce the larger import.
 
 On a copy of the [public release](https://github.com/CivicTechTO/toronto-bids-data/releases/tag/latest), the first two imports preserved 217 PDFs with 541 associations. Adding the third brought the total to 326 PDFs (240,271,816 bytes) with 689 associations. Running all three again inserted zero rows. The two Housing reports for RFP 22278 concern the same notice and retain distinct hashes. The combined Quayside PDF counts once.
 

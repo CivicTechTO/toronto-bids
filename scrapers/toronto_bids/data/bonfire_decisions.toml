@@ -1782,3 +1782,189 @@ citation = "BIFAC:2026-84, p. 5. Recommendation to replace residential heating, 
 opportunity = "https://torontohousing.bonfirehub.ca/opportunities/104890"
 report_sha256 = "532234d8754b05edf447bccf944038dff1750cfe36afb658338adb9fa391e330"
 citation = "BIFAC:2026-85, pp. 6–7. Recommendation for preventive maintenance and repairs, separate from the 26039 replacement contract. Subsequent approval on 2026-10-15 under TCHC:2026-51."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_2c_-_public_bifac_minutes_-_may_18_2021_final_a.pdf"
+sha256 = "5af4c82faa23f6a9bddbf520f41935d9344a30dd732fe5489e0549b715f51da8"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37654"
+report_sha256 = "0ab0586c8d4b8e786a275f02c13ded84a514eec3064d9cdfd8c7856f731ed362"
+citation = "BIFAC:2021-49, 2021-05-18, item 8C, pp. 12–13. East Group under RFP 20314. BIFAC recommended CARE and printed a malformed annual rate. The June 15 Board vote follows."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_2c_-_public_boad_of_directors_minutes_june_15_2021_final_a.pdf"
+sha256 = "df737f36744591a1cefc5a076702f8506e97467f9bedc4ce6498eddba0d42c7b"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37654"
+report_sha256 = "0ab0586c8d4b8e786a275f02c13ded84a514eec3064d9cdfd8c7856f731ed362"
+citation = "TCHC:2021-31, 2021-06-15, item 2F, p. 7. Board approval for CARE under RFP 20314, East Group only. Keep the West extensions separate."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_2c_-_public_bifac_minutes_-_june_23_2021_final_a.pdf"
+sha256 = "1a7619d48a0ca54dd3dc3c4f6d7395f3b0cee09bc4627d74ebae58ca0c832b7a"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38404"
+report_sha256 = "d4b2fc5fc6fe90d72e66440abba44d4da7040735d151bdff50461946e33c5cf8"
+citation = "BIFAC:2021-57, 2021-06-23, item 6C, pp. 7–8. BIFAC approved Humberview for the former OUW under RFP 21006. The motion prints both 3 years and 7 months and 19 months."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38776"
+report_sha256 = "69ff5ca608a13ec08406e05ba317077605e3d745f73da5882b9e705e84b6c064"
+citation = "BIFAC:2021-59, 2021-06-23, item 7A, pp. 9–10. BIFAC forwarded the move-out unit turnover recommendation under RFP 21008. The July Board record has conflicting report numbers."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38832"
+report_sha256 = "c81de74e1876b0ef92b2c40c0ffdbd50a2764c98a432138e4c42793030b8846d"
+citation = "BIFAC:2021-60, 2021-06-23, item 7B, pp. 10–11. BIFAC recommended the demand general repairs program under RFP 21032. Board approval followed on July 22."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/38833"
+report_sha256 = "11623651819d810b9a2e5948484e8b3bd743fd1204db113201ae09045429eade"
+citation = "BIFAC:2021-61, 2021-06-23, item 7C, pp. 12–13. BIFAC forwarded the Coinamatic recommendation for RFP 21010. Board approval followed on July 22."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_4_-_public_bifac_minutes_-_july_27_2022_final_a.pdf"
+sha256 = "68d0530fd31c5d58e8092c71226e25916434b4dc57b4d0f5d074449d7fb24acc"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/49878"
+report_sha256 = "381f153ef5dfb96d25814e14a7b42cf2b62cbcdfa16619e4d2e66d9b95d2606b"
+citation = "BIFAC:2022-99, 2022-07-27, item 7A, pp. 6–7. Four suppliers recommended for demand electrical maintenance under RFP 22023, VAC 22362. Board approval followed on July 28."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/51091"
+report_sha256 = "fe978fe2cc7ffc5109625448b41bf8fdd40374574a5e728d3ae30b5b6db9f1bf"
+citation = "BIFAC:2022-101, 2022-07-27, item 7B, pp. 7–8. BIFAC recommended Midsteel for fan coils and PTAC units under RFP 22007, VAC 22305. Board approval followed on July 28."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/27841"
+report_sha256 = "8aceb934fa46474c28defd58762c134711741d5db6e2fdd59ff175e07a2985a4"
+citation = "BIFAC:2022-113, 2022-07-27, item 7I, p. 13. BIFAC approved a $107,830 change for Brown and Storey under RFP 19439, VAC 22358. The June change concerned Architecture Counsel."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2023-10/item_4_-_public_bifac_minutes_-_january_27_2023_final_a.pdf"
+sha256 = "bd795f4dbe6b1df9221279680a2bf65c5eb718d86a6d35aada0f66e187d62592"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/52333"
+report_sha256 = "3304ac172e3083a014fce2bd00fde35c8b1040e3d28a8f5476ae3546b9c40fc6"
+citation = "BIFAC:2023-16, 2023-01-27, item 8D, pp. 8–9. BIFAC recommended Trinity for 2195 Jane, RFP 22114-PP, VAC 22562. The same solicitation includes 855 Roselawn."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2024-03/item_4_-_public_bifac_minutes_-_february_9_2024_2.pdf"
+sha256 = "8da0b1d8ce7d0b914168f1e899795acbe6dc7485adc049a158ef750f8e1ea830"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/71693"
+report_sha256 = "ad8e8e14ac2ac6ac316ee672b754673a1614656b7e4a778fbc97c81890676a9b"
+citation = "BIFAC:2024-13, 2024-02-09, item 10, pp. 12–13. BIFAC recommended eight vendors under RFP 23091. The staff report prints January 25. Board report TCHC:2024-10 p. 2 confirms the February 9 meeting."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2024-09/item_4_-_public_bifac_minutes_-_july_17_2024_2024-07-17.pdf"
+sha256 = "2c24ce0404f66a9c4e5da0a77c4a96f3d636e065cd0269c3eb210c13fd9a12bc"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/76955"
+report_sha256 = "eb578aa660b485af55010dc6b2752a245af6db0249f069fbf7e5040d1b869a08"
+citation = "BIFAC:2024-62, 2024-07-17, item 8C, pp. 16–18. BIFAC recommended a six-vendor roster under RFP 24029. The components exceed the ceiling by one cent. Board approval remains unverified."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2024-10/item_4_-_public_board_of_directors_meeting_minutes_of_july_30_2024_r.pdf"
+sha256 = "9d2d08d565057de5c5ce842b12bf72f49c671c7af9c94ca3b7e3e6d0074c600b"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/76955"
+report_sha256 = "eb578aa660b485af55010dc6b2752a245af6db0249f069fbf7e5040d1b869a08"
+citation = "TCHC:2024-49, 2024-07-30, item 10B, p. 8. The Board received the pest management report for information. The request for approval of RFP 24029 remains unresolved."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2025-04/item_4_-_public_board_minutes_-_february_13_2025_v2.pdf"
+sha256 = "c7abc731cf63a5aaa2f43bd2f12da75f5359179f8e7608907a00e720399ae025"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/83974"
+report_sha256 = "7e9eaca4bbb2eb242a8c660395649409189eb497c90b8959263a519397e32704"
+citation = "TCHC:2025-11, 2025-02-13, item 15B, pp. 14–16. The Board approved seven proponents under RFP 24116 for annual grounds maintenance and snow clearing. Group 2 has a malformed component."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2025-05/item_4_-_bifac_public_meeting_minutes_of_march_17_2025.pdf"
+sha256 = "434ecc589b6dc0244fd228306812a8bbb1472c5dc9d7e275a3496e3492752182"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/86122"
+report_sha256 = "934d80a71e0966e0a2fc321e5c299ed62b7769dbed1305d167dbbf576d079e89"
+citation = "BIFAC:2025-16, 2025-03-17, item 8C, pp. 6–9. Daily litter pickup under RFP 24146. BIFAC approved Federated for groups 1–2, Universal for 3–8 and Lomco for 10. No allocation for group 9 appears."
+
+[[documents]]
+collection = "tchc_votes"
+url = "https://torontohousing.ca/sites/default/files/2026-01/item_4_-_public_bifac_meeting_minutes_-_november_20_2025.pdf"
+sha256 = "187fd8857be0bcb41025735cf6e1e23904acba1352652d0cf9ef8e3061879178"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/95505"
+report_sha256 = "a835608a48fe86df59a9d01845261ce59d4d04874434a9214359c17e743d2b81"
+citation = "BIFAC:2025-94, 2025-11-20, item 7C, p. 8. BIFAC recommended a four-vendor interiors roster under RFVQ 25190. The heading prints November 10, while the meeting text and issuer page give November 20."
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/81055"
+report_sha256 = "5fdcc86a5feb00dccaeccad5eae4f5375bba19670cb37c3e59bf200c7d62336a"
+citation = "BIFAC:2025-95, 2025-11-20, item 7D, pp. 8–9. BIFAC recommended Canadian Turner for 300 Dufferin under RFPQ 24022. The limit is confidential. The meeting text confirms November 20 despite the header."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_2f_-_attachment_1_-_appliance_program_primary_and_backup_vendors_by_regions_final_05_17_21_a.pdf"
+sha256 = "7e75026a29b08fcfc87cfa36d11d2888e9413d0d82e690a1be4a8ce9ddc2c2a2"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/37654"
+report_sha256 = "0ab0586c8d4b8e786a275f02c13ded84a514eec3064d9cdfd8c7856f731ed362"
+citation = "TCHC:2021-31, 2021-06-15, item 2F, Attachment 1, p. 1. Primary and backup appliance vendors by region under RFP 20314. The schedule includes West arrangements."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_8d_-attachment_2_-_ca_kitchen_sanitary_drain_treatment_and_cleaning_program_briefing_note_re_cost_estimates_a.pdf"
+sha256 = "cc77a50c78f23cc9e9a4e76b87bfd6da1c0486570611b3d30b98347d5df3af1c"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/48209"
+report_sha256 = "b190ee6c867780bed58cb76c343e792b98269caeb668780b4576c0882a738620"
+citation = "TCHC:2022-33, 2022-06-28, item 8D, Attachment 2, p. 1. Briefing on cost estimates for RFP 21312. Historical plumbing costs exclude restoration."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_7a_-_va_multiple_vendors_demand_electrical_maintenance_services_a.pdf"
+sha256 = "160d27b543c83d0392e066ed1e65b5a1a54de4245bb991ddb6e6644898c77698"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/49878"
+report_sha256 = "381f153ef5dfb96d25814e14a7b42cf2b62cbcdfa16619e4d2e66d9b95d2606b"
+citation = "BIFAC:2022-99, 2022-07-27, item 7A, pp. 1, 3. Demand electrical maintenance under RFP 22023, VAC 22362. The July 28 Board report is separate."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_7b_-_ca_midsteel_mechanical_ptac_and_fan_coils_a.pdf"
+sha256 = "fd3ad88d5649bca4b03526b9d4c2ab580a0b07703d2adf4b3e4b41556d4a7021"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/51091"
+report_sha256 = "fe978fe2cc7ffc5109625448b41bf8fdd40374574a5e728d3ae30b5b6db9f1bf"
+citation = "BIFAC:2022-101, 2022-07-27, item 7B, pp. 1, 3. Midsteel recommendation for RFP 22007, VAC 22305. The July 28 Board report is separate."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2023-11/item_7i_-_co_for_additional_consultant_fees_for_tenant_service_hubs_a.pdf"
+sha256 = "e028dcea5e24067fcc9449a8e48db97cb15983e3587ef887368b7e4555f85cfd"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/27841"
+report_sha256 = "8aceb934fa46474c28defd58762c134711741d5db6e2fdd59ff175e07a2985a4"
+citation = "BIFAC:2022-113, 2022-07-27, item 7I, pp. 1–4. Group 4 change under RFP 19439. The motion and recommendation name Brown and Storey. Page 3 mentions Pancon and inconsistent cumulative figures."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2024-07/item_10b-_2024-49-rfp_integrated_pest_management_services_r.pdf"
+sha256 = "776edb2c0c8e3a45b3d349ca9779ee1834faaaa79839550df90f4c87de600e72"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/76955"
+report_sha256 = "eb578aa660b485af55010dc6b2752a245af6db0249f069fbf7e5040d1b869a08"
+citation = "TCHC:2024-49, 2024-07-30, item 10B, pp. 1–2. Request for Board approval of RFP 24029 following the July 17 recommendation. The Board received it for information."
+
+[[documents]]
+collection = "tchc"
+url = "https://torontohousing.ca/sites/default/files/2025-02/item_15b_-_2025-11_-_vendor_award_-_grounds_maintenance_and_snow_clearing_services_program.pdf"
+sha256 = "67a3e392d94b3a4b66b2d66a4b9b7acffb158b1b70fff8bc89285d21e85d101e"
+[[documents.notices]]
+opportunity = "https://torontohousing.bonfirehub.ca/opportunities/83974"
+report_sha256 = "7e9eaca4bbb2eb242a8c660395649409189eb497c90b8959263a519397e32704"
+citation = "TCHC:2025-11, 2025-02-13, item 15B, pp. 1, 3. RFP 24116, annual grounds maintenance and snow clearing. Reports the January 20 BIFAC recommendation. Board approval appears in item 15B."

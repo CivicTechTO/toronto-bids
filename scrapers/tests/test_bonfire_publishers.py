@@ -361,43 +361,111 @@ def test_decision_conflict_leaves_no_earlier_files_or_new_awards(decisions, monk
     assert not list(config.DATA_DIR.glob("agencies/bonfire/documents/*"))
 
 
-def _separate_meetings(housing, documents):
+def _housing_minutes(known):
+    # The publisher links some minutes from the next meeting's agenda.
+    other = {
+        "2021-05-18": (
+            "2023-11/item_2c_-_public_bifac_minutes_-_may_18_2021_final_a.pdf",
+            "5af4c82faa23f6a9bddbf520f41935d9344a30dd732fe5489e0549b715f51da8",
+        ),
+        "2021-06-15": (
+            "2023-11/item_2c_-_public_boad_of_directors_minutes_june_15_2021_final_a.pdf",
+            "df737f36744591a1cefc5a076702f8506e97467f9bedc4ce6498eddba0d42c7b",
+        ),
+        "2021-06-23": (
+            "2023-11/item_2c_-_public_bifac_minutes_-_june_23_2021_final_a.pdf",
+            "1a7619d48a0ca54dd3dc3c4f6d7395f3b0cee09bc4627d74ebae58ca0c832b7a",
+        ),
+        "2022-07-27": (
+            "2023-11/item_4_-_public_bifac_minutes_-_july_27_2022_final_a.pdf",
+            "68d0530fd31c5d58e8092c71226e25916434b4dc57b4d0f5d074449d7fb24acc",
+        ),
+        "2023-01-27": (
+            "2023-10/item_4_-_public_bifac_minutes_-_january_27_2023_final_a.pdf",
+            "bd795f4dbe6b1df9221279680a2bf65c5eb718d86a6d35aada0f66e187d62592",
+        ),
+        "2024-02-09": (
+            "2024-03/item_4_-_public_bifac_minutes_-_february_9_2024_2.pdf",
+            "8da0b1d8ce7d0b914168f1e899795acbe6dc7485adc049a158ef750f8e1ea830",
+        ),
+        "2024-07-17": (
+            "2024-09/item_4_-_public_bifac_minutes_-_july_17_2024_2024-07-17.pdf",
+            "2c24ce0404f66a9c4e5da0a77c4a96f3d636e065cd0269c3eb210c13fd9a12bc",
+        ),
+        "2024-07-30": (
+            "2024-10/item_4_-_public_board_of_directors_meeting_minutes_of_july_30_2024_r.pdf",
+            "9d2d08d565057de5c5ce842b12bf72f49c671c7af9c94ca3b7e3e6d0074c600b",
+        ),
+        "2025-02-13": (
+            "2025-04/item_4_-_public_board_minutes_-_february_13_2025_v2.pdf",
+            "c7abc731cf63a5aaa2f43bd2f12da75f5359179f8e7608907a00e720399ae025",
+        ),
+        "2025-03-17": (
+            "2025-05/item_4_-_bifac_public_meeting_minutes_of_march_17_2025.pdf",
+            "434ecc589b6dc0244fd228306812a8bbb1472c5dc9d7e275a3496e3492752182",
+        ),
+        "2025-11-20": (
+            "2026-01/item_4_-_public_bifac_meeting_minutes_-_november_20_2025.pdf",
+            "187fd8857be0bcb41025735cf6e1e23904acba1352652d0cf9ef8e3061879178",
+        ),
+    }
+    return {**other, **known}
+
+
+def _separate_meetings(housing_minutes, documents):
     # Each entry names a different proceeding from the ones already attached to
     # that notice's staff reports. Keep deferrals and committee votes distinct.
     actions = {
         ("2021-03-26", "36632"): {"BIFAC:2021-27", "TCHC:2021-15"},
-        ("2021-11-03", "41637"): {"BIFAC:2021-109", "BIFAC:2021-110", "TCHC:2021-67", "TCHC:2021-68"},
+        ("2021-05-18", "37654"): {"BIFAC:2021-49"},
+        ("2021-06-15", "37654"): {"TCHC:2021-31"},
+        ("2021-06-23", "38404"): {"BIFAC:2021-57"},
+        ("2021-06-23", "38776"): {"BIFAC:2021-59"},
+        ("2021-06-23", "38832"): {"BIFAC:2021-60"},
+        ("2021-06-23", "38833"): {"BIFAC:2021-61"},
         ("2021-11-03", "41636"): {"BIFAC:2021-112", "TCHC:2021-70"},
-        ("2022-01-27", "45856"): {"BIFAC:2022-18", "TCHC:2022-03"},
+        ("2021-11-03", "41637"): {"BIFAC:2021-109", "BIFAC:2021-110", "TCHC:2021-67", "TCHC:2021-68"},
         ("2022-01-27", "43109"): {"BIFAC:2022-19", "TCHC:2022-04"},
-        ("2022-03-08", "24910"): {"BIFAC:2022-35", "TCHC:2022-25"},
+        ("2022-01-27", "45856"): {"BIFAC:2022-18", "TCHC:2022-03"},
         ("2022-03-08", "23725"): {"BIFAC:2022-36", "BIFAC:2022-37"},
+        ("2022-03-08", "24910"): {"BIFAC:2022-35", "TCHC:2022-25"},
         ("2022-04-08", "24910"): {"BIFAC:2022-35", "TCHC:2022-25"},
-        ("2022-06-17", "48544"): {"BIFAC:2022-70", "TCHC:2022-32"},
         ("2022-06-17", "48209"): {"BIFAC:2022-74", "TCHC:2022-33"},
+        ("2022-06-17", "48544"): {"BIFAC:2022-70", "TCHC:2022-32"},
+        ("2022-07-27", "27841"): {"BIFAC:2022-113"},
+        ("2022-07-27", "49878"): {"BIFAC:2022-99"},
+        ("2022-07-27", "51091"): {"BIFAC:2022-101"},
         ("2022-09-29", "50626"): {"TCHC:2022-57"},
         ("2022-12-08", "49870"): {"TCHC:2022-71R"},
         ("2022-12-08", "52333"): {"TCHC:2022-73"},
+        ("2023-01-27", "52333"): {"BIFAC:2023-16"},
         ("2023-06-23", "62474"): {"BIFAC:2023-51", "TCHC:2023-31"},
-        ("2023-07-17", "62875"): {"BIFAC:2023-76", "TCHC:2023-46"},
         ("2023-07-17", "62480"): {"BIFAC:2023-77", "TCHC:2023-47"},
+        ("2023-07-17", "62875"): {"BIFAC:2023-76", "TCHC:2023-46"},
         ("2023-09-08", "65534"): {"BIFAC:2023-91R", "TCHC:2023-55"},
+        ("2024-02-09", "71693"): {"BIFAC:2024-13", "TCHC:2024-10"},
+        ("2024-07-17", "76955"): {"BIFAC:2024-62"},
+        ("2024-07-30", "76955"): {"TCHC:2024-49"},
+        ("2025-02-13", "83974"): {"TCHC:2025-11"},
+        ("2025-03-17", "86122"): {"BIFAC:2025-16"},
+        ("2025-11-20", "81055"): {"BIFAC:2025-95"},
+        ("2025-11-20", "95505"): {"BIFAC:2025-94"},
         ("2026-03-24", "49870"): {"BIFAC:2026-26", "TCHC:2026-15"},
+        ("2026-07-10", "104188"): {"BIFAC:2026-68", "TCHC:2026-38"},
         ("2026-07-10", "41636"): {"BIFAC:2026-66"},
         ("2026-07-10", "65534"): {"BIFAC:2026-67", "TCHC:2026-37"},
-        ("2026-07-10", "104188"): {"BIFAC:2026-68", "TCHC:2026-38"},
         ("2026-07-27", "65534"): {"TCHC:2026-37"},
         ("2026-09-09", "104870"): {"BIFAC:2026-84", "TCHC:2026-50"},
         ("2026-09-09", "104890"): {"BIFAC:2026-85", "TCHC:2026-51"},
     }
-    meetings = {(housing["minutes"][date][1], number): refs for (date, number), refs in actions.items()}
+    meetings = {(housing_minutes[date][1], number): refs for (date, number), refs in actions.items()}
     for doc in documents:
         if doc["url"].endswith("/2025-09-29-04-june-23-minutes.pdf"):
             meetings[doc["sha256"], "92209"] = {"25-163"}
             meetings[doc["sha256"], "45981"] = {"25-164"}
         if doc["url"].endswith("/05-may-25-minutes.pdf"):
             meetings[doc["sha256"], "103174"] = {"26-108"}
-    assert len(meetings) == 27
+    assert len(meetings) == 44
     return meetings
 
 
@@ -439,8 +507,9 @@ def test_decision_register_preserves_reviewed_report_and_motion_pairs():
 
     covered = Counter()
     without_pair = Counter()
-    separate = _separate_meetings(housing, bonfire_publishers.DECISIONS)
-    housing_urls = {digest: tchc_decisions.BASE + path for path, digest in housing["minutes"].values()}
+    housing_minutes = _housing_minutes(housing["minutes"])
+    separate = _separate_meetings(housing_minutes, bonfire_publishers.DECISIONS)
+    housing_urls = {digest: tchc_decisions.BASE + path for path, digest in housing_minutes.values()}
     pleasant_view = {}
     for doc in bonfire_publishers.DECISIONS:
         if doc["collection"] not in ("tpl_minutes", "tchc_votes"):
@@ -460,6 +529,8 @@ def test_decision_register_preserves_reviewed_report_and_motion_pairs():
                 covered[doc["collection"]] += 1
             else:
                 without_pair[doc["collection"]] += 1
+            if portal.endswith("/76955") and "TCHC:2024-49" in notice["citation"]:
+                assert "received the pest management report for information" in notice["citation"]
             if portal.endswith(("/92209", "/96820")):
                 pleasant_view[portal.rsplit("/", 1)[1]] = notice["citation"]
     assert not separate
@@ -535,12 +606,12 @@ def test_decision_register_pairs_housing_minutes_with_the_correct_report_and_not
         group = votes if doc["collection"] == "tchc_votes" else reports
         for n in doc["notices"]:
             group.add((n["opportunity"].rsplit("/", 1)[1], doc["sha256"]))
-    assert len(votes) == 73 and len({digest for _, digest in votes}) == 36
-    assert len(reports) == 75 and len({digest for _, digest in reports}) == 70
-    assert len({portal for portal, _ in votes}) == 46
+    assert len(votes) == 90 and len({digest for _, digest in votes}) == 47
+    assert len(reports) == 82 and len({digest for _, digest in reports}) == 77
+    assert len({portal for portal, _ in votes}) == 52
     # The quarterly tables and retrospective staff reports can supply a
     # reference without an independently matched minute for that notice.
-    histories = {"26718", "37654", "38776", "46521"}
+    histories = {"26718", "46521"}
     quarterly = {"73246", "75435", "76744", "77167", "79189", "81409"}
     assert {portal for portal, _ in reports} - {portal for portal, _ in votes} == histories | quarterly
     assert len([digest for portal, digest in votes if portal == "29588"]) == 2
