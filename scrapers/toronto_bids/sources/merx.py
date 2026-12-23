@@ -81,6 +81,21 @@ def _date(raw):
     return datetime.strptime(raw, '%Y/%m/%d').date().isoformat()
 
 
+def _index_date(row, section):
+    markers = {'results': 'sol-bid-results-publication-date', 'awarded': 'sol-award-date'}
+    if section not in markers:
+        return None
+    cells = [(name, cell) for name, marker in markers.items()
+             for cell in row.xpath('.//*[' + _class(marker) + ']')]
+    if not cells:
+        return None
+    fields = cells[0][1].xpath('.//*[' + _class('date-value') + ']')
+    if len(cells) != 1 or cells[0][0] != section or len(fields) != 1:
+        raise ValueError('MERX ambiguous publication date')
+    raw = _text(fields[0])
+    return None if raw == 'Not Available' else _date(raw)
+
+
 def parse_page(content, portal, section, buyer_id):
     """Parse a MERX buyer listing page into {total, page, listings, links}."""
     tree = _tree(content)
@@ -104,7 +119,8 @@ def parse_page(content, portal, section, buyer_id):
         if nid in listings:
             raise ValueError('MERX duplicate notice within page')
         row = anchor.xpath('ancestor::tr[1]')
-        if len(row) != 1 or not _text(anchor):
+        if (len(row) != 1 or not _text(anchor)
+                or len(row[0].xpath('.//a[' + _class('solicitation-link') + ']')) != 1):
             raise ValueError('MERX malformed listing row')
         buyer = row[0].xpath('.//*[' + _class('sol-buyer-name') + ']')
         if ((portal.get('listing_buyer_label', True) and len(buyer) != 1)
@@ -124,7 +140,10 @@ def parse_page(content, portal, section, buyer_id):
             raise ValueError('MERX ambiguous printed reference')
         native_ref = _text(references[0]) if references else None
         page_url = _url(anchor.get('href')).split('?')[0]
+        published = _index_date(row[0], section)
         listings[nid] = PortalListing(buyer_id=buyer_id, portal_url=page_url,
+            bid_results_publication_date=published if section == 'results' else None,
+            award_publication_date=published if section == 'awarded' else None,
             title=_text(anchor), native_ref=native_ref, status={'open': 'Open', 'closed': 'Closed'}.get(section),
             posted_date=dates[0], closing_date=dates[1], source='merx',
             result_notice='legacy_gated' if '/public/supplier/interception/' in page_url else None)
@@ -133,6 +152,65 @@ def parse_page(content, portal, section, buyer_id):
     if len(listings) != expected:
         raise ValueError(f'MERX page {page}: expected {expected} listings, got {len(listings)}')
     return dict(total=total, page=page, listings=listings, links=links)
+
+
+_INDEX_FIELDS = {'results': 'bid_results_publication_date', 'awarded': 'award_publication_date'}
+
+
+def _check_listing(conn, row, section):
+    prior = conn.execute("""
+        SELECT source, posted_date, bid_results_publication_date, award_publication_date
+        FROM portal_listing WHERE buyer_id=? AND portal_url=?
+    """, (row.buyer_id, row.portal_url)).fetchone()
+    if not prior:
+        return
+    if prior['source'] != 'merx':
+        raise NoticeScopeError(f'MERX listing belongs to another source: {row.portal_url}')
+    dates = [prior[f] for f in _INDEX_FIELDS.values() if prior[f]]
+    if (section in _INDEX_FIELDS or dates) and prior['posted_date'] and prior['posted_date'] != row.posted_date:
+        raise NoticeScopeError(f'MERX posting date mismatch for {row.portal_url}')
+    if dates and min(dates) < max(row.posted_date, row.closing_date or ''):
+        raise NoticeScopeError(f'MERX listing conflicts with an earlier publication for {row.portal_url}')
+
+
+def store_publications(conn, buyer_id, listings, *, failures=None):
+    """Apply independent dates to exact buyer URLs after all listing pages have been checked."""
+    observations = {}
+    for row in listings:
+        if row.buyer_id != buyer_id or row.source != 'merx':
+            raise NoticeScopeError('MERX index belongs to another buyer or source')
+        for field in _INDEX_FIELDS.values():
+            published = getattr(row, field)
+            if published:
+                observations.setdefault((row.portal_url, field), set()).add((row.posted_date, published))
+    changed = set()
+    for (url, field), candidates in sorted(observations.items()):
+        record = conn.execute("""
+            SELECT id, posted_date, closing_date, bid_results_publication_date, award_publication_date
+            FROM portal_listing WHERE buyer_id=? AND source='merx' AND portal_url=?
+        """, (buyer_id, url)).fetchone()
+        if record is None:
+            continue
+        if len(candidates) != 1:
+            conflict = f'Conflicting MERX {field} observations for {url}'
+        else:
+            (posted, published), = candidates
+            conflict = None if posted and posted == record['posted_date'] else f'MERX posting date mismatch for {url}'
+        if conflict:
+            if failures is None:
+                warnings.warn(conflict, stacklevel=2)
+            else:
+                failures.append(conflict)
+            continue
+        if published < max(posted, (record['closing_date'] or '')[:10]):
+            warnings.warn(f'MERX {field} {published} predates posting or closing for {url}', stacklevel=2)
+        elif record[field]:
+            if published != record[field]:
+                warnings.warn(f'Keeping the different stored MERX {field} for {url}', stacklevel=2)
+        else:
+            conn.execute(f'UPDATE portal_listing SET {field}=? WHERE id=?', (published, record['id']))
+            changed.add(url)
+    return changed
 
 
 class PublicSession:
@@ -481,16 +559,26 @@ def capture_portal(conn, portal, *, backfill=False, resume=False, details=False,
             rows.update(page['listings']); links.update(page['links'])
             if len(rows) >= total or (not backfill and section != 'open'):
                 break
+        # The closing date can come from a later section. Hold publication
+        # dates separately until all requested listing windows have run.
+        listings = rows
+        if section in _INDEX_FIELDS:
+            listings = {nid: replace(row, bid_results_publication_date=None, award_publication_date=None)
+                        for nid, row in rows.items()}
         # Upsert each validated window without deleting rows absent from a search.
         with conn:
-            for nid, row in rows.items():
+            for nid, row in listings.items():
+                _check_listing(conn, row, section)
                 conn.execute('INSERT OR IGNORE INTO merx_notice VALUES(?,?,?)',
                              (buyer_id, nid, row.portal_url))
                 db.upsert_row(conn, row, overwrite=True)
-        all_listings.update(rows); all_links.update(links)
+        if section in _INDEX_FIELDS:
+            index_rows.update(rows.values())
+        all_listings.update(listings); all_links.update(links)
         if not window and backfill and len(rows) != total:
             report['failures'].append(f'{section}: query {keyword!r} exceeds accessible result window ({len(rows)}/{total})')
         return total, rows
+    index_rows = set()
     network_stopped = False
     try:
         for section in sections or SECTIONS:
@@ -520,6 +608,15 @@ def capture_portal(conn, portal, *, backfill=False, resume=False, details=False,
                     raw = session.get(base + '?' + urlencode(params))
                     final = parse_page(raw.content, portal, section, buyer_id)
                     final_total = final['total']
+                    if section in _INDEX_FIELDS:
+                        field = _INDEX_FIELDS[section]
+                        revised = {rows[nid].portal_url for nid, last in final['listings'].items()
+                                   if nid in rows and (last.posted_date, getattr(last, field)) !=
+                                   (rows[nid].posted_date, getattr(rows[nid], field))}
+                        if revised:
+                            complete = False
+                            report['failures'].append(f'{section}: publication changed on final page')
+                            index_rows = {r for r in index_rows if r.portal_url not in revised or not getattr(r, field)}
                     if list(final['listings']) != list(rows)[:25]:
                         complete = False
                     if final_total != total:
@@ -535,6 +632,8 @@ def capture_portal(conn, portal, *, backfill=False, resume=False, details=False,
                 if not isinstance(exc, ValueError):
                     network_stopped = True
                     break
+        with conn:
+            store_publications(conn, buyer_id, index_rows, failures=report['failures'])
         if details and not network_stopped:
             for nid, listing in all_listings.items():
                 try:

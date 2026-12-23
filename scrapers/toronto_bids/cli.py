@@ -113,7 +113,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_verify.add_argument("--compare", type=Path, metavar="EARLIER", help="Compare with an earlier verified capture")
     p_verify.add_argument("--database", type=Path, help="Also compare with a saved SQLite release read-only")
 
-    sub.add_parser("backfill-portal-metadata", help="Fill missing buyer labels and result notices from held portal responses")
+    sub.add_parser("backfill-portal-metadata", help="Fill missing buyer labels, result notices and MERX publication dates from held responses")
 
     p_merx = sub.add_parser("capture-merx", help="Capture public MERX listings and award/bid result tabs")
     p_merx.add_argument("--only", choices=[p["slug"] for p in config.MERX_PORTALS])

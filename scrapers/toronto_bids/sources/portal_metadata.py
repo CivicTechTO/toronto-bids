@@ -4,15 +4,14 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from urllib.parse import parse_qs
 import warnings
 
 from toronto_bids import config
 from toronto_bids.sources import bonfire, merx
 
 
-def _held(root, urls):
-    """Most recent successful response per requested URL, using the archive's content hashes."""
-    latest = {}
+def _responses(root):
     for path in root.glob("*.json"):
         if not re.fullmatch("[0-9a-f]{64}", path.stem):
             continue  # Exclude MERX capture summaries.
@@ -20,8 +19,25 @@ def _held(root, urls):
         if hashlib.sha256(raw).hexdigest() != path.stem:
             raise ValueError(f"Invalid portal response manifest: {path.name}")
         entry = json.loads(raw)
+        if entry["status"] == 200:
+            yield entry
+
+
+def _content(root, url, digest):
+    if not re.fullmatch("[0-9a-f]{64}", digest):
+        raise ValueError(f"Invalid response hash for {url}")
+    content = (root / (digest + ".bin")).read_bytes()
+    if hashlib.sha256(content).hexdigest() != digest:
+        raise ValueError(f"Archived response hash mismatch for {url}")
+    return content
+
+
+def _held(root, urls, entries=None):
+    """Most recent successful response per requested URL, using the archive's content hashes."""
+    latest = {}
+    for entry in _responses(root) if entries is None else entries:
         url = entry["url"].split("?", 1)[0]
-        if entry["status"] != 200 or url not in urls:
+        if url not in urls:
             continue
         at = datetime.fromisoformat(entry["captured_at"])
         # A timestamp tie must not let directory iteration choose a different
@@ -34,20 +50,36 @@ def _held(root, urls):
         if len(digests) != 1:
             raise ValueError(f"Conflicting portal responses at {at} for {url}")
         digest, = digests
-        if not re.fullmatch("[0-9a-f]{64}", digest):
-            raise ValueError(f"Invalid response hash for {url}")
-        content = (root / (digest + ".bin")).read_bytes()
-        if hashlib.sha256(content).hexdigest() != digest:
-            raise ValueError(f"Archived response hash mismatch for {url}")
-        yield url, at, content
+        yield url, at, _content(root, url, digest)
 
 
-def _merx(root, portal, urls):
+def _merx_indexes(root, portal, buyer_id, entries):
+    """An older notice can leave the first page while the URL stays the same."""
+    base = portal["portal_url"] + "/solicitations/"
+    sections = {base + merx.SECTIONS[s][0]: s for s in ("results", "awarded")}
+    seen = set()
+    for entry in entries:
+        url, _, query = entry["url"].partition("?")
+        section = sections.get(url)
+        if not section or parse_qs(query, keep_blank_values=True).get("selectedContent") != ["BUYER"]:
+            continue
+        key = (section, entry["sha256"])
+        if key in seen:
+            continue
+        seen.add(key)
+        content = _content(root, url, entry["sha256"])
+        if not content:
+            continue  # MERX archives empty HTTP attempts before retrying.
+        page = merx.parse_page(content, portal, section, buyer_id)
+        yield from page["listings"].values()
+
+
+def _merx(root, portal, urls, entries):
     for url in urls:
         if "/public/supplier/interception/" in url:
             merx.notice_identity(url, profile_url=portal["portal_url"])
             yield url, None, "legacy_gated"
-    for url, _, content in _held(root, urls):
+    for url, _, content in _held(root, urls, entries):
         if "/public/supplier/interception/" in url:
             continue
         try:
@@ -105,8 +137,11 @@ def backfill(conn, *, data_dir=None):
                 continue
             folder = root / source / slug
             buyer_id = next(iter(rows.values()))["buyer_id"]
-            observed = (_merx(folder, portal, rows) if source == "merx"
-                        else _bonfire(folder, portal, buyer_id))
+            if source == "merx":
+                entries = list(_responses(folder))
+                observed = _merx(folder, portal, rows, entries)
+            else:
+                observed = _bonfire(folder, portal, buyer_id)
             updates = []
             for url, label, notice in observed:
                 row = rows.get(url)
@@ -118,5 +153,9 @@ def backfill(conn, *, data_dir=None):
                               result_notice=coalesce(nullif(result_notice, ''), ?, result_notice)
                        WHERE buyer_id=? AND source=? AND portal_url=?""", updates
                 )
-            changes[f"{source}:{slug}"] = len(updates)
+                changed = {u[-1] for u in updates}
+                if source == "merx":
+                    listings = _merx_indexes(folder, portal, buyer_id, entries)
+                    changed.update(merx.store_publications(conn, buyer_id, listings))
+            changes[f"{source}:{slug}"] = len(changed)
     return changes
