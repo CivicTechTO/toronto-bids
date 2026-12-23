@@ -175,7 +175,52 @@ def _review_decision(doc, contracts, available):
     return contracts
 
 
+def _walkway(contracts):
+    # Page 6 reports two applications and one pass. Only the firm invited
+    # to tender is named. Its October price belongs to the later stage.
+    if len(contracts) != 2:
+        raise RuntimeError("Expected tender and consultancy amendment for 2019.EP7.5")
+    tender, amendment = contracts
+    name = "EllisDon Civil Limited"
+    # Check both entries before modifying either. A partial extraction would
+    # otherwise retire the separate NORR amendment during the same rebuild.
+    expected = {
+        "reference": _TENDERS[139154], "solicitation_type": "RFT",
+        "title": "Construction of the Beanfield Centre Elevated Pedestrian Walkway connecting Beanfield Centre and Hotel X",
+        "stage": "prequalification_then_tender", "prequalified": [], "invited_to_tender": [name],
+        "documents_taken": 7, "declared_submissions": 2, "declared_compliant": 1, "closed_date": "2019-10-15",
+        "bids": [dict(supplier_name=name, amount_raw="$4,365,534", amount_basis="net_of_taxes",
+                      status="compliant", rank=1)],
+        "awards": [dict(supplier_name=name, amount_raw="$4,365,534.00", amount_basis="net_of_taxes",
+                        value_confidential=False, contingency_raw=None)],
+    }
+    if (any(tender.get(key) != value for key, value in expected.items())
+            or tender.get("posted_date") not in ("2019-08-21", "2019-09-16")):
+        raise RuntimeError("Reviewed Exhibition Place tender changed for 2019.EP7.5")
+    consultancy = {
+        "reference": "unknown", "solicitation_type": "unknown", "stage": "single_stage",
+        "title": ("Additional consultancy services for construction administration, project management "
+                  "and construction of the Pedestrian Walkway Connection"),
+        "prequalified": [], "invited_to_tender": [], "bids": [],
+        "declared_submissions": None, "declared_compliant": None, "posted_date": None, "closed_date": None,
+        "awards": [dict(supplier_name="NORR Architects & Engineers Limited", amount_raw="$161,150.00",
+                        amount_basis="unknown", value_confidential=False, contingency_raw=None)],
+    }
+    if any(amendment.get(key) != value for key, value in consultancy.items()):
+        raise RuntimeError("Reviewed Exhibition Place amendment changed for 2019.EP7.5")
+    bids = tender["bids"]
+    tender["posted_date"] = "2019-09-16"  # August 21 was prequalification.
+    bids.append({
+        "supplier_name": name, "amount_raw": None, "status": "not_stated",
+        "lot": "Prequalification", "result_stage": "Prequalification passed",
+    })
+
+
 def review_contracts(row, contracts, *, available):
+    if row["url"] == REPORTS[139154][0]:
+        # A replacement extraction must not silently erase either stage.
+        available(*REPORTS[139154][:2])
+        _walkway(contracts)
     doc = _KEYS.get((row["url"], row["sha256"]))
     if doc is None:
         return contracts
@@ -193,8 +238,6 @@ def review_contracts(row, contracts, *, available):
                 if bid.get("amount_raw"):
                     bid["amount_basis"] = "plus_HST"
                     bid["price_header"] = "Tender Price Received" if doc in (139154, 157467) else "Bid Price Received"
-            if doc == 139154:
-                contract["posted_date"] = "2019-09-16"  # August 21 was prequalification.
         elif doc in (131392, 139154) and supplier == "NORR Architects & Engineers Limited":
             # The October decision explicitly amends the April agreement.
             contract["reference"] = REPORTS[131392][0]
