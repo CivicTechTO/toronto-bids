@@ -43,8 +43,12 @@ PACKAGES = {
 
 
 # The packages name the buyer, project, RFP process and ultimate supplier.
-# The 2023 reference numbers come from the exact archived listings below.
+# Project reference numbers come from the exact archived listings below.
 PROJECT_PACKAGES = {
+    "strategy_request": (
+        _BASE + "02/TSHC-QTEC-Public-Material-Package-February-23-2026-v2.pdf",
+        "af325e5e0d244ada1a4a203bcde67387c767a8572ff535107c3ac95ad1d556a3",
+    ),
     "engagement": (
         "https://www.torontoseniorshousing.ca/wp-content/uploads/2023/12/PUBLIC-TSHC-Board-Meeting-Package-December-8-2023-Updated.pdf",
         "290d7495f873d67a8acf9e2a929012479a329ce8e57c62fb5c3a9abc16b2b8c2",
@@ -59,6 +63,10 @@ PROJECT_PACKAGES = {
     ),
 }
 PROJECTS = {
+    "RFP 25-009": (
+        _PORTAL + "99740", "Strategic Planning Consultant",
+        "2025-12-16T19:00:00+00:00", "Beam Group", "meals_minutes", 116, "strategy_request",
+    ),
     "RFP 23-001": (
         _PORTAL + "61573",
         "Development of Tenant Engagement Model Framework for Toronto Seniors Housing Corporation (TSHC) ",
@@ -104,7 +112,9 @@ def _project_listing(conn, buyer, ref, url, title, close):
 
 def _projects(conn, buyer, folder, documents, solicitations, awards):
     for ref, (url, title, close, supplier, package, page, earlier) in PROJECTS.items():
-        proof = [PROJECT_PACKAGES[package]]
+        # The April 28 package also supports the meals decision and is
+        # already verified with the required packages on every import.
+        proof = [(PACKAGES | PROJECT_PACKAGES)[package]]
         if earlier:
             proof.append(PROJECT_PACKAGES[earlier])
         confirmed = _project_listing(conn, buyer, ref, url, title, close)
@@ -125,8 +135,9 @@ def _projects(conn, buyer, folder, documents, solicitations, awards):
         if pending:
             continue
         for source, digest in proof:
-            if item := _document(conn, folder, source, digest):
-                documents.append(item)
+            if (source, digest) not in PACKAGES.values():
+                if item := _document(conn, folder, source, digest):
+                    documents.append(item)
         solicitations.append(AgencySolicitation(
             buyer, ref, title=title.strip(), status="awarded", portal_url=url, source=_SOURCE,
         ))

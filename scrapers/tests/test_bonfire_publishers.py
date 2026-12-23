@@ -52,12 +52,19 @@ def _profiles():
 def test_replay_retains_both_government_relations_versions_without_inventing_awards(archive, capsys):
     args = ["import-reviewed", "bonfire-files"]
     assert cli.main(args) == 0
-    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 44}
+    from toronto_bids.sources.bonfire_publishers import FILES
+
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": len(FILES)}
     profiles = _profiles()
-    assert {k: len(p["bonfire_documents"]) for k, p in profiles.items()} == {
-        "the-atmospheric-fund": 20, "toronto-community-housing": 19,
-        "toronto-public-library": 1, "exhibition-place": 3, "waterfront-toronto": 1,
-    }
+    # Verify each attachment under its own buyer and opportunity. A total
+    # alone can hide a missing file paired with a misassigned one.
+    assert sorted(
+        (buyer, doc["portal_url"], doc["source_url"], doc["kind"], doc["sha256"])
+        for buyer, profile in profiles.items() for doc in profile["bonfire_documents"]
+    ) == sorted(
+        (entry["buyer"], entry["opportunity"], entry["source_url"], entry["kind"], entry["sha256"])
+        for entry in FILES
+    )
     quay, = profiles["waterfront-toronto"]["bonfire_documents"]
     assert quay["kind"] == "solicitation" and quay["portal_url"].endswith("/39388")
     assert "%2B%20Addenda%201-8" in quay["filename"]
@@ -66,6 +73,15 @@ def test_replay_retains_both_government_relations_versions_without_inventing_awa
     assert len(versions) == 2 and len({d["sha256"] for d in versions}) == 2
     assert len({d["portal_url"] for d in items}) == 13
     assert sum(d["kind"] == "addendum" for d in items) == 5
+    housing = profiles["toronto-community-housing"]["bonfire_documents"]
+    assert len(housing) == 27
+    strategy = [d for d in housing if d["portal_url"].endswith("/99740")]
+    assert len(strategy) == len({d["sha256"] for d in strategy}) == 5
+    assert all(d["kind"] == "supporting" and "torontoseniorshousing.ca/" in d["source_url"] for d in strategy)
+    assert {d["portal_url"].rsplit("/", 1)[-1] for d in housing
+            if d["source_url"].endswith("TSHC-Board-Public-Material-Package-July-8-2026.pdf")} == {
+        "66307", "69181", "99740",
+    }
     assert all(not b["awards"] and not b["bids"] for b in profiles.values())
     assert not list(config.DATA_DIR.glob("agencies/bonfire/*/details/*.json"))
     assert cli.main(args) == 0
