@@ -507,8 +507,9 @@ def test_frozen_trial_membership_is_checked_before_charging(campaign, mutation):
     assert not ledger(budget)
 
 
-def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_metadata(campaign, tmp_path, capsys):
-    from toronto_bids.qualification_receipts import main, public_receipts, replay
+@pytest.fixture
+def completed(campaign, tmp_path):
+    from toronto_bids.qualification_receipts import public_receipts
 
     paths, budget = campaign
     with pytest.raises(ValueError, match='incomplete'):
@@ -532,6 +533,77 @@ def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_me
             options = dict(budget=budget, api_key='test', http=client)
             submit_batch(path, **options)
             collect_batch(path, **options)
+    return paths, budget
+
+
+@pytest.mark.parametrize('change', [
+    'top', 'private', 'usage', 'cache', 'empty_details', 'repeat', 'price', 'size',
+])
+def test_only_the_public_receipt_fields_and_integer_counts_can_be_replayed(completed, tmp_path, change):
+    from toronto_bids.qualification_receipts import public_receipts, replay
+
+    projected = public_receipts(tmp_path)
+    first = projected['responses'][0]
+    if change == 'top':
+        projected['project_id'] = 'private'
+    elif change == 'private':
+        first['response_id'] = 'private'
+    elif change == 'usage':
+        first['usage']['provider_id'] = 'private'
+    elif change == 'cache':
+        first['usage']['input_tokens_details']['debug'] = 'private'
+    elif change == 'empty_details':
+        first['usage']['output_tokens_details'] = {}
+    elif change == 'repeat':
+        first['repeat'] = True
+    elif change == 'price':
+        first['charged_microdollars'] = float(first['charged_microdollars'])
+    elif change == 'size':
+        projected['planned_requests'] = float(projected['planned_requests'])
+    projected['responses_sha256'] = identity(projected['responses'])
+    with pytest.raises(ValueError):
+        replay(tmp_path / 'cohort.json', projected)
+
+
+@pytest.mark.parametrize('change', [
+    'price_rule', 'policies', 'run_order', 'attempt_order', 'result_type', 'ambiguous_manifest',
+])
+def test_projection_must_reproduce_the_private_run_and_exact_billing_evidence(completed, tmp_path, change):
+    from toronto_bids.qualification_receipts import public_receipts
+
+    paths, _ = completed
+    path = tmp_path / 'campaign.manifest'
+    manifest = json.loads(path.read_text())
+    if change == 'price_rule':
+        manifest['price_rule'] = 'verbatim_v1'
+    elif change == 'policies':
+        manifest['settled_policies'] = {}
+    elif change == 'run_order':
+        manifest['run_paths'].reverse()
+    elif change == 'attempt_order':
+        path = paths[0]
+        manifest = json.loads(path.read_text())
+        manifest['attempts'] = dict(reversed(list(manifest['attempts'].items())))
+    elif change == 'result_type':
+        path = paths[2]
+        manifest = json.loads(path.read_text())
+        sub = manifest['submission']
+        file = sub['last_status']['output_file_id']
+        rows = [json.loads(line) for line in sub['files'][file].splitlines()]
+        rows[0]['response']['body']['usage']['input_tokens_details']['cached_tokens'] = False
+        sub['files'][file] = '\n'.join(map(json.dumps, rows))
+    data = json.dumps(manifest)
+    if change == 'ambiguous_manifest':
+        data = '{"model":"other",' + data[1:]
+    path.write_text(data)
+    with pytest.raises(ValueError):
+        public_receipts(tmp_path)
+
+
+def test_public_replay_verifies_inputs_and_outputs_without_disclosing_private_metadata(completed, tmp_path, capsys):
+    from toronto_bids.qualification_receipts import main, public_receipts, replay
+
+    paths, budget = completed
     public = public_receipts(tmp_path)
     before = json.dumps(public)
     assert not any(s in before for s in ('private-', 'resp_first', 'batch_test', 'file-source', 'Public negative'))

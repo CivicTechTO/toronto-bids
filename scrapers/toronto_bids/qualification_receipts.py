@@ -15,6 +15,12 @@ from toronto_bids.qualification_candidate import (
 )
 
 
+_PROFILE = ('id', 'provider', 'model', 'effort', 'prompt_version', 'schema_sha256', 'cohort_sha256', 'planned_requests')
+_ANSWER = {
+    'response_id_sha256', 'response_sha256', 'service_tier', 'status', 'usage', 'charged_microdollars', 'text',
+}
+
+
 def _public_usage(usage):
     """Keep measured token counts only. New provider metadata stays local by default."""
     result = {k: usage[k] for k in ('input_tokens', 'output_tokens', 'total_tokens')}
@@ -53,14 +59,14 @@ def _recorded_batch(trial, seen):
         line = rows[key]
         result = line.get('response')
         if (key != a['custom_id'] or line.get('error') or not isinstance(result, dict)
-                or result.get('status_code') != 200 or result.get('body') != a['raw_response']):
+                or result.get('status_code') != 200 or identity(result.get('body')) != identity(a['raw_response'])):
             raise ValueError('Batch file differs from scored answer')
 
 
 def public_receipts(root):
     """Project complete, verified trials onto the public fields used for scoring."""
     root = Path(root)
-    manifest = json.loads((root / 'campaign.manifest').read_text())
+    manifest = openai_responses.decode_json((root / 'campaign.manifest').read_bytes())
     if manifest['provider'] != 'openai':
         raise ValueError('Expected direct OpenAI trials')
     summary = summarize_candidate_campaign(root)
@@ -88,17 +94,24 @@ def public_receipts(root):
                 status=raw['status'], usage=_public_usage(raw['usage']),
                 charged_microdollars=a['charged_microdollars'], text=output['content'][0]['text'],
             ))
-    return {**{k: manifest[k] for k in ('id', 'provider', 'model', 'effort', 'prompt_version', 'schema_sha256',
-                                      'cohort_sha256', 'planned_requests')}, 'responses_sha256': identity(rows), 'responses': rows}
+    projected = {k: manifest[k] for k in _PROFILE}
+    projected.update(responses_sha256=identity(rows), responses=rows)
+    # Redaction must preserve the private run's scoring rules and results.
+    rebuilt, _ = replay(root / 'cohort.json', projected)
+    if json.dumps(rebuilt, sort_keys=True) != json.dumps(summary, sort_keys=True):
+        raise ValueError('Public receipts do not reproduce the private qualification summary')
+    return projected
 
 
 def _restore(row, attempt, document, trial):
     p = attempt['provenance']
     expected = dict(document=document, mode=trial['mode'], repeat=trial['repeat'], model=p['model'], effort=p['effort'],
                     **{k: p[k] for k in ('text_sha256', 'document_sha256', 'request_sha256')})
-    if any(row.get(k) != v for k, v in expected.items()):
+    if (not isinstance(row, dict) or row.keys() != expected.keys() | _ANSWER
+            or type(row['repeat']) is not int or type(row['charged_microdollars']) is not int
+            or any(row[k] != v for k, v in expected.items())):
         raise ValueError('Response does not match the frozen request or run')
-    if not re.fullmatch('[0-9a-f]{64}', row['response_id_sha256']):
+    if not isinstance(row['response_id_sha256'], str) or not re.fullmatch('[0-9a-f]{64}', row['response_id_sha256']):
         raise ValueError('Invalid response ID digest')
     # Reconstruct just the validated envelope needed for the scorer. The original
     # provider IDs, private reasoning blocks and account fields stay local.
@@ -106,8 +119,10 @@ def _restore(row, attempt, document, trial):
                reasoning={'effort': row['effort']}, status=row['status'], usage=row['usage'], output=[
                    dict(type='message', role='assistant', status='completed',
                         content=[dict(type='output_text', text=row['text'])])])
-    result = openai_responses.parse_response(raw, schema=CANDIDATE_SCHEMA, effort=p['effort'])
     charge = openai_responses.charge(raw, batch=trial['mode'] == 'batch')
+    if row['usage'] != _public_usage(row['usage']):
+        raise ValueError('Unexpected usage fields in public receipt')
+    result = openai_responses.parse_response(raw, schema=CANDIDATE_SCHEMA, effort=p['effort'])
     if identity(result) != row['response_sha256'] or charge != row['charged_microdollars']:
         raise ValueError('Extraction or charge differs from the public receipt')
     p.update(response_id=raw['id'], response_sha256=identity(result))
@@ -118,6 +133,9 @@ def _restore(row, attempt, document, trial):
 def replay(cohort_path, receipts, *, count_reviews=None):
     """Rebuild every request from its source and recompute all scores and charges."""
     cohort_path = Path(cohort_path)
+    if (not isinstance(receipts, dict) or receipts.keys() != {*_PROFILE, 'responses_sha256', 'responses'}
+            or type(receipts['planned_requests']) is not int or not isinstance(receipts['responses'], list)):
+        raise ValueError('Invalid public receipt fields')
     if receipts.get('responses_sha256') != identity(receipts['responses']):
         raise ValueError('Response receipt digest mismatch')
     if digest(cohort_path.read_bytes()) != receipts['cohort_sha256']:
