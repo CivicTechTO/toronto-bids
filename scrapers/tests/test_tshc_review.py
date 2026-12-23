@@ -147,3 +147,44 @@ def test_no_reuse_of_project_without_all_sources(conn, tmp_path, projects, probl
     with pytest.raises((ValueError, FileNotFoundError)):
         review.import_history(conn, tmp_path)
     assert conn.total_changes == before
+
+
+@pytest.mark.parametrize("portal_first", [False, True])
+def test_project_replay_preserves_an_independent_bonfire_award_in_either_order(conn, tmp_path, projects, portal_first):
+    if not portal_first:
+        review.import_history(conn, tmp_path)
+    for ref, (url, _, _, supplier, *_) in review.PROJECTS.items():
+        db.upsert_row(conn, AgencyAward(projects, url, supplier, report_url=url, source="bonfire"), overwrite=False)
+    portal = _portal_rows(conn)
+    for _ in range(2):
+        review.import_history(conn, tmp_path)
+        assert _portal_rows(conn) == portal
+        for ref, (url, _, _, supplier, *_) in review.PROJECTS.items():
+            results = conn.execute("""
+                SELECT a.source, a.supplier_name_raw, a.award_amount, a.award_date FROM agency_award a
+                WHERE a.buyer_id=? AND a.native_ref IN (?,?) ORDER BY a.source
+            """, (projects, ref, url))
+            assert list(map(tuple, results)) == [
+                ("bonfire", supplier, None, None), ("tshc_board", supplier, None, None),
+            ]
+    conn.execute("UPDATE portal_listing SET buyer_label=NULL WHERE native_ref='RFP 23-001'")
+    with pytest.raises(ValueError, match="missing evidence"):
+        review.import_history(conn, tmp_path)
+    assert _portal_rows(conn) == portal
+
+
+def _portal_rows(conn):
+    return list(map(tuple, conn.execute("SELECT * FROM agency_award WHERE source='bonfire' ORDER BY id")))
+
+
+@pytest.mark.parametrize("source,report", [
+    ("bonfire", None), ("bonfire", "https://example.com/other"), ("other", "same"), ("tshc_board", "same"),
+])
+def test_only_the_original_portal_identity_can_share_a_project(conn, tmp_path, projects, source, report):
+    url = review.PROJECTS["RFP 23-005"][0]
+    db.upsert_row(conn, AgencyAward(projects, url, "Forum Research Inc.", source=source,
+                                    report_url=url if report == "same" else report), overwrite=False)
+    before = conn.total_changes
+    with pytest.raises(ValueError, match="TSHC project RFP 23-005"):
+        review.import_history(conn, tmp_path)
+    assert conn.total_changes == before

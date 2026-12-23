@@ -112,7 +112,12 @@ def _projects(conn, buyer, folder, documents, solicitations, awards):
         # A fresh archive can be incomplete. A previously verified project must
         # retain the notice, department and every supporting package on replay.
         for table, column in (("agency_solicitation", "portal_url"), ("agency_award", "report_url")):
-            for key, other in conn.execute(f"SELECT native_ref,{column} FROM {table} WHERE buyer_id=?", (buyer,)):
+            rows = conn.execute(f"SELECT native_ref,{column},source FROM {table} WHERE buyer_id=?", (buyer,))
+            for key, other, source in rows:
+                # A separately captured award uses the opportunity URL as
+                # both the key and the source. It cannot stand in for a Board row.
+                if table == "agency_award" and source == "bonfire" and key == other == url:
+                    continue
                 same_ref = comparison_reference(_BUYER, key) == ref
                 same_proof = key == url or other in (url, proof[0][0] + f"#page={page}")
                 if (same_ref or same_proof) and (pending or key != ref):
