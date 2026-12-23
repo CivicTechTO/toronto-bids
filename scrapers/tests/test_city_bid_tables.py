@@ -49,18 +49,82 @@ def test_record_only_the_named_proponents_once_and_keep_council_links(conn, stag
     assert "2015.BD3.2" not in before
     assert before["2021.BA155.4"] == before["2021.BA158.1"] == "2991705089"
     city_bid_tables.import_review(conn, staged)
-    assert council_document_links(conn) == {**before, "2015.BD3.2": "2104143019"}
+    assert council_document_links(conn) == {
+        **before, "2015.BD3.2": "2104143019", "2020.BA77.1": "2056216916",
+        "2021.BA124.4": "2525386941", "2022.BA197.1": "3279961432",
+    }
     assert {row[0] for row in conn.execute("SELECT bidder_name_raw FROM bid WHERE reference='2015.BD3.2'")} == {
         "Telus Communications Company", "PageNet Canada", "Bell Mobility Inc.", "Rogers Communications Partnership",
     }
     assert list(map(tuple, conn.execute("""
         SELECT reference, count(*) FROM bid WHERE document_number='2991705089' GROUP BY reference
     """))) == [("2021.BA158.1", 13)]
-    assert conn.execute("SELECT count(*) FROM council_item").fetchone()[0] == 12
-    assert conn.execute("SELECT count(*) FROM background_pdf").fetchone()[0] == 15
+    assert conn.execute("SELECT count(*) FROM council_item").fetchone()[0] == 22
+    assert conn.execute("SELECT count(*) FROM background_pdf").fetchone()[0] == 26
     changes = conn.total_changes
     assert not any(city_bid_tables.import_review(conn, staged).values())
     assert changes == conn.total_changes
+
+
+def test_district_prices_survive_repeated_rows_and_a_later_name_change(conn, staged):
+    city_bid_tables.import_review(conn, staged)
+    assert tuple(conn.execute("""
+        SELECT count(*), count(DISTINCT bidder_name_raw), count(bid_price_numeric),
+               count(document_number) FROM bid WHERE reference='2018.BA64.1' AND hst_basis='including'
+    """).fetchone()) == (13, 9, 13, 0)
+    assert list(map(tuple, conn.execute("""
+        SELECT bid_price, price_header FROM bid WHERE reference='2018.BA64.1'
+        AND bidder_name_raw='Maaco Collision Repair' ORDER BY bid_price
+    """))) == [
+        ("$178,924.88", "Evaluated Bid Price (including H.S.T.), Light & Medium Vehicle Repairs, "
+                        "District 2, District 3, includes 1% Net 15"),
+        ("$234,971.748", "Evaluated Bid Price (including H.S.T.), Heavy Duty Vehicle Repairs, "
+                         "District 3 primary, includes 1% Net 15"),
+        ("$241,907.68", "Evaluated Bid Price (including H.S.T.), Heavy Duty Vehicle Repairs, "
+                        "District 2 secondary, includes 1% Net 15"),
+    ]
+    assert tuple(conn.execute("""
+        SELECT bidder_name_raw FROM bid WHERE reference='2018.BA64.1' AND bid_price='$134,272.25'
+    """).fetchone()) == ("A&M Auto Collision and Services",)
+    assert not conn.execute("SELECT 1 FROM bid WHERE reference='2019.BA4.9'").fetchone()
+
+
+def test_revised_reports_keep_the_printed_names_and_add_only_the_new_proponent(conn, staged):
+    city_bid_tables.import_review(conn, staged)
+    assert list(map(tuple, conn.execute("""
+        SELECT reference, count(*), count(bid_price), count(document_number), count(status)
+        FROM bid WHERE reference IN ('2019.BA54.2', '2020.BA62.2', '2020.BA75.8', '2019.BA57.1', '2019.BA60.5')
+        GROUP BY reference ORDER BY reference
+    """))) == [('2019.BA54.2', 88, 0, 0, 0), ('2019.BA60.5', 29, 0, 0, 0), ('2020.BA62.2', 1, 0, 0, 0)]
+    assert conn.execute("SELECT bidder_name_raw FROM bid WHERE reference='2020.BA62.2'").fetchone()[0] == (
+        "Hammer Heads Program"
+    )
+    assert {r[0] for r in conn.execute("""
+        SELECT bidder_name_raw FROM bid WHERE reference='2019.BA60.5'
+        AND (bidder_name_raw LIKE 'Skillsoft%' OR bidder_name_raw LIKE 'The % on Governance')
+    """)} == {"Skillsoft", "Skillsoft Corporation", "The Institute on Governance", "The Insistute on Governance"}
+
+
+def test_ariba_scope_and_thresholds_do_not_imply_prices_or_an_odata_match(conn, staged):
+    db.upsert_row(conn, Solicitation("6302190229", source="odata", status="Cancelled",
+                                    issue_date="2019-10-07", submission_deadline="2019-11-04"), overwrite=False)
+    city_bid_tables.import_review(conn, staged)
+    assert list(map(tuple, conn.execute("""
+        SELECT reference, document_number, count(*), count(bid_price), count(status)
+        FROM bid WHERE reference IN ('2020.BA77.1', '2021.BA124.4', '2022.BA197.1')
+        GROUP BY reference, document_number ORDER BY reference
+    """))) == [
+        ("2020.BA77.1", "2056216916", 4, 0, 0),
+        ("2021.BA124.4", "2525386941", 26, 0, 0),
+        ("2022.BA197.1", "3279961432", 26, 0, 0),
+    ]
+    assert {r[0] for r in conn.execute("""
+        SELECT bidder_name_raw FROM bid WHERE reference='2020.BA77.1' AND price_header LIKE '%75%'
+    """)} == {"Canadian Bearings Ltd.", "Guillevin International", "Wurth Canada Ltd"}
+    assert not conn.execute("SELECT 1 FROM solicitation_link WHERE document_number='6302190229'").fetchone()
+    assert {r[0] for r in conn.execute("""
+        SELECT bidder_name_raw FROM bid WHERE reference='2021.BA124.4'
+    """)} >= {"WOOD", "AMEC FOSTER WHEELER ENVIRONMENT & INFRASTRUCTURE", "ALTAPLANNING + DESIGN"}
 
 
 def test_preserve_keys_and_recover_group_prices_categories_and_explicit_no_bids(conn, staged):
@@ -72,11 +136,11 @@ def test_preserve_keys_and_recover_group_prices_categories_and_explicit_no_bids(
     original = conn.execute(retained).fetchall()
     assert len(original) == 18
     assert city_bid_tables.import_review(conn, staged) == {
-        "removed_bids": 101, "revised_bids": 28, "bid": 72, "solicitation_link": 2,
+        "removed_bids": 101, "revised_bids": 28, "bid": 259, "solicitation_link": 2,
     }
     build_supplier_dimension(conn)
     assert conn.execute(retained).fetchall() == original
-    assert tuple(conn.execute("SELECT count(*), count(bid_price_numeric) FROM bid").fetchone()) == (118, 50)
+    assert tuple(conn.execute("SELECT count(*), count(bid_price_numeric) FROM bid").fetchone()) == (305, 63)
     assert tuple(conn.execute("""
         SELECT count(*), count(DISTINCT supplier_id), count(bid_price) FROM bid WHERE reference='2020.BA105.1'
     """).fetchone()) == (41, 39, 0)
@@ -98,6 +162,8 @@ def test_preserve_keys_and_recover_group_prices_categories_and_explicit_no_bids(
     """))) == [
         ("Automated Logic Corp.", "$175,925", "Price net of H.S.T., Group 2 – Automated Logic"),
         ("Johnson Controls", "$180,308", "Price net of H.S.T., Group 8 – Metasys"),
+        ("Eurasia Auto Centre", "$215,657.67", "Evaluated Bid Price (including H.S.T.), "
+                                              "Light & Medium Vehicle Repairs, District 1, * mandatory requirements"),
         ("Ainsworth Inc.", "$36,843", "Price net of H.S.T., Group 5 – Honeywell"),
         ("Eagle Autowerks", "Non-compliant", "Bid Price (excluding HST)*"),
     ]
@@ -134,6 +200,11 @@ def test_preserve_keys_and_recover_group_prices_categories_and_explicit_no_bids(
     "UPDATE council_item SET decision_text='Adopted' WHERE reference='2021.BA155.4'",
     "UPDATE council_item SET decision_text='Withdrawn' WHERE reference='2021.BA158.1'",
     "DELETE FROM background_pdf WHERE url LIKE '%234866.pdf'",
+    "DELETE FROM background_pdf WHERE reference='2019.BA4.9'",
+    "UPDATE background_pdf SET sha256='different' WHERE reference='2020.BA75.8'",
+    "INSERT INTO bid (reference, bidder_name_raw, source) VALUES ('2019.BA57.1','Skillsoft','other')",
+    "INSERT INTO solicitation_link VALUES ('2020.BA77.1','6302190229','other')",
+    "INSERT INTO solicitation(document_number,source) VALUES ('3279961432','odata')",
     "UPDATE background_pdf SET http_status=404 WHERE reference='2021.BA155.4'",
     "UPDATE background_pdf SET sha256='new' WHERE reference='2023.BA18.6'",
     "UPDATE background_pdf SET kind='other' WHERE reference='2023.BA27.5'",
@@ -181,14 +252,14 @@ def test_do_not_guess_a_partially_repaired_security_call(conn, staged, change):
     assert conn.total_changes == before
 
 
-def test_city_documents_verifies_only_the_fifteen_files_for_this_review(staged, monkeypatch, capsys):
+def test_city_documents_verifies_only_the_files_for_this_review(staged, monkeypatch, capsys):
     import sys
 
     from toronto_bids.sources import city_documents
 
     monkeypatch.setattr(sys, "argv", ["city_documents", str(staged), "--bid-tables"])
     city_documents.main()
-    assert capsys.readouterr().out == "Verified 15 City review files (0 downloaded).\n"
+    assert capsys.readouterr().out == "Verified 26 City review files (0 downloaded).\n"
     (staged / "documents/council/backgroundfile-171239.pdf").write_bytes(b"other")
     with pytest.raises(ValueError, match="171239"):
         city_documents.main()
