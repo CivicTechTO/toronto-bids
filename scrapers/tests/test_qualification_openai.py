@@ -1022,6 +1022,24 @@ def test_reconcile_charged_tokens_including_nonscorable_attempts(campaign, tmp_p
     paths[0].write_text(json.dumps(trial))
     with pytest.raises(ValueError, match='usage'):
         summarize_candidate_campaign(tmp_path)
+    # Removing both copied fields must not erase the billed incomplete response.
+    for field in ('usage', 'charged_microdollars'):
+        del trial['attempts']['a'][field]
+    paths[0].write_text(json.dumps(trial))
+    with pytest.raises(ValueError, match='usage'):
+        summarize_candidate_campaign(tmp_path)
+
+
+def test_failed_response_with_unverifiable_usage_stays_visible_and_reserved(campaign, tmp_path):
+    paths, budget = campaign
+    raw = response()
+    raw['usage']['input_tokens'] = True
+    with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=raw))) as http:
+        run_sync(paths[0], budget=budget, http=http, api_key='test', limit=1)
+    summary = summarize_candidate_campaign(tmp_path)
+    assert summary['prompt_only']['total']['states']['failed'] == 1
+    assert summary['billed_tokens_by_mode']['sync']['responses'] == 0
+    assert ledger(budget)[0][1:] == ('reserved', 208976)
 
 
 def test_review_required_preserves_execution_and_receipts_without_scoring(campaign, tmp_path, monkeypatch):

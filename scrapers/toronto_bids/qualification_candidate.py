@@ -510,6 +510,22 @@ def _token_usage(rows):
     }
 
 
+def _check_billed_usage(attempt, row, *, batch):
+    """Validate the billed copy even when a terminal response could not be scored."""
+    raw = attempt.get('raw_response')
+    charged, usage = row.get('charged_microdollars'), row.get('usage')
+    try:
+        measured = openai_responses.charge(raw, batch=batch)
+    except ValueError:
+        # Pending, rejected and unverifiable attempts may have no bill yet.
+        if usage is None and (charged is None or (type(charged) is int and charged == 0)):
+            return
+        raise
+    if (identity(raw['usage']) != identity(usage) or attempt.get('dispatch') != 'received'
+            or type(charged) is not int or measured != charged):
+        raise ValueError(f"Unverified billed usage for {row['document']}")
+
+
 def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, count_reviews=None):
     """Reproduce offline prompt-only vs evidence-backed validation measurements."""
     root = Path(root)
@@ -584,12 +600,8 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
                 raise ValueError(f'Inconsistent candidate request identity for {doc_id}')
             if row['state'] in ('success', 'source_review_required') and row.get('provenance_issues'):
                 raise ValueError(f'Unverified candidate response provenance for {doc_id}: {row["provenance_issues"]}')
-            if manifest.get('provider') == 'openai' and (row.get('usage') is not None or row.get('charged_microdollars')):
-                raw = attempt.get('raw_response')
-                measured = openai_responses.charge(raw, batch=mode == 'batch')
-                if (identity(raw['usage']) != identity(row.get('usage')) or attempt.get('dispatch') != 'received'
-                        or type(row.get('charged_microdollars')) is not int or measured != row['charged_microdollars']):
-                    raise ValueError(f'Unverified billed usage for {doc_id}')
+            if manifest.get('provider') == 'openai':
+                _check_billed_usage(attempt, row, batch=mode == 'batch')
             if row['state'] == 'success':
                 if count_reviews is not None:
                     _review_counts(observation, docs[doc_id], attempt, root, count_reviews)
