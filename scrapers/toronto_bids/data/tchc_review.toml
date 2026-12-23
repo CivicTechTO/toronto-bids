@@ -222,6 +222,34 @@ position = 7
 count = 26
 reported = 2025-07-03
 retire = "#7"
+# Individual PAC selections with several locations or elevator groups per call.
+# Each row gives the cache position, PDF page, reference, cached type, PAC day,
+# submitted, opened, cached status, cached title and the selected vendor, price
+# and scope for each line. Cache labels serve only to detect changed responses.
+# Item 10 - BIFAC:2025-104 - Attachment 1
+sites = [
+    [6, 5, "RFP 25022-PP", "RFP", "2025-07-03", 6, 5, "compliant",
+     "Boiler replacement and make up unit replacement - 55 Bleecker Street",
+     [["Bomben Plumbing and Heating Ltd.", "$1,447,000.00", "55 Bleecker Street"]]],
+    [10, 6, "RFP 25022-PP", "RFP", "2025-07-31", 7, 6, "compliant",
+     "Boiler replacement and make up unit replacement - 5 Bellevue Crescent",
+     [["Bomben Plumbing and Heating Ltd.", "$718,000.00", "5 Bellevue Crescent"]]],
+    [11, 6, "RFP 25022-PP", "RFP", "2025-07-31", 7, 6, "compliant",
+     "Boiler replacement and make up unit replacement - 17 Brimley Road",
+     [["Vanguard Mechanical Inc.", "$1,118,248.00", "17 Brimley Road"]]],
+    [13, 6, "RFP 25022-PP", "RFP", "2025-07-31", 7, 6, "compliant",
+     "Boiler replacement - 1700 Finch Avenue East",
+     [["Vanguard Mechanical Inc.", "$1,335,533.00", "1700 Finch Avenue East"]]],
+    [15, 6, "RFP 25022-PP", "RFP", "2025-08-14", 6, 5, "compliant",
+     "Boiler replacement - 35 Shoreham Drive",
+     [["Bomben Plumbing and Heating Ltd.", "$756,000.00", "35 Shoreham Drive"]]],
+    [22, 7, "RFP 25112-PP", "RFP", "2025-08-28", 8, 6, "compliant",
+     "Ventilation system upgrade - 859 Dundas Street East",
+     [["Dunford-Liscio (Ontario) Inc.", "$677,510.00", "859 Dundas Street East"]]],
+    [24, 7, "RFP 25112-PP", "RFP", "2025-09-12", 8, 6, "compliant",
+     "Ventilation system upgrade - 177 Pendrith Street",
+     [["Dunford-Liscio (Ontario) Inc.", "$715,792.00", "177 Pendrith Street"]]],
+]
 
 [invoice_committee]
 file = "2026-11/item_7a_-_2026-109_-_direct_award_microsoft_licensing_services.pdf"
@@ -362,10 +390,13 @@ retire = ""
 # Each selected row records the one-based contract position, PDF page, raw
 # reference, solicitation type, meeting date, submitted count, cached award
 # amount (empty for null) and selected vendor names. See the report headings
-# for evidence of bid participation. No award value becomes a bid price.
+# for evidence of bid participation. Only the reviewed entries under priced
+# have an individually attributable figure in the selected bids column.
 # For calls with multiple allocations, allocation_titles pins the original
 # title at each position. These rows identify participants once per call.
 [onx]
+# Selected price positions and number of envelopes opened.
+priced = { 15 = 4, 26 = 4 }
 file = "2024-10/item_14_-_2024-98_-_q3_2024_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf"
 sha256 = "66410f2c49a90f93947371fd9cf7847a15997bfaffd3fceaf1c75bbe85727344"
 reference = "Change Order (38%)"
@@ -382,6 +413,7 @@ selected = [
     [11, 4, "RFP 24017-PP", "RFP", "2024-07-23", 26, "$704,780.00", ["Eileen Roofing Inc."]],
     [12, 4, "RFP 24017-PP", "RFP", "2024-07-23", 25, "$692,378.00", ["Trinity Roofing Ltd."]],
     [13, 4, "RFP 24025-PP", "RFP", "2024-07-23", 27, "$910,100.00", ["Adco Building Restoration Ltd."]],
+    [15, 4, "RFP 24201-PP", "RFP", "2024-07-23", 4, "$2,586,217.00", ["Bevcon Construction & Paving Ltd."]],
     [16, 5, "RFP 24067", "RFP", "2024-07-31", 10, "$557,346.00", ["MangoApps Inc."]],
     [17, 5, "RFQ 24059", "RFQ", "2024-07-31", 1, "$1,310,570.85", ["Onx Enterprise Solutions Ltd."]],
     [18, 5, "RFP 24007", "RFP", "2024-07-31", 5, "$4,935,000.00 (combined total for all selected vendors)", ["Solid General Contracting Inc.", "Watershed Technologies Inc.", "Vertex Environmental Inc.", "Water Matrix Inc."]],
@@ -398,8 +430,12 @@ selected = [
 8 = "Roof Replacement and Repairs - 801 Mount Pleasant Road"
 11 = "Roof Replacement and Repairs - 120 Townhaven Place"
 12 = "Roof Replacement and Repairs - 1315 Neilson Road"
+15 = "Construction -Topworks, Lid, Pavement Markings and Signage - Lawrence Heights (Northeast District)"
+26 = "Site Service Retrofit - 410 McCowan Road"
 
 [onx_recap]
+# Selected price positions and number of envelopes opened.
+priced = { 7 = 4 }
 file = "2025-03/Public%20Item%2012%20-%20BIFAC2025-20%20-%20Q4%202024%20PAC%20Awards%20and%20Revenue%20Contracts%20w%20attachment.pdf"
 sha256 = "9942e95cc5a1e9c0f528ff069fd645b1c46244f3208821c512acf153e86ab52e"
 repeat = "onx"
@@ -422,6 +458,7 @@ selected = [
 ]
 
 [onx_recap.allocation_titles]
+7 = "Site Service Retrofit"
 10 = "Roof replacement and repairs"
 
 [niche]
@@ -1120,6 +1157,9 @@ selected = [
 9 = "Roof replacement (155 Sherbourne Street)"
 
 [pac_2025_q2]
+allocation_titles = { 13 = "Swimming pool lifeguards and chemical supply" }
+# Selected price positions and number of envelopes opened.
+priced = { 13 = 3 }
 file = "2025-09/item_12_-_2025-72_-_q2_2025_pac_awards_and_revenue_contracts.pdf"
 sha256 = "b02a6a25e4e47bce472b9f0fe7cc95329f0abd500a68d655b1cebe852ad0daf8"
 count = 19
@@ -1129,6 +1169,7 @@ selected = [
     [4, 4, "RFP 24005", "RFP", "2025-04-24", 21, "$746,500.00", ["Enform Architects Inc."]],
     [5, 4, "RFQ 24186", "RFQ", "2025-04-24", 6, "$674,700.00", ["Elcan Industries Inc. o/a Elcan Elevator Ltd."]],
     [7, 4, "RFQ 25027 PP", "RFQ", "2025-05-08", 7, "", ["LCD Mechanical Inc.", "Vanguard Mechanical Inc.", "Bomben Plumbing and Heating Ltd."]],
+    [13, 5, "RFP 24122", "RFP", "2025-06-06", 4, "$3,109,764.00", ["PPL Aquatic, Fitness and Spa for Group Inc."]],
     [14, 5, "RFP 24196", "RFP", "2025-06-06", 3, "$1,054,106.42", ["Black and McDonald Limited"]],
     [15, 5, "RFP 25009 PP", "RFP", "2025-06-06", 9, "$803,850.00", ["Aplus General Contractors Corp."]],
     [16, 6, "RFP 24173", "RFP", "2025-06-06", 9, "$1,206,742.00", ["Bousfields Inc."]],
@@ -1219,3 +1260,103 @@ decision = 2025-07-07
 page = 9
 minutes_sha256 = "a99783b636aad35b4797e1bbace95e78b1cecdb7d72a1a66524e7fafed20ad44"
 offer = ["$3,334,616.00", "Best and final offer", "Initial four-year term (2026–2029)", 4]
+
+# Individual PAC selections with several locations or elevator groups per call.
+# Each row gives the cache position, PDF page, reference, cached type, PAC day,
+# submitted, opened, cached status, cached title and the selected vendor, price
+# and scope for each line. Cache labels serve only to detect changed responses.
+
+[sites_2023_121]
+file = "2023-10/item_11_-_2023-121_-_q3_2023_procurement_award_committee_awards_and_revenue_contracts_r_w_attach.pdf"
+sha256 = "461e76af9986227aec607f5fa4f8162a5ff355f1cc695a42a49bda7e84b69617"
+count = 16
+# Item 11 - BIFAC:2023-121 - Attachment 1
+sites = [
+    [9, 4, "RFP 23020-PP", "RFP", "2023-09-06", 3, 2, "not_stated",
+     "Interior common spaces renovation - 11 Arleta Avenue",
+     [["Joe Pace & Sons Contracting Inc.", "$1,090,946.00", "11 Arleta Avenue"]]],
+    [10, 4, "RFP 23020-PP", "RFP", "2023-09-06", 3, 2, "not_stated",
+     "Interior common spaces renovation - 7 Arleta Avenue",
+     [["Joe Pace & Sons Contracting Inc.", "$1,307,556.00", "7 Arleta Avenue"]]],
+    [11, 5, "RFP 23020-PP", "RFP", "2023-09-06", 2, 2, "not_stated",
+     "Interior common spaces renovation - 61 Pelham Park Gardens",
+     [["Martinway Contracting Ltd.", "$1,594,416.60", "61 Pelham Park Gardens"]]],
+    [14, 5, "RFP 23052-PP", "RFP", "2023-09-21", 4, 2, "not_stated",
+     "Millwork and ventilation upgrades - 1-404 Driftwood Avenue",
+     [["Joe Pace & Sons Contracting Inc.", "$1,754,999.91", "1-404 Driftwood Avenue"]]],
+    [15, 5, "RFP 23052-PP", "RFP", "2023-09-21", 4, 2, "not_stated",
+     "Millwork and ventilation upgrades - 1-25 Shoreham Court",
+     [["Joe Pace & Sons Contracting Inc.", "$1,377,000.00", "1-25 Shoreham Court"]]],
+]
+
+[sites_2023_27]
+file = "2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf"
+sha256 = "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10"
+count = 22
+# Item 6 - BIFAC:2023-27 - Attachment 1
+sites = [
+    [22, 6, "RFQ 22292-PP", "RFQ", "2022-12-22", 4, 4, "not_stated",
+     "Engineering, Procurement and Construction of Solar Photovoltaic Carport System",
+     [["Moose Power Inc.", "$1,040,820.00", "75 Tandridge Crescent"],
+      ["Moose Power Inc.", "$1,148,320.00", "90 Parma Court"]]],
+]
+
+[sites_2024_54]
+file = "2024-05/item_12_-_bifac-2024-54_q1_2024_pac_awards_and_revenue_contracts_w_atth.pdf"
+sha256 = "2baab8afe184192c331bad441ba935ce7a6cab17acd2bb51993c0b8db819cd93"
+count = 19
+# Item 12 - BIFAC:2024-54 - Attachment 1
+sites = [
+    [12, 5, "RFQ 23221", "RFQ", "2024-03-05", 6, 5, "not_stated",
+     "Maintenance of 129 elevators",
+     [["Elcan Industries Inc. o/a Elcan Elevator Ltd.", "$4,243,900.00", "Maintenance of 129 elevators"]]],
+    [13, 6, "RFQ 23221", "RFQ", "2024-03-05", 5, 4, "not_stated",
+     "Maintenance of 114 elevators",
+     [["TK Elevator (Canada) Limited", "$4,889,900.00", "Maintenance of 114 elevators"]]],
+    [16, 6, "RFQ 23221", "RFQ", "2024-03-15", 6, 5, "not_stated",
+     "Maintenance of 98 elevators",
+     [["Elcan Industries Inc. o/a Elcan Elevator Ltd.", "$3,334,500.00", "Maintenance of 98 elevators"]]],
+    [17, 6, "RFP 23236-PP", "RFP", "2024-03-15", 3, 1, "not_stated",
+     "Design and build of solar carports (31 Gilder Drive)",
+     [["Moose Power Inc.", "$964,500.00", "31 Gilder Drive"]]],
+    [18, 6, "RFP 23236-PP", "RFP", "2024-03-15", 3, 1, "not_stated",
+     "Design and build of solar carports (1025 Scarlett Road)",
+     [["Moose Power Inc.", "$1,020,970.00", "1025 Scarlett Road"]]],
+]
+
+[sites_2026_113]
+file = "2026-11/item_7e_-_2026-113_-_q3_2026_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf"
+sha256 = "85161ef0b94ffaf52e8f575b5bd442f225adf564dcdc5a3dd665de714c34db44"
+count = 38
+# Item 7E - BIFAC:2026-113 - Attachment 1
+sites = [
+    [35, 6, "RFPQ 26085-PP", "RFSQ", "2026-09-17", 5, 3, "not_stated",
+     "CCTV upgrades",
+     [["Bosch Building Technologies Inc.", "$690,089.27", "6250 Bathurst Street"]]],
+    [36, 6, "RFPQ 26085-PP", "RFSQ", "2026-09-17", 5, 3, "not_stated",
+     "CCTVC upgrades",
+     [["ABC Security Access Systems", "$574,357.73", "130 Eglinton Avenue East"]]],
+    [37, 6, "RFPQ 26085-PP", "RFSQ", "2026-09-17", 5, 3, "not_stated",
+     "CCTV upgrades",
+     [["Bosch Building Technologies Inc.", "$553,788.50", "145 Strathmore Boulevard"]]],
+]
+
+[sites_2026_91]
+file = "2026-09/Item%209D%20-%202026-91%20-%20Q2%202026%20Procurement%20Award%20Committee%20Awards%20and%20Revenue%20Contracts%20w%20attach%20%28revised%29.pdf"
+sha256 = "52115d9eb9d0b2b457db5830313605f8f819231d99b4fd74b044017a7cd6dac4"
+count = 36
+# Item 9D - BIFAC:2026-91 - Attachment 1
+sites = [
+    [3, 4, "RFP 25270-PP", "RFP", "2026-04-02", 11, 7, "compliant",
+     "Roof replacement construction phase - 176 The Esplanade",
+     [["Proteck Roofing and Sheet Metal", "$870,814.70", "176 The Esplanade"]]],
+    [4, 4, "RFP 25270-PP", "RFP", "2026-04-02", 11, 7, "compliant",
+     "Roof replacement construction phase - Blake-Boultbee",
+     [["Proteck Roofing and Sheet Metal", "$732,313.20", "Blake-Boultbee"]]],
+    [5, 4, "RFP 25270-PP", "RFP", "2026-04-02", 11, 7, "compliant",
+     "Roof replacement construction phase - Flemingdon Park",
+     [["Nortex Roofing Ltd.", "$1,187,103.00", "Flemingdon Park"]]],
+    [12, 5, "RFP 25270-PP", "RFP", "2026-05-05", 15, 8, "compliant",
+     "Roof replacement construction - 3174 Bathurst Street",
+     [["Trinity Roofing Ltd.", "$614,771.00", "3174 Bathurst Street"]]],
+]

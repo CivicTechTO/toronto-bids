@@ -9,6 +9,7 @@ from toronto_bids.linking.agency_portal import apply_reviewed_links, reviewed_li
 from toronto_bids.models import AgencyAward, AgencySolicitation, BackgroundPdf, PortalListing
 from toronto_bids.sources import tchc_review as review
 from toronto_bids.store import db
+from tests.helpers_tchc import include_site_selections
 
 
 def _cache(conn, key, *, sha=None, reference=None, extra=None):
@@ -254,6 +255,9 @@ def _purchase_cache(conn, key, *, change=None):
             awards=[{"supplier_name": name, "amount_raw": value or None}
                     for name, value in zip(names, amounts, strict=True)],
         )
+        if str(position) in doc.get("priced", {}):
+            for a in contracts[position - 1]["awards"]:
+                a.update(amount_basis="net_of_taxes", value_confidential=False)
         if "cached_bids" in doc:
             contracts[position - 1]["bids"] = [
                 dict(a, status=doc["cached_bids"]) for a in contracts[position - 1]["awards"]
@@ -295,6 +299,7 @@ def _purchase_cache(conn, key, *, change=None):
             awards=[dict(supplier_name="Gordon R. Williams Corp.", amount_raw="$1,535,278.65")],
         )
     if key == "microsoft_pac":
+        include_site_selections(contracts, doc)
         contracts[0] = dict(
             decision_date="2025-07-03", title="Preventive maintenance services and demand repairs for 18 elevators",
             solicitation_type="sole_source", stage="single_stage",
@@ -314,7 +319,7 @@ def _purchase_cache(conn, key, *, change=None):
     return url
 
 
-def test_pac_selected_vendors_are_unpriced_participants_on_distinct_calls(conn):
+def test_pac_selected_vendors_have_prices_only_for_reviewed_individual_selections(conn):
     seed_buyers(conn)
     # Deliberately load Q4 ahead of Q3. Reversing database order cannot move an
     # award between reports or change either of the two shared amounts.
@@ -325,7 +330,7 @@ def test_pac_selected_vendors_are_unpriced_participants_on_distinct_calls(conn):
         backfill_from_extraction(conn, "tchc")
         assert _rows(conn, "SELECT count(*), count(DISTINCT native_ref), count(bid_price), count(hst_basis), "
                            "count(price_header) FROM agency_bid WHERE status='not_stated' "
-                           "AND result_stage='Selected bid (Procurement Awards Committee)'") == [(125, 103, 0, 0, 0)]
+                           "AND result_stage='Selected bid (Procurement Awards Committee)'") == [(127, 105, 3, 0, 3)]
         assert _rows(conn, "SELECT native_ref, bidder_name_raw, lot FROM agency_bid "
                            "WHERE native_ref IN ('RFP 23003','RFQ 25027-PP','RFP 25279-PP') ORDER BY 1,2") == [
             ("RFP 23003", "Firenza Plumbing & Heating Ltd.", None),
@@ -1547,3 +1552,49 @@ def test_dufferin_changes_keep_one_original_approval_and_one_named_bid(conn, fir
             ("RFP 20279", "$1,218,533.00", "2026-09-09", review.BASE + path + "#page=8", staff),
         ]
         assert _rows(conn, "SELECT * FROM extraction_cache") == raw
+
+
+@pytest.mark.parametrize("summer,winter", [(True, True), (False, True), (True, False)])
+def test_individual_pac_selection_prices_follow_the_printed_scope_once(conn, summer, winter):
+    seed_buyers(conn)
+    sources = {k: _purchase_cache(conn, k) for k, load in [
+        ("onx", summer), ("onx_recap", winter), ("pac_2025_q2", True),
+    ] if load}
+    expected = [
+        ("RFP 23262-PP", "Firenza Plumbing and Heating Ltd.", "$2,952,575.00", sources["onx_recap" if winter else "onx"]),
+        ("RFP 24122", "PPL Aquatic, Fitness and Spa for Group Inc.", "$3,109,764.00", sources["pac_2025_q2"]),
+    ]
+    if summer:
+        expected.append(("RFP 24201-PP", "Bevcon Construction & Paving Ltd.", "$2,586,217.00", sources["onx"]))
+    for _ in range(2):
+        backfill_from_extraction(conn, "tchc")
+        assert _rows(conn, """
+            SELECT native_ref, bidder_name_raw, bid_price, report_url FROM agency_bid
+            WHERE native_ref IN ('RFP 23262-PP', 'RFP 24122', 'RFP 24201-PP')
+              AND price_header='Total Value of Selected Bids (excl. taxes)'
+              AND status='not_stated' AND hst_basis IS NULL AND lot IS NULL ORDER BY 1
+        """) == expected
+        assert _rows(conn, """
+            SELECT native_ref, supplier_name_raw, award_amount, report_url FROM agency_award
+            WHERE native_ref IN ('RFP 23262-PP', 'RFP 24122', 'RFP 24201-PP') ORDER BY 1
+        """) == expected
+
+
+@pytest.mark.parametrize("key,slot", [("onx", 15), ("onx", 26), ("onx_recap", 7), ("pac_2025_q2", 13)])
+@pytest.mark.parametrize("damage", [
+    lambda c: c["awards"][0].update(value_confidential=True),
+    lambda c: c["awards"][0].update(amount_basis="including_HST"),
+    lambda c: c.update(declared_compliant=45),
+    lambda c: c.update(title="Different division"),
+])
+def test_price_review_cannot_override_a_changed_selection_or_its_reprint(conn, key, slot, damage):
+    seed_buyers(conn)
+    if key.startswith("onx"):
+        _purchase_cache(conn, "onx_recap" if key == "onx" else "onx")
+    _purchase_cache(conn, key, change=lambda contracts: damage(contracts[slot - 1]))
+    before = _rows(conn, "SELECT * FROM extraction_cache")
+    with pytest.raises(RuntimeError, match="TCHC PAC"):
+        backfill_from_extraction(conn, "tchc")
+    assert not _rows(conn, "SELECT * FROM agency_bid")
+    assert not _rows(conn, "SELECT * FROM agency_award")
+    assert _rows(conn, "SELECT * FROM extraction_cache") == before

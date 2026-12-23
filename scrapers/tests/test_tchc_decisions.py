@@ -8,9 +8,10 @@ from toronto_bids.buyers import seed_buyers
 from toronto_bids.extract import EXTRACTOR_VERSION
 from toronto_bids.extraction import backfill_from_extraction
 from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation
-from toronto_bids.sources import tchc_awards, tchc_decisions
+from toronto_bids.sources import tchc_awards, tchc_decisions, tchc_review
 from toronto_bids.sources.tchc_decisions import BASE, EVIDENCE
 from toronto_bids.store import db
+from tests.helpers_tchc import include_site_selections
 
 
 def _rows(conn, sql):
@@ -28,6 +29,9 @@ def _load(conn, report, awards, *, bids=(), count=None, sha=None, **fields):
         bids=[dict(supplier_name=name, amount_raw=value or None, status=status) for name, value, status in bids],
         **fields,
     ))
+    sites = tchc_review.REPORTS["sites_2024_54"]
+    if digest == sites["sha256"]:
+        include_site_selections(contracts, sites)
     db.mark_extracted(conn, digest, EXTRACTOR_VERSION, json.dumps({"contracts": contracts}))
     return BASE + path
 
@@ -126,10 +130,10 @@ def test_fire_group_award_is_not_a_bid_price_and_the_earlier_firm_withdrew(conn)
     _load(conn, table["report"], [("Oak Ridge Building Solutions Inc.", "$7,355,383.30")],
           bids=table["bids"], count=3)
     backfill_from_extraction(conn, "tchc")
-    assert _rows(conn, "SELECT status,bid_price FROM agency_bid ORDER BY 1") == [
+    assert _rows(conn, "SELECT status,bid_price FROM agency_bid WHERE native_ref='RFP 23059' ORDER BY 1") == [
         ("compliant", None), ("not_stated", None), ("withdrawn", None),
     ]
-    assert _rows(conn, "SELECT count(*) FROM agency_award") == [(3,)]
+    assert _rows(conn, "SELECT count(*) FROM agency_award WHERE native_ref='RFP 23059'") == [(3,)]
 
 
 @pytest.mark.parametrize("sha", [None, "unknown"])

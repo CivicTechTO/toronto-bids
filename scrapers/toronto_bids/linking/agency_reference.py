@@ -103,11 +103,12 @@ def report_reference(council_reference, url):
     return url
 
 
-def normalize_stored_references(conn, buyer_slug, buyer_id, source):
+def normalize_stored_references(conn, buyer_slug, buyer_id, source, *, deferred_refs=()):
     """Re-key deterministic reference aliases inside the caller's transaction.
 
     Merges colliding rows by keeping canonical non-null values, filling NULLs from the
-    alias, and spanning min(first_seen)/max(last_seen).
+    alias, and spanning min(first_seen)/max(last_seen). Defer calls with pending
+    lot evidence so that distinct prices cannot collapse under one flat key.
     """
     keys = {
         "agency_solicitation": ("buyer_id", "native_ref"),
@@ -127,7 +128,7 @@ def normalize_stored_references(conn, buyer_slug, buyer_id, source):
                 ref = normalize_agency_reference(buyer_slug, old["native_ref"])
             except ValueError:
                 continue  # Keep ambiguous references unchanged.
-            if not ref or ref == old["native_ref"]:
+            if not ref or ref == old["native_ref"] or ref in deferred_refs:
                 continue
             new = old | {"native_ref": ref}
             # Match the expression indexes in schema.sql, including a missing lot.
