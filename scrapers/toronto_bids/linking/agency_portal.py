@@ -32,7 +32,7 @@ def ttc_identifiers(text):
     normalized = re.sub(r"[_\u00ad\u2010-\u2015\u2212]", "-", text or "").upper()
     codes = {re.sub(r"[\s-]", "", code) for code in _TTC_NUMBER.findall(normalized)}
     codes.update(f"ABYS{section}-{contract}" for section, contract in re.findall(
-        r"\bABYS(\d+)\s*-\s*(\d+)\b", normalized))
+        r"\bABYS[\s-]*(\d+)[\s-]+(\d+)\b", normalized))
     return codes | {f"{prefix}-{number}" for prefix, number in _TTC_PROJECT.findall(normalized)}
 
 
@@ -216,10 +216,8 @@ def apply_reviewed_links(conn, buyer_id, source):
     if not links:
         return 0
     kind = "ttc_board" if source == "ttc_board" else "agency_board"
-    return conn.executemany(
-        """UPDATE agency_solicitation SET portal_url=:portal_url
-           WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
-             AND title IN (:title, :alternate_title) AND closing_date IS :board_date AND portal_url IS NULL
+    match = """buyer_id=:buyer AND source=:source AND native_ref=:native_ref
+             AND title IN (:title, :alternate_title) AND closing_date IS :board_date
              AND (:notice_dates_only=0 OR posted_date IS NULL)
              AND ((:confirmation_url IS NULL
                    AND (:posted_date IS NULL OR posted_date IN (:posted_date, :alternate_posted_date)))
@@ -236,7 +234,8 @@ def apply_reviewed_links(conn, buyer_id, source):
                         AND d.kind='ttc_board' AND d.sha256=:confirmation_sha256 AND d.http_status IS NULL
                   )))
              AND NOT EXISTS (SELECT 1 FROM agency_solicitation taken
-                             WHERE taken.buyer_id=:buyer AND taken.portal_url=:portal_url)
+                             WHERE taken.buyer_id=:buyer AND taken.portal_url=:portal_url
+                               AND taken.id<>agency_solicitation.id)
              AND EXISTS (
                  SELECT 1 FROM portal_listing p
                  WHERE p.buyer_id=:buyer AND p.source=:portal AND p.portal_url=:portal_url
@@ -259,7 +258,27 @@ def apply_reviewed_links(conn, buyer_id, source):
                  OR EXISTS (SELECT 1 FROM agency_award
                             WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
                               AND COALESCE(staff_report_url, report_url)=:report_url)
-             )""",
-        (dict(link, buyer=buyer_id, source=source, portal=_PORTALS[source], kind=link.get("kind", kind))
-         for link in _supporting_reports(_without_reposts(conn, buyer_id, links))),
+             )"""
+    candidates = [
+        dict(link, buyer=buyer_id, source=source, portal=_PORTALS[source], kind=link.get("kind", kind))
+        for link in _supporting_reports(_without_reposts(conn, buyer_id, links))
+    ]
+    if source == "ttc_board":
+        # Check previous matches before filling any blank URL. A newly ambiguous window
+        # needs review, even if the Board facts would otherwise replay without changes.
+        held = set(map(tuple, conn.execute(
+            "SELECT native_ref,portal_url FROM agency_solicitation "
+            "WHERE buyer_id=? AND source=? AND portal_url IS NOT NULL", (buyer_id, source),
+        )))
+        stale = held.intersection((link["native_ref"], link["portal_url"]) for link in links)
+        for candidate in candidates:
+            pair = candidate["native_ref"], candidate["portal_url"]
+            if pair in stale and conn.execute(
+                "SELECT 1 FROM agency_solicitation WHERE portal_url=:portal_url AND " + match, candidate,
+            ).fetchone():
+                stale.remove(pair)
+        if stale:
+            raise ValueError(f"Changed evidence for TTC notice {min(stale)[1]}")
+    return conn.executemany(
+        "UPDATE agency_solicitation SET portal_url=:portal_url WHERE portal_url IS NULL AND " + match, candidates,
     ).rowcount
