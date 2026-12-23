@@ -561,16 +561,68 @@ def test_decision_register_matches_the_original_library_sources():
     assert len({portal for portal, _ in pairs}) == 47
 
 
-def test_library_links_keep_both_grounds_reports_and_the_earlier_calls():
+def _supporting_report_pairs(collection):
     from toronto_bids.linking.agency_portal import reviewed_links
-    from toronto_bids.sources import bonfire_publishers, tpl_review
+    from toronto_bids.sources import bonfire_publishers
 
-    staff = {link["portal_url"].rsplit("/", 1)[1]: link for link in reviewed_links("tpl_board")}
+    links = reviewed_links(f"{collection}_board")
+    staff = {link["portal_url"].rsplit("/", 1)[1]: link for link in links}
     pairs = {
         (notice["opportunity"], doc["url"], doc["sha256"], notice["report_sha256"])
-        for doc in bonfire_publishers.DECISIONS if doc["collection"] == "tpl"
+        for doc in bonfire_publishers.DECISIONS if doc["collection"] == collection
         for notice in doc["notices"]
     }
+    return staff, pairs
+
+
+def test_housing_reports_and_attachments_belong_to_their_own_notice():
+    from toronto_bids.sources import tchc_decisions
+
+    staff, pairs = _supporting_report_pairs("tchc")
+    # Three adjacent July 2022 items describe different calls. Each PDF
+    # must stay attached to its own notice and original staff report.
+    papers = {
+        "37654": (
+            "2023-11/item_2f_-_attachment_1_-_appliance_program_primary_and_backup_"
+            "vendors_by_regions_final_05_17_21_a.pdf",
+            "7e75026a29b08fcfc87cfa36d11d2888e9413d0d82e690a1be4a8ce9ddc2c2a2",
+        ),
+        "48209": (
+            "2023-11/item_8d_-attachment_2_-_ca_kitchen_sanitary_drain_treatment_and_"
+            "cleaning_program_briefing_note_re_cost_estimates_a.pdf",
+            "cc77a50c78f23cc9e9a4e76b87bfd6da1c0486570611b3d30b98347d5df3af1c",
+        ),
+        "49878": (
+            "2023-11/item_7a_-_va_multiple_vendors_demand_electrical_maintenance_services_a.pdf",
+            "160d27b543c83d0392e066ed1e65b5a1a54de4245bb991ddb6e6644898c77698",
+        ),
+        "51091": (
+            "2023-11/item_7b_-_ca_midsteel_mechanical_ptac_and_fan_coils_a.pdf",
+            "fd3ad88d5649bca4b03526b9d4c2ab580a0b07703d2adf4b3e4b41556d4a7021",
+        ),
+        "27841": (
+            "2023-11/item_7i_-_co_for_additional_consultant_fees_for_tenant_service_hubs_a.pdf",
+            "e028dcea5e24067fcc9449a8e48db97cb15983e3587ef887368b7e4555f85cfd",
+        ),
+        "76955": (
+            "2024-07/item_10b-_2024-49-rfp_integrated_pest_management_services_r.pdf",
+            "776edb2c0c8e3a45b3d349ca9779ee1834faaaa79839550df90f4c87de600e72",
+        ),
+        "83974": (
+            "2025-02/item_15b_-_2025-11_-_vendor_award_-_grounds_maintenance_and_snow_"
+            "clearing_services_program.pdf",
+            "67a3e392d94b3a4b66b2d66a4b9b7acffb158b1b70fff8bc89285d21e85d101e",
+        ),
+    }
+    for number, (path, digest) in papers.items():
+        link = staff[number]
+        assert (link["portal_url"], tchc_decisions.BASE + path, digest, link["sha256"]) in pairs
+
+
+def test_library_links_keep_both_grounds_reports_and_the_earlier_calls():
+    from toronto_bids.sources import tpl_review
+
+    staff, pairs = _supporting_report_pairs("tpl")
 
     def check(number, url, digest):
         link = staff[number]
