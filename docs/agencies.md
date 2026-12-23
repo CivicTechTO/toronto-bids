@@ -194,6 +194,8 @@ On CreateTO’s MERX profile, a nonblank Owner Organization takes precedence. If
 
 Run `tb backfill-portal-metadata` to fill gaps from the latest successfully archived Bonfire collections and MERX notice pages. It checks manifest and content hashes and matches existing URLs within each buyer and source. It never contacts a portal, creates listings, replaces populated fields or advances observation dates. Each buyer's changes commit together. Subsequent live captures update the observations.
 
+The [MERX index review](research/merx-publication-dates.md) checks every saved Bid Results and Awarded page for publication dates. These can be visible even when a notice is gated. Use the detailed award or an independent decision to establish the award date, supplier and amount.
+
 For the other [shared-services check](https://github.com/CivicTechTO/toronto-bids/issues/318), the [Toronto Seniors Housing procurement policy](https://www.torontoseniorshousing.ca/policies/procurement-policy/) describes procurement administered by Toronto Community Housing. The December 18 release has 912 Toronto Community Housing listings, 22 Toronto Seniors Housing listings and 35 joint listings. After December 31, 2026 check the current policy, any new procurement venue and the department on new notices. Retain historical buyer labels if the service changes.
 
 On a copy of the December 18 release, replaying the held pages added result indicators to 3,545 MERX listings. Across all buyers, 5,305 listings had a result indicator. Four more had a buyer label alone. A second pass changed no fields. If two latest records share a timestamp and disagree, the review stops for that buyer.
