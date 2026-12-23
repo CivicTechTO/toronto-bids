@@ -7,7 +7,7 @@ import re
 import time
 import shutil
 import warnings
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
@@ -33,6 +33,10 @@ class NoticeScopeError(ValueError):
     """An advertised link, issuing organization or tab points to a different notice or buyer."""
 
 
+class _NoticeRestricted(PermissionError):
+    """A public page or route explicitly requires a MERX entitlement."""
+
+
 def _class(name):
     return 'contains(concat(" ",normalize-space(@class)," ")," ' + name + ' ")'
 
@@ -47,7 +51,7 @@ def _tree(content):
         e.drop_tree()
     text = _text(tree)
     if 'An action is required before access to this content is granted' in text:
-        raise PermissionError('MERX detail requires account entitlement; listing retained')
+        raise _NoticeRestricted('MERX detail requires account entitlement; listing retained')
     return tree
 
 
@@ -400,14 +404,39 @@ def detail_metadata(content, notice_id, *, owner_labels=(), expected_issuer=None
     return fields.get('Solicitation Number'), owner if owner in owner_labels else None, notice, tabs
 
 
-def capture_details(conn, session, listing, detail_url, notice_id, *, fetch=None, observations=None,
-                    owner_labels=(), expected_issuer=None):
-    """Fetch a notice detail page and advertised bid-results/award AJAX tabs."""
+@dataclass
+class _Detail:
+    listing: PortalListing
+    rows: list[AgencyBid | AgencyAward]
+    notes: list[dict]
+    bid_url: str | None
+
+    @property
+    def disclosure(self):
+        # Only this capture counts. A held bid or a new award cannot
+        # establish that this capture saw named bidder rows.
+        if not self.bid_url:
+            return self.listing.result_notice
+        return 'empty_bid_results' if self.notes else 'bidder_rows'
+
+    def save(self, conn):
+        with conn:
+            db.upsert_row(conn, self.listing, overwrite=True)
+            for row in self.rows:
+                db.upsert_row(conn, row, overwrite=True)
+
+
+def _read_detail(listing, detail_url, notice_id, *, fetch, owner_labels, expected_issuer, bid_claims):
     if '/public/supplier/interception/' in urlsplit(detail_url).path:
-        raise PermissionError('legacy detail entitlement unverified; public listing retained')
-    fetch = fetch or (lambda url: session.get(url).content)
+        raise _NoticeRestricted('legacy detail entitlement unverified; public listing retained')
     native_ref, owner, notice, tabs = detail_metadata(
         fetch(detail_url), notice_id, owner_labels=owner_labels, expected_issuer=expected_issuer)
+    bid_url = tabs.get('bid-results')
+    if bid_url:
+        claims = bid_claims.setdefault(bid_url, set())
+        claims.add(notice_id)
+        if len(claims) > 1:
+            raise NoticeScopeError('MERX bid results shared by different notices')
     rows = []
     notes = []
     for tab, url in tabs.items():
@@ -417,14 +446,54 @@ def capture_details(conn, session, listing, detail_url, notice_id, *, fetch=None
         if tab == 'bid-results' and not parsed:
             notes.append(dict(notice_id=notice_id, kind='no_bidder_disclosure', source_url=url,
                 reason='Public result tab contains no bidder entries and explicitly reports no result files.'))
-    with conn:
-        db.upsert_row(conn, replace(listing, native_ref=native_ref or listing.native_ref,
-                                    buyer_label=owner, result_notice=notice), overwrite=True)
-        for row in rows:
-            db.upsert_row(conn, row, overwrite=True)
+    return _Detail(replace(listing, native_ref=native_ref or listing.native_ref,
+                           buyer_label=owner, result_notice=notice), rows, notes, bid_url)
+
+
+def capture_details(conn, session, listing, detail_url, notice_id, *, fetch=None, observations=None,
+                    owner_labels=(), expected_issuer=None):
+    """Fetch and store the advertised results of one independent notice."""
+    detail = _read_detail(listing, detail_url, notice_id, fetch=fetch or (lambda url: session.get(url).content),
+                          owner_labels=owner_labels, expected_issuer=expected_issuer, bid_claims={})
+    detail.save(conn)
     if observations is not None:
-        observations.extend(notes)
-    return len(rows)
+        observations.extend(detail.notes)
+    return len(detail.rows)
+
+
+def _capture_notices(conn, portal, listings, links, fetch, report):
+    disclosure = report['bidder_disclosure']
+    # Bid tabs have no printed reference. Wait until every checked
+    # notice has claimed its tab before attaching any bidder names.
+    pending, bid_claims = {}, {}
+    try:
+        for nid, listing in listings.items():
+            try:
+                pending[nid] = _read_detail(listing, links[nid], nid,
+                    fetch=fetch, bid_claims=bid_claims,
+                    owner_labels=portal.get('owner_labels', ()), expected_issuer=portal['body'])
+            except _NoticeRestricted as exc:
+                disclosure[nid] = 'access_required'
+                report['detail_gaps'].append(dict(notice_id=nid, reason=str(exc)))
+            except Exception as exc:
+                disclosure[nid] = 'failed'
+                report['failures'].append(f'detail:{nid}: {exc}')
+                if not isinstance(exc, ValueError):
+                    break
+    finally:
+        for nid, detail in pending.items():
+            try:
+                if detail.bid_url and len(bid_claims[detail.bid_url]) > 1:
+                    raise NoticeScopeError('MERX bid results shared by different notices')
+                detail.save(conn)
+                report['detail_facts'] += len(detail.rows)
+                report['detail_notes'].extend(detail.notes)
+                disclosure[nid] = detail.disclosure
+            except Exception as exc:
+                disclosure[nid] = 'failed'
+                report['failures'].append(f'detail:{nid}: {exc}')
+                if not isinstance(exc, ValueError):
+                    break
 
 
 def capture_portal(conn, portal, *, backfill=False, resume=False, details=False, sections=None,
@@ -451,13 +520,16 @@ def capture_portal(conn, portal, *, backfill=False, resume=False, details=False,
             data = (root / (held['sha256'] + '.bin')).read_bytes()
             if hashlib.sha256(data).hexdigest() != held['sha256']:
                 raise ValueError('MERX held page failed hash verification')
+            report['reused_pages'] += 1
             return data
         response = session.get(url)
         if backfill:
             pointer.write_text(json.dumps(dict(url=url, sha256=hashlib.sha256(response.content).hexdigest())))
         return response.content
     report = dict(buyer=portal['slug'], mode='backfill' if backfill else 'incremental',
-                  started_at=clock().isoformat(), keyword=keyword, details_requested=details, sections={}, failures=[], detail_gaps=[], detail_notes=[], detail_facts=0)
+                  started_at=clock().isoformat(), keyword=keyword, details_requested=details,
+                  sections={}, failures=[], detail_gaps=[], detail_notes=[], detail_facts=0,
+                  bidder_disclosure={}, reused_pages=0)
     all_listings, all_links = {}, {}
     def query(section, keyword='', direction='DESC', *, window=False):
         base = portal['portal_url'] + '/solicitations/' + SECTIONS[section][0]
@@ -493,7 +565,7 @@ def capture_portal(conn, portal, *, backfill=False, resume=False, details=False,
         return total, rows
     network_stopped = False
     try:
-        for section in sections or SECTIONS:
+        for section in dict.fromkeys(sections or SECTIONS):
             try:
                 total, rows = query(section, keyword or '', window=True)
                 union = set(rows)
@@ -536,24 +608,21 @@ def capture_portal(conn, portal, *, backfill=False, resume=False, details=False,
                     network_stopped = True
                     break
         if details and not network_stopped:
-            for nid, listing in all_listings.items():
-                try:
-                    report['detail_facts'] += capture_details(conn, session, listing, all_links[nid], nid,
-                        fetch=fetch_page if backfill else None, observations=report['detail_notes'],
-                        owner_labels=portal.get('owner_labels', ()), expected_issuer=portal['body'])
-                except PermissionError as exc:
-                    report['detail_gaps'].append(dict(notice_id=nid, reason=str(exc)))
-                except Exception as exc:
-                    report['failures'].append(f'detail:{nid}: {exc}')
-                    if not isinstance(exc, ValueError):
-                        break
+            _capture_notices(conn, portal, all_listings, all_links, fetch_page, report)
+    except BaseException as exc:
+        report['failures'].append(f'capture interrupted: {type(exc).__name__}')
+        raise
     finally:
         report['requests'] = session.requests
         report['finished_at'] = clock().isoformat()
         report['listings'] = len(all_listings)
-        report['bidder_disclosure_complete'] = not report['detail_notes']
         report['complete'] = not report['failures'] and not report['detail_gaps'] and not report['detail_notes'] and all(
             s['complete'] for s in report['sections'].values())
+        disclosure = report['bidder_disclosure']
+        for nid in all_listings:
+            disclosure.setdefault(nid, 'not_checked' if details else 'not_requested')
+        report['bidder_disclosure_complete'] = (
+            report['complete'] and bool(disclosure) and set(disclosure.values()) == {'bidder_rows'})
         encoded = json.dumps(report, sort_keys=True, indent=2) + '\n'
         digest = hashlib.sha256(encoded.encode()).hexdigest()
         (root / ('capture-' + digest + '.json')).write_text(encoded)
@@ -571,7 +640,9 @@ def run_merx_capture(conn, *, log=lambda m: None):
         try:
             results[portal['slug']] = capture_portal(conn, portal, details=True, log=log)
         except Exception as exc:
-            results[portal['slug']] = dict(listings=0, detail_facts=0, detail_gaps=[],
-                failures=[str(exc)])
+            results[portal['slug']] = dict(
+                listings=0, detail_facts=0, detail_gaps=[], failures=[str(exc)],
+                bidder_disclosure={}, bidder_disclosure_complete=False, complete=False,
+            )
             log(f"FAILED merx:{portal['slug']}: {exc}")
     return results
