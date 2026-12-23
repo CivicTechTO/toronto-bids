@@ -88,6 +88,12 @@ def build_parser() -> argparse.ArgumentParser:
     details.add_argument("--headed", action="store_true")
     details.add_argument("--refresh", action="store_true", help="Revisit completed opportunities")
 
+    listing_check = sub.add_parser("verify-bonfire-listings", help="Replay a public Bonfire listing capture offline")
+    listing_check.add_argument("folder", type=Path, help="Saved Bonfire buyer directory")
+    listing_check.add_argument("--on", required=True, help="UTC date or landing manifest SHA-256")
+    listing_check.add_argument("--compare", metavar="EARLIER", help="Earlier UTC date or landing manifest SHA-256")
+    listing_check.add_argument("--database", type=Path, help="Check against a saved release read-only")
+
     check = sub.add_parser("verify-bonfire-details", help="Check capture receipts against the archive offline")
     check.add_argument("--only", choices=[p["slug"] for p in config.BONFIRE_PORTALS])
     check.add_argument("--database", type=Path, help="Read a saved SQLite release instead of the working database")
@@ -597,6 +603,18 @@ def _cmd_bonfire_details(args) -> int:
             conn.close()
 
 
+def _cmd_verify_bonfire_listings(args) -> int:
+    from toronto_bids.sources.bonfire_snapshot import verify_snapshot
+
+    try:
+        report = verify_snapshot(args.folder, args.on, args.database, compare=args.compare)
+    except (OSError, ValueError, TypeError, KeyError, OverflowError, sqlite3.Error) as exc:
+        print(f"Bonfire listing verification failed: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_verify_bonfire_details(args) -> int:
     from toronto_bids.sources.bonfire_details import verify_details
 
@@ -885,6 +903,7 @@ def main(argv: list[str] | None = None) -> int:
         "capture-bonfire-listings": _cmd_capture_listings,
         "archive-bonfire-document": _cmd_archive_bonfire_document,
         "capture-bonfire-details": _cmd_bonfire_details,
+        "verify-bonfire-listings": _cmd_verify_bonfire_listings,
         "verify-bonfire-details": _cmd_verify_bonfire_details,
         "capture-bids-tenders": _cmd_capture_listings,
         "verify-trca-calendar": _cmd_verify_calendar,

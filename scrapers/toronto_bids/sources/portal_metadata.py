@@ -68,14 +68,8 @@ def _bonfire(root, portal, buyer_id):
     # A project can move between sections. Use the most recent observation.
     by_url = {}
     for _, at, content in _held(root, urls):
-        projects, payload = bonfire.parse_section(content)
-        seen = set()
-        for record in projects:
-            row = bonfire._listing(record, payload, base, buyer_id, at,
-                                   department_labels=portal.get("department_labels", ()))
-            if row.portal_url in seen:
-                raise ValueError("Bonfire repeated project within one collection")
-            seen.add(row.portal_url)
+        rows, _ = bonfire.listing_rows(portal, [bonfire.parse_section(content)], buyer_id, at)
+        for row in rows.values():
             previous = by_url.get(row.portal_url)
             if previous is None or at > previous[0]:
                 by_url[row.portal_url] = at, row
