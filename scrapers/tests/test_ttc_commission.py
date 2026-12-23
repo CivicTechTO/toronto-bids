@@ -187,3 +187,15 @@ def test_any_changed_source_blocks_the_whole_import(conn, tmp_path, staged, chan
         review.import_history(conn, tmp_path)
     for table in ("agency_solicitation", "agency_award", "agency_bid"):
         assert not conn.execute(f"SELECT 1 FROM {table}").fetchone()
+
+
+def test_unrelated_legacy_record_without_source_and_submission_stages(conn, tmp_path, staged):
+    buyer, _, _ = staged
+    conn.execute("INSERT INTO agency_solicitation(buyer_id,native_ref,source) VALUES(?, 'other', NULL)", (buyer,))
+    assert review.import_history(conn, tmp_path)["agency_solicitation"] == 5
+    assert conn.execute("SELECT source FROM agency_solicitation WHERE native_ref='other'").fetchone()[0] is None
+    assert list(map(tuple, conn.execute("SELECT lot,result_stage FROM agency_bid ORDER BY bidder_name_raw"))) == [
+        (None, "Sole-source proposal"),
+        (None, "Lowest priced qualified bidder"),
+        (None, "Earlier public competition, highest-rated qualified proponent"),
+    ]

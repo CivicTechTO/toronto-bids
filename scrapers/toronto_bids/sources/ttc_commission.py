@@ -6,9 +6,9 @@ import re
 import tomllib
 
 from toronto_bids.linking.agency_reference import normalize_agency_reference
-from toronto_bids.models import AgencyAward, AgencySolicitation
+from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation
 from toronto_bids.sources import ttc_confirmations, ttc_minutes, ttc_submissions
-from toronto_bids.sources.reviewed import check_report_aliases, import_agency_rows
+from toronto_bids.sources.reviewed import import_agency_rows, report_references
 from toronto_bids.sources.ttc_submissions import BUYER, SOURCE, documents
 
 
@@ -130,11 +130,14 @@ def import_history(conn, data_dir):
             ))
             groups["agency_award"].append(award)
             if "submission" in call:
-                groups["agency_bid"].append(ttc_submissions._bid(
-                    buyer, ref, staff, call, call["supplier"], call["status"], lot=call["submission"],
+                groups["agency_bid"].append(AgencyBid(
+                    buyer, ref, call["supplier"], report_url=staff, source=SOURCE,
+                    status=call["status"], result_stage=call["submission"],
                 ))
     # Other reviews also use ttc_board. Only these reports are exclusive, not entire meeting pages.
     pdfs = {url for url, _, kind in documents(review) if kind != "inline"}
     refs = {row.native_ref for row in groups["agency_solicitation"]}
-    check_report_aliases(conn, buyer, refs, pdfs, reviewed_source=None)
+    for table, ref, _, urls in report_references(conn, buyer):
+        if ref not in refs and not pdfs.isdisjoint(urls):
+            raise ValueError(f"Conflicting TTC report reference {ref} in {table}")
     return import_agency_rows(conn, buyer, [], groups, _reference)
