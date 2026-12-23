@@ -25,7 +25,7 @@ def staged(conn, tmp_path, monkeypatch):
         if "linked" not in r and "early_work" not in r and not any("completion" in p for p in r["evidence"])
     ]
     assert len(review) == 29
-    assert len(list(confirmations.documents(review))) == 60
+    assert len(list(confirmations.documents(review))) == 63
     assert len(list(confirmations.pages(review))) == 19
     root = tmp_path / "agencies/ttc_history"
     (root / "documents").mkdir(parents=True)
@@ -60,25 +60,50 @@ def staged(conn, tmp_path, monkeypatch):
         meeting = date.fromisoformat(day)
         title = f"<title>Board Meeting - {meeting:%B} {meeting.day}, {meeting.year}</title>"
         (root / "pages" / (archive + ".html")).write_text(title + "".join(content[archive]), encoding="utf-8")
+    texts = {ttc_review.BOARD + s["pdf"]: "\f" * (int(s["pages"]) - 1) + s["passage"]
+             for item in review for s in item["evidence"] if "passage" in s}
     for url, digest, kind in confirmations.documents(review):
-        db.upsert_row(conn, BackgroundPdf(url, sha256=digest, kind=kind), overwrite=False)
+        db.upsert_row(conn, BackgroundPdf(url, sha256=digest, kind=kind, text=texts.get(url)), overwrite=False)
     conn.commit()
     monkeypatch.setattr(confirmations, "confirmations", lambda: review)
     return tmp_path
 
 
+def test_hybrid_conversion_keeps_the_unpriced_325_bus_vote_and_separate_tender_prices(conn, staged):
+    ref = "P32PL17757"
+    original = list(conn.execute("SELECT * FROM agency_bid WHERE native_ref=?", (ref,)))
+    confirmations.import_history(conn, staged)
+    rows = list(conn.execute("SELECT * FROM agency_award WHERE native_ref=? ORDER BY id", (ref,)))
+    assert len(rows) == 2
+    purchase, conversion = rows
+    assert purchase["award_date"] == "2017-09-05" and purchase["award_amount"] is None
+    assert purchase["lot"] == "325 low floor clean diesel buses"
+    assert conversion["supplier_name_raw"] == purchase["supplier_name_raw"]
+    assert conversion["award_amount"] == "$15.9 million" and conversion["award_amount_numeric"] == 15_900_000
+    assert conversion["award_date"] is None
+    assert conversion["lot"] == "January 2018 change – 54 of 325 diesel buses to hybrids"
+    assert conversion["report_url"].endswith("#page=12") and "2018/June-12" in conversion["report_url"]
+    assert conversion["staff_report_url"] == purchase["staff_report_url"]
+    # A previous import can already contain the original approval.
+    conn.execute("DELETE FROM agency_award WHERE id=?", (conversion["id"],))
+    assert confirmations.import_history(conn, staged) == {"agency_award": 1}
+    assert conn.execute("SELECT * FROM agency_award WHERE id=?", (purchase["id"],)).fetchone() == purchase
+    assert list(conn.execute("SELECT * FROM agency_bid WHERE native_ref=?", (ref,))) == original
+
+
 def test_original_award_dates_limits_and_evidence(conn, staged):
-    assert confirmations.import_history(conn, staged) == {"agency_award": 45}
+    assert confirmations.import_history(conn, staged) == {"agency_award": 46}
     assert conn.execute("SELECT count(*) FROM agency_solicitation WHERE status='awarded'").fetchone()[0] == 29
-    assert conn.execute("SELECT count(*) FROM agency_award WHERE award_date IS NULL").fetchone()[0] == 16
+    assert conn.execute("SELECT count(*) FROM agency_award WHERE award_date IS NULL").fetchone()[0] == 17
     assert conn.execute("""
         SELECT count(*) FROM agency_award a WHERE a.staff_report_url<>a.report_url AND EXISTS (
             SELECT 1 FROM agency_bid b WHERE b.buyer_id=a.buyer_id AND b.native_ref=a.native_ref
               AND b.report_url=a.staff_report_url
         )
-    """).fetchone()[0] == 45
+    """).fetchone()[0] == 46
     named = {ref: (amount, day) for ref, amount, day in conn.execute("""
         SELECT native_ref, award_amount_numeric, award_date FROM agency_award WHERE native_ref NOT LIKE 'https:%'
+          AND lot IS NOT 'January 2018 change – 54 of 325 diesel buses to hybrids'
     """)}
     assert named == {
         "SH-00-Z01": (4370000, "2001-05-14"),
@@ -312,7 +337,7 @@ def wilson(conn, tmp_path, monkeypatch):
     buyer = seed_buyers(conn)["toronto-transit-commission"]
     review = confirmations.confirmations()
     assert len(review) == 48
-    assert len(list(confirmations.documents(review))) == 84
+    assert len(list(confirmations.documents(review))) == 87
     assert len(list(confirmations.certificates(review))) == 17
     assert len(list(confirmations.articles(review))) == 1
     assert len(list(confirmations.pages(review))) == 20
@@ -1074,4 +1099,33 @@ def test_finch_requires_distinct_awarded_scope_and_notice(conn, tmp_path, finch,
     before = conn.total_changes
     with pytest.raises(ValueError):
         confirmations.import_history(conn, tmp_path)
+    assert conn.total_changes == before
+
+
+@pytest.mark.parametrize("change", [
+    "extra_bus", "pending_price", "delegation", "other_name", "before", "later", "split", "different_call",
+])
+def test_hybrid_conversion_rejects_wrong_price_or_authority_before_any_writes(conn, staged, change):
+    item = next(i for i in confirmations.confirmations() if i.get("reference") == "P32PL17757")
+    name = item["awards"][0][0]
+    buyer, = conn.execute("SELECT id FROM buyer WHERE slug='toronto-transit-commission'").fetchone()
+    if change == "extra_bus":
+        item["hybrid_change"][1] = 55
+    elif change == "pending_price":
+        item["hybrid_change"][2] = "$295,000"
+    elif change == "delegation":
+        item["evidence"][-2]["kind"] = "ttc_archive_decision"
+    elif change == "other_name":
+        item["awards"][0][0] = "Another firm"
+    elif change in ("before", "later"):
+        proof = item["evidence"][-3 if change == "before" else -1]
+        conn.execute("UPDATE background_pdf SET text='' WHERE sha256=?", (proof["sha256"],))
+    else:
+        ref = "C32PL17757" if change == "different_call" else item["reference"]
+        db.upsert_row(conn, AgencyAward(buyer, ref, name, "$15,900,000",
+                                        report_url="different", source="other"), overwrite=False)
+    item["review"] = confirmations.fingerprint(item, [])
+    before = conn.total_changes
+    with pytest.raises(ValueError):
+        confirmations.import_history(conn, staged)
     assert conn.total_changes == before

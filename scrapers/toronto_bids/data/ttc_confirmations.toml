@@ -559,7 +559,8 @@ report = "2017/September-5/9_PA_Purchase_440_Low_Floor_Clean_Diesel_Buses.pdf?re
 sha256 = "b3f192ade7100b74c361902dafe9fe28ed2a77214ff80c2afed3227f161a564e"
 award_date = "2017-09-05"
 awards = [["Nova Bus, a Division of Volvo Group Canada Inc.", "", "325 low floor clean diesel buses"]]
-review = "5967bc20b75bee8efe63efbdc138c74270c47cb65b0bfc8275cb9527b8ad483a"
+hybrid_change = ["January 2018", 54, "$15.9 million"]
+review = "e19f02556f5a782126b3a3db2b672d763aca3457a906b5ee8ad14a98824733db"
 
 [[items.evidence]]
 pdf = "2017/September-5/9_PA_440_Low_Floor_Clean_Diesel_Buses_Decision.pdf?rev=e3e5805a16074ab2810ed59ec9cd356b&hash=EFCAEE3E7267F18EE1FB8123C37164F2"
@@ -578,6 +579,27 @@ pdf = "2018/June-12/11_Draft_Consolidated_Financial_Statements_of_TTC_for_Year_E
 kind = "ttc_archive_report"
 sha256 = "2f111de57666abb87b0406353f5dcb0589273f5fc830e85277d6433b0fc6798c"
 pages = "44"
+
+[[items.evidence]]
+pdf = "2017/November-13/4_Green_Bus_Technology_Plan_Decision.pdf?rev=4d9eb00ec1a442bda0aac144e0910a82&hash=C70976BB257ADFA807475196C183E52E"
+kind = "ttc_archive_decision"
+sha256 = "37eba8b5bcf80af5e9b4456722cf969d50dd988e1c9bd7d6314f80ea35901dcd"
+pages = "2"
+passage = "In consideration of the Board’s decision at its meeting on September 5, 2017 to award up to 325 low floor clean diesel buses to Nova, that the Board delegate authority to the CEO to negotiate a contract change with Nova Bus"
+
+[[items.evidence]]
+pdf = "2018/June-12/27_Green_Bus_Technology_Plan_Update.pdf?rev=a1c91d7b3eba4fbd8930bf89b00d2955&hash=30D094118976BA165E6412CA7F665D87"
+kind = "ttc_archive_report"
+sha256 = "5c406e4e23ad5c222ad42f32abd0c19fbb70150edf5524cfe1bd09447776d440"
+pages = "12"
+passage = "In January 2018, TTC issued a contract change with Nova changing 54 clean diesel buses to hybrid electric buses at a total cost of $15.9 million"
+
+[[items.evidence]]
+pdf = "2018/July-10/Reports/1ChiefExecutiveOfficersReportJuly2018Updateupdated.pdf?rev=7e348ac5aea046b4895dac744b58234c&hash=498794F6A93FAD29DE5AE87E9B58385F"
+kind = "ttc_archive_report"
+sha256 = "78ee2f340a087b4f89993a13eeefe5d086bfe36970023e23f66bb72fecd99ad6"
+pages = "13"
+passage = "recently approved changes (55 hybrid electric buses for delivery"
 
 [[items]]
 # The prototype had already been awarded. Both proposed production orders remained conditional.

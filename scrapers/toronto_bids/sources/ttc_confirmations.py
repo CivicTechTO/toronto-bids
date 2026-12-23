@@ -13,7 +13,7 @@ from lxml import html
 from toronto_bids.amount import parse_agency_amount
 from toronto_bids.linking import agency_portal
 from toronto_bids.linking.supplier import supplier_key
-from toronto_bids.models import AgencyBid
+from toronto_bids.models import AgencyAward, AgencyBid
 from toronto_bids.sources import ttc_minutes, ttc_review
 from toronto_bids.sources.reviewed import missing_rows, verify_pdf
 
@@ -469,6 +469,39 @@ def _linked_award(conn, buyer, item, report):
     return portal, buyer, ref
 
 
+def _hybrid_change(conn, buyer, item, report):
+    """Confirm the priced conversion separately from the original unpriced 325-bus vote."""
+    ref = item["reference"]
+    month, units, amount = item["hybrid_change"]
+    (name, price, lot), = item["awards"]
+    evidence = [s for s in item["evidence"] if "passage" in s]
+    vote, issued, later = [
+        _require_passage(conn, _url(s), (int(s["pages"]), s["passage"])) for s in evidence
+    ]
+    if (ref != "P32PL17757" or price or lot != "325 low floor clean diesel buses"
+            or not name.startswith("Nova Bus, ") or item["award_date"] != "2017-09-05"
+            or [s["kind"] for s in evidence] != ["ttc_archive_decision", "ttc_archive_report", "ttc_archive_report"]
+            or "September 5, 2017 to award up to 325 low floor clean diesel buses to Nova" not in vote
+            or "delegate authority to the CEO to negotiate a contract change with Nova Bus" not in vote
+            or (f"In {month}, TTC issued a contract change with Nova changing {units} clean diesel buses "
+                f"to hybrid electric buses at a total cost of {amount}") != issued
+            or "recently approved changes (55 hybrid electric buses" not in later):
+        raise ValueError(f"Unconfirmed TTC diesel conversion for {ref}")
+    names = {supplier_key(alias) for alias in (name, "Nova Bus", "Nova")}
+    for (supplier,) in conn.execute("""
+        SELECT supplier_name_raw FROM agency_award
+        WHERE buyer_id=? AND native_ref<>? AND award_amount_numeric=?
+    """, (buyer, ref, parse_agency_amount(amount))):
+        if supplier_key(supplier) in names:
+            raise ValueError(f"Possible duplicate TTC conversion for {ref}")
+    # The 55th conversion was still pending at the quoted price. The later
+    # approval covers all 55 without stating the final price of that one bus.
+    return AgencyAward(
+        buyer, ref, name, amount, lot=f"{month} change – {units} of 325 diesel buses to hybrids",
+        report_url=_url(evidence[1]) + "#page=" + evidence[1]["pages"], staff_report_url=report, source="ttc_board",
+    )
+
+
 def import_history(conn, data_dir):
     """Verify the complete batch before filling awards for the existing TTC bid references."""
     review = confirmations()
@@ -485,7 +518,7 @@ def import_history(conn, data_dir):
     buyer = conn.execute("SELECT id FROM buyer WHERE slug='toronto-transit-commission'").fetchone()
     if not buyer:
         raise ValueError("The TTC buyer is missing")
-    decisions, linked = [], []
+    decisions, linked, changes = [], [], {}
     for item in review:
         report = ttc_review.BOARD + item["report"]
         ref = item.get("reference", report)
@@ -502,7 +535,9 @@ def import_history(conn, data_dir):
         else:
             _check_bidders(conn, buyer[0], ref, report, item)
         decisions.append((ref, report, item.get("award_date"), source, item["awards"]))
-    result = ttc_review._import_decisions(conn, decisions)
+        if "hybrid_change" in item:
+            changes[ref] = _hybrid_change(conn, buyer[0], item, report)
+    result = ttc_review._import_decisions(conn, decisions, changes=changes)
     conn.executemany("""
         UPDATE agency_solicitation SET status='awarded', portal_url=?
         WHERE buyer_id=? AND native_ref=? AND source='ttc_board' AND (status IS NULL OR portal_url IS NULL)
