@@ -242,15 +242,21 @@ def align_site_lots(conn, buyer_id, bids, awards):
     A pending replacement has no reviewed scopes yet. Leave its aliases
     separate until the printed prices can be checked again.
     """
-    sources = {BASE + doc["file"] for doc in REPORTS.values() if "sites" in doc}
+    sources = {BASE + doc["file"] for doc in REPORTS.values() if "sites" in doc or "price_lots" in doc}
     bid_lots = {(b.report_url, b.native_ref, b.bidder_name_raw, b.bid_price): b.lot
                 for b in bids if b.lot and b.report_url in sources}
     award_lots = {(a.report_url, a.native_ref, a.supplier_name_raw, a.award_amount, a.award_date): a.lot
                   for a in awards if a.lot and a.report_url in sources}
+    # The older unpriced observation lacks a scope. Keep its identity
+    # at the first printed selection for this supplier in that same report.
+    formerly_unpriced = {BASE + doc["file"] for doc in REPORTS.values() if "price_lots" in doc}
+    for (url, ref, vendor, _), lot in list(bid_lots.items()):
+        if url in formerly_unpriced:
+            bid_lots.setdefault((url, ref, vendor, None), lot)
     ready = {key[0] for key in bid_lots}
     pending = set()
     for table, fields, lots in (
-        ("agency_bid", "bidder_name_raw,bid_price", bid_lots),
+        ("agency_bid", "bidder_name_raw,bid_price,status,result_stage", bid_lots),
         ("agency_award", "supplier_name_raw,award_amount,award_date", award_lots),
     ):
         staff = "staff_report_url" if table == "agency_award" else "NULL"
@@ -265,12 +271,41 @@ def align_site_lots(conn, buyer_id, bids, awards):
             if url not in ready:
                 pending.add(ref)
                 continue
-            lot = lots.get((url, ref, *claim))
+            if table == "agency_bid":
+                owner, price, status, stage = claim
+                lot = lots.get((url, ref, owner, price))
+                if lot and price is None and (status, stage) != ("not_stated", "Selected bid (Procurement Awards Committee)"):
+                    raise RuntimeError(f"Unexpected unpriced TCHC PAC bidder for {ref}")
+            else:
+                lot = lots.get((url, ref, *claim))
             if lot:
                 if staff_url:
                     raise RuntimeError(f"Conflicting TCHC PAC award authority for {ref}")
                 conn.execute(f"UPDATE {table} SET lot=? WHERE id=?", (lot, row_id))
     return pending
+
+
+def _selection_prices(doc, slot, page, contract):
+    """Read only itemized selected prices for a reviewed schedule position."""
+    key = str(slot)
+    if key not in doc.get("priced", {}):
+        return None
+    awards = contract["awards"]
+    opened = doc["priced"][key]
+    lots = doc.get("price_lots", {}).get(key, [None] * len(awards))
+    openings = opened if isinstance(opened, list) else [opened]
+    lots = lots if isinstance(lots, list) else [lots]
+    names = [a["supplier_name"] for a in awards]
+    if (key not in doc["allocation_titles"] or contract.get("declared_compliant") is not None
+            or len(awards) != len(openings) or len(awards) != len(lots)
+            or len(set(zip(names, lots))) != len(awards)
+            or any(not 0 < n <= contract["declared_submissions"] for n in openings)
+            or (len(awards) > 1 and slot not in doc.get("itemized_awards", ()))
+            or any(not a.get("amount_raw") or a.get("value_confidential") is not False
+                   or a.get("amount_basis") != "net_of_taxes" or a.get("contingency_raw") for a in awards)):
+        raise RuntimeError(f"Conflicting TCHC PAC price for {contract['reference']}, p. {page}")
+    priced = [dict(a, lot=lot) for a, lot in zip(awards, lots, strict=True)]
+    return priced, [_priced_selection(a["supplier_name"], a["amount_raw"], a["lot"]) for a in priced]
 
 
 def _selected(key, doc, contracts, available):
@@ -296,11 +331,7 @@ def _selected(key, doc, contracts, available):
                 or (len(slots) > 1 and str(slot) not in titles)
                 or (str(slot) in titles and c.get("title") != titles[str(slot)])):
             raise RuntimeError(f"Conflicting TCHC PAC selection for {ref} in {key}, p. {page}")
-        if str(slot) in doc.get("priced", {}):
-            if (str(slot) not in titles or c.get("declared_compliant") is not None
-                    or any(a.get("value_confidential") is not False or a.get("amount_basis") != "net_of_taxes"
-                           or a.get("contingency_raw") for a in c["awards"])):
-                raise RuntimeError(f"Conflicting TCHC PAC price for {ref} in {key}, p. {page}")
+        selection = _selection_prices(doc, slot, page, c)
         if str(slot) in doc.get("winning", {}):
             winner = _winning_bid(c, *doc["winning"][str(slot)])
             if ref == "RFQ 21250" and not date:
@@ -314,13 +345,8 @@ def _selected(key, doc, contracts, available):
                     winner = dict(winner, bids=[], awards=[])
             result[slot - 1] = winner
             continue
-        # Trinity is selected at two different sites in Q3 and Q4. Keep both
-        # awards. Prefer Q3 when extracted. The rebuild protects a pending
-        # bid, but a prior award alone must not block the Q4 bid.
-        if key == "onx_recap" and slot == 10:
-            prior = REPORTS["onx"]
-            if available(BASE + prior["file"], prior["sha256"], cached_only=True):
-                continue
+        # RFP 24017-PP in October covers another site. Keep both prices
+        # even though Trinity also won a July allocation on this call.
         # Q4 repeats six September competitions and distinguishes the two
         # joint vendor lists. Preserve the Q3 fallback for partial archives.
         if key == "onx" and slot in (20, 21, 22, 23, 24, 26):
@@ -328,22 +354,20 @@ def _selected(key, doc, contracts, available):
             if available(BASE + recap["file"], recap["sha256"], cached_only=True):
                 result[slot - 1] = dict(c, awards=[])
                 continue
-        awards = c["awards"]
-        if len(names) > 1 and slot not in doc.get("itemized_awards", ()):
-            # Only a combined price is printed for these selected vendors.
-            awards = [{"supplier_name": name.removesuffix(":")} for name in names]
-        bids = []
-        for award in awards:
-            name = award["supplier_name"]
-            if (native, name) not in participants:
-                participants.add((native, name))
-                bids.append(dict(supplier_name=name, status="not_stated",
-                                 result_stage="Selected bid (Procurement Awards Committee)"))
-        if str(slot) in doc.get("priced", {}):
-            opened = doc["priced"][str(slot)]
-            if len(names) != 1 or len(bids) != 1 or not isinstance(amount, str) or not amount or not 0 < opened <= submitted:
-                raise RuntimeError(f"Ambiguous TCHC PAC price for {ref} in {key}, p. {page}")
-            bids = [_priced_selection(names[0], amount)]
+        if selection:
+            awards, bids = selection
+        else:
+            awards = c["awards"]
+            if len(names) > 1 and slot not in doc.get("itemized_awards", ()):
+                # Only a combined price is printed for these selected vendors.
+                awards = [{"supplier_name": name.removesuffix(":")} for name in names]
+            bids = []
+            for award in awards:
+                name = award["supplier_name"]
+                if (native, name) not in participants:
+                    participants.add((native, name))
+                    bids.append(dict(supplier_name=name, status="not_stated",
+                                     result_stage="Selected bid (Procurement Awards Committee)"))
         selected = dict(c, awards=awards, bids=bids)
         if key == "pac_2022_q1" and ref == "Vendor Award":
             # The annual register names this same three-firm prequalification.

@@ -330,7 +330,7 @@ def test_pac_selected_vendors_have_prices_only_for_reviewed_individual_selection
         backfill_from_extraction(conn, "tchc")
         assert _rows(conn, "SELECT count(*), count(DISTINCT native_ref), count(bid_price), count(hst_basis), "
                            "count(price_header) FROM agency_bid WHERE status='not_stated' "
-                           "AND result_stage='Selected bid (Procurement Awards Committee)'") == [(127, 105, 3, 0, 3)]
+                           "AND result_stage='Selected bid (Procurement Awards Committee)'") == [(137, 105, 110, 0, 110)]
         assert _rows(conn, "SELECT native_ref, bidder_name_raw, lot FROM agency_bid "
                            "WHERE native_ref IN ('RFP 23003','RFQ 25027-PP','RFP 25279-PP') ORDER BY 1,2") == [
             ("RFP 23003", "Firenza Plumbing & Heating Ltd.", None),
@@ -359,16 +359,17 @@ def test_pac_selected_vendors_have_prices_only_for_reviewed_individual_selection
         assert _rows(conn, "SELECT * FROM extraction_cache") == raw
 
 
-def test_pac_separate_allocations_keep_awards_and_count_each_supplier_once(conn):
+def test_pac_separate_allocations_keep_each_price_and_leave_conflicting_dates_unscoped(conn):
     seed_buyers(conn)
     url = _purchase_cache(conn, "pac_2022_q2")
     _purchase_cache(conn, "pac_2023_q1")
     for _ in range(2):
         backfill_from_extraction(conn, "tchc")
         assert _rows(conn, "SELECT bidder_name_raw,bid_price,lot,report_url FROM agency_bid "
-                           "WHERE native_ref='RFP 21127' ORDER BY 1") == [
-            ("CW Manufacturing Ltd dba Custom Power Generation", None, None, url),
-            ("GenWorx Power Systems Inc.", None, None, url),
+                           "WHERE native_ref='RFP 21127' ORDER BY 1,3") == [
+            ("CW Manufacturing Ltd dba Custom Power Generation", "$922,501.60", "Group 2", url),
+            ("GenWorx Power Systems Inc.", "$585,275.20", "Group 1", url),
+            ("GenWorx Power Systems Inc.", "$551,187.00", "Group 3", url),
         ]
         assert _rows(conn, "SELECT supplier_name_raw,award_amount FROM agency_award "
                            "WHERE native_ref='RFP 21127' ORDER BY 1,2") == [
@@ -378,7 +379,7 @@ def test_pac_separate_allocations_keep_awards_and_count_each_supplier_once(conn)
         ]
         assert _rows(conn, "SELECT native_ref,count(*) FROM agency_bid "
                            "WHERE native_ref IN ('RFP 21317','RFP 22343','RFQ 22291-PP') GROUP BY 1 ORDER BY 1") == [
-            ("RFP 21317", 1), ("RFP 22343", 1), ("RFQ 22291-PP", 1),
+            ("RFP 21317", 2), ("RFP 22343", 1), ("RFQ 22291-PP", 2),
         ]
 
 
@@ -388,10 +389,13 @@ def test_pac_individual_awards_in_one_cached_contract_keep_each_printed_amount(c
     for _ in range(2):
         backfill_from_extraction(conn, "tchc")
         calls = "WHERE native_ref IN ('RFQ 22020','RFP 22018') ORDER BY 1,2"
-        assert _rows(conn, "SELECT native_ref,bidder_name_raw,bid_price,lot FROM agency_bid " + calls) == [
-            ("RFP 22018", "PPL Aquatic Fitness & Spa Group Inc.", None, None),
-            ("RFP 22018", "Pro Line Pool & Spa Services (2661528 Ontario Inc.)", None, None),
-            ("RFQ 22020", "965046 Ontario Inc. o/a Quality Allied Elevator", None, None),
+        assert _rows(conn, "SELECT native_ref,bidder_name_raw,bid_price,lot FROM agency_bid " + calls + ",3") == [
+            ("RFP 22018", "PPL Aquatic Fitness & Spa Group Inc.", "$1,654,315.90", None),
+            ("RFP 22018", "Pro Line Pool & Spa Services (2661528 Ontario Inc.)", "$913,375.90", None),
+            ("RFQ 22020", "965046 Ontario Inc. o/a Quality Allied Elevator", "$776,622.00", "31 Gilder Drive"),
+            ("RFQ 22020", "965046 Ontario Inc. o/a Quality Allied Elevator", "$787,622.00", "10 Gordonridge Place"),
+            ("RFQ 22020", "965046 Ontario Inc. o/a Quality Allied Elevator", "$819,172.00", "20 Falstaff Avenue"),
+            ("RFQ 22020", "965046 Ontario Inc. o/a Quality Allied Elevator", "$836,522.00", "40 Teesdale Place"),
         ]
         assert _rows(conn, "SELECT native_ref,award_amount FROM agency_award " + calls) == [
             ("RFP 22018", "$1,654,315.90"), ("RFP 22018", "$913,375.90"),
@@ -427,22 +431,26 @@ def test_roof_repair_bids_share_one_call_across_different_quarters_and_locations
     seed_buyers(conn)
     recap = _purchase_cache(conn, "onx_recap")
     backfill_from_extraction(conn, "tchc")
-    bids = ("SELECT bidder_name_raw,report_url FROM agency_bid "
-            "WHERE native_ref='RFP 24017-PP' ORDER BY 1")
-    assert _rows(conn, bids) == [("Trinity Roofing Ltd.", recap)]
+    bids = ("SELECT bidder_name_raw,lot,bid_price,report_url FROM agency_bid "
+            "WHERE native_ref='RFP 24017-PP' ORDER BY 1,2")
+    october = ("Trinity Roofing Ltd.", "3181 Eglinton Avenue East", "$1,463,926.00", recap)
+    assert _rows(conn, bids) == [october]
     summer = _purchase_cache(conn, "onx")
+    expected = [
+        ("Eileen Roofing Inc.", "120 Townhaven Place", "$704,780.00", summer),
+        ("Nortex Roofing Ltd.", "12 Thorncliffe Park Drive", "$782,700.00", summer),
+        ("Nortex Roofing Ltd.", "801 Mount Pleasant Road", "$644,798.40", summer),
+        ("Trinity Roofing Ltd.", "1315 Neilson Road", "$692,378.00", summer),
+        october,
+    ]
     for _ in range(2):
         backfill_from_extraction(conn, "tchc")
-        assert _rows(conn, bids) == [
-            ("Eileen Roofing Inc.", summer), ("Nortex Roofing Ltd.", summer), ("Trinity Roofing Ltd.", summer),
-        ]
-        assert _rows(conn, "SELECT count(*),count(award_amount) FROM agency_award "
-                           "WHERE native_ref='RFP 24017-PP'") == [(5, 5)]
+        assert _rows(conn, bids) == expected
+        assert _rows(conn, "SELECT supplier_name_raw,lot,award_amount,report_url FROM agency_award "
+                           "WHERE native_ref='RFP 24017-PP' ORDER BY 1,2") == expected
     conn.execute("UPDATE background_pdf SET sha256='pending' WHERE url=?", (summer,))
     backfill_from_extraction(conn, "tchc")
-    assert _rows(conn, bids) == [
-        ("Eileen Roofing Inc.", summer), ("Nortex Roofing Ltd.", summer), ("Trinity Roofing Ltd.", summer),
-    ]
+    assert _rows(conn, bids) == expected
 
 
 @pytest.mark.parametrize("pending", ["onx", "onx_recap"])
@@ -455,11 +463,11 @@ def test_roof_repair_fallback_preserves_a_pending_bid_but_is_not_blocked_by_an_a
         conn.execute("DELETE FROM agency_bid WHERE native_ref='RFP 24017-PP'")
     conn.execute("UPDATE background_pdf SET sha256='pending' WHERE url=?", (original,))
     other = _purchase_cache(conn, "onx_recap" if pending == "onx" else "onx")
-    expected_source = other if pending == "onx" else original
+    expected_sources = [(other,)] if pending == "onx" else [(other,), (original,)]
     for _ in range(2):
         backfill_from_extraction(conn, "tchc")
         assert _rows(conn, "SELECT report_url FROM agency_bid WHERE native_ref='RFP 24017-PP' "
-                           "AND bidder_name_raw='Trinity Roofing Ltd.'") == [(expected_source,)]
+                           "AND bidder_name_raw='Trinity Roofing Ltd.' ORDER BY lot") == expected_sources
         assert _rows(conn, "SELECT count(award_amount) FROM agency_award "
                            "WHERE native_ref='RFP 24017-PP'") == [(5,)]
 
@@ -1598,3 +1606,40 @@ def test_price_review_cannot_override_a_changed_selection_or_its_reprint(conn, k
     assert not _rows(conn, "SELECT * FROM agency_bid")
     assert not _rows(conn, "SELECT * FROM agency_award")
     assert _rows(conn, "SELECT * FROM extraction_cache") == before
+
+
+@pytest.mark.parametrize("old", ["onx", "onx_recap"])
+def test_a_prior_single_trinity_observation_keeps_its_source_even_while_pending(conn, old):
+    buyer = seed_buyers(conn)["toronto-community-housing"]
+    sources = {k: _purchase_cache(conn, k) for k in ("onx", "onx_recap")}
+    old_url = sources[old]
+    conn.execute("""
+        INSERT INTO agency_bid(id,buyer_id,native_ref,bidder_name_raw,source,report_url,status,result_stage)
+        VALUES (83,?,'RFP 24017-PP','Trinity Roofing Ltd.','tchc_board',?,'not_stated',
+                'Selected bid (Procurement Awards Committee)')
+    """, (buyer, old_url))
+    conn.execute("UPDATE background_pdf SET sha256='pending' WHERE url=?", (old_url,))
+    prior = "SELECT report_url,lot,bid_price FROM agency_bid WHERE id=83"
+    backfill_from_extraction(conn, "tchc")
+    assert _rows(conn, prior) == [(old_url, None, None)]
+    conn.execute("UPDATE background_pdf SET sha256=? WHERE url=?", (review.REPORTS[old]["sha256"], old_url))
+    expected = ("1315 Neilson Road", "$692,378.00") if old == "onx" else ("3181 Eglinton Avenue East", "$1,463,926.00")
+    for _ in range(2):
+        backfill_from_extraction(conn, "tchc")
+        assert _rows(conn, prior) == [(old_url, *expected)]
+        assert _rows(conn, "SELECT count(*),count(DISTINCT lot),count(bid_price) FROM agency_bid "
+                           "WHERE native_ref='RFP 24017-PP'") == [(5, 5, 5)]
+
+
+def test_a_reprinted_september_selection_has_one_price_and_a_shared_total_has_none(conn):
+    seed_buyers(conn)
+    summer = _purchase_cache(conn, "onx")
+    query = "SELECT count(*),count(bid_price),min(report_url) FROM agency_bid WHERE bid_price='$1,344,527.39'"
+    backfill_from_extraction(conn, "tchc")
+    assert _rows(conn, query) == [(1, 1, summer)]
+    recap = _purchase_cache(conn, "onx_recap")
+    for _ in range(2):
+        backfill_from_extraction(conn, "tchc")
+        assert _rows(conn, query) == [(1, 1, recap)]
+        assert _rows(conn, "SELECT count(*),count(bid_price) FROM agency_bid "
+                           "WHERE native_ref IN ('RFQ 24069-PP','RFQ 24072-PP')") == [(4, 0)]
