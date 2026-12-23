@@ -616,6 +616,67 @@ def test_submitted_count_excludes_neighbouring_numbers(reference, claimed, tail)
                                      multiple_contracts=True)
 
 
+@pytest.fixture
+def selected_sites(conn):
+    data = extraction()
+    call, = data["contracts"]
+    call.update(reference="RFQ 42", declared_submissions=6)
+    call["bids"].append(dict(call["bids"][0], amount_raw="$20"))
+    data["contracts"].append({"reference": "RFQ 73", "declared_submissions": 3})
+    header = "RFX      Submitted    Envelopes Opened   Price     Vendor          Location"
+    first = "RFQ 42   6            4                  $10       Supplier Ltd.   West"
+    second = "RFQ 42   6            2                  $20       Supplier Ltd.   East"
+    text = "\n".join([header, first, second, "RFQ 73"])
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES ('https://source','hash',?)", (text,))
+    mark_extracted(conn, "hash", EXTRACTOR_VERSION, result_json=json.dumps(data))
+    findings = count_discrepancy_report(conn)["findings"]
+    key = findings[0]["review_key"]
+
+    def site(line, opened):
+        return {"named_bidder": "Supplier Ltd.", "opened": opened,
+                "vendor_column": dict(page=1, first_line=line, last_line=line, start=51, stop=65)}
+
+    review = dict(disposition="published_subset", reason="The two sites list only the selections.",
+                  text_sha256=digest(text.encode()), evidence=[header, first, second], evidence_pages=[1, 1, 1],
+                  vendor_rows=[site(2, 4), site(3, 2)], url="https://source", document_sha256="hash",
+                  response_sha256=identity(data), prompt_version=EXTRACTOR_VERSION, contract_index=0,
+                  flag=dict(reference="RFQ 42", declared=6, actual=2, delta=-4))
+    return key, review
+
+
+def test_selected_sites_can_repeat_a_supplier_but_need_distinct_printed_rows(conn, selected_sites):
+    key, review = selected_sites
+    checked = count_discrepancy_report(conn, reviews={key: review})
+    assert not checked["malformed"]
+    assert [r["resolved"] for r in checked["findings"]] == [True, False]
+    assert checked["unresolved"] == 1
+
+
+def test_partial_or_invalid_sites_leave_both_warnings_visible(conn, selected_sites):
+    key, review = selected_sites
+    first, second = review["vendor_rows"]
+    column = second["vendor_column"]
+    damaged = [
+        {"vendor_rows": [first]},
+        {"vendor_rows": [second, first]},
+        {"vendor_rows": [first, first]},
+        {"vendor_rows": [first, None]},
+        {"vendor_rows": [first, dict(second, named_bidder="Another supplier")]},
+        {"vendor_rows": [first, dict(second, opened=first["opened"])]},
+        {"vendor_rows": [first, dict(second, opened=True)]},
+        {"vendor_rows": [first, dict(second, vendor_column=dict(column, start=52))]},
+        {"vendor_rows": [first, dict(second, vendor_column=dict(column, first_line="three"))]},
+        {"vendor_rows": [dict(first, vendor_column=dict(column, first_line=2)), second]},
+        {"evidence": review["evidence"][:-1], "evidence_pages": [1, 1]},
+        {"named_bidders": ["Supplier Ltd.", "Supplier Ltd."]},
+        {"disposition": "unpublished_bidders"},
+    ]
+    for candidate in [{k: v for k, v in review.items() if k != "contract_index"}, *(review | d for d in damaged)]:
+        checked = count_discrepancy_report(conn, reviews={key: candidate})
+        assert not checked["malformed"]
+        assert checked["unresolved"] == len(checked["findings"]) == 2, candidate
+
+
 def test_unpriced_repeated_site_rows_cannot_be_cleared_by_a_shared_name_and_count(conn):
     lines = ["RFQ 42   Supplier Ltd.   7           6           " + site for site in ("North", "South")]
     text = "RFX      Vendor          Submitted   Envelopes Opened\n" + "\n".join(lines)

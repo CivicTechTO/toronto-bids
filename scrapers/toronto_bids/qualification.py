@@ -615,7 +615,7 @@ def _quotes_reference(reference, quote):
     return bool(wanted)
 
 
-def _row_count(header, row, declared):
+def _row_count(header, row, declared, *, selected=None):
     if declared is None:
         return True
     # In the Housing schedules only the pair under Submitted and Envelopes
@@ -623,7 +623,7 @@ def _row_count(header, row, declared):
     headings = {m[0].casefold(): m for line in header
                 for m in re.finditer(r"\b(?:submitted|envelopes|opened)\b", line, re.I)}
     if "envelopes" not in headings:
-        return str(declared) in " ".join(row).split()
+        return selected is None and str(declared) in " ".join(row).split()
     if not {"submitted", "opened"} <= headings.keys():
         return False
 
@@ -636,11 +636,15 @@ def _row_count(header, row, declared):
         if len(cells) == 2 and all(cell[0].isdecimal() for cell in cells):
             first, second = cells
             if first.start() < submitted.end() <= second.start() + 1:
+                if selected is not None:
+                    opened, price = selected
+                    if second[0] != str(opened) or line[second.end():].split()[:1] != [price]:
+                        return False
                 pairs.append((first[0], second[0]))
     return len(pairs) == 1 and pairs[0][0] == str(declared) and int(pairs[0][1]) <= declared
 
 
-def _wrapped_vendor(review, text, reference, contract):
+def _wrapped_vendor(review, text, reference, contract, *, bid_index=0, opened=None):
     """Read the named supplier from a quoted row of a fixed-width PDF transcript."""
     column = review["vendor_column"]
     if not isinstance(column, dict) or not review.get("text_sha256") or not review.get("evidence_pages"):
@@ -660,15 +664,46 @@ def _wrapped_vendor(review, text, reference, contract):
     # count and any quoted price together, including when the name wraps.
     quote = _text(" ".join(row))
     count = _as_count(contract.get("declared_submissions"))
-    price = contract["bids"][0].get("amount_raw")
+    price = contract["bids"][bid_index].get("amount_raw")
     if price is not None and (not isinstance(price, str) or not price.strip()):
         return False
-    return (_row_count(lines[:first - 1], row, count)
+    selected = (opened, price) if opened is not None else None
+    return (_row_count(lines[:first - 1], row, count, selected=selected)
             and (price is None or f" {_text(price)} " in f" {quote} ")
             and (not reference or _quotes_reference(reference, quote))
             and _text(" ".join(line[start:stop] for line in row)) == review.get("named_bidder")
             and any(p == page and _text(q) == quote
                     for p, q in zip(review["evidence_pages"], review["evidence"])))
+
+
+def _vendor_rows(review, text, contract, binding):
+    """Check every selected site against a separate row, including repeat suppliers."""
+    required = {"contract_index", "url", "document_sha256", "prompt_version", "response_sha256", "flag"}
+    if (review["disposition"] != "published_subset" or not isinstance(contract, dict)
+            or not required <= review.keys() & binding.keys()
+            or any(k in review for k in ("named_bidder", "named_bidders", "vendor_column"))):
+        return False
+    sites, bids = review["vendor_rows"], contract.get("bids")
+    reference = contract.get("reference")
+    count = _as_count(contract.get("declared_submissions"))
+    if (not isinstance(sites, list) or not isinstance(bids, list) or len(sites) != len(bids)
+            or count is None or not 2 <= len(sites) < count
+            or not isinstance(reference, str) or not reference.strip()):
+        return False
+    previous = (0, 0)
+    for i, (site, bid) in enumerate(zip(sites, bids)):
+        if (not isinstance(site, dict) or set(site) != {"named_bidder", "vendor_column", "opened"}
+                or not isinstance(bid, dict) or type(site["opened"]) is not int or site["opened"] < 1
+                or not isinstance(site["named_bidder"], str) or not site["named_bidder"].strip()
+                or site["named_bidder"] != bid.get("supplier_name") or not bid.get("amount_raw")):
+            return False
+        if not _wrapped_vendor(review | site, text, reference, contract, bid_index=i, opened=site["opened"]):
+            return False
+        column = site["vendor_column"]
+        if (column["page"], column["first_line"]) <= previous:
+            return False
+        previous = (column["page"], column["last_line"])
+    return True
 
 
 def _minutes_evidence(review, text, url, parent):
@@ -764,7 +799,7 @@ def count_review_resolved(review, text, *, contract=None, multiple_contracts=Fal
         if not isinstance(contract, dict):
             return False
         if contract.get("bids"):
-            if "named_bidder" not in review and "named_bidders" not in review:
+            if not any(k in review for k in ("named_bidder", "named_bidders", "vendor_rows")):
                 return False
         elif review["disposition"] != "unpublished_bidders":
             return False
@@ -785,6 +820,8 @@ def count_review_resolved(review, text, *, contract=None, multiple_contracts=Fal
             return False
         if reference and "vendor_column" not in review and not any(_quotes_reference(reference, q) for q in quotes):
             return False
+    if "vendor_rows" in review:
+        return _vendor_rows(review, text, contract, binding)
     if any(k in review for k in ("named_bidder", "named_bidders", "vendor_column")):
         if review["disposition"] != "published_subset" or not isinstance(contract, dict):
             return False
