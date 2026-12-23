@@ -31,6 +31,8 @@ def ttc_identifiers(text):
     """Find potential competing references. Positive links still need the literal notice."""
     normalized = re.sub(r"[_\u00ad\u2010-\u2015\u2212]", "-", text or "").upper()
     codes = {re.sub(r"[\s-]", "", code) for code in _TTC_NUMBER.findall(normalized)}
+    codes.update(f"ABYS{section}-{contract}" for section, contract in re.findall(
+        r"\bABYS[\s-]*(\d+)[\s-]+(\d+)\b", normalized))
     return codes | {f"{prefix}-{number}" for prefix, number in _TTC_PROJECT.findall(normalized)}
 
 
@@ -39,6 +41,9 @@ def _ttc_notice_identity(link):
     ref = link["native_ref"]
     if "title_ref" not in link:
         return link.get("portal_ref") == ref and _TTC_NUMBER.findall(link["portal_title"]) == [ref]
+    if ref == "ABYS1-1":
+        return ("kind" not in link and link["title_ref"] == "T14PM12867"
+                and link["portal_title"].startswith(f"{ref} - {link['title_ref']} - "))
     return (link.get("kind") == "ttc_archive_report"
             and re.fullmatch(r"[A-Z]\d{2}-\d{2}", ref)
             and link["portal_title"] == f"{link['title_ref']} - {ref} - {link['title'].upper()}")
@@ -89,6 +94,15 @@ def reviewed_links(source):
                     or link["posted_date"] or not link["portal_posted_date"]
                     or not link.get("missing_board_date") or link.get("confirmation_url")):
                 raise ValueError(f"Invalid TTC notice dates for {link['native_ref']}")
+        elif "first_closing_date" in link:
+            # One payment-card competition ran across two MERX windows.
+            if (source != "ttc_board" or link.get("kind") != "ttc_archive_report"
+                    or link["native_ref"] != link["report_url"] or not link.get("title_ref")
+                    or link["portal_title"] != f"{link['title_ref']} - {link['title'].upper()}"
+                    or not link.get("other_notice_url") or link["other_notice_url"] == link["portal_url"]
+                    or not (link["posted_date"] and link["portal_posted_date"]
+                            and link["posted_date"] < link["first_closing_date"] < link["portal_posted_date"] < closing)):
+                raise ValueError(f"Invalid TTC notice windows for {link['native_ref']}")
         elif (link["portal_posted_date"] or "")[:10] != (link["posted_date"] or ""):
             raise ValueError(f"Conflicting posting dates for {link['native_ref']}")
         # The FM 2023-04 report gives both an issue date and an earlier
@@ -157,6 +171,14 @@ def _without_reposts(conn, buyer_id, links):
                                AND title=? COLLATE NOCASE AND substr(closing_date, 1, 10)=?""",
                             (buyer_id, link["portal_url"], link["portal_title"], link["closing_date"])).fetchone():
                 continue
+        if "first_closing_date" in link and not conn.execute("""
+            SELECT 1 FROM portal_listing p WHERE buyer_id=:buyer AND source='merx'
+              AND portal_url=:other_notice_url AND native_ref IS NULL AND title=:portal_title
+              AND posted_date=:posted_date AND closing_date=:first_closing_date AND buyer_label IS NULL
+              AND NOT EXISTS (SELECT 1 FROM agency_solicitation s
+                              WHERE s.buyer_id=p.buyer_id AND s.portal_url=p.portal_url)
+        """, dict(link, buyer=buyer_id)).fetchone():
+            continue
         if link.get("unique_window"):
             # Gated notices lack a detail page corroborating the project number.
             dates = buyer_id, link["posted_date"], link["closing_date"]
@@ -194,10 +216,8 @@ def apply_reviewed_links(conn, buyer_id, source):
     if not links:
         return 0
     kind = "ttc_board" if source == "ttc_board" else "agency_board"
-    return conn.executemany(
-        """UPDATE agency_solicitation SET portal_url=:portal_url
-           WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
-             AND title IN (:title, :alternate_title) AND closing_date IS :board_date AND portal_url IS NULL
+    match = """buyer_id=:buyer AND source=:source AND native_ref=:native_ref
+             AND title IN (:title, :alternate_title) AND closing_date IS :board_date
              AND (:notice_dates_only=0 OR posted_date IS NULL)
              AND ((:confirmation_url IS NULL
                    AND (:posted_date IS NULL OR posted_date IN (:posted_date, :alternate_posted_date)))
@@ -214,7 +234,8 @@ def apply_reviewed_links(conn, buyer_id, source):
                         AND d.kind='ttc_board' AND d.sha256=:confirmation_sha256 AND d.http_status IS NULL
                   )))
              AND NOT EXISTS (SELECT 1 FROM agency_solicitation taken
-                             WHERE taken.buyer_id=:buyer AND taken.portal_url=:portal_url)
+                             WHERE taken.buyer_id=:buyer AND taken.portal_url=:portal_url
+                               AND taken.id<>agency_solicitation.id)
              AND EXISTS (
                  SELECT 1 FROM portal_listing p
                  WHERE p.buyer_id=:buyer AND p.source=:portal AND p.portal_url=:portal_url
@@ -237,7 +258,27 @@ def apply_reviewed_links(conn, buyer_id, source):
                  OR EXISTS (SELECT 1 FROM agency_award
                             WHERE buyer_id=:buyer AND source=:source AND native_ref=:native_ref
                               AND COALESCE(staff_report_url, report_url)=:report_url)
-             )""",
-        (dict(link, buyer=buyer_id, source=source, portal=_PORTALS[source], kind=link.get("kind", kind))
-         for link in _supporting_reports(_without_reposts(conn, buyer_id, links))),
+             )"""
+    candidates = [
+        dict(link, buyer=buyer_id, source=source, portal=_PORTALS[source], kind=link.get("kind", kind))
+        for link in _supporting_reports(_without_reposts(conn, buyer_id, links))
+    ]
+    if source == "ttc_board":
+        # Check previous matches before filling any blank URL. A newly ambiguous window
+        # needs review, even if the Board facts would otherwise replay without changes.
+        held = set(map(tuple, conn.execute(
+            "SELECT native_ref,portal_url FROM agency_solicitation "
+            "WHERE buyer_id=? AND source=? AND portal_url IS NOT NULL", (buyer_id, source),
+        )))
+        stale = held.intersection((link["native_ref"], link["portal_url"]) for link in links)
+        for candidate in candidates:
+            pair = candidate["native_ref"], candidate["portal_url"]
+            if pair in stale and conn.execute(
+                "SELECT 1 FROM agency_solicitation WHERE portal_url=:portal_url AND " + match, candidate,
+            ).fetchone():
+                stale.remove(pair)
+        if stale:
+            raise ValueError(f"Changed evidence for TTC notice {min(stale)[1]}")
+    return conn.executemany(
+        "UPDATE agency_solicitation SET portal_url=:portal_url WHERE portal_url IS NULL AND " + match, candidates,
     ).rowcount

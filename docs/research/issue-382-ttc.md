@@ -284,6 +284,10 @@ For Malvern, the [staff recommendation, p. 1](https://cdn.ttc.ca/-/media/Project
 
 The checks use the inline minutes for both votes and subsequent approvals. The two linked PDFs titled for meetings 1953 and 1955 contain different meetings.
 
+## Three Commission votes and two earlier contracts
+
+The [source review](ttc-commission-votes.md) identifies the approved limits, separates two engineers’ engagements and checks the Leslie Street and payment card notices.
+
 ## The 12 recommendations wholly withheld
 
 The [individual source register](ttc-remaining-recommendations.md) identifies each notice, its disposition and the evidence required to confirm it. The 12 calls retain 79 bid observations, including four recorded non-responses.
@@ -310,9 +314,9 @@ cp /path/to/bids.sqlite "$TB_DATA_DIR/bids.sqlite"
 The following staging example uses the original public links. To reuse local copies, set `TTC_ARCHIVE` to the directory containing the original `documents/` and `pages/` folders. Pass only the collections you want to stage. A changed or unavailable source requires a new review.
 
 ```sh
-uv run python - ttc-history ttc-minutes ttc-confirmations ttc-submissions ttc-schedules ttc-expenditures ttc-authorizations ttc-changes ttc-direct ttc-stages <<'PY'
+uv run python - ttc-history ttc-minutes ttc-confirmations ttc-submissions ttc-schedules ttc-expenditures ttc-authorizations ttc-changes ttc-direct ttc-stages ttc-commission <<'PY'
 import hashlib, os, pathlib, sqlite3, sys, time, urllib.request
-from toronto_bids.sources import ttc_authorizations, ttc_changes, ttc_confirmations, ttc_direct, ttc_expenditures, ttc_minutes, ttc_review, ttc_schedules, ttc_stages, ttc_submissions
+from toronto_bids.sources import ttc_authorizations, ttc_changes, ttc_commission, ttc_confirmations, ttc_direct, ttc_expenditures, ttc_minutes, ttc_review, ttc_schedules, ttc_stages, ttc_submissions
 
 base = pathlib.Path(os.environ["TB_DATA_DIR"]).resolve()
 root = base / "agencies/ttc_history"
@@ -347,6 +351,9 @@ def stage(url, name, digest=None, dated=None):
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(body)
 
+if "ttc-commission" in sys.argv:
+    for url, sha, kind in ttc_commission.documents(ttc_commission.reports()):
+        stage(url, f"pages/{sha}.html" if kind == "inline" else f"documents/{sha}.pdf", sha)
 if "ttc-stages" in sys.argv:
     for url, sha, kind in ttc_submissions.documents(ttc_stages.reports()):
         stage(url, f"documents/{sha}.pdf", sha)
@@ -407,4 +414,5 @@ uv run tb import-reviewed ttc-authorizations
 uv run tb import-reviewed ttc-changes
 uv run tb import-reviewed ttc-direct
 uv run tb import-reviewed ttc-stages
+uv run tb import-reviewed ttc-commission
 ```

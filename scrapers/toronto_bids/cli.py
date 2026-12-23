@@ -351,7 +351,7 @@ def _cmd_enrich_ariba_attachments(args) -> int:
 def _reviewed_collections():
     from toronto_bids.linking import archived_calls, ep_city
     from toronto_bids.sources import (
-        ttc_authorizations, ttc_changes, ttc_confirmations, ttc_direct, ttc_expenditures, ttc_review, ttc_schedules,
+        ttc_authorizations, ttc_changes, ttc_commission, ttc_confirmations, ttc_direct, ttc_expenditures, ttc_review, ttc_schedules,
         ttc_stages, ttc_submissions,
         tchc_awards, tchc_consulting, tchc_pac, tchc_votes, tshc_review,
         ep_consulting, ep_history, ep_review, zoo_calls, zoo_consulting, zoo_history,
@@ -386,6 +386,7 @@ def _reviewed_collections():
         "ttc-history": ("toronto-transit-commission", ttc_review.import_history),
         "ttc-minutes": ("toronto-transit-commission", ttc_review.import_minutes),
         "ttc-confirmations": ("toronto-transit-commission", ttc_confirmations.import_history),
+        "ttc-commission": ("toronto-transit-commission", ttc_commission.import_history),
         "ttc-changes": ("toronto-transit-commission", ttc_changes.import_history),
         "ttc-direct": ("toronto-transit-commission", ttc_direct.import_history),
         "ttc-submissions": ("toronto-transit-commission", ttc_submissions.import_history),

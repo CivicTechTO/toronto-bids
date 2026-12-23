@@ -349,3 +349,121 @@ def test_library_notices_need_verified_stage_title_and_closing_timestamp(conn, n
     assert tuple(conn.execute("SELECT native_ref, portal_url, closing_date FROM agency_solicitation").fetchone()) == (
         key, url, day,
     )
+
+
+@pytest.mark.parametrize("change", [
+    None, "first_missing", "first_closing", "first_reused", "first_title", "final_title",
+    "third_notice", "earlier_only", "late_close", "staff_hash",
+])
+def test_ttc_card_processing_links_only_the_reviewed_final_window(conn, change):
+    buyer = seed_buyers(conn)["toronto-transit-commission"]
+    link, = [l for l in reviewed_links("ttc_board") if l.get("title_ref") == "P04PN14917"]
+    ref = link["native_ref"]
+    assert ref == link["report_url"]
+    def row(record):
+        db.upsert_row(conn, record, overwrite=False)
+
+    start, end = link["other_notice_url"], link["portal_url"]
+    title = "P04PN14917 - PAYMENT CARD PROCESSING"
+    if change != "first_missing":
+        row(PortalListing(buyer, start, title="Different" if change == "first_title" else title,
+                          posted_date="2015-02-11", closing_date="2015-03-04" if change == "first_closing"
+                          else "2015-03-05", source="merx"))
+    if change == "first_reused":
+        row(AgencySolicitation(buyer, "Other", "Another call", portal_url=start, source="ttc_board"))
+    if change == "third_notice":
+        row(PortalListing(buyer, start + "0", title="P04-PN-14917", source="merx"))
+    if change != "earlier_only":
+        row(PortalListing(buyer, end, title="Different" if change == "final_title" else title,
+                          posted_date="2015-03-26", closing_date="2015-04-07", source="merx"))
+    row(AgencySolicitation(buyer, ref, "Payment Card Processing", "awarded", "2015-02-11",
+                           "2015-04-08" if change == "late_close" else "2015-04-07", source="ttc_board"))
+    row(BackgroundPdf(ref, kind="ttc_archive_report", sha256="bad" if change == "staff_hash" else link["sha256"]))
+    row(AgencyBid(buyer, ref, "Moneris Solutions Inc.", report_url=ref, source="ttc_board"))
+    assert apply_reviewed_links(conn, buyer, "ttc_board") == int(change is None)
+    assert apply_reviewed_links(conn, buyer, "ttc_board") == 0
+    record = conn.execute("SELECT portal_url,posted_date FROM agency_solicitation WHERE native_ref=?", (ref,)).fetchone()
+    assert tuple(record) == (end if change is None else None, "2015-02-11")
+
+
+@pytest.mark.parametrize("change", [None, "same_project", "wrong_project", "board_date", "different_close"])
+def test_leslie_track_notice_requires_both_codes_without_moving_portal_dates(conn, change):
+    buyer = seed_buyers(conn)["toronto-transit-commission"]
+    link, = [l for l in reviewed_links("ttc_board") if l["native_ref"] == "ABYS1-1"]
+    title = "ABYS1-1 - T14PM12867 - ASHBRIDGES BAY MAINTENANCE AND STORAGE FACILITY – LESLIE STREET CONNECTION TR"
+    if change == "same_project":
+        db.upsert_row(conn, PortalListing(buyer, "other", title="ABYS1–1 T14PM12868", source="merx"), overwrite=False)
+    for row in (
+        PortalListing(buyer, link["portal_url"], source="merx", posted_date="2012-12-17",
+                      title=title.replace("ABYS1-1", "WM1-1") if change == "wrong_project" else title,
+                      closing_date="2013-02-06" if change == "different_close" else "2013-02-05"),
+        BackgroundPdf(link["report_url"], kind="ttc_board", sha256=link["sha256"]),
+        AgencySolicitation(buyer, "ABYS1-1", link["title"], source="ttc_board",
+                           posted_date="2012-12-24" if change == "board_date" else None),
+        AgencyBid(buyer, "ABYS1-1", "Pomerleau", report_url=link["report_url"], source="ttc_board"),
+    ):
+        db.upsert_row(conn, row, overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "ttc_board") == int(change is None)
+    assert apply_reviewed_links(conn, buyer, "ttc_board") == 0
+    entry, = conn.execute("SELECT * FROM agency_solicitation").fetchall()
+    assert entry["portal_url"] == (link["portal_url"] if change is None else None)
+    assert entry["posted_date"] == ("2012-12-24" if change == "board_date" else None)
+    assert entry["closing_date"] is None
+
+
+@pytest.mark.parametrize("style", ["ABYS 1-1", "ABYS1 1", "ABYS-1-1", "ABYS1–1"])
+def test_leslie_repost_blocks_a_new_link_even_with_a_different_purchasing_code(conn, style):
+    buyer, _ = _ttc_windows(conn, "T14PM12867")
+    db.upsert_row(conn, PortalListing(buyer, "other", title=style + " - T14PM12868", source="merx"),
+                  overwrite=False)
+    assert apply_reviewed_links(conn, buyer, "ttc_board") == 0
+    assert conn.execute("SELECT portal_url FROM agency_solicitation").fetchone()[0] is None
+
+
+def _ttc_windows(conn, code):
+    buyer = seed_buyers(conn)["toronto-transit-commission"]
+    link, = [l for l in reviewed_links("ttc_board") if l.get("title_ref") == code]
+    ref, report = link["native_ref"], link["report_url"]
+    for row in (
+        PortalListing(buyer, link["portal_url"], title=link["portal_title"], source="merx",
+                      posted_date=link["portal_posted_date"], closing_date=link["closing_date"]),
+        AgencySolicitation(buyer, ref, link["title"], posted_date=link["posted_date"],
+                           closing_date=link["board_date"], source="ttc_board"),
+        BackgroundPdf(report, kind=link.get("kind", "ttc_board"), sha256=link["sha256"]),
+        AgencyBid(buyer, ref, "Bidder", report_url=report, source="ttc_board"),
+    ):
+        db.upsert_row(conn, row, overwrite=False)
+    if code == "P04PN14917":
+        db.upsert_row(conn, PortalListing(
+            buyer, link["other_notice_url"], title=link["portal_title"], source="merx",
+            posted_date="2015-02-11", closing_date="2015-03-05",
+        ), overwrite=False)
+    return buyer, link
+
+
+@pytest.mark.parametrize(("code", "change"), [
+    ("P04PN14917", "first"), ("P04PN14917", "missing"), ("P04PN14917", "reassigned"),
+    ("P04PN14917", "final"), ("T14PM12867", "final"), ("T14PM12867", "report"),
+    ("T14PM12867", "repost"),
+])
+def test_changed_ttc_notice_is_flagged_without_replacing_the_held_link(conn, code, change):
+    buyer, link = _ttc_windows(conn, code)
+    assert apply_reviewed_links(conn, buyer, "ttc_board") == 1
+    ref = link["native_ref"]
+    before = tuple(conn.execute("SELECT * FROM agency_solicitation WHERE native_ref=?", (ref,)).fetchone())
+    if change == "missing":
+        conn.execute("DELETE FROM portal_listing WHERE portal_url=?", (link["other_notice_url"],))
+    elif change == "reassigned":
+        db.upsert_row(conn, AgencySolicitation(buyer, "other", portal_url=link["other_notice_url"],
+                                              source="ttc_board"), overwrite=False)
+    elif change == "report":
+        conn.execute("UPDATE background_pdf SET sha256='changed'")
+    elif change == "repost":
+        db.upsert_row(conn, PortalListing(buyer, "new", title="ABYS 1-1 track", source="merx"),
+                      overwrite=False)
+    else:
+        url = link["other_notice_url"] if change == "first" else link["portal_url"]
+        conn.execute("UPDATE portal_listing SET closing_date='2026-12-31' WHERE portal_url=?", (url,))
+    with pytest.raises(ValueError, match="TTC notice"):
+        apply_reviewed_links(conn, buyer, "ttc_board")
+    assert before == tuple(conn.execute("SELECT * FROM agency_solicitation WHERE native_ref=?", (ref,)).fetchone())

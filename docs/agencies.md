@@ -103,6 +103,7 @@ uv run tb import-reviewed ttc-stages
 uv run tb import-reviewed ttc-schedules
 uv run tb import-reviewed ttc-expenditures
 uv run tb import-reviewed ttc-authorizations
+uv run tb import-reviewed ttc-commission
 ```
 
 The [earlier TTC calls](research/ttc-early-stages.md) include prequalifications and requests for information. Their unpriced responses belong to the earlier call even when a later tender report supplies the names.
