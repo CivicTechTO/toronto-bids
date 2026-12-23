@@ -11,9 +11,9 @@ The [2024 procurement policy, section 5.2](https://taf.ca/custom/uploads/2025/03
 Run from `scrapers/` on a working copy. Both commands work offline. Use the unchanged publisher files and preserve their hashes.
 
 1. Save each report in [the report register](../../scrapers/toronto_bids/sources/taf_review.py) as `$TB_DATA_DIR/agencies/taf/<sha256>.pdf`. Run `uv run tb import-reviewed taf`. This verifies six original files and checks for conflicting rows. A first import adds 22 agency records and 23 awards or changes. It leaves the portal untouched.
-2. For the separate document import, start with the exact Bonfire listings and [publisher manifest](../../scrapers/toronto_bids/data/bonfire_publishers.json). Put each file under `$TB_DATA_DIR/agencies/bonfire/publisher/<sha256>/<publisher filename>`. Use the final path segment of `source_url` as the filename. Run `uv run tb import-reviewed bonfire-files`. All 44 file links must match the manifest and the exact archived listing. Existing, unchanged registrations are safe to replay. The [individual archive command](../bonfire-listings.md#attach-a-public-publisher-file) also supports partial collections.
+2. For the separate document import, start with the exact Bonfire listings and [publisher manifest](../../scrapers/toronto_bids/data/bonfire_publishers.json). Put each file under `$TB_DATA_DIR/agencies/bonfire/publisher/<sha256>/<publisher filename>`. Use the final path segment of `source_url` as the filename. Run `uv run tb import-reviewed bonfire-files`. All file links must match the manifest and the exact archived listing. Existing, unchanged registrations are safe to replay. The [individual archive command](../bonfire-listings.md#attach-a-public-publisher-file) also supports partial collections.
 
-The [publisher imports](../bonfire-listings.md#reuse-verified-publisher-pdfs) include 14 TAF solicitation files for 13 references, five addenda and one Q&A. Both versions of 2025-TAF-04 survive. These are original public publisher copies. No file in this set is a Bonfire award notification.
+The [publisher imports](../bonfire-listings.md#reuse-verified-publisher-pdfs) include 14 TAF solicitation files for 13 references, five addenda, one Q&A and five supporting PDFs for the Social Contracting Guide. Both versions of 2025-TAF-04 survive. These are original public publisher copies. No file in this set is a Bonfire award notification.
 
 ## How to read the records
 
@@ -101,3 +101,14 @@ The reports identify the processes by scope and period. They do not identify the
 ## Outstanding evidence
 
 [The guide’s cover](https://taf.ca/custom/uploads/2026/06/SocialContractingGuide_ConstructionRetrofits-WorkBook-Final.pdf#page=1) credits Buy Social Canada. The 2025 year-end report independently names Buy Social Canada CCC Ltd. with a $63,025 limit. Preserve the blank date and value observed in the Bonfire spot-check. [25Pr02](https://taf.bonfirehub.ca/opportunities/97473) still needs a verified original award notification PDF and authorized browser receipt. Until then the financial record remains the source for the contract limit.
+
+[Appendix A §D.3, page 25](https://taf.ca/custom/uploads/2025/10/RFP-Social-Contracting-Guide-for-Construction-and-Retrofits.pdf#page=25) calls for a guide and supporting templates. The [publisher’s guide page](https://taf.ca/publications/social-contracting-guide/) links the named workbook and the following tools. Their contents also appear inside the workbook. The four standalone PDFs accompany the named deliverable. They do not independently name a selected supplier.
+
+| TAF file | Physical pages in the [guide](https://taf.ca/custom/uploads/2026/06/SocialContractingGuide_ConstructionRetrofits-WorkBook-Final.pdf) |
+| --- | --- |
+| [Phase 1 survey](https://taf.ca/custom/uploads/2026/06/SocialContractingGuide-Phase1-Survey.pdf) | 18–20 |
+| [Phase 1 directory](https://taf.ca/custom/uploads/2026/06/SocialContractingGuide-Phase1-Directory.pdf) | 21 |
+| [Phase 2 checklist](https://taf.ca/custom/uploads/2026/06/SocialContractingGuide-Phase2-Checklist.pdf) | 28 |
+| [Phase 3 survey](https://taf.ca/custom/uploads/2026/06/SocialContractingGuide-Phase3-Survey.pdf) | 35 |
+
+The [CEO report, pp. 4 and 6](https://www.toronto.ca/legdocs/mmis/2026/ta/bgrd/backgroundfile-290671.pdf#page=4) links the guide and records its distribution. The five public files use `kind='supporting'` on 25Pr02. The spreadsheet shown on page 34 is outside the PDF import. None of the five carries the call number, records an award date or proves that a Bonfire visit succeeded.
