@@ -26,6 +26,8 @@ DEC_22_REPORT = "4a4be7c820050ff91bf812d58d2c1b4a54dd6b59b7661a605b13ef54acabf3b
 SUPPLEMENT = "823ba40660cf5b67d931df874139d5c32fe981781c73a052e733bd764633d6f0"
 HOUSING = "65995fdbe11392dc5ece84f43f3de78913e6ceaf4a3aee78beb103927cc9a7ac"
 HOUSING_REPORT = "243e3c30ab10498e375f8dc0f3b4d7cc1c0d511457d4db1b997b7a62b043de77"
+SITES = "8f19cae9aad1d491fa38ba27b74dce757b253b21ff5c6a80c8e4261cf7c4c177"
+SITE_REPORT = "05b399995b0a5792d94dcb8c031691f3872327b18f55953c879d24a07996933b"
 REPORT = "89dd15c8e586b82b59f9411be0f224295f09b811378839a12fe4a885918c10a3"
 REGISTER = "d4794baf2464d319035cf77d81cf1e9dbda6de10627c464df19c836ef3f73568"
 
@@ -57,6 +59,10 @@ def supplement():
 
 def housing_reviews():
     return pinned_reviews("housing-count-reviews-2026-12-22.json", HOUSING)
+
+
+def site_reviews():
+    return pinned_reviews("housing-count-reviews-2026-12-23.json", SITES)
 
 
 def add_housing_pages(proofs, reviews):
@@ -240,13 +246,16 @@ def main():
     parser.add_argument("--through", choices=["2026-12-18", "2026-12-22"], default="2026-12-18",
                         help="Release and review cutoff. Defaults to the original December 18 audit.")
     parser.add_argument("--housing", action="store_true", help="Apply the additional December 22 Housing reviews")
+    parser.add_argument("--housing-sites", action="store_true",
+                        help="Apply the December 22 and 23 Housing reviews, including multiple selections per call")
     parser.add_argument("--pdf-dir", type=Path, help="Check original <sha256>.pdf files with Poppler")
     parser.add_argument("--csv", type=Path, help="Write a new CSV for review, one row per unresolved key")
     parser.add_argument("--sources", type=Path, help="Write an inventory of original PDF digests and URLs")
     args = parser.parse_args()
 
-    if args.housing and args.through != "2026-12-22":
-        parser.error("--housing requires --through 2026-12-22")
+    with_housing = args.housing or args.housing_sites
+    if with_housing and args.through != "2026-12-22":
+        parser.error("Housing reviews require --through 2026-12-22")
     latest = args.through == "2026-12-22"
     check_file(args.database, DEC_22_RELEASE if latest else RELEASE)
     book = register()
@@ -257,9 +266,10 @@ def main():
         require(len(rows) == len({r["review_key"] for r in rows}) == 1080, "Incomplete hold register")
         if latest:
             supplements = [(supplement(), DEC_22_REPORT)]
-            if args.housing:
-                housing = housing_reviews()
-                supplements.append((housing, HOUSING_REPORT))
+            if with_housing:
+                supplements.append((housing_reviews(), HOUSING_REPORT))
+            if args.housing_sites:
+                supplements.append((site_reviews(), SITE_REPORT))
             for extra, expected in supplements:
                 require(decisions.keys().isdisjoint(extra), "A supplement replaces an earlier decision")
                 decisions.update(extra)
@@ -267,8 +277,9 @@ def main():
             rows = remaining(rows, report, updated)
             report = updated
     require(len(proofs) == 466, "Incomplete original document inventory")
-    if args.housing:
-        add_housing_pages(proofs, housing)
+    if with_housing:
+        for reviews, _ in supplements[1:]:
+            add_housing_pages(proofs, reviews)
         require(len(proofs) == 467, "Incomplete Housing document inventory")
 
     if args.pdf_dir:
@@ -277,7 +288,7 @@ def main():
 
         with ThreadPoolExecutor(max_workers=3) as pool:
             n = sum(pool.map(check, proofs))
-        require(n == (13182 if args.housing else 13176), "Different physical page count")
+        require(n == (13182 if with_housing else 13176), "Different physical page count")
         print(f"Verified text and raster citations across {n} pages in {len(proofs)} original PDFs.")
     if args.sources:
         files = inventory(book, decisions)

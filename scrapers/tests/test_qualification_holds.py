@@ -196,6 +196,25 @@ def test_supplemental_review_cannot_hide_lost_or_new_flags(conn, records, proble
         audit.remaining(rows, records[1], report)
 
 
+def test_housing_sites_check_the_public_pages_without_replacing_any_prior_decision():
+    previous = audit.load_count_reviews([SCRIPT.with_name(f"runtime-count-reviews-2026-12-{d}.json")
+                                         for d in (17, 18, 22)]) | audit.housing_reviews()
+    sites = audit.site_reviews()
+    assert len(sites) == 26 and sites.keys().isdisjoint(previous)
+    book = audit.register()
+    holds = {r["review_key"]: (url, r["contract_index"])
+             for url, entry in book.items() for r in entry.get("holds", [])
+             if r["organization"] == "Toronto Community Housing"}
+    assert all(holds[key] == (s["url"], s["contract_index"]) for key, s in sites.items())
+    pairs = [s["vendor_rows"] for s in sites.values() if "vendor_rows" in s]
+    assert len(pairs) == 7 and all(len(rows) == 2 for rows in pairs)
+    assert sum(a["named_bidder"] == b["named_bidder"] for a, b in pairs) == 2
+    proofs = {}
+    audit.add_housing_pages(proofs, sites)
+    assert len(proofs) == 9 and sum(len(p["passages"]) for p in proofs.values()) == 123
+    assert audit.inventory(book, previous | sites) == audit.inventory(book, previous)
+
+
 def test_housing_supplement_covers_only_open_positions_and_checks_companion_pages():
     earlier = audit.load_count_reviews([SCRIPT.with_name(f"runtime-count-reviews-2026-12-{d}.json")
                                         for d in (17, 18, 22)])
