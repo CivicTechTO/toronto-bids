@@ -175,7 +175,41 @@ def _review_decision(doc, contracts, available):
     return contracts
 
 
+def _walkway(contracts):
+    # Page 6 reports two applications and one pass. Only the firm invited
+    # to tender is named. Its October price belongs to the later stage.
+    ref = _TENDERS[139154]
+    name = "EllisDon Civil Limited"
+    matches = [c for c in contracts if normalize_agency_reference(_BUYER, c.get("reference")) == ref]
+    if len(matches) != 1:
+        raise RuntimeError("Missing or ambiguous Exhibition Place tender for 2019.EP7.5")
+    tender = matches[0]
+    expected = {
+        "stage": "prequalification_then_tender", "invited_to_tender": [name],
+        "declared_submissions": 2, "declared_compliant": 1, "closed_date": "2019-10-15",
+    }
+    if (any(tender[key] != value for key, value in expected.items() if key in tender)
+            or tender.get("posted_date") not in (None, "2019-08-21", "2019-09-16")):
+        raise RuntimeError("Reviewed Exhibition Place stages changed for 2019.EP7.5")
+    bids = tender.get("bids", [])
+    awards = tender.get("awards", [])
+    if (len(bids) != 1 or bids[0].get("supplier_name") != name or bids[0].get("amount_raw") != "$4,365,534"
+            or bids[0].get("status") not in (None, "compliant")
+            or len(awards) != 1 or awards[0].get("supplier_name") != name
+            or awards[0].get("amount_raw") != "$4,365,534.00"):
+        raise RuntimeError("Reviewed Exhibition Place tender changed for 2019.EP7.5")
+    tender["posted_date"] = "2019-09-16"  # August 21 was prequalification.
+    bids.append({
+        "supplier_name": name, "amount_raw": None, "status": "not_stated",
+        "lot": "Prequalification", "result_stage": "Prequalification passed",
+    })
+
+
 def review_contracts(row, contracts, *, available):
+    if row["url"] == REPORTS[139154][0]:
+        # A replacement extraction must not silently erase either stage.
+        available(*REPORTS[139154][:2])
+        _walkway(contracts)
     doc = _KEYS.get((row["url"], row["sha256"]))
     if doc is None:
         return contracts
@@ -193,8 +227,6 @@ def review_contracts(row, contracts, *, available):
                 if bid.get("amount_raw"):
                     bid["amount_basis"] = "plus_HST"
                     bid["price_header"] = "Tender Price Received" if doc in (139154, 157467) else "Bid Price Received"
-            if doc == 139154:
-                contract["posted_date"] = "2019-09-16"  # August 21 was prequalification.
         elif doc in (131392, 139154) and supplier == "NORR Architects & Engineers Limited":
             # The October decision explicitly amends the April agreement.
             contract["reference"] = REPORTS[131392][0]

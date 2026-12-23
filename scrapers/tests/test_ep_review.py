@@ -1,5 +1,6 @@
 import hashlib
 import json
+from pathlib import Path
 
 import pytest
 
@@ -62,8 +63,12 @@ def test_separate_norr_agreement_and_amendment_from_ellisdon_work(conn):
         assert _rows(conn, "SELECT award_amount_numeric FROM agency_award WHERE award_amount LIKE 'estimated%'") == [
             (None,)
         ]
-        assert _rows(conn, "SELECT native_ref,bid_price,hst_basis,price_header FROM agency_bid") == [
-            ("EXP-19-085-98514", "$4,365,534", "excluding", "Tender Price Received")
+        assert _rows(conn, """
+            SELECT native_ref,bid_price,hst_basis,price_header,lot,result_stage
+            FROM agency_bid ORDER BY lot
+        """) == [
+            ("EXP-19-085-98514", "$4,365,534", "excluding", "Tender Price Received", None, None),
+            ("EXP-19-085-98514", None, None, None, "Prequalification", "Prequalification passed"),
         ]
         assert _rows(conn, "SELECT posted_date FROM agency_solicitation WHERE native_ref='EXP-19-085-98514'") == [
             ("2019-09-16",)
@@ -554,3 +559,87 @@ def test_high_voltage_results_survive_cancellation_without_an_award(conn, result
     conn.execute("UPDATE agency_solicitation SET status='awarded'")
     with pytest.raises(ValueError, match="Conflicting"):
         review.import_results(conn, tmp_path)
+
+
+def _walkway():
+    source = Path(__file__).parent / "fixtures/agencies/zoo_ep_identity_holds_2026-10-30.json"
+    record, = [row for row in json.loads(source.read_text()) if row["url"] == review.REPORTS[139154][0]]
+    assert record["sha256"] == review.REPORTS[139154][1]
+    return json.loads(record["result_json"])["contracts"]
+
+
+def test_qualification_survives_replay_and_pending_or_changed_walkway_source(conn):
+    seed_buyers(conn)
+    contracts = _walkway()
+    url = _cache(conn, 139154, *contracts)
+    rows = """
+        SELECT id,first_seen,bidder_name_raw,lot,result_stage,bid_price,bid_price_numeric,hst_basis,
+               price_header,status,report_url FROM agency_bid ORDER BY lot
+    """
+    backfill_from_extraction(conn, "ep")
+    held = _rows(conn, rows)
+    assert [r[2:] for r in held] == [
+        ("EllisDon Civil Limited", None, None, "$4,365,534", 4365534, "excluding",
+         "Tender Price Received", "compliant", url),
+        ("EllisDon Civil Limited", "Prequalification", "Prequalification passed", None, None, None,
+         None, "not_stated", url),
+    ]
+    backfill_from_extraction(conn, "ep")
+    assert _rows(conn, rows) == held
+    conn.execute("UPDATE background_pdf SET sha256='changed' WHERE url=?", (url,))
+    backfill_from_extraction(conn, "ep")
+    assert _rows(conn, rows) == held
+    db.mark_extracted(conn, "changed", EXTRACTOR_VERSION, json.dumps({"contracts": contracts}))
+    with pytest.raises(RuntimeError, match="Reviewed Exhibition Place report changed"):
+        backfill_from_extraction(conn, "ep")
+    assert _rows(conn, rows) == held
+    assert _rows(conn, "SELECT DISTINCT award_date FROM agency_award") == [("2019-10-24",)]
+
+
+@pytest.mark.parametrize("change", [
+    "wrong_call", "extra_call", "no_tender", "extra_bid", "new_name", "price", "award", "invited", "status",
+])
+def test_changed_walkway_evidence_never_creates_a_qualification_or_sweeps_prior_rows(conn, change):
+    seed_buyers(conn)
+    contracts = _walkway()
+    _cache(conn, 139154, *contracts)
+    backfill_from_extraction(conn, "ep")
+    held = _rows(conn, "SELECT * FROM agency_bid ORDER BY id")
+    tender = contracts[0]
+    bid, = tender["bids"]
+    if change == "wrong_call":
+        tender["reference"] = "EXP-19-085-98515"
+    elif change == "extra_call":
+        contracts.append(tender)
+    elif change == "no_tender":
+        contracts.pop(0)
+    elif change == "extra_bid":
+        tender["bids"].append(bid)
+    elif change == "new_name":
+        bid["supplier_name"] = "Other"
+    elif change == "price":
+        bid["amount_raw"] = "$0"
+    elif change == "award":
+        tender["awards"][0]["supplier_name"] = "Other"
+    elif change == "invited":
+        tender["invited_to_tender"] = ["Other"]
+    else:
+        bid["status"] = "non_compliant"
+    conn.execute("UPDATE extraction_cache SET result_json=?", (json.dumps({"contracts": contracts}),))
+    with pytest.raises(RuntimeError, match="2019.EP7.5"):
+        backfill_from_extraction(conn, "ep")
+    assert _rows(conn, "SELECT * FROM agency_bid ORDER BY id") == held
+
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("declared_submissions", 1), ("declared_compliant", 2), ("stage", "single_stage"),
+    ("closed_date", "2019-08-21"), ("posted_date", "2018-08-21"),
+])
+def test_rejects_incompatible_tender_counts_or_dates_before_assigning_a_stage(conn, field, value):
+    seed_buyers(conn)
+    contracts = _walkway()
+    contracts[0][field] = value
+    _cache(conn, 139154, *contracts)
+    with pytest.raises(RuntimeError, match="2019.EP7.5"):
+        backfill_from_extraction(conn, "ep")
+    assert not _rows(conn, "SELECT * FROM agency_bid")
