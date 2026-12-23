@@ -58,10 +58,17 @@ def _check_conflicts(conn, buyer, review, groups):
     refs = {row.native_ref for row in groups["agency_solicitation"]}
     notices = {row.portal_url: row.native_ref for row in groups["agency_solicitation"] if row.portal_url}
     papers = {}
+    shared_accounts = {}
     for item in review:
         staff = item["staff"][0]
         shared = {staff if k == "staff" else k for k in item.get("shared", [])}
         papers[_notice_key(staff)] = {item["reference"], *shared}
+        if item["reference"] == "R32PH17912":
+            _, update, accounts = item["related"]
+            # The update also changes the existing diesel contract. The
+            # financial statements cover unrelated suppliers on the same page.
+            papers[_notice_key(update[0])] = {"P32PL17757"}
+            shared_accounts[_notice_key(accounts[0])] = {_supplier(name) for name in item["battery"]}
         for url, _, kind in item.get("related", []):
             if kind in {"ttc_archive_decision", "ttc_archive_minutes"}:
                 papers[_notice_key(url)] = set()
@@ -80,10 +87,13 @@ def _check_conflicts(conn, buyer, review, groups):
             if (ttc_identifiers(key) & refs or urls.intersection(notices)
                     or any(key not in papers[url] for url in urls.intersection(papers))):
                 raise ValueError(f"Conflicting TTC stage in {table} under {key}")
-    for key, day, amount, name in conn.execute("""
-        SELECT native_ref,award_date,award_amount_numeric,supplier_name_raw
-        FROM agency_award WHERE buyer_id=? AND award_date IS NOT NULL AND award_amount_numeric IS NOT NULL
+    for key, day, amount, name, report, staff in conn.execute("""
+        SELECT native_ref,award_date,award_amount_numeric,supplier_name_raw,report_url,staff_report_url
+        FROM agency_award WHERE buyer_id=?
     """, (buyer,)):
+        if key not in refs and any(_supplier(name) in shared_accounts.get(_notice_key(url), ())
+                                   for url in (key, report, staff)):
+            raise ValueError(f"Possible duplicate TTC battery purchase under {key}")
         original = events.get((day, amount, _supplier(name)))
         if original and original != key:
             raise ValueError(f"Possible duplicate TTC approval for {original}")
@@ -92,20 +102,23 @@ def _check_conflicts(conn, buyer, review, groups):
 def _notice(conn, buyer, item, proof):
     ref = item["reference"]
     number, title, close = item["notice"]
-    url = MERX + number
+    # Accessible listings carry their own reference. The older intercepted
+    # notices only carry a title and a numeric URL.
+    public = number.startswith("https://www.merx.com/ttc/torontotransitcommission/solicitations/")
+    url = number if public else MERX + number
     printed = ttc_identifiers(title)
     # The SAP fairness report prints the code while MERX supplies only the
     # distinctive service, wave, stage and posting day.
     confirmed = (f"RFPQ No. {ref} issued {_day(item['posted'])}" in proof and not printed
                  if ref == "R25PX15740" else printed == {ref})
-    has_deadline = ref in {"R32PL16911", "R11PN16771"}
+    has_deadline = ref in {"R32PL16911", "R11PN16771", "R32PH17912"}
     if (not confirmed or _day(item["posted"]) not in proof or ("close" in item) != has_deadline
             or has_deadline and (item["close"] != close or _day(close) not in proof)
             or not conn.execute("""
                 SELECT 1 FROM portal_listing WHERE buyer_id=? AND source='merx' AND portal_url=?
-                  AND title=? AND native_ref IS NULL AND posted_date=? AND closing_date=?
+                  AND title=? AND native_ref IS ? AND posted_date=? AND closing_date=?
                   AND status='Closed' AND buyer_label IS NULL
-            """, (buyer, url, title, item["posted"], close)).fetchone()):
+            """, (buyer, url, title, ref if public else None, item["posted"], close)).fetchone()):
         raise ValueError(f"Unconfirmed TTC notice for {ref}")
     for other, key, heading, day in conn.execute("""
         SELECT portal_url,native_ref,title,posted_date FROM portal_listing WHERE buyer_id=? AND portal_url<>?
@@ -154,6 +167,15 @@ def _responses(buyer, item, proof):
         if ("proposed buses did not meet" not in quoted or "they were considered compliant" not in quoted
                 or any(("*" + name in quoted) != (status == "non_compliant") for name, status, _ in names)):
             raise ValueError(f"Unconfirmed TTC information request for {ref}")
+    elif ref == "R32PH17912":
+        if ([name for name, _, _ in names] != ["BYD", "New Flyer", "Nova Bus", "Proterra"]
+                or f"RFI# {ref} on {_day(item['posted'])} with a closing date of {_day(item['close'])}" not in quoted
+                or "four bus OEMs including BYD, New Flyer, Nova Bus and Proterra submitted proposals" not in quoted
+                or "BYD, New Flyer and Proterra were identified as good candidates" not in quoted):
+            raise ValueError(f"Unconfirmed TTC green bus information request for {ref}")
+        stage = "Request for information"
+        further = stage + " – candidate for further evaluation"
+        outcomes = [("not_stated", choice) for choice in (further, further, stage, further)]
     elif ref == "R11PM15715":
         outcomes = ([("not_stated", "Prequalification passed")] * 3
                     + [("not_stated", "Prequalification – ineligible at invitation")] * 2)
@@ -181,6 +203,43 @@ def _responses(buyer, item, proof):
         AgencyBid(buyer, ref, name, report_url=item["staff"][0], source=SOURCE, status=status, result_stage=stage)
         for name, status, stage in names
     ]
+
+
+def _green_orders(buyer, item, proof, groups):
+    """The RFI led to negotiations. The two issued purchases carry no tender numbers here."""
+    _, authority, update, accounts = proof
+    vote, report, financial = item["related"]
+    day, firm, amount = item["hybrid"]
+    flyer, byd, proterra = item["battery"]
+    if ([vote[2], report[2], financial[2]] != ["ttc_archive_decision", "ttc_archive_report", "ttc_archive_report"]
+            or len({d[1] for d in (item["staff"], vote, report, financial)}) != 4
+            or "November 13, 2017, the Board adopted" not in authority
+            or "delegate authority to the TTC CEO to negotiate" not in authority
+            or "230 new generation hybrid electric buses" not in authority
+            or "November 13, 2017 TTC board was presented with the Green Bus Technology Plan" not in update
+            or "New Flyer pulled out of the competition" not in update
+            or (f"On {_day(day)}, {firm} was awarded a contract for 200 next generation hybrids "
+                f"to be delivered in 2019 and at a cost of {amount}.") not in update
+            or "orders have been issued with BYD and New Flyer for 10 eBuses each" not in update
+            or "Negotiation with Proterra continues" not in update
+            or f"In 2018, contracts were awarded to {flyer} and {byd} for 30 buses in total." not in accounts
+            or f"In March 2019, {proterra} was awarded the contract for the purchase of 20 buses" not in accounts):
+        raise ValueError("Unconfirmed TTC bus orders after the 2017 information request")
+    hybrid = report[0] + "#page=12"
+    electric = report[0] + "#page=15"
+    groups["agency_solicitation"].extend([
+        AgencySolicitation(buyer, hybrid, "200 next generation hybrid electric buses", "awarded", source=SOURCE),
+        AgencySolicitation(buyer, electric, "Long range battery electric buses", "awarded", source=SOURCE),
+    ])
+    groups["agency_award"].append(AgencyAward(
+        buyer, hybrid, firm, amount, award_date=day, lot="200 hybrids", report_url=hybrid, source=SOURCE,
+    ))
+    # The financial statements name three suppliers but give only one combined price.
+    for name in (flyer, byd, proterra):
+        groups["agency_award"].append(AgencyAward(
+            buyer, electric, name, lot="March 2019 contract" if name == proterra else "2018 contract",
+            report_url=financial[0] + "#page=32", staff_report_url=electric, source=SOURCE,
+        ))
 
 
 def _station_contracts(conn, buyer, item, proof, groups):
@@ -290,6 +349,8 @@ def import_history(conn, data_dir):
             continue
         proof = evidence[0]
         url = _notice(conn, buyer, item, proof)
+        if ref == "R32PH17912":
+            _green_orders(buyer, item, evidence, groups)
         if "concepts" in item:
             _station_contracts(conn, buyer, item, evidence, groups)
         if "bids" in item:

@@ -43,7 +43,9 @@ def archive(conn, tmp_path, monkeypatch):
         assert ttc_confirmations.fingerprint(item, []) == item["review"]
         if "notice" in item:
             number, title, close = item["notice"]
-            db.upsert_row(conn, PortalListing(buyer, MERX + number, title=title, status="Closed",
+            public = number.startswith("https://")
+            db.upsert_row(conn, PortalListing(buyer, number if public else MERX + number,
+                                             native_ref=item["reference"] if public else None, title=title, status="Closed",
                                              posted_date=item["posted"], closing_date=close, source="merx"),
                           overwrite=False)
         for doc, evidence in zip([item["staff"], *item.get("related", [])], item["evidence"], strict=True):
@@ -112,13 +114,31 @@ def test_sap_cancellation_and_unpriced_information_requests_do_not_grow_supplier
     assert not conn.execute("SELECT 1 FROM portal_listing WHERE status <> 'Closed'").fetchall()
 
 
-def test_four_preliminary_rounds_preserve_their_named_participants_without_prices(conn, archive, tmp_path):
+def test_green_bus_information_responses_are_not_the_negotiated_bus_orders(conn, archive, tmp_path):
+    buyer, _ = archive
+    stages.import_history(conn, tmp_path)
+    ref = "R32PH17912"
+    call, = conn.execute("SELECT * FROM agency_solicitation WHERE buyer_id=? AND native_ref=?", (buyer, ref))
+    assert call["portal_url"] == "https://www.merx.com/ttc/torontotransitcommission/solicitations/R32PH17912-Green-Bus-Technology/0000065665"
+    assert (call["posted_date"], call["closing_date"], call["status"]) == ("2017-09-08", "2017-09-27", None)
+    responses = list(conn.execute("SELECT * FROM agency_bid WHERE buyer_id=? AND native_ref=?", (buyer, ref)))
+    assert {r["bidder_name_raw"]: r["result_stage"] for r in responses} == {
+        "BYD": "Request for information – candidate for further evaluation",
+        "New Flyer": "Request for information – candidate for further evaluation",
+        "Nova Bus": "Request for information",
+        "Proterra": "Request for information – candidate for further evaluation",
+    }
+    assert all(r["bid_price"] is None and r["status"] == "not_stated" for r in responses)
+    assert not conn.execute("SELECT 1 FROM agency_award WHERE native_ref=?", (ref,)).fetchone()
+
+
+def test_five_preliminary_rounds_preserve_their_named_participants_without_prices(conn, archive, tmp_path):
     stages.import_history(conn, tmp_path)
     build_supplier_dimension(conn)
     snapshot = build_export_document(conn, generated_at="held")
     ttc = next(b for b in snapshot["buyers"] if b["slug"] == "toronto-transit-commission")
     bids = ttc["bids"]
-    assert len(bids) == 20
+    assert len(bids) == 24
     assert all(row["bid_price"] is None and row["supplier_id"] and row["hst_basis"] is None for row in bids)
     sets = {ref: {row["bidder_name_raw"]: (row["status"], row["result_stage"]) for row in bids
                   if row["native_ref"] == ref} for ref in ("R25PX15740", "R11PM15715", "R11PN16771", "R32PL16911")}
@@ -140,7 +160,7 @@ def test_four_preliminary_rounds_preserve_their_named_participants_without_price
     assert not any(row["native_ref"] in sets for row in ttc["awards"])
     assert dict(conn.execute("""SELECT native_ref,closing_date FROM agency_solicitation
                                 WHERE portal_url IS NOT NULL AND closing_date IS NOT NULL""")) == {
-        "R32PL16911": "2016-10-28", "R11PN16771": "2016-04-29",
+        "R32PL16911": "2016-10-28", "R11PN16771": "2016-04-29", "R32PH17912": "2017-09-27",
     }
     assert all(v == 0 for v in stages.import_history(conn, tmp_path).values())
     assert build_export_document(conn, generated_at="held") == snapshot
@@ -298,7 +318,7 @@ def test_command_replays_the_named_early_stages_without_other_collections(conn, 
     cmd = ["import-reviewed", "ttc-stages"]
     assert cli.main(cmd) == 0
     counts = json.loads(capsys.readouterr().out)
-    assert counts == {"agency_solicitation": 17, "agency_bid": 20, "agency_award": 15}
+    assert counts == {"agency_solicitation": 20, "agency_bid": 24, "agency_award": 19}
     assert cli.main(cmd) == 0
     assert not any(json.loads(capsys.readouterr().out).values())
 
@@ -425,3 +445,85 @@ def test_reject_a_moved_approval_or_repeated_limit(conn, archive, tmp_path, prob
     with pytest.raises(ValueError):
         stages.import_history(conn, tmp_path)
     assert not conn.execute("SELECT * FROM agency_solicitation").fetchall()
+
+
+@pytest.mark.parametrize("change", [
+    "name", "order", "qualification", "earlier", "missing_ref", "missing_date", "other_notice", "wrong_role",
+])
+def test_green_bus_stage_rejects_conflicting_or_incomplete_evidence(conn, archive, tmp_path, change):
+    buyer, records = archive
+    ref = "R32PH17912"
+    item = records[ref]
+    if change == "name":
+        item["bids"][2][0] = "Nova"
+    elif change == "order":
+        item["bids"].reverse()
+    elif change == "qualification":
+        item["bids"][2][2] = item["bids"][0][2]
+    elif change == "earlier":
+        item["evidence"][0].pop()
+    elif change == "missing_ref":
+        conn.execute("UPDATE portal_listing SET native_ref=NULL WHERE native_ref=?", (ref,))
+    elif change == "missing_date":
+        del item["close"]
+    elif change == "other_notice":
+        db.upsert_row(conn, PortalListing(buyer, MERX + "1", title="Green bus", native_ref=ref, source="merx"),
+                      overwrite=False)
+    else:
+        db.upsert_row(conn, AgencyAward(buyer, ref, "Nova Bus", "$178 million", source="ttc_board"), overwrite=False)
+    item["review"] = ttc_confirmations.fingerprint(item, [])
+    with pytest.raises(ValueError):
+        stages.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()
+
+
+def test_green_bus_purchases_keep_the_200_hybrids_apart_from_three_battery_orders(conn, archive, tmp_path):
+    stages.import_history(conn, tmp_path)
+    rows = list(conn.execute("""
+        SELECT s.native_ref,s.portal_url,s.status,a.* FROM agency_solicitation s JOIN agency_award a
+          USING (buyer_id,native_ref) WHERE s.title LIKE '%electric bus%' ORDER BY a.supplier_name_raw
+    """))
+    assert [r["supplier_name_raw"] for r in rows] == ["BYD Canada", "New Flyer Industries", "Nova Bus", "Proterra Inc."]
+    byd, flyer, nova, proterra = rows
+    assert all(r["status"] == "awarded" and r["portal_url"] is None for r in rows)
+    assert nova["native_ref"].endswith("#page=12") and nova["native_ref"] == nova["report_url"]
+    assert nova["award_amount_numeric"] == 178_000_000 and nova["award_date"] == "2018-05-19"
+    assert nova["lot"] == "200 hybrids"
+    assert byd["native_ref"] == flyer["native_ref"] == proterra["native_ref"]
+    assert byd["native_ref"].endswith("#page=15")
+    for row in (byd, flyer, proterra):
+        assert row["report_url"].endswith("#page=32")
+        assert row["award_amount"] is row["award_amount_numeric"] is row["award_date"] is None
+    for ref in (nova["native_ref"], proterra["native_ref"]):
+        assert not conn.execute("SELECT 1 FROM agency_bid WHERE native_ref=?", (ref,)).fetchone()
+
+
+@pytest.mark.parametrize("change", [
+    "ceiling", "late_supplier", "pending_only", "alias", "aggregate", "separate_work", "order_url",
+])
+def test_green_bus_orders_require_issued_quantities_and_separate_contracts(conn, archive, tmp_path, change):
+    buyer, records = archive
+    item = records["R32PH17912"]
+    _, update, accounts = item["related"]
+    if change == "ceiling":
+        item["hybrid"][2] = "$230 million"
+    elif change == "late_supplier":
+        item["battery"].reverse()
+    elif change == "pending_only":
+        item["evidence"][3].pop(1)
+    elif change == "alias":
+        db.upsert_row(conn, AgencyAward(buyer, "another", "Nova Bus", "$178 million",
+                                        report_url=update[0], source="other"), overwrite=False)
+    elif change == "order_url":
+        db.upsert_row(conn, AgencySolicitation(buyer, update[0], "Battery buses", source="other"), overwrite=False)
+    else:
+        name = "Other supplier" if change == "separate_work" else "Proterra Inc."
+        db.upsert_row(conn, AgencyAward(buyer, "other", name, "$88.2 million",
+                                        report_url=accounts[0] + "#page=32", source="other"), overwrite=False)
+    item["review"] = ttc_confirmations.fingerprint(item, [])
+    if change == "separate_work":
+        assert stages.import_history(conn, tmp_path)["agency_bid"] == 24
+    else:
+        with pytest.raises(ValueError):
+            stages.import_history(conn, tmp_path)
+        assert not conn.execute("SELECT 1 FROM agency_bid").fetchone()
