@@ -1,6 +1,7 @@
 """Compare the attachments listed on successive public eSCRIBE meeting pages offline."""
 
 import hashlib
+import re
 from urllib.parse import urljoin
 
 from lxml import etree, html
@@ -8,7 +9,7 @@ from lxml import etree, html
 from toronto_bids.sources import trca_board
 
 
-STAGES = ("Agenda", "Merged", "PostMinutes")
+STAGES = ("Agenda", "PostAgenda", "Merged", "PostMinutes")
 
 
 def _page(folder, mid, stage, links):
@@ -33,7 +34,17 @@ def _page(folder, mid, stage, links):
                 or not forms[0].find_class("AgendaItem") or "</html>" not in text.lower()):
             raise ValueError("Unexpected meeting form or incomplete page")
         anchors = list(trca_board.attachment_links(tree))
-        if len(anchors) != len(tree.find_class("Sequence")) or any(slot is None for _, slot in anchors):
+        # Numbered panels still identify attachments if both the visible
+        # filename and sequence markup change. Empty placeholders have no ID.
+        panels = [node for node in tree.xpath("//*[@class]")
+                  if re.search(r"\bAgendaItemAttachment\d+\b", node.get("class"))]
+        if (len(anchors) != len(panels) or len(anchors) != len(tree.find_class("Sequence"))
+                or any(len(node.xpath("./a[@href]")) != 1 for node in panels)
+                # Placeholders may contain nested panels, but only numbered
+                # panels have direct attachment links.
+                or any(node not in panels and node.xpath("./a")
+                       for node in tree.find_class("AgendaItemAttachment"))
+                or any(slot is None or not slot[1].strip() for _, slot in anchors)):
             raise ValueError("Unrecognized attachment link, item or sequence")
         # Mobile and desktop copies must agree. A map can still appear under several items.
         entries = dict.fromkeys(anchors)
@@ -111,6 +122,11 @@ def verify(meetings, folder, check_pdf, *, earlier, earlier_folder):
 
     pages, observed = _read_pages(meetings, folder)
     old_pages, before = _read_pages(earlier, earlier_folder) if earlier_folder is not None else ([], {})
+    # A removed link may be the only record of a file. Retain its check
+    # even when the replacement page is missing and cannot be compared.
+    for entries in before.values():
+        for number in entries.values():
+            document(number)
     changes = list(_changes(before, observed, document))
     positions, without_pages = [], []
     for meeting in meetings:
@@ -126,7 +142,9 @@ def verify(meetings, folder, check_pdf, *, earlier, earlier_folder):
         for (item, sequence, title), ids in slots.items():
             state = _position_state([document(number) for number in ids.values()])
             first = stages.index(next(iter(ids)))
-            missing = [stage for stage in stages[first:] if stage not in ids]
+            # A Post Agenda can be supplementary. Count its own additions
+            # without assuming that it republishes the original agenda.
+            missing = [stage for stage in stages[first:] if stage != "PostAgenda" and stage not in ids]
             positions.append(dict(meeting_id=mid, item=item, sequence=sequence, title=title, ids=ids,
                                   state=state, missing_from=missing))
     links = list(_links(meetings))

@@ -74,7 +74,7 @@ None of these alternate sources proves the identity of the five missing files.
 
 ## Checking meeting attachments offline
 
-The minutes audit can pass while reports added to the agenda are missing. For a separate check within the same command, save each public HTML response in a capture directory as `<meeting-ID>-Agenda.html`, `<meeting-ID>-Merged.html` or `<meeting-ID>-PostMinutes.html`. Use the ID and HTML links in `MeetingDocumentLink`, including meetings that also have a combined PDF packet. Keep earlier and later captures in separate directories. The collector's cache of posted minutes alone cannot supply all three versions.
+The minutes audit can pass while reports added to the agenda are missing. For a separate check within the same command, save each public HTML response in a capture directory as `<meeting-ID>-Agenda.html`, `<meeting-ID>-PostAgenda.html`, `<meeting-ID>-Merged.html` or `<meeting-ID>-PostMinutes.html`. Use the ID and HTML links in `MeetingDocumentLink`, including meetings that also have a combined PDF packet. Keep earlier and later captures in separate directories. The collector's cache of posted minutes alone cannot supply every version. Of 433 expected page records in the retained calendars, 418 have HTML links. The other 15 lack a matching HTML link. The 418 include four Post Agenda links. No saved copies of those four pages were available to verify their layout. Check their additions independently because a supplement may omit items from the original agenda.
 
 ```sh
 uv run --locked --offline tb verify-trca-calendar "$later/calendar-2026.json" \

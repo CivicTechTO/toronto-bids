@@ -108,7 +108,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_calendar.add_argument("--database", type=Path, default=config.DB_PATH, help="SQLite archive to read")
     p_calendar.add_argument("--reports-dir", type=Path, default=config.TRCA_REPORTS_DIR, help="Local TRCA document folder")
     p_calendar.add_argument("--attachments-dir", type=Path,
-                            help="Also check the PDFs linked from saved Agenda, Merged and PostMinutes HTML pages")
+                            help="Check attachments on saved Agenda, PostAgenda, Merged and PostMinutes pages")
     p_calendar.add_argument("--compare-attachments-dir", type=Path,
                             help="Earlier meeting pages corresponding to --compare, for use with --attachments-dir")
 

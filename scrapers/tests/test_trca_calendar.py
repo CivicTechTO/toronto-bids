@@ -241,6 +241,7 @@ def test_compare_attachment_links_inside_unchanged_calendar_pages(
     report = json.loads(capsys.readouterr().out)["attachments"]
     assert report["verified"] == (state == "identical")
     assert report["lost_links"] == []
+    assert previous[1] in {r["id"] for r in report["documents"]}
     change, = [r for r in report["changes"] if r["before"]]
     assert (change["stage"], change["title"], change["before"], change["after"], change["state"]) == (
         "Merged", previous[2], previous[1], None if state == "removed" else 20909, state,
@@ -582,3 +583,95 @@ def test_regular_packet_cannot_also_satisfy_a_same_day_hearing(archive, monkeypa
     assert report["documents"][1]["shared_with"] == ["regular"]
     packet, = report["shared_packets"]
     assert packet["id"] == 20636 and packet["shared_with"] == ["hearing"]
+
+
+@needs_poppler
+def test_post_agenda_is_a_separate_source_for_late_attachments(archive, attachment_pages, capsys):
+    path, _, folder = archive
+    data = json.loads(path.read_bytes())
+    meeting = data["d"][0]
+    meeting["MeetingDocumentLink"].append({
+        "Type": "PostAgenda", "Format": "HTML",
+        "Url": "/Meeting.aspx?Id=first&Agenda=PostAgenda&lang=English",
+    })
+    path.write_text(json.dumps(data))
+    assert cli.main(attachment_pages) == 1
+    audit = json.loads(capsys.readouterr().out)["attachments"]
+    post, = [p for p in audit["pages"] if p["stage"] == "PostAgenda"]
+    assert post["state"] == "missing_page"
+    # The supplementary page need not repeat the original agenda.
+    _page(folder, "PostAgenda", (49, 12888, "Supplement.pdf"))
+    assert cli.main(attachment_pages) == 1
+    audit = json.loads(capsys.readouterr().out)["attachments"]
+    original, extra = audit["positions"]
+    assert original["missing_from"] == []
+    assert extra["ids"] == {"PostAgenda": 12888} and extra["state"] == "not_indexed"
+    assert extra["missing_from"] == ["Merged", "PostMinutes"]
+    earlier = folder / "earlier.json"
+    earlier.write_bytes(path.read_bytes())
+    meeting["MeetingDocumentLink"].pop()
+    path.write_text(json.dumps(data))
+    assert cli.main(attachment_pages + ["--compare", str(earlier)]) == 1
+    loss, = json.loads(capsys.readouterr().out)["attachments"]["lost_links"]
+    assert loss["stage"] == "PostAgenda" and loss["format"] == "HTML"
+
+
+@needs_poppler
+@pytest.mark.parametrize("damage", ["format", "unnumbered", "missing_link", "duplicate", "blank_position"])
+def test_attached_files_cannot_vanish_on_a_layout_change(archive, attachment_pages, capsys, damage):
+    _, _, folder = archive
+    for stage in ("Agenda", "Merged", "PostMinutes"):
+        path = _page(folder, stage, (48, 20909, "Map.pdf"))
+        markup = path.read_text()
+        if damage in ("format", "unnumbered"):
+            markup = markup.replace("Sequence", "Order").replace("Map.pdf", "Map")
+            if damage == "unnumbered":
+                markup = markup.replace(" AgendaItemAttachment48", "")
+        elif damage == "missing_link":
+            markup = markup.replace('class="Sequence">1.</span>', 'class="Missing"></span>')
+            markup = markup.replace('href="filestream.ashx?DocumentId=20909"', "")
+        elif damage == "duplicate":
+            markup = markup.replace("</a>", '</a><a href="filestream.ashx?DocumentId=20909">Download</a>')
+        else:
+            markup = markup.replace('class="Sequence">1.', 'class="Sequence">  ')
+        path.write_text(markup)
+    assert cli.main(attachment_pages) == 1
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    assert {page["state"] for page in report["pages"]} == {"invalid_page"}
+    assert not report["verified"]
+
+
+@needs_poppler
+def test_empty_meeting_items_and_placeholder_panels_are_not_missing_files(archive, attachment_pages, capsys):
+    _, _, folder = archive
+    for stage in ("Agenda", "Merged", "PostMinutes"):
+        path = _page(folder, stage)
+        path.write_text(path.read_text().replace("</form>", '<div class="AgendaItemAttachment"></div></form>'))
+    assert cli.main(attachment_pages) == 0
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    assert report["positions"] == [] and report["verified"]
+
+
+def test_retired_posted_page_keeps_the_only_proof_of_its_archived_file(archive, attachment_pages, capsys):
+    path, _, folder = archive
+    earlier = folder / "previous"
+    earlier.mkdir()
+    for stage in ("Agenda", "Merged", "PostMinutes"):
+        _page(earlier, stage, (48, 20909, "Map.pdf"))
+    _page(earlier, "PostMinutes", (48, 20909, "Map.pdf"), (49, 20812, "Removed.pdf"))
+    (folder / "first-PostMinutes.html").unlink()
+    assert cli.main(attachment_pages + ["--compare", str(path), "--compare-attachments-dir", str(earlier)]) == 1
+    report = json.loads(capsys.readouterr().out)["attachments"]
+    assert not report["changes"]  # An unobserved page is not proof of removal.
+    assert {"id": 20812, "state": "verified", "sha256": DIGEST} in report["documents"]
+
+
+@pytest.mark.parametrize("alias", [False, True])
+def test_attachment_comparison_requires_an_independent_saved_directory(archive, attachment_pages, capsys, alias):
+    path, _, folder = archive
+    baseline = folder
+    if alias:
+        baseline = folder.parent / "earlier"
+        baseline.symlink_to(folder, target_is_directory=True)
+    assert cli.main(attachment_pages + ["--compare", str(path), "--compare-attachments-dir", str(baseline)]) == 1
+    assert "different" in capsys.readouterr().err

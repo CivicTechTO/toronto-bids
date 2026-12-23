@@ -139,6 +139,8 @@ def verify(calendars, database, folder, *, compare=(), attachments_dir=None, com
     baseline = [_load(path) for path in compare]
     if compare_attachments_dir is not None and (attachments_dir is None or not baseline):
         raise ValueError("--compare-attachments-dir requires --attachments-dir and --compare")
+    if compare_attachments_dir is not None and attachments_dir.resolve() == compare_attachments_dir.resolve():
+        raise ValueError("Use different directories for earlier and later attachment pages")
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
         for path in calendars:
             entries, source = _load(path)
