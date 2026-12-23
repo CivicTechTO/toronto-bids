@@ -128,7 +128,7 @@ def test_closed_listing_without_a_visible_result_uses_the_explicit_award_flag(po
 
 
 @requires_pdfinfo
-def test_challenge_stops_the_whole_batch_and_keeps_held_files(portal):
+def test_challenge_stops_the_whole_batch_and_keeps_held_files(portal, capsys):
     replies, visits = portal
     replies.append(dict(body=_fixture_download_page(DOWNLOAD)))
     args = ["capture-bonfire-details", "--only", SLUG, "--opportunity", OPPORTUNITY]
@@ -138,6 +138,11 @@ def test_challenge_stops_the_whole_batch_and_keeps_held_files(portal):
     assert cli.main(args) == 1
     blocked = receipt()
     assert blocked["state"] == "blocked"
+    capsys.readouterr()
+    assert cli.main(["verify-bonfire-details", "--only", SLUG]) == 1
+    records = json.loads(capsys.readouterr().out)["opportunities"]
+    item, = [item for item in records if item["opportunity"] == OPPORTUNITY]
+    assert item["award_rows"] is None and item["award_table_observed"] is None
     assert "Cloudflare" in blocked["gaps"][0]["reason"]
     assert blocked["documents"] == [dict(d, current=False) for d in first["documents"]]
     assert (config.DATA_DIR / blocked["documents"][0]["archive_path"]).read_bytes() == NOTICE
@@ -207,7 +212,7 @@ def test_receipt_cannot_be_reused_for_a_second_opportunity_with_the_same_referen
     assert json.loads(capsys.readouterr().out)["by_buyer"][SLUG] == {"complete": 2}
 
 
-@pytest.mark.parametrize("damage", ["pdf", "registration", "award", "history", "listing", "broken_json"])
+@pytest.mark.parametrize("damage", ["pdf", "registration", "award", "history", "listing", "broken_json", "observation"])
 @requires_pdfinfo
 def test_offline_receipt_requires_the_original_download_and_recorded_award(tmp_path, monkeypatch, capsys, damage):
     database = tmp_path / "release.sqlite"
@@ -227,9 +232,10 @@ def test_offline_receipt_requires_the_original_download_and_recorded_award(tmp_p
     document = json.loads(capsys.readouterr().out)
     document.update(description="Contract Award Notification", created="November 25, 2025, 3:17 PM EST", current=True)
     data = json.dumps(dict(state="complete", buyer=SLUG, opportunity=OPPORTUNITY,
-                           listing={"native_ref": "25Pr02", "title": None, "buyer_label": None},
+                           listing={"native_ref": "25Pr02", "title": None, "buyer_label": None,
+                                    "posted_date": None, "closing_date": None},
                            listing_status="Closed", result_notice="public_award", gaps=[],
-                           documents=[document], award_rows=[["Buy Social Canada", None, None]],
+                           documents=[document], award_table_observed=True, award_rows=[["Buy Social Canada", None, None]],
                            captured_at="2026-11-24T10:45:00+00:00")).encode()
     history = tmp_path / "agencies/bonfire" / SLUG / "details/97473"
     history.mkdir(parents=True)
@@ -245,6 +251,10 @@ def test_offline_receipt_requires_the_original_download_and_recorded_award(tmp_p
         (tmp_path / document["archive_path"]).write_bytes(b"corrupt")
     elif damage == "broken_json":
         history.with_suffix(".json").write_bytes(b"{")
+    elif damage == "observation":
+        data = json.dumps(dict(json.loads(data), award_table_observed=False)).encode()
+        (history / (hashlib.sha256(data).hexdigest() + ".json")).write_bytes(data)
+        history.with_suffix(".json").write_bytes(data)
     else:
         with db.connect(database) as conn:
             conn.execute({"award": "DELETE FROM agency_award",
@@ -574,14 +584,15 @@ def test_login_barrier_stops_batch_even_when_the_award_is_in_conflict(portal):
 
 
 @requires_pdfinfo
-@pytest.mark.parametrize("change", ["native_ref", "title"])
+@pytest.mark.parametrize("change", ["native_ref", "title", "posted_date", "closing_date"])
 def test_receipt_belongs_to_the_original_listing_identity(portal, capsys, change):
     replies, visits = portal
     replies.append(dict(body=_fixture_download_page(DOWNLOAD)))
     args = ["capture-bonfire-details", "--opportunity", OPPORTUNITY]
     assert cli.main(args) == 0
     with db.connect(config.DB_PATH) as conn:
-        conn.execute(f"UPDATE portal_listing SET {change}=? WHERE portal_url=?", ("25Pr99", OPPORTUNITY))
+        value = "2027-01-08" if change.endswith("_date") else "25Pr99"
+        conn.execute(f"UPDATE portal_listing SET {change}=? WHERE portal_url=?", (value, OPPORTUNITY))
     capsys.readouterr()
     assert cli.main(["verify-bonfire-details", "--only", SLUG]) == 1
     assert json.loads(capsys.readouterr().out)["by_buyer"][SLUG] == {"stale": 1, "missing": 1}
@@ -761,3 +772,73 @@ def test_do_not_write_a_signed_download_label_to_logs_or_receipts(portal, capsys
     output = capsys.readouterr()
     assert "private-test" not in json.dumps(receipt()) + output.out + output.err
     assert not list(config.DATA_DIR.glob("agencies/bonfire/documents/*"))
+
+
+def _empty_tables(award_message, file_message="No data available in table"):
+    return f"""<h2>Project Details</h2><p>25Pr02</p>
+        <table><thead><tr><th>File</th><th>Type</th><th>Description</th><th>Date Created</th><th>Actions</th></tr></thead>
+        <tbody><tr><td colspan="5">{file_message}</td></tr></tbody></table>
+        <table><thead><tr><th>Vendor</th><th>Date Awarded</th><th>Value</th></tr></thead>
+        <tbody><tr><td colspan="3">{award_message}</td></tr></tbody></table>"""
+
+
+@pytest.mark.parametrize("table", ["award", "files"])
+def test_filtered_table_without_pager_does_not_prove_an_empty_result(portal, table):
+    replies, _ = portal
+    with db.connect(config.DB_PATH) as conn:
+        conn.execute("UPDATE portal_listing SET status='Closed',result_notice='no_public_award'")
+    empty, filtered = "No data available in table", "No matching records found"
+    page = _empty_tables(filtered, empty) if table == "award" else _empty_tables(empty, filtered)
+    replies.append(dict(body=page))
+    assert cli.main(["capture-bonfire-details", "--opportunity", OPPORTUNITY + "0"]) == 1
+    saved = json.loads((config.DATA_DIR / "agencies/bonfire" / SLUG / "details/974730.json").read_text())
+    assert saved["state"] == "partial" and "filter" in saved["gaps"][0]["reason"]
+
+
+@pytest.mark.parametrize("damage", ["amount", "extra", "wrong_source"])
+def test_a_changed_award_cannot_pass_verification_or_be_discarded_on_refresh(portal, capsys, damage):
+    replies, _ = portal
+    url = OPPORTUNITY + "0"
+    page = _empty_tables("dummy").replace(
+        '<td colspan="3">dummy</td>', '<td>Vendor A</td><td>2025-01-12</td><td>$120.50</td>',
+    )
+    args = ["capture-bonfire-details", "--opportunity", url]
+    replies.extend([dict(body=page), dict(body=page)])
+    assert cli.main(args) == 0
+    with db.connect(config.DB_PATH) as conn:
+        assert conn.execute("SELECT award_amount_numeric FROM agency_award").fetchone()[0] == 120.50
+        if damage == "amount":
+            conn.execute("UPDATE agency_award SET award_amount_numeric=9999")
+        elif damage == "extra":
+            conn.execute("""
+                INSERT INTO agency_award(buyer_id,native_ref,supplier_name_raw,report_url,source)
+                SELECT buyer_id,native_ref,'Vendor B',?,'bonfire' FROM agency_award
+            """, (OPPORTUNITY,))
+        else:
+            conn.execute("UPDATE agency_award SET report_url=?", (OPPORTUNITY,))
+        held = conn.execute("SELECT * FROM agency_award ORDER BY id").fetchall()
+    capsys.readouterr()
+    assert cli.main(["verify-bonfire-details", "--only", SLUG]) == 1
+    assert json.loads(capsys.readouterr().out)["by_buyer"][SLUG] == {"missing": 1, "invalid": 1}
+    assert cli.main(args) == 1
+    with db.connect(config.DB_PATH) as conn:
+        assert conn.execute("SELECT * FROM agency_award ORDER BY id").fetchall() == held
+
+
+def test_verification_separates_an_empty_table_from_an_absent_table(portal, capsys):
+    replies, _ = portal
+    url = OPPORTUNITY + "0"
+    with db.connect(config.DB_PATH) as conn:
+        conn.execute("UPDATE portal_listing SET status='Closed',result_notice='no_public_award'")
+    empty = _empty_tables("No data available in table")
+    missing = empty.split("</table>", 1)[0] + "</table>"
+    for page, observed, rows in [(empty, True, []), (missing, False, None)]:
+        replies.append(dict(body=page))
+        assert cli.main(["capture-bonfire-details", "--opportunity", url]) == 0
+        capsys.readouterr()
+        assert cli.main(["verify-bonfire-details", "--only", SLUG]) == 1  # Other opportunity unvisited.
+        records = json.loads(capsys.readouterr().out)["opportunities"]
+        item, = [item for item in records if item["opportunity"] == url]
+        assert item["state"] == "complete"
+        assert item["award_table_observed"] is observed
+        assert item["award_rows"] == rows

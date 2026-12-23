@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from toronto_bids import config
+from toronto_bids.amount import parse_agency_amount
 from toronto_bids.models import AgencyAward
 from toronto_bids.sources.bonfire import archive_document, check_retry_deadline, defer_retry, validate_document_pdf
 from toronto_bids.sources.council import validate_pdf_file
@@ -17,7 +18,7 @@ from toronto_bids.store import db
 
 _DOCUMENT_COLUMNS = ("file", "type", "description", "date created", "actions")
 _AWARD_COLUMNS = ("vendor", "date awarded", "value")
-_EMPTY_TABLE = {"no data available in table", "no matching records found", "no records to display"}
+_EMPTY_TABLE = {"no data available in table", "no records to display"}
 _DOWNLOAD = (
     "a[download], a[title*='download' i], button[title*='download' i], "
     "a[aria-label*='download' i], button[aria-label*='download' i]"
@@ -108,8 +109,11 @@ def _rows(table, columns):
     parsed = []
     for row in rows:
         cells = [_normalize(c) for c in row.locator("td").all_inner_texts()]
-        if len(rows) == 1 and len(cells) == 1 and cells[0].casefold() in _EMPTY_TABLE:
-            continue
+        if len(rows) == 1 and len(cells) == 1:
+            if cells[0].casefold() == "no matching records found":
+                raise ValueError(f"Bonfire {columns[0]} table filter needs review")
+            if cells[0].casefold() in _EMPTY_TABLE:
+                continue
         if len(cells) < len(columns):
             raise ValueError(f"Unrecognized Bonfire {columns[0]} table row")
         parsed.append((row, tuple(cells[:len(columns)])))
@@ -165,6 +169,26 @@ def _open_page(page, listing):
         raise ValueError("Rendered Bonfire opportunity identity disagrees with the archived listing")
 
 
+_AWARD_SCOPE = "buyer_id=? AND native_ref=? AND source='bonfire'"
+
+
+def _held_awards(conn, listing):
+    """Check every award in the rebuild scope, including those with conflicting provenance."""
+    identity = listing["buyer_id"], listing["portal_url"]
+    observations = []
+    for row in conn.execute(f"""
+        SELECT supplier_name_raw, award_amount, award_date, award_amount_numeric, report_url,
+               value_confidential, staff_report_url, publication_date, lot
+        FROM agency_award WHERE {_AWARD_SCOPE}
+    """, identity):
+        name, amount, date, numeric, report, confidential, staff, published, lot = row
+        if (report != listing["portal_url"] or numeric != parse_agency_amount(amount)
+                or confidential != 0 or staff is not None or published is not None or lot is not None):
+            raise ValueError("Conflicting Bonfire award source or amount")
+        observations.append((name, amount, date))
+    return observations
+
+
 def _store_awards(conn, listing, observations):
     url = listing["portal_url"]
     rows = [
@@ -174,7 +198,6 @@ def _store_awards(conn, listing, observations):
     ]
     if len(rows) != len({(r.supplier_name_raw, r.award_amount) for r in rows}):
         raise ValueError("Bonfire published ambiguous repeated award rows")
-    scope = "buyer_id=? AND native_ref=? AND source='bonfire'"
     identity = (listing["buyer_id"], url)
     with conn:
         conn.execute("BEGIN IMMEDIATE")
@@ -184,8 +207,7 @@ def _store_awards(conn, listing, observations):
             SELECT 1 FROM agency_award WHERE buyer_id=? AND native_ref=? AND source='waterfront_roster'
         """, identity).fetchone():
             raise ValueError("Bonfire award overlaps a Waterfront roster appointment")
-        prior = {tuple(r) for r in conn.execute(f"""SELECT supplier_name_raw,award_amount,award_date
-                                                     FROM agency_award WHERE {scope}""", identity)}
+        prior = set(_held_awards(conn, listing))
         incoming = {(r.supplier_name_raw, r.award_amount, r.award_date) for r in rows}
         # Match identical lines first. Only a unique, unused replacement can
         # supply a missing date or amount on a previously published line.
@@ -197,7 +219,7 @@ def _store_awards(conn, listing, observations):
                 raise ValueError("Bonfire award table omits or changes previously recorded evidence")
             available.remove(matches[0])
         if rows:
-            db.rebuild_rows(conn, rows, scope=scope, params=identity)
+            db.rebuild_rows(conn, rows, scope=_AWARD_SCOPE, params=identity)
 
 
 def _safe_filename(name):
@@ -248,9 +270,9 @@ def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
     table = _table(page, _AWARD_COLUMNS)
     awards = [(vendor, _nullable(date), _nullable(value))
               for _, (vendor, date, value) in _rows(table, _AWARD_COLUMNS)]
-    receipt["award_table_observed"] = table is not None
     if any(not _nullable(vendor) for vendor, _, _ in awards):
         raise ValueError("A Bonfire award row is missing its supplier")
+    receipt["award_table_observed"] = table is not None
     try:
         if listing["portal_url"] == _TAF_GUIDE and awards and (reason := _guide_award_gap(awards)):
             raise ValueError(reason)
@@ -332,6 +354,11 @@ def _read_opportunity(page, conn, data_dir, listing, receipt, prior, blocked):
             receipt["gaps"].append({"filename": name, "reason": f"download failed ({type(error).__name__})"})
 
 
+def _listing_identity(listing):
+    fields = ("native_ref", "title", "buyer_label", "posted_date", "closing_date")
+    return {key: listing[key] for key in fields}
+
+
 def _opportunities(conn, data_dir, only=None, opportunity=None):
     portals = {p["slug"]: p["portal_url"] for p in config.BONFIRE_PORTALS if p["enabled"] and p.get("permission")}
     rows = conn.execute("""SELECT p.*, b.slug FROM portal_listing p JOIN buyer b ON p.buyer_id=b.id
@@ -355,14 +382,18 @@ def verify_details(conn, data_dir, *, only=None):
     data_dir = Path(data_dir)
     for row, path in _opportunities(conn, data_dir, only):
         item = dict(opportunity=row["portal_url"], buyer=row["slug"], result_notice=row["result_notice"],
-                    listing_status=row["status"], state="missing", award_rows=None, documents=None, gaps=[])
+                    listing_status=row["status"], state="missing", award_table_observed=None,
+                    award_rows=None, documents=None, gaps=[])
         state, saved = _read_receipt(conn, data_dir, path, row)
         item["state"] = state
         if saved:
-            for name in ("award_rows", "documents", "gaps", "captured_at"):
+            for name in ("documents", "gaps", "captured_at"):
                 item[name] = saved[name]
+            item["award_table_observed"] = saved.get("award_table_observed")
             if "conflicting_award_rows" in saved:
                 item["conflicting_award_rows"] = saved["conflicting_award_rows"]
+            elif item["award_table_observed"]:
+                item["award_rows"] = saved["award_rows"]
         report["opportunities"].append(item)
         counts = report["by_buyer"].setdefault(row["slug"], {})
         counts[item["state"]] = counts.get(item["state"], 0) + 1
@@ -393,6 +424,10 @@ def _document_matches(conn, data_dir, row, doc):
 
 
 def _awards_match(conn, row, saved):
+    observed = saved.get("award_table_observed")
+    if ((saved["state"] == "complete" or "award_table_observed" in saved) and type(observed) is not bool
+            or saved["award_rows"] and observed is not True):
+        return False
     if not saved["award_rows"] and saved["state"] != "complete":
         return True  # An access failure says nothing about earlier awards.
     if not saved["award_rows"]:
@@ -401,10 +436,8 @@ def _awards_match(conn, row, saved):
         if row["result_notice"] != "no_public_award" and saved.get("award_table_observed") is not True:
             return False
     expected = {(name, amount, _award_date(date)) for name, date, amount in saved["award_rows"]}
-    held = conn.execute("""SELECT supplier_name_raw,award_amount,award_date FROM agency_award
-                           WHERE buyer_id=? AND native_ref=? AND report_url=? AND source='bonfire'""",
-                        (row["buyer_id"], row["portal_url"], row["portal_url"])).fetchall()
-    return len(expected) == len(held) == len(saved["award_rows"]) and expected == set(map(tuple, held))
+    held = _held_awards(conn, row)
+    return len(expected) == len(held) == len(saved["award_rows"]) and expected == set(held)
 
 
 def _read_receipt(conn, data_dir, path, row):
@@ -425,7 +458,7 @@ def _read_receipt(conn, data_dir, path, row):
         return "invalid", {}
     # Older blocked receipts still record an access failure. An old success
     # without a listing identity cannot verify the current opportunity.
-    identity = {key: row[key] for key in ("native_ref", "title", "buyer_label")}
+    identity = _listing_identity(row)
     if ("listing" in saved or saved["state"] == "complete") and saved.get("listing") != identity:
         return "stale", {}
     if (saved.get("listing_status") != row["status"]
@@ -518,7 +551,7 @@ def capture_details(conn, data_dir, *, only=None, opportunity=None, limit=20,
     with sync_playwright() as playwright, playwright.chromium.launch(headless=not headed) as browser:
         for listing, path, prior in selected:
             report = dict(opportunity=listing["portal_url"], buyer=listing["slug"], documents=[], award_rows=[],
-                          listing={key: listing[key] for key in ("native_ref", "title", "buyer_label")},
+                          listing=_listing_identity(listing),
                           listing_status=listing["status"], result_notice=listing["result_notice"],
                           gaps=[], captured_at=datetime.now(UTC).isoformat())
             blocked = _visit(browser, state, conn, data_dir, listing, path, report, {} if refresh else prior)

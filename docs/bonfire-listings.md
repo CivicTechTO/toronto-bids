@@ -22,9 +22,13 @@ The verifier opens SQLite read-only and uses the files in `TB_DATA_DIR`. Keep th
 | missing | No visit receipt. Award rows and documents are unknown. |
 | blocked | A challenge, permission failure, redirect or request limit interrupted the visit. |
 | partial | Read the gaps, including sign-in requirements, unavailable files, incomplete tables and advertised awards without visible rows. |
-| stale | The listing reference, title, buyer label, status or award indicator changed. Earlier successes without a listing identity need a new visit. |
+| stale | The listing reference, title, buyer label, posting date, closing date, status or award indicator changed. Earlier successes without these fields need a new visit. |
 | invalid | The receipt, saved snapshot, database rows or original bytes failed verification. Inspect the archive before retrying. |
 | complete | The visit finished without recorded gaps and the evidence still verifies. An empty award table is only an observation at the time of that visit. |
+
+Read `award_table_observed` with `award_rows`. A visible, empty table gives `true` and `[]`. A missing table gives `false` and `null`. A visit that could not check the table gives `null` for both. A filtered view cannot establish an empty table. Conflicts appear separately in `conflicting_award_rows`. An interrupted visit can leave older verified records in the archive.
+
+Verification checks every Bonfire award for that buyer and opportunity, including its report URL and the numeric value derived from the published amount. Resolve a conflict before refreshing the result.
 
 ## Capture one opportunity
 
