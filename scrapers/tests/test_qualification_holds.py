@@ -196,6 +196,32 @@ def test_supplemental_review_cannot_hide_lost_or_new_flags(conn, records, proble
         audit.remaining(rows, records[1], report)
 
 
+def test_committee_and_police_counts_stay_with_their_original_holds():
+    files = [SCRIPT.with_name(f"runtime-count-reviews-2026-12-{d}.json") for d in (17, 18, 22, 23)]
+    earlier = audit.load_count_reviews(files[:-1])
+    reviews = audit.load_count_reviews(files[-1:])
+    book = audit.register()
+    holds = {row["review_key"]: (url, row["contract_index"], document["pdf_sha256"])
+             for url, document in book.items() for row in document.get("holds", [])}
+    assert len(reviews) == 14 and reviews.keys().isdisjoint(earlier)
+    for key, review in reviews.items():
+        assert holds[key] == (review["url"], review["contract_index"],
+                              review.get("minutes_pdf_sha256", review["document_sha256"]))
+        assert review["scope"] and review["reason"]
+        assert len(review["evidence"]) == len(review["evidence_pages"]) > 0
+        if "minutes_pdf_sha256" in review:
+            assert review["disposition"] == "unpublished_bidders"
+            assert review["flag"] == dict(reference="RFS #2016-04", declared=25, actual=0, delta=-25)
+            assert all(p == local + 204 for p, local in zip(review["minutes_pdf_pages"],
+                                                            review["evidence_pages"], strict=True))
+        else:
+            assert review["disposition"] == "published_subset"
+            names = review.get("named_bidders") or [review["named_bidder"]]
+            assert len(names) == review["flag"]["actual"] < review["flag"]["declared"]
+            assert all(any(name in line for line in review["evidence"]) for name in names)
+    assert audit.inventory(book, earlier | reviews) == audit.inventory(book, earlier)
+
+
 def test_december_supplement_covers_only_bound_holds_without_replacing_earlier_decisions():
     earlier = audit.load_count_reviews([SCRIPT.with_name(f"runtime-count-reviews-2026-12-{d}.json")
                                         for d in (17, 18)])

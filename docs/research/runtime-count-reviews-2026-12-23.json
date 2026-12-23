@@ -1,0 +1,582 @@
+{
+  "799676fd9b1eaef5bcd314987f2582711f8e23120f8c5971eeb324db25b02180": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "The call and appendix agree on Tender 113-2009 and Kretcon as named bidder among six. Preserve the summary’s 09TE-126T and appendix’s 09TE-126TU suffixes separately.",
+    "contract_index": 4,
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-21625.pdf",
+    "text_sha256": "a48467ae3c4a05063732ad0b931b61e93456be3329f5c9f690988ad2274f7495",
+    "evidence": [
+      "Call No: Tender Call 113-2009, Contract No. 09TE-126TU",
+      "Recommended Bidder: Kretcon Construction Ltd.",
+      "Number of Bids: Six (6)",
+      "Tender Call 113-2009, Contract No. 09TE-126T"
+    ],
+    "evidence_pages": [
+      8,
+      8,
+      8,
+      2
+    ],
+    "document_sha256": "a4ba3918860d55a2ab45bfe79b57ca475c357b3ae1d70810dd51f5cc925270c7",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "89edbac541581d39e75ec657c82c4e93e6b5129a4139f3f24bdb377499e84a9f",
+    "flag": {
+      "reference": "Tender Call 113-2009, Contract No. 09TE-126TU",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "named_bidder": "Kretcon Construction Ltd."
+  },
+  "d9e369b3bee0483e18264593799ac51c36eeb8fc2c4c555e312aef519c7b45f4": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "The original Northline Road appendix counts three formal bids and one informal bid. It names Martinway alone. The revised appendix repeats this solicitation, bidder and total despite its introductory reference discrepancy. Count one competition.",
+    "contract_index": 2,
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-22449.pdf",
+    "text_sha256": "53f136f8e91b440672d8505b8688829585316ae02b422db99070aa8e3f3059bf",
+    "evidence": [
+      "Call No: Request for Quotation 3907-09-5159",
+      "Recommended Bidder: Martinway Contracting Ltd.",
+      "Number of Bids: 3 Formal Bids, 1 Informal Bid (Not Considered), Total - 4 Bids.",
+      "Call Dates: Issued June 17, 2009, Closed July 14, 2009",
+      "89 Northline Rd."
+    ],
+    "evidence_pages": [
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "document_sha256": "825d3a0f21b91fd6284b11cb74f1df8b1ade092f6fc5784537ffe230fafb50c1",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "c5a4183f4059e97c4a011fe245ed82d5f1fa51eec02fe7838b46c5966c707b00",
+    "flag": {
+      "reference": "Request for Quotation 3907-09-5159",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "named_bidder": "Martinway Contracting Ltd.",
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-22469.pdf",
+      "document_sha256": "80fb40314a092193e0948361628cb54d03e86e74f812bf5bb04dcc566558443b",
+      "text_sha256": "4741da0282a6fff7d067359d13e5e34ac7a46a9418d72c232be8e58a0d798e3b",
+      "evidence_pages": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "evidence": [
+        "Call No: Request for Quotation 3907-09-5159",
+        "Recommended Bidder: Martinway Contracting Ltd.",
+        "Number of Bids: 3 Formal Bids, 1 Informal Bid (Not Considered), Total - 4 Bids.",
+        "Call Dates: Issued June 17, 2009, Closed July 14, 2009"
+      ]
+    }
+  },
+  "463a7cac87177a67b8704b523ee7aa6fa65025b021b79b65c010648791acfaab": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "The revised appendix names Martinway among four bids including one informal. Its reference line and appendix give 3907-09-5159. The summary’s 3907-07-5159 conflicts. Original appendix 3 gives the same scope, dates, bidder and total. This is one RFQ.",
+    "contract_index": 0,
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-22469.pdf",
+    "text_sha256": "4741da0282a6fff7d067359d13e5e34ac7a46a9418d72c232be8e58a0d798e3b",
+    "evidence": [
+      "Call No: Request for Quotation 3907-09-5159",
+      "Recommended Bidder: Martinway Contracting Ltd.",
+      "Number of Bids: 3 Formal Bids, 1 Informal Bid (Not Considered), Total - 4 Bids.",
+      "Reference RFQ 3907-09-5159 SUMMARY The purpose of this report is to provide a revised Appendix #3 for RFQ 3907-07-5159",
+      "Call Dates: Issued June 17, 2009, Closed July 14, 2009",
+      "89 Northline Rd."
+    ],
+    "evidence_pages": [
+      3,
+      3,
+      3,
+      1,
+      3,
+      3
+    ],
+    "document_sha256": "80fb40314a092193e0948361628cb54d03e86e74f812bf5bb04dcc566558443b",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "f578889964f9b0bfc7f02086b1cbbb51e8460bf08f468725615124845e7c4cd2",
+    "flag": {
+      "reference": "3907-09-5159",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "named_bidder": "Martinway Contracting Ltd.",
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-22449.pdf",
+      "document_sha256": "825d3a0f21b91fd6284b11cb74f1df8b1ade092f6fc5784537ffe230fafb50c1",
+      "text_sha256": "53f136f8e91b440672d8505b8688829585316ae02b422db99070aa8e3f3059bf",
+      "evidence_pages": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "evidence": [
+        "Call No: Request for Quotation 3907-09-5159",
+        "Recommended Bidder: Martinway Contracting Ltd.",
+        "Number of Bids: 3 Formal Bids, 1 Informal Bid (Not Considered), Total - 4 Bids.",
+        "Call Dates: Issued June 17, 2009, Closed July 14, 2009"
+      ]
+    }
+  },
+  "64c93503b6a4787943495e689924f3989cff35abb6b53d739826a56fed65318f": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "The original 134-2009 tender expressly counts two formal and one informal bid, three total, and names only Nu-Con. The subsequent option-year report gives two. Leave that second count open.",
+    "contract_index": 3,
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-22829.pdf",
+    "text_sha256": "b653b3d6b07bed1400de6b91af5ba3cb1032d9490e817d487bbcc09a1c14f643",
+    "evidence": [
+      "Call No: Tender Call 134-2009, Contract No: 09EY-329WS",
+      "Recommended Bidder: 766585 Ontario Inc. O/A Nu-Con Contracting",
+      "Number of Bids: 2 formal bids, 1 informal bid (not considered), Total – 3 bids"
+    ],
+    "evidence_pages": [
+      9,
+      9,
+      9
+    ],
+    "document_sha256": "63f2f081d8cd957c73ef69fb489f38f9289ac59a2d99b4277d2348c7f18150de",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "31fd29efdb591d37f24ca2d4faeb46b288bc837c08dc22b462b629896b023c66",
+    "flag": {
+      "reference": "Tender Call 134-2009, Contract No: 09EY-329WS",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "named_bidder": "766585 Ontario Inc. O/A Nu-Con Contracting",
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-33729.pdf",
+      "document_sha256": "cc01595802479fcf4d6e77c7f7e6905a551c568122294baf61c1db68a3571672",
+      "text_sha256": "54e04015183072ac5d3e7f29e6f023b522ee1a62be78e060e93175ea514f4267",
+      "evidence_pages": [
+        9,
+        9,
+        9
+      ],
+      "evidence": [
+        "Call No: Tender Call 134-2009, Contract 09EY-329WS",
+        "Recommended Bidder: 766585 Ontario Inc. O/A Nu-Con Contracting",
+        "Number of Bids: Two"
+      ]
+    }
+  },
+  "3927b69480ce2164575b0a512bb0ff425f00a66e9c5ba792338031ef53514592": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "The original moving-services RFQ reports six received, including two disqualified. Only 4 Mode is named as bidder here. A later replacement report for the same RFQ repeats six. Do not infer six new bids or continuing performance.",
+    "contract_index": 3,
+    "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-23993.pdf",
+    "text_sha256": "fb991ce481a91006ea34585de17a385aee1a927e288392fd1648b6337ee91ef0",
+    "evidence": [
+      "Call No: Request for Quotation 9108-08-7117",
+      "Recommended Bidder: 4 Mode Global Logistics Inc.",
+      "Number of Bids: Six (6) bids were received. Two (2) bids were disqualified.",
+      "Call Dates: Issued December 19, 2008, Closed January 15, 2009"
+    ],
+    "evidence_pages": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "document_sha256": "5e63911947497b9d77c7b21249def701e3102a052d1887c849b37e7bb2ff96ef",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "2b345ef91a7d954c4d42adbf94783e843299f2bc9067fc6aa3bfb4a3bdac3054",
+    "flag": {
+      "reference": "Request for Quotation 9108-08-7117",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "named_bidder": "4 Mode Global Logistics Inc.",
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-27314.pdf",
+      "document_sha256": "e7a9dd8d159e266ae6ab0dd3ec0cd91bec4fcf9a97eea8ec6ba022affd7daf50",
+      "text_sha256": "1866bcfa50688a0a8d4e04ffe748fb4c4b3020f8c2fafda9b82663b318fe5a65",
+      "evidence_pages": [
+        6,
+        6,
+        7,
+        6
+      ],
+      "evidence": [
+        "Call No: Request for Quotation 9108-08-7117",
+        "Recommended Bidder: Guardian Van Lines Limited",
+        "Number of Bids: Six (6) bids were received. Two (2) bids were disqualified.",
+        "Call Dates: Issued December 19, 2008, Closed January 15, 2009"
+      ]
+    }
+  },
+  "f842feb36cd86f9f09e506a9a32ccd98192583858c628dbf26f0643b157e640f": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "Six bids were received on the original RFQ. The original report identifies 4 Mode as bidder. This report spells it 4Mode and records cancellation, an unnamed intermediate bidder and Guardian as the next compliant bidder. Preserve both names and count the call once.",
+    "contract_index": 1,
+    "url": "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-27314.pdf",
+    "text_sha256": "1866bcfa50688a0a8d4e04ffe748fb4c4b3020f8c2fafda9b82663b318fe5a65",
+    "evidence": [
+      "Call No: Request for Quotation 9108-08-7117",
+      "Recommended Bidder: Guardian Van Lines Limited",
+      "Number of Bids: Six (6) bids were received. Two (2) bids were disqualified.",
+      "An award for this RFQ was issued to the firm 4Mode Global Logistics Inc.",
+      "All divisional contracts issued to 4Mode Global Logistics Inc. have been cancelled by PMMD.",
+      "Call Dates: Issued December 19, 2008, Closed January 15, 2009"
+    ],
+    "evidence_pages": [
+      6,
+      6,
+      7,
+      6,
+      6,
+      6
+    ],
+    "document_sha256": "e7a9dd8d159e266ae6ab0dd3ec0cd91bec4fcf9a97eea8ec6ba022affd7daf50",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "c796d596448e0e33965379c455f3701daa3977dd29aafae9642b4c5263cebe09",
+    "flag": {
+      "reference": "Request for Quotation 9108-08-7117",
+      "declared": 6,
+      "actual": 2,
+      "delta": -4
+    },
+    "named_bidders": [
+      "4Mode Global Logistics Inc.",
+      "Guardian Van Lines Limited"
+    ],
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-23993.pdf",
+      "document_sha256": "5e63911947497b9d77c7b21249def701e3102a052d1887c849b37e7bb2ff96ef",
+      "text_sha256": "fb991ce481a91006ea34585de17a385aee1a927e288392fd1648b6337ee91ef0",
+      "evidence_pages": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "evidence": [
+        "Call No: Request for Quotation 9108-08-7117",
+        "Recommended Bidder: 4 Mode Global Logistics Inc.",
+        "Number of Bids: Six (6) bids were received. Two (2) bids were disqualified.",
+        "Call Dates: Issued December 19, 2008, Closed January 15, 2009"
+      ]
+    }
+  },
+  "e3859fe08cf3920d433392435b5eb3ed84c0cf75352b253e2196869ec33f6797": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "Fifteen firms were eligible after qualification. Ten bids were received on tender 97-2010 and four selected. All four recommended bidders appear in cache order. Preserve the printed Ontario td. form. The upset limits are separate from bid prices.",
+    "contract_index": 4,
+    "url": "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-32072.pdf",
+    "text_sha256": "cce2084be7cf5f64a45e6929c4c8a409e997a6734f87e2fdd130f5777ab35aea",
+    "evidence": [
+      "Call No: Tender Call No. 97-2010, Contract No. 10FS-73WP",
+      "Recommended Bidders: 1. 614128 Ontario td. O/A Trisan Construction 2. Drainstar Contracting Ltd. 3. Memme Excavation Company Limited 4. Comer Group Limited",
+      "Number of Bids: Ten (10) bids were received. Four (4) bids were selected",
+      "Only the fifteen (15) firms who were pre-qualified general contractors from Request to PreQualify No. 3907-09-7256"
+    ],
+    "evidence_pages": [
+      11,
+      11,
+      12,
+      11
+    ],
+    "document_sha256": "6cac449ef66a832f316e5b34d5245b940a1316da145dd55ac90c051f369f0444",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "7fdf5795b981514b2f41d0ed743d20a4d3251ee82e673c91e8492c7700fcf91a",
+    "flag": {
+      "reference": "Tender Call No. 97-2010, Contract No. 10FS-73WP",
+      "declared": 10,
+      "actual": 4,
+      "delta": -6
+    },
+    "named_bidders": [
+      "614128 Ontario td. O/A Trisan Construction",
+      "Drainstar Contracting Ltd.",
+      "Memme Excavation Company Limited",
+      "Comer Group Limited"
+    ]
+  },
+  "babec9fd8c68d31587ad9f96931997943a9411ad53fc8a20c6a89c062a4841c5": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "The initial ferry refit procurement names Heddle Marine Service Inc. as the only identified bidder among two. The later change to add a vessel repeats the same call dates and count. Preserve the intermediate naming and scope discrepancies separately.",
+    "contract_index": 9,
+    "url": "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-33351.pdf",
+    "text_sha256": "711eb02f82f80edea2abb9127eeb6c404ba085efd855c496457e81141328d40e",
+    "evidence": [
+      "Call No: Request for Quotation No. 8001-10-5095",
+      "Recommended Bidder: Heddle Marine Service Inc.",
+      "Number of Bids: Two (2)",
+      "Call Dates: Issued June 17, 2010, Closed July 28, 2010"
+    ],
+    "evidence_pages": [
+      19,
+      19,
+      19,
+      19
+    ],
+    "document_sha256": "fc05a9563c9fd4b775d32cc74b0dd320a058381578603f831a5c30123389c289",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "f1db458400fe1adb81cc410fa2e1f64b4fce04d41591b8869806b629b87de539",
+    "flag": {
+      "reference": "Request for Quotation No. 8001-10-5095",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "named_bidder": "Heddle Marine Service Inc.",
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-33731.pdf",
+      "document_sha256": "1d7f20b2412645bd48af3525ab6652f81118ce21d7d1763e94b2b786d1978d30",
+      "text_sha256": "017bf35005467e674427e75a9fbbae5cbec6d02232ece27bbfa59530b6a27c24",
+      "evidence_pages": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "evidence": [
+        "Call No: Request for Quotation No. 8001-10-5095",
+        "Recommended Bidder: Heddle Marine Service Inc.",
+        "Number of Bids: Two (2)",
+        "Call Dates: Issued June 17, 2010, Closed July 28, 2010"
+      ]
+    }
+  },
+  "45cef543ead11161ab806a06c984bbbad54229bd6c5d13bdc946da26099ad0dc": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "The additional vessel changes the award request on the same ferry RFQ. The report identifies Heddle Marine Service Inc. as lowest bidder and repeats two bids with the original call dates. No new competition or verified bid price follows.",
+    "contract_index": 0,
+    "url": "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-33731.pdf",
+    "text_sha256": "017bf35005467e674427e75a9fbbae5cbec6d02232ece27bbfa59530b6a27c24",
+    "evidence": [
+      "Call No: Request for Quotation No. 8001-10-5095",
+      "Recommended Bidder: Heddle Marine Service Inc.",
+      "Number of Bids: Two (2)",
+      "Call Dates: Issued June 17, 2010, Closed July 28, 2010",
+      "to the same vendor, Heddle Marine Service Inc., being the lowest bidder meeting specifications",
+      "This report is now being submitted to add MV William Inglis to the award."
+    ],
+    "evidence_pages": [
+      4,
+      4,
+      4,
+      4,
+      1,
+      1
+    ],
+    "document_sha256": "1d7f20b2412645bd48af3525ab6652f81118ce21d7d1763e94b2b786d1978d30",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "4876096624db42385f754d41b63c3b035f4c146c9ebec1cc287ee57d1ffdb282",
+    "flag": {
+      "reference": "Request for Quotation No. 8001-10-5095",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "named_bidder": "Heddle Marine Service Inc.",
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2010/bd/bgrd/backgroundfile-33351.pdf",
+      "document_sha256": "fc05a9563c9fd4b775d32cc74b0dd320a058381578603f831a5c30123389c289",
+      "text_sha256": "711eb02f82f80edea2abb9127eeb6c404ba085efd855c496457e81141328d40e",
+      "evidence_pages": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "evidence": [
+        "Call No: Request for Quotation No. 8001-10-5095",
+        "Recommended Bidder: Heddle Marine Service Inc.",
+        "Number of Bids: Two (2)",
+        "Call Dates: Issued June 17, 2010, Closed July 28, 2010"
+      ]
+    }
+  },
+  "56ee7b2038c637c5241fab06a4255186522a8ebb7703214a7718b2fd99ee828d": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "The appendix identifies East-Court Ford Lincoln as the sole named bidder among two for the sixteen hybrids. The cover shortens 6112-11-3023 to 6112-11-302. Use only the appendix for this count.",
+    "contract_index": 5,
+    "url": "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-37605.pdf",
+    "text_sha256": "30bc6aa0dbe10caf123311aabd5d4b68977e6336a2706627aa1e9b7384e331a9",
+    "evidence": [
+      "Call No: Request for Quotation (RFQ) 6112-11-3023",
+      "Recommended Bidder: East-Court Ford Lincoln",
+      "Number of Bids: Two (2)",
+      "Request for Quotation (RFQ) 6112-11-302 For the supply and delivery of sixteen (16)"
+    ],
+    "evidence_pages": [
+      11,
+      11,
+      11,
+      2
+    ],
+    "document_sha256": "8beba25c85f2174a85623b00e83e2fbcf12c4abe66fd57d7e6c29417405808e9",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "f641a460b43e09cf1258e54ba28a2886cd712c28c2b6272403a5f8d81130f343",
+    "flag": {
+      "reference": "Request for Quotation (RFQ) 6112-11-3023",
+      "declared": 2,
+      "actual": 1,
+      "delta": -1
+    },
+    "named_bidder": "East-Court Ford Lincoln"
+  },
+  "ff7a92de8ddd619fbc86cc8dce7abcef67b3e896cd738d078475e4124be5597e": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "The revised Medical Mart appendix explicitly reports eight bids and names one bidder. The previous appendix printed One (8) for the same dates and scope. Keep that earlier conflict open. Count the procurement once.",
+    "contract_index": 6,
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-45288.pdf",
+    "text_sha256": "61e6297bb01e54b2c7bf7491dd48e9de8a5095528aef34109ef170e0bfc8eb90",
+    "evidence": [
+      "Call No: Request for Quotation 0504-11-0085",
+      "Recommended Bidder: Medical Mart Supplies Ltd.",
+      "Number of Bids: Eight (8)",
+      "Call Dates: Issued April 15, 2011, Closed May 10, 2011"
+    ],
+    "evidence_pages": [
+      13,
+      13,
+      14,
+      13
+    ],
+    "document_sha256": "91541a1cb1e067790b615d1bf7f8ec0d43469731cf243267a79e7ed8300378dd",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "e28757d2c6e3fd55b5514499aef447a801914b7a261ed55ef4d5cabf0e4ee354",
+    "flag": {
+      "reference": "Request for Quotation 0504-11-0085",
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "named_bidder": "Medical Mart Supplies Ltd.",
+    "supporting_report": {
+      "url": "https://www.toronto.ca/legdocs/mmis/2011/bd/bgrd/backgroundfile-39729.pdf",
+      "document_sha256": "f5e8766f48fdddaa993ab933d96dff30cd63136bc08e83e13dc4319e8f1e689b",
+      "text_sha256": "d9667aefa9577150b040e81ffc9dca5d4dd387f7ff4495ae88432d5dcc1cce9a",
+      "evidence_pages": [
+        4,
+        4,
+        5,
+        4
+      ],
+      "evidence": [
+        "Call No: Request for Quotation 0504-11-0085",
+        "Recommended Bidder: Medical Mart Supplies Ltd.",
+        "Number of Bids: One (8)",
+        "Call Dates: Issued April 15, 2011, Closed May 10, 2011"
+      ]
+    }
+  },
+  "4f7d82f28e02cf506bbfa049c4303f1b0404c876f1cdea453f068df36cf9657b": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "Four formal and one informal bid make five. The appendix names Aquicon Construction Ltd. as bidder. The cover adds Company. Retain the appendix’s exact label for this count without merging supplier records.",
+    "contract_index": 0,
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-47871.pdf",
+    "text_sha256": "44724640b9892d75a3fcf7e4b7444e132fd8aa582e4aae78124fb96e19e3b882",
+    "evidence": [
+      "Call No: Tender 71-2012",
+      "Recommended Bidder: Aquicon Construction Ltd.",
+      "Number of Bids: Four (4) Formal Bids, One (1) Informal Bid (not considered), Total: Five (5) Bids",
+      "Aquicon Construction Company Ltd."
+    ],
+    "evidence_pages": [
+      3,
+      3,
+      3,
+      1
+    ],
+    "document_sha256": "b59c6f0346558bd3d4f5ac6a6d2294290ebe836194c27294f979964993277494",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "89d497b16f1a59f3c764d9f9af06e5204e2b7b553496e897a5502b7138d10fbc",
+    "flag": {
+      "reference": "Tender 71-2012",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "named_bidder": "Aquicon Construction Ltd."
+  },
+  "2f4300ddebd23319259ea640598b248636b1ae3eefe72c83a2099fa1539b4bc7": {
+    "disposition": "published_subset",
+    "scope": "Reported submissions and named subset in this appendix only.",
+    "reason": "Three proposals were received. Appendix 6 names only RIVA MODELLING SYSTEMS as proponent. Keep the cover’s singular System separate and leave the procurement type discrepancy with the City feed unadjudicated.",
+    "contract_index": 5,
+    "url": "https://www.toronto.ca/legdocs/mmis/2012/bd/bgrd/backgroundfile-52635.pdf",
+    "text_sha256": "73f02315a01eddeeac212a7ab8c104ff15e2a4f06bd7c6f58c1dd2c66ec7e179",
+    "evidence": [
+      "Call No.: Request for Proposal (RFP) No. 3405-12-3117",
+      "Recommended Proponent: RIVA MODELLING SYSTEMS",
+      "Number of Proposals: Three (3) proposals received.",
+      "Riva Modelling System"
+    ],
+    "evidence_pages": [
+      14,
+      14,
+      15,
+      2
+    ],
+    "document_sha256": "88bf5d33d63d57a2d9eb1cc7b507978d6fdab34260bf0d3f5cc2e65cf7662b32",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "6bcaf15832b320c9cbdf0d4ee36acb77df9173d09e508099ebbfd45ff3ad1559",
+    "flag": {
+      "reference": "Request for Proposal (RFP) No. 3405-12-3117",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "named_bidder": "RIVA MODELLING SYSTEMS"
+  },
+  "ef4e6ad0beac8bf7a85f3eb026922f58588faffd6ab6503ecf0b4cfffd362e27": {
+    "disposition": "unpublished_bidders",
+    "scope": "Original request only. No published names for the 25 responding firms.",
+    "reason": "The original RFS drew 25 responses from agencies or consulting firms. The 49 downloads, 74 résumés and three interviews measure different groups. The report names no responding firm. This review leaves the selection and any revised request separate.",
+    "document_sha256": "d076cf35002d880520c8af47077d06f46fb8f1f2e71b809926742ae52a929204",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "2dc6fda5b5b9180effacd4e1748ee22f18041842005865a47481c68c1f1106ad",
+    "flag": {
+      "reference": "RFS #2016-04",
+      "declared": 25,
+      "actual": 0,
+      "delta": -25
+    },
+    "url": "https://tpsb.ca/wp-content/uploads/download-manager-files/acminutes_june17_public.pdf#page=205",
+    "text_sha256": "d076cf35002d880520c8af47077d06f46fb8f1f2e71b809926742ae52a929204",
+    "contract_index": 0,
+    "evidence": [
+      "(RFS) #2016-04",
+      "Forty-nine (49) vendors downloaded the RFS package with 25 agencies/consulting firms submitting a response.",
+      "Overall, the resumes of 74 candidates",
+      "Three of the candidates were interviewed."
+    ],
+    "evidence_pages": [
+      3,
+      3,
+      3,
+      4
+    ],
+    "minutes_pdf_pages": [
+      207,
+      207,
+      207,
+      208
+    ],
+    "minutes_pdf_sha256": "6bcf022851f2336d7c7711e47d498b4c2365330de507238739e64be79659a509"
+  }
+}
