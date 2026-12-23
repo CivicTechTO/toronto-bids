@@ -531,7 +531,7 @@ def test_green_bus_orders_require_issued_quantities_and_separate_contracts(conn,
 
 @pytest.mark.parametrize("name", [
     "New Flyer", "New Flyer Industries Canada ULC", "BYD", "BYD Canada Company Limited", "Proterra",
-    "Nova", "Nova Bus, a Division of Volvo Group Canada Inc.",
+    "Nova", "Nova Bus Inc.", "Nova Bus, a Division of Volvo Group Canada Inc.",
 ])
 def test_green_bus_duplicate_check_recognizes_other_printed_names(conn, archive, tmp_path, name):
     buyer, records = archive
@@ -542,5 +542,24 @@ def test_green_bus_duplicate_check_recognizes_other_printed_names(conn, archive,
         prior = AgencyAward(buyer, "other", name, "$88.2 million", report_url=accounts[0] + "#page=32", source="other")
     db.upsert_row(conn, prior, overwrite=False)
     with pytest.raises(ValueError, match="duplicate"):
+        stages.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()
+
+
+@pytest.mark.parametrize("misplaced", ["hybrid", "battery", "bid"])
+def test_green_bus_update_cannot_move_other_purchases_to_the_existing_diesel_order(
+    conn, archive, tmp_path, misplaced,
+):
+    buyer, records = archive
+    update = records["R32PH17912"]["related"][1][0]
+    ref = "P32PL17757"
+    if misplaced == "bid":
+        row = AgencyBid(buyer, ref, "BYD", report_url=update + "#page=15", source="other")
+    elif misplaced == "battery":
+        row = AgencyAward(buyer, ref, "Proterra Inc.", report_url=update + "#page=15", source="other")
+    else:
+        row = AgencyAward(buyer, ref, "Nova Bus", "$178 million", report_url=update + "#page=12", source="other")
+    db.upsert_row(conn, row, overwrite=False)
+    with pytest.raises(ValueError):
         stages.import_history(conn, tmp_path)
     assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()

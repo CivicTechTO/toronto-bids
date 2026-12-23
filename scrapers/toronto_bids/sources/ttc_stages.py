@@ -59,6 +59,7 @@ def _check_conflicts(conn, buyer, review, groups):
     notices = {row.portal_url: row.native_ref for row in groups["agency_solicitation"] if row.portal_url}
     papers = {}
     shared_accounts = {}
+    conversion = None
     for item in review:
         staff = item["staff"][0]
         shared = {staff if k == "staff" else k for k in item.get("shared", [])}
@@ -67,7 +68,14 @@ def _check_conflicts(conn, buyer, review, groups):
             _, update, accounts = item["related"]
             # The update also changes the existing diesel contract. The
             # financial statements cover unrelated suppliers on the same page.
-            papers[_notice_key(update[0])] = {"P32PL17757"}
+            papers[_notice_key(update[0])] = set()
+            conversion = conn.execute("""
+                SELECT id FROM agency_award WHERE buyer_id=? AND native_ref='P32PL17757'
+                  AND report_url=? AND source='ttc_board' AND award_date IS NULL
+                  AND supplier_name_raw='Nova Bus, a Division of Volvo Group Canada Inc.'
+                  AND award_amount='$15.9 million' AND award_amount_numeric=15900000
+                  AND lot='January 2018 change – 54 of 325 diesel buses to hybrids'
+            """, (buyer, update[0] + "#page=12")).fetchone()
             aliases = ("BYD Canada Company Limited", "New Flyer Industries Canada ULC")
             names = [*item["battery"], *aliases, *(name for name, _, _ in item["bids"] if name != "Nova Bus")]
             shared_accounts[_notice_key(accounts[0])] = {_supplier(name) for name in names}
@@ -83,13 +91,15 @@ def _check_conflicts(conn, buyer, review, groups):
     for row in groups["agency_award"]:
         if row.lot == "200 hybrids":
             full = "Nova Bus, a Division of Volvo Group Canada Inc."
-            for alias in ("Nova", full, full + " (Nova)"):
+            for alias in ("Nova", "Nova Bus Inc.", full, full + " (Nova)"):
                 events[row.award_date, row.award_amount_numeric, _supplier(alias)] = row.native_ref
     for table, columns in (("agency_solicitation", "portal_url"), ("agency_bid", "report_url"),
                            ("agency_award", "report_url,staff_report_url")):
-        for key, *sources in conn.execute(
-            f"SELECT native_ref,{columns} FROM {table} WHERE buyer_id=?", (buyer,),
+        for row_id, key, *sources in conn.execute(
+            f"SELECT id,native_ref,{columns} FROM {table} WHERE buyer_id=?", (buyer,),
         ):
+            if table == "agency_award" and conversion and row_id == conversion[0]:
+                continue  # Only the 54-bus change may reuse the update.
             if key in refs:
                 continue  # import_agency_rows compares every field.
             urls = {_notice_key(value) for value in [key, *sources]}

@@ -436,3 +436,19 @@ def test_train_doors_detect_previous_approvals_including_ttc_tax(conn, tmp_path,
     with pytest.raises(ValueError, match="duplicate"):
         changes.import_history(conn, tmp_path)
     assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()
+
+
+@pytest.mark.parametrize("kind", ["award", "bid", "ref"])
+def test_train_doors_alternate_links_to_the_same_ttc_report_stop_import(conn, tmp_path, doors, kind):
+    buyer, item = doors
+    path = item["staff"][0].partition("?")[0]
+    if kind == "award":
+        row = AgencyAward(buyer, "Other", "Unknown", "$1,429,489.32", report_url=path + "#page=2", source="other")
+    elif kind == "bid":
+        row = AgencyBid(buyer, "Other", "Unknown", report_url=path + "/?view=single", source="other")
+    else:
+        row = AgencySolicitation(buyer, " " + path + "/  ", "Different title", source="other")
+    db.upsert_row(conn, row, overwrite=False)
+    with pytest.raises(ValueError, match="duplicate"):
+        changes.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_award WHERE native_ref='C31PA15794'").fetchone()

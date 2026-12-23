@@ -1103,7 +1103,7 @@ def test_finch_requires_distinct_awarded_scope_and_notice(conn, tmp_path, finch,
 
 
 @pytest.mark.parametrize("change", [
-    "extra_bus", "pending_price", "delegation", "other_name", "before", "later", "split", "different_call",
+    "extra_bus", "pending_price", "delegation", "other_name", "before", "later", "split", "different_call", "short",
 ])
 def test_hybrid_conversion_rejects_wrong_price_or_authority_before_any_writes(conn, staged, change):
     item = next(i for i in confirmations.confirmations() if i.get("reference") == "P32PL17757")
@@ -1121,7 +1121,9 @@ def test_hybrid_conversion_rejects_wrong_price_or_authority_before_any_writes(co
         proof = item["evidence"][-3 if change == "before" else -1]
         conn.execute("UPDATE background_pdf SET text='' WHERE sha256=?", (proof["sha256"],))
     else:
-        ref = "C32PL17757" if change == "different_call" else item["reference"]
+        ref = item["reference"] if change == "split" else "C32PL17757"
+        if change == "short":
+            name = "Nova Bus Inc."
         db.upsert_row(conn, AgencyAward(buyer, ref, name, "$15,900,000",
                                         report_url="different", source="other"), overwrite=False)
     item["review"] = confirmations.fingerprint(item, [])

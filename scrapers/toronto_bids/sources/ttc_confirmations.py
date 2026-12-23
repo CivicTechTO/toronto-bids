@@ -487,7 +487,7 @@ def _hybrid_change(conn, buyer, item, report):
                 f"to hybrid electric buses at a total cost of {amount}") != issued
             or "recently approved changes (55 hybrid electric buses" not in later):
         raise ValueError(f"Unconfirmed TTC diesel conversion for {ref}")
-    names = {supplier_key(alias) for alias in (name, "Nova Bus", "Nova")}
+    names = {supplier_key(alias) for alias in (name, "Nova Bus", "Nova Bus Inc.", "Nova", name + " (Nova)")}
     for (supplier,) in conn.execute("""
         SELECT supplier_name_raw FROM agency_award
         WHERE buyer_id=? AND native_ref<>? AND award_amount_numeric=?

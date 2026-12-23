@@ -216,8 +216,12 @@ def _train_door_rows(conn, buyer, item):
 
 def _check_order_overlap(conn, buyer, item, rows):
     """Compare report references, order numbers and supplier limits without merging names."""
+    def document_path(value):
+        # Conflict check only. Verification above still needs the precise URL and digest.
+        return (value or "").strip().partition("?")[0].partition("#")[0].rstrip("/")
+
     doors = item["change"] == "train_doors"
-    urls = {doc[0] for doc in documents([item])}
+    urls = {document_path(doc[0]) for doc in documents([item])}
     ref = item["reference"]
     for other, field, kind in conn.execute("""
         SELECT native_ref,title,'heading' FROM agency_solicitation WHERE buyer_id=?
@@ -227,7 +231,7 @@ def _check_order_overlap(conn, buyer, item, rows):
         text = re.sub("[^A-Z0-9]", "", f"{other} {field}".upper())
         if kind == "heading" and other == ref:
             continue  # The exact row will be checked by missing_rows.
-        if (any((value or "").partition("#")[0] in urls for value in (other, field)) or ref in text
+        if (any(document_path(value) in urls for value in (other, field)) or ref in text
                 or doors and kind == "heading" and "TRAINDOORMONITORING" in text
                 or not doors and "ONCALLMISCELLANEOUS" in text and ("TYSSE" in text or "SPADINA" in text)):
             raise ValueError(f"Possible duplicate TTC {kind} for {ref}")
@@ -249,7 +253,7 @@ def _check_order_overlap(conn, buyer, item, rows):
         same_name = re.fullmatch(pattern, name)
         separate = day and day not in dates and staff and decision and staff != decision
         if (ref in re.sub("[^A-Z0-9]", "", other.upper())
-                or any((value or "").partition("#")[0] in urls for value in (other, staff, decision))
+                or any(document_path(value) in urls for value in (other, staff, decision))
                 or same_name and (price in prices and not separate or price is None and day in dates)):
             raise ValueError(f"Possible duplicate TTC approval for {ref}")
 
