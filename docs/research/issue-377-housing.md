@@ -48,6 +48,8 @@ The [City consulting registers](issue-377-housing-orders.md) add 34 TCHC orders 
 
 ## Toronto Community Housing
 
+The totals in the following replay predate the [individual price review](housing-selected-bids.md). With that review, the same command returns 23 more bid observations and 121 more prices. On the December 22 copy, applying the review to [34fe6fe](https://github.com/CivicTechTO/toronto-bids/commit/34fe6fef0fc0a4650da5db1d976b517db1a45245) raises the bid count from 584 to 607. Additional unpriced submissions from separate report reviews are counted independently.
+
 The regular TCHC backfill checks each [reviewed report](../../scrapers/toronto_bids/data/tchc_review.toml) by URL, SHA-256 and expected contract reference. For repeated purchases it also checks supplier names and amounts. A quarterly table correction applies to a single position and date. When both reports are present, the detailed source takes priority. The award links to the recorded vote where available and retains its source in `staff_report_url`.
 
 The December 22 replay of 268 cached reports produced **593 TCHC solicitations, 584 bid rows and 1,013 award rows** under `tchc_board`. See the [purchase histories and committee votes](issue-377-housing-history.md) and [earlier decisions and shared amounts](issue-377-housing-decisions.md). A second run preserved IDs and first observation dates. The backfill left the raw extractions and other agency sources unchanged. To reproduce the replay from `scrapers/`, point `TB_DATA_DIR` to a copy of the release and run `uv run --locked tb extract --corpus tchc --limit 0 --backfill`.
