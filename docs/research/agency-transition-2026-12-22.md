@@ -34,6 +34,12 @@ At 09:39 UTC the TCHC active bids table showed the same three titles, reference 
 
 The December 15 TSHC Board package discusses the shared-service agreement and expenses on pages 68 and 71. The January 5 budget meeting still had no linked papers on the Board index. The venue check remains open until a dated TSHC or joint notice, or a new issuer instruction, establishes where TSHC is publishing after year-end. [December 15 materials](https://www.torontoseniorshousing.ca/wp-content/uploads/2026/12/TSHC-Board-Public-Matrial-Package-December-15-2026.pdf#page=68) · [Board index](https://www.torontoseniorshousing.ca/about/board-of-directors/board-meetings/)
 
+The December 30 public listing export still had 969 shared-profile URLs with the same department counts. The only Housing change since December 22 was RFP 26066-PP, an August TCHC-only call that changed from Closed to Awarded and acquired a public award flag. The corresponding award export still contains the same 860 Housing Board rows and gives no named award for that call. [Public export](https://github.com/CivicTechTO/toronto-bids-data/releases/tag/latest) · [RFP 26066-PP](https://torontohousing.bonfirehub.ca/opportunities/106807)
+
+All 254 existing TRCA listing URLs were present in the December 30 export. Two changed from Closed to Awarded. The December 22 copy already had the September 18 Board awards for Sandalwood Park (10045025, Hohol One Enterprises Limited, $279,451) and Loafer's Lake Park (10045514, Dynex Construction Inc., $234,386). The listing changes do not date those awards or establish the future portal. [Sandalwood notice](https://trca.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/56a545ff-a603-466f-94c6-c33b49400ee8) · [Loafer's Lake notice](https://trca.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/750786de-8e77-4551-b326-a5333676eb8a)
+
+The December 30 `portal_listing.parquet` SHA-256 is `958dd8a025af9c77d866bb6a379cb45ee968d22f47d37ff254595474332723d6`. The comparison ignored first and last observation timestamps.
+
 The two saved issuer pages have SHA-256 `e1efbb2b04a9c8845088645fc5385b850dc719e971c1ad030335818384d3e87c` (December 22) and `9083de359c54d72432185f56b76dd2a7e957f87a1b919071415479d33dd86a9f` (December 31).
 
 ## TRCA schedule and notices
