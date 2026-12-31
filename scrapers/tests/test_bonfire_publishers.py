@@ -91,6 +91,29 @@ def test_replay_retains_both_government_relations_versions_without_inventing_awa
 
 
 @requires_pdfinfo
+def test_social_contracting_files_document_the_work_without_marking_a_portal_visit(archive, capsys):
+    args = ["import-reviewed", "bonfire-files"]
+    assert cli.main(args) == 0
+    capsys.readouterr()
+    profile = _profiles()["the-atmospheric-fund"]
+    url = "https://taf.bonfirehub.ca/opportunities/97473"
+    items = [d for d in profile["bonfire_documents"] if d["portal_url"] == url]
+    assert len(items) == 6
+    request, = [d for d in items if d["kind"] == "solicitation"]
+    assert request["filename"] == "RFP-Social-Contracting-Guide-for-Construction-and-Retrofits.pdf"
+    assert {d["filename"] for d in items if d["kind"] == "supporting"} == {
+        "SocialContractingGuide_ConstructionRetrofits-WorkBook-Final.pdf",
+        "SocialContractingGuide-Phase1-Survey.pdf",
+        "SocialContractingGuide-Phase1-Directory.pdf",
+        "SocialContractingGuide-Phase2-Checklist.pdf",
+        "SocialContractingGuide-Phase3-Survey.pdf",
+    }
+    assert all(d["source_url"].startswith("https://taf.ca/custom/uploads/") for d in items)
+    assert not profile["awards"] and not profile["bids"]
+    assert not list(config.DATA_DIR.glob("agencies/bonfire/*/details/*.json"))
+
+
+@requires_pdfinfo
 def test_a_damaged_registration_cannot_pass_replay_and_an_earlier_insert_rolls_back(archive, capsys):
     args = ["import-reviewed", "bonfire-files"]
     assert cli.main(args) == 0

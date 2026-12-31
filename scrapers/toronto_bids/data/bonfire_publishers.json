@@ -231,6 +231,61 @@
     "buyer_label": null
   },
   {
+    "buyer": "the-atmospheric-fund",
+    "reference": "25Pr02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/97473",
+    "source_url": "https://taf.ca/custom/uploads/2026/06/SocialContractingGuide_ConstructionRetrofits-WorkBook-Final.pdf",
+    "sha256": "47b8fecbc324453d1a9eaff3824fbd7b41f90fbc995266baa445df72884f5597",
+    "kind": "supporting",
+    "title": "Social Contracting Guide for Construction and Retrofits",
+    "closing_date": "2025-10-29T19:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "25Pr02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/97473",
+    "source_url": "https://taf.ca/custom/uploads/2026/06/SocialContractingGuide-Phase1-Directory.pdf",
+    "sha256": "9269a1e11dce89695c6e2374dd6edd58c6dadf11ce68a2bf06a3e6e7fa22ae76",
+    "kind": "supporting",
+    "title": "Social Contracting Guide for Construction and Retrofits",
+    "closing_date": "2025-10-29T19:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "25Pr02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/97473",
+    "source_url": "https://taf.ca/custom/uploads/2026/06/SocialContractingGuide-Phase1-Survey.pdf",
+    "sha256": "19cd50b2fb8e6f22e500552992e84e5994ed98e05504b84a9b3b074cf59cc4c7",
+    "kind": "supporting",
+    "title": "Social Contracting Guide for Construction and Retrofits",
+    "closing_date": "2025-10-29T19:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "25Pr02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/97473",
+    "source_url": "https://taf.ca/custom/uploads/2026/06/SocialContractingGuide-Phase2-Checklist.pdf",
+    "sha256": "bedb3589c6c5d416abedb7f769e4bd8c0c1a1353b31ee7c345d357cd80e0ecdf",
+    "kind": "supporting",
+    "title": "Social Contracting Guide for Construction and Retrofits",
+    "closing_date": "2025-10-29T19:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "the-atmospheric-fund",
+    "reference": "25Pr02",
+    "opportunity": "https://taf.bonfirehub.ca/opportunities/97473",
+    "source_url": "https://taf.ca/custom/uploads/2026/06/SocialContractingGuide-Phase3-Survey.pdf",
+    "sha256": "0ac0cf1404c03cadafe0986e30330abec888bfe9fba3b022f719f3f94e8473ac",
+    "kind": "supporting",
+    "title": "Social Contracting Guide for Construction and Retrofits",
+    "closing_date": "2025-10-29T19:00:00+00:00",
+    "buyer_label": null
+  },
+  {
     "buyer": "toronto-community-housing",
     "reference": "RFP 22278",
     "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/61960",
