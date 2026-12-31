@@ -149,8 +149,8 @@ def test_inconsistent_evidence_cannot_inherit_the_reviewed_roster(conn, sha):
 def test_narratives_add_only_named_submissions_and_preserve_the_withdrawal(conn):
     seed_buyers(conn)
     reports = EVIDENCE["submission"]
-    assert len(reports) == 28
-    assert sum(report.get("submissions", 0) for report in reports) == 159
+    assert len(reports) == 30
+    assert sum(report.get("submissions", 0) for report in reports) == 190
     assert [e["report"][3] for e in reports if "submissions" not in e] == ["RFP 25267"]
     for entry in reports:
         assert min(entry["pages"]) > 0
@@ -165,7 +165,7 @@ def test_narratives_add_only_named_submissions_and_preserve_the_withdrawal(conn)
     raw = _rows(conn, "SELECT * FROM extraction_cache")
     backfill_from_extraction(conn, "tchc")
     assert _rows(conn, "SELECT count(*),count(DISTINCT native_ref),count(bid_price),count(lot) FROM agency_bid "
-                       "WHERE result_stage='Named submission' AND status='not_stated'") == [(52, 26, 0, 0)]
+                       "WHERE result_stage='Named submission' AND status='not_stated'") == [(58, 28, 0, 0)]
     assert _rows(conn, "SELECT bidder_name_raw,bid_price,price_header FROM agency_bid "
                        "WHERE native_ref='REQUEST FOR PROPOSAL 24026'") == [
         ("Restorex Contracting Ltd.", None, None),
@@ -184,18 +184,15 @@ def test_narratives_add_only_named_submissions_and_preserve_the_withdrawal(conn)
         ("Sam’s Heating and Cooling Solution Ltd", "not_stated"),
         ("Smith and Long Limited", "not_stated"),
     ]
-    assert _rows(conn, "SELECT count(*) FROM agency_bid") == [(55,)]
+    assert _rows(conn, "SELECT count(*) FROM agency_bid") == [(61,)]
     before = _rows(conn, "SELECT id,native_ref,bidder_name_raw,report_url,first_seen FROM agency_bid ORDER BY id")
     backfill_from_extraction(conn, "tchc")
     assert _rows(conn, "SELECT id,native_ref,bidder_name_raw,report_url,first_seen FROM agency_bid ORDER BY id") == before
     assert _rows(conn, "SELECT * FROM extraction_cache") == raw
 
 
-@pytest.mark.parametrize("swap_amounts", [False, True])
-def test_ground_services_group_totals_are_checked_but_never_used_as_bid_prices(conn, swap_amounts):
-    seed_buyers(conn)
-    report = next(s["report"] for s in EVIDENCE["submission"] if s["report"][3] == "RFP 24116")
-    awards = [
+@pytest.mark.parametrize(("ref", "received", "published"), [
+    ("RFP 24116", 11, [
         ("Federated Building Maintenance Company Inc.", "$10,250,898.75"),
         ("Humberview Maintenance Group Ltd.", "$7,698,092.63"),
         ("Forest Ridge Landscaping Inc. o/a Urban Life Solutions", "$14,920,212.24"),
@@ -203,10 +200,27 @@ def test_ground_services_group_totals_are_checked_but_never_used_as_bid_prices(c
         ("2218029 Ontario Ltd o/a Pro-Tech Property Maintenance & Construction", "$9,065,132.49"),
         ("Lomco Limited", "$14,159,070.00"),
         ("Executive Landscaping Ltd.", "$7,889,219.67"),
-    ]
+    ]),
+    ("RFP 24146", 28, [
+        ("Federated Building Maintenance Company Inc.", "$3,129,937.62"),
+        ("Universal Cleaning and Painting Ltd.", "$4,012,198.16"),
+        ("Lomco Limited", "$412,200.00"),
+    ]),
+    ("RFP 24073", 3, [
+        ("Genworx Power System Inc.", "$2,168,701.00"),
+        ("Megawatt Power Solutions Inc.", "$2,797,633.99"),
+        ("Simson Maxwell Ltd.", "$1,146,700.00"),
+    ]),
+])
+@pytest.mark.parametrize("swap_amounts", [False, True])
+def test_group_totals_are_checked_but_never_used_as_bid_prices(conn, ref, received, published, swap_amounts):
+    seed_buyers(conn)
+    reports = [s["report"] for s in EVIDENCE["submission"] if s["report"][3] == ref]
+    assert len(reports) == 1
+    awards = published.copy()
     if swap_amounts:
         awards[0], awards[1] = (awards[0][0], awards[1][1]), (awards[1][0], awards[0][1])
-    url = _load(conn, report, awards, count=11, solicitation_type="RFP", stage="single_stage")
+    url = _load(conn, reports[0], awards, count=received, solicitation_type="RFP", stage="single_stage")
     if swap_amounts:
         with pytest.raises(RuntimeError, match="Changed TCHC submission evidence"):
             backfill_from_extraction(conn, "tchc")
@@ -215,7 +229,7 @@ def test_ground_services_group_totals_are_checked_but_never_used_as_bid_prices(c
     backfill_from_extraction(conn, "tchc")
     assert _rows(conn, "SELECT supplier_name_raw,award_amount FROM agency_award ORDER BY 1") == sorted(awards)
     assert _rows(conn, "SELECT bidder_name_raw,bid_price,lot,report_url FROM agency_bid "
-                       "WHERE status='not_stated' ORDER BY 1") == [
+                       "WHERE status='not_stated' AND result_stage='Named submission' ORDER BY 1") == [
         (name, None, None, url) for name, _ in sorted(awards)
     ]
 
