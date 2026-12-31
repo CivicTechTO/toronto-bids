@@ -1,0 +1,2242 @@
+{
+  "id": "2026-12-22-luna-high",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prompt_version": "eval-dfa9426d4ae9",
+  "schema_sha256": "29ef423d8d1d4da3795d25a847646b856351017c938ea973f28748a9981791a2",
+  "cohort_sha256": "2b7d1fd2cc26e93f64b98b64b952c276c8b0f8f3cfbeb772de8dd6af6b446723",
+  "planned_requests": 92,
+  "responses_sha256": "6b35a0c2a54fb66fddfb7c862f37a596bb7b75a6c014c1e8efd3ef13b9b24537",
+  "responses": [
+    {
+      "document": "held-award-summary",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "b3e858d985903a90c652c7a450023b7cbfe3e0f4fb266f2dd58b77c5afc02806",
+      "text_sha256": "9b2c32d5069e1471b87f4a82c86848c4605b775dd01fd2dcb0eabe2a50e491af",
+      "request_sha256": "7c3440a2fe82095b9647f3164a1045ced09a2e75423669ace772f427c3d97d01",
+      "response_sha256": "20309b575a42422e3f8080b28fac583446ade538dfdd408e2e680a1aebcdd322",
+      "response_id_sha256": "ede2e857c8ec8ba7f0d0bd4903c860b527b0e28c6232762a58ef9f46fac46675",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3229,
+        "output_tokens": 812,
+        "total_tokens": 4041,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 502
+        }
+      },
+      "charged_microdollars": 729,
+      "text": "{\"contracts\":[{\"reference\":\"25ECS-MI-04AB\",\"solicitation_type\":\"RFT\",\"title\":\"Ashbridges Bay Treatment Plant Digester Gas Compressors, Dryers, and Chillers Installation\",\"buyer\":\"City of Toronto - Engineering & Construction Services\",\"posted_date\":\"2026-01-14\",\"closed_date\":\"2026-03-30\",\"documents_taken\":null,\"declared_submissions\":2,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Pomerleau Inc.\",\"amount_raw\":\"$50,777,563.11\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Pomerleau Inc. $50,777,563.11\"},{\"supplier_name\":\"ASCO Construction (Toronto) Ltd.\",\"amount_raw\":\"$55,304,943.94\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"ASCO Construction (Toronto) Ltd. $55,304,943.94\"}],\"awards\":[{\"supplier_name\":\"Pomerleau Inc.\",\"amount_raw\":\"$55,637,201.55\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "held-committee",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "064fec5a1a1e313d383bca7ed116eae34c18308d0f1d6fb8d1e924f610830674",
+      "text_sha256": "86eab1368ff41785e7a441a9cef4773005fde52c33bf711b4ce26df9ca6b5951",
+      "request_sha256": "fbd41f5ee2016647c00384716a11b15a003fc6917846d6e15e62669ccf4d2727",
+      "response_sha256": "7ad42a6b7c8b799b06ecbd7d8faa1bee3237c080ab6d5752a47443fe803f7a4b",
+      "response_id_sha256": "c3b257789357cfa38374071c133b34c6295970d2aa2e46fb0050d3a50e950e7d",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4690,
+        "output_tokens": 1138,
+        "total_tokens": 5828,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 744
+        }
+      },
+      "charged_microdollars": 1038,
+      "text": "{\"contracts\":[{\"reference\":\"Doc4929553192 / RFP-24ECS-BE-01PM\",\"solicitation_type\":\"RFP\",\"title\":\"Professional Consulting Services for the Bridge Program Management Assignment No. 3\",\"buyer\":\"City of Toronto, Engineering and Construction Services\",\"posted_date\":\"2025-01-10\",\"closed_date\":\"2025-02-28\",\"documents_taken\":null,\"declared_submissions\":5,\"declared_compliant\":3,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"EXP Services Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"non_compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Hatch Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Parsons Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"non_compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Stantec Consulting Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"\"},{\"supplier_name\":\"WSP Canada Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Stantec Consulting Ltd.\",\"amount_raw\":\"$20,427,325\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"2025-2034 Capital Budget and Plan for Transportation Services (CTP515-01-320, CTP515-01-321, CTP515-01-322)\",\"decision_date\":null,\"decision_body\":\"General Government Committee\"}]}"
+    },
+    {
+      "document": "held-waterfront-2017-04",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "766aef29fcf10179870b4f14abf1818b85e81e01be50cfbbcb22ec0d19dabcd2",
+      "text_sha256": "cc69cde6eb4c90d51ab0f68306d06f04a9e635a30d869891ee8045f5fb0974ed",
+      "request_sha256": "32ca0e32faebb69224dd27549dc3b9d1877306077fe477f8eae5d83e842beddd",
+      "response_sha256": "99b63826bb9af1983ca7587bdb5112dd750946eb5037cc08ef47c9e01f7c0197",
+      "response_id_sha256": "88ec6803a772e300bc0638fd5932a9a42416d2f774b44e09bd9f5dc142630788",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2712,
+        "output_tokens": 1698,
+        "total_tokens": 4410,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 478
+        }
+      },
+      "charged_microdollars": 1121,
+      "text": "{\n  \"contracts\": [\n    {\n      \"reference\": null,\n      \"solicitation_type\": \"unknown\",\n      \"title\": \"Ice Refrigeration Equipment for The Bentway\",\n      \"buyer\": \"Peter Kiewit Sons ULC on behalf of Waterfront Toronto\",\n      \"posted_date\": null,\n      \"closed_date\": null,\n      \"documents_taken\": null,\n      \"declared_submissions\": null,\n      \"declared_compliant\": null,\n      \"stage\": \"single_stage\",\n      \"prequalified\": [],\n      \"invited_to_tender\": [],\n      \"bids\": [],\n      \"awards\": [\n        {\n          \"supplier_name\": \"CIMCO Refrigeration\",\n          \"amount_raw\": \"$996,834\",\n          \"amount_basis\": \"unknown\",\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        }\n      ],\n      \"funding_source\": null,\n      \"decision_date\": null,\n      \"decision_body\": null\n    },\n    {\n      \"reference\": null,\n      \"solicitation_type\": \"unknown\",\n      \"title\": \"Legal Services for Innovation Partnership for Quayside Sustainable Community Development\",\n      \"buyer\": \"Waterfront Toronto\",\n      \"posted_date\": null,\n      \"closed_date\": null,\n      \"documents_taken\": null,\n      \"declared_submissions\": null,\n      \"declared_compliant\": null,\n      \"stage\": \"single_stage\",\n      \"prequalified\": [],\n      \"invited_to_tender\": [],\n      \"bids\": [],\n      \"awards\": [\n        {\n          \"supplier_name\": \"McCarthy Tétrault LLP\",\n          \"amount_raw\": \"$90,000\",\n          \"amount_basis\": \"unknown\",\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        }\n      ],\n      \"funding_source\": null,\n      \"decision_date\": null,\n      \"decision_body\": null\n    },\n    {\n      \"reference\": null,\n      \"solicitation_type\": \"sole_source\",\n      \"title\": \"Development of Integrated Water Resource Evaluation Tool (IWRET)\",\n      \"buyer\": \"Waterfront Toronto\",\n      \"posted_date\": null,\n      \"closed_date\": null,\n      \"documents_taken\": null,\n      \"declared_submissions\": null,\n      \"declared_compliant\": null,\n      \"stage\": \"single_stage\",\n      \"prequalified\": [],\n      \"invited_to_tender\": [],\n      \"bids\": [],\n      \"awards\": [\n        {\n          \"supplier_name\": \"Toronto and Region Conservation Authority\",\n          \"amount_raw\": \"$74,550\",\n          \"amount_basis\": \"unknown\",\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        }\n      ],\n      \"funding_source\": null,\n      \"decision_date\": null,\n      \"decision_body\": null\n    },\n    {\n      \"reference\": null,\n      \"solicitation_type\": \"unknown\",\n      \"title\": \"Cherry Street Lakefilling (formerly known as Essroc Quay Lakefilling) Design & Contract Administration Services\",\n      \"buyer\": \"Waterfront Toronto\",\n      \"posted_date\": null,\n      \"closed_date\": null,\n      \"documents_taken\": null,\n      \"declared_submissions\": null,\n      \"declared_compliant\": null,\n      \"stage\": \"single_stage\",\n      \"prequalified\": [],\n      \"invited_to_tender\": [],\n      \"bids\": [],\n      \"awards\": [\n        {\n          \"supplier_name\": \"CH2M HILL Canada Ltd\",\n          \"amount_raw\": \"$1,193,946\",\n          \"amount_basis\": \"unknown\",\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        }\n      ],\n      \"funding_source\": null,\n      \"decision_date\": null,\n      \"decision_body\": null\n    },\n    {\n      \"reference\": null,\n      \"solicitation_type\": \"unknown\",\n      \"title\": \"Palo Alto Firewall Subscription Services for Waterfront Toronto\",\n      \"buyer\": \"Waterfront Toronto\",\n      \"posted_date\": null,\n      \"closed_date\": null,\n      \"documents_taken\": null,\n      \"declared_submissions\": null,\n      \"declared_compliant\": null,\n      \"stage\": \"single_stage\",\n      \"prequalified\": [],\n      \"invited_to_tender\": [],\n      \"bids\": [],\n      \"awards\": [\n        {\n          \"supplier_name\": \"IntelliGo Networks Inc.\",\n          \"amount_raw\": \"$86,476\",\n          \"amount_basis\": \"unknown\",\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        }\n      ],\n      \"funding_source\": null,\n      \"decision_date\": null,\n      \"decision_body\": null\n    },\n    {\n      \"reference\": null,\n      \"solicitation_type\": \"unknown\",\n      \"title\": \"Operation and Maintenance of Sherbourne Common Pumping Station and UV Disinfection Facility\",\n      \"buyer\": \"Waterfront Toronto\",\n      \"posted_date\": null,\n      \"closed_date\": null,\n      \"documents_taken\": null,\n      \"declared_submissions\": null,\n      \"declared_compliant\": null,\n      \"stage\": \"single_stage\",\n      \"prequalified\": [],\n      \"invited_to_tender\": [],\n      \"bids\": [],\n      \"awards\": [\n        {\n          \"supplier_name\": \"SNC-Lavalin Operations & Maintenance Inc.\",\n          \"amount_raw\": \"$365,352\",\n          \"amount_basis\": \"unknown\",\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        }\n      ],\n      \"funding_source\": null,\n      \"decision_date\": null,\n      \"decision_body\": null\n    }\n  ]\n}"
+    },
+    {
+      "document": "award-summary",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "eeb0997f130b7f360481ee530c86ea0b0b46739460d1e4e82d4520eb933360c4",
+      "text_sha256": "2cb62f8b2b7f287698c5bede60cfda68d5271a29e752d13a4a156de62f32e431",
+      "request_sha256": "5800e5f6fc59978e697c12d71b2141b3943b32e4ee56647ab4689c5291587e76",
+      "response_sha256": "4e627ab58962f2632fb14793d8492c3c882e626fc7e5a0157ae79d0e7cfbc980",
+      "response_id_sha256": "3fb73bb58d64a93738cc979bfa88361f4dfcf96ed3f043f6e24b10b0cde9fa15",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3101,
+        "output_tokens": 726,
+        "total_tokens": 3827,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 483
+        }
+      },
+      "charged_microdollars": 674,
+      "text": "{\"contracts\":[{\"reference\":\"Doc5349398029\",\"solicitation_type\":\"RFQ\",\"title\":\"For the Non-exclusive Supply and Delivery of Iron Salts for the City of Toronto’s Water Division\",\"buyer\":\"Toronto Water\",\"posted_date\":\"2025-10-21\",\"closed_date\":\"2025-11-14\",\"documents_taken\":null,\"declared_submissions\":1,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Kemira Water Solutions Canada Inc\",\"amount_raw\":\"$8,190,439.34\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Kemira Water Solutions Canada Inc                                                $8,190,439.34\"}],\"awards\":[{\"supplier_name\":\"Kemira Water Solutions Canada Inc\",\"amount_raw\":\"$8,190,439.34\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "ep-bus-duct",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "fedcc9cbe1a6422b8fd1e23df2c25299aff925f3c91ea57896a5193a7bc8ea03",
+      "text_sha256": "766203113a8e808d11a48f46e03b4e0d335fc4c15faa4b30adb8c1f700f0b53b",
+      "request_sha256": "f317894b9a7ff3cd3bddd5caefb8bdfcfa6ecfbf82ecb90ed1c37e0a74aacc45",
+      "response_sha256": "c5dedd537e703e5f95eaf2d9dadb005baa6b3b1969da81bb2ef69b7dba622ab4",
+      "response_id_sha256": "72727504a225c5db0a8b8ec433793852d4b1f0cfa77752dac924c5347852595c",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4199,
+        "output_tokens": 1014,
+        "total_tokens": 5213,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 516
+        }
+      },
+      "charged_microdollars": 927,
+      "text": "{\"contracts\":[{\"reference\":\"Contract No. 19-081-98116\",\"solicitation_type\":\"RFT\",\"title\":\"Food Building Electrical Bus Duct Replacement\",\"buyer\":\"The Board of Governors of Exhibition Place (through the City of Toronto Purchasing and Material Management Division)\",\"posted_date\":\"2019-08-02\",\"closed_date\":\"2019-08-26\",\"documents_taken\":null,\"declared_submissions\":5,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Sutherland-Schultz Ltd.\",\"amount_raw\":\"$418,854.47\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"Sutherland-Schultz Ltd.                         $418,854.47\"},{\"supplier_name\":\"Ontario Electrical Construction Co. Ltd.\",\"amount_raw\":\"$461,522.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Ontario Electrical Construction Co. Ltd.        $461,522.00\"},{\"supplier_name\":\"Modern Niagara Toronto Inc.\",\"amount_raw\":\"$470,700.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Modern Niagara Toronto Inc.                     $470,700.00*\"},{\"supplier_name\":\"Stevens & Black Electrical Contractors Ltd.\",\"amount_raw\":\"$518,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Stevens & Black Electrical Contractors Ltd.     $518,000.00\"},{\"supplier_name\":\"Rogol Electric Company Limited\",\"amount_raw\":\"$546,350.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Rogol Electric Company Limited                  $546,350.00\"}],\"awards\":[{\"supplier_name\":\"Sutherland-Schultz Ltd.\",\"amount_raw\":\"$403,854.47\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":\"$10,000.00\",\"value_confidential\":false}],\"funding_source\":\"Exhibition Place Capital Works Program 2019; sub-account #081-98116 – Food Building Bus Duct Replacement\",\"decision_date\":null,\"decision_body\":\"Board of Governors of Exhibition Place\"}]}"
+    },
+    {
+      "document": "ep-negative",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "32bcb544ac0bc3c518fd7fa61be158edce67caf9d2ea78ff9a87768c9d066530",
+      "text_sha256": "28efa93da8deec87939c0c214fbad3c35b04ba78a3a12f75c94186fbe248053a",
+      "request_sha256": "0a5098291f6f2f2a402bab3d794617064af0c150a89276c91e2a8731e9935f45",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "0e4ff0a8027d62a0870c229f8dfeaf9bab72123cd86c95aa6003416c6166a525",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4547,
+        "output_tokens": 71,
+        "total_tokens": 4618,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 55
+        }
+      },
+      "charged_microdollars": 491,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "zoo-fence",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6",
+      "text_sha256": "ec85b8f4fadc6db957f8abafcd0ceab21995426e71561bf1b51fbb501caf8275",
+      "request_sha256": "db0834f16c4b766a38d1a8d257220da10619be61b18cdbcf512f20ff5cf0a30e",
+      "response_sha256": "a9278c299e40ab964eb43d6d56c157baaa8a735dac2e592276a11fcb49aac74c",
+      "response_id_sha256": "b45f3b9b3606c978ea6e5fcc1d336c287d9f46f7ba10435db27c085dded8b848",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3266,
+        "output_tokens": 640,
+        "total_tokens": 3906,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 423
+        }
+      },
+      "charged_microdollars": 647,
+      "text": "{\"contracts\":[{\"reference\":\"RFT-42\",\"solicitation_type\":\"RFT\",\"title\":\"Construction of the Perimeter Fence Project\",\"buyer\":\"Toronto Zoo\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Imperial Fence, Inc.\",\"amount_raw\":null,\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Imperial Fence, Inc.\",\"amount_raw\":\"$1,639,615.00\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Grounds & Visitor Improvements Project of the approved 2025-2034 capital budget\",\"decision_date\":null,\"decision_body\":\"Board of Management of the Toronto Zoo\"}]}"
+    },
+    {
+      "document": "committee",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "e56c21abb982e175e606cdf7bb3086e6cd31d02d66192a412987a6d63f526afb",
+      "text_sha256": "7b34ff0264c0a26a250f95c1495b7425f0234f66aa7498ba501d90593ff1db89",
+      "request_sha256": "c3bbec909f83019ac96d8d7d7fd6c22f377d3cf53404d4022580d5bbda0f0886",
+      "response_sha256": "ec78768fc50a674cd08525891fe227517fa029d860e4cc9d244218a9de8a7df6",
+      "response_id_sha256": "a75227880e611ae652e71a38d426a11fb939bb351aea12ba8a1e7a45ed160f70",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 6576,
+        "output_tokens": 1889,
+        "total_tokens": 8465,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1552
+        }
+      },
+      "charged_microdollars": 1603,
+      "text": "{\"contracts\":[{\"reference\":\"Doc4553928310\",\"solicitation_type\":\"RFQ\",\"title\":\"Curbside Collection Services in District 2\",\"buyer\":\"City of Toronto, Purchasing and Materials Management Division\",\"posted_date\":\"2024-05-03\",\"closed_date\":\"2024-06-07\",\"documents_taken\":null,\"declared_submissions\":2,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"GFL Environmental Inc.\",\"amount_raw\":\"$36,182,930.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"GFL Environmental Inc.* — $36,182,930.00*\"},{\"supplier_name\":\"Halton Recycling Ltd.\",\"amount_raw\":\"$37,247,071.64\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Halton Recycling Ltd. — $37,247,071.64\"}],\"awards\":[{\"supplier_name\":\"GFL Environmental Inc.\",\"amount_raw\":\"$284,250,333\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":\"$1.0 million per year\",\"value_confidential\":false}],\"funding_source\":\"2026 Recommended Operating Budget for Solid Waste Management Services; cost centre SW1020, cost elements 4390, 4391, 4392, 4393, 4394 and 4424\",\"decision_date\":null,\"decision_body\":\"City Council\"}]}"
+    },
+    {
+      "document": "trca-D01",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "4615e3e4ed1c5d6b6c3ff9868da5266e6147273f742532fc0c67be24228741bb",
+      "text_sha256": "2565a2d8ed65ebbbb95ab9986302bd50373d704f110c6b67d873c57fedae0236",
+      "request_sha256": "7293598197bff5a6ecd6ccef22f18f0c55dc2ebd1ef114984dd2727ba09a61e1",
+      "response_sha256": "bf2fb0cdf57b6483d21868b907cfd6fc6abb4173d0f77122b2ccabdd52f1e676",
+      "response_id_sha256": "601f87f70a9124d1ecd9a431f4da6cf35605d612a18785b56aed0d7678ae34f8",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3938,
+        "output_tokens": 1728,
+        "total_tokens": 5666,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1287
+        }
+      },
+      "charged_microdollars": 1258,
+      "text": "{\"contracts\":[{\"reference\":\"RFT No. 10040951\",\"solicitation_type\":\"RFT\",\"title\":\"Channel Works in Yellow Creek near Heath Street Project\",\"buyer\":\"Toronto and Region Conservation Authority (TRCA)\",\"posted_date\":\"2024-02-26\",\"closed_date\":\"2024-12-20\",\"documents_taken\":17,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"prequalification_then_tender\",\"prequalified\":[\"Buildscapes Construction Ltd.\",\"Pine Valley Corporation\",\"Shoreline Restoration Ltd.\"],\"invited_to_tender\":[\"2220742 Ontario Ltd o/a Bronte Construction\",\"560789 Ontario Limited o/a R&M Construction\",\"Dynex Construction Inc.\"],\"bids\":[{\"supplier_name\":\"Dynex Construction Inc.\",\"amount_raw\":\"$2,947,485.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"Dynex Construction Inc.                 $2,947,485.00\"},{\"supplier_name\":\"560789 Ontario Limited o/a R&M Construction\",\"amount_raw\":\"$3,611,536.80\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":2,\"amount_evidence\":\"560789 Ontario Limited o/a R&M\\n                                        $3,611,536.80\\nConstruction\"},{\"supplier_name\":\"2220742 Ontario Limited o/a Bronte Construction\",\"amount_raw\":\"$4,417,565.60\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":3,\"amount_evidence\":\"2220742 Ontario Limited o/a\\n                                        $4,417,565.60\\nBronte Construction\"}],\"awards\":[{\"supplier_name\":\"Dynex Construction Inc.\",\"amount_raw\":\"$2,947,485.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$294,748.50\",\"value_confidential\":false}],\"funding_source\":\"2025 City of Toronto capital budget for Valley Erosion Hazards Projects\",\"decision_date\":\"2025-02-07\",\"decision_body\":\"Board of Directors\"}]}"
+    },
+    {
+      "document": "trca-D02",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "260e2bf00459cd8da33eace914dd3b892b7b9399c030856b3540d90eb416bf5e",
+      "text_sha256": "b3f1e8901ca51e23a838d30e02aa84d60dcb02a92fda559c79645b944ca1c0b9",
+      "request_sha256": "39b5085e342ac4aa23cc3d1f31d40fbc8d70909a088cc053d9ac1ad515dc2859",
+      "response_sha256": "0289dc464b9818c10421ce9925f1960e07404e20025c7b4d8ac2fcb33dc97b39",
+      "response_id_sha256": "6cdb8136b07c2f1c23a447c38d84b5c0f478f5c516fab1c725befbe883c6c048",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4391,
+        "output_tokens": 2369,
+        "total_tokens": 6760,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1536
+        }
+      },
+      "charged_microdollars": 1624,
+      "text": "{\"contracts\":[{\"reference\":\"RFQ No. 10009905\",\"solicitation_type\":\"RFQ\",\"title\":\"Supply and Delivery of 8,500 tonnes of 2 – 5 Tonne Stackable Armourstone\",\"buyer\":\"Toronto and Region Conservation Authority (TRCA)\",\"posted_date\":\"2019-01-07\",\"closed_date\":\"2019-01-18\",\"documents_taken\":\"9\",\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"CDR Young’s Aggregates Inc.\",\"amount_raw\":\"$527,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"CDR Young’s Aggregates Inc.                             $527,000.00\"},{\"supplier_name\":\"Atlantis Marine Construction\",\"amount_raw\":\"$590,750.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Atlantis Marine Construction                            $590,750.00\"},{\"supplier_name\":\"Glenn Windrem Trucking\",\"amount_raw\":\"$592,875.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Glenn Windrem Trucking                                  $592,875.00\"},{\"supplier_name\":\"TACC Construction\",\"amount_raw\":\"$646,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"TACC Construction                                       $646,000.00\"}],\"awards\":[{\"supplier_name\":\"CDR Young’s Aggregates Inc.\",\"amount_raw\":\"$ 527,000.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$52,700.00\",\"value_confidential\":false}],\"funding_source\":\"Region of Peel capital budget, Account 252-52\",\"decision_date\":\"2019-04-05\",\"decision_body\":\"Executive Committee\"},{\"reference\":\"RFQ No. 10009906\",\"solicitation_type\":\"RFQ\",\"title\":\"Supply and Delivery of 8,000 tonnes of 3 – 5 Tonne Non-Stackable Armourstone\",\"buyer\":\"Toronto and Region Conservation Authority (TRCA)\",\"posted_date\":\"2019-01-07\",\"closed_date\":\"2019-01-18\",\"documents_taken\":\"9\",\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Glenn Windrem Trucking\",\"amount_raw\":\"$470,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"Glenn Windrem Trucking                                  $470,000.00\"},{\"supplier_name\":\"CDR Young’s Aggregates Inc.\",\"amount_raw\":\"$512,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"CDR Young’s Aggregates Inc.                             $512,000.00\"},{\"supplier_name\":\"Atlantis Marine Construction\",\"amount_raw\":\"$532,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Atlantis Marine Construction                            $532,000.00\"},{\"supplier_name\":\"TACC Construction\",\"amount_raw\":\"$608,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"TACC Construction                                       $608,000.00\"}],\"awards\":[{\"supplier_name\":\"Glenn Windrem Trucking\",\"amount_raw\":\"$470,000.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$47,000\",\"value_confidential\":false}],\"funding_source\":\"Region of Peel capital budget, Account 252-52\",\"decision_date\":\"2019-04-05\",\"decision_body\":\"Executive Committee\"}]}"
+    },
+    {
+      "document": "trca-D04",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "077c734b724f5f39367f52ce8b02b4c467a98fefc06e466262f8bfd1749e9d07",
+      "text_sha256": "efa0773014bd88d122dcfff32fb7548152864ab781e5d9ccee03d934de5a1142",
+      "request_sha256": "f6e6f7af9ac91b8ee1e067077a893c48fbb5e60fdaa4a9c960988f55485bec10",
+      "response_sha256": "678a37969907498dd8cd54a2ddeb3144906213808aaddd6b452629703f47be2a",
+      "response_id_sha256": "3d93e1d0f6fe5a81f73644c29534a4f1542ce786440eeec61708069edc621c62",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 7202,
+        "output_tokens": 6039,
+        "total_tokens": 13241,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 4619
+        }
+      },
+      "charged_microdollars": 3740,
+      "text": "{\"contracts\":[{\"reference\":\"RFP No. 2104-09-3006\",\"solicitation_type\":\"RFP\",\"title\":\"Integrated Telecommunications Infrastructure, including telephony and connectivity services\",\"buyer\":\"City of Toronto\",\"posted_date\":\"2009-01-28\",\"closed_date\":\"2009-04-22\",\"documents_taken\":29,\"declared_submissions\":8,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Aastra Telecom Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Alcatel-Lucent Canada Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Bell Canada\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":1,\"amount_evidence\":\"\"},{\"supplier_name\":\"Cogeco\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"FlexITy Solutions Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"MTS Allstream Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Quartet Services Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Rogers Communications Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Bell Canada\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"IT Infrastructure and various Business Unit Operating accounts for the respective budget years\",\"decision_date\":\"2020-08-05\",\"decision_body\":\"Board of Directors\"},{\"reference\":\"RFP No. 10032967\",\"solicitation_type\":\"RFP\",\"title\":\"Vendor of Record arrangement for on-call electrical and mechanical contractor services at various facilities\",\"buyer\":\"Toronto and Region Conservation Authority\",\"posted_date\":\"2020-06-03\",\"closed_date\":\"2020-06-17\",\"documents_taken\":36,\"declared_submissions\":15,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Ainsworth Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Black Creek Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"R.A Graham Electrical Contractors\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Electric Group Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Beckett Electrical Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Bolton Electric Company Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Everbrite Industries\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"disqualified\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"RPM Industrial Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Ainsworth Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"disqualified\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Black Creek Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Nortek Mechanical Services\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Ocean Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Pipe-All Plumbing and Heating Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Nor-Line Mechanical Ltd\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"MSB Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Litek Mechnical Services Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Glen The Plumber\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"RPM Industrial Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Bolton Electric Company Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Ainsworth\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Black Creek Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Black Creek Mechanical Ltd\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Ocean Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"MSB Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Glen the Plumber\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Various divisional operating accounts\",\"decision_date\":\"2020-08-11\",\"decision_body\":\"Board of Directors\"}]}"
+    },
+    {
+      "document": "held-ep-status",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "ba11015e4751cae699611e3137879646550f5a65e988a30dce37be3949b81086",
+      "text_sha256": "74ae4c188d8d892aea93e55fd146326dc717b99dd0acb78d641f9ff93dcbc584",
+      "request_sha256": "7cb0ff4983aee335015a00a90eed9b0273da5b635bae4fad9d314859788010f4",
+      "response_sha256": "f3eb3e099b9bdbbb93927e891b0fda9b6fd5dba4a0c2f5eaa6d11d70e44b7f23",
+      "response_id_sha256": "c1b2b4a3813c87ebb39d381574f7ec2b5c4dd0f676744a687409aaddc947daa8",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3794,
+        "output_tokens": 562,
+        "total_tokens": 4356,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 423
+        }
+      },
+      "charged_microdollars": 661,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFP\",\"title\":\"Design-Build contractor for the F.G. Gardiner Expressway Rehabilitation Project, Dufferin Street to Strachan Avenue (Section 2)\",\"buyer\":\"City of Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"prequalification_then_tender\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "ttc-washer-fluid",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "92f9313a3f87fcac6e1069db0928d4d5f39d41884fbe8f06c296a7ebe1091412",
+      "text_sha256": "7555fe5f5e35c2389870f94bbe43ed755fc9cec9ef598891b3dd215eeff0ee88",
+      "request_sha256": "72f5efe431e0c72dca6ac6a48b13b51a692e8ae712db46dab49de54cb51a4613",
+      "response_sha256": "8312b8d0c9646528c1336f6e17b1aeaf805685f45655cc6b8ed80b6595007eb4",
+      "response_id_sha256": "8d8ddae46f99e241ee8a0729526f038bb9ab62a6458a02a2337e051e4415edeb",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4615,
+        "output_tokens": 2885,
+        "total_tokens": 7500,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 2411
+        }
+      },
+      "charged_microdollars": 1904,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Supply of methyl alcohol (windshield washer fluid) and ethylene glycol (antifreeze)\",\"buyer\":\"Toronto Transit Commission (TTC)\",\"posted_date\":\"2024-11-01\",\"closed_date\":\"2024-12-09\",\"documents_taken\":15,\"declared_submissions\":3,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Ultra Clear\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Safety-Kleen Canada Inc.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Univar Solutions Canada\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"non_compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Ultra Clear Engine Fluids Inc.\",\"amount_raw\":\"$2,657,000\",\"amount_basis\":\"including_HST\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"TTC 2025 Operating Budget — Non-Labour funding for vehicle servicing\",\"decision_date\":null,\"decision_body\":\"TTC Board\"},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Bulk supply of antifreeze and windshield washer fluid\",\"buyer\":\"Toronto Transit Commission (TTC)\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Ultra Clear\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Ultra Clear\",\"amount_raw\":\"$1,433,000\",\"amount_basis\":\"including_HST\",\"contingency_raw\":\"approximate 10%\",\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "ttc-pilot-update",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "72fb0ec4ed21fbe6235f7129a28aaa88a4dd17194fb1a0fb80ea64a870e4caa5",
+      "text_sha256": "7f89b96ad501231dad8fa07859c80251ec344c1253ee7339afc818129fbc23bf",
+      "request_sha256": "a719bf9bcfb08558cb9e8d309d8f50cb7dc2df83a5b9c2659ed6ef6170f9d4d1",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "236d2a4df93ee2f5db586b0fe8028151c5e9ba42ee6bcd57d9f9c50aef6b4694",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2676,
+        "output_tokens": 77,
+        "total_tokens": 2753,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 61
+        }
+      },
+      "charged_microdollars": 307,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "tpa-sprinklers",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "fe26dccd9a942f1e61ae895a5a94f3d1e2fce5d1e95413af3d9a90bc78f17c20",
+      "text_sha256": "f1e69c8c9a926f47a17642dffa07eeb421ae360da9d4b27a7f1c8e62ea998525",
+      "request_sha256": "8a254c7e2b8dc80f355d15c0c77c3eb4e511b3799e4f0118110ddc5241fa1182",
+      "response_sha256": "bae19bc619683fd6bb73b0403d4b040c5d1784e2bee0e768d470cf96e74660f2",
+      "response_id_sha256": "cdf8b5cc1ebb1a977d5585a800d00c1530c2748ac2359c5663b5107cbfc26bc9",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3618,
+        "output_tokens": 2295,
+        "total_tokens": 5913,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1782
+        }
+      },
+      "charged_microdollars": 1510,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFT\",\"title\":\"Fire Alarm and Sprinkler System Upgrades for Carparks 42 (91 Via Italia) and 111 (74 Clinton St)\",\"buyer\":\"Toronto Parking Authority\",\"posted_date\":null,\"closed_date\":\"2018-05-17\",\"documents_taken\":null,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"prequalification_then_tender\",\"prequalified\":[],\"invited_to_tender\":[\"General Sprinklers Inc.\",\"Classic Fire Protection Inc.\",\"Paul and Douglas Automatic Sprinklers Ltd.\",\"Superior Sprinkler Co. Ltd.\",\"Forest City Fire Protection\"],\"bids\":[{\"supplier_name\":\"General Sprinklers Inc.\",\"amount_raw\":\"$599,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"General Sprinklers Inc.                        $599,000.00\"},{\"supplier_name\":\"Classic Fire Protection Inc.\",\"amount_raw\":\"$620,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":2,\"amount_evidence\":\"Classic Fire Protection Inc.                   $620,000.00\"},{\"supplier_name\":\"Paul and Douglas Automatic Sprinklers Ltd.\",\"amount_raw\":\"$649,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":3,\"amount_evidence\":\"Paul and Douglas Automatic Sprinklers Ltd.     $649,000.00\"},{\"supplier_name\":\"Superior Sprinkler Co. Ltd.\",\"amount_raw\":\"$659,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":4,\"amount_evidence\":\"Superior Sprinkler Co. Ltd.                    $659,000.00\"},{\"supplier_name\":\"Forest City Fire Protection\",\"amount_raw\":null,\"amount_basis\":\"plus_HST\",\"status\":\"no_bid\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"General Sprinklers Inc.\",\"amount_raw\":\"$625,000.00\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":\"$26,000.00\",\"value_confidential\":false}],\"funding_source\":\"Approved Toronto Parking Authority 2018 Capital Budget, allocated under Captor Nos. CPK328-01 and CPK332-01\",\"decision_date\":\"2018-05-23\",\"decision_body\":\"Board of Directors\"}]}"
+    },
+    {
+      "document": "tpa-pending-report",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "4db3fb29a8cd0b0f5cc623dc50f69c9150b40760437b0eca414bff30c0f49e91",
+      "text_sha256": "49f6f58442f297314016fb52719e610577bec7197c474e54d89f17a02dbbc286",
+      "request_sha256": "072a392cd1154688d8faaad8d82ffef94444ea33bda2fa6d1a3c0fb91d18cd86",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "292e6e6d5b8c7cb0bc089e8fe7522fc1a02b654676d1bde00de38351853655b7",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2969,
+        "output_tokens": 82,
+        "total_tokens": 3051,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 66
+        }
+      },
+      "charged_microdollars": 338,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "housing-uniforms",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "f6b704e8896da3d27982c64cee5dd8ead742ce75fb390fdf0fcd10b64dd98b7d",
+      "text_sha256": "2675b1f1427bfdbb715a81323d800e8f2edf7f55b4e25330c23d470309523e70",
+      "request_sha256": "456257f12878a300fe319a4fb5e66afa6a7dab3df17e58431e121e54c23a4d30",
+      "response_sha256": "b1d39c2f2445d0d353554b12d34f07a1f5450b008007869d4e72efb1be6f9ea9",
+      "response_id_sha256": "df93377b25541d3098a71b6f9c3f9f7a0cf23e5f34c4e24c7d95dfbd19f789eb",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3760,
+        "output_tokens": 996,
+        "total_tokens": 4756,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 776
+        }
+      },
+      "charged_microdollars": 874,
+      "text": "{\"contracts\":[{\"reference\":\"RFP 20118\",\"solicitation_type\":\"RFP\",\"title\":\"Uniforms and Apparel\",\"buyer\":\"Toronto Community Housing Corporation (TCHC)\",\"posted_date\":\"2020-11-25\",\"closed_date\":\"2021-01-11\",\"documents_taken\":null,\"declared_submissions\":10,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"More Uniforms Inc.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"More Uniforms Inc.\",\"amount_raw\":\"$1,100,000.00\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Operating Budget for uniforms\",\"decision_date\":\"2021-03-26\",\"decision_body\":\"Building Investment, Finance and Audit Committee\"}]}"
+    },
+    {
+      "document": "housing-shuter",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "769a9831e4c01c6e13023d270d7ba75262bc7d034f844713ea3cc69f9b87bd56",
+      "text_sha256": "3f1fd6fff408f05e37f5e6c3836d6312db10018b97af37764b3f6d8496df3667",
+      "request_sha256": "d18029d764646d6f924a388891fd42c744182e628572c5f632df79a74b73c1a2",
+      "response_sha256": "21c6d51968a530f2fdd4c132bb3b5b1102e2cab79ce00aa5be18f676fefbe84a",
+      "response_id_sha256": "0a1019b7bdf8f2312d9d853af5cc3917809e3a32774d087e3ebd7961402aca76",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3777,
+        "output_tokens": 1926,
+        "total_tokens": 5703,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1661
+        }
+      },
+      "charged_microdollars": 1341,
+      "text": "{\"contracts\":[{\"reference\":\"RFP 25306\",\"solicitation_type\":\"RFP\",\"title\":\"Plumbing and sanitary retrofit at 285 Shuter Street (Moss Park, Dev. 233)\",\"buyer\":\"Toronto Community Housing Corporation (TCHC)\",\"posted_date\":\"2026-01-05\",\"closed_date\":\"2026-02-13\",\"documents_taken\":null,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Martinway Contracting Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":1,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Martinway Contracting Ltd.\",\"amount_raw\":\"$5,136,962.75\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"TCHC’s 2026-2035 Capital Budget and Plan for State of Good Repair (“SOGR”); RC16 – Plumbing\",\"decision_date\":\"2026-05-25\",\"decision_body\":\"Building Investment, Finance and Audit Committee\"}]}"
+    },
+    {
+      "document": "housing-site-photos",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "a144f9267155a6edd77b21ac0aca0ff7125e636a2e488e2c00e983877535bef7",
+      "text_sha256": "9fcf540cd645fe67ca687e52701c6bd18f97ac92591e5095d96e005f5326b3ea",
+      "request_sha256": "d7acd57bb8169f1881759428262aa8c70661f1f2697903674a71c06988359ddd",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "491d20dfd711b3b17cee394ae180190b7c19b3757cface1e774c2975c09768e7",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2733,
+        "output_tokens": 319,
+        "total_tokens": 3052,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 303
+        }
+      },
+      "charged_microdollars": 433,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "library-locke",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "75b59763ba5f061f68d64e2b6393dcfd5e0e39c0b4fd8401beb05f66266c8394",
+      "text_sha256": "2d2110e0c524b87304112161f077672cf0d30eecc7cca492d82fabe5e87ce659",
+      "request_sha256": "ec48e835e399a656a254706492219b9863f2722f5304fe1545dceb645637d860",
+      "response_sha256": "22c19bee37e2ed8cf9bac544db42d572d36d84a1fc2ed4a3fecab2bd66387762",
+      "response_id_sha256": "2efe81457b345634787d22de01a8be05d5de43deb725224cbad9253524d32328",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3335,
+        "output_tokens": 797,
+        "total_tokens": 4132,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 586
+        }
+      },
+      "charged_microdollars": 732,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFT\",\"title\":\"Locke Branch Roof Replacement – Award of Contract\",\"buyer\":\"Toronto Public Library Board\",\"posted_date\":\"2022-03-11\",\"closed_date\":\"2022-04-08\",\"documents_taken\":null,\"declared_submissions\":6,\"declared_compliant\":6,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Nortex Roofing Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Nortex Roofing Ltd.\",\"amount_raw\":\"$490,720\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Multi Branch Renovation Program (SOGR) capital budget\",\"decision_date\":null,\"decision_body\":\"Toronto Public Library Board\"}]}"
+    },
+    {
+      "document": "library-cooling",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "7a36f47c9affb67cbb645fd468cd687f1224847152e5da9674decb00a2d66ecf",
+      "text_sha256": "1fa43555053f3a93c78366dbfa77a4fea7b6ff5c247f8c1ae4796b4589404bee",
+      "request_sha256": "0a241598581707b945e67d0f8fe0a7a6fe2bf26583418c6eea801e6b481c31bf",
+      "response_sha256": "bc9d94193d53691a4cb242f1854aa4e19a277667b30afec714f105b7185b228a",
+      "response_id_sha256": "d5e30dee523b2df0ad8ba87a2e0089230c52bbab172336d1c6a9588e97717344",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3387,
+        "output_tokens": 1800,
+        "total_tokens": 5187,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1546
+        }
+      },
+      "charged_microdollars": 1239,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFT\",\"title\":\"Lillian H. Smith Branch – New Cooling Plant\",\"buyer\":\"Toronto Public Library Board\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Ambient Mechanical Ltd.\",\"amount_raw\":\"$1,026,696.03\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"“Ambient Mechanical Ltd. is the lowest bidder meeting all tender requirements”; “tender amount of $1,026,696.03”\"}],\"awards\":[{\"supplier_name\":\"Ambient Mechanical Ltd.\",\"amount_raw\":\"$1,129,365.63\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":\"$102,669.60\",\"value_confidential\":false}],\"funding_source\":\"Toronto Public Library’s approved 2019 and 2020 Multi-Branch Capital Renovation Program budget\",\"decision_date\":null,\"decision_body\":\"Toronto Public Library Board\"}]}"
+    },
+    {
+      "document": "police-wagons",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada",
+      "text_sha256": "7c9a9ad6c22db97a539b40179fb2c7ad373f1c1f34bc5f31fe347de9e4cd1b4f",
+      "request_sha256": "b843e452c99c886c6fb271fb4f6098aa48244ef2b68f9030af520281b48f7b9c",
+      "response_sha256": "4ba6e7ce38e4c3b2575b5fd27c7a431ba87899e75872a2336e8760f6b21cc8cb",
+      "response_id_sha256": "cd447920646482a81ddabc0e7bda136e779b3a8bf315184ca9b4ce3bb987d358",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3080,
+        "output_tokens": 754,
+        "total_tokens": 3834,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 535
+        }
+      },
+      "charged_microdollars": 685,
+      "text": "{\"contracts\":[{\"reference\":\"RFQ #1159509\",\"solicitation_type\":\"RFQ\",\"title\":\"Fabrication/installation of ten prisoner wagon compartments on chassis provided by the Toronto Police Service\",\"buyer\":\"Toronto Police Service\",\"posted_date\":null,\"closed_date\":\"2015-11-06\",\"documents_taken\":8,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Weldexperts\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Weldexperts\",\"amount_raw\":\"$582,515\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"2015-2024 vehicle replacement capital program\",\"decision_date\":\"2016-02-24\",\"decision_body\":\"Toronto Police Services Board\"}]}"
+    },
+    {
+      "document": "police-ratification",
+      "mode": "sync",
+      "repeat": 1,
+      "document_sha256": "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada",
+      "text_sha256": "9edf46dfe711bb99a679b8fd448451a9dc907df33d24e26c0f40fb82fc30489e",
+      "request_sha256": "8fcfa5b44cf3cb7dca0c92f94a88708b6e60025c3c43050df67ee0a21361d4c9",
+      "response_sha256": "a09a514047c1766d865bfd7ca13aa675c79c4f5c6273d128de5f0f9cc9eff68b",
+      "response_id_sha256": "2d0cca62166a0dbe1feda3f01a627ed939b8ca7a083be47eabc7bc99681d0753",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2901,
+        "output_tokens": 742,
+        "total_tokens": 3643,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 583
+        }
+      },
+      "charged_microdollars": 662,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"sole_source\",\"title\":\"Retention of KPMG LLP to provide assistance to the Task Force\",\"buyer\":\"Toronto Police Services Board\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"KPMG LLP\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":\"2016-02-23\",\"decision_body\":\"Toronto Police Services Board\"}]}"
+    },
+    {
+      "document": "held-award-summary",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "b3e858d985903a90c652c7a450023b7cbfe3e0f4fb266f2dd58b77c5afc02806",
+      "text_sha256": "9b2c32d5069e1471b87f4a82c86848c4605b775dd01fd2dcb0eabe2a50e491af",
+      "request_sha256": "7c3440a2fe82095b9647f3164a1045ced09a2e75423669ace772f427c3d97d01",
+      "response_sha256": "6bbf15645ab33c0924d1906b388897e1dd2b08653bbb4d17ba469f597552596b",
+      "response_id_sha256": "cbefc95be6222d3863fc3111f84e82821991a6641272866b11655cfd5ae7cd64",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3229,
+        "output_tokens": 685,
+        "total_tokens": 3914,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 370
+        }
+      },
+      "charged_microdollars": 666,
+      "text": "{\"contracts\":[{\"reference\":\"25ECS-MI-04AB\",\"solicitation_type\":\"RFT\",\"title\":\"Ashbridges Bay Treatment Plant Digester Gas Compressors, Dryers, and Chillers Installation\",\"buyer\":\"City of Toronto\",\"posted_date\":\"2026-01-14\",\"closed_date\":\"2026-03-30\",\"documents_taken\":null,\"declared_submissions\":2,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Pomerleau Inc.\",\"amount_raw\":\"$50,777,563.11\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"1. Pomerleau Inc.                                                                   $                                                              50,777,563.11\"},{\"supplier_name\":\"ASCO Construction (Toronto) Ltd.\",\"amount_raw\":\"$55,304,943.94\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"2. ASCO Construction (Toronto) Ltd.                                                 $                                                              55,304,943.94\"}],\"awards\":[{\"supplier_name\":\"Pomerleau Inc.\",\"amount_raw\":\"$55,637,201.55\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "held-committee",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "064fec5a1a1e313d383bca7ed116eae34c18308d0f1d6fb8d1e924f610830674",
+      "text_sha256": "86eab1368ff41785e7a441a9cef4773005fde52c33bf711b4ce26df9ca6b5951",
+      "request_sha256": "fbd41f5ee2016647c00384716a11b15a003fc6917846d6e15e62669ccf4d2727",
+      "response_sha256": "197e744807c7cd6b785a6585d30f15619026b411b5761dd20784de55e4efcac8",
+      "response_id_sha256": "6cb301ca39c300bfa2d7f6e2647305727b3a081c78c62a556a1c54ce5b7e8b01",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4690,
+        "output_tokens": 1646,
+        "total_tokens": 6336,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1250
+        }
+      },
+      "charged_microdollars": 1292,
+      "text": "{\"contracts\":[{\"reference\":\"Doc4929553192, Contract Number RFP-24ECS-BE-01PM\",\"solicitation_type\":\"RFP\",\"title\":\"Professional Consulting Services for the Bridge Program Management Assignment No. 3\",\"buyer\":\"City of Toronto, Engineering and Construction Services\",\"posted_date\":\"2025-01-10\",\"closed_date\":\"2025-02-28\",\"documents_taken\":null,\"declared_submissions\":5,\"declared_compliant\":3,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"EXP Services Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"non_compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Hatch Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Parsons Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"non_compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Stantec Consulting Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"\"},{\"supplier_name\":\"WSP Canada Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Stantec Consulting Ltd.\",\"amount_raw\":\"$20,427,325\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"2025-2034 Capital Budget and Plan for Transportation Services (CTP515-01-320, CTP515-01-321, CTP515-01-322)\",\"decision_date\":null,\"decision_body\":\"General Government Committee\"}]}"
+    },
+    {
+      "document": "held-waterfront-2017-04",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "766aef29fcf10179870b4f14abf1818b85e81e01be50cfbbcb22ec0d19dabcd2",
+      "text_sha256": "cc69cde6eb4c90d51ab0f68306d06f04a9e635a30d869891ee8045f5fb0974ed",
+      "request_sha256": "32ca0e32faebb69224dd27549dc3b9d1877306077fe477f8eae5d83e842beddd",
+      "response_sha256": "99b63826bb9af1983ca7587bdb5112dd750946eb5037cc08ef47c9e01f7c0197",
+      "response_id_sha256": "59f38f69c008a70642c81a93b84a0024253ca53d280c1831350094226bb269f9",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2712,
+        "output_tokens": 1458,
+        "total_tokens": 4170,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 595
+        }
+      },
+      "charged_microdollars": 1001,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Ice Refrigeration Equipment for The Bentway\",\"buyer\":\"Peter Kiewit Sons ULC on behalf of Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"CIMCO Refrigeration\",\"amount_raw\":\"$996,834\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Legal Services for Innovation Partnership for Quayside Sustainable Community Development\",\"buyer\":\"Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"McCarthy Tétrault LLP\",\"amount_raw\":\"$90,000\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null},{\"reference\":null,\"solicitation_type\":\"sole_source\",\"title\":\"Development of Integrated Water Resource Evaluation Tool (IWRET)\",\"buyer\":\"Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"Toronto and Region Conservation Authority\",\"amount_raw\":\"$74,550\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Cherry Street Lakefilling (formerly known as Essroc Quay Lakefilling) Design & Contract Administration Services\",\"buyer\":\"Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"CH2M HILL Canada Ltd\",\"amount_raw\":\"$1,193,946\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Palo Alto Firewall Subscription Services for Waterfront Toronto\",\"buyer\":\"Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"IntelliGo Networks Inc.\",\"amount_raw\":\"$86,476\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Operation and Maintenance of Sherbourne Common Pumping Station and UV Disinfection Facility\",\"buyer\":\"Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"SNC-Lavalin Operations & Maintenance Inc.\",\"amount_raw\":\"$365,352\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "award-summary",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "eeb0997f130b7f360481ee530c86ea0b0b46739460d1e4e82d4520eb933360c4",
+      "text_sha256": "2cb62f8b2b7f287698c5bede60cfda68d5271a29e752d13a4a156de62f32e431",
+      "request_sha256": "5800e5f6fc59978e697c12d71b2141b3943b32e4ee56647ab4689c5291587e76",
+      "response_sha256": "51770cab7dd2cbabfeb5b465d0f1abb4560d74ffc195a3fe6f5d0bd8f44abf03",
+      "response_id_sha256": "dda4f3ff023366692ebfa5e31b7d324e727547234dcfa991b0f6a1198833714a",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3101,
+        "output_tokens": 758,
+        "total_tokens": 3859,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 516
+        }
+      },
+      "charged_microdollars": 690,
+      "text": "{\"contracts\":[{\"reference\":\"n/a\",\"solicitation_type\":\"RFQ\",\"title\":\"For the Non-exclusive Supply and Delivery of Iron Salts for the City of Toronto’s Water Division\",\"buyer\":\"Toronto Water\",\"posted_date\":\"2025-10-21\",\"closed_date\":\"2025-11-14\",\"documents_taken\":null,\"declared_submissions\":1,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Kemira Water Solutions Canada Inc\",\"amount_raw\":\"$8,190,439.34\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"1. Kemira Water Solutions Canada Inc                                                $8,190,439.34\"}],\"awards\":[{\"supplier_name\":\"Kemira Water Solutions Canada Inc\",\"amount_raw\":\"$8,190,439.34\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "ep-bus-duct",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "fedcc9cbe1a6422b8fd1e23df2c25299aff925f3c91ea57896a5193a7bc8ea03",
+      "text_sha256": "766203113a8e808d11a48f46e03b4e0d335fc4c15faa4b30adb8c1f700f0b53b",
+      "request_sha256": "f317894b9a7ff3cd3bddd5caefb8bdfcfa6ecfbf82ecb90ed1c37e0a74aacc45",
+      "response_sha256": "57b2406ca70fd5a580be0f5ceb39f4467e24cdcc0333e4813d584c877dc94f42",
+      "response_id_sha256": "c0ba44ee978cac4eb3783fa5e5ac928fc2dfa4acde202d21f632aaef11a98a28",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4199,
+        "output_tokens": 1644,
+        "total_tokens": 5843,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1163
+        }
+      },
+      "charged_microdollars": 1242,
+      "text": "{\"contracts\":[{\"reference\":\"19-081-98116\",\"solicitation_type\":\"RFT\",\"title\":\"Food Building Electrical Bus Duct Replacement\",\"buyer\":\"The Board of Governors of Exhibition Place\",\"posted_date\":\"2019-08-02\",\"closed_date\":\"2019-08-26\",\"documents_taken\":null,\"declared_submissions\":5,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Sutherland-Schultz Ltd.\",\"amount_raw\":\"$418,854.47\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"Sutherland-Schultz Ltd. $418,854.47\"},{\"supplier_name\":\"Ontario Electrical Construction Co. Ltd.\",\"amount_raw\":\"$461,522.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Ontario Electrical Construction Co. Ltd. $461,522.00\"},{\"supplier_name\":\"Modern Niagara Toronto Inc.\",\"amount_raw\":\"$470,700.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Modern Niagara Toronto Inc. $470,700.00\"},{\"supplier_name\":\"Stevens & Black Electrical Contractors Ltd.\",\"amount_raw\":\"$518,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Stevens & Black Electrical Contractors Ltd. $518,000.00\"},{\"supplier_name\":\"Rogol Electric Company Limited\",\"amount_raw\":\"$546,350.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Rogol Electric Company Limited $546,350.00\"}],\"awards\":[{\"supplier_name\":\"Sutherland-Schultz Ltd.\",\"amount_raw\":\"$403,854.47\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":\"$10,000.00\",\"value_confidential\":false}],\"funding_source\":\"Exhibition Place Capital Works Program 2019; sub-account #081-98116 – Food Building Bus Duct Replacement\",\"decision_date\":\"2019-09-05\",\"decision_body\":\"Board of Governors of Exhibition Place\"}]}"
+    },
+    {
+      "document": "ep-negative",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "32bcb544ac0bc3c518fd7fa61be158edce67caf9d2ea78ff9a87768c9d066530",
+      "text_sha256": "28efa93da8deec87939c0c214fbad3c35b04ba78a3a12f75c94186fbe248053a",
+      "request_sha256": "0a5098291f6f2f2a402bab3d794617064af0c150a89276c91e2a8731e9935f45",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "2048aa61ed6dbe452723c95da369f6fa3a886f99087c87bdc3f1cb645bbff4c4",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4547,
+        "output_tokens": 84,
+        "total_tokens": 4631,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 68
+        }
+      },
+      "charged_microdollars": 497,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "zoo-fence",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6",
+      "text_sha256": "ec85b8f4fadc6db957f8abafcd0ceab21995426e71561bf1b51fbb501caf8275",
+      "request_sha256": "db0834f16c4b766a38d1a8d257220da10619be61b18cdbcf512f20ff5cf0a30e",
+      "response_sha256": "a9278c299e40ab964eb43d6d56c157baaa8a735dac2e592276a11fcb49aac74c",
+      "response_id_sha256": "6a0b246289bc70426e013dca488bde87fadc32cf2f73996adb74b9a966b395a7",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3266,
+        "output_tokens": 707,
+        "total_tokens": 3973,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 490
+        }
+      },
+      "charged_microdollars": 681,
+      "text": "{\"contracts\":[{\"reference\":\"RFT-42\",\"solicitation_type\":\"RFT\",\"title\":\"Construction of the Perimeter Fence Project\",\"buyer\":\"Toronto Zoo\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Imperial Fence, Inc.\",\"amount_raw\":null,\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Imperial Fence, Inc.\",\"amount_raw\":\"$1,639,615.00\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Grounds & Visitor Improvements Project of the approved 2025-2034 capital budget\",\"decision_date\":null,\"decision_body\":\"Board of Management of the Toronto Zoo\"}]}"
+    },
+    {
+      "document": "committee",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "e56c21abb982e175e606cdf7bb3086e6cd31d02d66192a412987a6d63f526afb",
+      "text_sha256": "7b34ff0264c0a26a250f95c1495b7425f0234f66aa7498ba501d90593ff1db89",
+      "request_sha256": "c3bbec909f83019ac96d8d7d7fd6c22f377d3cf53404d4022580d5bbda0f0886",
+      "response_sha256": "536e2e920a5e2c53021c9a9702c294909f1634fbc315f80ffdcbb7010b591311",
+      "response_id_sha256": "c56fb19b1d4ddfeff4dbb01b16623cbe09c9fc0071a45f900765aaf38cbe5a70",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 6576,
+        "output_tokens": 3637,
+        "total_tokens": 10213,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 3311
+        }
+      },
+      "charged_microdollars": 2477,
+      "text": "{\"contracts\":[{\"reference\":\"Doc4553928310\",\"solicitation_type\":\"RFQ\",\"title\":\"Curbside Collection Services in District 2\",\"buyer\":\"City of Toronto, Solid Waste Management Services\",\"posted_date\":\"2024-05-03\",\"closed_date\":\"2024-06-07\",\"documents_taken\":null,\"declared_submissions\":2,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"GFL Environmental Inc.\",\"amount_raw\":\"$36,182,930.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"GFL Environmental Inc.* $36,182,930.00*\"},{\"supplier_name\":\"Halton Recycling Ltd.\",\"amount_raw\":\"$37,247,071.64\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":2,\"amount_evidence\":\"Halton Recycling Ltd. $37,247,071.64\"}],\"awards\":[{\"supplier_name\":\"GFL Environmental Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":\"$1.0 million per year\",\"value_confidential\":false}],\"funding_source\":\"2026 Recommended Operating Budget for Solid Waste Management Services, cost centre SW1020, cost elements 4390, 4391, 4392, 4393, 4394 and 4424\",\"decision_date\":null,\"decision_body\":\"City Council\"}]}"
+    },
+    {
+      "document": "trca-D01",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "4615e3e4ed1c5d6b6c3ff9868da5266e6147273f742532fc0c67be24228741bb",
+      "text_sha256": "2565a2d8ed65ebbbb95ab9986302bd50373d704f110c6b67d873c57fedae0236",
+      "request_sha256": "7293598197bff5a6ecd6ccef22f18f0c55dc2ebd1ef114984dd2727ba09a61e1",
+      "response_sha256": "c87654ea859084631e27d742303bfe95f48027ecd566c42831be25d54af30940",
+      "response_id_sha256": "84e846bc7ba8f8f3b1474bc5d453e8637acbe3b0ec7db4891d5ff050c0752e48",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3938,
+        "output_tokens": 2983,
+        "total_tokens": 6921,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 2549
+        }
+      },
+      "charged_microdollars": 1886,
+      "text": "{\"contracts\":[{\"reference\":\"RFT No. 10040951\",\"solicitation_type\":\"RFT\",\"title\":\"Channel Works in Yellow Creek near Heath Street Project\",\"buyer\":\"Toronto and Region Conservation Authority (TRCA)\",\"posted_date\":\"2024-11-22\",\"closed_date\":\"2024-12-20\",\"documents_taken\":17,\"declared_submissions\":3,\"declared_compliant\":null,\"stage\":\"prequalification_then_tender\",\"prequalified\":[\"Buildscapes Construction Ltd.\",\"Pine Valley Corporation\",\"Shoreline Restoration Ltd.\"],\"invited_to_tender\":[\"2220742 Ontario Ltd o/a Bronte Construction\",\"560789 Ontario Limited o/a R&M Construction\",\"Dynex Construction Inc.\"],\"bids\":[{\"supplier_name\":\"Dynex Construction Inc.\",\"amount_raw\":\"$2,947,485.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"Dynex Construction Inc. $2,947,485.00\"},{\"supplier_name\":\"560789 Ontario Limited o/a R&M Construction\",\"amount_raw\":\"$3,611,536.80\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"560789 Ontario Limited o/a R&M Construction $3,611,536.80\"},{\"supplier_name\":\"2220742 Ontario Limited o/a Bronte Construction\",\"amount_raw\":\"$4,417,565.60\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"2220742 Ontario Limited o/a Bronte Construction $4,417,565.60\"}],\"awards\":[{\"supplier_name\":\"Dynex Construction Inc.\",\"amount_raw\":\"$2,947,485.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$294,748.50\",\"value_confidential\":false}],\"funding_source\":\"2025 City of Toronto capital budget for Valley Erosion Hazards Projects\",\"decision_date\":\"2025-02-07\",\"decision_body\":\"Board of Directors\"}]}"
+    },
+    {
+      "document": "trca-D02",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "260e2bf00459cd8da33eace914dd3b892b7b9399c030856b3540d90eb416bf5e",
+      "text_sha256": "b3f1e8901ca51e23a838d30e02aa84d60dcb02a92fda559c79645b944ca1c0b9",
+      "request_sha256": "39b5085e342ac4aa23cc3d1f31d40fbc8d70909a088cc053d9ac1ad515dc2859",
+      "response_sha256": "450ceaadfc9917304f23a3276f23d2216c778474541cbf7681d6682c6ae498cd",
+      "response_id_sha256": "229b72fd304006367831c63cae271bde7eeb9eb992bc347d2cdbf232076d1f92",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4391,
+        "output_tokens": 2617,
+        "total_tokens": 7008,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1774
+        }
+      },
+      "charged_microdollars": 1748,
+      "text": "{\"contracts\":[{\"reference\":\"RFQ No. 10009905\",\"solicitation_type\":\"RFQ\",\"title\":\"Supply and Delivery of Approximately 8500 Tonnes of 2 – 5 Tonne Stackable Armourstone to the Lakeview Waterfront Connection Project\",\"buyer\":\"Toronto and Region Conservation Authority (TRCA)\",\"posted_date\":\"2019-01-07\",\"closed_date\":\"2019-01-18\",\"documents_taken\":9,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"CDR Young’s Aggregates Inc.\",\"amount_raw\":\"$527,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"CDR Young’s Aggregates Inc. $527,000.00\"},{\"supplier_name\":\"Atlantis Marine Construction\",\"amount_raw\":\"$590,750.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":2,\"amount_evidence\":\"Atlantis Marine Construction $590,750.00\"},{\"supplier_name\":\"Glenn Windrem Trucking\",\"amount_raw\":\"$592,875.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":3,\"amount_evidence\":\"Glenn Windrem Trucking $592,875.00\"},{\"supplier_name\":\"TACC Construction\",\"amount_raw\":\"$646,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":4,\"amount_evidence\":\"TACC Construction $646,000.00\"}],\"awards\":[{\"supplier_name\":\"CDR Young’s Aggregates Inc.\",\"amount_raw\":\"$ 527,000.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$52,700.00\",\"value_confidential\":false}],\"funding_source\":\"Region of Peel capital budget, Account, 252-52.\",\"decision_date\":\"2019-04-05\",\"decision_body\":\"Executive Committee\"},{\"reference\":\"RFQ No. 10009906\",\"solicitation_type\":\"RFQ\",\"title\":\"Supply and Delivery of Approximately 8000 Tonnes of 3 – 5 Tonne Non-Stackable Armourstone to the Lakeview Waterfront Connection Project\",\"buyer\":\"Toronto and Region Conservation Authority (TRCA)\",\"posted_date\":\"2019-01-07\",\"closed_date\":\"2019-01-18\",\"documents_taken\":9,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Glenn Windrem Trucking\",\"amount_raw\":\"$470,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"Glenn Windrem Trucking $470,000.00\"},{\"supplier_name\":\"CDR Young’s Aggregates Inc.\",\"amount_raw\":\"$512,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":2,\"amount_evidence\":\"CDR Young’s Aggregates Inc. $512,000.00\"},{\"supplier_name\":\"Atlantis Marine Construction\",\"amount_raw\":\"$532,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":3,\"amount_evidence\":\"Atlantis Marine Construction $532,000.00\"},{\"supplier_name\":\"TACC Construction\",\"amount_raw\":\"$608,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":4,\"amount_evidence\":\"TACC Construction $608,000.00\"}],\"awards\":[{\"supplier_name\":\"Glenn Windrem Trucking\",\"amount_raw\":\"$470,000.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$47,000\",\"value_confidential\":false}],\"funding_source\":\"Region of Peel capital budget, Account, 252-52.\",\"decision_date\":\"2019-04-05\",\"decision_body\":\"Executive Committee\"}]}"
+    },
+    {
+      "document": "trca-D04",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "077c734b724f5f39367f52ce8b02b4c467a98fefc06e466262f8bfd1749e9d07",
+      "text_sha256": "efa0773014bd88d122dcfff32fb7548152864ab781e5d9ccee03d934de5a1142",
+      "request_sha256": "f6e6f7af9ac91b8ee1e067077a893c48fbb5e60fdaa4a9c960988f55485bec10",
+      "response_sha256": "430a38e3b6f824ce948c9a586a93a1556005506f74d58bd369653c70d9f69c0a",
+      "response_id_sha256": "ef13330c64876b36eb22991826e67b1dbfc899c2785a303bff0df5788d37ca98",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 7202,
+        "output_tokens": 7435,
+        "total_tokens": 14637,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 5342
+        }
+      },
+      "charged_microdollars": 4438,
+      "text": "{\n  \"contracts\": [\n    {\n      \"reference\": \"RFP# 2104-09-3006\",\n      \"solicitation_type\": \"RFP\",\n      \"title\": \"Integrated Telecommunications Infrastructure, including telephony and connectivity services; extension of the City of Toronto Master Agreement\",\n      \"buyer\": \"Toronto and Region Conservation Authority (TRCA)\",\n      \"posted_date\": \"2009-01-28\",\n      \"closed_date\": \"2009-04-22\",\n      \"documents_taken\": 29,\n      \"declared_submissions\": 8,\n      \"declared_compliant\": 7,\n      \"stage\": \"single_stage\",\n      \"prequalified\": [],\n      \"invited_to_tender\": [],\n      \"bids\": [\n        {\n          \"supplier_name\": \"Aastra Telecom Inc\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Alcatel-Lucent Canada Inc\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Bell Canada\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": 1,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Cogeco\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"FlexITy Solutions Inc\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"MTS Allstream Inc\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Quartet Services Inc\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Rogers Communications Inc\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        }\n      ],\n      \"awards\": [\n        {\n          \"supplier_name\": \"Bell Canada\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        }\n      ],\n      \"funding_source\": \"IT Infrastructure and various Business Unit Operating accounts for the respective budget years\",\n      \"decision_date\": null,\n      \"decision_body\": \"Board of Directors\"\n    },\n    {\n      \"reference\": \"RFP No. 10032967\",\n      \"solicitation_type\": \"RFP\",\n      \"title\": \"Vendor of Record arrangement for on-call electrical and mechanical contractor services at various facilities\",\n      \"buyer\": \"Toronto and Region Conservation Authority (TRCA)\",\n      \"posted_date\": \"2020-06-03\",\n      \"closed_date\": \"2020-06-17\",\n      \"documents_taken\": 36,\n      \"declared_submissions\": 15,\n      \"declared_compliant\": null,\n      \"stage\": \"single_stage\",\n      \"prequalified\": [],\n      \"invited_to_tender\": [],\n      \"bids\": [\n        {\n          \"supplier_name\": \"R.A Graham Electrical Contractors\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Electric Group Ltd.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Beckett Electrical Inc.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Bolton Electric Company Inc\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"compliant\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Everbrite Industries\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"disqualified\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"RPM Industrial Inc\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"compliant\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Ainsworth\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"compliant\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Black Creek Mechanical Ltd.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"compliant\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Ainsworth Inc.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"disqualified\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Black Creek Mechanical Ltd.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"compliant\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Nortek Mechanical Services\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Ocean Mechanical Ltd.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"compliant\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Pipe-All Plumbing and Heating Ltd.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Nor-Line Mechanical Ltd\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"MSB Mechanical Ltd.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"compliant\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Litek Mechnical Services Inc.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"not_stated\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        },\n        {\n          \"supplier_name\": \"Glen The Plumber\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"status\": \"compliant\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        }\n      ],\n      \"awards\": [\n        {\n          \"supplier_name\": \"RPM Industrial Inc.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        },\n        {\n          \"supplier_name\": \"Bolton Electric Company Inc.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        },\n        {\n          \"supplier_name\": \"Ainsworth\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        },\n        {\n          \"supplier_name\": \"Black Creek Mechanical Ltd.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        },\n        {\n          \"supplier_name\": \"Black Creek Mechanical Ltd\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        },\n        {\n          \"supplier_name\": \"Ocean Mechanical Ltd.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        },\n        {\n          \"supplier_name\": \"MSB Mechanical Ltd.\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        },\n        {\n          \"supplier_name\": \"Glen the Plumber\",\n          \"amount_raw\": null,\n          \"amount_basis\": null,\n          \"contingency_raw\": null,\n          \"value_confidential\": false\n        }\n      ],\n      \"funding_source\": \"Various divisional operating accounts\",\n      \"decision_date\": null,\n      \"decision_body\": \"Board of Directors\"\n    }\n  ]\n}"
+    },
+    {
+      "document": "held-ep-status",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "ba11015e4751cae699611e3137879646550f5a65e988a30dce37be3949b81086",
+      "text_sha256": "74ae4c188d8d892aea93e55fd146326dc717b99dd0acb78d641f9ff93dcbc584",
+      "request_sha256": "7cb0ff4983aee335015a00a90eed9b0273da5b635bae4fad9d314859788010f4",
+      "response_sha256": "4dfa48b176c775dbd6456162d6316f7bb1fbada183858bf604b9f499d35bea77",
+      "response_id_sha256": "c446ffa3858f04206cb2193a41e73ad7554928e27c7d2d9a14878a0f500108c8",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3794,
+        "output_tokens": 777,
+        "total_tokens": 4571,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 638
+        }
+      },
+      "charged_microdollars": 768,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFP\",\"title\":\"Design-Build Contractor for the F.G. Gardiner Expressway Rehabilitation Project, Dufferin Street to Strachan Avenue (Section 2)\",\"buyer\":\"City of Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"prequalification_then_tender\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "ttc-washer-fluid",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "92f9313a3f87fcac6e1069db0928d4d5f39d41884fbe8f06c296a7ebe1091412",
+      "text_sha256": "7555fe5f5e35c2389870f94bbe43ed755fc9cec9ef598891b3dd215eeff0ee88",
+      "request_sha256": "72f5efe431e0c72dca6ac6a48b13b51a692e8ae712db46dab49de54cb51a4613",
+      "response_sha256": "5eadbbad287f3ba94b638ca0c8aca234a6d127883c57d81b1e883373ff5daff0",
+      "response_id_sha256": "538b76e12b83427880be5e698942e8f3d2453e8ea198f8b737de598e4b92b352",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4615,
+        "output_tokens": 4486,
+        "total_tokens": 9101,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 4030
+        }
+      },
+      "charged_microdollars": 2705,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Bulk supply of antifreeze and windshield washer fluid\",\"buyer\":\"Toronto Transit Commission (TTC)\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"Ultra Clear\",\"amount_raw\":\"$1,433,000\",\"amount_basis\":\"including_HST\",\"contingency_raw\":\"approximate 10% contingency\",\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":\"TTC staff\"},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Supply of methyl alcohol (windshield washer fluid) and ethylene glycol (antifreeze)\",\"buyer\":\"Toronto Transit Commission (TTC)\",\"posted_date\":\"2024-11-01\",\"closed_date\":\"2024-12-09\",\"documents_taken\":15,\"declared_submissions\":3,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Ultra Clear\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Safety-Kleen Canada Inc.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Univar Solutions Canada\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"non_compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Ultra Clear Engine Fluids Inc.\",\"amount_raw\":\"$2,657,000\",\"amount_basis\":\"including_HST\",\"contingency_raw\":\"approximate 10% contingency\",\"value_confidential\":false}],\"funding_source\":\"TTC 2025 Operating Budget — Non-Labour funding of $17,985,300 for vehicle servicing\",\"decision_date\":null,\"decision_body\":\"TTC Board\"}]}"
+    },
+    {
+      "document": "ttc-pilot-update",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "72fb0ec4ed21fbe6235f7129a28aaa88a4dd17194fb1a0fb80ea64a870e4caa5",
+      "text_sha256": "7f89b96ad501231dad8fa07859c80251ec344c1253ee7339afc818129fbc23bf",
+      "request_sha256": "a719bf9bcfb08558cb9e8d309d8f50cb7dc2df83a5b9c2659ed6ef6170f9d4d1",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "aca492c4843d606445cfcb3486563c772f98f9c04294bb5bb3179c0d011cddb8",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2676,
+        "output_tokens": 36,
+        "total_tokens": 2712,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 20
+        }
+      },
+      "charged_microdollars": 286,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "tpa-sprinklers",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "fe26dccd9a942f1e61ae895a5a94f3d1e2fce5d1e95413af3d9a90bc78f17c20",
+      "text_sha256": "f1e69c8c9a926f47a17642dffa07eeb421ae360da9d4b27a7f1c8e62ea998525",
+      "request_sha256": "8a254c7e2b8dc80f355d15c0c77c3eb4e511b3799e4f0118110ddc5241fa1182",
+      "response_sha256": "78525977c94bc140827d861f264237d7cbe463fbf4191bff11806f4fb0a9204e",
+      "response_id_sha256": "b74e1a7592d4ea1121975b83dbc34a7e92b9b1e5f92d774268891efe91ec8a94",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3618,
+        "output_tokens": 1499,
+        "total_tokens": 5117,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 989
+        }
+      },
+      "charged_microdollars": 1112,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFT\",\"title\":\"Fire Alarm and Sprinkler System Upgrades for Carparks 42 and 111 (91 Via Italia and 74 Clinton Street)\",\"buyer\":\"Toronto Parking Authority\",\"posted_date\":null,\"closed_date\":\"2018-05-17\",\"documents_taken\":null,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"prequalification_then_tender\",\"prequalified\":[],\"invited_to_tender\":[\"General Sprinklers Inc.\",\"Classic Fire Protection Inc.\",\"Paul and Douglas Automatic Sprinklers Ltd.\",\"Superior Sprinkler Co. Ltd.\",\"Forest City Fire Protection\"],\"bids\":[{\"supplier_name\":\"General Sprinklers Inc.\",\"amount_raw\":\"$599,000.00\",\"amount_basis\":\"net_of_taxes\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"General Sprinklers Inc.                        $599,000.00\"},{\"supplier_name\":\"Classic Fire Protection Inc.\",\"amount_raw\":\"$620,000.00\",\"amount_basis\":\"net_of_taxes\",\"status\":\"not_stated\",\"rank\":2,\"amount_evidence\":\"Classic Fire Protection Inc.                   $620,000.00\"},{\"supplier_name\":\"Paul and Douglas Automatic Sprinklers Ltd.\",\"amount_raw\":\"$649,000.00\",\"amount_basis\":\"net_of_taxes\",\"status\":\"not_stated\",\"rank\":3,\"amount_evidence\":\"Paul and Douglas Automatic Sprinklers Ltd.     $649,000.00\"},{\"supplier_name\":\"Superior Sprinkler Co. Ltd.\",\"amount_raw\":\"$659,000.00\",\"amount_basis\":\"net_of_taxes\",\"status\":\"not_stated\",\"rank\":4,\"amount_evidence\":\"Superior Sprinkler Co. Ltd.                    $659,000.00\"},{\"supplier_name\":\"Forest City Fire Protection\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"no_bid\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"General Sprinklers Inc.\",\"amount_raw\":\"$625,000.00\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":\"$26,000.00\",\"value_confidential\":false}],\"funding_source\":\"Approved Toronto Parking Authority 2018 Capital Budget, allocated under Captor Nos. CPK328-01 and CPK332-01.\",\"decision_date\":null,\"decision_body\":\"Board of Directors\"}]}"
+    },
+    {
+      "document": "tpa-pending-report",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "4db3fb29a8cd0b0f5cc623dc50f69c9150b40760437b0eca414bff30c0f49e91",
+      "text_sha256": "49f6f58442f297314016fb52719e610577bec7197c474e54d89f17a02dbbc286",
+      "request_sha256": "072a392cd1154688d8faaad8d82ffef94444ea33bda2fa6d1a3c0fb91d18cd86",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "03e4856e2310bc47a6b56082d6655388b72e06803fec666d8c8a12ff7f54bb42",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2969,
+        "output_tokens": 226,
+        "total_tokens": 3195,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 210
+        }
+      },
+      "charged_microdollars": 410,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "housing-uniforms",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "f6b704e8896da3d27982c64cee5dd8ead742ce75fb390fdf0fcd10b64dd98b7d",
+      "text_sha256": "2675b1f1427bfdbb715a81323d800e8f2edf7f55b4e25330c23d470309523e70",
+      "request_sha256": "456257f12878a300fe319a4fb5e66afa6a7dab3df17e58431e121e54c23a4d30",
+      "response_sha256": "f4d9557b0ea92d67c3d034bd98d9d00de0e4831d9dbb5728e4dd9fc65d3f1278",
+      "response_id_sha256": "433d5b452594fd4dfb4e9ba223f12624c936276fcf8d4a0d1ab062fa6b3af7ed",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3760,
+        "output_tokens": 1305,
+        "total_tokens": 5065,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1096
+        }
+      },
+      "charged_microdollars": 1029,
+      "text": "{\"contracts\":[{\"reference\":\"RFP 20118\",\"solicitation_type\":\"RFP\",\"title\":\"Uniforms and Apparel\",\"buyer\":\"TCHC\",\"posted_date\":\"2020-11-25\",\"closed_date\":\"2021-01-11\",\"documents_taken\":null,\"declared_submissions\":10,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"More Uniforms Inc.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"More Uniforms Inc.\",\"amount_raw\":\"$1,100,000.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Operating Budget for uniforms\",\"decision_date\":\"2021-03-22\",\"decision_body\":\"Procurement Award Committee\"}]}"
+    },
+    {
+      "document": "housing-shuter",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "769a9831e4c01c6e13023d270d7ba75262bc7d034f844713ea3cc69f9b87bd56",
+      "text_sha256": "3f1fd6fff408f05e37f5e6c3836d6312db10018b97af37764b3f6d8496df3667",
+      "request_sha256": "d18029d764646d6f924a388891fd42c744182e628572c5f632df79a74b73c1a2",
+      "response_sha256": "1eee89ebe81315eecfae004f7bd926c853b6e7307f46ab24eb738a658f884ef8",
+      "response_id_sha256": "758d59e8341307a9977e7d0fe77eae7b33f76ebbd08cf0059fe32a3571172b67",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3777,
+        "output_tokens": 1899,
+        "total_tokens": 5676,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1636
+        }
+      },
+      "charged_microdollars": 1328,
+      "text": "{\"contracts\":[{\"reference\":\"RFP 25306\",\"solicitation_type\":\"RFP\",\"title\":\"Plumbing and sanitary retrofit at 285 Shuter Street (Moss Park, Dev. 233)\",\"buyer\":\"Toronto Community Housing Corporation (TCHC)\",\"posted_date\":\"2026-01-05\",\"closed_date\":\"2026-02-13\",\"documents_taken\":null,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Martinway Contracting Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Martinway Contracting Ltd.\",\"amount_raw\":\"$5,136,962.75\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"TCHC’s 2026-2035 Capital Budget and Plan for State of Good Repair (SOGR), RC16 – Plumbing\",\"decision_date\":\"2026-05-25\",\"decision_body\":\"Building Investment, Finance and Audit Committee\"}]}"
+    },
+    {
+      "document": "housing-site-photos",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "a144f9267155a6edd77b21ac0aca0ff7125e636a2e488e2c00e983877535bef7",
+      "text_sha256": "9fcf540cd645fe67ca687e52701c6bd18f97ac92591e5095d96e005f5326b3ea",
+      "request_sha256": "d7acd57bb8169f1881759428262aa8c70661f1f2697903674a71c06988359ddd",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "39aac24bcfb5691990a51f19a8f392356c378c8c351bde83a319f4b49f8022e6",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2733,
+        "output_tokens": 226,
+        "total_tokens": 2959,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 210
+        }
+      },
+      "charged_microdollars": 387,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "library-locke",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "75b59763ba5f061f68d64e2b6393dcfd5e0e39c0b4fd8401beb05f66266c8394",
+      "text_sha256": "2d2110e0c524b87304112161f077672cf0d30eecc7cca492d82fabe5e87ce659",
+      "request_sha256": "ec48e835e399a656a254706492219b9863f2722f5304fe1545dceb645637d860",
+      "response_sha256": "f95b5e5a026787303eb3e2e2d6c077b7f0de761cae69b32a9ae535d224aef112",
+      "response_id_sha256": "2f2e70b4b86e292cdd5d124653b0d004aaa3af255091d2af282ff8fe8868a1f5",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3335,
+        "output_tokens": 596,
+        "total_tokens": 3931,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 380
+        }
+      },
+      "charged_microdollars": 632,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFT\",\"title\":\"Locke Branch Roof Replacement – materials and labour to provide a new roofing system\",\"buyer\":\"Toronto Public Library\",\"posted_date\":\"2022-03-11\",\"closed_date\":\"2022-04-08\",\"documents_taken\":null,\"declared_submissions\":6,\"declared_compliant\":6,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Nortex Roofing Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Nortex Roofing Ltd.\",\"amount_raw\":\"$490,720\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Multi Branch Renovation Program (SOGR) capital budget\",\"decision_date\":null,\"decision_body\":\"Toronto Public Library Board\"}]}"
+    },
+    {
+      "document": "library-cooling",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "7a36f47c9affb67cbb645fd468cd687f1224847152e5da9674decb00a2d66ecf",
+      "text_sha256": "1fa43555053f3a93c78366dbfa77a4fea7b6ff5c247f8c1ae4796b4589404bee",
+      "request_sha256": "0a241598581707b945e67d0f8fe0a7a6fe2bf26583418c6eea801e6b481c31bf",
+      "response_sha256": "75723913a06f8c69c55ce300cd51ce10d66a99392a9d3747b0cb69188350f28d",
+      "response_id_sha256": "43e1bb3adb32bbb2942879a2a199aeae40730ee75f433c0a5ca363637cec442e",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3387,
+        "output_tokens": 1786,
+        "total_tokens": 5173,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1502
+        }
+      },
+      "charged_microdollars": 1232,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFT\",\"title\":\"Lillian H. Smith Branch – New Cooling Plant\",\"buyer\":\"Toronto Public Library\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Ambient Mechanical Ltd.\",\"amount_raw\":\"$1,026,696.03\",\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"“Ambient Mechanical Ltd. is the lowest bidder meeting all tender requirements”; “The contract award in the amount of $1,129,365.63, is made up of the tender amount of $1,026,696.03 plus a contingency of $102,669.60 (excluding HST).”\"}],\"awards\":[{\"supplier_name\":\"Ambient Mechanical Ltd.\",\"amount_raw\":\"$1,129,365.63\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$102,669.60\",\"value_confidential\":false}],\"funding_source\":\"Toronto Public Library’s approved 2019 and 2020 Multi-Branch Capital Renovation Program budget\",\"decision_date\":null,\"decision_body\":\"Toronto Public Library Board\"}]}"
+    },
+    {
+      "document": "police-wagons",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada",
+      "text_sha256": "7c9a9ad6c22db97a539b40179fb2c7ad373f1c1f34bc5f31fe347de9e4cd1b4f",
+      "request_sha256": "b843e452c99c886c6fb271fb4f6098aa48244ef2b68f9030af520281b48f7b9c",
+      "response_sha256": "6b43046623eb45afb3eb06f48b224223de43504b564fe1b6470b36855077b438",
+      "response_id_sha256": "b9cbb13ec746ba700514503232df48b6310191110416cf9438873a2a8ea49f36",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3080,
+        "output_tokens": 824,
+        "total_tokens": 3904,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 603
+        }
+      },
+      "charged_microdollars": 720,
+      "text": "{\"contracts\":[{\"reference\":\"RFQ #1159509\",\"solicitation_type\":\"RFQ\",\"title\":\"Fabrication/installation of ten prisoner wagon compartments, chassis provided by Toronto Police Service\",\"buyer\":\"Toronto Police Service\",\"posted_date\":null,\"closed_date\":\"2015-11-06\",\"documents_taken\":8,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Weldexperts\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Weldexperts\",\"amount_raw\":\"$582,515\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Service’s 2015-2024 vehicle replacement capital program\",\"decision_date\":\"2016-02-24\",\"decision_body\":\"Toronto Police Services Board\"}]}"
+    },
+    {
+      "document": "police-ratification",
+      "mode": "sync",
+      "repeat": 2,
+      "document_sha256": "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada",
+      "text_sha256": "9edf46dfe711bb99a679b8fd448451a9dc907df33d24e26c0f40fb82fc30489e",
+      "request_sha256": "8fcfa5b44cf3cb7dca0c92f94a88708b6e60025c3c43050df67ee0a21361d4c9",
+      "response_sha256": "81236ac4919dee62bcc7de47d617fe7c745963e79402b8c21b7049827c5cdedf",
+      "response_id_sha256": "6c9b5726a25d293919df3f04bfdaa8553d5283562b7b21a8976cfd8bbb7802f6",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2901,
+        "output_tokens": 487,
+        "total_tokens": 3388,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 324
+        }
+      },
+      "charged_microdollars": 534,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"sole_source\",\"title\":\"Single-Source Purchase of Service – KPMG LLP: assistance to the Task Force\",\"buyer\":\"Toronto Police Services Board\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"KPMG LLP\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":\"2016-02-24\",\"decision_body\":\"Toronto Police Services Board\"}]}"
+    },
+    {
+      "document": "held-award-summary",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "b3e858d985903a90c652c7a450023b7cbfe3e0f4fb266f2dd58b77c5afc02806",
+      "text_sha256": "9b2c32d5069e1471b87f4a82c86848c4605b775dd01fd2dcb0eabe2a50e491af",
+      "request_sha256": "7c3440a2fe82095b9647f3164a1045ced09a2e75423669ace772f427c3d97d01",
+      "response_sha256": "6bbf15645ab33c0924d1906b388897e1dd2b08653bbb4d17ba469f597552596b",
+      "response_id_sha256": "4b8d6dc3ff18a711431cb337fe32e02fc8d38e5735f8215106af6ffda95182ae",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3229,
+        "output_tokens": 659,
+        "total_tokens": 3888,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 344
+        }
+      },
+      "charged_microdollars": 327,
+      "text": "{\"contracts\":[{\"reference\":\"25ECS-MI-04AB\",\"solicitation_type\":\"RFT\",\"title\":\"Ashbridges Bay Treatment Plant Digester Gas Compressors, Dryers, and Chillers Installation\",\"buyer\":\"City of Toronto\",\"posted_date\":\"2026-01-14\",\"closed_date\":\"2026-03-30\",\"documents_taken\":null,\"declared_submissions\":2,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Pomerleau Inc.\",\"amount_raw\":\"$50,777,563.11\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"1. Pomerleau Inc.                                                                   $                                                              50,777,563.11\"},{\"supplier_name\":\"ASCO Construction (Toronto) Ltd.\",\"amount_raw\":\"$55,304,943.94\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"2. ASCO Construction (Toronto) Ltd.                                                 $                                                              55,304,943.94\"}],\"awards\":[{\"supplier_name\":\"Pomerleau Inc.\",\"amount_raw\":\"$55,637,201.55\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "held-committee",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "064fec5a1a1e313d383bca7ed116eae34c18308d0f1d6fb8d1e924f610830674",
+      "text_sha256": "86eab1368ff41785e7a441a9cef4773005fde52c33bf711b4ce26df9ca6b5951",
+      "request_sha256": "fbd41f5ee2016647c00384716a11b15a003fc6917846d6e15e62669ccf4d2727",
+      "response_sha256": "7f23e5a4ea2f0273879f00ee5f91579001f2fbe672257bf1523539dce74fc617",
+      "response_id_sha256": "288b38b13103e6d9c61d3307e85270dcc406889d2098ddd99b545968edfc0753",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4690,
+        "output_tokens": 885,
+        "total_tokens": 5575,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 516
+        }
+      },
+      "charged_microdollars": 456,
+      "text": "{\"contracts\":[{\"reference\":\"Doc4929553192; RFP-24ECS-BE-01PM\",\"solicitation_type\":\"RFP\",\"title\":\"Professional Consulting Services for the Bridge Program Management Assignment No. 3\",\"buyer\":\"City of Toronto, Engineering and Construction Services\",\"posted_date\":\"2025-01-10\",\"closed_date\":\"2025-02-28\",\"documents_taken\":null,\"declared_submissions\":5,\"declared_compliant\":3,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"EXP Services Inc.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"non_compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Hatch Ltd.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Parsons Inc.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"non_compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Stantec Consulting Ltd.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"WSP Canada Inc.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Stantec Consulting Ltd.\",\"amount_raw\":\"$20,427,325\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"2025-2034 Capital Budget and Plan for Transportation Services\",\"decision_date\":null,\"decision_body\":\"General Government Committee\"}]}"
+    },
+    {
+      "document": "held-waterfront-2017-04",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "766aef29fcf10179870b4f14abf1818b85e81e01be50cfbbcb22ec0d19dabcd2",
+      "text_sha256": "cc69cde6eb4c90d51ab0f68306d06f04a9e635a30d869891ee8045f5fb0974ed",
+      "request_sha256": "32ca0e32faebb69224dd27549dc3b9d1877306077fe477f8eae5d83e842beddd",
+      "response_sha256": "99b63826bb9af1983ca7587bdb5112dd750946eb5037cc08ef47c9e01f7c0197",
+      "response_id_sha256": "98e53188064345557b36b50d3e8fba93970196763bd838d459328e18c7c84302",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2712,
+        "output_tokens": 1456,
+        "total_tokens": 4168,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 593
+        }
+      },
+      "charged_microdollars": 500,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Ice Refrigeration Equipment for The Bentway\",\"buyer\":\"Peter Kiewit Sons ULC on behalf of Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"CIMCO Refrigeration\",\"amount_raw\":\"$996,834\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Legal Services for Innovation Partnership for Quayside Sustainable Community Development\",\"buyer\":\"Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"McCarthy Tétrault LLP\",\"amount_raw\":\"$90,000\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null},{\"reference\":null,\"solicitation_type\":\"sole_source\",\"title\":\"Development of Integrated Water Resource Evaluation Tool (IWRET)\",\"buyer\":\"Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"Toronto and Region Conservation Authority\",\"amount_raw\":\"$74,550\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Cherry Street Lakefilling (formerly known as Essroc Quay Lakefilling) Design & Contract Administration Services\",\"buyer\":\"Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"CH2M HILL Canada Ltd\",\"amount_raw\":\"$1,193,946\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Palo Alto Firewall Subscription Services for Waterfront Toronto\",\"buyer\":\"Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"IntelliGo Networks Inc.\",\"amount_raw\":\"$86,476\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Operation and Maintenance of Sherbourne Common Pumping Station and UV Disinfection Facility\",\"buyer\":\"Waterfront Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"SNC-Lavalin Operations & Maintenance Inc.\",\"amount_raw\":\"$365,352\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "award-summary",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "eeb0997f130b7f360481ee530c86ea0b0b46739460d1e4e82d4520eb933360c4",
+      "text_sha256": "2cb62f8b2b7f287698c5bede60cfda68d5271a29e752d13a4a156de62f32e431",
+      "request_sha256": "5800e5f6fc59978e697c12d71b2141b3943b32e4ee56647ab4689c5291587e76",
+      "response_sha256": "394b0b52099e35c352197e9f31a3b367be54bdef9fdbc6394c4f81fae2ee82ce",
+      "response_id_sha256": "4111b37caa8d7e946f3de474d037e5855988162d96f78a47d559bd5404873d22",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3101,
+        "output_tokens": 600,
+        "total_tokens": 3701,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 355
+        }
+      },
+      "charged_microdollars": 306,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFQ\",\"title\":\"For the Non-exclusive Supply and Delivery of Iron Salts for the City of Toronto’s Water Division\",\"buyer\":\"Toronto Water, City of Toronto\",\"posted_date\":\"2025-10-21\",\"closed_date\":\"2025-11-14\",\"documents_taken\":null,\"declared_submissions\":1,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Kemira Water Solutions Canada Inc\",\"amount_raw\":\"$8,190,439.34\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"1. Kemira Water Solutions Canada Inc                                                $8,190,439.34\"}],\"awards\":[{\"supplier_name\":\"Kemira Water Solutions Canada Inc\",\"amount_raw\":\"$8,190,439.34\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "ep-bus-duct",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "fedcc9cbe1a6422b8fd1e23df2c25299aff925f3c91ea57896a5193a7bc8ea03",
+      "text_sha256": "766203113a8e808d11a48f46e03b4e0d335fc4c15faa4b30adb8c1f700f0b53b",
+      "request_sha256": "f317894b9a7ff3cd3bddd5caefb8bdfcfa6ecfbf82ecb90ed1c37e0a74aacc45",
+      "response_sha256": "5bac8605ebce1b198842bf7334dd80e232b81cbb70223408d79443921aed4390",
+      "response_id_sha256": "3d2f4b0779bf3266510492f9a8be7f4a27f27e16bf012fd66fa012da8e1707b4",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4199,
+        "output_tokens": 1454,
+        "total_tokens": 5653,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 975
+        }
+      },
+      "charged_microdollars": 574,
+      "text": "{\"contracts\":[{\"reference\":\"Contract No. 19-081-98116\",\"solicitation_type\":\"RFT\",\"title\":\"Food Building Electrical Bus Duct Replacement\",\"buyer\":\"Board of Governors of Exhibition Place\",\"posted_date\":\"2019-08-02\",\"closed_date\":\"2019-08-26\",\"documents_taken\":null,\"declared_submissions\":5,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Sutherland-Schultz Ltd.\",\"amount_raw\":\"$418,854.47\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"Sutherland-Schultz Ltd. $418,854.47\"},{\"supplier_name\":\"Ontario Electrical Construction Co. Ltd.\",\"amount_raw\":\"$461,522.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Ontario Electrical Construction Co. Ltd. $461,522.00\"},{\"supplier_name\":\"Modern Niagara Toronto Inc.\",\"amount_raw\":\"$470,700.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Modern Niagara Toronto Inc. $470,700.00\"},{\"supplier_name\":\"Stevens & Black Electrical Contractors Ltd.\",\"amount_raw\":\"$518,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Stevens & Black Electrical Contractors Ltd. $518,000.00\"},{\"supplier_name\":\"Rogol Electric Company Limited\",\"amount_raw\":\"$546,350.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Rogol Electric Company Limited $546,350.00\"}],\"awards\":[{\"supplier_name\":\"Sutherland-Schultz Ltd.\",\"amount_raw\":\"$403,854.47\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":\"$10,000.00\",\"value_confidential\":false}],\"funding_source\":\"Exhibition Place Capital Works Program 2019; sub-account #081-98116 – Food Building Bus Duct Replacement\",\"decision_date\":null,\"decision_body\":\"Board of Governors of Exhibition Place\"}]}"
+    },
+    {
+      "document": "ep-negative",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "32bcb544ac0bc3c518fd7fa61be158edce67caf9d2ea78ff9a87768c9d066530",
+      "text_sha256": "28efa93da8deec87939c0c214fbad3c35b04ba78a3a12f75c94186fbe248053a",
+      "request_sha256": "0a5098291f6f2f2a402bab3d794617064af0c150a89276c91e2a8731e9935f45",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "92f22c37e2d458e4086a16acec5de2407962f3e4c95d31412c058341620314e5",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4547,
+        "output_tokens": 36,
+        "total_tokens": 4583,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 20
+        }
+      },
+      "charged_microdollars": 237,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "zoo-fence",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6",
+      "text_sha256": "ec85b8f4fadc6db957f8abafcd0ceab21995426e71561bf1b51fbb501caf8275",
+      "request_sha256": "db0834f16c4b766a38d1a8d257220da10619be61b18cdbcf512f20ff5cf0a30e",
+      "response_sha256": "7b618128769c1d896300d1355d07e2718261de68246bbb817b954a0856cb97fa",
+      "response_id_sha256": "e6cb7711faa77c0fc5c02ff9d3cf880cf2b2a6de0690b04b5f134a7c1b84eacf",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3266,
+        "output_tokens": 853,
+        "total_tokens": 4119,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 631
+        }
+      },
+      "charged_microdollars": 377,
+      "text": "{\"contracts\":[{\"reference\":\"RFT-42\",\"solicitation_type\":\"RFT\",\"title\":\"Construction of the Perimeter Fence Project\",\"buyer\":\"Toronto Zoo\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Imperial Fence Inc.\",\"amount_raw\":null,\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Imperial Fence, Inc. (of Scotland, Ontario)\",\"amount_raw\":\"$1,639,615.00\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Grounds & Visitor Improvements Project of the approved 2025-2034 capital budget\",\"decision_date\":null,\"decision_body\":\"Board of Management of Toronto Zoo\"}]}"
+    },
+    {
+      "document": "committee",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "e56c21abb982e175e606cdf7bb3086e6cd31d02d66192a412987a6d63f526afb",
+      "text_sha256": "7b34ff0264c0a26a250f95c1495b7425f0234f66aa7498ba501d90593ff1db89",
+      "request_sha256": "c3bbec909f83019ac96d8d7d7fd6c22f377d3cf53404d4022580d5bbda0f0886",
+      "response_sha256": "5b2f4b9b42cd62da39c86faafb68e71df56dbce3f8895994c0017d5b12b74f86",
+      "response_id_sha256": "551aab6255d3da235482191aacb57b7740d43d0c88219f03ed339eca1d326a75",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 6576,
+        "output_tokens": 2358,
+        "total_tokens": 8934,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 2022
+        }
+      },
+      "charged_microdollars": 919,
+      "text": "{\"contracts\":[{\"reference\":\"Doc4553928310\",\"solicitation_type\":\"RFQ\",\"title\":\"Curbside collection, transportation and off-loading of materials in District 2\",\"buyer\":\"City of Toronto\",\"posted_date\":\"2024-05-03\",\"closed_date\":\"2024-06-07\",\"documents_taken\":null,\"declared_submissions\":2,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"GFL Environmental Inc.\",\"amount_raw\":\"$36,182,930.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"GFL Environmental Inc.  $36,182,930.00\"},{\"supplier_name\":\"Halton Recycling Ltd.\",\"amount_raw\":\"$37,247,071.64\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Halton Recycling Ltd.  $37,247,071.64\"}],\"awards\":[{\"supplier_name\":\"GFL Environmental Inc.\",\"amount_raw\":\"$284,250,333\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":\"$1.0 million per year\",\"value_confidential\":false}],\"funding_source\":\"2026 Recommended Operating Budget for Solid Waste Management Services, cost centre SW1020, cost elements 4390, 4391, 4392, 4393, 4394 and 4424\",\"decision_date\":null,\"decision_body\":\"City Council\"}]}"
+    },
+    {
+      "document": "trca-D01",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "4615e3e4ed1c5d6b6c3ff9868da5266e6147273f742532fc0c67be24228741bb",
+      "text_sha256": "2565a2d8ed65ebbbb95ab9986302bd50373d704f110c6b67d873c57fedae0236",
+      "request_sha256": "7293598197bff5a6ecd6ccef22f18f0c55dc2ebd1ef114984dd2727ba09a61e1",
+      "response_sha256": "c1ed1e94284cc486c3e28d35b4763100c60b69adac31bc8ea386e5f13e878195",
+      "response_id_sha256": "055d764bd1574773e48864b4dcba6def6f7bc01c777f5844ce138e30dc6ba552",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3938,
+        "output_tokens": 1775,
+        "total_tokens": 5713,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1334
+        }
+      },
+      "charged_microdollars": 641,
+      "text": "{\"contracts\":[{\"reference\":\"RFT No. 10040951\",\"solicitation_type\":\"RFT\",\"title\":\"Channel Works in Yellow Creek near Heath Street Project\",\"buyer\":\"Toronto and Region Conservation Authority (TRCA)\",\"posted_date\":\"2024-11-22\",\"closed_date\":\"2024-12-20\",\"documents_taken\":17,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"prequalification_then_tender\",\"prequalified\":[\"Buildscapes Construction Ltd.\",\"Pine Valley Corporation\",\"Shoreline Restoration Ltd.\"],\"invited_to_tender\":[\"2220742 Ontario Ltd o/a Bronte Construction\",\"560789 Ontario Limited o/a R&M Construction\",\"Dynex Construction Inc.\"],\"bids\":[{\"supplier_name\":\"Dynex Construction Inc.\",\"amount_raw\":\"$2,947,485.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"Dynex Construction Inc.                 $2,947,485.00\"},{\"supplier_name\":\"560789 Ontario Limited o/a R&M Construction\",\"amount_raw\":\"$3,611,536.80\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"560789 Ontario Limited o/a R&M\\n                                        $3,611,536.80\\nConstruction\"},{\"supplier_name\":\"2220742 Ontario Limited o/a Bronte Construction\",\"amount_raw\":\"$4,417,565.60\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"2220742 Ontario Limited o/a\\n                                        $4,417,565.60\\nBronte Construction\"}],\"awards\":[{\"supplier_name\":\"Dynex Construction Inc.\",\"amount_raw\":\"$2,947,485.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$294,748.50\",\"value_confidential\":false}],\"funding_source\":\"2025 City of Toronto capital budget for Valley Erosion Hazards Projects\",\"decision_date\":\"2025-02-07\",\"decision_body\":\"Board of Directors\"}]}"
+    },
+    {
+      "document": "trca-D02",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "260e2bf00459cd8da33eace914dd3b892b7b9399c030856b3540d90eb416bf5e",
+      "text_sha256": "b3f1e8901ca51e23a838d30e02aa84d60dcb02a92fda559c79645b944ca1c0b9",
+      "request_sha256": "39b5085e342ac4aa23cc3d1f31d40fbc8d70909a088cc053d9ac1ad515dc2859",
+      "response_sha256": "6e38f3f925f7eb5dc88a6da82fd1c32ec0654631f729a6f5abb4472867d35b75",
+      "response_id_sha256": "a1961e4e934ea088c3c00cd2282386a7c782e367fc5880c1376b73bb4845fd9f",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4391,
+        "output_tokens": 2076,
+        "total_tokens": 6467,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1246
+        }
+      },
+      "charged_microdollars": 739,
+      "text": "{\"contracts\":[{\"reference\":\"RFQ No. #10009905\",\"solicitation_type\":\"RFQ\",\"title\":\"Supply and delivery of approximately 8,500 tonnes of 2–5 tonne stackable armourstone\",\"buyer\":\"Toronto and Region Conservation Authority (TRCA)\",\"posted_date\":\"2019-01-07\",\"closed_date\":\"2019-01-18\",\"documents_taken\":9,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"CDR Young’s Aggregates Inc.\",\"amount_raw\":\"$527,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"CDR Young’s Aggregates Inc.                             $527,000.00\"},{\"supplier_name\":\"Atlantis Marine Construction\",\"amount_raw\":\"$590,750.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Atlantis Marine Construction                            $590,750.00\"},{\"supplier_name\":\"Glenn Windrem Trucking\",\"amount_raw\":\"$592,875.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Glenn Windrem Trucking                                  $592,875.00\"},{\"supplier_name\":\"TACC Construction\",\"amount_raw\":\"$646,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"TACC Construction                                       $646,000.00\"}],\"awards\":[{\"supplier_name\":\"CDR Young’s Aggregates Inc.\",\"amount_raw\":\"$ 527,000.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$52,700.00\",\"value_confidential\":false}],\"funding_source\":\"Region of Peel capital budget, Account 252-52\",\"decision_date\":\"2019-04-05\",\"decision_body\":\"Executive Committee\"},{\"reference\":\"RFQ No. #10009906\",\"solicitation_type\":\"RFQ\",\"title\":\"Supply and delivery of approximately 8,000 tonnes of 3–5 tonne non-stackable armourstone\",\"buyer\":\"Toronto and Region Conservation Authority (TRCA)\",\"posted_date\":\"2019-01-07\",\"closed_date\":\"2019-01-18\",\"documents_taken\":9,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Glenn Windrem Trucking\",\"amount_raw\":\"$470,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"Glenn Windrem Trucking                                  $470,000.00\"},{\"supplier_name\":\"CDR Young’s Aggregates Inc.\",\"amount_raw\":\"$512,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"CDR Young’s Aggregates Inc.                             $512,000.00\"},{\"supplier_name\":\"Atlantis Marine Construction\",\"amount_raw\":\"$532,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"Atlantis Marine Construction                            $532,000.00\"},{\"supplier_name\":\"TACC Construction\",\"amount_raw\":\"$608,000.00\",\"amount_basis\":\"plus_HST\",\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"TACC Construction                                       $608,000.00\"}],\"awards\":[{\"supplier_name\":\"Glenn Windrem Trucking\",\"amount_raw\":\"$470,000.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$47,000\",\"value_confidential\":false}],\"funding_source\":\"Region of Peel capital budget, Account 252-52\",\"decision_date\":\"2019-04-05\",\"decision_body\":\"Executive Committee\"}]}"
+    },
+    {
+      "document": "trca-D04",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "077c734b724f5f39367f52ce8b02b4c467a98fefc06e466262f8bfd1749e9d07",
+      "text_sha256": "efa0773014bd88d122dcfff32fb7548152864ab781e5d9ccee03d934de5a1142",
+      "request_sha256": "f6e6f7af9ac91b8ee1e067077a893c48fbb5e60fdaa4a9c960988f55485bec10",
+      "response_sha256": "e9ef594a61ad06fc7d128ae37fcade50160807cae2fca078f8836f331b398a46",
+      "response_id_sha256": "cc9dad6c2b3f1011da3dd924a45d274e20029cdf9ef65c11866449bd1e473546",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 7202,
+        "output_tokens": 8915,
+        "total_tokens": 16117,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 7475
+        }
+      },
+      "charged_microdollars": 2589,
+      "text": "{\"contracts\":[{\"reference\":\"RFP No. 2104-09-3006\",\"solicitation_type\":\"RFP\",\"title\":\"Integrated Telecommunications Infrastructure, including telephony and connectivity services; extension of the City of Toronto and Bell Canada Master Agreement\",\"buyer\":\"City of Toronto (Master Agreement adopted by Toronto and Region Conservation Authority (TRCA))\",\"posted_date\":\"2009-01-28\",\"closed_date\":\"2009-04-22\",\"documents_taken\":29,\"declared_submissions\":8,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Aastra Telecom Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Alcatel-Lucent Canada Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Bell Canada\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":1,\"amount_evidence\":\"\"},{\"supplier_name\":\"Cogeco\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"FlexITy Solutions Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"MTS Allstream Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Quartet Services Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Rogers Communications Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Bell Canada\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"IT Infrastructure and various Business Unit Operating accounts for the respective budget years\",\"decision_date\":null,\"decision_body\":\"Board of Directors\"},{\"reference\":\"RFP No. 10032967\",\"solicitation_type\":\"RFP\",\"title\":\"Vendor of Record arrangement for on-call electrical and mechanical contractor services at various facilities\",\"buyer\":\"Toronto and Region Conservation Authority (TRCA)\",\"posted_date\":\"2020-06-03\",\"closed_date\":\"2020-06-17\",\"documents_taken\":36,\"declared_submissions\":15,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"R.A Graham Electrical Contractors\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Electric Group Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Beckett Electrical Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Bolton Electric Company Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Everbrite Industries\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"disqualified\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"RPM Industrial Inc\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Ainsworth Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Black Creek Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Ainsworth Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"disqualified\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Black Creek Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Nortek Mechanical Services\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Ocean Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Pipe-All Plumbing and Heating Ltd\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Nor-Line Mechanical Ltd\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"MSB Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Litek Mechnical Services Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Glen The Plumber\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"RPM Industrial Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Bolton Electric Company Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Ainsworth\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Black Creek Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Black Creek Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Ocean Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"MSB Mechanical Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false},{\"supplier_name\":\"Glen the Plumber\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Various divisional operating accounts\",\"decision_date\":null,\"decision_body\":\"Board of Directors\"}]}"
+    },
+    {
+      "document": "held-ep-status",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "ba11015e4751cae699611e3137879646550f5a65e988a30dce37be3949b81086",
+      "text_sha256": "74ae4c188d8d892aea93e55fd146326dc717b99dd0acb78d641f9ff93dcbc584",
+      "request_sha256": "7cb0ff4983aee335015a00a90eed9b0273da5b635bae4fad9d314859788010f4",
+      "response_sha256": "f3eb3e099b9bdbbb93927e891b0fda9b6fd5dba4a0c2f5eaa6d11d70e44b7f23",
+      "response_id_sha256": "69b802d0e4fdfae0680d74dd127cfadb37cfeb3378a01b5d5b24bc9b2d90e2e1",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3794,
+        "output_tokens": 915,
+        "total_tokens": 4709,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 776
+        }
+      },
+      "charged_microdollars": 419,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFP\",\"title\":\"Design-Build contractor for the F.G. Gardiner Expressway Rehabilitation Project, Dufferin Street to Strachan Avenue (Section 2)\",\"buyer\":\"City of Toronto\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"prequalification_then_tender\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "ttc-washer-fluid",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "92f9313a3f87fcac6e1069db0928d4d5f39d41884fbe8f06c296a7ebe1091412",
+      "text_sha256": "7555fe5f5e35c2389870f94bbe43ed755fc9cec9ef598891b3dd215eeff0ee88",
+      "request_sha256": "72f5efe431e0c72dca6ac6a48b13b51a692e8ae712db46dab49de54cb51a4613",
+      "response_sha256": "29432cb61e3cd610433995f8bd0bdc10839736aefa20679967d36ce476b86eda",
+      "response_id_sha256": "3c5485a74060f7ac2b91043ec36d58660ace0dfc172425709bf373c3ba0f083e",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4615,
+        "output_tokens": 4098,
+        "total_tokens": 8713,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 3649
+        }
+      },
+      "charged_microdollars": 1256,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Supply of methyl alcohol (windshield washer fluid) and ethylene glycol (antifreeze)\",\"buyer\":\"Toronto Transit Commission (TTC)\",\"posted_date\":\"2024-11-01\",\"closed_date\":\"2024-12-09\",\"documents_taken\":15,\"declared_submissions\":3,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Ultra Clear Engine Fluids Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Safety-Kleen Canada Inc.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"not_stated\",\"rank\":null,\"amount_evidence\":\"\"},{\"supplier_name\":\"Univar Solutions Canada\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"non_compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Ultra Clear Engine Fluids Inc.\",\"amount_raw\":\"$2,657,000\",\"amount_basis\":\"including_HST\",\"contingency_raw\":\"approximate 10%\",\"value_confidential\":false}],\"funding_source\":\"TTC 2025 Operating Budget — Non-Labour funding for vehicle servicing\",\"decision_date\":null,\"decision_body\":\"TTC Board\"},{\"reference\":null,\"solicitation_type\":\"unknown\",\"title\":\"Bulk supply of antifreeze and windshield washer fluid\",\"buyer\":\"Toronto Transit Commission (TTC)\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"Ultra Clear\",\"amount_raw\":\"$1,433,000\",\"amount_basis\":\"including_HST\",\"contingency_raw\":\"approximate 10%\",\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":null,\"decision_body\":null}]}"
+    },
+    {
+      "document": "ttc-pilot-update",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "72fb0ec4ed21fbe6235f7129a28aaa88a4dd17194fb1a0fb80ea64a870e4caa5",
+      "text_sha256": "7f89b96ad501231dad8fa07859c80251ec344c1253ee7339afc818129fbc23bf",
+      "request_sha256": "a719bf9bcfb08558cb9e8d309d8f50cb7dc2df83a5b9c2659ed6ef6170f9d4d1",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "1e842d26f770dcf82750d9a7118bd0cbf956a83365a24b0dbf5bd29d1f5d00f5",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2676,
+        "output_tokens": 78,
+        "total_tokens": 2754,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 62
+        }
+      },
+      "charged_microdollars": 154,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "tpa-sprinklers",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "fe26dccd9a942f1e61ae895a5a94f3d1e2fce5d1e95413af3d9a90bc78f17c20",
+      "text_sha256": "f1e69c8c9a926f47a17642dffa07eeb421ae360da9d4b27a7f1c8e62ea998525",
+      "request_sha256": "8a254c7e2b8dc80f355d15c0c77c3eb4e511b3799e4f0118110ddc5241fa1182",
+      "response_sha256": "294833809b3a196ad06a2de5dce6822fd0864f6f1e67acaea341563312379394",
+      "response_id_sha256": "fd9467af075ff40d31345edc297aa31afd3ea68dff79417b254c275c5a2af08c",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3618,
+        "output_tokens": 2299,
+        "total_tokens": 5917,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1599
+        }
+      },
+      "charged_microdollars": 756,
+      "text": "{\n  \"contracts\": [\n    {\n      \"reference\": null,\n      \"solicitation_type\": \"RFT\",\n      \"title\": \"Fire Alarm and Sprinkler System Upgrades for Carparks 42 and 111 (91 Via Italia and 74 Clinton Street)\",\n      \"buyer\": \"Toronto Parking Authority\",\n      \"posted_date\": null,\n      \"closed_date\": \"2018-05-17\",\n      \"documents_taken\": null,\n      \"declared_submissions\": 4,\n      \"declared_compliant\": null,\n      \"stage\": \"prequalification_then_tender\",\n      \"prequalified\": [],\n      \"invited_to_tender\": [\n        \"General Sprinklers Inc.\",\n        \"Classic Fire Protection Inc.\",\n        \"Paul and Douglas Automatic Sprinklers Ltd.\",\n        \"Superior Sprinkler Co. Ltd.\",\n        \"Forest City Fire Protection\"\n      ],\n      \"bids\": [\n        {\n          \"supplier_name\": \"General Sprinklers Inc.\",\n          \"amount_raw\": \"$599,000.00\",\n          \"amount_basis\": \"net_of_taxes\",\n          \"status\": \"compliant\",\n          \"rank\": 1,\n          \"amount_evidence\": \"General Sprinklers Inc.                        $599,000.00\"\n        },\n        {\n          \"supplier_name\": \"Classic Fire Protection Inc.\",\n          \"amount_raw\": \"$620,000.00\",\n          \"amount_basis\": \"net_of_taxes\",\n          \"status\": \"not_stated\",\n          \"rank\": 2,\n          \"amount_evidence\": \"Classic Fire Protection Inc.                   $620,000.00\"\n        },\n        {\n          \"supplier_name\": \"Paul and Douglas Automatic Sprinklers Ltd.\",\n          \"amount_raw\": \"$649,000.00\",\n          \"amount_basis\": \"net_of_taxes\",\n          \"status\": \"not_stated\",\n          \"rank\": 3,\n          \"amount_evidence\": \"Paul and Douglas Automatic Sprinklers Ltd.     $649,000.00\"\n        },\n        {\n          \"supplier_name\": \"Superior Sprinkler Co. Ltd.\",\n          \"amount_raw\": \"$659,000.00\",\n          \"amount_basis\": \"net_of_taxes\",\n          \"status\": \"not_stated\",\n          \"rank\": 4,\n          \"amount_evidence\": \"Superior Sprinkler Co. Ltd.                    $659,000.00\"\n        },\n        {\n          \"supplier_name\": \"Forest City Fire Protection\",\n          \"amount_raw\": null,\n          \"amount_basis\": \"net_of_taxes\",\n          \"status\": \"no_bid\",\n          \"rank\": null,\n          \"amount_evidence\": \"\"\n        }\n      ],\n      \"awards\": [\n        {\n          \"supplier_name\": \"General Sprinklers Inc.\",\n          \"amount_raw\": \"$625,000.00\",\n          \"amount_basis\": \"net_of_taxes\",\n          \"contingency_raw\": \"$26,000.00\",\n          \"value_confidential\": false\n        }\n      ],\n      \"funding_source\": \"Approved Toronto Parking Authority 2018 Capital Budget, allocated under Captor Nos. CPK328-01 and CPK332-01\",\n      \"decision_date\": \"2018-05-23\",\n      \"decision_body\": \"Board of Directors\"\n    }\n  ]\n}"
+    },
+    {
+      "document": "tpa-pending-report",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "4db3fb29a8cd0b0f5cc623dc50f69c9150b40760437b0eca414bff30c0f49e91",
+      "text_sha256": "49f6f58442f297314016fb52719e610577bec7197c474e54d89f17a02dbbc286",
+      "request_sha256": "072a392cd1154688d8faaad8d82ffef94444ea33bda2fa6d1a3c0fb91d18cd86",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "83ac4304bc3453becd224bc9affcec98920efcb6f427b4ab4730a9f0a60cf154",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2969,
+        "output_tokens": 71,
+        "total_tokens": 3040,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 55
+        }
+      },
+      "charged_microdollars": 167,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "housing-uniforms",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "f6b704e8896da3d27982c64cee5dd8ead742ce75fb390fdf0fcd10b64dd98b7d",
+      "text_sha256": "2675b1f1427bfdbb715a81323d800e8f2edf7f55b4e25330c23d470309523e70",
+      "request_sha256": "456257f12878a300fe319a4fb5e66afa6a7dab3df17e58431e121e54c23a4d30",
+      "response_sha256": "1662ebab1efdd7ba7b7e06d32e95fa9a486498107d4bae65a75bf5c5381ba591",
+      "response_id_sha256": "721f66ae29a2468f7d52c491e5f56b08b5a87ca7360fd9ac70ff7887f1da6b7c",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3760,
+        "output_tokens": 821,
+        "total_tokens": 4581,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 603
+        }
+      },
+      "charged_microdollars": 394,
+      "text": "{\"contracts\":[{\"reference\":\"RFP 20118\",\"solicitation_type\":\"RFP\",\"title\":\"Uniforms and Apparel\",\"buyer\":\"Toronto Community Housing Corporation (TCHC)\",\"posted_date\":\"2020-11-25\",\"closed_date\":\"2021-01-11\",\"documents_taken\":null,\"declared_submissions\":10,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"More Uniforms Inc.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"More Uniforms Inc.\",\"amount_raw\":\"$1,100,000.00\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Operating Budget for uniforms\",\"decision_date\":\"2021-03-26\",\"decision_body\":\"Building Investment, Finance and Audit Committee\"}]}"
+    },
+    {
+      "document": "housing-shuter",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "769a9831e4c01c6e13023d270d7ba75262bc7d034f844713ea3cc69f9b87bd56",
+      "text_sha256": "3f1fd6fff408f05e37f5e6c3836d6312db10018b97af37764b3f6d8496df3667",
+      "request_sha256": "d18029d764646d6f924a388891fd42c744182e628572c5f632df79a74b73c1a2",
+      "response_sha256": "bd8885b7a55cfe6913bb4f6e799e243a323d16551bdea12dbb97decb1afb4de0",
+      "response_id_sha256": "4e1242b9d904ab1ab09daf415ffb454842fceca1473a336e4efd39efc7381ec7",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3777,
+        "output_tokens": 1582,
+        "total_tokens": 5359,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1329
+        }
+      },
+      "charged_microdollars": 585,
+      "text": "{\"contracts\":[{\"reference\":\"RFP 25306\",\"solicitation_type\":\"RFP\",\"title\":\"Plumbing and sanitary retrofit at 285 Shuter Street\",\"buyer\":\"Toronto Community Housing Corporation (TCHC)\",\"posted_date\":\"2026-01-05\",\"closed_date\":\"2026-02-13\",\"documents_taken\":null,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Martinway Contracting Ltd.\",\"amount_raw\":null,\"amount_basis\":null,\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Martinway Contracting Ltd.\",\"amount_raw\":\"$5,136,962.75\",\"amount_basis\":\"net_of_taxes\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"TCHC’s 2026-2035 Capital Budget and Plan for State of Good Repair (SOGR), RC16 – Plumbing\",\"decision_date\":\"2026-05-25\",\"decision_body\":\"Building Investment, Finance and Audit Committee\"}]}"
+    },
+    {
+      "document": "housing-site-photos",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "a144f9267155a6edd77b21ac0aca0ff7125e636a2e488e2c00e983877535bef7",
+      "text_sha256": "9fcf540cd645fe67ca687e52701c6bd18f97ac92591e5095d96e005f5326b3ea",
+      "request_sha256": "d7acd57bb8169f1881759428262aa8c70661f1f2697903674a71c06988359ddd",
+      "response_sha256": "3312b062bb7ccfa55b0b7d0aba9f02f1876e292d3da750d7baac18e579416a51",
+      "response_id_sha256": "0d16ca8ab566f21351a82b2454bfc86b04d588195b326b2db02cd0b8ff5b0c72",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2733,
+        "output_tokens": 495,
+        "total_tokens": 3228,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 479
+        }
+      },
+      "charged_microdollars": 261,
+      "text": "{\"contracts\":[]}"
+    },
+    {
+      "document": "library-locke",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "75b59763ba5f061f68d64e2b6393dcfd5e0e39c0b4fd8401beb05f66266c8394",
+      "text_sha256": "2d2110e0c524b87304112161f077672cf0d30eecc7cca492d82fabe5e87ce659",
+      "request_sha256": "ec48e835e399a656a254706492219b9863f2722f5304fe1545dceb645637d860",
+      "response_sha256": "a959860bb98c3c0905bfac9f3371d95818f07f630a7ae019892cb73abf5b4e88",
+      "response_id_sha256": "8000762190c59aec0a9b8471d559ba5f3ca84003cc0fcdadc860872ec61957ed",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3335,
+        "output_tokens": 603,
+        "total_tokens": 3938,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 392
+        }
+      },
+      "charged_microdollars": 318,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFT\",\"title\":\"Locke Branch Roof Replacement\",\"buyer\":\"Toronto Public Library\",\"posted_date\":\"2022-03-11\",\"closed_date\":\"2022-04-08\",\"documents_taken\":null,\"declared_submissions\":6,\"declared_compliant\":6,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Nortex Roofing Ltd.\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":null,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Nortex Roofing Ltd.\",\"amount_raw\":\"$490,720\",\"amount_basis\":\"plus_HST\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Multi Branch Renovation Program (SOGR) capital budget\",\"decision_date\":\"2022-05-24\",\"decision_body\":\"Toronto Public Library Board\"}]}"
+    },
+    {
+      "document": "library-cooling",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "7a36f47c9affb67cbb645fd468cd687f1224847152e5da9674decb00a2d66ecf",
+      "text_sha256": "1fa43555053f3a93c78366dbfa77a4fea7b6ff5c247f8c1ae4796b4589404bee",
+      "request_sha256": "0a241598581707b945e67d0f8fe0a7a6fe2bf26583418c6eea801e6b481c31bf",
+      "response_sha256": "23263d44d94ff8c4db677e06cc388894a3177b6d0b52c287af790a1dd5dc001e",
+      "response_id_sha256": "523daed7731623424a7a9596c1fc204655151026e8af0b036aaadc5668dd4a3a",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3387,
+        "output_tokens": 1777,
+        "total_tokens": 5164,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1492
+        }
+      },
+      "charged_microdollars": 614,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"RFT\",\"title\":\"Lillian H. Smith Branch – New Cooling Plant\",\"buyer\":\"Toronto Public Library (TPL)\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Ambient Mechanical Ltd.\",\"amount_raw\":\"$1,026,696.03\",\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"“For the construction tender award to Ambient Mechanical Ltd.”; “The contract award in the amount of $1,129,365.63, is made up of the tender amount of $1,026,696.03 plus a contingency of $102,669.60 (excluding HST).”\"}],\"awards\":[{\"supplier_name\":\"Ambient Mechanical Ltd.\",\"amount_raw\":\"$1,129,365.63\",\"amount_basis\":\"unknown\",\"contingency_raw\":\"$102,669.60\",\"value_confidential\":false}],\"funding_source\":\"Toronto Public Library’s approved 2019 and 2020 Multi-Branch Capital Renovation Program budget\",\"decision_date\":null,\"decision_body\":\"Toronto Public Library Board\"}]}"
+    },
+    {
+      "document": "police-wagons",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada",
+      "text_sha256": "7c9a9ad6c22db97a539b40179fb2c7ad373f1c1f34bc5f31fe347de9e4cd1b4f",
+      "request_sha256": "b843e452c99c886c6fb271fb4f6098aa48244ef2b68f9030af520281b48f7b9c",
+      "response_sha256": "d7463d233ee4cab9d6da44bcbfa5ac38e380422a2f0e033e781e7fa911002a00",
+      "response_id_sha256": "bd6f38be979db8c105b379489118d8aff31b0b8d83120e1d4d4f9688d2670f9c",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 3080,
+        "output_tokens": 1084,
+        "total_tokens": 4164,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 861
+        }
+      },
+      "charged_microdollars": 425,
+      "text": "{\"contracts\":[{\"reference\":\"RFQ #1159509\",\"solicitation_type\":\"RFQ\",\"title\":\"Fabrication and installation of ten prisoner wagon compartments, with chassis provided by the Toronto Police Service\",\"buyer\":\"Toronto Police Service\",\"posted_date\":null,\"closed_date\":\"2015-11-06\",\"documents_taken\":8,\"declared_submissions\":4,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[{\"supplier_name\":\"Weldexperts\",\"amount_raw\":null,\"amount_basis\":\"unknown\",\"status\":\"compliant\",\"rank\":1,\"amount_evidence\":\"\"}],\"awards\":[{\"supplier_name\":\"Weldexperts\",\"amount_raw\":\"$582,515\",\"amount_basis\":\"unknown\",\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":\"Service’s 2015-2024 vehicle replacement capital program\",\"decision_date\":\"2016-02-24\",\"decision_body\":\"Toronto Police Services Board\"}]}"
+    },
+    {
+      "document": "police-ratification",
+      "mode": "batch",
+      "repeat": 1,
+      "document_sha256": "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada",
+      "text_sha256": "9edf46dfe711bb99a679b8fd448451a9dc907df33d24e26c0f40fb82fc30489e",
+      "request_sha256": "8fcfa5b44cf3cb7dca0c92f94a88708b6e60025c3c43050df67ee0a21361d4c9",
+      "response_sha256": "ae05f144969bf29fe9fb465a8f979cc17cc38cba6842b28744bf9d2db810c266",
+      "response_id_sha256": "623c74098e875243f12dd5ea64091f745bd03095add5731170b637510b14e315",
+      "service_tier": "default",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2901,
+        "output_tokens": 660,
+        "total_tokens": 3561,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 480
+        }
+      },
+      "charged_microdollars": 311,
+      "text": "{\"contracts\":[{\"reference\":null,\"solicitation_type\":\"sole_source\",\"title\":\"Single-Source Purchase of Service – KPMG LLP; assistance to the Task Force created following the report “Opportunities for the Future for the Board’s Consideration”\",\"buyer\":\"Toronto Police Services Board\",\"posted_date\":null,\"closed_date\":null,\"documents_taken\":null,\"declared_submissions\":null,\"declared_compliant\":null,\"stage\":\"single_stage\",\"prequalified\":[],\"invited_to_tender\":[],\"bids\":[],\"awards\":[{\"supplier_name\":\"KPMG LLP\",\"amount_raw\":null,\"amount_basis\":null,\"contingency_raw\":null,\"value_confidential\":false}],\"funding_source\":null,\"decision_date\":\"2016-02-23\",\"decision_body\":\"Toronto Police Services Board\"}]}"
+    }
+  ],
+  "unavailable_batch": {
+    "repeat": 2,
+    "result_http_status": 404,
+    "request_counts": {
+      "total": 23,
+      "completed": 23,
+      "failed": 0
+    },
+    "usage": {
+      "input_tokens": 88496,
+      "output_tokens": 32985,
+      "total_tokens": 121481,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 23756
+      }
+    }
+  },
+  "unavailable_batch_sha256": "c4132d0faa95feb264af3a9984372a3ea31552ba54b9f8199afdb7835bbe1283"
+}
