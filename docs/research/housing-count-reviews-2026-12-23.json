@@ -1,0 +1,1137 @@
+{
+  "0ccb74c78dd9f4953b03502dbccb4e1962f8f27bb8b074b56c712e245fd21e49": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The row for maintenance of 129 elevators reports 6 bids submitted and 5 envelopes opened. The selected vendor column names only Elcan Industries Inc. o/a Elcan Elevator Ltd. The amount exceeds the report’s stated $2.5 million limit. Approval authority remains unverified. Keep the elevator groups separate.",
+    "contract_index": 11,
+    "named_bidder": "Elcan Industries Inc. o/a Elcan Elevator Ltd.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 63,
+      "last_line": 65,
+      "start": 110,
+      "stop": 136
+    },
+    "document_sha256": "2baab8afe184192c331bad441ba935ce7a6cab17acd2bb51993c0b8db819cd93",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "91887f0127cec21dd99010487e81888deb63870f2305be8554f55e13f0663f8c",
+    "flag": {
+      "reference": "RFQ 23221",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5,
+      "contract_index": 11
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2024-05/item_12_-_bifac-2024-54_q1_2024_pac_awards_and_revenue_contracts_w_atth.pdf",
+    "text_sha256": "d9f4350b13c05725c91032fb09b52c1abd59e18874b11f19053b1798b7bfeab3",
+    "evidence_pages": [
+      5,
+      5,
+      1,
+      2,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "Elcan Industries Inc. o/a Up to 60 5-Mar-2024 RFQ 23221 6 5 $4,243,900.00 Maintenance of 129 elevators Various locations FM Elcan Elevator Ltd. months",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "a8efe6f18b2d0c41e2d3f73923a9fd8702f43a3d47f8632f57b1d4da33f48abd": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The row for maintenance of 114 elevators reports 5 bids submitted and 4 envelopes opened. The selected vendor column names only TK Elevator (Canada) Limited The amount exceeds the report’s stated $2.5 million limit. Approval authority remains unverified. Keep the elevator groups separate.",
+    "contract_index": 12,
+    "named_bidder": "TK Elevator (Canada) Limited",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 13,
+      "last_line": 15,
+      "start": 108,
+      "stop": 134
+    },
+    "document_sha256": "2baab8afe184192c331bad441ba935ce7a6cab17acd2bb51993c0b8db819cd93",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "91887f0127cec21dd99010487e81888deb63870f2305be8554f55e13f0663f8c",
+    "flag": {
+      "reference": "RFQ 23221",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2024-05/item_12_-_bifac-2024-54_q1_2024_pac_awards_and_revenue_contracts_w_atth.pdf",
+    "text_sha256": "d9f4350b13c05725c91032fb09b52c1abd59e18874b11f19053b1798b7bfeab3",
+    "evidence_pages": [
+      6,
+      6,
+      1,
+      2,
+      2,
+      6
+    ],
+    "evidence": [
+      "Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "TK Elevator (Canada) Up to 60 5-Mar-2024 RFQ 23221 5 4 $4,889,900.00 Maintenance of 114 elevators Various locations FM Limited months",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "7d7e9d86ac4b9f80f9c57ab64056d81b4892c83029ec6d42bfc285cc28bff0bb": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The row for maintenance of 98 elevators reports 6 bids submitted and 5 envelopes opened. The selected vendor column names only Elcan Industries Inc. o/a Elcan Elevator Ltd. The amount exceeds the report’s stated $2.5 million limit. Approval authority remains unverified. Keep the elevator groups separate.",
+    "contract_index": 15,
+    "named_bidder": "Elcan Industries Inc. o/a Elcan Elevator Ltd.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 22,
+      "last_line": 24,
+      "start": 108,
+      "stop": 134
+    },
+    "document_sha256": "2baab8afe184192c331bad441ba935ce7a6cab17acd2bb51993c0b8db819cd93",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "91887f0127cec21dd99010487e81888deb63870f2305be8554f55e13f0663f8c",
+    "flag": {
+      "reference": "RFQ 23221",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5,
+      "contract_index": 15
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2024-05/item_12_-_bifac-2024-54_q1_2024_pac_awards_and_revenue_contracts_w_atth.pdf",
+    "text_sha256": "d9f4350b13c05725c91032fb09b52c1abd59e18874b11f19053b1798b7bfeab3",
+    "evidence_pages": [
+      6,
+      6,
+      1,
+      2,
+      2,
+      6
+    ],
+    "evidence": [
+      "Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "Elcan Industries Inc. o/a Up to 60 15-Mar-2024 RFQ 23221 6 5 $3,334,500.00 Maintenance of 98 elevators Various locations FM Elcan Elevator Ltd. months",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation",
+      "and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "00f932b4e7ae95d4a71eac0f88ab8d2216657c19a807a809f8d72b6fe212866b": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The row for 58-61 Grenoble Drive reports 8 bids submitted and 7 envelopes opened. The selected vendor column names only Riviera Restoration Services Ltd. The amount exceeds the report’s stated $2.5 million limit. Approval authority remains unverified.",
+    "contract_index": 0,
+    "named_bidder": "Riviera Restoration Services Ltd.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 17,
+      "last_line": 19,
+      "start": 111,
+      "stop": 138
+    },
+    "document_sha256": "c6c8a83d6a61ac21790c25406197550c286f061fe76adb30e1dd5552484134d9",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "34cea397e11c50e59f5c81a045d0df4d53ce8ac9d380d2eef4f08827699bca82",
+    "flag": {
+      "reference": "RFQ 23257-PP",
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2024-09/item_15_-_bifac-2024-84_q2_2024_procurement_award_committee_awards_and_revenue_contracts_w_attachments.pdf",
+    "text_sha256": "65e0365075a2030ce2fbc034e8708605ca66bb192d1ade418dc5d12761d4e1e8",
+    "evidence_pages": [
+      4,
+      4,
+      2,
+      2,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "Riviera Restoration 15-Apr-2024 RFQ 23257-PP 8 7 $4,904,924.00 Underground garage repairs 4 years 58-61 Grenoble Drive FM Services Ltd.",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "f1315dcb8203715c44bf1121b859c98699c2913c398e34e766f62b46183eb006": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The row for the storage managed service provider reports 8 bids submitted and 1 envelope opened. The selected vendor column names only OnX Enterprise Solutions Ltd. The amount exceeds the report’s stated $2.5 million limit. Approval authority remains unverified.",
+    "contract_index": 2,
+    "named_bidder": "OnX Enterprise Solutions Ltd.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 23,
+      "last_line": 27,
+      "start": 111,
+      "stop": 138
+    },
+    "document_sha256": "c6c8a83d6a61ac21790c25406197550c286f061fe76adb30e1dd5552484134d9",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "34cea397e11c50e59f5c81a045d0df4d53ce8ac9d380d2eef4f08827699bca82",
+    "flag": {
+      "reference": "RFP 23240",
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2024-09/item_15_-_bifac-2024-84_q2_2024_procurement_award_committee_awards_and_revenue_contracts_w_attachments.pdf",
+    "text_sha256": "65e0365075a2030ce2fbc034e8708605ca66bb192d1ade418dc5d12761d4e1e8",
+    "evidence_pages": [
+      4,
+      4,
+      2,
+      2,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "3 years + Storage managed service OnX Enterprise 2 1-year 22-Apr-2024 RFP 23240 8 1 $3,907,140.00 n/a ITS provider Solutions Ltd. optional renewal",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "f6ea2285993308587c6516f92164ab98765f0f0ddba5820ace7e64ad0776f8a3": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The row for 5 Needle Firway reports 8 bids submitted and 8 envelopes opened. The selected vendor column names only Amlin Contracting Ltd. The amount exceeds the report’s stated $2.5 million limit. Approval authority remains unverified.",
+    "contract_index": 5,
+    "named_bidder": "Amlin Contracting Ltd.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 55,
+      "last_line": 59,
+      "start": 102,
+      "stop": 122
+    },
+    "document_sha256": "2cb3e546fbd193b5c0a1b458e91ea2a8c9d1654efabe0debb9f6998458c1b16f",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "68bf24d2f28908eb9a1f9321a9c04d9f1480b60d85d65f99aace65a6a4310bbc",
+    "flag": {
+      "reference": "RFQ 24161-PP",
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2025-05/item_9_-_q1_2025_procurement_award_committee_awards_and_revenue_contracts.pdf",
+    "text_sha256": "eae259231cc39207d311b80c5e48448e6fc277643d6fef12cb941c1fb4f7c205",
+    "evidence_pages": [
+      4,
+      4,
+      1,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "26 weeks in 2025 underground parking Amlin Contracting 5 Needle Firway 11-Feb-2025 RFQ 24161-PP 8 8 $2,674,992 20 weeks in 2026 FM garage repairs Ltd. (Jane/Firgrove, Dev. 042) 26 weeks in 2027",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "968d401029914284db3e340f06197b138a311aff9c0f110f32fdf79a20db9aba": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The row for 1021 Birchmount Road reports 3 bids submitted and 3 envelopes opened. The selected vendor column names only Martinway Contracting Ltd. The amount exceeds the report’s stated $2.5 million limit. Approval authority remains unverified.",
+    "contract_index": 6,
+    "named_bidder": "Martinway Contracting Ltd.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 60,
+      "last_line": 64,
+      "start": 102,
+      "stop": 122
+    },
+    "document_sha256": "2cb3e546fbd193b5c0a1b458e91ea2a8c9d1654efabe0debb9f6998458c1b16f",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "68bf24d2f28908eb9a1f9321a9c04d9f1480b60d85d65f99aace65a6a4310bbc",
+    "flag": {
+      "reference": "RFQ 24086-PP",
+      "declared": 3,
+      "actual": 1,
+      "delta": -2
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2025-05/item_9_-_q1_2025_procurement_award_committee_awards_and_revenue_contracts.pdf",
+    "text_sha256": "eae259231cc39207d311b80c5e48448e6fc277643d6fef12cb941c1fb4f7c205",
+    "evidence_pages": [
+      4,
+      4,
+      1,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "1021 Birchmount Road common area accessibility Martinway 11-Feb-2025 RFQ 24086-PP 3 3 $3,446,468 18 months (1021 Birchmount Road, FM renovation Contracting Ltd. Dev. 096)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "e9f17d9905f203eec1e64431c86f17a4ff200e036eb10e25a8fdcc86000d6891": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The row for 1825 & 1827 Martin Grove Rd reports 8 bids submitted and 4 envelopes opened. The selected vendor column names only Limen Group Const (2019) Ltd. The amount exceeds the report’s stated $2.5 million limit. Approval authority remains unverified.",
+    "contract_index": 11,
+    "named_bidder": "Limen Group Const (2019) Ltd.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 21,
+      "last_line": 25,
+      "start": 107,
+      "stop": 131
+    },
+    "document_sha256": "2cb3e546fbd193b5c0a1b458e91ea2a8c9d1654efabe0debb9f6998458c1b16f",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "68bf24d2f28908eb9a1f9321a9c04d9f1480b60d85d65f99aace65a6a4310bbc",
+    "flag": {
+      "reference": "RFP 24113-PP",
+      "declared": 8,
+      "actual": 1,
+      "delta": -7
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2025-05/item_9_-_q1_2025_procurement_award_committee_awards_and_revenue_contracts.pdf",
+    "text_sha256": "eae259231cc39207d311b80c5e48448e6fc277643d6fef12cb941c1fb4f7c205",
+    "evidence_pages": [
+      5,
+      5,
+      1,
+      2,
+      5
+    ],
+    "evidence": [
+      "Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "1825 & 1827 Martin Grove Limen Group Const 27-Mar-2025 RFP 24113-PP 8 4 $3,798,510 townhouse retrofit 14 months Rd (Thistletown II Dev. FM (2019) Ltd. 026)",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "36686bde1dbdbafa3d6f49b011c4e9d300459aeab856146668b9c0c5506dd1c5": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The committee reports 13 bids submitted and 11 envelopes opened for 17 Brimley Road. Only Riveira Restoration Services Ltd. appears in the selected vendor column for that row. Keep this count specific to that RFPQ row.",
+    "contract_index": 6,
+    "named_bidder": "Riveira Restoration Services Ltd.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 43,
+      "last_line": 45,
+      "start": 112,
+      "stop": 131
+    },
+    "document_sha256": "c6c8a83d6a61ac21790c25406197550c286f061fe76adb30e1dd5552484134d9",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "34cea397e11c50e59f5c81a045d0df4d53ce8ac9d380d2eef4f08827699bca82",
+    "flag": {
+      "reference": "RFPQ 23248-PP",
+      "declared": 13,
+      "actual": 1,
+      "delta": -12
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2024-09/item_15_-_bifac-2024-84_q2_2024_procurement_award_committee_awards_and_revenue_contracts_w_attachments.pdf",
+    "text_sha256": "65e0365075a2030ce2fbc034e8708605ca66bb192d1ade418dc5d12761d4e1e8",
+    "evidence_pages": [
+      4,
+      4,
+      2,
+      2,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "Riveira Restoration 10-May-2024 RFPQ 23248-PP 13 11 $1,891,699.00 Balcony and railing projects 20 months 17 Brimley Road FM Services Ltd.",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "4. The award and resulting commitment is less than or equal to $2.5 million (exclusive of taxes);",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "30c8ccdbf6f537bad91c9b716ccbcf1c6a7b173d7f75461a3d6dd4e96b9b2a9c": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The committee reports 18 bids submitted and 12 envelopes opened for 575 Adelaide Street West. Only Clane Restoration Inc. appears in the selected vendor column for that row. Keep this count specific to that RFPQ row. Do not combine site counts.",
+    "contract_index": 1,
+    "named_bidder": "Clane Restoration Inc.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 18,
+      "last_line": 19,
+      "start": 105,
+      "stop": 127
+    },
+    "document_sha256": "85161ef0b94ffaf52e8f575b5bd442f225adf564dcdc5a3dd665de714c34db44",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "af61801468944baf6afefedbadab82625b3c0cf36c8232beb5447de0f4971a3e",
+    "flag": {
+      "reference": "RFPQ 25281",
+      "declared": 18,
+      "actual": 1,
+      "delta": -17
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2026-11/item_7e_-_2026-113_-_q3_2026_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf",
+    "text_sha256": "739563c59d2542b80ac7172e2e817e9055af95ab9aac1814fc1434e8bf30fe5e",
+    "evidence_pages": [
+      4,
+      4,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "13-Jul-2026 RFPQ 25281 18 12 $619,910.00 Underground parking garage Clane Restoration Inc. 6 months 575 Adelaide Street West Facilities repairs Management",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. COR-1020 PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "83c1a56c0fdcd17a2742a89a230da70a9f46d1b9fc8827cd5901ce48d1ef2e11": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The committee reports 6 bids submitted and 6 envelopes opened for 137-229 Danzig Street. Only 1108575 Ontario Ltd. o/a Kon-Strutt Construction appears in the selected vendor column for that row. Keep this count specific to that RFPQ row.",
+    "contract_index": 10,
+    "named_bidder": "1108575 Ontario Ltd. o/a Kon-Strutt Construction",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 49,
+      "last_line": 50,
+      "start": 104,
+      "stop": 128
+    },
+    "document_sha256": "85161ef0b94ffaf52e8f575b5bd442f225adf564dcdc5a3dd665de714c34db44",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "af61801468944baf6afefedbadab82625b3c0cf36c8232beb5447de0f4971a3e",
+    "flag": {
+      "reference": "RFPQ 25315",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2026-11/item_7e_-_2026-113_-_q3_2026_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf",
+    "text_sha256": "739563c59d2542b80ac7172e2e817e9055af95ab9aac1814fc1434e8bf30fe5e",
+    "evidence_pages": [
+      4,
+      4,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "22-Jul-2026 RFPQ 25315 6 6 $673,175.00 Construction services for 1108575 Ontario Ltd. o/a 14 months 137-229 Danzig Street Facilities landscape revitalization Kon-Strutt Construction Management",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. COR-1020 PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "c8ef88cdd8a8eefe28fa7168039a88d5860df80252baf22c3a0a94c08cae35e4": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The committee reports 5 bids submitted and 3 envelopes opened for 6250 Bathurst Street. Only Bosch Building Technologies Inc. appears in the selected vendor column for that row. Keep this count specific to that RFPQ row. Do not combine site counts.",
+    "contract_index": 34,
+    "named_bidder": "Bosch Building Technologies Inc.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 34,
+      "last_line": 35,
+      "start": 110,
+      "stop": 127
+    },
+    "document_sha256": "85161ef0b94ffaf52e8f575b5bd442f225adf564dcdc5a3dd665de714c34db44",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "af61801468944baf6afefedbadab82625b3c0cf36c8232beb5447de0f4971a3e",
+    "flag": {
+      "reference": "RFPQ 26085-PP",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4,
+      "contract_index": 34
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2026-11/item_7e_-_2026-113_-_q3_2026_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf",
+    "text_sha256": "739563c59d2542b80ac7172e2e817e9055af95ab9aac1814fc1434e8bf30fe5e",
+    "evidence_pages": [
+      6,
+      6,
+      6,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC",
+      "RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "17-Sep-2026 RFPQ 26085- 5 3 $690,089.27 CCTV upgrades Bosch Building 20 weeks 6250 Bathurst Street Facilities PP Technologies Inc. Management",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. COR-1020 PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "cf1db03ed6d8a35bd0f266b0fb45392282a0c5c0297e8a9ed509adb2b96e5d36": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The committee reports 5 bids submitted and 3 envelopes opened for 130 Eglinton Avenue East. Only ABC Security Access Systems appears in the selected vendor column for that row. Keep this count specific to that RFPQ row. Do not combine site counts.",
+    "contract_index": 35,
+    "named_bidder": "ABC Security Access Systems",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 36,
+      "last_line": 37,
+      "start": 109,
+      "stop": 128
+    },
+    "document_sha256": "85161ef0b94ffaf52e8f575b5bd442f225adf564dcdc5a3dd665de714c34db44",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "af61801468944baf6afefedbadab82625b3c0cf36c8232beb5447de0f4971a3e",
+    "flag": {
+      "reference": "RFPQ 26085-PP",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4,
+      "contract_index": 35
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2026-11/item_7e_-_2026-113_-_q3_2026_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf",
+    "text_sha256": "739563c59d2542b80ac7172e2e817e9055af95ab9aac1814fc1434e8bf30fe5e",
+    "evidence_pages": [
+      6,
+      6,
+      6,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC",
+      "RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "17-Sep-2026 RFPQ 26085- 5 3 $574,357.73 CCTVC upgrades ABC Security Access 16 weeks 130 Eglinton Avenue East Facilities PP Systems Management",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. COR-1020 PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "c682f5bbda35c350c68a1ea1a8980d9add3518de2ee34b390989952575f2a29f": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The committee reports 5 bids submitted and 3 envelopes opened for 145 Strathmore Boulevard. Only Bosch Building Technologies Inc. appears in the selected vendor column for that row. Keep this count specific to that RFPQ row. Do not combine site counts.",
+    "contract_index": 36,
+    "named_bidder": "Bosch Building Technologies Inc.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 38,
+      "last_line": 39,
+      "start": 110,
+      "stop": 127
+    },
+    "document_sha256": "85161ef0b94ffaf52e8f575b5bd442f225adf564dcdc5a3dd665de714c34db44",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "af61801468944baf6afefedbadab82625b3c0cf36c8232beb5447de0f4971a3e",
+    "flag": {
+      "reference": "RFPQ 26085-PP",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4,
+      "contract_index": 36
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2026-11/item_7e_-_2026-113_-_q3_2026_procurement_award_committee_awards_and_revenue_contracts_w_attach.pdf",
+    "text_sha256": "739563c59d2542b80ac7172e2e817e9055af95ab9aac1814fc1434e8bf30fe5e",
+    "evidence_pages": [
+      6,
+      6,
+      6,
+      2,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC",
+      "RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "17-Sep-2026 RFPQ 26085- 5 3 $553,788.50 CCTV upgrades Bosch Building 20 weeks 145 Strathmore Boulevard Facilities PP Technologies Inc. Management",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. COR-1020 PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "9ccdeeb8d6bcbdb26df11a85b23b33810d5ccc78416d492a8083add341e64932": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The committee reports 18 bids submitted and 16 envelopes opened for 4100 Lawrence Avenue East. Only Amlin Contracting Ltd. appears in the selected vendor column for that row. Keep this count specific to that RFPQ row. This entry alone does not establish compliance. Do not combine site counts.",
+    "contract_index": 22,
+    "named_bidder": "Amlin Contracting Ltd.",
+    "vendor_column": {
+      "page": 5,
+      "first_line": 35,
+      "last_line": 36,
+      "start": 114,
+      "stop": 136
+    },
+    "document_sha256": "52115d9eb9d0b2b457db5830313605f8f819231d99b4fd74b044017a7cd6dac4",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b3b3273bb34a9c2787293ced6279474608ce05c1c74af777a3f81526b3d75719",
+    "flag": {
+      "reference": "RFPQ 25281",
+      "declared": 18,
+      "actual": 1,
+      "delta": -17
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2026-09/Item%209D%20-%202026-91%20-%20Q2%202026%20Procurement%20Award%20Committee%20Awards%20and%20Revenue%20Contracts%20w%20attach%20%28revised%29.pdf",
+    "text_sha256": "96c69b5e0e8cda20bafc6bb345f209f87d82485e701113e9bb7ea9954774d9e3",
+    "evidence_pages": [
+      5,
+      5,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "11-Jun-2026 RFPQ 25281 18 16 $1,560,100.00 Underground parking garage Amlin Contracting Ltd. 28 months 4100 Lawrence Avenue Facilities repairs East Management",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. COR-1020 PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "e9e21b1f3e65c0852fe051661b4ab4c7d3b43bc835e89bbcd50d828dd28d67ad": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on price, compliance, approval authority, procurement stage or portal identity.",
+    "reason": "The committee reports 13 bids submitted and 13 envelopes opened for 15 Scadding Avenue. Only Uniqueco Building Restoration Inc. appears in the selected vendor column for that row. Keep this count specific to that RFPQ row. This entry alone does not establish compliance. Do not combine site counts.",
+    "contract_index": 26,
+    "named_bidder": "Uniqueco Building Restoration Inc.",
+    "vendor_column": {
+      "page": 6,
+      "first_line": 10,
+      "last_line": 11,
+      "start": 142,
+      "stop": 159
+    },
+    "document_sha256": "52115d9eb9d0b2b457db5830313605f8f819231d99b4fd74b044017a7cd6dac4",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "b3b3273bb34a9c2787293ced6279474608ce05c1c74af777a3f81526b3d75719",
+    "flag": {
+      "reference": "RFPQ 25281",
+      "declared": 13,
+      "actual": 1,
+      "delta": -12
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2026-09/Item%209D%20-%202026-91%20-%20Q2%202026%20Procurement%20Award%20Committee%20Awards%20and%20Revenue%20Contracts%20w%20attach%20%28revised%29.pdf",
+    "text_sha256": "96c69b5e0e8cda20bafc6bb345f209f87d82485e701113e9bb7ea9954774d9e3",
+    "evidence_pages": [
+      6,
+      6,
+      2,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Contract Term Location(s) Date Submitted Division Opened (excl. taxes)",
+      "25-Jun-2026 RFPQ 25281 13 13 $765,520.00 Underground parking garage Uniqueco Building 8 months 15 Scadding Avenue Facilities repairs Restoration Inc. Management",
+      "2. The award is to the supplier(s) whose response meets the specifications and qualification requirements set out in the solicitation and whose response represents the best value to TCHC based on the evaluation criteria set out in the solicitation, including price criteria;",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. COR-1020 PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "aa613d1d67a2db2ccf763f41e87513a66e37b3212ec4692282d9399df566c194": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on reference completion, identity of another call, date, price, compliance or approval.",
+    "reason": "At 2999 Jane Street both quarterly returns report 5 submitted and 5 opened and name only Enform Architects Inc. in that row. The dates and terms disagree. The 4 submissions for 91 Augusta Avenue are separate. Keep the earlier empty bid list open.",
+    "contract_index": 13,
+    "named_bidder": "Enform Architects Inc.",
+    "vendor_column": {
+      "page": 3,
+      "first_line": 65,
+      "last_line": 67,
+      "start": 103,
+      "stop": 137
+    },
+    "document_sha256": "2e16bcdd0ee9e965be9174c48ffce868af321625b6a7ca0e08ae67e98c7aaccb",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "ff2a49bdaeca569ac653595bdd21ffa83fa9cf1f3f0e226f4f61a9a1bb30cd12",
+    "flag": {
+      "reference": "RFQ 21250",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-11/item_13_-_q1_2022_pac_awards_and_revenue_contracts_w_attachment_0_a.pdf",
+    "text_sha256": "967c2b85fb2d798ad5da37639f32ae8c739a66f1d736bd4d698799bf7ba39c2f",
+    "evidence_pages": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "evidence": [
+      "# of Total of Meeting # of Bids Contract TCHC RFX # Envelopes Winning Bids Procurement Category Winning Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "23-Feb- Comprehensive Retrofit Design RFQ 21250 5 5 $769,500.00 Enform Architects Inc. 10 months 2999 Jane Street FM 2022 Services",
+      "3-Feb- Comprehensive Retrofit Design Baird Sampson Neuert RFQ 21250 4 4 $589,000.00 5 months 91 Augusta Ave FM 2022 Services Architects Inc.",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee where the PAC (PAC) has full delegated authority from the Board to award the contract, in line with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC for final approval. Those awards are not included in this table, as BIFAC is the final approving authority for those contracts."
+    ],
+    "supporting_report": {
+      "url": "https://torontohousing.ca/sites/default/files/2023-11/item_2d_-_q4_2021_pac_awards_and_revenue_contracts_w_attachment1_a.pdf",
+      "document_sha256": "580e3f2920333d4ee446d95b954fe334c91ea7c7fdf463f9ad69f3c51b0919de",
+      "text_sha256": "ac7fdd3742a629efceabbe13eb46a5f8a8e14dbda676b11580e151bcf90e9099",
+      "evidence_pages": [
+        4,
+        4,
+        4
+      ],
+      "evidence": [
+        "Meeting RFX # # of Bids # of Envelopes Total of Winning Procurement Winning Vendor(s) Contract Term Location(s) TCHC Date Submitted Opened Bids (excl. taxes) Category Division",
+        "Comprehensive 23-Dec-2021 RFQ 21250 5 5 $769,500.00 Retrofit Design Enform Architects Inc. September 2022 2999 Jane Street FM Services",
+        "Note: This report only includes contract awards approved by the Procurement Award Committee where the PAC (PAC) has full delegated authority from the Board to award the contract, in line with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC for final approval. Those awards are not included in this table, as BIFAC is the final approving authority for those contracts."
+      ]
+    }
+  },
+  "d15f53f68424568fe980e1347beccb31ad8fa030a1e33b6b545f87f71ed9363b": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on reference completion, identity of another call, date, price, compliance or approval.",
+    "reason": "The boiler replacement row at 91 Augusta Ave. reports 6 submitted and 6 opened. Only Bird Mechanical Ltd. appears in its winning vendor column. Preserve the printed fragment 211-3-PP without supplying a missing digit or matching another call.",
+    "contract_index": 6,
+    "named_bidder": "Bird Mechanical Ltd.",
+    "vendor_column": {
+      "page": 3,
+      "first_line": 33,
+      "last_line": 35,
+      "start": 81,
+      "stop": 105
+    },
+    "document_sha256": "1f5e7be4e43477017c17dc5b49135d6d938d0b4231d3609b57629d91760fa49d",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "54283a59d5b5ec58acb0a68df9ddca24982c4d69430048239f1ba7f1e7d7d585",
+    "flag": {
+      "reference": "211-3-PP",
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-11/item_2f_-_q3_2021_pac_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "text_sha256": "26e94d680fc00e8796f262850b75fa1b1ed35ca149615e306b3140088dde384a",
+    "evidence_pages": [
+      3,
+      3,
+      3
+    ],
+    "evidence": [
+      "Meeting RFX # # of Bids # of Total of Winning Procurement Winning Vendor(s) Contract Term Location(s) TCHC Date Submitted Envelopes Bids (excl. taxes) Category Division Opened",
+      "August RFQ 6 6 $777,868.00 Boiler Bird Mechanical December 91 Augusta Ave. FM 5, 2021 211-3- Replacement Ltd. 2021 PP",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee where the PAC (PAC) has full delegated authority from the Board to award the contract, in line with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC for final approval. Those awards are not included in this table, as BIFAC is the final approving authority for those contracts."
+    ]
+  },
+  "ba3b97a8667e2b110bfcf368136c729a6212a440f0c78564cbac0b536ca17b52": {
+    "disposition": "published_subset",
+    "scope": "Printed submission count only. No decision on reference completion, identity of another call, date, price, compliance or approval.",
+    "reason": "The September 2 row for 4301 Kingston Rd. reports 5 submitted and 5 opened and names only Cypruss Contracting Inc. The October 14 row for that address also gives 5 and 5 but names Martinway Contracting Ltd. at a different price. Whether one award replaced the other remains open. This review applies only to the September row.",
+    "contract_index": 11,
+    "named_bidder": "Cypruss Contracting Inc.",
+    "vendor_column": {
+      "page": 4,
+      "first_line": 27,
+      "last_line": 29,
+      "start": 79,
+      "stop": 101
+    },
+    "document_sha256": "1f5e7be4e43477017c17dc5b49135d6d938d0b4231d3609b57629d91760fa49d",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "54283a59d5b5ec58acb0a68df9ddca24982c4d69430048239f1ba7f1e7d7d585",
+    "flag": {
+      "reference": "21163-PP",
+      "declared": 5,
+      "actual": 1,
+      "delta": -4
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-11/item_2f_-_q3_2021_pac_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "text_sha256": "26e94d680fc00e8796f262850b75fa1b1ed35ca149615e306b3140088dde384a",
+    "evidence_pages": [
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "Meeting RFX # # of Bids # of Total of Winning Procurement Winning Vendor(s) Contract Term Location(s) TCHC Date Submitted Envelopes Bids (excl. taxes) Category Division Opened",
+      "Sept 2, RFQ 5 5 $596,450.00 Common Area Cypruss May 2022 4301 Kingston Rd. FM 2021 21163- Renovations Contracting Inc. PP",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee where the PAC (PAC) has full delegated authority from the Board to award the contract, in line with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC for final approval. Those awards are not included in this table, as BIFAC is the final approving authority for those contracts."
+    ],
+    "supporting_report": {
+      "url": "https://torontohousing.ca/sites/default/files/2023-11/item_2d_-_q4_2021_pac_awards_and_revenue_contracts_w_attachment1_a.pdf",
+      "document_sha256": "580e3f2920333d4ee446d95b954fe334c91ea7c7fdf463f9ad69f3c51b0919de",
+      "text_sha256": "ac7fdd3742a629efceabbe13eb46a5f8a8e14dbda676b11580e151bcf90e9099",
+      "evidence_pages": [
+        3,
+        3,
+        3
+      ],
+      "evidence": [
+        "Meeting RFX # # of Bids # of Envelopes Total of Winning Procurement Winning Vendor(s) Contract Term Location(s) TCHC Date Submitted Opened Bids (excl. taxes) Category Division",
+        "Facilities RFQ 21163 Common area 4301 Kingston 14-Oct-2021 5 5 $610,800.00 Martinway Contracting Ltd. May 2022 Management PP renovations Rd. (FM)",
+        "Note: This report only includes contract awards approved by the Procurement Award Committee where the PAC (PAC) has full delegated authority from the Board to award the contract, in line with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC for final approval. Those awards are not included in this table, as BIFAC is the final approving authority for those contracts."
+      ]
+    }
+  },
+  "e5a224d2826eb583aa3a2ba4f965b984ba4987e68321fa30654156b684cc7395": {
+    "disposition": "published_subset",
+    "scope": "Selection rows only. The printed counts cannot establish participation by location or distinct firms across locations.",
+    "reason": "The RFP 22213-PP table reports 9 submitted in both rows. It shows 3 envelopes opened for 1615 Dundas Street East and 2 for 1525 Dundas Street West. Each row names the selected vendor for that location.",
+    "contract_index": 0,
+    "vendor_rows": [
+      {
+        "vendor_column": {
+          "page": 4,
+          "first_line": 17,
+          "last_line": 19,
+          "start": 111,
+          "stop": 133
+        },
+        "named_bidder": "Ainsworth Inc.",
+        "opened": 3
+      },
+      {
+        "vendor_column": {
+          "page": 4,
+          "first_line": 20,
+          "last_line": 21,
+          "start": 111,
+          "stop": 133
+        },
+        "named_bidder": "Bomben Plumbing & Heating Ltd.",
+        "opened": 2
+      }
+    ],
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22213-PP",
+      "declared": 9,
+      "actual": 2,
+      "delta": -7
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "evidence_pages": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "3-Oct-2022 RFP 22213-PP 9 3 $625,323.00 Boiler and Make-up Air Unit Ainsworth Inc. 11 months 1615 Dundas Facilities Replacement Street East Management (“FM”)",
+      "3-Oct-2022 RFP 22213-PP 9 2 $1,659,300.00 Boiler and Make-up Air Unit Bomben Plumbing & 11 months 1525 Dundas FM Replacement Heating Ltd. Street West",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "10f3c09aabbbc24b6305b0b437e3c1db177cf0e48b2714558f0ef5b6837fca9d": {
+    "disposition": "published_subset",
+    "scope": "Selection rows only. The printed counts cannot establish participation by location or distinct firms across locations.",
+    "reason": "The RFP 22170-PP table reports 8 submitted in both rows. It shows 3 envelopes opened for 310 Dundas Street East and 3 for 31, 47-51, 81-85 Gilder Drive. Each row names the selected vendor for that location.",
+    "contract_index": 1,
+    "vendor_rows": [
+      {
+        "vendor_column": {
+          "page": 4,
+          "first_line": 22,
+          "last_line": 23,
+          "start": 111,
+          "stop": 133
+        },
+        "named_bidder": "APlus General Contractors Corp.",
+        "opened": 3
+      },
+      {
+        "vendor_column": {
+          "page": 4,
+          "first_line": 25,
+          "last_line": 26,
+          "start": 111,
+          "stop": 133
+        },
+        "named_bidder": "Martinway Contracting Ltd.",
+        "opened": 3
+      }
+    ],
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFP 22170-PP",
+      "declared": 8,
+      "actual": 2,
+      "delta": -6
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "evidence_pages": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "3-Oct-2022 RFP 22170-PP 8 3 $651,985.00 Common Area Accessibility APlus General 12 months 310 Dundas FM Upgrades Contractors Corp. Street East",
+      "3-Oct-2022 RFP 22170-PP 8 3 $1,588,800.00 Common Area Accessibility Martinway Contracting 10 months 31, 47-51, 81-85 FM Upgrades Ltd. Gilder Drive",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "018c91f70f7837f7acde8bca88f40c5910dac9455626f395f02c4fea12320cee": {
+    "disposition": "published_subset",
+    "scope": "Selection rows only. The printed counts cannot establish participation by location or distinct firms across locations.",
+    "reason": "The RFQ 22227-PP table reports 4 submitted in both rows. It shows 4 envelopes opened for 2180 Ellesmere Road and 4 for 2190 Ellesmere Road. Each row names the selected vendor for that location.",
+    "contract_index": 9,
+    "vendor_rows": [
+      {
+        "vendor_column": {
+          "page": 5,
+          "first_line": 21,
+          "last_line": 22,
+          "start": 109,
+          "stop": 131
+        },
+        "named_bidder": "Gablie Construction and Fabrication Inc.",
+        "opened": 4
+      },
+      {
+        "vendor_column": {
+          "page": 5,
+          "first_line": 24,
+          "last_line": 25,
+          "start": 109,
+          "stop": 131
+        },
+        "named_bidder": "Richview Renovations and Restorations Ltd.",
+        "opened": 4
+      }
+    ],
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFQ 22227-PP",
+      "declared": 4,
+      "actual": 2,
+      "delta": -2
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "evidence_pages": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "15-Nov-2022 RFQ 22227-PP 4 4 $1,644,585.00 Common Area Interior Gablie Construction 12 months 2180 Ellesmere FM Renovations and Fabrication Inc. Road",
+      "15-Nov-2022 RFQ 22227-PP 4 4 $1,605,962.17 Common Area Interior Richview Renovations 12 months 2190 Ellesmere FM Renovations and Restorations Ltd. Road",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "78319830c22da8cc21cae785557e3a9d6af9befafa62d72f399614853d77dada": {
+    "disposition": "published_subset",
+    "scope": "Selection rows only. The printed counts cannot establish participation by location or distinct firms across locations.",
+    "reason": "The RFQ 22292-PP table reports 4 submitted in both rows. It shows 4 envelopes opened for 75 Tandridge Crescent and 4 for 90 Parma Court. The same vendor appears at both locations.",
+    "contract_index": 21,
+    "vendor_rows": [
+      {
+        "vendor_column": {
+          "page": 6,
+          "first_line": 29,
+          "last_line": 31,
+          "start": 109,
+          "stop": 131
+        },
+        "named_bidder": "Moose Power Inc.",
+        "opened": 4
+      },
+      {
+        "vendor_column": {
+          "page": 6,
+          "first_line": 32,
+          "last_line": 34,
+          "start": 109,
+          "stop": 131
+        },
+        "named_bidder": "Moose Power Inc.",
+        "opened": 4
+      }
+    ],
+    "document_sha256": "ccef127b7157e257afb2720abce44f728f29e9b26cd0e6185caeb0a24a6cfd10",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "0e71b42086da56fbab1d3a010f65e642ce91de344af77baea1d157ffb7c9305e",
+    "flag": {
+      "reference": "RFQ 22292-PP",
+      "declared": 4,
+      "actual": 2,
+      "delta": -2
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-10/item_6_-_q4_2022_procurement_award_committee_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "text_sha256": "a460720732560fe88026318bca5894cbc6bce8ff98c9175ec452e8f3a8350654",
+    "evidence_pages": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "evidence": [
+      "# of Total Value of Meeting # of Bids Contract TCHC RFX # Envelopes Selected Bids Procurement Category Selected Vendor(s) Location(s) Date Submitted Term Division Opened (excl. taxes)",
+      "22-Dec-2022 RFQ 22292-PP 4 4 $1,040,820.00 Engineering, Procurement and Moose Power Inc. 8 months 75 Tandridge FM Construction of Solar Photovoltaic Crescent Carport System",
+      "22-Dec-2022 RFQ 22292-PP 4 4 $1,148,320.00 Engineering, Procurement and Moose Power Inc. 8 months 90 Parma Court FM Construction of Solar Photovoltaic Carport System",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee pursuant to its delegated authority in accordance with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC or the Board for final approval. Those awards are not included in this table."
+    ]
+  },
+  "26de1c9a1d6eb294b5eecc3cd5b3870588a6d2e6e037813e66676532dbbeffd0": {
+    "disposition": "published_subset",
+    "scope": "Selection rows only. The printed counts cannot establish participation by location or distinct firms across locations.",
+    "reason": "The 21139 PP table reports 6 submitted in both rows. It shows 5 envelopes opened for 30 & 40 Teesdale Place and 5 for 100 High Park Ave. Each row names the selected vendor for that location.",
+    "contract_index": 9,
+    "vendor_rows": [
+      {
+        "vendor_column": {
+          "page": 4,
+          "first_line": 17,
+          "last_line": 19,
+          "start": 80,
+          "stop": 101
+        },
+        "named_bidder": "Eurotech Safety Inc.",
+        "opened": 5
+      },
+      {
+        "vendor_column": {
+          "page": 4,
+          "first_line": 20,
+          "last_line": 22,
+          "start": 80,
+          "stop": 101
+        },
+        "named_bidder": "Greater Toronto Fire Protection Ltd.",
+        "opened": 5
+      }
+    ],
+    "document_sha256": "1f5e7be4e43477017c17dc5b49135d6d938d0b4231d3609b57629d91760fa49d",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "54283a59d5b5ec58acb0a68df9ddca24982c4d69430048239f1ba7f1e7d7d585",
+    "flag": {
+      "reference": "21139 PP",
+      "declared": 6,
+      "actual": 2,
+      "delta": -4
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-11/item_2f_-_q3_2021_pac_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "text_sha256": "26e94d680fc00e8796f262850b75fa1b1ed35ca149615e306b3140088dde384a",
+    "evidence_pages": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "evidence": [
+      "Meeting RFX # # of Bids # of Total of Winning Procurement Winning Vendor(s) Contract Term Location(s) TCHC Date Submitted Envelopes Bids (excl. taxes) Category Division Opened",
+      "August RFP 6 5 $722,925.00 Garage Dry Eurotech Safety April 2022 30 & 40 Teesdale FM 19, 21139 Sprinkler Inc. Place 2021 PP Replacement",
+      "August RFP 6 5 $576,260.00 Garage Dry Greater Toronto April 2022 100 High Park Ave. FM 19, 21139 Sprinkler Fire Protection 2021 PP Replacement Ltd.",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee where the PAC (PAC) has full delegated authority from the Board to award the contract, in line with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC for final approval. Those awards are not included in this table, as BIFAC is the final approving authority for those contracts."
+    ]
+  },
+  "43ccdb61a0b9b2fc4b751570132612a040e0d89089c76733d02d11d78e76e3fa": {
+    "disposition": "published_subset",
+    "scope": "Selection rows only. The printed counts cannot establish participation by location or distinct firms across locations.",
+    "reason": "The 21116-PP table reports 4 submitted in both rows. It shows 4 envelopes opened for Edgeley Village Driftwood and 4 for 200‐374 Bay Mills Boulevard. The same vendor appears at both locations.",
+    "contract_index": 14,
+    "vendor_rows": [
+      {
+        "vendor_column": {
+          "page": 5,
+          "first_line": 10,
+          "last_line": 12,
+          "start": 82,
+          "stop": 104
+        },
+        "named_bidder": "Firenza Plumbing & Heating Ltd.",
+        "opened": 4
+      },
+      {
+        "vendor_column": {
+          "page": 5,
+          "first_line": 13,
+          "last_line": 15,
+          "start": 82,
+          "stop": 104
+        },
+        "named_bidder": "Firenza Plumbing & Heating Ltd.",
+        "opened": 4
+      }
+    ],
+    "document_sha256": "1f5e7be4e43477017c17dc5b49135d6d938d0b4231d3609b57629d91760fa49d",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "54283a59d5b5ec58acb0a68df9ddca24982c4d69430048239f1ba7f1e7d7d585",
+    "flag": {
+      "reference": "21116-PP",
+      "declared": 4,
+      "actual": 2,
+      "delta": -2
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-11/item_2f_-_q3_2021_pac_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "text_sha256": "26e94d680fc00e8796f262850b75fa1b1ed35ca149615e306b3140088dde384a",
+    "evidence_pages": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "evidence": [
+      "Meeting RFX # # of Bids # of Total of Winning Procurement Winning Vendor(s) Contract Term Location(s) TCHC Date Submitted Envelopes Bids (excl. taxes) Category Division Opened",
+      "Sept RFP 4 4 $1,850,377.00 Site Services Firenza Plumbing September Edgeley Village FM 30, 21116- Retrofit & Heating Ltd. 2022 Driftwood 2021 PP",
+      "Sept RFP 4 4 $525,482.50 Site Services Firenza Plumbing December 200‐374 Bay Mills FM 30, 21116- Retrofit & Heating Ltd. 2021 Boulevard 2021 PP",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee where the PAC (PAC) has full delegated authority from the Board to award the contract, in line with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC for final approval. Those awards are not included in this table, as BIFAC is the final approving authority for those contracts."
+    ]
+  },
+  "c29e7aa6cb85ff140e130cbb3ee26ef790f3ad2949648de215e2e5ca1d70a6f2": {
+    "disposition": "published_subset",
+    "scope": "Selection rows only. The printed counts cannot establish participation by location or distinct firms across locations.",
+    "reason": "The 21175‐PP table reports 8 submitted in both rows. It shows 8 envelopes opened for 5005 Dundas Street W. and 57 Mabelle Ave. and 8 for 720 Trethewey Dr. Each row names the selected vendor for that location.",
+    "contract_index": 15,
+    "vendor_rows": [
+      {
+        "vendor_column": {
+          "page": 5,
+          "first_line": 16,
+          "last_line": 18,
+          "start": 82,
+          "stop": 104
+        },
+        "named_bidder": "Green Leaf Contracting Inc.",
+        "opened": 8
+      },
+      {
+        "vendor_column": {
+          "page": 5,
+          "first_line": 27,
+          "last_line": 29,
+          "start": 82,
+          "stop": 104
+        },
+        "named_bidder": "Cypruss Contracting Inc.",
+        "opened": 8
+      }
+    ],
+    "document_sha256": "1f5e7be4e43477017c17dc5b49135d6d938d0b4231d3609b57629d91760fa49d",
+    "prompt_version": "v1-b63aa8c835ae",
+    "response_sha256": "54283a59d5b5ec58acb0a68df9ddca24982c4d69430048239f1ba7f1e7d7d585",
+    "flag": {
+      "reference": "21175‐PP",
+      "declared": 8,
+      "actual": 2,
+      "delta": -6
+    },
+    "url": "https://torontohousing.ca/sites/default/files/2023-11/item_2f_-_q3_2021_pac_awards_and_revenue_contracts_w_attachment_a.pdf",
+    "text_sha256": "26e94d680fc00e8796f262850b75fa1b1ed35ca149615e306b3140088dde384a",
+    "evidence_pages": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "evidence": [
+      "Meeting RFX # # of Bids # of Total of Winning Procurement Winning Vendor(s) Contract Term Location(s) TCHC Date Submitted Envelopes Bids (excl. taxes) Category Division Opened",
+      "Sept RFQ 8 8 $638,604.80 Tenant Service Green Leaf June 2022 5005 Dundas Street FM 30, 21175‐ Hub Contracting Inc. W. and 57 Mabelle 2021 PP Construction Ave.",
+      "Sept RFQ 8 8 $593,470.00 Tenant Service Cypruss July 2022 720 Trethewey Dr. FM 30, 21175‐ Hub Contracting Inc. 2021 PP Construction",
+      "Note: This report only includes contract awards approved by the Procurement Award Committee where the PAC (PAC) has full delegated authority from the Board to award the contract, in line with the PAC Charter. PAC also approves contracts above their approval authority limit for recommendation to BIFAC for final approval. Those awards are not included in this table, as BIFAC is the final approving authority for those contracts."
+    ]
+  }
+}
