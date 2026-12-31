@@ -52,15 +52,37 @@ def _profiles():
 def test_replay_retains_both_government_relations_versions_without_inventing_awards(archive, capsys):
     args = ["import-reviewed", "bonfire-files"]
     assert cli.main(args) == 0
-    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 44}
+    from toronto_bids.sources.bonfire_publishers import FILES
+
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": len(FILES)}
     profiles = _profiles()
-    assert {k: len(p["bonfire_documents"]) for k, p in profiles.items()} == {
-        "the-atmospheric-fund": 20, "toronto-community-housing": 19,
-        "toronto-public-library": 1, "exhibition-place": 3, "waterfront-toronto": 1,
-    }
-    quay, = profiles["waterfront-toronto"]["bonfire_documents"]
-    assert quay["kind"] == "solicitation" and quay["portal_url"].endswith("/39388")
+    # Verify each attachment under its own buyer and opportunity. A total
+    # alone can hide a missing file paired with a misassigned one.
+    assert sorted(
+        (buyer, doc["portal_url"], doc["source_url"], doc["kind"], doc["sha256"])
+        for buyer, profile in profiles.items() for doc in profile["bonfire_documents"]
+    ) == sorted(
+        (entry["buyer"], entry["opportunity"], entry["source_url"], entry["kind"], entry["sha256"])
+        for entry in FILES
+    )
+    waterfront = profiles["waterfront-toronto"]["bonfire_documents"]
+    quay, = [doc for doc in waterfront if doc["kind"] == "solicitation"]
+    assert quay["portal_url"].endswith("/39388")
     assert "%2B%20Addenda%201-8" in quay["filename"]
+    assert sorted(
+        (doc["portal_url"].rsplit("/", 1)[1], doc["filename"])
+        for doc in waterfront if doc["kind"] == "supporting"
+    ) == [
+        ("32855", "meeting-book---finance--audit---risk-management-committee---may-27--2021--amended-5-27-21-.pdf"),
+        ("39388", "Backgrounder%20-%20Quayside%20Development%20Opportunity%20%28February%2015%2C%202022%29.pdf"),
+        ("40806", "Waterfront_Accessibility_Design_Guidelines_%28Version_1.0_December_2023%29_FINAL-ua.pdf"),
+        ("45272", "July%2027%202022%20WDRP%20Minutes%20-%20Adopted_0.pdf"),
+        ("51298", "Board%20Book%20-%20Finance%2C%20Audit%20%26%20Risk%20Management%20Committee%20Meeting%20-%20September%2022%2C%202022.pdf"),
+        ("51298", "Meeting%20Book%20-%20Board%20of%20Directors%20-%20June%2012%2C%202023%20%28amended%29.pdf"),
+        ("64609", "Finance%2C%20Audit%20%26%20Risk%20Management%20Committee%20Meeting%20-%20September%2021%2C%202023.pdf"),
+        ("64978", "Seabus_Feasibility_Study_UA_Secured.pdf"),
+        ("66605", "Keating%20Channel%20Pedestrian%20Bridge%20Design%20Competition%20-%20Public%20Engagement%20Summary%20-%20May%20to%20October%202023%20-%20updated%20-%20Final%20UA.pdf"),
+    ]
     items = profiles["the-atmospheric-fund"]["bonfire_documents"]
     versions = [d for d in items if d["portal_url"] == "https://taf.bonfirehub.ca/opportunities/94259"]
     assert len(versions) == 2 and len({d["sha256"] for d in versions}) == 2

@@ -482,5 +482,104 @@
     "title": "RFQ #2020-14: Quayside Development Opportunity",
     "closing_date": "2021-05-28T18:00:00+00:00",
     "buyer_label": null
+  },
+  {
+    "buyer": "waterfront-toronto",
+    "reference": "RFQ #2020-14",
+    "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/39388",
+    "source_url": "https://www.waterfrontoronto.ca/sites/default/files/2022-04/Backgrounder%20-%20Quayside%20Development%20Opportunity%20%28February%2015%2C%202022%29.pdf",
+    "sha256": "41d3b0d6497e9a5bccf1ca320d99f59dea911e843c9d9f1e21c25376196557b1",
+    "kind": "supporting",
+    "title": "RFQ #2020-14: Quayside Development Opportunity",
+    "closing_date": "2021-05-28T18:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "waterfront-toronto",
+    "reference": "RFQ #2023-12",
+    "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/66605",
+    "source_url": "https://www.waterfrontoronto.ca/sites/default/files/2024-05/Keating%20Channel%20Pedestrian%20Bridge%20Design%20Competition%20-%20Public%20Engagement%20Summary%20-%20May%20to%20October%202023%20-%20updated%20-%20Final%20UA.pdf",
+    "sha256": "e92cff55d3872d2d473476d211aac244e962ebbec1ac4b39cd4518ef95dfefdd",
+    "kind": "supporting",
+    "title": "RFQ #2023-12: Keating Channel Pedestrian Bridge",
+    "closing_date": "2023-06-19T18:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "waterfront-toronto",
+    "reference": "RFP #2021-08",
+    "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/40806",
+    "source_url": "https://www.waterfrontoronto.ca/sites/default/files/2024-01/Waterfront_Accessibility_Design_Guidelines_%28Version_1.0_December_2023%29_FINAL-ua.pdf",
+    "sha256": "aa0e795edcb4ae62469203594b3bad79c20f3ef6462b058f67300ebd0b4430e9",
+    "kind": "supporting",
+    "title": "RFP #2021-08: Accessibility Framework for Waterfront Wide Initiative",
+    "closing_date": "2021-04-26T18:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "waterfront-toronto",
+    "reference": "RFP #2022-27",
+    "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/64978",
+    "source_url": "https://www.waterfrontoronto.ca/sites/default/files/2026-01/Seabus_Feasibility_Study_UA_Secured.pdf",
+    "sha256": "1bc20b3b0c0c2d8221bbf2c855d198e07ee3b85190e923c871b9c7203bd265a7",
+    "kind": "supporting",
+    "title": "RFP# 2022-27: Water Taxi and Seabus Feasibility Study",
+    "closing_date": "2023-05-11T18:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "waterfront-toronto",
+    "reference": "RFP #2019-42",
+    "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/32855",
+    "source_url": "https://www.waterfrontoronto.ca/sites/default/files/documents/meeting-book---finance--audit---risk-management-committee---may-27--2021--amended-5-27-21-.pdf",
+    "sha256": "ba1fb6ea76e8c03bc79d138b09d37c70c9fae7e03eed0abe22f3d2d7b9c5bc63",
+    "kind": "supporting",
+    "title": "RFP #2019-42: Queens Quay East Extension and Cherry Street LRT, Road and Public Realm Design Services",
+    "closing_date": "2020-08-11T20:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "waterfront-toronto",
+    "reference": "RFP #2021-21-NDA",
+    "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/45272",
+    "source_url": "https://www.waterfrontoronto.ca/sites/default/files/2022-10/July%2027%202022%20WDRP%20Minutes%20-%20Adopted_0.pdf",
+    "sha256": "b2669adaa0e89a32d1cc85f68c38cc12486bc412408d9e84cd3b610046003cac",
+    "kind": "supporting",
+    "title": "RFP #2021-21-NDA: Quayside Infrastructure and Public Realm Design ",
+    "closing_date": "2021-10-01T18:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "waterfront-toronto",
+    "reference": "RFP #2022-04-NDA",
+    "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/51298",
+    "source_url": "https://www.waterfrontoronto.ca/sites/default/files/2022-09/Board%20Book%20-%20Finance%2C%20Audit%20%26%20Risk%20Management%20Committee%20Meeting%20-%20September%2022%2C%202022.pdf",
+    "sha256": "d2c36858710c589484dad38a68d6ada38f2a146d3f994c429d89392e3d02deb8",
+    "kind": "supporting",
+    "title": "RFP #2022-04 - NDA: Construction Management Services - Quayside and Related Infrastructure ",
+    "closing_date": "2022-05-04T18:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "waterfront-toronto",
+    "reference": "RFP #2022-04-NDA",
+    "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/51298",
+    "source_url": "https://www.waterfrontoronto.ca/sites/default/files/2023-06/Meeting%20Book%20-%20Board%20of%20Directors%20-%20June%2012%2C%202023%20%28amended%29.pdf",
+    "sha256": "fa52842d5b5b372ad20128a1eed6c18769e187302d429c8545c2fe8eb9eee98f",
+    "kind": "supporting",
+    "title": "RFP #2022-04 - NDA: Construction Management Services - Quayside and Related Infrastructure ",
+    "closing_date": "2022-05-04T18:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "waterfront-toronto",
+    "reference": "RFP #2023-10 - NDA",
+    "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/64609",
+    "source_url": "https://www.waterfrontoronto.ca/sites/default/files/2023-09/Finance%2C%20Audit%20%26%20Risk%20Management%20Committee%20Meeting%20-%20September%2021%2C%202023.pdf",
+    "sha256": "afc3d210def0ce5c2603eb987f64d8c93930671cde203174f5d45640c78f8830",
+    "kind": "supporting",
+    "title": "RFP #2023-10 - NDA: Construction Management Services – Broadview Eastern Flood Protection Project",
+    "closing_date": "2023-05-01T18:00:00+00:00",
+    "buyer_label": null
   }
 ]
