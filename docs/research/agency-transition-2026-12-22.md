@@ -28,6 +28,14 @@ The [November roadmap, page 68](https://www.torontoseniorshousing.ca/wp-content/
 
 None of the 969 listing records has a posting date. Only three have a 2027 closing date, all labelled Toronto Community Housing. After December 31, run the comparison with the new response date and `--compare 2026-12-22`. Check a newly listed or redirected TSHC or joint call against dated issuer instructions or the [active bids table](https://torontohousing.ca/partner-tchc/procurement-opportunities/current-opportunities-and-active-bids). Record the department, posting date and destination URL together. If the only changes concern older notices or TCHC alone, keep the venue check open.
 
+### December 31 issuer check
+
+At 09:39 UTC the TCHC active bids table showed the same three titles, reference numbers, release dates and Bonfire links as on December 22. The retained Bonfire baseline labels all three Toronto Community Housing. The issuer table identifies Bonfire and Biddingo as tender document sites and directs readers to Bonfire for past awards. [Active bids table](https://torontohousing.ca/partner-tchc/procurement-opportunities/current-opportunities-and-active-bids)
+
+The December 15 TSHC Board package discusses the shared-service agreement and expenses on pages 68 and 71. The January 5 budget meeting still had no linked papers on the Board index. The venue check remains open until a dated TSHC or joint notice, or a new issuer instruction, establishes where TSHC is publishing after year-end. [December 15 materials](https://www.torontoseniorshousing.ca/wp-content/uploads/2026/12/TSHC-Board-Public-Matrial-Package-December-15-2026.pdf#page=68) · [Board index](https://www.torontoseniorshousing.ca/about/board-of-directors/board-meetings/)
+
+The two saved issuer pages have SHA-256 `e1efbb2b04a9c8845088645fc5385b850dc719e971c1ad030335818384d3e87c` (December 22) and `9083de359c54d72432185f56b76dd2a7e957f87a1b919071415479d33dd86a9f` (December 31).
+
 ## TRCA schedule and notices
 
 [Ontario’s December 14 decision](https://ero.ontario.ca/notice/026-0740) directs municipal appointments before the February 1, 2027 transition. [Central Lake Ontario Conservation Authority](https://www.cloca.com/post/conservation-authority-amalgamation-update-project-executive-selected-for-central-lake-ontario-regi) identifies the successor as Central Lake Ontario Regional Conservation Authority. Neither source establishes when the existing procurement and minutes sites will change.
