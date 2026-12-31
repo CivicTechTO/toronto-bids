@@ -482,5 +482,82 @@
     "title": "RFQ #2020-14: Quayside Development Opportunity",
     "closing_date": "2021-05-28T18:00:00+00:00",
     "buyer_label": null
+  },
+  {
+    "buyer": "toronto-public-library",
+    "reference": "TPL 004-2017",
+    "opportunity": "https://torontopubliclibrary.bonfirehub.ca/opportunities/7153",
+    "source_url": "https://www.dri.ca/docs/Toronto_Public_Library_RFP_Business_Continuity_Consulting_Services_Posting.pdf",
+    "sha256": "a7ae794ddaed0a7093080d25a056aaa2aaecaef6a53afe8abffb76b7f8ef050e",
+    "kind": "supporting",
+    "title": "BUSINESS CONTINUITY CONSULTING SERVICES",
+    "closing_date": "2017-02-23T16:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "toronto-public-library",
+    "reference": "ARTIR-2026",
+    "opportunity": "https://torontopubliclibrary.bonfirehub.ca/opportunities/104243",
+    "source_url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/03/ArtIR-2026-Expression-of-Interest.pdf",
+    "sha256": "3023e2bd28cee08d8e4725fd415dafa26c473223a563451a55a81bbea2dd988f",
+    "kind": "solicitation",
+    "title": "ARTS MENTOR IN RESIDENCE - Spring/Summer 2026",
+    "closing_date": "2026-04-24T21:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "toronto-public-library",
+    "reference": "IIR-NYCL-2026",
+    "opportunity": "https://torontopubliclibrary.bonfirehub.ca/opportunities/105435",
+    "source_url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/Innovator-in-Residence-Applied-AI-Development-Expression-of-Interest.pdf",
+    "sha256": "5ddf4b5283cb26294e7abb6265bfdaea33b50a28ed975f38a69ee647ad0f1038",
+    "kind": "solicitation",
+    "title": "INNOVATOR IN RESIDENCE (FALL 2026) - Applied AI Development",
+    "closing_date": "2026-05-16T04:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "toronto-public-library",
+    "reference": "IIR-RI-2026",
+    "opportunity": "https://torontopubliclibrary.bonfirehub.ca/opportunities/105438",
+    "source_url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/04/Innovator-in-Residence-AI-Literacy-and-Public-Life-Expression-of-Interest.pdf",
+    "sha256": "04716597b9c673545eda9cc78ea5ebc15a93daacf38168130518e0b201b8247a",
+    "kind": "solicitation",
+    "title": "INNOVATOR IN RESIDENCE (FALL 2026) - AI Literacy and Public Life",
+    "closing_date": "2026-05-16T04:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "toronto-public-library",
+    "reference": "IIR-ACD-2026",
+    "opportunity": "https://torontopubliclibrary.bonfirehub.ca/opportunities/106169",
+    "source_url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/05/Innovator-in-Residence-Civic-Innovation-Expression-of-Interest.pdf",
+    "sha256": "d193eda5cb8106821b7b2d5bcbc1031f3741a2c4fe45193cfff9787603347190",
+    "kind": "solicitation",
+    "title": "INNOVATOR IN RESIDENCE (FALL 2026) - CIVIC INNOVATION",
+    "closing_date": "2026-06-08T04:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "toronto-public-library",
+    "reference": "IIR-ACD-2026",
+    "opportunity": "https://torontopubliclibrary.bonfirehub.ca/opportunities/106169",
+    "source_url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/05/Innovator-in-Residence-Civic-Innovation-Expression-of-Interest-Extended.pdf",
+    "sha256": "8647793a68dfdf1594f0ee8854e41243ae40f0d5c02d89553864c4a326895e89",
+    "kind": "solicitation",
+    "title": "INNOVATOR IN RESIDENCE (FALL 2026) - CIVIC INNOVATION",
+    "closing_date": "2026-06-08T04:00:00+00:00",
+    "buyer_label": null
+  },
+  {
+    "buyer": "toronto-public-library",
+    "reference": "NYCL-WIR-Spring-2027",
+    "opportunity": "https://torontopubliclibrary.bonfirehub.ca/opportunities/113137",
+    "source_url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2026/11/TPL-2027-Spring-NYCL-WIR-Short-Stories-Expression-of-Interest.pdf",
+    "sha256": "e4692af66867507246ba8807a93fc9cee38806d06a97bbb509902d9046982e22",
+    "kind": "solicitation",
+    "title": "WRITER IN RESIDENCE (SPRING 2027) AT NYCL: SHORT STORIES",
+    "closing_date": "2026-12-18T21:00:00+00:00",
+    "buyer_label": null
   }
 ]

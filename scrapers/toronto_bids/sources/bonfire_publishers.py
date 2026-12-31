@@ -1,4 +1,4 @@
-"""Issuer-hosted PDFs associated with reviewed, exact Bonfire listings."""
+"""Public issuer documents associated with reviewed, exact Bonfire listings."""
 
 from importlib import resources
 import json
