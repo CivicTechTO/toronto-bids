@@ -1,0 +1,69 @@
+# The reports have different authority. The named votes approve a ceiling.
+# The two historical accounts describe a contract already awarded.
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2010/September-30/Supplementary_Reports/Consultant_Engineeri.pdf?rev=83c99f8d374d45d3aa7a1ac362c66484&hash=B657DF533C71C5F87FE637EDF3B88A95","fde716ee88740870e4c68af4c7c7a6aef0e8c70aceac4c8f3014f0defe1fdc74","ttc_archive_document"]
+decision = ["https://www.ttc.ca/All-public-meetings/board/2010/board-meetings-sep-30","f3886d98fae448386b25b1698174f24ce390f2e0ee4e6e87982339636fa149c7","inline"]
+heading = "16. Procurement Authorization – Consultant Engineering Support – Light Rail Vehicle Engineering"
+review = "d398ceb48e56122b607373b5ce15125a0b6a37a393d14f1097a04f126b72089c"
+
+[[reports.calls]]
+title = "Legacy low-floor light rail vehicles – one year of engineering support"
+supplier = "Booz Allen Hamilton Inc."
+date = "2010-09-30"
+amount = "$1,300,000.00"
+lot = "Upset limit, sole source"
+submission = "Sole-source proposal"
+status = "not_stated"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2011/May-11/Supplementary_Reports/Toronto-York-Spadina-Subwy-Extension---Contract-A85-104---In.PDF?rev=4d9be486bfe04c0c992dc3012625b50d&hash=930A7870762E12FDD3B3C8912BF04E97","93b9b2909a7bcc42eb216b669f4521e10126f7b4b2bdd0d4621d5f1fa06f5229","ttc_archive_document"]
+decision = ["https://www.ttc.ca/All-public-meetings/board/2011/board-meetings-may-11","3e5c339738d5db511498c4056f6e4b56b7029551fb62c3008be5d7ad3d19a61e","inline"]
+heading = "11. Procurement Authorization – Toronto-York Spadina Subway Extension Project - Independent Engineer – Contract A85-104"
+review = "fa67795affbe0973fc022993541d9d219d4a58f9e275e4460e0be58daf3f3c5b"
+
+# The meeting adopted the recommendation on page 1. Negotiations were a condition.
+[[reports.calls]]
+reference = "A85-104"
+title = "Toronto-York Spadina Subway Extension – independent engineer, subject to negotiations"
+supplier = "B.F. Bahm & Associates Inc."
+date = "2011-05-11"
+amount = "$1,500,000.00"
+lot = "Conditional authorization, sole-source upset limit"
+conditional = true
+
+# Page 2 names just one of three respondents. Page 3 records the termination notice.
+[[reports.calls]]
+reference = "A85-71"
+title = "Toronto-York Spadina Subway Extension – earlier independent engineer contract"
+supplier = "Planmac Inc."
+date = "2008-10-03"
+amount = "$2,900,000.00"
+lot = "Original upset limit"
+history_page = 2
+submission = "Earlier public competition, highest-rated qualified proponent"
+status = "compliant"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/June-24/Reports/PA_Armoured_Car_Services_for_Collector_BoothBanking.pdf?rev=7530f4f326a742cbbd2fe5b295aaae80&hash=E9E13D188FE598659B95543A841D4101","810274918cc7026866d819613023a864abd5bd06740d919e1a22493ea737798b","ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2014/June-24/Decisions/PA_Armoured_Car_Services.pdf?rev=66efbce1f52f4b41bbea4cb69b005fd9&hash=847E17A543419D93A8106E3BB28493F3","40baf979cc6dc59def4a03449a1d3b2432985890871b42558928d6f3609dad51","ttc_archive_decision"]
+review = "5055749c8d4a408d793e72ddb6d6e26c3241463469cd51e44174c750c2151f97"
+
+# The separate G4S transition amendment belongs to the predecessor contract.
+[[reports.calls]]
+title = "Armoured Car Services for Collector Booth Banking"
+supplier = "INKAS Security Services Limited"
+date = "2014-06-24"
+amount = "$2,000,000"
+lot = "Five-year upset limit from notification"
+submission = "Lowest priced qualified bidder"
+status = "compliant"
+
+[[reports]]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2016/January-21/Reports/PA_Computer_Aided_Dispatch_Automatic_Vehicle_Location_CAD_AV.pdf?rev=dbb8fa7992fb4a47bed2683faeccdb6f&hash=A75FC0533FF9D0F659D68B289B75EA0A","7611980bed47eefee4386ec23124d76e29d4ef0593bec54e4904d5b79f53cf60","ttc_archive_report"]
+review = "e75ee6bc3eb9589de2b89277d142dd79fdf15ef01ee9783827a864c576145f7d"
+
+# Page 5 distinguishes this earlier contract from the 2016 implementation.
+[[reports.calls]]
+title = "2014 CAD/AVL governance advice on procurement, delivery and deployment"
+supplier = "IBI Group"
+history_page = 5

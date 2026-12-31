@@ -1,6 +1,7 @@
 """Explicit contract awards adopted in the TTC's published minutes."""
 
 from collections import Counter
+from dataclasses import replace
 import hashlib
 from importlib import resources
 from pathlib import Path
@@ -201,8 +202,10 @@ def _rows(conn, buyer, folder):
             if ref in seen:
                 raise ValueError(f"Repeated TTC vote for {ref}")
             seen.add(ref)
+            scan = item.get("tabulation", {})
+            posted = scan.get("posted_date") if scan.get("reference") == ref else None
             rows["agency_solicitation"].append(AgencySolicitation(
-                buyer, ref, title, status="awarded", source=SOURCE,
+                buyer, ref, title, status="awarded", source=SOURCE, posted_date=posted,
             ))
             for index, (name, amount) in enumerate(suppliers):
                 if kind.endswith(("tender", "proposal")) or kind in ("proposal limit", "proposal limits"):
@@ -312,6 +315,15 @@ def import_history(conn, data_dir):
     _overlaps(conn, buyer[0], rows["agency_award"])
     where = "buyer_id=? AND source=?"
     params = (buyer[0], SOURCE)
+    # Prior reviews included the bids from the scan without its posting date.
+    # Compare every other field before filling that single blank.
+    dates = []
+    for index, row in enumerate(rows["agency_solicitation"]):
+        if row.posted_date and conn.execute("""
+            SELECT 1 FROM agency_solicitation WHERE buyer_id=? AND source=? AND native_ref=? AND posted_date IS NULL
+        """, (*params, row.native_ref)).fetchone():
+            dates.append((row.posted_date, *params, row.native_ref))
+            rows["agency_solicitation"][index] = replace(row, posted_date=None)
     missing = {}
     for table, items in rows.items():
         if not items and conn.execute(f"SELECT 1 FROM {table} WHERE {where}", params).fetchone():
@@ -320,4 +332,9 @@ def import_history(conn, data_dir):
     for items in missing.values():
         for row in items:
             db.upsert_row(conn, row, overwrite=False)
-    return {table: len(items) for table, items in missing.items()}
+    counts = {table: len(items) for table, items in missing.items()}
+    counts["agency_solicitation"] += conn.executemany("""
+        UPDATE agency_solicitation SET posted_date=?
+        WHERE buyer_id=? AND source=? AND native_ref=? AND posted_date IS NULL
+    """, dates).rowcount
+    return counts

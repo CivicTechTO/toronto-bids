@@ -1095,3 +1095,36 @@ missing_board_date = true
 kind = "ttc_archive_report"
 report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/July-14/13_BY_Capacity_Improvements_PAA.PDF?rev=21cc9ecca456465782536a8dbcd0d4ad&hash=88BC468A4AD23995CF62CBBFC69CC74B"
 sha256 = "59593e88563b98ecc702552cfdbb89dddbd6e23e1bc5f6dd2984ed16bbc9413a"
+
+
+# The bidding update identifies ABYS1-1 and the February 5 price submission.
+# The notice also carries T14PM12867. Do not copy its publication date.
+[[links]]
+native_ref = "ABYS1-1"
+title = "Leslie Barns – Leslie Street Connection Track and associated utility work"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2013/February-25/Reports/Leslie_Barnes__Lesli.pdf?rev=6c6adb9fe0ff4218ae89802ada0bd37c&hash=6F63E62756602CE08703983F4FB7C692"
+sha256 = "8d3f7b80846f4bc79156c280750f9778a5d5f1e21e30a085ff4dcd568e252164"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879550592"
+portal_title = "ABYS1-1 - T14PM12867 - ASHBRIDGES BAY MAINTENANCE AND STORAGE FACILITY – LESLIE STREET CONNECTION TR"
+title_ref = "T14PM12867"
+portal_posted_date = "2012-12-17"
+closing_date = "2013-02-05"
+missing_board_date = true
+notice_dates_only = true
+
+# The Board gives the initial advertisement and the extended closing day.
+# Both public windows have to agree before linking the later notice.
+[[links]]
+native_ref = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/June-22/Reports/Procurement_Authorization_Payment_Card_Processing_Services.pdf?rev=ea2dfcca88154e1f89756dd620425162&hash=EF76051449539B967F7F0B52AAE8CAB0"
+title = "Payment Card Processing"
+report_url = "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2015/June-22/Reports/Procurement_Authorization_Payment_Card_Processing_Services.pdf?rev=ea2dfcca88154e1f89756dd620425162&hash=EF76051449539B967F7F0B52AAE8CAB0"
+sha256 = "52515870a904f1926e7836ff9449cae328b6d92c8679b29185047f0d2a8584b4"
+kind = "ttc_archive_report"
+portal_url = "https://www.merx.com/public/supplier/interception/view-notice/879540546"
+portal_title = "P04PN14917 - PAYMENT CARD PROCESSING"
+title_ref = "P04PN14917"
+other_notice_url = "https://www.merx.com/public/supplier/interception/view-notice/879704500"
+posted_date = "2015-02-11"
+first_closing_date = "2015-03-05"
+portal_posted_date = "2015-03-26"
+closing_date = "2015-04-07"

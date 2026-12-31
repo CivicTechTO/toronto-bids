@@ -444,3 +444,25 @@ def test_other_totten_orders_must_match_the_reviewed_contract_and_date(conn, sta
     with pytest.raises(ValueError, match="duplicate"):
         votes.import_history(conn, staged)
     assert count == conn.total_changes
+
+
+def test_tabulation_dates_only_the_first_public_competition_and_upgrades_in_place(conn, staged):
+    votes.import_history(conn, staged)
+    first = conn.execute("SELECT * FROM agency_solicitation WHERE native_ref='A85-78'").fetchone()
+    assert first["posted_date"] == "2008-08-18" and first["closing_date"] is None
+    assert conn.execute("SELECT posted_date FROM agency_solicitation WHERE native_ref='A85-83'").fetchone()[0] is None
+    conn.execute("UPDATE agency_solicitation SET posted_date=NULL WHERE native_ref='A85-78'")
+    assert votes.import_history(conn, staged) == {
+        "agency_solicitation": 1, "agency_bid": 0, "agency_award": 0,
+    }
+    assert tuple(conn.execute("SELECT * FROM agency_solicitation WHERE id=?", (first["id"],)).fetchone()) == tuple(first)
+    assert not any(votes.import_history(conn, staged).values())
+
+
+def test_a_different_public_advertisement_blocks_the_entire_update(conn, staged):
+    votes.import_history(conn, staged)
+    conn.execute("UPDATE agency_solicitation SET posted_date='2008-11-28' WHERE native_ref='A85-78'")
+    before = conn.total_changes
+    with pytest.raises(ValueError, match="Conflicting"):
+        votes.import_history(conn, staged)
+    assert conn.total_changes == before

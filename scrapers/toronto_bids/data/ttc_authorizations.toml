@@ -821,7 +821,7 @@ calls = [
 url = "https://www.ttc.ca/All-public-meetings/board/2008/board-meetings-oct-23"
 date = "2008-10-23"
 sha256 = "aa6d48236dd9b12612eaab96a409bb7b1298e8710cd2a455a2aec9d8b4e242ca"
-review = "e39519665e59fdce187e43779ca81a8b36ba1e56583b103a62dd3ef85c12cbbf"
+review = "a38425f3758d5d6fca05684c29c57e0510bbc0a2fb02de56e111a294ab26f6aa"
 calls = []
 
 [[reports.agenda]]
@@ -834,6 +834,7 @@ awards = [["Inspec-Sol Inc.", "$3,500,000.00"]]
 [reports.tabulation]
 # The scanned December 2008 report distinguishes the first contract on p. 2 from the later list on p. 4.
 reference = "A85-78"
+posted_date = "2008-08-18"
 document = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2008/December-17/Supplementary_Reports/Geotechnical-Enginee.pdf", "b651159ea3e178d79a2859f56416eb781d7d53fff4965ca1c075dc8e0248908f", "ttc_archive_document"]
 page = 2
 stage = "Original request for proposals"
