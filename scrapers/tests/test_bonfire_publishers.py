@@ -18,8 +18,15 @@ requires_pdfinfo = pytest.mark.skipif(shutil.which("pdfinfo") is None, reason="P
 
 
 @pytest.fixture
-def archive(tmp_path, monkeypatch):
+def archive(tmp_path, monkeypatch, request):
     from toronto_bids.sources import bonfire_publishers
+
+    if getattr(request, "param", None) == "original_waterfront_package":
+        # Exercise the original solicitation alongside the government relations versions.
+        monkeypatch.setattr(bonfire_publishers, "FILES", [
+            entry for entry in bonfire_publishers.FILES
+            if (entry["buyer"], entry["kind"]) != ("waterfront-toronto", "supporting")
+        ])
 
     database = tmp_path / "bids.sqlite"
     monkeypatch.setattr(config, "DB_PATH", database)
@@ -44,12 +51,36 @@ def archive(tmp_path, monkeypatch):
     return paths
 
 
+@requires_pdfinfo
+def test_waterfront_supporting_pdfs_follow_their_reviewed_notices(archive, capsys):
+    args = ["import-reviewed", "bonfire-files"]
+    assert cli.main(args) == 0
+    capsys.readouterr()
+    profile = _profiles()["waterfront-toronto"]
+    documents = profile["bonfire_documents"]
+    quay, = [doc for doc in documents if doc["kind"] == "solicitation"]
+    assert quay["portal_url"].endswith("/39388") and "%2B%20Addenda%201-8" in quay["filename"]
+    supporting = [doc for doc in documents if doc["kind"] == "supporting"]
+    assert sorted(doc["portal_url"].rsplit("/", 1)[1] for doc in supporting) == [
+        "32855", "39388", "40806", "45272", "51298", "51298", "64609", "64978", "66605",
+    ]
+    assert len({doc["sha256"] for doc in supporting}) == 9
+    assert all(doc["source_url"].startswith("https://www.waterfrontoronto.ca/sites/default/files/")
+               and doc["source_url"].endswith("/" + doc["filename"]) for doc in supporting)
+    assert not profile["bids"] and not profile["awards"]
+    assert not list(config.DATA_DIR.glob("agencies/bonfire/*/details/*.json"))
+    assert cli.main(args) == 0
+    assert json.loads(capsys.readouterr().out) == {"bonfire_document": 0}
+    assert _profiles()["waterfront-toronto"] == profile
+
+
 def _profiles():
     with db.connect(config.DB_PATH) as conn:
         return {b["slug"]: b for b in build_export_document(conn)["buyers"] if b["bonfire_documents"]}
 
 
 @requires_pdfinfo
+@pytest.mark.parametrize("archive", ["original_waterfront_package"], indirect=True)
 def test_replay_retains_both_government_relations_versions_without_inventing_awards(archive, capsys):
     args = ["import-reviewed", "bonfire-files"]
     assert cli.main(args) == 0
