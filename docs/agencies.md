@@ -192,6 +192,18 @@ On CreateTO’s MERX profile, a nonblank Owner Organization takes precedence. If
 | MERX | `no_result_tabs` | The public notice advertised neither tab. |
 | MERX | `legacy_gated` | An older account-gated notice. Only the public listing is retained. |
 
+Read `bidder_disclosure` in the MERX `capture.json` receipt by notice ID, including leading zeros. A successful listing search can still have no public bidder names. The receipt describes only its requested buyer, sections and search. A resumed backfill can reuse verified pages. `reused_pages` counts reads from the local cache.
+
+| State | Evidence in this capture |
+| --- | --- |
+| `bidder_rows` | One or more named rows. These can include “No Bid” or an unpublished price. |
+| `no_result_tabs`, `award_tab` | No result tabs or only an award tab. |
+| `empty_bid_results` | The bid tab explicitly said “No Files” with no named rows. |
+| `access_required` | The public listing points to a gated notice. |
+| `failed`, `not_checked`, `not_requested` | A failed detail, a detail left unchecked after a stop, or a listing-only run. |
+
+`bidder_disclosure_complete` requires a complete capture with at least one notice and named rows for every notice. It cannot establish how many firms submitted or whether the buyer published every name. If two different notices in the capture advertise the same bid results URL, both fail the check. MERX prints no reference on those results, so the importer keeps the listings and withholds the ambiguous details.
+
 Run `tb backfill-portal-metadata` to fill gaps from the latest successfully archived Bonfire collections and MERX notice pages. It checks manifest and content hashes and matches existing URLs within each buyer and source. It never contacts a portal, creates listings, replaces populated fields or advances observation dates. Each buyer's changes commit together. Subsequent live captures update the observations.
 
 For the other [shared-services check](https://github.com/CivicTechTO/toronto-bids/issues/318), the [Toronto Seniors Housing procurement policy](https://www.torontoseniorshousing.ca/policies/procurement-policy/) describes procurement administered by Toronto Community Housing. The December 18 release has 912 Toronto Community Housing listings, 22 Toronto Seniors Housing listings and 35 joint listings. After December 31, 2026 check the current policy, any new procurement venue and the department on new notices. Retain historical buyer labels if the service changes.

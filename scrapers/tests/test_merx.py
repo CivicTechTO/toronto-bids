@@ -88,6 +88,15 @@ def test_open_capture_is_idempotent_archived_and_exported(conn, tmp_path):
     assert not conn.execute('SELECT * FROM agency_award').fetchall()
 
 
+def test_listing_only_run_cannot_claim_bidder_disclosure(conn, tmp_path):
+    report, _, _ = run(conn, tmp_path, lambda _: httpx.Response(200, content=body('ttc.html')),
+                       sections=['open'])
+    assert report['complete'] and report['listings'] == 10
+    assert report['bidder_disclosure_complete'] is False
+    assert len(report['bidder_disclosure']) == 10
+    assert set(report['bidder_disclosure'].values()) == {'not_requested'}
+
+
 def test_incremental_window_is_explicitly_not_complete_history(conn, tmp_path):
     report, calls, _ = run(conn, tmp_path, lambda req: httpx.Response(200, content=body('closed.html')), sections=['closed'])
     assert len(calls) == 1 and report['listings'] == 25
@@ -316,6 +325,8 @@ def test_resume_completes_real_nine_page_history_and_rechecks_live_population(co
     final,calls,_=run(conn,tmp_path,handler,sections=['closed'],backfill=True,resume=True,max_requests=8)
     assert final['complete'] and final['sections']['closed']['captured']==210
     assert len(calls)==8  # seven new pages plus live first-page revalidation
+    assert first['reused_pages'] == 0
+    assert final['reused_pages'] == 2
     assert conn.execute('SELECT COUNT(*) FROM portal_listing').fetchone()[0]==210
     assert conn.execute("SELECT COUNT(*) FROM merx_notice WHERE notice_id='879704954'").fetchone()[0]==1
 
@@ -405,6 +416,8 @@ def test_listing_denial_stops_details_too(conn,tmp_path):
     report,calls,_=run(conn,tmp_path,handler,sections=['open','closed'],details=True)
     assert len(calls)==2 and report['failures']
     assert report['listings']==10 and report['detail_facts']==0
+    assert report['bidder_disclosure_complete'] is False
+    assert set(report['bidder_disclosure'].values()) == {'not_checked'}
 
 
 def test_additive_stage_and_publication_migration_preserves_held_facts(conn):
@@ -429,7 +442,10 @@ def test_nightly_runner_captures_details_and_isolates_buyers(conn,monkeypatch):
     monkeypatch.setattr(mx,'capture_portal',capture)
     results=mx.run_merx_capture(conn)
     assert len(results)==len([p for p in config.MERX_PORTALS if p['enabled']])
-    assert results[config.MERX_PORTALS[0]['slug']]['failures']==['source unavailable']
+    failed = results[config.MERX_PORTALS[0]['slug']]
+    assert failed['failures'] == ['source unavailable']
+    assert failed['bidder_disclosure'] == {}
+    assert failed['bidder_disclosure_complete'] is False
     assert all(opts['details'] is True and not opts.get('backfill') for slug,opts in calls)
     assert results[config.MERX_PORTALS[1]['slug']]['listings']==1
 
@@ -451,6 +467,216 @@ def detail_handler(fail_after_good=None):
     return handler
 
 
+def _closed_notice(path):
+    return f"""<html><title>{PORTAL['body']}</title><body>
+        <span>1 Closed Solicitation</span>
+        <table><tr>
+          <td><a class="solicitation-link" href="{path}">Closed tender</a></td>
+          <td class="sol-buyer-name">{PORTAL['body']}</td>
+          <td class="sol-publication-date"><div class="date-value">2025/05/20</div></td>
+          <td class="sol-closing-date"><div class="date-value">2025/06/20</div></td>
+        </tr></table></body></html>"""
+
+
+def test_repeated_section_cannot_replace_an_incomplete_window(conn, tmp_path):
+    pages = iter([body('closed.html'), _closed_notice('/solicitations/test/0000199408')])
+
+    def respond(req):
+        return httpx.Response(200, content=next(pages))
+
+    report, calls, _ = run(conn, tmp_path, respond, sections=['closed', 'closed'])
+    assert not report['complete']
+    assert len(calls) == 1 and report['sections']['closed']['captured'] == 25
+
+
+def test_closed_notice_without_tabs_has_no_bidder_disclosure(conn, tmp_path):
+    nid = '0000199408'
+    listing = _closed_notice('/solicitations/example/' + nid)
+    detail = ('<div>' + _field('Reference Number', nid)
+              + _field('Issuing Organization', PORTAL['body']) + '</div>')
+
+    def respond(req):
+        return httpx.Response(200, text=detail if req.url.path.endswith(nid) else listing)
+
+    report, calls, _ = run(conn, tmp_path, respond, sections=['closed'], details=True)
+    assert report['complete'] and len(calls) == 2
+    assert report['bidder_disclosure_complete'] is False
+    assert report['bidder_disclosure'] == {nid: 'no_result_tabs'}
+    saved = tmp_path / 'agencies' / 'merx' / PORTAL['slug'] / 'capture.json'
+    assert json.loads(saved.read_text()) == report
+
+
+def test_bidder_disclosure_uses_current_tab_even_with_older_rows(conn, tmp_path):
+    listing = _closed_notice('/solicitations/example/' + GOOD_NOTICE)
+    fields = _field('Reference Number', GOOD_NOTICE) + _field('Issuing Organization', PORTAL['body'])
+    award = body('award-fragment.js').replace(b'0000331101', GOOD_NOTICE.encode())
+
+    def capture(tabs, bid_file):
+        links = ''.join(f'<a data-ajax-url="/public/solicitations/526480708/abstract/{tab}"></a>' for tab in tabs)
+        detail = f'<div>{fields}{links}</div>'
+
+        def respond(req):
+            if req.url.path.endswith('/award'):
+                return httpx.Response(200, content=award)
+            if req.url.path.endswith('/bid-results'):
+                return httpx.Response(200, content=body(bid_file))
+            return httpx.Response(200, text=detail if req.url.path.endswith(GOOD_NOTICE) else listing)
+
+        report, _, _ = run(conn, tmp_path, respond, sections=['closed'], details=True)
+        assert not report['failures']
+        return report
+
+    named = capture(['bid-results'], 'bid-fragment.js')
+    assert named['bidder_disclosure_complete'] is True
+    assert named['bidder_disclosure'] == {GOOD_NOTICE: 'bidder_rows'}
+
+    award_only = capture(['award'], None)
+    assert award_only['complete'] and award_only['detail_facts'] == 1
+    assert award_only['bidder_disclosure_complete'] is False
+    assert award_only['bidder_disclosure'] == {GOOD_NOTICE: 'award_tab'}
+
+    empty = capture(['bid-results', 'award'], 'bids-empty-publication.js')
+    assert empty['bidder_disclosure_complete'] is False
+    assert empty['bidder_disclosure'] == {GOOD_NOTICE: 'empty_bid_results'}
+    assert empty['detail_notes'][0]['kind'] == 'no_bidder_disclosure'
+    assert conn.execute('SELECT count(*) FROM agency_bid').fetchone()[0] == 8
+
+
+def test_named_no_bids_and_resumed_pages_are_explicit(conn, tmp_path):
+    import re
+
+    listing = _closed_notice('/solicitations/example/' + GOOD_NOTICE)
+    fragment = re.sub(rb'\$[\d,]+\.\d{2}', b'No Bid', body('bid-fragment.js'))
+
+    def respond(req):
+        if req.url.path.endswith('/bid-results'):
+            return httpx.Response(200, content=fragment)
+        if req.url.path.endswith(GOOD_NOTICE):
+            return httpx.Response(200, content=body('result-detail.html'))
+        return httpx.Response(200, text=listing)
+
+    first, _, _ = run(conn, tmp_path, respond, sections=['closed'], details=True, backfill=True)
+    resumed, calls, _ = run(conn, tmp_path, respond, sections=['closed'], details=True, backfill=True, resume=True)
+    assert first['bidder_disclosure_complete'] and resumed['bidder_disclosure_complete']
+    assert first['bidder_disclosure'] == resumed['bidder_disclosure'] == {GOOD_NOTICE: 'bidder_rows'}
+    assert first['reused_pages'] == 0 and resumed['reused_pages'] == 3
+    assert len(calls) == 1
+    held = conn.execute('SELECT status, bid_price FROM agency_bid').fetchall()
+    assert len(held) == 8 and all(tuple(row) == ('No Bid', None) for row in held)
+
+
+def _closed_notices(first, *more):
+    def page(nid):
+        return html.fromstring(_closed_notice('/solicitations/test/' + nid))
+
+    tree = page(first)
+    tree.xpath('//span')[0].text = f'{1 + len(more)} Closed Solicitations'
+    for nid in more:
+        tree.xpath('//table')[0].append(page(nid).xpath('//tr')[0])
+    return html.tostring(tree, encoding='unicode')
+
+
+@pytest.mark.parametrize("backfill", [False, True])
+def test_interrupted_capture_saves_verified_notices_and_records_failure(conn, tmp_path, backfill):
+    other = '0000199408'
+    listing = _closed_notices(GOOD_NOTICE, other)
+
+    def respond(req):
+        if req.url.path.endswith(other):
+            raise KeyboardInterrupt
+        if req.url.path.endswith('/closed-bids'):
+            return httpx.Response(200, text=listing)
+        return detail_handler()(req)
+
+    with pytest.raises(KeyboardInterrupt):
+        run(conn, tmp_path, respond, sections=['closed'], details=True, backfill=backfill)
+    saved = tmp_path / 'agencies' / 'merx' / PORTAL['slug'] / 'capture.json'
+    report = json.loads(saved.read_text())
+    assert report['detail_facts'] == 8 and conn.execute('SELECT count(*) FROM agency_bid').fetchone()[0] == 8
+    assert report['failures'] and not report['complete'] and not report['bidder_disclosure_complete']
+    assert report['bidder_disclosure'] == {GOOD_NOTICE: 'bidder_rows', other: 'not_checked'}
+
+
+def test_local_permission_error_cannot_impersonate_a_legacy_gate(conn, tmp_path, monkeypatch):
+    listing = _closed_notice('/solicitations/example/' + GOOD_NOTICE)
+
+    def respond(req):
+        return httpx.Response(200, text=listing) if req.url.path.endswith('/closed-bids') else detail_handler()(req)
+
+    run(conn, tmp_path, respond, sections=['closed'], details=True, backfill=True)
+    read = Path.read_text
+
+    def blocked(path, *args, **kwargs):
+        text = read(path, *args, **kwargs)
+        if path.parent.name == 'backfill-pages' and json.loads(text)['url'].endswith(GOOD_NOTICE):
+            raise PermissionError('unreadable resume pointer')
+        return text
+
+    monkeypatch.setattr(Path, 'read_text', blocked)
+    report, _, _ = run(conn, tmp_path, respond, sections=['closed'], details=True, backfill=True, resume=True)
+    assert report['bidder_disclosure'] == {GOOD_NOTICE: 'failed'}
+    assert not report['detail_gaps'] and 'unreadable resume pointer' in report['failures'][0]
+
+
+def test_shared_bid_tab_cannot_credit_two_notices(conn, tmp_path):
+    first, second, other = '0000199408', '0000199409', '0000199410'
+    listing = _closed_notices(first, second, other)
+
+    def respond(req):
+        if req.url.path.endswith('/bid-results'):
+            return httpx.Response(200, content=body('bid-fragment.js'))
+        nid = req.url.path.rsplit('/', 1)[-1]
+        if nid.isdigit():
+            detail = body('result-detail.html').replace(GOOD_NOTICE.encode(), nid.encode())
+            if nid == other:
+                detail = detail.replace(b'4109202665', b'4109202666')
+            return httpx.Response(200, content=detail)
+        return httpx.Response(200, text=listing)
+
+    report, _, _ = run(conn, tmp_path, respond, sections=['closed'], details=True)
+    assert report['listings'] == 3 and report['detail_facts'] == 8
+    assert not report['complete'] and not report['bidder_disclosure_complete']
+    assert report['bidder_disclosure'] == {first: 'failed', second: 'failed', other: 'bidder_rows'}
+    assert sum('shared' in f for f in report['failures']) == 2
+    held = conn.execute('SELECT native_ref FROM agency_bid').fetchall()
+    assert len(held) == 8 and all(row[0].endswith(other) for row in held)
+
+
+def test_recent_results_window_does_not_prove_complete_bidder_disclosure(conn, tmp_path):
+    def respond(req):
+        if req.url.path.endswith('/bid-results'):
+            return httpx.Response(200, content=body('bid-fragment.js'))
+        nid = req.url.path.rsplit('/', 1)[-1]
+        if nid.isdigit():
+            detail = body('result-detail.html').replace(GOOD_NOTICE.encode(), nid.encode())
+            return httpx.Response(200, content=detail.replace(b'4109202665', nid.encode()))
+        return httpx.Response(200, content=body('bidresults.html'))
+
+    report, _, _ = run(conn, tmp_path, respond, sections=['results'], details=True)
+    assert not report['failures'] and report['listings'] == 25
+    assert set(report['bidder_disclosure'].values()) == {'bidder_rows'}
+    assert report['bidder_disclosure_complete'] is False
+
+
+def test_no_listings_cannot_establish_bidder_disclosure(conn, tmp_path):
+    page = f'<html><title>{PORTAL["body"]}</title><body>0 Closed Solicitations</body></html>'
+    report, _, _ = run(conn, tmp_path, lambda _: httpx.Response(200, text=page), sections=['closed'], details=True)
+    assert report['complete'] and not report['listings']
+    assert report['bidder_disclosure'] == {}
+    assert report['bidder_disclosure_complete'] is False
+
+
+def test_legacy_disclosure_stays_gated_without_a_detail_request(conn, tmp_path):
+    nid = '879704200'
+    page = _closed_notice('/public/supplier/interception/view-notice/' + nid)
+    report, calls, _ = run(conn, tmp_path, lambda _: httpx.Response(200, text=page),
+                           sections=['closed'], details=True)
+    assert len(calls) == 1 and not report['failures']
+    assert report['detail_gaps'][0]['notice_id'] == nid
+    assert report['bidder_disclosure_complete'] is False
+    assert report['bidder_disclosure'] == {nid: 'access_required'}
+
+
 def test_detail_capture_and_mid_run_failure_keep_completed_notices(conn, tmp_path):
     report, calls, waits = run(conn, tmp_path, detail_handler(), sections=['results'], details=True)
     assert report['detail_facts'] == 8 and len(calls) > 3
@@ -460,6 +686,11 @@ def test_detail_capture_and_mid_run_failure_keep_completed_notices(conn, tmp_pat
     report2, _, _ = run(conn, tmp_path, detail_handler(httpx.Response(403)), sections=['results'], details=True)
     assert report2['detail_facts'] == 8
     assert any(f.startswith('detail:') for f in report2['failures']) and not report2['complete']
+    assert report2['bidder_disclosure_complete'] is False
+    assert report2['bidder_disclosure'][GOOD_NOTICE] == 'bidder_rows'
+    states = list(report2['bidder_disclosure'].values())
+    assert states.count('failed') == 1
+    assert states.count('not_checked') == 23
 
 
 def test_real_marked_empty_publication_has_no_fabricated_bidders():
