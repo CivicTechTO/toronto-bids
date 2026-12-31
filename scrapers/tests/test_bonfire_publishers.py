@@ -74,6 +74,15 @@ def test_replay_retains_both_government_relations_versions_without_inventing_awa
     assert len(versions) == 2 and len({d["sha256"] for d in versions}) == 2
     assert len({d["portal_url"] for d in items}) == 13
     assert sum(d["kind"] == "addendum" for d in items) == 5
+    housing = profiles["toronto-community-housing"]["bonfire_documents"]
+    assert len(housing) == 27
+    strategy = [d for d in housing if d["portal_url"].endswith("/99740")]
+    assert len(strategy) == len({d["sha256"] for d in strategy}) == 5
+    assert all(d["kind"] == "supporting" and "torontoseniorshousing.ca/" in d["source_url"] for d in strategy)
+    assert {d["portal_url"].rsplit("/", 1)[-1] for d in housing
+            if d["source_url"].endswith("TSHC-Board-Public-Material-Package-July-8-2026.pdf")} == {
+        "66307", "69181", "99740",
+    }
     assert all(not b["awards"] and not b["bids"] for b in profiles.values())
     assert not list(config.DATA_DIR.glob("agencies/bonfire/*/details/*.json"))
     assert cli.main(args) == 0

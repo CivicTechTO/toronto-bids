@@ -473,6 +473,94 @@
     "buyer_label": "TCHC/TSHC"
   },
   {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 23-001",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/61573",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2023/08/PUBLIC-TSHC-Board-Meeting-Package-2023.08.03.pdf",
+    "sha256": "c8a9a76c31a7872c454e2faa02d17704632a3bf880372b279ad0ed69ba492967",
+    "kind": "supporting",
+    "title": "Development of Tenant Engagement Model Framework for Toronto Seniors Housing Corporation (TSHC) ",
+    "closing_date": "2023-02-06T19:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 23-005",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/69181",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/07/TSHC-Board-Public-Material-Package-July-8-2026.pdf",
+    "sha256": "b406d45bb0dd942c23aa9a4a09a4ad79d5b10f0b4de6c98903d08b344e8a4e54",
+    "kind": "supporting",
+    "title": "Senior Tenant Experience Survey",
+    "closing_date": "2023-08-16T18:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 23063",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/66307",
+    "source_url": "https://torontohousing.ca/sites/default/files/2024-02/item_4_-_1_public_board_minutes_-_december_6_2023_r.pdf",
+    "sha256": "6ba94fe3049907f7686b5de6080fe4addd1728b8cb386195dcb1d87aca04d1b6",
+    "kind": "supporting",
+    "title": "RFP 23063 - Employee Benefits Carrier Services Program",
+    "closing_date": "2023-10-05T18:00:00+00:00",
+    "buyer_label": "TCHC/TSHC"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 25-009",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/99740",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/02/TSHC-QTEC-Public-Material-Package-February-23-2026-v2.pdf",
+    "sha256": "af325e5e0d244ada1a4a203bcde67387c767a8572ff535107c3ac95ad1d556a3",
+    "kind": "supporting",
+    "title": "Strategic Planning Consultant",
+    "closing_date": "2025-12-16T19:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 25-009",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/99740",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/04/TSHC-Board-Public-Material-Package-April-28-2026-Version-2.pdf",
+    "sha256": "508382124d3073a3ed529457c3657ea4bd6572a607ee5324b6dcab9356b252e9",
+    "kind": "supporting",
+    "title": "Strategic Planning Consultant",
+    "closing_date": "2025-12-16T19:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 25-009",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/99740",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/07/TSHC-Board-Public-Material-Package-July-8-2026.pdf",
+    "sha256": "b406d45bb0dd942c23aa9a4a09a4ad79d5b10f0b4de6c98903d08b344e8a4e54",
+    "kind": "supporting",
+    "title": "Strategic Planning Consultant",
+    "closing_date": "2025-12-16T19:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 25-009",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/99740",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/09/TSHC-Board-Public-Package-September-8-2026.pdf",
+    "sha256": "fdddf2d5f08c71078f828285dafeff2888f21a683d745dc4970b67d81d07b28b",
+    "kind": "supporting",
+    "title": "Strategic Planning Consultant",
+    "closing_date": "2025-12-16T19:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
+    "buyer": "toronto-community-housing",
+    "reference": "RFP 25-009",
+    "opportunity": "https://torontohousing.bonfirehub.ca/opportunities/99740",
+    "source_url": "https://www.torontoseniorshousing.ca/wp-content/uploads/2026/11/TSHC-Board-Public-Package-November-10-2026-v2.pdf",
+    "sha256": "7be9e08ee2c51b5fedffb50dc0b95fb38ff347586f2f8f1786bf60299b264f78",
+    "kind": "supporting",
+    "title": "Strategic Planning Consultant",
+    "closing_date": "2025-12-16T19:00:00+00:00",
+    "buyer_label": "Toronto Seniors Housing"
+  },
+  {
     "buyer": "waterfront-toronto",
     "reference": "RFQ #2020-14",
     "opportunity": "https://waterfrontoronto.bonfirehub.ca/opportunities/39388",
