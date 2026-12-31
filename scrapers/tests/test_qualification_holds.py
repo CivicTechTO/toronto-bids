@@ -212,3 +212,219 @@ def test_december_supplement_covers_only_bound_holds_without_replacing_earlier_d
         assert item["document_sha256"] and item["text_sha256"] and item["response_sha256"]
         assert item["scope"] and item["reason"]
     assert audit.inventory(inventory, earlier | reviewed) == audit.inventory(inventory, earlier)
+
+
+@pytest.fixture
+def committee(conn):
+    text = ["Call No.: RFQ 123", "Recommended Bidder: @Example Ltd.", "Number of Bids: Two (2)"]
+    sha = "a"*64
+    result = {"contracts": [{"reference": "RFQ 123", "declared_submissions": 2, "stage": "single_stage",
+                             "bids": [], "awards": [{"supplier_name": "Other"}]}]}
+    mark_extracted(conn, sha, EXTRACTOR_VERSION, result_json=json.dumps(result))
+    conn.execute("INSERT INTO background_pdf(url,sha256,text) VALUES (?,?,?)", (URL, sha, "\f".join(text)))
+    report = count_discrepancy_report(conn)
+    key = report["findings"][0]["review_key"]
+    hold = dict(review_key=key, contract_index=0, organization="Bid Committee", review_group="empty bidder list",
+                reason="Bids missing", source_detail="Appendix 4", source=[1, 2, 3])
+    book = {URL: dict(pdf_sha256=sha, holds=[hold],
+                      passages=[[i, 0, len(s), digest(s.encode())] for i, s in enumerate(text, 1)])}
+    review = dict(position=1, appendix=4, declared=2, stage="single_stage", reference="RFQ 123", count=[3],
+                  labels=[["@Example Ltd.", "bidder", [2]]])
+    notes = {URL: dict(pdf_sha256=sha, reviews={key: review})}
+    rows, proofs = audit.verify(conn, book, report)
+    return book, rows, proofs, notes
+
+
+def test_committee_evidence_preserves_the_open_warning_and_escapes_spreadsheet_names(conn, committee):
+    book, rows, proofs, notes = committee
+    before = count_discrepancy_report(conn)
+    record, = audit.committee_rows(conn, book, rows, proofs, notes)
+    assert record["status"] == "hold" and record["review_key"] == rows[0]["review_key"]
+    assert record["position"] == "1" and record["source_detail"] == "Appendix 4"
+    assert record["participant"] == "'@Example Ltd." and record["role"] == "bidder"
+    assert record["participant_pages"] == "2" and record["count_pages"] == "3"
+    assert record["printed_count"] == "Number of Bids: Two (2)"
+    assert record["declared"] == "2" and record["cached_bid_rows"] == "0"
+    assert record["review"] == "partial" and record["cache_stage"] == "single_stage"
+    assert record["names_in_call"] == "1"
+    assert before == count_discrepancy_report(conn) and before["unresolved"] == 1
+
+
+@pytest.mark.parametrize("change", [
+    "missing", "foreign URL", "wrong key", "PDF", "moved", "appendix", "count", "position", "stage",
+    "reference", "other recipient", "other role", "wrong heading", "wrong passage", "wrong count",
+    "unbound text", "no labels", "extra name", "duplicate name", "cached bids", "missing bids",
+    "duplicate passage", "boolean passage", "unreviewed rule", "closed",
+])
+def test_committee_queue_rejects_stale_or_unbound_attributions(conn, committee, change):
+    book, rows, proofs, notes = committee
+    group = notes[URL]
+    key = rows[0]["review_key"]
+    item = group["reviews"][key]
+    name = item["labels"][0]
+    if change == "missing":
+        notes.clear()
+    elif change == "foreign URL":
+        notes[COPY] = notes.pop(URL)
+    elif change == "wrong key":
+        group["reviews"]["0"*64] = group["reviews"].pop(key)
+    elif change == "PDF":
+        group["pdf_sha256"] = "d"*64
+    elif change == "moved":
+        rows[0]["source_url"] = COPY
+    elif change == "appendix":
+        item["appendix"] = 1
+    elif change == "count":
+        item["declared"] = 1
+    elif change == "position":
+        item["position"] = 4
+    elif change == "stage":
+        item["stage"] = "prequalification_then_tender"
+    elif change == "reference":
+        item["reference"] = "RFP 123"
+    elif change == "other recipient":
+        name[0] = "Other"
+    elif change == "other role":
+        name[1] = "proponent"
+    elif change == "wrong heading":
+        name[1] = "awardee"
+    elif change == "wrong passage":
+        name[2] = [1]
+    elif change == "wrong count":
+        item["count"] = [2]
+    elif change == "unbound text":
+        book[URL]["holds"][0]["source"].remove(2)
+    elif change == "no labels":
+        item["labels"] = []
+    elif change == "extra name":
+        item["labels"].append(["Never listed", "bidder", [2]])
+    elif change == "duplicate name":
+        item["labels"].append(name)
+    elif change in ("cached bids", "missing bids"):
+        result = json.loads(conn.execute("SELECT result_json FROM extraction_cache").fetchone()[0])
+        if change == "cached bids":
+            result["contracts"][0]["bids"] = [{"supplier_name": "Already there"}]
+        else:
+            result["contracts"][0].pop("bids")
+        conn.execute("UPDATE extraction_cache SET result_json=?", (json.dumps(result),))
+    elif change == "duplicate passage":
+        name[2] = [2, 2]
+    elif change == "boolean passage":
+        name[2] = [True, 2]
+    elif change == "unreviewed rule":
+        name[1] = "allocation"
+    elif change == "closed":
+        rows[0]["status"] = "resolved"
+    with pytest.raises(ValueError):
+        audit.committee_rows(conn, book, rows, proofs, notes)
+
+
+def test_supplemental_allocation_rule_must_be_verified_on_its_page(conn, committee):
+    book, rows, proofs, notes = committee
+    rule = "The awards are to the low bidders meeting specifications in each category."
+    conn.execute("UPDATE background_pdf SET text=text || ?", ("\f" + rule,))
+    group = notes[URL]
+    item = group["reviews"][rows[0]["review_key"]]
+    item["labels"][0] = ["@Example Ltd.", "allocation", [2, 4]]
+    item["passages"] = [[4, 0, len(rule), digest(rule.encode())]]
+    record, = audit.committee_rows(conn, book, rows, proofs, notes)
+    assert record["participant_pages"] == "2, 4" and record["participant_passages"] == "2, 4"
+    assert proofs["a"*64]["passages"][-1] == (4, rule)
+    assert audit.committee_rows(conn, book, rows, proofs, notes) == [record]
+    assert len(proofs["a"*64]["passages"]) == 4
+    item["passages"][0][0] = 3
+    with pytest.raises(ValueError, match="Changed passage"):
+        audit.committee_rows(conn, book, rows, proofs, notes)
+
+
+def test_conflict_requires_an_explanation_and_keeps_the_hold_unallocated(conn, committee):
+    book, rows, proofs, notes = committee
+    item = notes[URL]["reviews"][rows[0]["review_key"]]
+    item.update(conflict=[2, 3], labels=[])
+    record, = audit.committee_rows(conn, book, rows, proofs, notes)
+    assert record["review"] == "conflict" and record["participant"] == record["role"] == ""
+    assert record["names_in_call"] == "" and record["status"] == "hold"
+    item["labels"] = [["@Example Ltd.", "bidder", [2]]]
+    with pytest.raises(ValueError):
+        audit.committee_rows(conn, book, rows, proofs, notes)
+
+
+def test_pinned_committee_notes_cover_only_existing_empty_calls():
+    book, notes = audit.register(), audit.committee_notes()
+    expected = {h["review_key"] for b in book.values() for h in b.get("holds", [])
+                if h["organization"] == "Bid Committee" and h["review_group"] == "empty bidder list"}
+    found = {k for g in notes.values() for k in g["reviews"]}
+    assert len(notes) == 37 and found == expected and len(found) == 229
+    assert sum(len(r["labels"]) for g in notes.values() for r in g["reviews"].values()) == 256
+    assert not found.intersection(audit.supplement())
+    assert sum(len(r.get("passages", [])) for g in notes.values() for r in g["reviews"].values()) == 2
+
+
+def test_committee_export_needs_the_correct_release(monkeypatch, tmp_path, capsys):
+    out = tmp_path / "open.csv"
+    monkeypatch.setattr("sys.argv", [str(SCRIPT), str(tmp_path / "bids.sqlite"), "--committee-csv", str(out)])
+    with pytest.raises(SystemExit):
+        audit.main()
+    assert "--committee-csv requires --through 2026-12-22" in capsys.readouterr().err
+    assert not out.exists()
+
+
+def test_committee_proof_cannot_use_the_generic_selection_statement(conn, committee):
+    book, rows, proofs, notes = committee
+    shared = "The firm recommended for award is the lowest bidder meeting specifications"
+    proofs["a"*64]["passages"].append((4, shared))
+    book[URL]["passages"].append([4, 0, len(shared), digest(shared.encode())])
+    book[URL]["holds"][0]["source"].append(4)
+    item = notes[URL]["reviews"][rows[0]["review_key"]]
+    item["labels"] = [["@Example Ltd.", "allocation", [2, 4]]]
+    with pytest.raises(ValueError, match="selection"):
+        audit.committee_rows(conn, book, rows, proofs, notes)
+
+
+@pytest.mark.parametrize("problem", ["overflow", "mixed heading", "empty count", "false continuation"])
+def test_avoid_promoting_overflow_recipients_or_interpreting_incomplete_headings(conn, committee, problem):
+    book, rows, proofs, notes = committee
+    item = notes[URL]["reviews"][rows[0]["review_key"]]
+    spans = proofs["a"*64]["passages"]
+    if problem == "overflow":
+        spans[1] = (2, "Recommended Bidder: Parente Garage")
+        spans[2] = (3, "Number of Bids: Two (2) Overflow work goes to @Example Ltd.")
+        item["labels"][0][2] = [2, 3]
+    elif problem == "mixed heading":
+        spans[1] = (2, "Recommended Bidder/Proponent: @Example Ltd.")
+    elif problem == "empty count":
+        spans[2] = (3, "Number of Bids:")
+    else:
+        spans[1] = (2, "Recommended Bidder:")
+        spans[2] = (3, "Number of Bids: Two (2) @Example Ltd. APPENDIX #5")
+        item["labels"][0][2] = [2, 3]
+    with pytest.raises(ValueError):
+        audit.committee_rows(conn, book, rows, proofs, notes)
+
+
+def test_split_heading_preserves_the_printed_mixed_role_and_appendix(conn, committee):
+    book, rows, proofs, notes = committee
+    item = notes[URL]["reviews"][rows[0]["review_key"]]
+    proofs["a"*64]["passages"][1:] = [
+        (2, "Recommended Bidder/Proponent:"), (3, "@Example Ltd. APPENDIX #4"),
+        (4, "Number of Bids:"), (5, "Two (2) Compliant Bids APPENDIX #4"),
+    ]
+    book[URL]["passages"].extend([[4], [5]])
+    book[URL]["holds"][0]["source"].extend([4, 5])
+    item["labels"][0] = ["@Example Ltd.", "bidder/proponent", [2, 3]]
+    item["count"] = [4, 5]
+    record, = audit.committee_rows(conn, book, rows, proofs, notes)
+    assert record["role"] == "bidder/proponent" and record["participant_pages"] == "2, 3"
+    assert record["count_pages"] == "4, 5" and "Two (2)" in record["printed_count"]
+
+
+def test_wireless_proposals_stay_unallocated_and_the_rules_belong_to_specific_calls():
+    notes = audit.committee_notes()
+    wireless = notes["https://www.toronto.ca/legdocs/mmis/2009/bd/bgrd/backgroundfile-25877.pdf"]
+    record = wireless["reviews"]["3fe73061f9d1572bdffeed287a778d78f49a7cb054f88f16d3f3eb1c8dbc7253"]
+    assert record["labels"] == [] and record["conflict"] == [45, 46, 47, 48]
+    assert record["declared"] == 4 and record["position"] == 15
+    assert all("passages" not in group for group in notes.values())
+    allocation_rules = {record["reference"] for group in notes.values()
+                        for record in group["reviews"].values() if "passages" in record}
+    assert allocation_rules == {"Request for Quotation 4102-10-0137", "Request for Quotation 4303-11-0150"}
