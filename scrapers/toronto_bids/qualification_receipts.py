@@ -63,21 +63,78 @@ def _recorded_batch(trial, seen):
             raise ValueError('Batch file differs from scored answer')
 
 
-def public_receipts(root):
-    """Project complete, verified trials onto the public fields used for scoring."""
+def _unavailable_batch_profile(record, expected):
+    """Validate aggregate counts only. They cannot replace per-response evidence or billing."""
+    if (not isinstance(record, dict)
+            or record.keys() != {'repeat', 'result_http_status', 'request_counts', 'usage'}
+            or type(record['repeat']) is not int or record['repeat'] not in (1, 2)
+            or type(record['result_http_status']) is not int or record['result_http_status'] != 404):
+        raise ValueError('Invalid unavailable batch receipt')
+    counts = record['request_counts']
+    wanted = dict(total=expected, completed=expected, failed=0)
+    if (not isinstance(counts, dict) or counts.keys() != wanted.keys()
+            or any(type(counts[k]) is not int or counts[k] != n for k, n in wanted.items())):
+        raise ValueError('Unavailable batch is not confirmed complete')
+    usage = record['usage']
+    fields = {'input_tokens', 'output_tokens', 'total_tokens', 'input_tokens_details', 'output_tokens_details'}
+    if (not isinstance(usage, dict) or usage.keys() != fields
+            or any(type(usage[k]) is not int for k in ('input_tokens', 'output_tokens', 'total_tokens'))):
+        raise ValueError('Invalid aggregate usage on unavailable batch')
+    inputs, outputs = usage['input_tokens_details'], usage['output_tokens_details']
+    if (not isinstance(inputs, dict) or inputs.keys() != {'cached_tokens'}
+            or type(inputs['cached_tokens']) is not int or inputs['cached_tokens'] != 0
+            or not isinstance(outputs, dict) or outputs.keys() != {'reasoning_tokens'}
+            or type(outputs['reasoning_tokens']) is not int
+            or not 0 <= outputs['reasoning_tokens'] <= usage['output_tokens'] <= expected * openai_responses.MAX_OUTPUT
+            or not expected <= usage['input_tokens'] <= expected * 922_000
+            or usage['total_tokens'] != usage['input_tokens'] + usage['output_tokens']):
+        raise ValueError('Inconsistent aggregate usage on unavailable batch')
+
+
+def _unavailable_batch(trial, receipt, seen):
+    sub, status = trial['submission'], receipt['terminal']
+    source = sub['input_file_id']
+    for record in (sub['receipt'], status):
+        openai_responses.check_batch(record, source, sub['remote_id'])
+    output = openai_responses.file_id(status.get('output_file_id'))
+    identifiers = {sub['id'], sub['remote_id'], source, output}
+    if (sub['state'] != 'submitted' or sub.get('files') or sub['upload'].get('id') != source
+            or sub['upload'].get('purpose') != 'batch' or status.get('status') != 'completed'
+            or status.get('model') != openai_responses.MODEL
+            or status.get('error_file_id') or len(identifiers) != 4 or not seen.isdisjoint(identifiers)):
+        raise ValueError('Unverified completion with unavailable Batch output')
+    for doc, attempt in trial['attempts'].items():
+        if (attempt.get('state') != 'pending' or attempt.get('dispatch') != 'uncertain'
+                or attempt.get('custom_id') != identity([sub['id'], doc])
+                or {'extraction', 'raw_response', 'usage', 'charged_microdollars'} & attempt.keys()):
+            raise ValueError('Unavailable batch has conflicting local attempts')
+    projected = dict(repeat=trial['repeat'], result_http_status=receipt['result_http_status'],
+                     request_counts=status.get('request_counts'), usage=status.get('usage'))
+    _unavailable_batch_profile(projected, len(trial['attempts']))
+    seen.update(identifiers)
+    return projected
+
+
+def public_receipts(root, *, unavailable_batch=None):
+    """Project verified trials and, if supplied, the terminal metadata for one unavailable Batch file."""
     root = Path(root)
     manifest = openai_responses.decode_json((root / 'campaign.manifest').read_bytes())
     if manifest['provider'] != 'openai':
         raise ValueError('Expected direct OpenAI trials')
     summary = summarize_candidate_campaign(root)
-    if summary['unique_response_ids'] != manifest['planned_requests']:
+    if unavailable_batch is None and summary['unique_response_ids'] != manifest['planned_requests']:
         raise ValueError('Cannot publish incomplete trials as final receipts')
     rows, seen = [], set()
+    gap = None
     for path in manifest['run_paths']:
         trial = openai_responses.decode_json((root / path).read_bytes())
         if trial.get('provider') != 'openai':
             raise ValueError('Trial provider differs from campaign')
         if trial['mode'] == 'batch':
+            if (unavailable_batch is not None
+                    and trial['submission']['remote_id'] == unavailable_batch['terminal'].get('id')):
+                gap = _unavailable_batch(trial, unavailable_batch, seen)
+                continue
             _recorded_batch(trial, seen)
         for doc, a in trial['attempts'].items():
             if a.get('dispatch') != 'received' or a.get('state') != 'success':
@@ -96,8 +153,13 @@ def public_receipts(root):
             ))
     projected = {k: manifest[k] for k in _PROFILE}
     projected.update(responses_sha256=identity(rows), responses=rows)
+    if unavailable_batch is not None:
+        if gap is None:
+            raise ValueError('Unavailable Batch receipt does not match any trial')
+        projected.update(unavailable_batch=gap, unavailable_batch_sha256=identity(gap))
     # Redaction must preserve the private run's scoring rules and results.
     rebuilt, _ = replay(root / 'cohort.json', projected)
+    rebuilt.pop('unavailable_batch', None)
     if json.dumps(rebuilt, sort_keys=True) != json.dumps(summary, sort_keys=True):
         raise ValueError('Public receipts do not reproduce the private qualification summary')
     return projected
@@ -133,9 +195,16 @@ def _restore(row, attempt, document, trial):
 def replay(cohort_path, receipts, *, count_reviews=None):
     """Rebuild every request from its source and recompute all scores and charges."""
     cohort_path = Path(cohort_path)
-    if (not isinstance(receipts, dict) or receipts.keys() != {*_PROFILE, 'responses_sha256', 'responses'}
+    fields = {*_PROFILE, 'responses_sha256', 'responses'}
+    gap_fields = {'unavailable_batch', 'unavailable_batch_sha256'}
+    if (not isinstance(receipts, dict) or receipts.keys() not in (fields, fields | gap_fields)
             or type(receipts['planned_requests']) is not int or not isinstance(receipts['responses'], list)):
         raise ValueError('Invalid public receipt fields')
+    gap = None
+    if 'unavailable_batch' in receipts:
+        gap = receipts['unavailable_batch']
+        if not isinstance(gap, dict) or receipts['unavailable_batch_sha256'] != identity(gap):
+            raise ValueError('Unavailable Batch receipt digest mismatch')
     if receipts.get('responses_sha256') != identity(receipts['responses']):
         raise ValueError('Response receipt digest mismatch')
     if digest(cohort_path.read_bytes()) != receipts['cohort_sha256']:
@@ -164,16 +233,30 @@ def replay(cohort_path, receipts, *, count_reviews=None):
         if any(receipts[k] != manifest[k] for k in (
                 'provider', 'model', 'prompt_version', 'schema_sha256', 'planned_requests')):
             raise ValueError('Different campaign profile')
-        if len(receipts['responses']) != manifest['planned_requests']:
-            raise ValueError('Incomplete response set')
         rows = iter(receipts['responses'])
         paths = [out / name for name in manifest['run_paths']]
+        missing = 0
         for path in paths:
             trial = json.loads(path.read_text())
-            for doc, a in trial['attempts'].items():
-                _restore(next(rows), a, doc, trial)
+            if gap is not None and trial['mode'] == 'batch' and trial['repeat'] == gap.get('repeat'):
+                missing = len(trial['attempts'])
+                _unavailable_batch_profile(gap, missing)
+                for attempt in trial['attempts'].values():
+                    attempt.update(dispatch='uncertain', reason='Completed Batch result file unavailable')
+            else:
+                for doc, attempt in trial['attempts'].items():
+                    row = next(rows, None)
+                    if row is None:
+                        raise ValueError('Incomplete response set')
+                    _restore(row, attempt, doc, trial)
             path.write_text(json.dumps(trial, ensure_ascii=False))
-        return summarize_candidate_campaign(out, count_reviews=count_reviews), qualification_report(local, paths)
+        if (gap is not None and not missing
+                or len(receipts['responses']) + missing != manifest['planned_requests']):
+            raise ValueError('Incorrect response coverage')
+        summary = summarize_candidate_campaign(out, count_reviews=count_reviews)
+        if gap is not None:
+            summary['unavailable_batch'] = gap
+        return summary, qualification_report(local, paths)
 
 
 def main(argv=None):

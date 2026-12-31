@@ -1075,3 +1075,79 @@ def test_review_required_preserves_execution_and_receipts_without_scoring(campai
     paths[0].write_text(json.dumps(trial))
     with pytest.raises(ValueError, match='provenance'):
         public_receipts(tmp_path)
+
+
+@pytest.fixture
+def unavailable_batch(campaign, tmp_path):
+    paths, budget = campaign
+    ids = iter("1234")
+    with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=response(next(ids))))) as http:
+        for path in paths[:2]:
+            run_sync(path, budget=budget, api_key='test', http=http)
+    for path in paths[2:]:
+        _, client = batch_server(path, issue='aggregate')
+        with client:
+            submit_batch(path, budget=budget, api_key='test', http=client)
+            if path == paths[2]:
+                collect_batch(path, budget=budget, api_key='test', http=client)
+    first, retry = [json.loads(path.read_text())['submission'] for path in paths[2:]]
+    terminal = dict(first['last_status'], id=retry['remote_id'], input_file_id=retry['input_file_id'],
+                    output_file_id='file-unavailable')
+    return paths, budget, dict(terminal=terminal, result_http_status=404)
+
+
+def test_public_replay_preserves_unavailable_batch_coverage_and_aggregate_usage(tmp_path, unavailable_batch):
+    from toronto_bids.qualification_receipts import public_receipts, replay
+
+    paths, budget, receipt = unavailable_batch
+    before = [path.read_bytes() for path in paths]
+    with pytest.raises(ValueError, match='incomplete'):
+        public_receipts(tmp_path)
+    projected = public_receipts(tmp_path, unavailable_batch=receipt)
+    assert len(projected['responses']) == 6
+    assert projected['planned_requests'] == 8
+    assert projected['unavailable_batch'] == dict(
+        repeat=2, result_http_status=404, request_counts=dict(total=2, completed=2, failed=0),
+        usage=receipt['terminal']['usage'],
+    )
+    encoded = json.dumps(projected)
+    assert 'file-unavailable' not in encoded and 'batch_test' not in encoded
+    summary, report = replay(tmp_path / 'cohort.json', projected)
+    assert summary['unavailable_batch'] == projected['unavailable_batch']
+    assert summary['unique_response_ids'] == 6 and not summary['production_qualified']
+    lost = report['runs'][-1]['documents']
+    assert all(row['state'] == 'pending' and 'metrics' not in row for row in lost)
+    assert summary['usage']['attempts_without_charge'] == 2
+    assert summary['usage']['known_charged_microdollars'] == 56
+    assert all(not item['covered'] for item in summary['comparisons']['ep'])
+    assert [path.read_bytes() for path in paths] == before
+    assert ledger(budget)[-2:] == [('gpt-6-luna', 'reserved', 104488)] * 2
+
+    projected['unavailable_batch']['repeat'] = True
+    projected['unavailable_batch_sha256'] = identity(projected['unavailable_batch'])
+    with pytest.raises(ValueError):
+        replay(tmp_path / 'cohort.json', projected)
+
+
+@pytest.mark.parametrize('change', ['source', 'output', 'incomplete', 'totals', 'reasoning', 'status', 'http'])
+def test_public_replay_requires_matching_terminal_metadata_for_unavailable_batch(tmp_path, unavailable_batch, change):
+    from toronto_bids.qualification_receipts import public_receipts
+
+    _, _, receipt = unavailable_batch
+    terminal = receipt['terminal']
+    if change == 'source':
+        terminal['input_file_id'] = 'file-unrelated'
+    elif change == 'output':
+        terminal['output_file_id'] = 'file-output'
+    elif change == 'incomplete':
+        terminal['request_counts'].update(completed=1, failed=1)
+    elif change == 'totals':
+        terminal['usage']['total_tokens'] = True
+    elif change == 'reasoning':
+        terminal['usage']['output_tokens_details']['reasoning_tokens'] = 29
+    elif change == 'status':
+        terminal['status'] = 'in_progress'
+    else:
+        receipt['result_http_status'] = 403
+    with pytest.raises(ValueError):
+        public_receipts(tmp_path, unavailable_batch=receipt)
