@@ -723,7 +723,14 @@ def backfill_from_extraction(conn, corpus, *, log=lambda _m: None) -> dict:
         if corpus in _CORPUS_BUYER_SLUG and buyer_id is not None:
             from toronto_bids.linking.agency_reference import normalize_stored_references
 
-            aliases = normalize_stored_references(conn, _CORPUS_BUYER_SLUG[corpus], buyer_id, source)
+            deferred_refs = ()
+            if corpus == "tchc":
+                from toronto_bids.sources.tchc_review import align_site_lots
+
+                deferred_refs = align_site_lots(conn, buyer_id, bids, awards)
+            aliases = normalize_stored_references(
+                conn, _CORPUS_BUYER_SLUG[corpus], buyer_id, source, deferred_refs=deferred_refs,
+            )
             if corpus == "tpl":
                 from toronto_bids.sources.tpl_history import upgrade_extensions
 
