@@ -8,7 +8,7 @@ import shutil
 from tempfile import TemporaryDirectory
 
 from toronto_bids import openai_responses
-from toronto_bids.qualification_trials import verified_batch_rows
+from toronto_bids.qualification_trials import _load, verified_batch_rows
 from toronto_bids.qualification import digest, identity, load_cohort, load_count_reviews, qualification_report
 from toronto_bids.qualification_candidate import (
     CANDIDATE_SCHEMA, prepare_candidate_campaign, summarize_candidate_campaign,
@@ -133,7 +133,12 @@ def public_receipts(root, *, unavailable_batch=None):
         if trial['mode'] == 'batch':
             if (unavailable_batch is not None
                     and trial['submission']['remote_id'] == unavailable_batch['terminal'].get('id')):
-                gap = _unavailable_batch(trial, unavailable_batch, seen)
+                # Pending attempts never reach the scorer's request checks.
+                try:
+                    prepared = _load(root / path, 'batch')
+                except (KeyError, TypeError) as exc:
+                    raise ValueError('Invalid prepared request for unavailable Batch output') from exc
+                gap = _unavailable_batch(prepared, unavailable_batch, seen)
                 continue
             _recorded_batch(trial, seen)
         for doc, a in trial['attempts'].items():

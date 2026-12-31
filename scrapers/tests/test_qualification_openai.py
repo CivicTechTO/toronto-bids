@@ -1151,3 +1151,25 @@ def test_public_replay_requires_matching_terminal_metadata_for_unavailable_batch
         receipt['result_http_status'] = 403
     with pytest.raises(ValueError):
         public_receipts(tmp_path, unavailable_batch=receipt)
+
+
+@pytest.mark.parametrize('change', ['input', 'request_digest', 'document_digest', 'selection'])
+def test_unavailable_batch_must_still_bind_the_frozen_request(tmp_path, unavailable_batch, change):
+    from toronto_bids.qualification_receipts import public_receipts
+
+    paths, _, receipt = unavailable_batch
+    batch = paths[-1]
+    trial = json.loads(batch.read_text())
+    p = trial['attempts']['a']['provenance']
+    if change == 'input':
+        p['request']['input'] = 'A different document'
+    elif change == 'request_digest':
+        del p['request_sha256']
+    elif change == 'document_digest':
+        p['document_sha256'] = '0' * 64
+    else:
+        locked = batch.with_name(trial['campaign'] + '.cohort')
+        locked.write_text('{}')
+    batch.write_text(json.dumps(trial))
+    with pytest.raises(ValueError):
+        public_receipts(tmp_path, unavailable_batch=receipt)
