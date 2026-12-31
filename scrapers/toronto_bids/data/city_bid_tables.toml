@@ -435,3 +435,306 @@ reviewed = [
     ["The Armstrong Monitoring Corporation", "$421,968", "excluding", "Bid Price (excluding H.S.T.)*, Lot 2 (East Zone), annual quantity excluding markup"],
     ["The Armstrong Monitoring Corporation", "$207,742", "excluding", "Bid Price (excluding H.S.T.)*, Lot 3 (West Zone), annual quantity excluding markup"],
 ]
+
+[[tables]]
+reference = "2018.BA64.1"
+title = "Award of Request for Quotation No. 6102-17-0253 to Various Vendors for the Provision of Auto Body and Collision Repairs"
+document = "6102170253"
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2018/ba/bgrd/backgroundfile-112819.pdf", "abf9ceb9e9ba9d3ad8528183044c54f7a679222e092124226c543da92839219c"],
+    ["https://www.toronto.ca/legdocs/mmis/2018/ba/bgrd/backgroundfile-112820.pdf", "244550c35dee83656ced8a72c5ffdd2c704189cada74945b64874e7240c507c4"],
+]
+original = []
+reviewed = [
+    ["A&M Auto Collision and Services", "$134,272.25", "including", "Evaluated Bid Price (including H.S.T.), Light & Medium Vehicle Repairs, District 1 primary, District 4 secondary, includes 2% Net 15"],
+    ["NX Auto Body", "$97,728.05", "including", "Evaluated Bid Price (including H.S.T.), Light & Medium Vehicle Repairs, District 1 secondary, District 3, District 4 primary, includes 2% Net 30"],
+    ["Sherway Collision", "$97,632.00", "including", "Evaluated Bid Price (including H.S.T.), Light & Medium Vehicle Repairs, District 1, District 2 primary, District 3"],
+    ["Racci Auto Collision", "$148,530.03", "including", "Evaluated Bid Price (including H.S.T.), Light & Medium Vehicle Repairs, District 1, District 2 secondary, District 3, District 4, includes 2% Net 30"],
+    ["Prochilo Brothers Auto Collision", "$208,533.73", "including", "Evaluated Bid Price (including H.S.T.), Light & Medium Vehicle Repairs, District 1, District 2, District 3, District 4, includes 2.5% Net 30"],
+    ["Eurasia Auto Centre", "$215,657.67", "including", "Evaluated Bid Price (including H.S.T.), Light & Medium Vehicle Repairs, District 1, * mandatory requirements", "non_compliant"],
+    ["Maaco Collision Repair", "$178,924.88", "including", "Evaluated Bid Price (including H.S.T.), Light & Medium Vehicle Repairs, District 2, District 3, includes 1% Net 15"],
+    ["Mastertech Auto Body and Service Ctr.", "$131,782.86", "including", "Evaluated Bid Price (including H.S.T.), Light & Medium Vehicle Repairs, District 3 primary, includes 1% Net 15"],
+    ["Keele Street Collision", "$170,997.25", "including", "Evaluated Bid Price (including H.S.T.), Light & Medium Vehicle Repairs, District 3 secondary"],
+    ["Sherway Collision", "$136,165.00", "including", "Evaluated Bid Price (including H.S.T.), Heavy Duty Vehicle Repairs, District 1 primary, District 2 primary, District 3 secondary"],
+    ["Prochilo Brothers Auto Collision", "$265,366.95", "including", "Evaluated Bid Price (including H.S.T.), Heavy Duty Vehicle Repairs, District 1, District 2, District 3, District 4, includes 2.5% Net 30, + unsuccessful upon site visit"],
+    ["Maaco Collision Repair", "$241,907.68", "including", "Evaluated Bid Price (including H.S.T.), Heavy Duty Vehicle Repairs, District 2 secondary, includes 1% Net 15"],
+    ["Maaco Collision Repair", "$234,971.748", "including", "Evaluated Bid Price (including H.S.T.), Heavy Duty Vehicle Repairs, District 3 primary, includes 1% Net 15"],
+]
+
+[[tables]]
+reference = "2019.BA4.9"
+title = "Amendment to Award of Request for Quotation No. 6102-17-0253 to Various Vendors for the Provision of Auto Body and Collision Repairs"
+document = "6102170253"
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2019/ba/bgrd/backgroundfile-123034.pdf", "23476ec819a5d5cb1700a3a110d10da2be22501dbb2168d2030113d5c986ef9d"],
+]
+original = []
+reviewed = []
+
+[[tables]]
+reference = "2019.BA54.2"
+title = "Award of Request for Proposal Number 9155-19-7127 to Various Proponents for Toronto Employment and Social Services Divisional Purchase of Employment Services"
+document = "9155197127"
+odata = ["e033d9eb-f9d7-49b0-b113-9d3fffd3d9a6", "RFP", "2019-04-29", "2019-06-07"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2019/ba/bgrd/backgroundfile-139808.pdf", "250d51357a4262a517858f89ff19c266c28fae95e15b2ac92d4788a43b1cc9cd"],
+]
+original = []
+reviewed = [
+    ["Ability Learning Network Inc."],
+    ["Accessible Community Counselling and Employment Services"],
+    ["Achieve Potential Inc."],
+    ["Brain Injury Society of Toronto"],
+    ["CTI Canadian Training Institute Institut Canadien De Formation Inc."],
+    ["The Centennial College of Applied Arts and Technology"],
+    ["Centre for Immigrant and Community Services"],
+    ["Centre Francophone de Toronto"],
+    ["Community Outreach Canada"],
+    ["Corbrook Awakening Abilities"],
+    ["COSTI Immigrant Services"],
+    ["Davenport-Perth Neighbourhood and Community Health Centre"],
+    ["Dixon Hall Neighbourhood Services"],
+    ["East End Community Health Centre"],
+    ["Tides Canada Initiatives Society"],
+    ["Elspeth Heyworth Centre for Women"],
+    ["Fred Victor Centre"],
+    ["Jewish Vocational Service"],
+    ["La Passerelle"],
+    ["March of Dimes Canada"],
+    ["Margaret's Housing And Community Support Services"],
+    ["Metrics Vocational Services Inc."],
+    ["Miziwe Biik Aboriginal Employment and Training"],
+    ["Oasis Addiction Recovery Society"],
+    ["Operation Springboard"],
+    ["Opportunity for Advancement"],
+    ["Polycultural Immigrant and Community Services"],
+    ["Project Work"],
+    ["PTP Adult Learning and Employment Programs"],
+    ["Quality Continuous Improvement Centre for Community Education and Training"],
+    ["Rehabilitation Network Canada Inc."],
+    ["Rexdale Women's Centre"],
+    ["Riverdale Immigrant Women's Centre"],
+    ["Service in Your City Inc."],
+    ["St. Stephen's Community House"],
+    ["Street Haven at the Crossroads"],
+    ["The Governing Council of the Salvation Army in Canada"],
+    ["The Learning Disabilities Association of Toronto District"],
+    ["The Learning Enrichment Foundation"],
+    ["The Neighbourhood Group Community Services"],
+    ["The Newcomer Women's Services, Toronto"],
+    ["The Yonge Street Mission"],
+    ["Times Change Women's Employment Service Inc."],
+    ["Ve'ahavta"],
+    ["VPI Inc."],
+    ["West Scarborough Neighbourhood Community Centre"],
+    ["Woodgreen Community Services"],
+    ["Working for Change"],
+    ["Working Skills Centre"],
+    ["Youth Employment Services"],
+    ["Agincourt Community Services Association (ACSA)"],
+    ["Canadian Council on Rehabilitation and Work"],
+    ["CEE Centre for Young Black Professionals"],
+    ["Christie Ossington Neighbourhood Centre"],
+    ["Crue Space_Project"],
+    ["East Scarborough Boys and Girls Club"],
+    ["Metro Labour Education and Skills Training Centre"],
+    ["Skills for Change of Metro Toronto"],
+    ["Techno Canada Centre of Excellence"],
+    ["Up With Women"],
+    ["1472560 Ontario Limited O/A Jay's Professional Truck Training Centre"],
+    ["1137911 Ontario Inc. - Ontario Truck Training Academy"],
+    ["2001016 Ontario Inc - York Construction Academy"],
+    ["Alpine Truck Driving"],
+    ["Building Up"],
+    ["Carefirst Seniors and Community Services Association"],
+    ["Centre for Security Training + Management Inc."],
+    ["City Truck and Forklift Driving School"],
+    ["Commercial Heavy Equipment Training Ltd"],
+    ["Continuous Training Solutions"],
+    ["Friendly Logistics Inc. o/a Friendly Truck Driving School"],
+    ["The George Brown College of Applied Arts and Technology"],
+    ["Greater Toronto Apartment Association"],
+    ["Hospitality Workers Resource Centre"],
+    ["Institute of Technical Trades"],
+    ["Npower Canada"],
+    ["Ontario Tourism Education Corporation"],
+    ["Pine Valley Driving Academy Ltd"],
+    ["Progress Career Planning Institute"],
+    ["S & A Sprint Driving School Inc."],
+    ["Skills for Change for Metro Toronto"],
+    ["Toronto Business Development Centre"],
+    ["Toronto Community Benefits Network"],
+    ["Toronto Truck Driving School"],
+    ["Tropicana Community Services"],
+    ["University Settlement"],
+    ["YMCA of Greater Toronto Area"],
+    ["Youth Film and Media Training Network Inc."],
+]
+
+[[tables]]
+reference = "2020.BA62.2"
+title = "Amendment to Award of Request for Proposal Number 9155-19-7127 to Various Proponents for Toronto Employment and Social Services Divisional Purchase of Employment Services"
+document = "9155197127"
+odata = ["e033d9eb-f9d7-49b0-b113-9d3fffd3d9a6", "RFP", "2019-04-29", "2019-06-07"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-141662.pdf", "ea457892f5d8f836b5719a764b599861511a7dde304f8802e06ae51361445919"],
+]
+original = []
+reviewed = [
+    ["Hammer Heads Program"],
+]
+
+[[tables]]
+reference = "2020.BA75.8"
+title = "Amendment No. 2 to Award of Request for Proposal No. 9155-19-7127 to Various Proponents for Toronto Employment and Social Services Divisional Purchase of Employment Services"
+document = "9155197127"
+odata = ["e033d9eb-f9d7-49b0-b113-9d3fffd3d9a6", "RFP", "2019-04-29", "2019-06-07"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-147044.pdf", "976cb3c066e795dc977a49726cb9d62668d4ed5475325186ffbc108bfa35c19a"],
+]
+original = []
+reviewed = []
+
+[[tables]]
+reference = "2019.BA57.1"
+title = "Award of Request for Proposal No. 9155-18-7093 to Various Proponents for Corporate Learning and Leadership Development"
+document = "9155187093"
+odata = ["fccf0270-782c-4af4-b783-607b9ea97c1d", "RFP", "2018-12-17", "2019-02-22"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2019/ba/bgrd/backgroundfile-140734.pdf", "a15acae6496db4c301d8a0d2f9b663d3a960ea4219946d714decc4616c53996b"],
+]
+original = []
+reviewed = []
+
+[[tables]]
+reference = "2019.BA60.5"
+title = "Rescind and Re-Award of Request for Proposal 9155-18-7093 to Various Proponents for Corporate Learning and Leadership Development"
+document = "9155187093"
+odata = ["fccf0270-782c-4af4-b783-607b9ea97c1d", "RFP", "2018-12-17", "2019-02-22"]
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2019/ba/bgrd/backgroundfile-141318.pdf", "5634edf2a7f1b3f39d5526ec336eeb26c2b6d9ed84a3f26cc8be67062c2b993b"],
+]
+original = []
+reviewed = [
+    ["Achieveblue Corporation"],
+    ["Durham College"],
+    ["International Institute for Learning Inc."],
+    ["LHH Knightsbridge"],
+    ["Queen's Executive Education"],
+    ["Right Management Inc."],
+    ["Schulich Executive Education Centre"],
+    ["Skillsoft Corporation"],
+    ["The Institute on Governance"],
+    ["University of Toronto School of Continuing Studies"],
+    ["Canadian Management Centre (CMC)"],
+    ["Essential Communications Ltd."],
+    ["Mohawk College Enterprise Corporation"],
+    ["St. Stephen's Community House"],
+    ["Stratford Managers Corporation"],
+    ["The Insistute on Governance"],
+    ["Procept Associates Ltd."],
+    ["The House of Purpose"],
+    ["Customer Service Professional Network Inc."],
+    ["Esquire Consulting Group"],
+    ["Global Knowledge Network (Canada) Inc."],
+    ["Swerhun Inc."],
+    ["Whiteboard Consulting Group Inc."],
+    ["Beck, Goodman & Associates"],
+    ["Stephen de Paul (WordTask Information Strategies)"],
+    ["Skillsoft"],
+    ["MC Planning Ltd."],
+    ["Prompta Inc"],
+    ["Sara Beth Luther"],
+]
+
+[[tables]]
+reference = "2020.BA77.1"
+title = "Award of Ariba Doc. No. 2056216916 to Acklands Grainger Inc. for Supply and Delivery of Various Industrial Supplies, Equipment and Services for Various City of Toronto Divisions"
+document = "2056216916"
+direct = true
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2020/ba/bgrd/backgroundfile-147084.pdf", "0af97dd12fe0fcc9dd433dada351ff9fd4bf8643426233f2d255b6f14d49dd3f"],
+]
+original = []
+reviewed = [
+    ["Acklands Grainger Inc."],
+    ["Canadian Bearings Ltd.", "", "", "Summary of Bids Received, below the minimum technical threshold of 75%"],
+    ["Guillevin International", "", "", "Summary of Bids Received, below the minimum technical threshold of 75%"],
+    ["Wurth Canada Ltd", "", "", "Summary of Bids Received, below the minimum technical threshold of 75%"],
+]
+
+[[tables]]
+reference = "2021.BA124.4"
+title = "Award of Ariba Doc Number 2525386941 to a Multiple of Successful Suppliers for the Purpose of Establishing a Roster of Suppliers Eligible to Provide Professional Engineering Consulting Services for Transportation Services Division"
+document = "2525386941"
+direct = true
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2021/ba/bgrd/backgroundfile-164459.pdf", "6ee5cc5eba37fbe23e022179c9e41336e51a0751a8b8bc857ab2c82e77ab8776"],
+]
+original = []
+reviewed = [
+    ["CIMA CANADA INC."],
+    ["GHD LIMITED"],
+    ["GANNETT FLEMING CANADA ULC"],
+    ["IBI GROUP PROFESSIONAL SERVICES CANADA INC."],
+    ["LEA CONSULTING LTD."],
+    ["PARSONS INC."],
+    ["WSP CANADA GROUP LIMITED"],
+    ["EXP SERVICES INC."],
+    ["AMEC FOSTER WHEELER ENVIRONMENT & INFRASTRUCTURE"],
+    ["MOON-MATZ LTD."],
+    ["HDR CORPORATION"],
+    ["AECOM CANADA LTD."],
+    ["ACCESS PLANNING LTD."],
+    ["MOTT MACDONALD CANADA LIMITED"],
+    ["STEER DAVIES GLEAVE NORTH AMERICA INC."],
+    ["THE MUNICIPAL INFRASTRUCTURE GROUP LTD. (TMIG)"],
+    ["ARUP CANADA INC."],
+    ["DILLON CONSULTING LIMITED"],
+    ["SAFE ROADS ENGINEERING"],
+    ["ALTAPLANNING + DESIGN"],
+    ["SPECTRUM TRAFFIC DATA INC."],
+    ["TRANS-PLAN TRANSPORTATION INC."],
+    ["WOOD"],
+    ["TRANSNOMIS"],
+    ["HILL + KNOWLTON STRATEGIES"],
+    ["LAND USE RESEARCH ASSOCIATES INC. O/A LURA CONSULTING"],
+]
+
+[[tables]]
+reference = "2022.BA197.1"
+title = "Award of Ariba Doc3279961432 Rotational Roster Contracts for Category's 6, 7, 8 and 9 within the Prequalification for the Provision of Professional Engineering and Architectural Consulting Services for Engineering and Construction Services"
+document = "3279961432"
+direct = true
+files = [
+    ["https://www.toronto.ca/legdocs/mmis/2022/ba/bgrd/backgroundfile-228858.pdf", "844f9285af202f2f04d11bcd338314ceb9766f05e33dc344493e545d2f8a7753"],
+]
+original = []
+reviewed = [
+    ["AECOM CANADA LTD."],
+    ["AQUAFOR BEECH LIMITED"],
+    ["BLACK & VEATCH CANADA COMPANY"],
+    ["GHD LIMITED"],
+    ["IBI GROUP PROFESSIONAL SERVICES (CANADA) INC."],
+    ["CH2M HILL CANADA LIMITED"],
+    ["LEA CONSULTING LTD."],
+    ["MORRISON HERSHFIELD LIMITED"],
+    ["R.V. ANDERSON ASSOCIATED LIMITED"],
+    ["STANTEC CONSULTING LTD."],
+    ["WSP CANADA INC."],
+    ["HATCH LTD."],
+    ["THE MUNICIPAL INFRASTRCUTURE GROUP LTD., A T.Y. LIN INTERNATIONAL COMPANY"],
+    ["PARSONS INC."],
+    ["MATRIX SOLUTIONS INCORPORATED"],
+    ["RESILIENT CONSULTING CORPORATION"],
+    ["HDR CORPORATION"],
+    ["MOTT MACDONALD CANADA LIMITED"],
+    ["CIMA CANADA INC."],
+    ["DIALOG ONTARIO INC."],
+    ["O2 PLANNING AND DESIGN INC."],
+    ["PMA LANDSCAPE ARCHITECTS LTD."],
+    ["ALTA PLANNING + DESIGN, INC."],
+    ["GANNETT FLEMING CANADA ULC"],
+    ["TOOLE DESIGN GROUP CANADA, INC."],
+    ["ETO SOLUTIONS CORP."],
+]
