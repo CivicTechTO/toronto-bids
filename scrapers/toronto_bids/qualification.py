@@ -256,6 +256,23 @@ def load_cohort(path):
     return cohort
 
 
+def verify_openai_request(p, *, text=None):
+    """Bind a direct Responses body to a reviewed profile before dispatch and scoring."""
+    from toronto_bids import openai_responses
+    from toronto_bids.qualification_candidate import candidate_request
+
+    request = p["request"]
+    if text is None:
+        text = request.get("input", "").removeprefix(request_prompt_prefix(p))
+    expected = candidate_request(text, provider='openai', model=p["model"], effort=p["effort"])
+    if (p.get("provider") != "openai" or p["model"] != openai_responses.MODEL
+            or request_prompt_prefix(p) + text != request.get("input")
+            or digest(text.encode()) != p["text_sha256"]
+            or identity(request) != p["request_sha256"] or identity(expected) != p["request_sha256"]
+            or identity(expected["text"]["format"]["schema"]) != p["schema_sha256"]):
+        raise ValueError("Prepared OpenAI request changed; create a new trial")
+
+
 def _provenance(doc, attempt, extraction, text):
     """Unknown historical request identities remain unknown, never reconstructed as proof."""
     p = attempt.get("provenance", {})
@@ -270,7 +287,13 @@ def _provenance(doc, attempt, extraction, text):
         issues.append("unknown execution mode")
     if p.get("response_sha256") != identity(extraction):
         issues.append("response identity mismatch")
-    if p.get("request"):
+    openai = p.get("provider") == "openai"
+    if openai:
+        try:
+            verify_openai_request(p, text=text)
+        except (AttributeError, KeyError, TypeError, ValueError):
+            issues.append("OpenAI request identity mismatch")
+    elif p.get("request"):
         request = p["request"]
         if identity(request) != p.get("request_sha256"):
             issues.append("request identity mismatch")
@@ -298,8 +321,9 @@ def _provenance(doc, attempt, extraction, text):
         issues.append("measured charge missing or invalid")
     raw = attempt.get('raw_response')
     if not isinstance(raw, dict):
-        issues.append('raw Claude response not retained')
+        issues.append('raw OpenAI response not retained' if openai else 'raw Claude response not retained')
     else:
+        from toronto_bids import openai_responses
         from toronto_bids.claude import _charge, parse_response
 
         if raw.get('id') != p.get('response_id') or raw.get('model') != p.get('model'):
@@ -307,11 +331,18 @@ def _provenance(doc, attempt, extraction, text):
         if raw.get('usage') != attempt.get('usage'):
             issues.append('raw usage mismatch')
         try:
-            if parse_response(raw) != extraction:
+            parsed = (openai_responses.parse_response(raw, schema=p['request']['text']['format']['schema'],
+                                                      effort=p['effort'])
+                      if openai else parse_response(raw))
+            if parsed != extraction:
                 issues.append('parsed extraction differs from raw response')
-            charge = _charge(p.get('model'), raw.get('usage'))
-            if p.get('mode') == 'batch':
-                charge = (charge + 1) // 2
+            batch = p.get('mode') == 'batch'
+            if openai:
+                charge = openai_responses.charge(raw, batch=batch)
+            else:
+                charge = _charge(p.get('model'), raw.get('usage'))
+                if batch:
+                    charge = (charge + 1) // 2
             if charge != attempt.get('charged_microdollars'):
                 issues.append('reported charge differs from reviewed usage rates')
         except (KeyError, TypeError, ValueError) as exc:
@@ -436,7 +467,59 @@ def _evaluate(doc, attempt, base, *, projection=None):
     return row
 
 
-def qualification_report(cohort_path, run_paths):
+def _compare_modes(profile, extended):
+    """Compare the parsed response separately from the two scored projections."""
+    known = all(profile['configuration'].values())
+    modes = {}
+    paired = known
+    identities = set()
+    variants = {}
+    for mode in ('sync', 'batch'):
+        samples = profile[mode]
+        ids = {r['provenance'].get('response_id') for r in samples} - {None, ''}
+        paired &= bool(samples) and not any(r.get('provenance_issues') for r in samples)
+        paired &= len(ids) == len(samples) and ids.isdisjoint(identities)
+        identities.update(ids)
+        variants[mode] = {
+            'raw_extraction': {r['provenance']['response_sha256'] for r in samples
+                               if r['provenance'].get('response_sha256')},
+            # All repeats have the same labels. Deviations from that fixed
+            # multiset describe contract multiplicity without inventing row IDs.
+            'contract': {identity([sorted(r['contract_omissions'], key=repr), sorted(r['contract_extras'], key=repr)])
+                         for r in samples if 'contracts_match' in r},
+            'relationship': {r['response_identity'] for r in samples if 'response_identity' in r},
+        }
+        modes[mode] = {'observations': len(samples), 'distinct_response_ids': len(ids),
+                       **{name + '_variants': len(values) for name, values in variants[mode].items()}}
+
+    # The v1 and December v2 reports used relationship agreement. An OpenAI
+    # repeat for the same document must not change another profile's metric.
+    if not extended and not any(
+        r["provenance"].get("provider") == "openai" for mode in modes for r in profile[mode]
+    ):
+        for mode in modes.values():
+            mode.pop('contract_variants')
+        a, b = variants['sync']['relationship'], variants['batch']['relationship']
+        return {'configuration': profile['configuration'], 'modes': modes, 'request_identity_known': known,
+                'sync_batch_exact_agreement': len(a) == 1 and a == b if known and a and b else None}
+
+    def agree(name):
+        sync, batch = variants['sync'][name], variants['batch'][name]
+        unavailable = name != 'raw_extraction' and any(
+            r['state'] != 'success' for mode in modes for r in profile[mode]
+        )
+        if not paired or not sync or not batch or unavailable:
+            return None
+        return len(sync) == len(batch) == 1 and sync == batch
+
+    return {'configuration': profile['configuration'], 'modes': modes, 'request_identity_known': known,
+            'sync_batch_exact_agreement': agree('raw_extraction'),
+            'sync_batch_contract_agreement': agree('contract'),
+            'sync_batch_relationship_agreement': agree('relationship')}
+
+
+def qualification_report(cohort_path, run_paths, *, compare_outputs=False):
+    """Compare parsed outputs for OpenAI profiles or by request. Keep historical reports reproducible."""
     cohort_path = Path(cohort_path)
     cohort = load_cohort(cohort_path)
     docs = {d["id"]: d for d in cohort["documents"]}
@@ -502,27 +585,7 @@ def qualification_report(cohort_path, run_paths):
                                                      'sync': [], 'batch': []})
                 if p.get('mode') in ('sync', 'batch'):
                     profile[p['mode']].append(r)
-            comparisons_by_profile = []
-            for profile in profiles.values():
-                modes_summary = {}
-                mode_variants = {}
-                for mode in ('sync', 'batch'):
-                    samples = profile[mode]
-                    variants = {r['response_identity'] for r in samples if 'response_identity' in r}
-                    mode_variants[mode] = variants
-                    modes_summary[mode] = {'observations': len(samples),
-                                           'distinct_response_ids': len({r['provenance'].get('response_id')
-                                                                        for r in samples if r['provenance'].get('response_id')}),
-                                           'raw_extraction_variants': len({r['provenance'].get('response_sha256')
-                                                                         for r in samples if r['provenance'].get('response_sha256')}),
-                                           'relationship_variants': len(variants)}
-                known = all(profile['configuration'].values())
-                paired = known and all(mode_variants.values())
-                comparisons_by_profile.append({'configuration': profile['configuration'], 'modes': modes_summary,
-                                               'request_identity_known': known,
-                                               'sync_batch_exact_agreement': (
-                                                   len(mode_variants['sync']) == len(mode_variants['batch']) == 1
-                                                   and mode_variants['sync'] == mode_variants['batch']) if paired else None})
+            comparisons_by_profile = [_compare_modes(profile, compare_outputs) for profile in profiles.values()]
             comparisons.append({"document": doc["id"], "proven_modes": dict(modes),
                                 "required_per_mode": repeats, "covered": coverage,
                                 'relationship_evaluation_complete': bool(observations) and all(

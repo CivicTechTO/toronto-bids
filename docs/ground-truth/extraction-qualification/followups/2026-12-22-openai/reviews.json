@@ -1,0 +1,246 @@
+{
+  "64cae2f58876de4dd9c5f2de3212e1048a58178669afd10806cb7a5619f41fd1": {
+    "document": "zoo-fence",
+    "url": "https://www.toronto.ca/legdocs/mmis/2025/zb/bgrd/backgroundfile-260182.pdf",
+    "document_sha256": "5f74dcf0051c760b21de8fffcf5aa6b058f1cb90ac17f13bfb130ea6260a12a6",
+    "text_sha256": "ec85b8f4fadc6db957f8abafcd0ceab21995426e71561bf1b51fbb501caf8275",
+    "prompt_version": "eval-dfa9426d4ae9",
+    "response_sha256": "a9278c299e40ab964eb43d6d56c157baaa8a735dac2e592276a11fcb49aac74c",
+    "contract_index": 0,
+    "flag": {
+      "reference": "RFT-42",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "disposition": "published_subset",
+    "named_bidder": "Imperial Fence, Inc.",
+    "reason": "The report names only the low compliant bidder. The recommendation adds a comma to its name. Resolving this count leaves the spelling, tax basis and bid price checks unchanged.",
+    "evidence": [
+      "Imperial Fence, Inc.",
+      "the lowest bid among all four received",
+      "the four submitted bids, found the bid from Imperial Fence Inc. to be the lowest meeting specifications"
+    ],
+    "evidence_pages": [
+      1,
+      1,
+      2
+    ]
+  },
+  "9af87457074f1db08f62a8c968fda3433e78d88971853b270c1722b0d615a7e4": {
+    "document": "housing-uniforms",
+    "url": "https://torontohousing.ca/sites/default/files/2023-04/item-205-20-20contractor-20award-20uniforms-20and-20apparel-20cw-20revised1.pdf",
+    "document_sha256": "f6b704e8896da3d27982c64cee5dd8ead742ce75fb390fdf0fcd10b64dd98b7d",
+    "text_sha256": "2675b1f1427bfdbb715a81323d800e8f2edf7f55b4e25330c23d470309523e70",
+    "prompt_version": "eval-dfa9426d4ae9",
+    "response_sha256": "b1d39c2f2445d0d353554b12d34f07a1f5450b008007869d4e72efb1be6f9ea9",
+    "contract_index": 0,
+    "flag": {
+      "reference": "RFP 20118",
+      "declared": 10,
+      "actual": 1,
+      "delta": -9
+    },
+    "disposition": "published_subset",
+    "named_bidder": "More Uniforms Inc.",
+    "reason": "The public report names the recommended proponent. The submission summary is confidential.",
+    "evidence": [
+      "Ten submissions were received.",
+      "Confidential Attachment 1 outlines the summary of the submissions.",
+      "More Uniforms Inc. successfully submitted the lowest price"
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2
+    ]
+  },
+  "d7a7be37c80460758f20a13eec7806ed719e6681f78bf77d907ef28dbfc22deb": {
+    "document": "housing-shuter",
+    "url": "https://torontohousing.ca/sites/default/files/2026-05/item_7b_-_2026-36_-_vendor_award_plumbing_and_sanitary_retrofit_at_285_shuter_street.pdf",
+    "document_sha256": "769a9831e4c01c6e13023d270d7ba75262bc7d034f844713ea3cc69f9b87bd56",
+    "text_sha256": "3f1fd6fff408f05e37f5e6c3836d6312db10018b97af37764b3f6d8496df3667",
+    "prompt_version": "eval-dfa9426d4ae9",
+    "response_sha256": "21c6d51968a530f2fdd4c132bb3b5b1102e2cab79ce00aa5be18f676fefbe84a",
+    "contract_index": 0,
+    "flag": {
+      "reference": "RFP 25306",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "disposition": "published_subset",
+    "named_bidder": "Martinway Contracting Ltd.",
+    "reason": "The report identifies one qualified bidder. The detailed comparison is confidential.",
+    "evidence": [
+      "The four submissions received",
+      "Martinway Contracting Ltd. submitted the lowest priced qualified submission.",
+      "Confidential Attachment 1 provides details on pricing and rated criteria."
+    ],
+    "evidence_pages": [
+      3,
+      3,
+      3
+    ]
+  },
+  "fbe344ce0e0d1761861791e320de92112332fc3a81709c1f1c6a73092e460c80": {
+    "document": "library-locke",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/19-locke-branch-roof-replacement-award-of-contract.pdf",
+    "document_sha256": "75b59763ba5f061f68d64e2b6393dcfd5e0e39c0b4fd8401beb05f66266c8394",
+    "text_sha256": "2d2110e0c524b87304112161f077672cf0d30eecc7cca492d82fabe5e87ce659",
+    "prompt_version": "eval-dfa9426d4ae9",
+    "response_sha256": "22c19bee37e2ed8cf9bac544db42d572d36d84a1fc2ed4a3fecab2bd66387762",
+    "contract_index": 0,
+    "flag": {
+      "reference": null,
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "disposition": "published_subset",
+    "named_bidder": "Nortex Roofing Ltd.",
+    "reason": "Only the lowest compliant bidder is named. Six is the number of compliant bids. The total number received may differ.",
+    "evidence": [
+      "Six compliant bids were received",
+      "Nortex Roofing Ltd. was the lowest bidder meeting all requirements"
+    ],
+    "evidence_pages": [
+      2,
+      2
+    ]
+  },
+  "829efc26b198d519f18e7a066a8725120f488b243b3e74dc7b2aff98673153d1": {
+    "document": "police-wagons",
+    "url": "https://tpsb.ca/wp-content/uploads/download-manager-files/aeminutes_feb24_public.pdf#page=158",
+    "document_sha256": "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada",
+    "text_sha256": "7c9a9ad6c22db97a539b40179fb2c7ad373f1c1f34bc5f31fe347de9e4cd1b4f",
+    "prompt_version": "eval-dfa9426d4ae9",
+    "response_sha256": "4ba6e7ce38e4c3b2575b5fd27c7a431ba87899e75872a2336e8760f6b21cc8cb",
+    "contract_index": 0,
+    "flag": {
+      "reference": "RFQ #1159509",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "disposition": "published_subset",
+    "named_bidder": "Weldexperts",
+    "reason": "Minute P36 on PDF page 158 distinguishes four respondents from eight firms requesting documents. It names one bidder.",
+    "evidence": [
+      "four submissions were received.",
+      "Weldexperts was the lowest bid meeting all specifications."
+    ],
+    "evidence_pages": [
+      1,
+      1
+    ]
+  },
+  "fc0ab6a6e80640774de04a40ce93ae3056696d148a623ba21c8f7670e28c34df": {
+    "document": "housing-uniforms",
+    "url": "https://torontohousing.ca/sites/default/files/2023-04/item-205-20-20contractor-20award-20uniforms-20and-20apparel-20cw-20revised1.pdf",
+    "document_sha256": "f6b704e8896da3d27982c64cee5dd8ead742ce75fb390fdf0fcd10b64dd98b7d",
+    "text_sha256": "2675b1f1427bfdbb715a81323d800e8f2edf7f55b4e25330c23d470309523e70",
+    "prompt_version": "eval-dfa9426d4ae9",
+    "response_sha256": "f4d9557b0ea92d67c3d034bd98d9d00de0e4831d9dbb5728e4dd9fc65d3f1278",
+    "contract_index": 0,
+    "flag": {
+      "reference": "RFP 20118",
+      "declared": 10,
+      "actual": 1,
+      "delta": -9
+    },
+    "disposition": "published_subset",
+    "named_bidder": "More Uniforms Inc.",
+    "reason": "The public report names the recommended proponent. The submission summary is confidential.",
+    "evidence": [
+      "Ten submissions were received.",
+      "Confidential Attachment 1 outlines the summary of the submissions.",
+      "More Uniforms Inc. successfully submitted the lowest price"
+    ],
+    "evidence_pages": [
+      2,
+      2,
+      2
+    ]
+  },
+  "8f92ff1aa450897949d30a9177203eb4d0d1a1fc5e920cc4a0552745c8aca465": {
+    "document": "housing-shuter",
+    "url": "https://torontohousing.ca/sites/default/files/2026-05/item_7b_-_2026-36_-_vendor_award_plumbing_and_sanitary_retrofit_at_285_shuter_street.pdf",
+    "document_sha256": "769a9831e4c01c6e13023d270d7ba75262bc7d034f844713ea3cc69f9b87bd56",
+    "text_sha256": "3f1fd6fff408f05e37f5e6c3836d6312db10018b97af37764b3f6d8496df3667",
+    "prompt_version": "eval-dfa9426d4ae9",
+    "response_sha256": "1eee89ebe81315eecfae004f7bd926c853b6e7307f46ab24eb738a658f884ef8",
+    "contract_index": 0,
+    "flag": {
+      "reference": "RFP 25306",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "disposition": "published_subset",
+    "named_bidder": "Martinway Contracting Ltd.",
+    "reason": "The report identifies one qualified bidder. The detailed comparison is confidential.",
+    "evidence": [
+      "The four submissions received",
+      "Martinway Contracting Ltd. submitted the lowest priced qualified submission.",
+      "Confidential Attachment 1 provides details on pricing and rated criteria."
+    ],
+    "evidence_pages": [
+      3,
+      3,
+      3
+    ]
+  },
+  "47c91467e3a62e001e8ad0c94b1778350cf2439db9ca950accf2b2b8fd54dd24": {
+    "document": "library-locke",
+    "url": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/164/2025/05/19-locke-branch-roof-replacement-award-of-contract.pdf",
+    "document_sha256": "75b59763ba5f061f68d64e2b6393dcfd5e0e39c0b4fd8401beb05f66266c8394",
+    "text_sha256": "2d2110e0c524b87304112161f077672cf0d30eecc7cca492d82fabe5e87ce659",
+    "prompt_version": "eval-dfa9426d4ae9",
+    "response_sha256": "f95b5e5a026787303eb3e2e2d6c077b7f0de761cae69b32a9ae535d224aef112",
+    "contract_index": 0,
+    "flag": {
+      "reference": null,
+      "declared": 6,
+      "actual": 1,
+      "delta": -5
+    },
+    "disposition": "published_subset",
+    "named_bidder": "Nortex Roofing Ltd.",
+    "reason": "Only the lowest compliant bidder is named. Six is the number of compliant bids. The total number received may differ.",
+    "evidence": [
+      "Six compliant bids were received",
+      "Nortex Roofing Ltd. was the lowest bidder meeting all requirements"
+    ],
+    "evidence_pages": [
+      2,
+      2
+    ]
+  },
+  "929421663dfef2cf85415f7457d333bb66a35abd10667515e781c62ba37a5719": {
+    "document": "police-wagons",
+    "url": "https://tpsb.ca/wp-content/uploads/download-manager-files/aeminutes_feb24_public.pdf#page=158",
+    "document_sha256": "4c54be577bf4f6aa2d994d45fef5e40c92f2976dd6d830e000922061dbfe1ada",
+    "text_sha256": "7c9a9ad6c22db97a539b40179fb2c7ad373f1c1f34bc5f31fe347de9e4cd1b4f",
+    "prompt_version": "eval-dfa9426d4ae9",
+    "response_sha256": "6b43046623eb45afb3eb06f48b224223de43504b564fe1b6470b36855077b438",
+    "contract_index": 0,
+    "flag": {
+      "reference": "RFQ #1159509",
+      "declared": 4,
+      "actual": 1,
+      "delta": -3
+    },
+    "disposition": "published_subset",
+    "named_bidder": "Weldexperts",
+    "reason": "Minute P36 on PDF page 158 distinguishes four respondents from eight firms requesting documents. It names one bidder.",
+    "evidence": [
+      "four submissions were received.",
+      "Weldexperts was the lowest bid meeting all specifications."
+    ],
+    "evidence_pages": [
+      1,
+      1
+    ]
+  }
+}

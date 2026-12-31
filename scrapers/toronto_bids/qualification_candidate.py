@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import re
 
+from toronto_bids import openai_responses
 from toronto_bids.claude import DEFAULT_MODEL, EXTRACTION_SCHEMA, extraction_request
 from toronto_bids.extract import EXTRACTOR_VERSION, build_prompt, validate_extraction
 from toronto_bids.qualification import (
@@ -147,15 +148,19 @@ submitted price.
 """
 
 
-def candidate_request(text, *, model=DEFAULT_MODEL, effort='high'):
+def candidate_request(text, *, model=None, effort='high', provider='anthropic'):
     """Build an isolated, separately versioned candidate request with bid price evidence."""
-    request = extraction_request(text, model=model, effort=effort)
     marker = 'DOCUMENT TEXT:\n\n'
     original = build_prompt('')
     assert original.endswith(marker)
-    request['messages'][0]['content'][0]['text'] = (
-        original.removesuffix(marker) + CANDIDATE_CLARIFICATIONS + marker
-    )
+    prefix = original.removesuffix(marker) + CANDIDATE_CLARIFICATIONS + marker
+    if provider == 'openai':
+        return openai_responses.request_body(text, prefix=prefix, schema=CANDIDATE_SCHEMA,
+                                            model=model or openai_responses.MODEL, effort=effort)
+    if provider != 'anthropic':
+        raise ValueError('Unknown trial provider')
+    request = extraction_request(text, model=model or DEFAULT_MODEL, effort=effort)
+    request['messages'][0]['content'][0]['text'] = prefix
     request['output_config']['format']['schema'] = copy.deepcopy(CANDIDATE_SCHEMA)
     return request
 
@@ -393,7 +398,7 @@ def validate_candidate_extraction(extraction, source_text, *, price_rule=BID_ROW
 
 
 def prepare_candidate_campaign(cohort_path, output_dir, *, campaign_id, prior_cohorts=(),
-                               model=DEFAULT_MODEL, effort='high'):
+                               model=None, effort='high', provider='anthropic'):
     """Offline preparation for a separately versioned evidence-backed candidate campaign."""
     cohort_path, output_dir = Path(cohort_path), Path(output_dir)
     cohort = load_cohort(cohort_path)
@@ -416,15 +421,19 @@ def prepare_candidate_campaign(cohort_path, output_dir, *, campaign_id, prior_co
     if held_out_text_hashes & prior_text_hashes:
         raise ValueError('Held-out new-corpora source duplicates a prior cohort input')
 
+    def build(text):
+        return candidate_request(text, model=model, effort=effort, provider=provider)
+
+    sample_request = build('')
     runs_dir = output_dir / 'runs'
     run_paths = prepare_trials(
         cohort_path,
         runs_dir,
         campaign_id=campaign_id,
-        request_factory=lambda text: candidate_request(text, model=model, effort=effort),
+        request_factory=build, provider=provider,
     )
-    sample_request = candidate_request('', model=model, effort=effort)
-    prefix = sample_request['messages'][0]['content'][0]['text']
+    prefix = (sample_request['input'] if provider == 'openai'
+              else sample_request['messages'][0]['content'][0]['text'])
     manifest = {
         'id': campaign_id,
         'cohort_sha256': digest(cohort_path.read_bytes()),
@@ -434,7 +443,8 @@ def prepare_candidate_campaign(cohort_path, output_dir, *, campaign_id, prior_co
         'prompt_version': 'eval-' + digest(prefix.encode())[:12],
         'clarifications_sha256': digest(CANDIDATE_CLARIFICATIONS.encode()),
         'schema_sha256': identity(CANDIDATE_SCHEMA),
-        'model': model,
+        'provider': provider,
+        'model': sample_request['model'],
         'effort': effort,
         'modes': ['sync', 'batch'],
         'repeats': 2,
@@ -481,6 +491,39 @@ def _review_counts(row, doc, attempt, root, reviews):
     supplement = {key: reviews[key] for key in keys}
     checked = _evaluate(dict(doc, count_reviews={**frozen, **supplement}), attempt, root)
     row['count_discrepancies'] = checked['count_discrepancies']
+
+
+def _token_usage(rows):
+    """Sum verified usage. Reasoning is part of output."""
+    usage = [row['usage'] for row in rows]
+    details = [u.get('output_tokens_details', {}) for u in usage]
+    reasoning = [d['reasoning_tokens'] for d in details if 'reasoning_tokens' in d]
+    return {
+        'responses': len(usage),
+        'input_tokens': sum(u['input_tokens'] for u in usage),
+        'output_tokens': sum(u['output_tokens'] for u in usage),
+        'total_tokens': sum(u['total_tokens'] for u in usage),
+        'cached_tokens': sum(u['input_tokens_details']['cached_tokens'] for u in usage),
+        'cache_write_tokens': sum(u['input_tokens_details']['cache_write_tokens'] for u in usage),
+        'reasoning_reports': len(reasoning),
+        'reasoning_tokens': sum(reasoning) if reasoning and len(reasoning) == len(usage) else None,
+    }
+
+
+def _check_billed_usage(attempt, row, *, batch):
+    """Validate the billed copy even when a terminal response could not be scored."""
+    raw = attempt.get('raw_response')
+    charged, usage = row.get('charged_microdollars'), row.get('usage')
+    try:
+        measured = openai_responses.charge(raw, batch=batch)
+    except ValueError:
+        # Pending, rejected and unverifiable attempts may have no bill yet.
+        if usage is None and (charged is None or (type(charged) is int and charged == 0)):
+            return
+        raise
+    if (identity(raw['usage']) != identity(usage) or attempt.get('dispatch') != 'received'
+            or type(charged) is not int or measured != charged):
+        raise ValueError(f"Unverified billed usage for {row['document']}")
 
 
 def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, count_reviews=None):
@@ -547,16 +590,19 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
                 validated_rows.append(observation)
                 continue
             p = attempt['provenance']
-            if (p.get('mode') != mode or p.get('model') != manifest['model'] or p.get('effort') != manifest['effort']
+            if (p.get('provider', 'anthropic') != manifest.get('provider', 'anthropic')
+                    or p.get('mode') != mode or p.get('model') != manifest['model'] or p.get('effort') != manifest['effort']
                     or p.get('prompt_version') != manifest['prompt_version']
                     or p.get('schema_sha256') != manifest['schema_sha256']):
                 raise ValueError('Trial configuration differs from frozen candidate manifest')
             request_hash = p.get('request_sha256')
             if request_hash and request_hashes.setdefault(doc_id, request_hash) != request_hash:
                 raise ValueError(f'Inconsistent candidate request identity for {doc_id}')
+            if row['state'] in ('success', 'source_review_required') and row.get('provenance_issues'):
+                raise ValueError(f'Unverified candidate response provenance for {doc_id}: {row["provenance_issues"]}')
+            if manifest.get('provider') == 'openai':
+                _check_billed_usage(attempt, row, batch=mode == 'batch')
             if row['state'] == 'success':
-                if row.get('provenance_issues'):
-                    raise ValueError(f'Unverified candidate response provenance for {doc_id}: {row["provenance_issues"]}')
                 if count_reviews is not None:
                     _review_counts(observation, docs[doc_id], attempt, root, count_reviews)
                 priced_bids += sum(b.get('amount_raw') is not None
@@ -598,23 +644,36 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
             charged_microdollars=sum(r.get('charged_microdollars') or 0 for r in selected),
         )
 
+    def with_modes(selected):
+        return dict(aggregate(selected), by_mode={
+            mode: aggregate([r for r in selected if r['mode'] == mode]) for mode in manifest['modes']
+        })
+
     def summarize_view(rows):
-        partitions = {}
-        for part_name, doc_ids in manifest['partitions'].items():
-            selected = [r for r in rows if r['document'] in doc_ids]
-            partitions[part_name] = dict(
-                aggregate(selected),
-                by_mode={mode: aggregate([r for r in selected if r['mode'] == mode]) for mode in manifest['modes']},
-            )
+        partitions = {
+            name: with_modes([r for r in rows if r['document'] in doc_ids])
+            for name, doc_ids in manifest['partitions'].items()
+        }
         view = {'total': aggregate(rows), 'partitions': partitions}
-        if price_rule == BID_ROW:
+        # Preserve the published format of earlier campaigns.
+        paired = manifest.get('provider') == 'openai'
+        if paired:
+            # A control with zero relationships can still yield an extra empty contract.
+            view['contract_differences'] = [
+                {key: row[key] for key in ('run', 'document', 'contract_extras', 'contract_omissions')}
+                for row in rows if row.get('contracts_match') is False
+            ]
+            view['by_run'] = {run: aggregate([r for r in rows if r['run'] == run]) for run in by_run}
+        if price_rule == BID_ROW or paired:
+            summarize_corpus = with_modes if paired else aggregate
             view['by_corpus'] = {
-                corpus: aggregate([r for r in rows if r['corpus'] == corpus])
+                corpus: summarize_corpus([r for r in rows if r['corpus'] == corpus])
                 for corpus in sorted({d['corpus'] for d in docs.values()})
             }
         return view
 
-    ids = [r['provenance'].get('response_id') for r in raw_rows if r['state'] == 'success']
+    executed = [r for r in raw_rows if r['state'] in ('success', 'source_review_required')]
+    ids = [r['provenance'].get('response_id') for r in executed]
     if len(ids) != len(set(ids)):
         raise ValueError('Every successful trial requires an independent response ID')
     summary = {
@@ -632,6 +691,27 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
         'production_qualified': report['qualified'],
         'limitations': manifest['limitations'],
     }
+    if manifest.get('provider') == 'openai':
+        # Only comparison profiles and aggregate usage belong in public output.
+        # A full run includes request text and private response identifiers.
+        # A missing or repeated reference prevents a source count check. It
+        # neither verifies the count nor establishes a numeric discrepancy.
+        summary['source_count_checks'] = [
+            dict(run=row['run'], document=row['document'], **check)
+            for row in raw_rows for check in row.get('source_count_checks', [])
+        ]
+        summary['thresholds'] = report['thresholds']
+        summary['usage'] = report['usage']
+        # A valid execution can still await source review. An incomplete
+        # generation can incur charges without yielding a scorable extraction.
+        summary['tokens_by_mode'] = {
+            mode: _token_usage(r for r in executed if r['mode'] == mode) for mode in manifest['modes']
+        }
+        summary['billed_tokens_by_mode'] = {
+            mode: _token_usage(r for r in raw_rows if r['mode'] == mode and r.get('usage') is not None)
+            for mode in manifest['modes']
+        }
+        summary['comparisons'] = {name: data['comparisons'] for name, data in report['corpora'].items()}
     if price_rule == BID_ROW:
         summary['price_rule'] = price_rule
         summary['submitted_prices'] = priced_bids
@@ -655,6 +735,10 @@ def summarize_candidate_campaign(root, *, prior_cohorts=(), price_rule=None, cou
             'declaration_errors': sum(len(r['count_declaration_errors']) for r in summary['count_reviews']),
             'unused_review_keys': sorted(count_reviews.keys() - keys),
         }
+        if 'source_count_checks' in summary:
+            summary['count_review_summary']['unchecked'] = sum(
+                check['state'] != 'checked' for check in summary['source_count_checks']
+            )
     return summary
 
 

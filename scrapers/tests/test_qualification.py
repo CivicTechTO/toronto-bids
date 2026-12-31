@@ -1282,3 +1282,43 @@ def test_submission_total_accepts_separately_cited_rows_with_a_trailing_contract
 def test_submission_total_matches_each_printed_name_once_even_if_price_order_differs(conn, categories):
     tables = ["RFT # 101 Beta $60 Alpha $40", "RFT # 102 Beta $20 Gamma $30"]
     assert review_tables(conn, categories, tables=tables) == 0
+
+
+@pytest.mark.parametrize('change', ['empty_contract', 'title', 'second_copy', 'unverified'])
+def test_compare_parsed_outputs_contracts_and_relationships_separately(cohort, change):
+    from toronto_bids.qualification import CURRENT_CORPORA
+
+    path, data = cohort
+    data['version'] = 2
+    data['thresholds'] = {name: data['thresholds']['ep'] for name in CURRENT_CORPORA}
+    path.write_text(json.dumps(data))
+    doc = data['documents'][0]
+    sync, batch = attempt(doc), attempt(doc, mode='batch')
+    value = sync['extraction']
+    if change == 'title':
+        value['contracts'][0]['title'] = 'Corrected title'
+    elif change == 'unverified':
+        sync['provenance']['response_id'] = 'someone_else'
+    else:
+        ref = '123' if change == 'second_copy' else 'extra'
+        value['contracts'].append(dict(reference=ref, stage='single_stage', bids=[], awards=[]))
+    sync['provenance']['response_sha256'] = identity(value)
+    sync['raw_response']['content'][0]['text'] = json.dumps(value)
+    files = [run_file(path, 'sync', {'sample': sync}), run_file(path, 'batch', {'sample': batch})]
+    # Both existing report versions compare relationships. Keep the historical
+    # report byte-reproducible while making the additional checks explicit.
+    legacy = qualification_report(path, files)['corpora']['ep']['comparisons'][0]['profiles'][0]
+    assert 'sync_batch_contract_agreement' not in legacy
+    assert 'contract_variants' not in legacy['modes']['sync']
+    if change == 'title':
+        assert legacy['sync_batch_exact_agreement'] is True
+    report = qualification_report(path, files, compare_outputs=True)
+    profile = report['corpora']['ep']['comparisons'][0]['profiles'][0]
+    if change == 'unverified':
+        assert profile['sync_batch_exact_agreement'] is None
+        assert profile['sync_batch_relationship_agreement'] is None
+        assert profile['sync_batch_contract_agreement'] is None
+    else:
+        assert profile['sync_batch_exact_agreement'] is False
+        assert profile['sync_batch_relationship_agreement'] is True
+        assert profile['sync_batch_contract_agreement'] is (change == 'title')
