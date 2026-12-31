@@ -6,7 +6,7 @@ from html import escape
 import pytest
 
 from toronto_bids.buyers import seed_buyers
-from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation, BackgroundPdf
+from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation, BackgroundPdf, PortalListing
 from toronto_bids.sources import ttc_changes as changes, ttc_confirmations
 from toronto_bids.store import db
 
@@ -38,8 +38,8 @@ def staged(conn, tmp_path, monkeypatch):
     (root / "documents").mkdir(parents=True)
     (root / "pages").mkdir()
     all_reports = changes.reports()
-    assert len(list(changes.documents(all_reports))) == 12
-    review = [r for r in all_reports if r["change"] != "on_call"]
+    assert len(list(changes.documents(all_reports))) == 14
+    review = [r for r in all_reports if r["change"] not in {"on_call", "train_doors"}]
     more, extension, cancelled = review
     assert [case["change"] for case in review] == ["increase", "extension", "cancellation"]
     _existing(conn, buyer, more, more["staff"][0])
@@ -336,3 +336,129 @@ def test_other_dated_approval_at_the_same_amount_remains_separate(conn, tmp_path
     ), overwrite=False)
     assert changes.import_history(conn, tmp_path)["agency_award"] == 3
     assert conn.execute("SELECT count(*) FROM agency_award WHERE award_amount_numeric=2000000").fetchone()[0] == 2
+
+
+@pytest.fixture
+def doors(conn, tmp_path, monkeypatch):
+    buyer = seed_buyers(conn)["toronto-transit-commission"]
+    item, = [r for r in changes.reports() if r["change"] == "train_doors"]
+    assert ttc_confirmations.fingerprint(item, []) == item["review"]
+    root = tmp_path / "agencies/ttc_history"
+    (root / "documents").mkdir(parents=True)
+    staff, vote = item["staff"], item["decision"]
+    issued = item["approvals"]
+    _paper(conn, root, staff, {1: item["motion"][1], 2: issued[0][1] + " " + issued[1][1],
+                               3: issued[2][1] + " " + item["extension"][1]})
+    bridge = " It is recommended that the TTC Board: 1. "
+    _paper(conn, root, vote, {1: item["adoption"][1] + bridge + item["motion"][1]})
+    item["review"] = ttc_confirmations.fingerprint(item, [])
+    monkeypatch.setattr(changes, "reports", lambda: [item])
+    return buyer, item
+
+
+def test_train_doors_preserve_supplier_amounts_and_keep_the_inconclusive_listing_separate(conn, tmp_path, doors):
+    buyer, item = doors
+    ref = "C31PA15794"
+    notice = "https://www.merx.com/public/supplier/interception/view-notice/879704787"
+    db.upsert_row(conn, PortalListing(buyer, notice, title="P31PA14890 - TRAIN DOOR MONITORING EQUIPMENT",
+                                     source="merx", closing_date="2015-02-27"), overwrite=False)
+    previous = list(conn.execute("SELECT * FROM portal_listing"))
+    assert changes.import_history(conn, tmp_path) == {
+        "agency_solicitation": 1, "agency_award": 4, "updated_statuses": 0,
+    }
+    call, = conn.execute("SELECT * FROM agency_solicitation")
+    assert call["native_ref"] == ref and call["status"] == "awarded" and call["portal_url"] is None
+    assert list(conn.execute("SELECT * FROM portal_listing")) == previous
+    assert not conn.execute("SELECT 1 FROM agency_bid").fetchone()
+    rows = list(conn.execute("SELECT * FROM agency_award WHERE native_ref=? ORDER BY award_date", (ref,)))
+    assert [(r["award_date"], r["award_amount_numeric"]) for r in rows] == [
+        ("2015-07-15", 1429489.32), ("2016-10-14", 203347.68), ("2017-01-17", 439846.40), ("2017-10-16", 3882334.39),
+    ]
+    assert [r["supplier_name_raw"] for r in rows] == ["Systems Integrated L.P."] * 3 + ["System Integrated, L.P."]
+    assert all(r["report_url"].startswith(item["staff"][0] + "#page=") for r in rows[:3])
+    assert rows[-1]["staff_report_url"] == item["staff"][0] and rows[-1]["report_url"] == item["decision"][0]
+    assert not any(changes.import_history(conn, tmp_path).values())
+
+
+@pytest.mark.parametrize("case", [
+    "includes_tax", "option_tax", "prior_cent", "later_date", "wrong_buyer", "swap_supplier",
+    "swapped_rows", "time_only", "motion_only", "withdrawn", "renumbered", "old_award", "bid", "shifted_report",
+])
+def test_train_doors_require_decision_prices_and_internal_taxes_to_reconcile(conn, tmp_path, doors, case):
+    buyer, item = doors
+    ref, option = item["reference"], item["option"]
+    if case == "includes_tax":
+        item["history"][0][1] = "$1,570,224.72"
+    elif case == "option_tax":
+        option[2] = option[4]
+    elif case == "prior_cent":
+        option[5] = "$2,283,176.58"
+    elif case == "later_date":
+        item["history"][1][0] = "2016-10-15"
+    elif case == "wrong_buyer":
+        item["reference"] = "P31PA14890"
+    elif case == "swap_supplier":
+        option[1] = item["supplier"]
+    elif case == "swapped_rows":
+        item["approvals"][1], item["approvals"][2] = item["approvals"][2], item["approvals"][1]
+    elif case in {"time_only", "motion_only"}:
+        doc = item["staff" if case == "time_only" else "decision"][0]
+        phrase = item["extension" if case == "time_only" else "adoption"][1]
+        conn.execute("UPDATE background_pdf SET text=replace(text,?, 'Deferred') WHERE url=?", (phrase, doc))
+    elif case == "withdrawn":
+        conn.execute("UPDATE background_pdf SET text=replace(text,'1. Authorize','1. Withdrawn. Authorize') WHERE url=?",
+                     (item["decision"][0],))
+    elif case == "renumbered":
+        db.upsert_row(conn, AgencySolicitation(buyer, "C31-PA-15794", "Other", source="other"), overwrite=False)
+    elif case == "old_award":
+        db.upsert_row(conn, AgencyAward(buyer, "Other", "Systems Integrated LP", "$4,183,407.71", source="other"),
+                      overwrite=False)
+    elif case == "bid":
+        db.upsert_row(conn, AgencyBid(buyer, ref, "Systems Integrated", "$1,429,489.32", source="other"),
+                      overwrite=False)
+    else:
+        db.upsert_row(conn, AgencyAward(buyer, "Other", "Unknown", report_url=item["staff"][0] + "#page=3",
+                                        source="other"), overwrite=False)
+    item["review"] = ttc_confirmations.fingerprint(item, [])
+    before = conn.total_changes
+    with pytest.raises(ValueError):
+        changes.import_history(conn, tmp_path)
+    assert conn.total_changes == before
+
+
+@pytest.mark.parametrize("day, total", [
+    ("2015-07-15", "$1,570,224.72"), ("2016-10-14", "$218,840.83"), ("2017-01-17", "$494,111.03"),
+])
+def test_train_doors_detect_previous_approvals_including_ttc_tax(conn, tmp_path, doors, day, total):
+    buyer, item = doors
+    db.upsert_row(conn, AgencyAward(buyer, "other", item["supplier"], total, award_date=day, source="other"),
+                  overwrite=False)
+    with pytest.raises(ValueError, match="duplicate"):
+        changes.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()
+
+
+@pytest.mark.parametrize("kind", ["award", "bid", "ref"])
+def test_train_doors_alternate_links_to_the_same_ttc_report_stop_import(conn, tmp_path, doors, kind):
+    buyer, item = doors
+    path = item["staff"][0].partition("?")[0]
+    if kind == "award":
+        row = AgencyAward(buyer, "Other", "Unknown", "$1,429,489.32", report_url=path + "#page=2", source="other")
+    elif kind == "bid":
+        row = AgencyBid(buyer, "Other", "Unknown", report_url=path + "/?view=single", source="other")
+    else:
+        row = AgencySolicitation(buyer, " " + path + "/  ", "Different title", source="other")
+    db.upsert_row(conn, row, overwrite=False)
+    with pytest.raises(ValueError, match="duplicate"):
+        changes.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_award WHERE native_ref='C31PA15794'").fetchone()
+
+
+def test_train_doors_check_intercepted_titles_for_the_exact_order_number(conn, tmp_path, doors):
+    buyer, item = doors
+    db.upsert_row(conn, PortalListing(buyer, "https://www.merx.com/public/supplier/interception/view-notice/1",
+                                     title="C31PA15794 - TRAIN DOOR MONITORING EQUIPMENT", source="merx"),
+                  overwrite=False)
+    with pytest.raises(ValueError, match="duplicate"):
+        changes.import_history(conn, tmp_path)
+    assert not conn.execute("SELECT 1 FROM agency_solicitation").fetchone()

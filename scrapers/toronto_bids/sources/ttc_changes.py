@@ -1,6 +1,7 @@
 """TTC contract histories, approved increases and an award withdrawn before its replacement tender."""
 
 from datetime import date
+from decimal import Decimal
 from importlib import resources
 from pathlib import Path
 import re
@@ -23,7 +24,7 @@ def reports():
 
 
 def documents(review):
-    """Include the cancellation, replacement award and both on-call histories."""
+    """Include the cancellation, replacement award and complete contract histories."""
     yield from ttc_submissions.documents(review)
 
 
@@ -157,38 +158,102 @@ def _on_call_rows(conn, buyer, item):
             buyer, ref, supplier, increase, award_date=day, lot=f"Increase and extension to {expiry}",
             source=SOURCE, staff_report_url=staff[0], report_url=decision[0],
         ))
-    _check_on_call_overlap(conn, buyer, item, rows)
     return rows
 
 
-def _check_on_call_overlap(conn, buyer, item, rows):
-    """Keep the separate completion tender and the Wilson garage contract unchanged."""
-    urls = {doc[0] for doc in documents([item])}
+def _dollars(value):
+    return Decimal(value.removeprefix("$").replace(",", ""))
+
+
+def _train_door_rows(conn, buyer, item):
+    """The contract prices exclude taxes the TTC separately authorized for self-assessment."""
+    staff, decision = item["staff"], item["decision"]
+    ref, supplier = item["reference"], item["supplier"]
+    if (ref != "C31PA15794" or staff[2] != "ttc_archive_report" or decision[2] != "ttc_archive_decision"
+            or staff[1] == decision[1] or len(item["history"]) != 3
+            or ttc_confirmations.fingerprint(item, []) != item["review"]):
+        raise ValueError("Changed TTC train door review")
+
+    rows = []
+    prior = Decimal(0)
+    for index, (terms, passage) in enumerate(zip(item["history"], item["approvals"], strict=True)):
+        day, price, tax, lot = terms
+        issued = date.fromisoformat(day)
+        history = ttc_submissions._passage(conn, staff, passage)
+        action = (f"Contract Amendment No. {index}, in the amount of {price} was issued to {supplier} contract"
+                  if index else f"contract {ref} was awarded to {supplier}")
+        if (f"{action} on {issued:%B} {issued.day}, {issued.year}" not in history
+                or re.findall(ttc_minutes._AMOUNT, history) != [price, tax]
+                or "self-assessed by" not in history or (rows and day <= rows[-1].award_date)):
+            raise ValueError(f"Unconfirmed TTC train door history for {ref}")
+        prior += _dollars(price) + _dollars(tax)
+        rows.append(AgencyAward(buyer, ref, supplier, price, award_date=day, lot=lot, source=SOURCE,
+                                report_url=staff[0] + f"#page={passage[0]}"))
+
+    extension = ttc_submissions._passage(conn, staff, item["extension"])
+    day, name, price, tax, increase, previous, limit = item["option"]
+    approved = date.fromisoformat(day)
+    page, vote = item["adoption"]
+    motion = ttc_submissions._passage(conn, staff, item["motion"])
+    # The recommendation must belong to the text the Board adopted.
+    ttc_submissions._passage(conn, decision, (page, f"{vote} It is recommended that the TTC Board: 1. {motion}"))
+    # The decision prints one cent more prior authority than the three pairs
+    # of components. Preserve each amount as printed. Amendment 3 adds time.
+    if ("Amendment No. 3 was issued on June 26, 2017 to extend contract completion date" not in extension
+            or f"{approved:%B} {approved.day}, {approved.year}, the Board approved the recommendations" not in vote
+            or "exercise the contract specified option" not in motion or "OPTO on Line 1" not in motion
+            or f"Contract No. {ref}, Train Door Monitoring Equipment with {name}" not in motion
+            or f"in the amount of {price} plus {tax} in self-assessed taxes" not in motion
+            or re.findall(ttc_minutes._AMOUNT, motion) != [price, tax, increase, previous, limit]
+            or _dollars(previous) - prior != Decimal("0.01")
+            or _dollars(price) + _dollars(tax) != _dollars(increase)
+            or _dollars(previous) + _dollars(increase) != _dollars(limit)):
+        raise ValueError(f"Unconfirmed TTC train door option for {ref}")
+    rows.append(AgencyAward(buyer, ref, name, price, award_date=day, lot="Line 1 option", source=SOURCE,
+                            report_url=decision[0], staff_report_url=staff[0]))
+    return rows
+
+
+def _check_order_overlap(conn, buyer, item, rows):
+    """Compare report references, order numbers and supplier limits without merging names."""
+    def document_path(value):
+        # Conflict check only. Verification above still needs the precise URL and digest.
+        return (value or "").strip().partition("?")[0].partition("#")[0].rstrip("/")
+
+    doors = item["change"] == "train_doors"
+    urls = {document_path(doc[0]) for doc in documents([item])}
     ref = item["reference"]
-    for other, field, kind in conn.execute("""
-        SELECT native_ref,title,'heading' FROM agency_solicitation WHERE buyer_id=?
-        UNION ALL SELECT native_ref,report_url,'bid' FROM agency_bid WHERE buyer_id=?
-        UNION ALL SELECT native_ref,portal_url,'listing' FROM portal_listing WHERE buyer_id=?
+    for other, field, title, kind in conn.execute("""
+        SELECT native_ref,title,'','heading' FROM agency_solicitation WHERE buyer_id=?
+        UNION ALL SELECT native_ref,report_url,'','bid' FROM agency_bid WHERE buyer_id=?
+        UNION ALL SELECT native_ref,portal_url,title,'listing' FROM portal_listing WHERE buyer_id=?
     """, (buyer,) * 3):
-        text = re.sub("[^A-Z0-9]", "", f"{other} {field}".upper())
+        text = re.sub("[^A-Z0-9]", "", f"{other} {field} {title}".upper())
         if kind == "heading" and other == ref:
             continue  # The exact row will be checked by missing_rows.
-        if (field in urls or ref in text
-                or "ONCALLMISCELLANEOUS" in text and ("TYSSE" in text or "SPADINA" in text)):
+        if (any(document_path(value) in urls for value in (other, field)) or ref in text
+                or doors and kind == "heading" and "TRAINDOORMONITORING" in text
+                or not doors and "ONCALLMISCELLANEOUS" in text and ("TYSSE" in text or "SPADINA" in text)):
             raise ValueError(f"Possible duplicate TTC {kind} for {ref}")
 
     prices = {row.award_amount_numeric for row in rows}
-    prices.update(parse_agency_amount(ch[3]) for ch in item["amendments"])
+    if doors:
+        # A previous import may have included the separate TTC taxes.
+        prices.update(float(_dollars(price) + _dollars(tax)) for _, price, tax, _ in item["history"])
+        prices.update(map(parse_agency_amount, item["option"][4:]))
+    else:
+        prices.update(parse_agency_amount(ch[3]) for ch in item["amendments"])
     dates = {row.award_date for row in rows}
     for other, supplier, price, day, staff, decision in conn.execute("""
         SELECT native_ref,supplier_name_raw,award_amount_numeric,award_date,staff_report_url,report_url
         FROM agency_award WHERE buyer_id=? AND native_ref<>?
     """, (buyer, ref)):
-        # The reports themselves use B&M, Macdonald and McDonald. Do not merge entities.
         name = re.sub("[^a-z]", "", (supplier or "").lower())
-        same_name = re.fullmatch(r"(?:black(?:and)?ma?cdonald|bm)(?:ltd|limited)?", name)
+        pattern = r"systems?integrated(?:lp)?" if doors else r"(?:black(?:and)?ma?cdonald|bm)(?:ltd|limited)?"
+        same_name = re.fullmatch(pattern, name)
         separate = day and day not in dates and staff and decision and staff != decision
-        if (ref in re.sub("[^A-Z0-9]", "", other.upper()) or staff in urls or decision in urls
+        if (ref in re.sub("[^A-Z0-9]", "", other.upper())
+                or any(document_path(value) in urls for value in (other, staff, decision))
                 or same_name and (price in prices and not separate or price is None and day in dates)):
             raise ValueError(f"Possible duplicate TTC approval for {ref}")
 
@@ -204,11 +269,13 @@ def import_history(conn, data_dir):
     headings, awards, statuses = [], [], []
     where = "buyer_id=? AND native_ref=?"
     for item in review:
-        if item["change"] == "on_call":
+        if item["change"] in {"on_call", "train_doors"}:
             ref = item["reference"]
             key = (buyer, ref)
             row = AgencySolicitation(buyer, ref, item["title"], "awarded", source=SOURCE)
-            additions = _on_call_rows(conn, buyer, item)
+            build = _on_call_rows if item["change"] == "on_call" else _train_door_rows
+            additions = build(conn, buyer, item)
+            _check_order_overlap(conn, buyer, item, additions)
             headings.extend(missing_rows(conn, "agency_solicitation", [row], where, key))
             awards.extend(missing_rows(conn, "agency_award", additions, where, key))
             continue

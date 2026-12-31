@@ -59,7 +59,7 @@ def import_minutes(conn, data_dir):
                              corrections=ttc_minutes.corrections(conn, directory, review))
 
 
-def _import_decisions(conn, decisions, *, corrections=None):
+def _import_decisions(conn, decisions, *, corrections=None, changes=None):
     buyer = conn.execute("SELECT id FROM buyer WHERE slug='toronto-transit-commission'").fetchone()
     if not buyer:
         raise ValueError("The TTC buyer is missing")
@@ -85,6 +85,11 @@ def _import_decisions(conn, decisions, *, corrections=None):
             staff_report_url=None if (name, amount or None) in legacy else report,
             lot=lot[0] if lot else None,
         ) for name, amount, *lot in awards]
+        if changes and ref in changes:
+            amendment = changes.pop(ref)
+            if (amendment.buyer_id, amendment.native_ref, amendment.staff_report_url) != (ttc, ref, report):
+                raise ValueError(f"Mismatched TTC amendment for {ref}")
+            rows.append(amendment)
         obsolete = None
         if corrections and (report, date) in corrections:
             old, new, revised, later, vote = corrections.pop((report, date))
@@ -104,6 +109,8 @@ def _import_decisions(conn, decisions, *, corrections=None):
         if linked[0][0] is None:
             statuses.append((ttc, ref))
 
+    if changes:
+        raise ValueError("Unmatched TTC amendment")
     if corrections:
         raise ValueError("Unmatched TTC correction")
     conn.executemany("""

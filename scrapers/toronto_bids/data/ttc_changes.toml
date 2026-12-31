@@ -105,3 +105,26 @@ votes = [
   [1, "At its meeting on March 20, 2018, the TTC Board adopted the recommendations in the staff report as follows: It is recommended that: 1. The Board authorize a contract amendment to Black and McDonald Limited for 1.Contract C13SB17600 – On-Call Miscellaneous Services, increasing the contract upset limit amount by $8,300,000.00 bringing the total upset limit amount to $29,800,000.00 and extending the contract expiry date to July 2018."],
 ]
 review = "0da600811b7acbc1768761783bbf20657d9c8f7571f9eb18bbf99bafd950a6d7"
+
+[[reports]]
+change = "train_doors"
+reference = "C31PA15794"
+title = "Train Door Monitoring Equipment for Lines 4 and 1"
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/October-16/16_One_Person_Train_Operation_Procurement_Authorization_Amen.pdf?rev=40da35c785db4d0fa39e7fb2fccb0a17&hash=35A28869BFED81C9C1C8D5F55EB70275","99b3af2aa3e9026c73f6ce9e2fd5093200e12680b67143c4db45ae614c1421ce","ttc_archive_report"]
+decision = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/October-16/16_One_Person_Train_Operation_Procurement_Authorization_Amen_dec.pdf?rev=51428c662cb94adabae6525ac92bbaa1&hash=C3228CA1DC3DB41554C599C26268884C","d38a0f5d2347ac07e888f843c2d9dad25c357440e35096caa2e70adc457a4732","ttc_archive_decision"]
+supplier = "Systems Integrated L.P."
+history = [
+    ["2015-07-15","$1,429,489.32","$140,735.40","Original Line 4 order"],
+    ["2016-10-14","$203,347.68","$15,493.15","Amendment 1 – additional equipment"],
+    ["2017-01-17","$439,846.40","$54,264.63","Amendment 2 – engineering and software"],
+]
+option = ["2017-10-16","System Integrated, L.P.","$3,882,334.39","$301,073.32","$4,183,407.71","$2,283,176.59","$6,466,584.30"]
+approvals = [
+    [2,"contract C31PA15794 was awarded to Systems Integrated L.P. on July 15, 2015 for the design and supply of the equipment to outfit all Line 4 stations and four TR trains, with specified options to supply equipment for Line 1 and Line 2. The contract price of $1,429,489.32 includes 5% GST on the equipment and documentation portion of the work, payable by the contractor, and an amount of $140,735.40 was authorized for remaining applicable taxes to be self-assessed by the TTC."],
+    [2,"Contract Amendment No. 1, in the amount of $203,347.68 was issued to Systems Integrated L.P. contract on October 14, 2016 to supply additional equipment to equip two additional TR trains plus standby parts. Additional internal authorization of $15,493.15 was obtained for the applicable taxes self-assessed by TTC."],
+    [3,"Contract Amendment No. 2, in the amount of $439,846.40 was issued to Systems Integrated L.P. contract on January 17, 2017 to allow for supplemental engineering and software development required to implement additional functionality identified during the design and prototyping phases of the contract that was extra to the original contract scope. Additional internal authorization of $54,264.63 was obtained for the applicable taxes self-assessed by TTC."],
+]
+extension = [3,"Contract Amendment No. 3 was issued on June 26, 2017 to extend contract completion date to October 31, 2017"]
+motion = [1,"Authorize staff to exercise the contract specified option, as set out in contract C31PA15794, for train door monitoring equipment relating to the implementation of OPTO on Line 1 and authorize any necessary amendments to increase the total contract price of Contract No. C31PA15794, Train Door Monitoring Equipment with System Integrated, L.P., in the amount of $3,882,334.39 plus $301,073.32 in self-assessed taxes for a net increase of $4,183,407.71, increasing the total authorized amount from $2,283,176.59 to $6,466,584.30."]
+adoption = [1,"At its meeting of October 16, 2017, the Board approved the recommendations in the staff report, as follows:"]
+review = "76344ce5b016214c773510205938dd835171641af1b00331f22183d33ec7b0b2"

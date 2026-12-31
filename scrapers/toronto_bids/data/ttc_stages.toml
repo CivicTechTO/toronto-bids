@@ -184,3 +184,31 @@ evidence = [
 ]
 possible_notice = ["P53BB21609", "https://www.merx.com/ttc/ttcpurchasingandsales/solicitations/PROVISION-OF-LAB-COLLECTION-THIRD-PARTY-ADMINISTRATOR-SERVICES-FOR-FITNESS/0000210823"]
 review = "69be05c280736b1b8357f5d6cec39965fd4dc98c6d3a0655b8ef236b4f9c7f93"
+
+[[reports]]
+reference = "R32PH17912"
+title = "Green Bus Technology – battery electric bus request for information"
+posted = "2017-09-08"
+close = "2017-09-27"
+notice = ["https://www.merx.com/ttc/torontotransitcommission/solicitations/R32PH17912-Green-Bus-Technology/0000065665","R32PH17912 - Green Bus Technology","2017-09-27"]
+staff = ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/November-13/4_Green_Bus_Technology__Plan.pdf?rev=076b377ef11140ea8758901ddb0dfcd5&hash=03C7F239A060FDDDC0D41CA41C035C8B","43ca31fd9a10f67387acd61fc575b8a21bd025f28adcdc070b2d4906668b95b5","ttc_archive_report"]
+evidence = [
+    [[19,"RFI# R32PH17912 on September 8, 2017 with a closing date of September 27, 2017"],[19,"four bus OEMs including BYD, New Flyer, Nova Bus and Proterra submitted proposals"],[19,"BYD, New Flyer and Proterra were identified as good candidates"]],
+    [[1,"At its meeting of November 13, 2017, the Board adopted"],[1,"delegate authority to the TTC CEO to negotiate"],[1,"230 new generation hybrid electric buses"]],
+    [[6,"At its meeting on November 13, 2017 TTC board was presented with the Green Bus Technology Plan"],[12,"New Flyer pulled out of the competition"],[12,"On May 19, 2018, Nova Bus was awarded a contract for 200 next generation hybrids to be delivered in 2019 and at a cost of $178 million."],[15,"orders have been issued with BYD and New Flyer for 10 eBuses each. Negotiation with Proterra continues"]],
+    [[32,"In 2018, contracts were awarded to New Flyer Industries and BYD Canada for 30 buses in total."],[32,"In March 2019, Proterra Inc. was awarded the contract for the purchase of 20 buses"],[32,"the contract values totalled $88.2 million with a delivery of 60 buses"]],
+]
+bids = [
+    ["BYD","not_stated","Request for information – candidate for further evaluation"],
+    ["New Flyer","not_stated","Request for information – candidate for further evaluation"],
+    ["Nova Bus","not_stated","Request for information"],
+    ["Proterra","not_stated","Request for information – candidate for further evaluation"],
+]
+related = [
+    ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2017/November-13/4_Green_Bus_Technology_Plan_Decision.pdf?rev=4d9eb00ec1a442bda0aac144e0910a82&hash=C70976BB257ADFA807475196C183E52E","37eba8b5bcf80af5e9b4456722cf969d50dd988e1c9bd7d6314f80ea35901dcd","ttc_archive_decision"],
+    ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2018/June-12/27_Green_Bus_Technology_Plan_Update.pdf?rev=a1c91d7b3eba4fbd8930bf89b00d2955&hash=30D094118976BA165E6412CA7F665D87","5c406e4e23ad5c222ad42f32abd0c19fbb70150edf5524cfe1bd09447776d440","ttc_archive_report"],
+    ["https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2022/June-23/14_Draft_Consolidated_Financial_Statements_of_TTC.PDF?rev=f9be47e7f86f48e39256399cb5117828&hash=A63B32DCC83829A3785DDE12ACD030D3","1fc8b3b779dcc14c5840ab6ba2bdf16ed68a8cf04183d9f06d0f287f642311ca","ttc_archive_report"],
+]
+hybrid = ["2018-05-19","Nova Bus","$178 million"]
+battery = ["New Flyer Industries","BYD Canada","Proterra Inc."]
+review = "0e1976b88b783644fd24c7e8c109f47c45c5ea6e917d24547542ec404d397f6a"
