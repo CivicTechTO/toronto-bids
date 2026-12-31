@@ -32,6 +32,102 @@ def test_real_listing_tabs_have_distinct_date_semantics():
         assert all(r.status != 'Awarded' for r in page['listings'].values())
 
 
+def _index_page(section, day, *, posted='2025/05/20'):
+    field = {'closed': 'sol-closing-date', 'awarded': 'sol-award-date',
+             'results': 'sol-bid-results-publication-date'}[section]
+    return httpx.Response(200, text=f"""<html><title>{PORTAL['body']}</title><body>1 {mx.SECTIONS[section][1][:-1]}
+        <table><tr><td><a href="/public/supplier/interception/view-notice/879704954"
+        class="solicitation-link">Tender</a></td><td class="sol-buyer-name">{PORTAL['body']}</td>
+        <td class="sol-publication-date"><div class="date-value">{posted}</div></td>
+        <td class="{field}"><div class="date-value">{day}</div></td>
+        </tr></table></body></html>""")
+
+
+@pytest.mark.parametrize("sections", [["closed", "awarded"], ["awarded", "closed"]])
+def test_live_index_dates_validate_chronology_in_either_section_order(conn, tmp_path, sections):
+    def respond(req):
+        if req.url.path.endswith('closed-bids'):
+            return _index_page('closed', '2025/06/20')
+        return _index_page('awarded', '2025/06/19')
+
+    with pytest.warns(UserWarning, match='879704954'):
+        report, calls, _ = run(conn, tmp_path, respond, sections=sections)
+    assert len(calls) == 2 and not report['failures']
+    row, = conn.execute('SELECT * FROM portal_listing').fetchall()
+    assert (row['posted_date'], row['closing_date'], row['award_publication_date']) == (
+        '2025-05-20', '2025-06-20', None)
+
+    run(conn, tmp_path, lambda _: _index_page('awarded', '2025/07/01'), sections=['awarded'])
+    with pytest.warns(UserWarning, match='879704954'):
+        run(conn, tmp_path, lambda _: _index_page('awarded', '2025/07/02'), sections=['awarded'])
+    row, = conn.execute('SELECT * FROM portal_listing').fetchall()
+    assert row['award_publication_date'] == '2025-07-01'
+    assert row['status'] == 'Closed' and row['result_notice'] == 'legacy_gated'
+
+
+def test_later_capture_cannot_reverse_held_index_chronology(conn, tmp_path):
+    run(conn, tmp_path, lambda _: _index_page('awarded', '2025/06/19'), sections=['awarded'])
+    report, _, _ = run(conn, tmp_path, lambda _: _index_page('closed', '2025/06/20'), sections=['closed'])
+    assert '879704954' in str(report['failures'])
+    row, = conn.execute('SELECT * FROM portal_listing').fetchall()
+    assert row['award_publication_date'] == '2025-06-19' and row['closing_date'] is None
+
+
+@pytest.mark.parametrize("sections", [["closed", "awarded"], ["awarded", "closed"]])
+def test_live_index_date_requires_consistent_posting_day(conn, tmp_path, sections):
+    def respond(req):
+        if req.url.path.endswith('closed-bids'):
+            return _index_page('closed', '2025/06/20')
+        return _index_page('awarded', '2025/07/01', posted='2025/05/21')
+
+    report, _, _ = run(conn, tmp_path, respond, sections=sections)
+    assert '879704954' in str(report['failures'])
+    row, = conn.execute('SELECT * FROM portal_listing').fetchall()
+    assert row['posted_date'] == '2025-05-20' and row['award_publication_date'] is None
+
+
+def test_live_index_date_cannot_relabel_another_source(conn, tmp_path):
+    run(conn, tmp_path, lambda _: _index_page('closed', '2025/06/20'), sections=['closed'])
+    with conn:
+        conn.execute("UPDATE portal_listing SET source='bonfire'")
+    report, _, _ = run(conn, tmp_path, lambda _: _index_page('awarded', '2025/07/01'), sections=['awarded'])
+    assert '879704954' in str(report['failures'])
+    assert tuple(conn.execute("SELECT source,award_publication_date FROM portal_listing").fetchone()) == (
+        'bonfire', None)
+
+
+@pytest.mark.parametrize("section", ["awarded", "results"])
+def test_merx_index_dates_recheck_the_printed_day_on_final_backfill_page(conn, tmp_path, section):
+    days = iter(["2025/06/21", "2025/06/22"])
+    report, calls, _ = run(conn, tmp_path, lambda _: _index_page(section, next(days)),
+                           sections=[section], backfill=True)
+    assert len(calls) == 2
+    assert not report["complete"] and not report["sections"][section]["complete"]
+    assert "publication" in str(report["failures"])
+    assert tuple(conn.execute(
+        "SELECT bid_results_publication_date,award_publication_date FROM portal_listing"
+    ).fetchone()) == (None, None)
+
+
+def test_index_dates_keep_publication_separate_from_the_close_and_award(conn, tmp_path):
+    for section, file in [('awarded', 'awarded.html'), ('results', 'bidresults.html')]:
+        report, calls, _ = run(conn, tmp_path, lambda _: httpx.Response(200, content=body(file)),
+                               sections=[section])
+        assert len(calls) == 1 and not report['failures']
+
+    exported = build_export_document(conn, generated_at='fixed')
+    notices = next(b['portal_listings'] for b in exported['buyers'] if b['slug'] == PORTAL['slug'])
+    awarded = next(d for d in notices if d['portal_url'].endswith('/0000331101'))
+    results = next(d for d in notices if d['portal_url'].endswith('/0000333265'))
+    actual, = mx.parse_awards(body('award-fragment.js'), 1, 'page', 'fragment', '0000331101')
+    assert awarded['award_publication_date'] == actual.publication_date == '2026-10-08'
+    assert actual.award_date == '2026-10-05'
+    assert results['bid_results_publication_date'] == '2026-10-15'
+    assert not any(d['closing_date'] or d['status'] for d in notices)
+    assert not conn.execute('SELECT * FROM agency_award').fetchall()
+    assert not conn.execute('SELECT * FROM agency_bid').fetchall()
+
+
 def test_complete_real_positive_query_includes_legacy_and_missing_middle():
     seen = set()
     for n in range(1, 10):

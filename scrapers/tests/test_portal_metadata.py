@@ -179,3 +179,152 @@ def test_same_timestamp_across_sections_requires_consistent_observations(tmp_pat
     else:
         row, = observations
         assert row[-1] == "no_public_award"
+
+
+def _merx_index_page(nid, published, *, section="awarded", posted="2015/01/02"):
+    label = "Awarded Solicitation" if section == "awarded" else "Bid Result"
+    field = "sol-award-date" if section == "awarded" else "sol-bid-results-publication-date"
+    buyer = config.MERX_PORTALS[0]["body"]
+    return f"""<html><title>{buyer}</title><body><p>1 {label}</p><table><tr>
+        <td><a class="solicitation-link" href="/public/supplier/interception/view-notice/{nid}">Tender</a></td>
+        <td class="sol-buyer-name">{buyer}</td>
+        <td class="sol-publication-date"><span class="date-value">{posted}</span></td>
+        <td class="{field}"><span class="date-value">{published}</span></td>
+        </tr></table></body></html>""".encode()
+
+
+def _merx_index_root(conn, *numbers):
+    portal = config.MERX_PORTALS[0]
+    buyer = seed_buyers(conn)[portal["slug"]]
+    for nid in numbers:
+        url = "https://www.merx.com/public/supplier/interception/view-notice/" + nid
+        db.upsert_row(conn, PortalListing(buyer, url, source="merx", result_notice="legacy_gated",
+                                        posted_date="2015-01-02", closing_date="2015-01-28"), overwrite=True)
+    conn.execute("UPDATE portal_listing SET first_seen='first', last_seen='last'")
+    conn.commit()
+    return "merx/" + portal["slug"], portal["portal_url"] + "/solicitations/"
+
+
+def test_merx_publication_dates_use_all_index_pages_and_leave_existing_facts_intact(conn, tmp_path):
+    early, later, unknown = "879704954", "879704955", "879704956"
+    folder, base = _merx_index_root(conn, early, later, unknown)
+    awarded = base + "awarded-bids?selectedContent=BUYER&pageNumber=1"
+    results = base + "bidresults-bids?selectedContent=BUYER&pageNumber=1"
+    _record(tmp_path, folder, awarded, _merx_index_page(early, "2015/02/03"))
+    _record(tmp_path, folder, awarded, _merx_index_page(later, "2015/02/04"), day=2)
+    _record(tmp_path, folder, results, _merx_index_page(early, "2015/02/02", section="results"))
+    _record(tmp_path, folder, results, _merx_index_page(unknown, "Not Available", section="results"), day=2)
+    _record(tmp_path, folder, awarded, _merx_index_page("879704957", "2015/02/06"), day=3)
+    changed = portal_metadata.backfill(conn, data_dir=tmp_path)
+    assert changed == {"merx:" + config.MERX_PORTALS[0]["slug"]: 2}
+    assert list(map(tuple, conn.execute("""
+        SELECT award_publication_date,bid_results_publication_date,first_seen,last_seen,result_notice
+        FROM portal_listing ORDER BY id
+    """))) == [("2015-02-03", "2015-02-02", "first", "last", "legacy_gated"),
+               ("2015-02-04", None, "first", "last", "legacy_gated"),
+               (None, None, "first", "last", "legacy_gated")]
+    assert not conn.execute("SELECT 1 FROM agency_bid UNION ALL SELECT 1 FROM agency_award").fetchone()
+    assert not any(portal_metadata.backfill(conn, data_dir=tmp_path).values())
+
+
+def test_merx_publication_dates_quarantine_conflicts_and_reversed_chronology(conn, tmp_path):
+    early, other, conflict, valid = "879704954", "879704955", "879704956", "879704957"
+    folder, base = _merx_index_root(conn, early, other, conflict, valid)
+    url = base + "awarded-bids?selectedContent=BUYER&pageNumber=1"
+    _record(tmp_path, folder, url, _merx_index_page(early, "2014/12/30"))
+    _record(tmp_path, folder, url, _merx_index_page(other, "2015/01/03"))
+    _record(tmp_path, folder, url, _merx_index_page(conflict, "2015/02/04"))
+    _record(tmp_path, folder, url, _merx_index_page(conflict, "2015/02/05"), day=2)
+    _record(tmp_path, folder, url, _merx_index_page(valid, "2015/02/09"))
+    results = base + "bidresults-bids?selectedContent=BUYER&pageNumber=1"
+    _record(tmp_path, folder, results, _merx_index_page(conflict, "2015/02/01", section="results"))
+    with pytest.warns(UserWarning) as caught:
+        assert sum(portal_metadata.backfill(conn, data_dir=tmp_path).values()) == 2
+    warnings = " ".join(str(w.message) for w in caught)
+    assert all(n in warnings for n in [early, other, conflict])
+    assert list(map(tuple, conn.execute("""
+        SELECT award_publication_date, bid_results_publication_date FROM portal_listing ORDER BY id
+    """))) == [(None, None), (None, None), (None, "2015-02-01"), ("2015-02-09", None)]
+
+
+def test_merx_publication_dates_never_extend_buyer_or_supersede_held_dates(conn, tmp_path):
+    saved, moved, other = "879704954", "879704955", "879704956"
+    folder, base = _merx_index_root(conn, saved, moved, other)
+    conn.execute("UPDATE portal_listing SET award_publication_date='2015-02-06' WHERE portal_url LIKE ?",
+                 ("%" + saved,))
+    conn.commit()
+    url = base + "awarded-bids?selectedContent=BUYER"
+    _record(tmp_path, folder, url, _merx_index_page(saved, "2015/02/07"))
+    _record(tmp_path, folder, url, _merx_index_page(moved, "2015/02/07", posted="2015/01/03"))
+    for value in ["OTHER", "BUYER&selectedContent=OTHER"]:
+        _record(tmp_path, folder, url.replace("BUYER", value), _merx_index_page(other, "2015/02/07"))
+    with pytest.warns(UserWarning):
+        assert not any(portal_metadata.backfill(conn, data_dir=tmp_path).values())
+    assert [r[0] for r in conn.execute("SELECT award_publication_date FROM portal_listing ORDER BY id")] == [
+        "2015-02-06", None, None,
+    ]
+
+
+def test_merx_publication_dates_survive_archive_upgrade_and_repeat_init(conn, tmp_path):
+    folder, base = _merx_index_root(conn, "879704954")
+    conn.execute("ALTER TABLE portal_listing DROP COLUMN award_publication_date")
+    conn.execute("ALTER TABLE portal_listing DROP COLUMN bid_results_publication_date")
+    old = dict(conn.execute("SELECT * FROM portal_listing").fetchone())
+    db.init_db(conn)
+    _record(tmp_path, folder, base + "awarded-bids?selectedContent=BUYER", _merx_index_page("879704954", "2015/02/05"))
+    assert sum(portal_metadata.backfill(conn, data_dir=tmp_path).values()) == 1
+    db.init_db(conn)
+    assert dict(conn.execute("SELECT * FROM portal_listing").fetchone()) == {
+        **old, "award_publication_date": "2015-02-05", "bid_results_publication_date": None,
+    }
+
+
+def test_corrupt_older_merx_index_rolls_back_the_buyers_other_changes(conn, tmp_path):
+    folder, base = _merx_index_root(conn, "879704954", "879704955")
+    conn.execute("UPDATE portal_listing SET result_notice=NULL")
+    conn.commit()
+    url = base + "awarded-bids?selectedContent=BUYER"
+    _record(tmp_path, folder, url, _merx_index_page("879704954", "2015/02/03"))
+    old, = (tmp_path / "agencies" / folder).glob("*.bin")
+    _record(tmp_path, folder, url, _merx_index_page("879704955", "2015/02/04"), day=2)
+    old.write_bytes(b"incomplete")
+    with pytest.raises(ValueError, match="hash mismatch"):
+        portal_metadata.backfill(conn, data_dir=tmp_path)
+    assert tuple(conn.execute(
+        "SELECT count(award_publication_date), count(result_notice) FROM portal_listing"
+    ).fetchone()) == (0, 0)
+
+
+@pytest.mark.parametrize("marker", [
+    '<td class="sol-award-date"></td>',
+    '<td class="sol-bid-results-publication-date"><span class="date-value">2015/02/03</span></td>',
+])
+def test_mixed_or_duplicated_merx_date_cells_stop_the_index_replay(conn, tmp_path, marker):
+    folder, base = _merx_index_root(conn, "879704954")
+    body = _merx_index_page("879704954", "2015/02/03").replace(b"</tr>", marker.encode() + b"</tr>")
+    _record(tmp_path, folder, base + "awarded-bids?selectedContent=BUYER", body)
+    with pytest.raises(ValueError, match="publication date"):
+        portal_metadata.backfill(conn, data_dir=tmp_path)
+    assert conn.execute("SELECT award_publication_date FROM portal_listing").fetchone()[0] is None
+
+
+def test_merx_publication_dates_skip_verified_empty_http_attempts(conn, tmp_path):
+    folder, base = _merx_index_root(conn, "879704954")
+    url = base + "awarded-bids?selectedContent=BUYER"
+    _record(tmp_path, folder, url, b"")
+    _record(tmp_path, folder, url, _merx_index_page("879704954", "2015/02/03"), day=2)
+    assert sum(portal_metadata.backfill(conn, data_dir=tmp_path).values()) == 1
+    assert conn.execute("SELECT award_publication_date FROM portal_listing").fetchone()[0] == "2015-02-03"
+
+
+def test_merx_publication_cell_cannot_be_shared_by_two_notices(conn, tmp_path):
+    folder, base = _merx_index_root(conn, "879704954", "879704955")
+    url = base + "awarded-bids?selectedContent=BUYER"
+    shared = (_merx_index_page("879704954", "2015/02/03")
+              .replace(b"1 Awarded Solicitation", b"2 Awarded Solicitations")
+              .replace(b"</a>", b'</a><a class="solicitation-link" '
+                               b'href="/public/supplier/interception/view-notice/879704955">Other</a>'))
+    _record(tmp_path, folder, url, shared)
+    with pytest.raises(ValueError, match="listing row"):
+        portal_metadata.backfill(conn, data_dir=tmp_path)
+    assert conn.execute("SELECT count(award_publication_date) FROM portal_listing").fetchone()[0] == 0

@@ -239,3 +239,5 @@ class PortalListing:
     source: str = "bids_tenders"
     buyer_label: str | None = None
     result_notice: str | None = None
+    bid_results_publication_date: str | None = None
+    award_publication_date: str | None = None

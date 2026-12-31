@@ -88,6 +88,12 @@ description = "Published listing status (Open, Closed, Awarded, Cancelled)."
 ["portal_listing.closing_date"]
 description = "Published closing date or timestamp."
 
+["portal_listing.bid_results_publication_date"]
+description = "Date printed on the MERX Bid Results listing. A date alone does not establish the bidders or their prices."
+
+["portal_listing.award_publication_date"]
+description = "Publication date on the MERX Awarded listing. The decision date and supplier require separate evidence."
+
 ["agency_award.value_confidential"]
 description = "1 when the award value was withheld in a confidential attachment rather than published."
 

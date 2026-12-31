@@ -251,6 +251,8 @@ CREATE TABLE IF NOT EXISTS portal_listing (
     source       TEXT,
     buyer_label  TEXT,
     result_notice TEXT,
+    bid_results_publication_date TEXT,
+    award_publication_date TEXT,
     first_seen   TEXT NOT NULL DEFAULT (datetime('now')),
     last_seen    TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (buyer_id, portal_url)
