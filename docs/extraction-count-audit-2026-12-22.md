@@ -33,6 +33,8 @@ The reviewer identifies the group in the report. The verifier requires a common 
 
 ## What remains
 
+The [Housing follow-up](extraction-count-housing-2026-12-22.md) explains 40 more cases from the same release. Use its optional review file to reproduce the remaining 988 cases.
+
 | Source | Empty lists | Partial lists | Total |
 | --- | ---: | ---: | ---: |
 | Community Housing | 288 | 80 | 368 |

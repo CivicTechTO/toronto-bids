@@ -615,7 +615,32 @@ def _quotes_reference(reference, quote):
     return bool(wanted)
 
 
-def _wrapped_vendor(review, text, reference):
+def _row_count(header, row, declared):
+    if declared is None:
+        return True
+    # In the Housing schedules only the pair under Submitted and Envelopes
+    # Opened counts. A date, term or street number can repeat either value.
+    headings = {m[0].casefold(): m for line in header
+                for m in re.finditer(r"\b(?:submitted|envelopes|opened)\b", line, re.I)}
+    if "envelopes" not in headings:
+        return str(declared) in " ".join(row).split()
+    if not {"submitted", "opened"} <= headings.keys():
+        return False
+
+    submitted, envelopes = headings["submitted"], headings["envelopes"]
+    pairs = []
+    for line in row:
+        # Some centered single digits touch the left edge of their heading.
+        cells = [m for m in re.finditer(r"\S+", line)
+                 if m.end() >= submitted.start() and m.start() < envelopes.end()]
+        if len(cells) == 2 and all(cell[0].isdecimal() for cell in cells):
+            first, second = cells
+            if first.start() < submitted.end() <= second.start() + 1:
+                pairs.append((first[0], second[0]))
+    return len(pairs) == 1 and pairs[0][0] == str(declared) and int(pairs[0][1]) <= declared
+
+
+def _wrapped_vendor(review, text, reference, contract):
     """Read the named supplier from a quoted row of a fixed-width PDF transcript."""
     column = review["vendor_column"]
     if not isinstance(column, dict) or not review.get("text_sha256") or not review.get("evidence_pages"):
@@ -631,10 +656,19 @@ def _wrapped_vendor(review, text, reference):
     if not 1 <= first <= last <= len(lines):
         return False
     row = lines[first - 1:last]
-    return ((not reference or _quotes_reference(reference, " ".join(row)))
+    # A vendor can win several sites under the same number. Keep this row's
+    # count and any quoted price together, including when the name wraps.
+    quote = _text(" ".join(row))
+    count = _as_count(contract.get("declared_submissions"))
+    price = contract["bids"][0].get("amount_raw")
+    if price is not None and (not isinstance(price, str) or not price.strip()):
+        return False
+    return (_row_count(lines[:first - 1], row, count)
+            and (price is None or f" {_text(price)} " in f" {quote} ")
+            and (not reference or _quotes_reference(reference, quote))
             and _text(" ".join(line[start:stop] for line in row)) == review.get("named_bidder")
-            and any(p == page and _text(quote) == _text(" ".join(row))
-                    for p, quote in zip(review["evidence_pages"], review["evidence"])))
+            and any(p == page and _text(q) == quote
+                    for p, q in zip(review["evidence_pages"], review["evidence"])))
 
 
 def _minutes_evidence(review, text, url, parent):
@@ -769,7 +803,11 @@ def count_review_resolved(review, text, *, contract=None, multiple_contracts=Fal
                 or [b["supplier_name"] for b in contract.get("bids", [])] != names):
             return False
         if "vendor_column" in review:
-            return _wrapped_vendor(review, text, reference)
+            # A repeated warning carries its position in the flag. With no
+            # price the vendor column alone cannot distinguish those sites.
+            if "contract_index" in binding.get("flag", {}) and contract["bids"][0].get("amount_raw") is None:
+                return False
+            return _wrapped_vendor(review, text, reference, contract)
         return all(any(_page_contains(q, name) for q in quotes) for name in names)
     return True
 
