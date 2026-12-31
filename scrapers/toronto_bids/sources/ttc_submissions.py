@@ -14,8 +14,8 @@ from toronto_bids.linking import agency_portal
 from toronto_bids.linking.agency_reference import normalize_agency_reference
 from toronto_bids.linking.supplier import supplier_key
 from toronto_bids.models import AgencyAward, AgencyBid, AgencySolicitation
-from toronto_bids.sources import council, ttc_confirmations, ttc_minutes, ttc_schedules
-from toronto_bids.sources.reviewed import import_agency_rows, verify_pdf
+from toronto_bids.sources import council, ttc_confirmations, ttc_fleet, ttc_minutes, ttc_schedules
+from toronto_bids.sources.reviewed import import_agency_rows, report_references, verify_pdf
 from toronto_bids.sources.ttc_minutes import ARCHIVE
 from toronto_bids.sources.ttc_review import BOARD
 
@@ -146,9 +146,9 @@ def _reviewed_minutes(root, doc, day, lines):
 
 
 def _check_award_overlap(conn, buyer, ref, supplier, amounts, *, day=None, meeting=None, sources=(),
-                         events=(), notice=None):
+                         events=(), notice=None, aliases=()):
     """Reports can cover multiple contracts. Compare suppliers for dates, amounts and shared meetings."""
-    key = supplier_key(supplier)
+    keys = {supplier_key(name) for name in (supplier, *aliases)}
     for key_ref, name, other, date, url, staff in conn.execute("""
         SELECT native_ref,supplier_name_raw,award_amount_numeric,award_date,report_url,staff_report_url
         FROM agency_award WHERE buyer_id=? AND native_ref<>?
@@ -157,7 +157,7 @@ def _check_award_overlap(conn, buyer, ref, supplier, amounts, *, day=None, meeti
                        or {ref, notice["title_ref"]} & agency_portal.ttc_identifiers(key_ref)):
             raise ValueError(f"Conflicting TTC notice result for {ref}")
         overlap = (other in amounts or (date, other) in events or day and date == day or meeting and url == meeting)
-        if url in sources or staff in sources or overlap and supplier_key(name) == key:
+        if url in sources or staff in sources or overlap and supplier_key(name) in keys:
             raise ValueError(f"Possible duplicate TTC approval for {ref}")
 
 
@@ -840,6 +840,38 @@ def _qualification_bids(conn, buyer, item, call):
             for name in names]
 
 
+def _fleet_increases(conn, buyer, item):
+    call, = item["calls"]
+    ref = call.get("reference", item["staff"][0])
+    docs = [item["staff"], item["decision"], *item["related"]]
+    if (not item.get("fleet") or not item.get("fleet_evidence")
+            or ttc_confirmations.fingerprint(item, []) != item["review"]):
+        raise ValueError(f"Changed TTC fleet record for {ref}")
+    evidence = [" ".join(_passage(conn, doc, quote) for quote in pages)
+                for doc, pages in zip(docs, item["fleet_evidence"], strict=True)]
+    identifiers, changes = ttc_fleet.verify(item, docs, evidence)
+    notice = next((link for link in agency_portal.reviewed_links(SOURCE) if link["native_ref"] == ref), None)
+    # An earlier import may use an executed contract number in place of the tender number.
+    dedicated = {item["staff"][0], item["decision"][0]}
+    for change in changes:
+        dedicated.update((change.report, change.decision))
+    for _, other, _, urls in report_references(conn, buyer):
+        if other == ref:
+            continue  # import_agency_rows checks every field for a known reference.
+        codes = agency_portal.ttc_identifiers(other)
+        # The OEM's short order number can also appear as XL-5004.
+        if re.search(r"\bXL[\s-]*5004\b", other, re.I):
+            codes = codes | {"XL5004"}
+        if urls & dedicated or codes & identifiers:
+            raise ValueError(f"Conflicting TTC contract reference for {ref}")
+    for change in changes:
+        events = {(change.day, parse_agency_amount(value)) for value in (change.amount, *change.other_amounts)}
+        _check_award_overlap(conn, buyer, ref, change.supplier, set(), events=events,
+                             aliases=change.aliases, notice=notice)
+        if not change.with_call:
+            yield AgencyAward(buyer, ref, change.supplier, change.amount, award_date=change.day, lot=change.lot,
+                              report_url=change.decision, staff_report_url=change.report, source=SOURCE)
+
 def _award_source(conn, item, call):
     decision, approval_sha, role = item["decision"]
     if "earlier_contract" in call:
@@ -898,6 +930,8 @@ def import_history(conn, data_dir):
         bidding = staff
         if item.get("recess"):
             _recess_approvals(conn, item)
+        if "fleet" in item or "fleet_evidence" in item:
+            groups["agency_award"].extend(_fleet_increases(conn, buyer, item))
         if "capacity" in item:
             groups["agency_award"].extend(_capacity_history(conn, buyer, item))
         if "tunnel_changes" in item:

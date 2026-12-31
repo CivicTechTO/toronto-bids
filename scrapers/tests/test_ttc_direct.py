@@ -75,7 +75,7 @@ def _bell_votes(folder, item):
 def staged(conn, tmp_path, monkeypatch):
     buyer = seed_buyers(conn)["toronto-transit-commission"]
     review = direct.reports()
-    assert len(review) == 26 and len(list(direct.documents(review))) == 62
+    assert len(review) == 30 and len(list(direct.documents(review))) == 72
     folder = tmp_path / "agencies/ttc_history/documents"
     folder.mkdir(parents=True)
     for item in review:
@@ -94,6 +94,8 @@ def staged(conn, tmp_path, monkeypatch):
                 sources.append((item["related"][0], item["corroboration"]))
         else:
             sources.append((item["decision"], [item["approval"]]))
+        if "wheel_trans" in item:
+            sources.extend(zip(item["related"], ([item["statement"]], [item["minutes"]]), strict=True))
         if "deferred" in item:
             for doc, quote in zip(item["related"], item["deferred"], strict=True):
                 sources.append((doc, [quote]))
@@ -163,7 +165,7 @@ def test_direct_awards_exclude_options_and_do_not_generate_bids(conn, tmp_path, 
     ids = list(conn.execute("SELECT id,supplier_name_raw,supplier_id FROM agency_award ORDER BY id"))
     monkeypatch.setattr(direct, "reports", lambda: review)
     assert direct.import_history(conn, tmp_path) == {
-        "agency_solicitation": 22, "agency_bid": 24, "agency_award": 47,
+        "agency_solicitation": 26, "agency_bid": 28, "agency_award": 52,
     }
     assert ids == list(conn.execute("SELECT id,supplier_name_raw,supplier_id FROM agency_award ORDER BY id LIMIT 9"))
     build_supplier_dimension(conn)
@@ -300,7 +302,7 @@ def test_different_order_with_same_limit_is_retained(conn, tmp_path, staged):
         buyer, "prior parts order", "New Flyer Industries Canada ULC", "$9,969,000",
         award_date="2011-12-15", report_url="earlier decision", staff_report_url="earlier report", source="ttc_board",
     ), overwrite=False)
-    assert direct.import_history(conn, tmp_path)["agency_award"] == 56
+    assert direct.import_history(conn, tmp_path)["agency_award"] == 61
     assert conn.execute("""
         SELECT count(*) FROM agency_award WHERE supplier_name_raw='New Flyer Industries Canada ULC'
     """).fetchone()[0] == 3
@@ -361,7 +363,9 @@ def test_dated_purchases_keep_unit_rates_and_cardholder_spending_separate(conn, 
     assert list(map(tuple, limits)) == [
         ("2016-11-30", "Knorr Brake Limited", "$6,080,000 CDN", 6080000),
         ("2016-11-30", "Westcode", "$4,869,081.13 USD (approximately $6,380,930.81 CDN)", None),
+        ("2017-03-16", "Creative Carriage Ltd.", None, None),
         ("2017-07-12", "Bell Canada", "$19.5 million", 19500000),
+        ("2017-09-05", "Creative Carriage Ltd.", "$11,400,000.00", 11400000),
         ("2017-10-16", "Wabtec Passenger Transit", "$8,942,722.77 CDN ($7,045,397.28 USD)", None),
         ("2017-12-11", "Bombardier Transportation Canada Inc.", "$18,760,013.07", 18760013.07),
         ("2018-01-18", "Bank of Montreal", None, None),
@@ -574,7 +578,7 @@ def test_later_roster_amendment_is_not_the_original_contract(conn, tmp_path, sta
         buyer, "later change", "Bevertec", "$750,000", staff_report_url=report,
         report_url="later authority", source="ttc_board",
     ), overwrite=False)
-    assert direct.import_history(conn, tmp_path)["agency_award"] == 56
+    assert direct.import_history(conn, tmp_path)["agency_award"] == 61
     assert conn.execute("SELECT award_amount FROM agency_award WHERE native_ref='later change'").fetchone()[0] == "$750,000"
 
 
@@ -675,3 +679,210 @@ def test_bell_extension_requires_the_prior_contract_and_individual_votes(conn, s
     with pytest.raises((ValueError, FileNotFoundError)):
         direct.import_history(conn, tmp_path)
     assert count == conn.total_changes
+
+
+def test_single_source_parts_preserve_initial_errors_and_only_the_approved_limits(conn, staged, tmp_path, monkeypatch):
+    orders = [item for item in direct.reports() if "2012" <= item["date"] < "2014"]
+    monkeypatch.setattr(direct, "reports", lambda: orders)
+    assert direct.import_history(conn, tmp_path) == {
+        "agency_solicitation": 3, "agency_bid": 4, "agency_award": 3,
+    }
+    limits = conn.execute("""
+        SELECT award_date,supplier_name_raw,award_amount_numeric FROM agency_award
+        WHERE report_url <> staff_report_url AND staff_report_url = native_ref ORDER BY award_date
+    """)
+    assert list(map(tuple, limits)) == [
+        ("2012-06-29", "Daimler Buses North America Limited", 20921600),
+        ("2012-11-21", "Daimler Buses North America Limited", 7400000),
+        ("2013-04-24", "Bombardier Transportation Canada Inc.", 13700000),
+    ]
+    proposals = conn.execute("""
+        SELECT a.award_date,b.bid_price,b.price_header,b.lot
+        FROM agency_bid b JOIN agency_award a USING (buyer_id,native_ref)
+        WHERE b.bidder_name_raw=a.supplier_name_raw AND b.status='not_stated'
+          AND b.hst_basis IS NULL AND b.report_url=a.staff_report_url ORDER BY 1,4
+    """)
+    assert list(map(tuple, proposals)) == [
+        ("2012-06-29", "$17,576,865.20", "Initial total proposed value", "Initial proposal, 1,119 types, superseded"),
+        ("2012-06-29", None, None, "Revised bid"),
+        ("2012-11-21", None, None, None),
+        ("2013-04-24", None, None, None),
+    ]
+    assert conn.execute("""
+        SELECT count(*) FROM agency_solicitation
+        WHERE portal_url IS NULL AND posted_date IS NULL AND closing_date IS NULL AND status='awarded'
+    """).fetchone()[0] == 3
+    before = conn.total_changes
+    assert not any(direct.import_history(conn, tmp_path).values())
+    assert before == conn.total_changes
+
+
+@pytest.mark.parametrize("change", [
+    "lost correction", "wrong original", "limit as proposal", "tax transfer", "missing bid", "swapped supplier",
+    "wrong inventory", "wrong limit", "withdrawn", "missing link", "wrong date", "wrong decision",
+    "missing proposal", "unrelated vote", "claim reused", "offer as award",
+])
+def test_inventory_orders_require_both_the_proposal_and_an_independent_limit(conn, tmp_path, staged, change):
+    buyer, items = staged
+    first, second, rail = (items[day] for day in ("2012-06-29", "2012-11-21", "2013-04-24"))
+    if change == "lost correction":
+        first["support"].pop()
+    elif change == "wrong original":
+        first["bids"][0][2] = "$1.00"
+    elif change == "limit as proposal":
+        first["bids"][1][2] = first["awards"][0][1]
+    elif change == "tax transfer":
+        first["hst_basis"] = "including"
+    elif change == "missing bid":
+        second["bids"] = []
+    elif change == "swapped supplier":
+        second["bids"][0][0] = "Other"
+    elif change == "wrong inventory":
+        first["inventory"] = 118
+    elif change == "wrong limit":
+        second["awards"][0][1] = first["awards"][0][1]
+    elif change == "withdrawn":
+        second["approval"] = second["approval"].removesuffix("Approved") + "Withdrawn"
+        _inline_contract(tmp_path / "agencies/ttc_history/pages", second)
+    elif change == "missing link":
+        _inline_contract(tmp_path / "agencies/ttc_history/pages", first, link=second["staff"][0])
+    elif change == "wrong date":
+        rail["date"] = "2013-04-25"
+    elif change == "wrong decision":
+        rail["decision"][2] = "ttc_archive_decision"
+        conn.execute("UPDATE background_pdf SET kind='ttc_archive_decision' WHERE url=?", (rail["decision"][0],))
+    elif change == "missing proposal":
+        rail["support"].pop()
+    elif change == "unrelated vote":
+        rail["approval"][1] = rail["approval"][1].replace("adopted", "deferred")
+        conn.execute("UPDATE background_pdf SET text=? WHERE url=?", (rail["approval"][1], rail["decision"][0]))
+    elif change == "claim reused":
+        db.upsert_row(conn, AgencyAward(
+            buyer, "other", first["awards"][0][0], first["awards"][0][1], source="ttc_board",
+        ), overwrite=False)
+    else:
+        first["awards"][0][1] = first["bids"][0][2]
+    for item in first, second, rail:
+        item["review"] = ttc_confirmations.fingerprint(item, [])
+    before = conn.total_changes
+    with pytest.raises(ValueError):
+        direct.import_history(conn, tmp_path)
+    assert conn.total_changes == before
+
+
+def test_metrolinx_agreement_documents_two_ttc_orders_and_no_ttc_bidders(conn, staged, tmp_path, monkeypatch):
+    orders = [item for item in direct.reports() if item["date"] == "2017-09-05"]
+    monkeypatch.setattr(direct, "reports", lambda: orders)
+    assert direct.import_history(conn, tmp_path) == {
+        "agency_solicitation": 1, "agency_bid": 0, "agency_award": 2,
+    }
+    item, = orders
+    statement, minutes = item["related"]
+    assert tuple(conn.execute(
+        "SELECT native_ref,posted_date,closing_date,portal_url FROM agency_solicitation"
+    ).fetchone()) == (item["staff"][0], None, None, None)
+    rows = conn.execute("""
+        SELECT award_date, award_amount_numeric, lot, report_url FROM agency_award
+        WHERE supplier_name_raw='Creative Carriage Ltd.' AND native_ref=staff_report_url ORDER BY award_date
+    """)
+    assert list(map(tuple, rows)) == [
+        ("2017-03-16", None, "20 Wheel-Trans mini-buses", statement[0]),
+        ("2017-09-05", 11400000, "60 Wheel-Trans mini-buses including change allowance",
+         item["decision"][0]),
+    ]
+    assert conn.execute("SELECT count(*) FROM agency_bid").fetchone()[0] == 0
+    before = conn.total_changes
+    assert not any(direct.import_history(conn, tmp_path).values())
+    assert before == conn.total_changes
+
+
+@pytest.mark.parametrize("change", [
+    "total", "allowance", "unapproved", "other order", "earlier date", "missing award", "swap years",
+    "borrow master bid", "wrong supplier", "statement role", "newer contract", "missing terms",
+])
+def test_wheel_trans_orders_need_their_own_sources(conn, staged, tmp_path, change):
+    buyer, items = staged
+    item = items["2017-09-05"]
+    statement, minutes = item["related"]
+    if change == "total":
+        item["awards"][0][1] = "$14.8 million"
+    elif change == "allowance":
+        item["awards"].append(["Creative Carriage Ltd.", "$300,000.00"])
+    elif change == "unapproved":
+        page, motion = item["minutes"]
+        item["minutes"][1] = motion.removesuffix(" Approved") + " Deferred"
+        conn.execute("UPDATE background_pdf SET text=? WHERE url=?",
+                     ("\f" * (page - 1) + item["minutes"][1], minutes[0]))
+    elif change == "other order":
+        item["support"].pop()
+    elif change == "earlier date":
+        item["wheel_trans"][0] = "2016-12-29"
+    elif change == "missing award":
+        item["statement"][1] = item["statement"][1].partition("and the contract was awarded")[0]
+    elif change == "swap years":
+        item["wheel_trans"][1] = item["awards"][0][2]
+    elif change == "borrow master bid":
+        item["bids"] = [["Creative Carriage Ltd.", "non_compliant"]]
+    elif change == "wrong supplier":
+        item["awards"][0][0] = "Other"
+    elif change == "statement role":
+        statement[2] = "ttc_archive_minutes"
+        conn.execute("UPDATE background_pdf SET kind=? WHERE url=?", (statement[2], statement[0]))
+    elif change == "newer contract":
+        db.upsert_row(conn, AgencyAward(
+            buyer, "other", "Creative Carriage Ltd.", None, award_date="2017-03-16", source="ttc_board",
+        ), overwrite=False)
+    else:
+        item["support"].pop(2)
+    item["review"] = ttc_confirmations.fingerprint(item, [])
+    before = conn.total_changes
+    with pytest.raises(ValueError):
+        direct.import_history(conn, tmp_path)
+    assert conn.total_changes == before
+
+
+@pytest.mark.parametrize("case", [
+    "rounded total", "short name", "historical spelling", "minutes", "source alias", "wrong vendor",
+    "same document", "proposal", "changed delivery",
+])
+def test_direct_orders_guard_only_overlapping_statement_and_report_evidence(conn, staged, tmp_path, case):
+    buyer, items = staged
+    item = items["2017-09-05"]
+    statement, minutes = [doc[0] for doc in item["related"]]
+    rail = items["2013-04-24"]
+    page = statement + "#page=45"
+    if case == "rounded total":
+        row = AgencyAward(buyer, page, "Creative Carriage Ltd.", "$14.8 million",
+                          report_url=statement, source="ttc_board")
+    elif case == "short name":
+        row = AgencyAward(buyer, statement, "Creative Carriage", None, award_date="2017-03-16",
+                          report_url=statement, source="ttc_board")
+    elif case == "historical spelling":
+        row = AgencyAward(buyer, "other", "Creative Carriage Limited", "$11,400,000",
+                          staff_report_url=page, source="ttc_board")
+    elif case == "minutes":
+        row = AgencyAward(buyer, "other", "Creative Carriage", None,
+                          report_url=minutes + "#page=5", source="ttc_board")
+    elif case == "wrong vendor":
+        row = AgencyAward(buyer, page, "Other", "$100", report_url=statement, source="ttc_board")
+    elif case == "source alias":
+        row = AgencySolicitation(buyer, rail["staff"][0] + "#page=1", source="ttc_board")
+    elif case == "same document":
+        row = AgencyAward(buyer, "other", "Bombardier", None,
+                          report_url=rail["decision"][0] + "#page=1", source="ttc_board")
+    elif case == "proposal":
+        row = AgencyBid(buyer, "other", "Bombardier", None,
+                        report_url=rail["staff"][0] + "#page=2", source="ttc_board")
+    else:
+        item["statement"][1] = item["statement"][1].partition(" with 11 buses delivered")[0]
+        item["review"] = ttc_confirmations.fingerprint(item, [])
+        row = None
+    if row is not None:
+        db.upsert_row(conn, row, overwrite=False)
+    if case == "wrong vendor":
+        assert direct.import_history(conn, tmp_path)["agency_award"] > 0
+        return
+    before = conn.total_changes
+    with pytest.raises(ValueError):
+        direct.import_history(conn, tmp_path)
+    assert conn.total_changes == before
